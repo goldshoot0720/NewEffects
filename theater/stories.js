@@ -221,7 +221,8 @@ function createStoryScene(canvas, film, cues, art = null) {
     beat = t * TAU * (A ? 1.875 : 1.5)
     active = cues.find((x) => F >= x[0] && F < x[1])
     c.save()
-    c.scale(canvas.width / W, canvas.height / H)
+    // The music and story players share a canvas. Start with an absolute scale on every frame.
+    c.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0)
     c.lineJoin = 'round'
     c.lineCap = 'round'
     if (art) storyboard()
