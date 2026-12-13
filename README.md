@@ -2,6 +2,14 @@
 
 首頁會直接開啟歌詞 PV（`pv.html`）。角色圖鑑（`characters.html`）收錄十位角色的全身立繪與三視圖，可從 PV 的「角色圖鑑」連結進入，依分類瀏覽、切換圖片並下載。選擇「旋轉檢視」後，可左右拖曳或使用按鈕切換正面、側面與背面。第二版本 `v2.html` 是動態歌詞播放器：在 YouTube 影片或本機 MP3 上疊加動態歌詞特效，並提供參考人物與 Q 版偶像的「載歌載舞」舞台。
 
+## 鋒兄音樂劇場與鋒兄劇場
+
+[鋒兄音樂劇場](https://neweffects.vercel.app/theater.html)收錄[請叫我的名字](https://neweffects.vercel.app/theater.html#duet)、[統一發票頭獎得主鋒兄・威力彩頭獎得主塗哥](https://neweffects.vercel.app/theater.html#lottery)與[台北有鋒兄真好](https://neweffects.vercel.app/theater.html#taipei)。[鋒兄劇場](https://neweffects.vercel.app/theater.html#exam)播出《高考三級資訊處理榜首鋒兄小劇場》。
+
+在歌詞 PV 控制列選擇劇場，播放中可隨時切換「程式碼影片」與「圖片影片」。兩個版本共用音軌與繁體中文字幕。點選段落、歌詞或台詞即可跳轉。《請叫我的名字》保留日文歌曲，由不同的合成聲音為塗哥、鋒兄、芷萱配上中文人名與稱謂。
+
+使用 `./serve.sh` 即可在本機觀看。劇場使用 `theater/catalog.js` 的章節與逐句時間，搭配各作品專屬的音軌與 WebP 插畫。兩個版本均由瀏覽器即時繪製。
+
 ## 歌曲清單
 
 **總歌曲數：77 個可播放版本，涵蓋 50 個不同曲名。** 各版本按播放器的分類與曲目順序編為 01–77，點選歌名即可播放。

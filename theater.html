@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>鋒兄音樂劇場 | NewEffects</title>
+    <meta
+      name="description"
+      content="欣賞鋒兄音樂劇場與鋒兄劇場，隨時切換程式碼動畫與重繪插畫，點選歌詞或台詞即可跳轉。"
+    />
+    <link rel="stylesheet" href="theater/player.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a id="brand" href="pv.html" aria-label="NewEffects 歌詞 PV">
+          <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="currentColor" />
+            <path
+              d="M16 5c0 6.1 4.9 11 11 11-6.1 0-11 4.9-11 11 0-6.1-4.9-11-11-11 6.1 0 11-4.9 11-11Z"
+              fill="white"
+            />
+            <circle cx="16" cy="16" r="2.5" fill="currentColor" />
+          </svg>
+          NewEffects
+        </a>
+        <nav aria-label="劇場">
+          <a id="musicLink" href="#duet">鋒兄音樂劇場</a><a id="storyLink" href="#exam">鋒兄劇場</a>
+        </nav>
+        <a class="back" href="pv.html">回歌詞 PV</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <div>
+          <h1 id="title">請叫我的名字</h1>
+          <p id="byline"></p>
+        </div>
+        <div id="versions" role="group" aria-label="影片版本">
+          <button id="code" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 4l-4 16" /></svg
+            >程式碼影片
+          </button>
+          <button id="art" type="button" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2.5" y="3" width="19" height="18" rx="3" />
+              <path d="m3 17 5-5 4 4 4-6 5 6" />
+              <circle cx="9" cy="8" r="1.3" /></svg
+            >圖片影片
+          </button>
+        </div>
+      </div>
+      <noscript>請啟用 JavaScript 播放影片。</noscript>
+      <div class="layout">
+        <div class="viewer">
+          <section id="screen" aria-label="影片播放器">
+            <canvas id="frame" width="1920" height="1080" role="img">鋒兄劇場</canvas>
+            <audio id="audio" preload="auto" aria-label="影片音軌"></audio>
+            <div class="controls">
+              <input type="range" id="seek" min="0" max="150" step="0.01" value="0" aria-label="播放位置" />
+              <div class="buttons">
+                <button id="play" aria-label="播放" title="播放或暫停（空白鍵）">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path id="playIcon" fill="currentColor" stroke="none" d="M5 2L22 12 5 22Z" />
+                  </svg>
+                </button>
+                <button id="rewind" aria-label="倒退 5 秒" title="倒退 5 秒">−5秒</button>
+                <button id="forward" aria-label="快轉 5 秒" title="快轉 5 秒">+5秒</button>
+                <time id="clock">0:00 / 2:29</time>
+                <span class="space"></span>
+                <button id="mute" aria-label="靜音"></button>
+                <input id="volume" type="range" min="0" max="100" value="100" aria-label="音量" /><span
+                  id="volumeValue"
+                  hidden
+                ></span>
+                <button id="cc" aria-pressed="true" title="顯示或關閉繁體中文字幕">字幕</button>
+                <button id="full" title="全螢幕" aria-label="全螢幕">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <span id="status" role="status"></span>
+          </section>
+          <div class="tools">
+            <label for="chapters">跳到段落</label>
+            <select id="chapters"></select>
+            <span class="keys">空白鍵播放或暫停　方向鍵前後 5 秒</span>
+          </div>
+        </div>
+        <aside>
+          <h2 id="program">鋒兄音樂劇場</h2>
+          <div id="playlist"></div>
+          <div class="cueTitle">
+            <h2 id="cueHeading">逐句歌詞</h2>
+            <span>點選跳轉</span>
+          </div>
+          <div class="scroll"><ol id="lines" aria-labelledby="cueHeading"></ol></div>
+        </aside>
+      </div>
+    </main>
+    <script src="volume.js"></script>
+    <script src="theater/catalog.js"></script>
+    <script src="theater/stories.js"></script>
+    <script src="theater/music.js"></script>
+    <script src="theater/player.js"></script>
+  </body>
+</html>
