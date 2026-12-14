@@ -1,0 +1,189 @@
+// node tools/recut-cast.cjs [transparent-sheet-directory] (npm package sharp).
+// An optional six-pair set 0,2,...10.png + roof,idola,idolb.png supplies new artwork.
+// With no arguments re-trim existing individual PNGs and refresh the portrait atlas.
+const fs = require("node:fs"),
+  path = require("node:path"),
+  sharp = require("sharp");
+const root = path.resolve(__dirname, "../assets/ref/cast");
+const manifest = path.join(root, "cast.json");
+const cast = JSON.parse(fs.readFileSync(manifest));
+const sheets = process.argv[2];
+const tile = 96,
+  cols = 16;
+// Segment by alpha, not fixed-width columns. Hands, hair and shoes can cross the
+// midpoint of a sheet without touching the next character.
+function components(p, w, h) {
+  let mark = new Int32Array(w * h),
+    queue = new Int32Array(w * h),
+    parts = [];
+  for (let i = 0; i < w * h; i++)
+    if (!mark[i] && p[i * 4 + 3] >= 10) {
+      let id = parts.length + 1,
+        lo = w,
+        hi = 0,
+        top = h,
+        bot = 0,
+        n = 1;
+      queue[0] = i;
+      mark[i] = id;
+      for (let j = 0; j < n; j++) {
+        const q = queue[j],
+          x = q % w,
+          y = (q / w) | 0;
+        if (x < lo) lo = x;
+        if (x > hi) hi = x;
+        if (y < top) top = y;
+        if (y > bot) bot = y;
+        for (let yy = Math.max(0, y - 1); yy <= Math.min(h - 1, y + 1); yy++)
+          for (
+            let xx = Math.max(0, x - 1);
+            xx <= Math.min(w - 1, x + 1);
+            xx++
+          ) {
+            let k = yy * w + xx;
+            if (!mark[k] && p[4 * k + 3] >= 10) {
+              mark[k] = id;
+              queue[n++] = k;
+            }
+          }
+      }
+      parts.push({ id, n, lo, hi, top, bot });
+    }
+  return { parts: parts.sort((a, b) => b.n - a.n), mark };
+}
+async function pixels(file) {
+  const {
+    data,
+    info: { width: w, height: h },
+  } = await sharp(file)
+    .toColourspace("srgb")
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  return { data, w, h, ...components(data, w, h) };
+}
+async function cut(m, image, parts, sheet) {
+  const { data, w, mark } = image;
+  const ids = new Set(parts.map((p) => p.id));
+  const minY = Math.min(...parts.map((p) => p.top)),
+    maxY = Math.max(...parts.map((p) => p.bot));
+  const minX = Math.min(...parts.map((p) => p.lo)),
+    maxX = Math.max(...parts.map((p) => p.hi));
+  const height = maxY - minY + 1,
+    pad = Math.max(5, Math.ceil(height * 0.009));
+  if (height < 200 || maxX - minX < 60) throw Error("Bad crop " + m.file);
+  const left = minX - pad,
+    top = minY - pad;
+  m.w = maxX - minX + 1 + 2 * pad;
+  m.h = height + 2 * pad;
+  const out = Buffer.alloc(m.w * m.h * 4);
+  let head = 0,
+    count = 0;
+  for (let y = minY; y <= maxY; y++)
+    for (let x = minX; x <= maxX; x++) {
+      const k = y * w + x;
+      if (!ids.has(mark[k])) continue;
+      const o = ((y - top) * m.w + x - left) * 4;
+      out.writeUInt32LE(data.readUInt32LE(k * 4), o);
+      if (sheet && out[o + 3] >= 249) out[o + 3] = 255;
+      if (y - minY < height * 0.16 && out[o + 3] > 128) {
+        head += x - left;
+        count++;
+      }
+    }
+  if (sheet) {
+    m.headX = Math.round(head / count);
+    m.headY = Math.round(height * 0.105) + pad;
+    m.sheet = "live/" + sheet + ".png";
+    m.source = [left, top];
+    m.intact = true;
+  } else {
+    m.headX -= left;
+    m.headY -= top;
+    m.source[0] += left;
+    m.source[1] += top;
+  }
+  if (!Number.isFinite(m.headX)) throw Error("Missing head " + m.file);
+  await sharp(out, { raw: { width: m.w, height: m.h, channels: 4 } })
+    .png({ adaptiveFiltering: true, compressionLevel: 9 })
+    .toFile(path.join(root, m.file));
+}
+async function split(id, targets) {
+  const image = await pixels(path.join(sheets, id + ".png"));
+  const figures = image.parts
+    .filter((p) => p.n > image.w * image.h * 0.05)
+    .sort((a, b) => a.lo - b.lo);
+  if (figures.length !== targets.length)
+    throw Error("Check silhouettes in sheet " + id);
+  for (const [i, fig] of figures.entries())
+    await cut(targets[i], image, [fig], String(id));
+}
+async function main() {
+  if (sheets) {
+    for (let i = 0; i < 12; i += 2) await split(i, cast.casual.slice(i, i + 2));
+    await split("roof", cast.rooftop.slice(0, 3));
+    await split("idola", cast.idol.slice(0, 3));
+    await split("idolb", cast.idol.slice(3));
+  }
+  for (const [sheet, order] of [
+    ["idol", [4, 0, 1, 2, 3]],
+    ["rooftop", [4, 1, 0, 2, 3, 11]],
+  ]) {
+    order.forEach((index, i) => {
+      cast[sheet][i].name = cast.casual[index].name;
+    });
+  }
+  const portraits = [];
+  for (const [key, items] of Object.entries(cast)) {
+    if (key === "mirai") continue; // old composite, not a gallery cutout
+    for (const m of items) {
+      const source = path.join(root, m.file);
+      if (!sheets || !m.sheet.startsWith("live/")) {
+        const image = await pixels(source);
+        // Keep separate accessories; discard isolated specks below 0.002% of area.
+        const parts = image.parts.filter(
+          (p) => p.n >= Math.max(4, image.parts[0].n * 0.00002),
+        );
+        await cut(m, image, parts);
+      }
+      const size = Math.min(m.w, Math.round(m.h * 0.3));
+      const left = Math.max(
+        0,
+        Math.min(m.w - size, Math.round(m.headX - size * 0.5)),
+      );
+      const top = Math.max(
+        0,
+        Math.min(m.h - size, Math.round(m.headY - size * 0.4)),
+      );
+      const input = await sharp(source)
+        .extract({ width: size, height: size, left, top })
+        .resize(tile)
+        .png()
+        .toBuffer();
+      m.portrait = portraits.length;
+      portraits.push({
+        input,
+        left: (m.portrait % cols) * tile,
+        top: Math.floor(m.portrait / cols) * tile,
+      });
+    }
+  }
+  const rows = Math.ceil(portraits.length / cols);
+  await sharp({
+    create: {
+      width: cols * tile,
+      height: rows * tile,
+      channels: 4,
+      background: "#0000",
+    },
+  })
+    .composite(portraits)
+    .webp({ quality: 88 })
+    .toFile(path.join(root, "portraits.webp"));
+  fs.writeFileSync(manifest, JSON.stringify(cast, null, 1) + "\n");
+  console.log("Cutouts:", portraits.length);
+}
+main().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

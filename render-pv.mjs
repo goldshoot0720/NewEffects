@@ -39,7 +39,7 @@ const CHROME = process.env.CHROME || ['/Applications/Google Chrome.app/Contents/
 if(!CHROME){ console.error('找不到 Google Chrome，可用 CHROME=路徑 指定'); process.exit(1); }
 fs.mkdirSync(outDir, {recursive: true});
 
-const MIME = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.png': 'image/png',
+const MIME = {'.css': 'text/css', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.png': 'image/png',
   '.webp': 'image/webp', '.jpg': 'image/jpeg', '.mp3': 'audio/mpeg', '.srt': 'text/plain; charset=utf-8', '.lrc': 'text/plain; charset=utf-8', '.json': 'application/json'};
 const jobs = new Map();
 const readBody = req => new Promise((ok, no) => { const parts = []; req.on('data', d => parts.push(d)); req.on('end', () => ok(Buffer.concat(parts))); req.on('error', no); });

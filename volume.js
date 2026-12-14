@@ -25,7 +25,7 @@
         slider.value = volume;
         slider.setAttribute('aria-valuetext', `${volume}%${muted ? '（靜音）' : ''}`);
         value.textContent = `${silent ? 0 : volume}%`;
-        button.textContent = silent ? '🔇' : '🔊';
+        if(!button.querySelector("svg")) button.textContent = silent ? '🔇' : '🔊';
         button.title = silent ? '取消靜音' : '靜音';
         button.setAttribute('aria-label', button.title);
         button.setAttribute('aria-pressed', String(silent));

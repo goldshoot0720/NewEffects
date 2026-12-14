@@ -162,7 +162,14 @@ function cut(sheet){
 
 const manifest = fs.existsSync(path.join(OUT,'cast.json')) ? JSON.parse(fs.readFileSync(path.join(OUT,'cast.json'),'utf8')) : {};
 // anaru 是「生徒会にも穴はある！」已去背的單張立繪，不從合圖重切；重跑時沿用 manifest.anaru。
+// Do not overwrite the concert portraits or the separately reconstructed stage
+// with slices of the old overlapping group artwork.
+const remade=key=>manifest[key]?.length && manifest[key].every(m=>Number.isInteger(m.portrait) && fs.existsSync(path.join(OUT,m.file)));
 for(const s of SHEETS){
+  if(remade(s.name)){
+    console.log(s.name+'：保留演出切圖。重新裁切請執行 node tools/recut-cast.cjs');
+    continue;
+  }
   if(s.name==='casual' && fs.existsSync(path.join(REF,'casual-remade/transparent-0.png'))){
     console.log('casual：使用獨立重製素材，略過舊色條切割');
     continue;
@@ -179,10 +186,10 @@ for(const s of SHEETS){
   manifest[s.name] = cut(s);
   console.log(`${s.file}: ${manifest[s.name].map(c => `${c.w}x${c.h}`).join(' ')}`);
 }
-fs.writeFileSync(path.join(OUT, 'cast.json'), JSON.stringify(manifest, null, 1));
-if(fs.existsSync(path.join(REF,'casual-remade/transparent-0.png'))){
+fs.writeFileSync(path.join(OUT, 'cast.json'), JSON.stringify(manifest, null, 1)+'\n');
+if(!remade('casual') && fs.existsSync(path.join(REF,'casual-remade/transparent-0.png'))){
   execFileSync(process.execPath,[path.join(ROOT,'tools/build-casual-remade.mjs')],{stdio:'inherit'});
 }
-if(fs.existsSync(path.join(REF,'stage-remade/transparent-0.png'))){
+if(!remade('stage') && fs.existsSync(path.join(REF,'stage-remade/transparent-0.png'))){
   execFileSync(process.execPath,[path.join(ROOT,'tools/build-stage-remade.mjs')],{stdio:'inherit'});
 }

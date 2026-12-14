@@ -37,6 +37,22 @@ function openSong(query='',stored=null){
   const songIndex=vm.runInNewContext(startup+';songIndex',context);
   return {songIndex,remembered,url:url||location.pathname+location.search+location.hash};
 }
+// Verify every gallery deep link against the same cast and song order as the player.
+const gallery=JSON.parse(fs.readFileSync(path.join(root,'assets/ref/cast/cast.json'),'utf8'));
+const portraits=new Set();
+for(const [key,members] of Object.entries(gallery)){
+  if(key==='mirai') continue;
+  const entry=SONGS[openSong('?mode=characters&cast='+key).songIndex];
+  if(key==='stage'||key==='rooftop')assert.equal(entry.art,'rooftop');
+  else assert.ok(entry.cast.some(([sheet])=>sheet===key),key);
+  for(const member of members){
+    assert.ok(Number.isInteger(member.portrait),member.file);
+    assert.ok(!portraits.has(member.portrait),member.file);
+    portraits.add(member.portrait);
+  }
+}
+assert.equal(Math.max(...portraits),portraits.size-1);
+for(const song of SONGS)for(const [key,i] of song.cast)assert.ok(gallery[key]?.[i]?.file,song.title);
 for(const [stored,expected] of [[null,1],['',1],['bad',1],['999',1],['0',0],['76',76]]){
   assert.equal(openSong('',stored).songIndex,expected);
 }

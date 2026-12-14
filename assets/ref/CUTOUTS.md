@@ -1,6 +1,26 @@
 # 複雜場景去背與人物切圖
 
-共 115 張切圖：制服／便服 12（依色條原圖逐位重製）、屋頂 6、RISE 演出服 5、黃昏舞台 9、生徒会 6、風の中官方 OP 6 加單曲封面少女 1、招財喵布布 8（單張立繪）、超かぐや姫！3（影片定格）、あいうら 3（封面參照重建）、ひまわりサーカス 10（人物圖去背）、V西2025 17（選手與監督）、メモリーズオフ 双想 6（單曲封面）、月に向かって撃て 11（透明角色卡）、才女のお世話 8（官方立繪）、FX戦士くるみちゃん 4（官方立繪裁切）。人物索引依各組素材排列；造型包含重複人物。
+## 音樂演出切圖
+
+圖庫共 23 組、160 張透明 PNG。制服與便服 12 人、屋頂前 3 人及 RISE 演出服 5 人使用內建 imagegen 新繪的 20 張立繪。其餘 140 張沿用原畫，依透明度與連通區塊重新裁切，去掉零星雜點並保留透明安全邊。舊 mirai 合圖不列入圖庫。
+
+播放清單的頭像來自同一批 PNG。歌詞 PV 依各曲的 cast 選角，人物 PV 另有屋頂、演出服和黃昏舞台三組造型。各組的「播放人物 PV」可直接進入對應分鏡。黃昏舞台改用九張獨立立繪，舞台、演出服及屋頂組依個別圖寬排列。
+
+### 重建演出切圖
+
+請使用 Node.js 和 sharp。於專案根目錄執行下列指令，既有的去背 PNG 即可重建圖庫，不需要原始合圖。
+
+```sh
+node tools/recut-cast.cjs
+python3 tools/check-image-assets.py
+node tools/test-song-categories.mjs
+```
+
+若要重新拆分演出原圖，使用 `node tools/recut-cast.cjs /path/to/live`。來源資料夾包含 0、2、4、6、8、10 六張雙人 PNG，以及 roof.png、idola.png、idolb.png，依序為屋頂前三人、演出服前三人和後兩人。清單中的 live/ 是這批原圖的來源標記。網站僅需 cast 目錄中的成品。
+
+新增或更換其他切圖後，再執行一次重建指令更新頭像圖集和索引。保留角色排序、原本的 intact 設定和原圖座標。
+
+## 舊版素材與擷取紀錄
 
 月に向かって撃て十一人的透明角色卡已含 alpha，`tools/cutout-tsuki.py` 只保留每張卡的最大連通塊（人物本體），去掉左側名字與裝飾星，並拼成 `assets/ref/tsuki-group.png` 群像。
 
@@ -48,14 +68,3 @@ Use case: background-extraction. Edit target: the six school-uniform anime chara
 ```text
 Use case: background-extraction. Edit target: nine anime idols in matching white-and-blue dresses at sunset. Remove ONLY all background (sunset sky, buildings, floor, reflections and shadows) to real alpha transparency. Preserve EXACTLY all nine original full-body characters including every shoe, raised hand, ribbons, flowing hair and detailed layered skirts. Match original linework, colors, faces, poses, positions and proportions. Keep original wide composition and 1774x887 canvas framing; no character clipped. No redraw, no new characters, no altered clothes, no text, no glow, no painted checkerboard. Make transparent all visible empty gaps between limbs and skirts. Output transparent PNG.
 ```
-
-## 重建
-
-```sh
-node tools/cutout.mjs          # 合圖：色條、屋頂、RISE、黃昏
-node tools/cutout-solo.mjs     # 單張立繪：招財喵布布八人
-node tools/build-group.mjs     # 招財喵布布的群像主視覺
-node render-pv.mjs --mode characters --out pv/characters
-```
-
-黃昏人物裙襬相互遮擋，PV 使用完整透明群像搭配同步側彎，避免分離人物時露出裁切接縫。個別 PNG 可在 `cast.html` 檢查與下載。

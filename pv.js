@@ -483,6 +483,14 @@ const trackParam = params.get('track');
 function initialSongIndex(){
   const track = /^\d+$/.test(trackParam) ? playback[Number(trackParam)-1] : undefined;
   if(track) return track.index;
+  // Gallery links follow the playlist when its order changes.
+  const sheet=params.get('cast');
+  if(sheet){
+    const match=playback.filter(s=>s.cast.some(([key])=>key===sheet))
+      .sort((a,b)=>b.cast.length-a.cast.length)[0];
+    if(match) return match.index;
+    if(sheet==='rooftop'||sheet==='stage') return playback.find(s=>s.art==='rooftop').index;
+  }
   if(params.has('song')) return clamp(+params.get('song') | 0, 0, SONGS.length - 1);
   return savedSong();
 }
@@ -524,9 +532,9 @@ const OTHERS = MEMBERS.map((_, i) => i).filter(i => i !== LEAD);
 const CENTERS = song.centers || (song.cast[0][0] === 'lucky' ? [2,3] : [LEAD]);
 const BASE_CHARACTER_GROUPS = [
   {sheet:'casual',title:'十二人 · 制服與便服',src:'assets/ref/casual-remade/group.png',colors:['#11bbde','#ff86b1'],count:12,solo:true},
-  {sheet:'rooftop',title:'屋頂六人 · SUNRISE',src:'assets/ref/rooftop6.webp',colors:['#70ccff','#bdf1bc'],count:6},
-  {sheet:'idol',title:'RISE 五人 · 演出服',src:'assets/ref/rise5.webp',colors:['#284b92','#f1c265'],count:5},
-  {sheet:'stage',title:'舞台九人 · 黃昏演出',src:'assets/ref/stage9.webp',colors:['#918be8','#f9b38e'],count:9}
+  {sheet:'rooftop',title:'屋頂六人 · SUNRISE',src:'assets/ref/rooftop6.webp',colors:['#70ccff','#bdf1bc'],count:6,solo:true,lineup:true},
+  {sheet:'idol',title:'RISE 五人 · 演出服',src:'assets/ref/rise5.webp',colors:['#284b92','#f1c265'],count:5,solo:true,lineup:true},
+  {sheet:'stage',title:'舞台九人 · 黃昏演出',src:'assets/ref/stage9.webp',colors:['#918be8','#f9b38e'],count:9,solo:true,lineup:true}
 ];
 const CHARACTER_GROUPS = song.cast[0][0] === 'anaru'
   ? [{sheet:'anaru', title:'生徒会六人', src:'assets/ref/anaru6.png', colors:['#49b4ef','#ffe14a'], count:6}]
@@ -2069,14 +2077,6 @@ function shotCharacters(t,sh,u){
   const sizes={casual:[1920,1080],rooftop:[1536,1024],idol:[1536,1024],stage:[1774,887],anaru:[1920,1080],lucky:[1920,1080],kaguya:[1920,1080],aiura:[1920,1080],growup:[1920,1080],vwest:[1920,1080],forever:[1920,1080],tsuki:[1920,1080],kaze:[1920,1080],fx:[1920,1080]};
   const [sourceW,sourceH]=sizes[group.sheet] || [1920,1080],scale=Math.min((W-160)/sourceW,740/sourceH);
   const originX=(W-sourceW*scale)/2,originY=150;
-  if(group.matte){
-    // 相互遮擋的裙襬採用完整透明群像，保持接縫完整；群像以分條側彎同步呼吸。
-    const strips=32,wave=Math.sin(Math.PI*beatPos(t))*energy(t)*7;
-    for(let s=0;s<strips;s++){
-      const v=s/strips,sy=v*sourceH,sh=Math.min(sourceH/strips+1,sourceH-sy);
-      g.drawImage(group.matte,0,sy,sourceW,sh,originX+wave*Math.pow(1-v,1.7),originY+sy*scale,sourceW*scale,sh*scale);
-    }
-  }
   if(group.fallbackArt){
     const art=group.fallbackArt, fit=Math.min((W-160)/art.width,740/art.height);
     g.drawImage(art,(W-art.width*fit)/2,originY+(740-art.height*fit)/2,art.width*fit,art.height*fit);
@@ -2100,7 +2100,7 @@ function shotCharacters(t,sh,u){
     state.hop=Math.min(state.hop,8);
     g.save();g.globalAlpha=entry;
     if(i===focus){g.globalCompositeOperation='lighter';glow(x,y-h*.5,h*.48,group.colors[0],.18+.12*pl);g.globalCompositeOperation='source-over';}
-    if(!group.matte) drawDancer(i,x+(lineup?0:(1-entry)*(i%2 ? 100 : -100)),y,h*entry,state);
+    drawDancer(i,x+(lineup?0:(1-entry)*(i%2 ? 100 : -100)),y,h*entry,state);
     g.restore();
     g.save();g.textAlign='center';g.font=`600 16px ${FONT.mono}`;g.fillStyle='rgba(255,255,255,.65)';
     g.globalAlpha=entry;g.fillText(pad(i+1),x,y+24);g.restore();
@@ -2126,6 +2126,57 @@ function kickerOf(s){
   if(s.originalArtist) return `原唱：${s.originalArtist}`;
   return s.kicker || 'EXH KANAGAWA TOURNAMENT 2048 · TOP-4 TEAM COMPILATION ALBUM';
 }
+// Give the new Extreme Hearts performance sprites a solo close-up before the
+// first lyric. The same beat clock and artwork are used for playback and export.
+function liveCover(t,alpha){
+  const m=MEMBERS[LEAD], img=m.img, cx=606;
+  g.save();
+  const sky=g.createLinearGradient(150,0,1720,1120);
+  sky.addColorStop(0,'#282059');sky.addColorStop(.38,'#663b99');
+  sky.addColorStop(.73,'#ef739f');sky.addColorStop(1,'#ffb76d');
+  g.globalAlpha=alpha;g.fillStyle=sky;g.fillRect(0,0,W,H);
+  const sun=g.createLinearGradient(0,120,0,1000);
+  sun.addColorStop(0,'#ffefad');sun.addColorStop(.62,'#ffb171');sun.addColorStop(1,'#ff7799');
+  g.fillStyle=sun;g.beginPath();g.arc(1490,604,490,0,Math.PI*2);g.fill();
+  g.strokeStyle='#fff4ce85';
+  for(const r of [507,519,583,660]){
+    g.lineWidth=r===519?4:2;
+    g.beginPath();g.arc(1490,604,r,0,Math.PI*2);g.stroke();
+  }
+  g.fillStyle='#ffe3f138';
+  for(let i=0;i<66;i++){
+    const h=(45+hash(i)*115)*(1+.35*Math.sin(beatPos(t)*Math.PI+i*.4));
+    g.fillRect(i*30,H-h,18,h);
+  }
+  g.fillStyle='#ffffffb8';
+  for(let i=0;i<130;i++){
+    const x=hash(i+11)*W,y=hash(8*i+500)*H;
+    g.beginPath();g.arc(x,y,hash(i*3.2)*2.4+.6,0,Math.PI*2);g.fill();
+  }
+  sparkleFade=alpha;sparkles(t,22,31);
+  sparkle(166,383,36,'#ffe8a7',1);sparkle(938,223,50,'#ffbddc',.86);
+  sparkle(985,281,20,'#ffffff',1);sparkleFade=1;
+  // The portrait and the title occupy separate columns, even on a wide pose.
+  const w=810,h=img.height*w/img.width;
+  g.save();g.globalAlpha=alpha;
+  g.shadowColor='#37196355';g.shadowOffsetX=-10;g.shadowBlur=32;
+  g.drawImage(img,1092+140*(1-easeOut(t/.75)),36+Math.sin(t*2)*7,w,h);g.restore();
+  g.globalAlpha=alpha;g.textAlign='center';
+  g.font='700 30px '+FONT.cond;g.letterSpacing='9px';g.fillStyle='#ffe7f6';
+  g.fillText('E X T R E M E   H E A R T S',cx,200);g.letterSpacing='0px';
+  logo(cx,345,118,.15,t,alpha);
+  g.font='160px '+FONT.maru;
+  const size=Math.min(193,160*966/g.measureText(song.title).width);
+  stickerText(song.title,cx,560,size,POP_T,.6,t,{alpha});
+  const label='♪  '+song.ver;
+  g.font='800 38px '+FONT.jp;g.letterSpacing='4px';
+  const bw=g.measureText(label).width+90;
+  g.translate(cx,784);const a=easeBack((t-1.55)/.45);g.scale(a,a);
+  roundRect(-bw/2,-45,bw,90,45);g.fillStyle='#fff9f7';g.fill();
+  g.fillStyle='#382452';g.textBaseline='middle';g.fillText(label,0,0);
+  g.restore();
+}
+
 function titleCard(t){
   if(song.compactIntro){
     if(t>4.7) return;
@@ -2142,6 +2193,12 @@ function titleCard(t){
   if(song.file === 'Forever＆ever') end = Math.min(end, 4.4);
   if(t > end + .7) return;
   const out = clamp((t - end)/.7), a = 1 - out;
+  if(['casual','idol'].includes(MEMBERS[LEAD].sheet) && MEMBERS[LEAD].img){
+    // Tracks with no instrumental intro need the full lyric frame right away.
+    if(PREVIEW_IDLE) return liveCover(t,1);
+    if(cues[0].start<2.5 || t>=cues[0].start) return;
+    return liveCover(t,Math.min(a,clamp((cues[0].start-t)/.7)));
+  }
   g.save();
   g.fillStyle = `rgba(8,6,24,${.45*a})`; g.fillRect(0, 0, W, H);
   g.globalAlpha = a; g.translate(0, -out*60);
@@ -2226,10 +2283,11 @@ function render(t){
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   if(!CHARACTER_PV) titleCard(t);
   transition(t);
-  g.drawImage(C.vig, 0, 0);
+  const poster=PREVIEW_IDLE && !CHARACTER_PV;
+  if(!poster) g.drawImage(C.vig, 0, 0);
   g.save(); g.globalAlpha = .045; g.translate(-Math.floor(hash(Math.floor(t*FPS))*256), -Math.floor(hash(Math.floor(t*FPS) + .5)*256));
   g.fillStyle = C.noise; g.fillRect(0, 0, W + 256, H + 256); g.restore();
-  if(!CHARACTER_PV) hud(t, sh);
+  if(!CHARACTER_PV && !poster) hud(t, sh);
   const fade = PREVIEW_IDLE ? 0 : Math.max(1 - clamp(t/.8), clamp((t - (A.dur - 2.5))/2.4));
   if(fade > 0){ g.fillStyle = `rgba(0,0,0,${fade})`; g.fillRect(0, 0, W, H); }
 }
@@ -2318,7 +2376,11 @@ async function init(){
   if([...speed.options].some(option => option.value === requestedSpeed)) speed.value = requestedSpeed;
   updateModeLink();
   $('#modeLink').textContent=CHARACTER_PV ? '歌詞 PV' : '人物 PV';
-  if(CHARACTER_PV) document.title='人物動畫 PV · '+song.title;
+  $('#currentMode').textContent=CHARACTER_PV ? '人物 PV' : '歌詞 PV';
+  $('#currentMode').href='pv.html?'+pvQuery(songIndex,CHARACTER_PV);
+  if(CHARACTER_PV) $('#currentMode').before($('#modeLink'));
+  document.title=song.title+' · '+$('#currentMode').textContent+' · NewEffects';
+  cv.setAttribute('aria-label',document.title);
   msg('載入音訊與素材…');
   const images = new Map();
   function loadImg(src){
@@ -2341,17 +2403,18 @@ async function init(){
     if(!response.ok) throw new Error('找不到 ' + folder + '/' + name);
     return response[kind]();
   };
-  const [cover, srt, buf] = await Promise.all([
-    loadImg(ART.src), get('subtitles', song.subs, 'text'), get('audio', song.audio, 'arrayBuffer')
+  const castData = fetch('assets/ref/cast/cast.json').then(r => { if(!r.ok) throw new Error('人物切圖清單載入失敗'); return r.json(); }).catch(error=>{
+    if(RENDER) throw error;
+    console.warn(error.message); return {};
+  });
+  if(!RENDER) castData.then(cast=>PVControls.drawQueue({groups:songGroups,current:songIndex,cast,changeSong}));
+  const [cover, srt, buf, castJson] = await Promise.all([
+    loadImg(ART.src), get('subtitles', song.subs, 'text'), get('audio', song.audio, 'arrayBuffer'), castData
   ]);
   // 逐字填色時間軸（有的歌才有）：由 ASR 對到音訊後產生，見 tools/build-forever-fill.mjs
   const fillData = song.fill ? await fetch(song.fill).then(r => r.ok ? r.json() : null).catch(() => null) : null;
   await Promise.all([jpFont(40), zhFont(40), `300 40px ${FONT.mincho}`, `40px ${FONT.maru}`, `italic 800 40px ${FONT.logo}`, `600 40px ${FONT.cond}`]
     .map(f => document.fonts.load(f, 'あ漢字ABC')));
-  const castJson = await fetch('assets/ref/cast/cast.json').then(r => { if(!r.ok) throw new Error('人物切圖清單載入失敗'); return r.json(); }).catch(error=>{
-    if(RENDER) throw error;
-    console.warn(error.message); return {};
-  });
   if(song.art==='vwest') FACES.push(...(castJson.vwest||[]).map(m=>m.groupFace));
   await Promise.all(MEMBERS.map(async m => {
     m.meta=castJson[m.sheet]?.[m.idx];
@@ -2362,8 +2425,7 @@ async function init(){
     const entries=characterEntries(group,castJson);
     if(RENDER && entries.length!==group.count) throw new Error(`${group.title}切圖未齊全`);
     group.members=await Promise.all(entries.map(async meta=>({meta,img:await loadImg('assets/ref/cast/'+meta.file)})));
-    if(group.sheet==='stage') group.matte=await loadImg('assets/ref/stage9-matte.png');
-    if(!group.matte && (entries.length!==group.count || group.members.some(actor=>!actor.img))) group.fallbackArt=await loadImg(group.src);
+    if(entries.length!==group.count || group.members.some(actor=>!actor.img)) group.fallbackArt=await loadImg(group.src);
     group.backdrop=mk(W,H);const ctx=group.backdrop.getContext('2d'),gradient=ctx.createLinearGradient(0,0,W,H);
     gradient.addColorStop(0,group.colors[0]);gradient.addColorStop(1,group.colors[1]);ctx.fillStyle=gradient;ctx.fillRect(0,0,W,H);
     ctx.fillStyle=`rgba(${CHAR_TINT},.48)`;ctx.fillRect(0,0,W,H);
@@ -2631,26 +2693,32 @@ function preview(buf){
   const startPlayback = () => audio.play().catch(e=>{
     msg(e.name==='NotAllowedError' ? '瀏覽器已暫停自動播放，請按「▶ 播放」開始。' : '播放失敗：'+e.message);
   });
-  play.disabled = false; play.textContent = '▶ 播放';
+  play.disabled = false;
+  PVControls.setPlaying(false);
+  $('#duration').textContent = fmt(A.dur);
   play.onclick = () => {
     window.PV.hold=false;
     if(audio.currentTime>=A.dur) audio.currentTime=0;
     audio.paused ? startPlayback() : audio.pause();
   };
-  audio.onplay = () => { msg(''); play.textContent = '❚❚ 暫停'; };
-  audio.onpause = () => { play.textContent = '▶ 播放'; };
+  audio.onplay = () => { msg(''); PVControls.setPlaying(true); };
+  audio.onpause = () => { PVControls.setPlaying(false); };
   seek.oninput = () => { if(writingSeek) return; window.PV.hold=false; audio.currentTime = seek.value/1000*A.dur; };
-  const start = clamp(+(params.get('t') || 0),0,A.dur);
+  const groupIndex=CHARACTER_PV ? CHARACTER_GROUPS.findIndex(g=>g.sheet===params.get('cast')) : -1;
+  const groupStart=groupIndex>=0 ? groupIndex*CHARACTER_SHOT_LENGTH+1.4 : 0;
+  const start = clamp(+(params.get('t') ?? groupStart),0,A.dur);
+  // Set the initial offset once. Decoding can finish after the user has sought.
+  audio.currentTime=start;
   audio.addEventListener('loadedmetadata',()=>{
-    audio.currentTime=start;
     if(params.get('autoplay')==='1') startPlayback();
   },{once:true});
   addEventListener('keydown', e => { if(e.code === 'Space' && e.target === document.body){ e.preventDefault(); play.click(); } });
   let idle = 0; addEventListener('pointermove', () => { idle = performance.now(); $('#ui').classList.remove('idle'); });
   // 畫面出錯時不要讓迴圈整個停掉、只留下一張靜止的背景；把原因顯示在畫面上，才看得出是哪一首、哪裡壞。
   let renderError = '';
+  let lastRendered = -1;
   const loop = () => {
-    const t = Math.min(audio.readyState ? audio.currentTime : start,A.dur);
+    const t = Math.min(audio.currentTime,A.dur);
     // 走到結尾：單曲循環直接回到開頭，不等音訊的 ended（A.dur 和音訊長度可能差幾毫秒，
     // 這裡先停下來的話就永遠等不到 ended）。自動下一首則直接換頁，沒開才照舊停在結尾。
     if(audio.currentTime>=A.dur && !audio.paused){
@@ -2658,16 +2726,22 @@ function preview(buf){
       else if(autoNextControl?.auto) changeSong(nextSongIndex(), true);
       else audio.pause();
     }
-    if(!window.PV.hold){
+    if(!window.PV.hold && (lastRendered!==t || !audio.paused)){
+      lastRendered=t;
       // 停在 0 秒時角色還在入場動畫裡（透明），片頭也還沒淡入；預覽先畫 2.2 秒那格當海報。
-      PREVIEW_IDLE = audio.paused && audio.currentTime < .05;
+      PREVIEW_IDLE = audio.paused && t < .05;
       try{ render(PREVIEW_IDLE ? Math.min(2.2, A.dur - 1/FPS) : Math.min(t, A.dur - 1/FPS)); }
       catch(e){
         if(renderError !== e.message){ renderError = e.message; msg('畫面錯誤：' + e.message); console.error(e); }
       }
     }
     if(!seekDragging){ writingSeek = true; seek.value = Math.round(t/A.dur*1000); writingSeek = false; }
-    time.textContent = `${fmt(t)} / ${fmt(A.dur)}`;
+    const elapsed=fmt(t);
+    if(time.textContent!==elapsed || !seek.hasAttribute('aria-valuetext')){
+      time.textContent=elapsed;
+      seek.setAttribute('aria-valuetext',elapsed+' / '+fmt(A.dur));
+    }
+    PVControls.trackFill(seek);
     $('#ui').classList.toggle('idle', !audio.paused && !$('#ui').contains(document.activeElement) && performance.now() - idle > 2500);
     requestAnimationFrame(loop);
   };

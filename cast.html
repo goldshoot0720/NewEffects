@@ -1,63 +1,416 @@
 <!doctype html>
 <html lang="zh-Hant">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>人物切圖一覽</title>
-<style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#101522;color:#edf3ff;font-family:"PingFang TC",system-ui,sans-serif}
-header{padding:24px 5vw;display:flex;flex-wrap:wrap;gap:18px;align-items:center;border-bottom:1px solid #2d3c55}
-h1{font-size:22px;margin:0}a{color:#a5d7ff;text-decoration:none}main{max-width:1500px;margin:auto;padding:24px}
-section{margin-bottom:40px}h2{font-size:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
-figure{margin:0;padding:12px;border:1px solid #35435c;border-radius:12px;background:linear-gradient(135deg,#273548,#1a2536)}
-img{width:100%;height:310px;object-fit:contain;display:block}figcaption{display:flex;justify-content:space-between;gap:8px;margin-top:12px;font-size:13px;color:#bbc9dc}
-#status{color:#b5cbdf;font-size:14px}@media(max-width:500px){main{padding:16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}img{height:250px}figure{padding:8px}}
-[hidden]{display:none!important}.retry{display:block;margin:1em auto;padding:.6em 1em}
-</style>
-</head>
-<body>
-<header><h1>人物切圖一覽</h1><a href="pv.html?mode=characters">播放人物 PV →</a><a href="pv.html">歌詞 PV</a><a href="characters.html">角色圖鑑</a><a href="v2.html">歌詞播放器</a><span id="status" role="status">載入切圖…</span></header>
-<main id="gallery"></main>
-<script>
-const groups=[['casual','制服與便服',12],['rooftop','屋頂制服',6],['idol','RISE 演出服',5],['stage','黃昏舞台服',9],['anaru','生徒会六人',6],['lucky','招財喵布布八人',8],['kaguya','超かぐや姫！三人',3],['aiura','あいうら三人',3],['growup','ひまわりサーカス十人',10],['vwest','V西2025 · 選手與監督',17],['forever','メモリーズオフ 双想 六人',6],['tsuki','月に向かって撃て 十一人',11],['kaze','風の中 七人（含封面少女）',7],['osewa','才女のお世話 八人',8],['fx','FX戦士くるみちゃん 四人',4],['rolling','ローリング☆ガールズ 四人',4],['matryoshka','マトリョーシカ 九人',9],['kaiji','逆境無頼カイジ 八人',8],['inside','INSIDE IDENTITY 四人',4],['major','メジャー 六人與鳴海星來',7],['since','SINce Memories 五人',5],['ace','逆転裁判 五人',5],['unmei','ミリオンラジオ 三人',3]];
-// 舊九人合圖不再展示，自動補入素材時也略過。
-const excludedGroups=new Set(['mirai']);
-(async()=>{
-  const response=await fetch('assets/ref/cast/cast.json');if(!response.ok)throw new Error('找不到人物清單');
-  const cast=await response.json();let loaded=0,failed=0;
-  // 之後新增的切圖只要寫進 cast.json，就算沒補到上面的順序表也會自動排在最後，不會整組消失
-  const listed=new Set(groups.map(([key])=>key));
-  for(const [key,list] of Object.entries(cast)) if(!listed.has(key)&&!excludedGroups.has(key)) groups.push([key,key,list.length]);
-  const total=groups.reduce((sum,[key])=>sum+(cast[key]?.length||0),0);
-  const incomplete=groups.filter(([key,,expected])=>cast[key]?.length!==expected).map(([,title])=>title);
-  function updateStatus(){
-    const notes=[`${loaded} / ${total} 張透明 PNG 已載入`];
-    if(failed) notes.push(`${failed} 張讀取失敗，可重新載入`);
-    if(incomplete.length) notes.push('切圖未齊全：'+incomplete.join('、'));
-    document.getElementById('status').textContent=notes.join(' · ');
-  }
-  for(const [key,title] of groups){
-    const list=cast[key]||[];
-    const section=document.createElement('section'),heading=document.createElement('h2'),grid=document.createElement('div');
-    heading.textContent=`${title} · ${list.length} 張`;grid.className='grid';section.append(heading,grid);document.getElementById('gallery').append(section);
-    for(const [i,item] of list.entries()){
-      const figure=document.createElement('figure'),image=document.createElement('img'),caption=document.createElement('figcaption'),name=document.createElement('span'),link=document.createElement('a');
-      const retry=document.createElement('button');
-      retry.type='button';retry.className='retry';retry.hidden=true;retry.textContent='重新載入圖片';
-      image.alt=item.name || `${title}人物 ${i+1}`;
-      retry.setAttribute('aria-label','重新載入'+image.alt);
-      name.textContent=`${item.name || String(i+1).padStart(2,'0')} · ${item.w}×${item.h}`;
-      link.href='assets/ref/cast/'+item.file;link.download=item.file;link.textContent='下載';link.hidden=true;
-      image.onload=()=>{loaded++;image.hidden=link.hidden=false;updateStatus();};
-      image.onerror=()=>{failed++;image.hidden=true;retry.hidden=false;updateStatus();};
-      retry.onclick=()=>{
-        retry.hidden=true;failed--;updateStatus();
-        const url=new URL(link.href);url.searchParams.set('retry',Date.now());image.src=url.href;
-      };
-      caption.append(name,link);figure.append(image,retry,caption);grid.append(figure);
-      image.src=link.href;
-    }
-  }
-  updateStatus();
-})().catch(e=>{document.getElementById('status').textContent='錯誤：'+e.message;});
-</script>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath stroke='%23be9aff' stroke-width='5' stroke-linecap='round' d='M4 15v7m8-14v21m8-25v19M28 12v19m8-17v9'/%3E%3C/svg%3E"
+    />
+    <meta name="description" content="依角色與組別尋找透明 PNG，直接跳到對應的音樂演出。" />
+    <title>人物切圖一覽 · NewEffects</title>
+    <link rel="stylesheet" href="pv.css" />
+    <style>
+      .library {
+        margin-block: clamp(26px, 3vw, 52px);
+      }
+      .toolbar,
+      .group-title,
+      figcaption,
+      .group-title a,
+      .filters {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .toolbar,
+      .group-title,
+      figcaption {
+        justify-content: space-between;
+      }
+      .toolbar {
+        border-bottom: 1px solid var(--edge);
+        padding-bottom: 24px;
+        flex-wrap: wrap;
+      }
+      h1,
+      h2 {
+        margin: 0;
+        letter-spacing: 0.02em;
+      }
+      h1 {
+        font-size: clamp(24px, 2vw, 32px);
+      }
+      h2 {
+        font-size: 18px;
+      }
+      #status,
+      small {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      #status {
+        display: block;
+        margin-top: 4px;
+      }
+      .filters {
+        margin-left: auto;
+        gap: 12px;
+      }
+      .filters select,
+      .filters .search {
+        border: 1px solid var(--field-border);
+        background: var(--panel);
+        padding: 0 14px;
+        border-radius: 10px;
+        font-size: 14px;
+        height: 44px;
+        margin: 0;
+      }
+      .filters select {
+        max-width: 260px;
+      }
+      .filters .search {
+        width: 260px;
+      }
+      .group-title {
+        margin: 28px 0 16px;
+      }
+      .group-title a {
+        color: var(--accent);
+        font-size: 14px;
+        font-weight: 600;
+        gap: 8px;
+        min-height: 42px;
+        flex: none;
+      }
+      .group-title a:hover {
+        color: var(--text);
+      }
+      .group-title svg {
+        width: 17px;
+        height: 17px;
+      }
+      .grid {
+        display: grid;
+        gap: clamp(10px, 1.2vw, 20px);
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+      figure {
+        background: var(--panel);
+        border-radius: 14px;
+        overflow: hidden;
+        margin: 0;
+        box-shadow: 0 0 0 1px var(--edge);
+      }
+      .art {
+        height: clamp(235px, 24vw, 450px);
+        padding: 15px 8px 10px;
+        background: radial-gradient(ellipse at 50% 55%, var(--art-glow), transparent 75%), var(--art);
+        display: grid;
+        place-items: center;
+      }
+      .art img {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        object-fit: contain;
+        display: block;
+      }
+      .art {
+        grid-template-rows: minmax(0, 1fr);
+      }
+      figcaption {
+        align-items: flex-start;
+        padding: 14px 12px 14px 16px;
+        gap: 4px;
+      }
+      figcaption strong {
+        font-size: 14px;
+        display: block;
+        overflow-wrap: anywhere;
+      }
+      figcaption small {
+        display: block;
+        font-size: 12px;
+        margin-top: 3px;
+      }
+      figcaption a {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 42px;
+        background: var(--download);
+        border-radius: 10px;
+        color: var(--accent);
+        flex: none;
+      }
+      figcaption svg {
+        width: 19px;
+      }
+      figcaption a:hover {
+        background: var(--download-hover);
+        color: var(--text);
+      }
+      .retry {
+        width: auto;
+        background: var(--panel);
+        padding: 8px;
+      }
+      @media (max-width: 1190px) {
+        .grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        .art {
+          height: 33vw;
+        }
+      }
+      @media (max-width: 830px) {
+        .grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .art {
+          height: 44vw;
+        }
+        .filters {
+          margin-left: 0;
+        }
+      }
+      @media (max-width: 620px) {
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .art {
+          height: 64vw;
+        }
+        .filters {
+          display: grid;
+          min-width: 0;
+          width: 100%;
+          grid-template-columns: 40% minmax(0, 1fr);
+          gap: 8px;
+        }
+        .filters select,
+        .filters .search {
+          min-width: 0;
+          width: 100%;
+          font-size: 16px;
+          padding: 0 8px;
+        }
+        .filters input {
+          min-width: 0;
+        }
+        figcaption {
+          padding: 11px 7px 11px 10px;
+        }
+        figcaption strong {
+          font-size: 13px;
+        }
+        figcaption small {
+          font-size: 11px;
+        }
+        .group-title {
+          margin: 16px 0 10px;
+        }
+        .group-title a {
+          font-size: 13px;
+          gap: 4px;
+        }
+        h2 {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="frame bar">
+        <a class="brand" href="pv.html" aria-label="NewEffects 音樂 PV">
+          <svg viewBox="0 0 40 36" aria-hidden="true">
+            <path stroke="#be9aff" d="M4 15v7m8-14v21m8-25v19" />
+            <path stroke="#ff91be" d="M28 12v19m8-17v9" />
+          </svg>
+          NewEffects
+        </a>
+        <nav class="sections" aria-label="影片模式">
+          <a id="currentMode" href="pv.html">歌詞 PV</a>
+          <a id="modeLink" href="pv.html?mode=characters">人物 PV</a>
+        </nav>
+        <nav id="more" aria-label="更多頁面">
+          <a href="theater.html">鋒兄音樂劇場</a>
+          <a href="theater.html#exam">鋒兄劇場</a>
+          <a href="characters.html">角色圖鑑</a>
+          <a href="cast.html" aria-current="page">人物切圖</a>
+          <a href="v2.html"
+            >歌詞播放器 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </nav>
+        <button type="button" id="menu" aria-label="更多頁面" aria-controls="more" aria-expanded="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+        </button>
+      </div>
+    </header>
+    <main class="frame library">
+      <div class="toolbar">
+        <div>
+          <h1>人物切圖一覽</h1>
+          <span id="status" role="status">載入切圖…</span>
+        </div>
+        <div class="filters">
+          <select id="collection" aria-label="選擇切圖組別">
+            <option value="">全部組別</option>
+          </select>
+          <label class="search"
+            ><svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6" />
+            </svg>
+            <input id="find" type="search" placeholder="搜尋角色或組別" aria-label="搜尋角色或組別"
+          /></label>
+        </div>
+      </div>
+      <div id="gallery"></div>
+      <p id="empty" hidden>找不到符合的角色</p>
+    </main>
+    <template id="card">
+      <figure>
+        <div class="art"><button type="button" class="retry" hidden>重新載入圖片</button></div>
+        <figcaption>
+          <div><strong></strong><small></small></div>
+          <a hidden
+            ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+          ></a>
+        </figcaption>
+      </figure>
+    </template>
+    <script src="pv-ui.js"></script>
+    <script>
+      const groups = [
+        ['casual', '制服與便服', 12],
+        ['rooftop', '屋頂制服', 6],
+        ['idol', 'RISE 演出服', 5],
+        ['stage', '黃昏舞台服', 9],
+        ['anaru', '生徒会六人', 6],
+        ['lucky', '招財喵布布八人', 8],
+        ['kaguya', '超かぐや姫！三人', 3],
+        ['aiura', 'あいうら三人', 3],
+        ['growup', 'ひまわりサーカス十人', 10],
+        ['vwest', 'V西2025 · 選手與監督', 17],
+        ['forever', 'メモリーズオフ 双想 六人', 6],
+        ['tsuki', '月に向かって撃て 十一人', 11],
+        ['kaze', '風の中 七人（含封面少女）', 7],
+        ['osewa', '才女のお世話 八人', 8],
+        ['fx', 'FX戦士くるみちゃん 四人', 4],
+        ['rolling', 'ローリング☆ガールズ 四人', 4],
+        ['matryoshka', 'マトリョーシカ 九人', 9],
+        ['kaiji', '逆境無頼カイジ 八人', 8],
+        ['inside', 'INSIDE IDENTITY 四人', 4],
+        ['major', 'メジャー 六人與鳴海星來', 7],
+        ['since', 'SINce Memories 五人', 5],
+        ['ace', '逆転裁判 五人', 5],
+        ['unmei', 'ミリオンラジオ 三人', 3],
+      ];
+
+      const $ = (id) => document.getElementById(id);
+      const normalize = (q) => q.normalize('NFKC').toLowerCase().replace(/\s/g, '');
+      (async () => {
+        const response = await fetch('assets/ref/cast/cast.json');
+        if (!response.ok) throw new Error('找不到人物清單');
+        const cast = await response.json();
+        const listed = new Set(groups.map(([key]) => key));
+        for (const [key, list] of Object.entries(cast)) {
+          if (!listed.has(key) && key !== 'mirai') groups.push([key, key, list.length]);
+        }
+        const incomplete = groups
+          .filter(([key, , expected]) => cast[key]?.length !== expected)
+          .map(([, title]) => title);
+        const collection = $('collection'),
+          find = $('find');
+        const sections = [],
+          failed = new Set();
+        let total = 0,
+          visible = 0;
+        function status() {
+          const info = [visible === total ? total + ' 張透明 PNG' : visible + ' / ' + total + ' 張透明 PNG'];
+          if (failed.size) info.push(failed.size + ' 張讀取失敗，可重新載入');
+          if (incomplete.length) info.push('切圖未齊全 ' + incomplete.join('、'));
+          $('status').textContent = info.join(' · ');
+        }
+        for (const [key, title] of groups) {
+          collection.add(new Option(title, key));
+          const list = cast[key] || [];
+          const section = document.createElement('section');
+          section.innerHTML =
+            '<div class="group-title"><h2></h2><a><svg aria-hidden="true" class="solid" viewBox="0 0 24 24"><path d="M6 4.5a1.4 1.4 0 0 1 2.1-1.2l12 7.5a1.4 1.4 0 0 1 0 2.4l-12 7.5A1.4 1.4 0 0 1 6 19.5z"/></svg>播放人物 PV</a></div><div class="grid"></div>';
+          const grid = section.querySelector('.grid'),
+            pv = section.querySelector('a');
+          pv.href = 'pv.html?mode=characters&cast=' + encodeURIComponent(key);
+          pv.setAttribute('aria-label', '播放' + title + '人物 PV');
+          const cards = [];
+          $('gallery').append(section);
+          for (const [i, item] of list.entries()) {
+            total++;
+            const figure = $('card').content.firstElementChild.cloneNode(true);
+            const image = document.createElement('img'),
+              link = figure.querySelector('a'),
+              retry = figure.querySelector('button');
+            const name = item.name || title + ' ' + String(i + 1).padStart(2, '0');
+            image.alt = name;
+            image.loading = total <= 6 ? 'eager' : 'lazy';
+            image.decoding = 'async';
+            figure.querySelector('.art').prepend(image);
+            image.width = item.w;
+            image.height = item.h;
+            retry.setAttribute('aria-label', '重新載入' + name);
+            figure.querySelector('strong').textContent = name;
+            figure.querySelector('small').textContent = item.w + ' × ' + item.h;
+            link.href = 'assets/ref/cast/' + item.file;
+            link.download = item.file;
+            link.setAttribute('aria-label', (link.title = '下載 ' + name + ' PNG'));
+            image.onload = () => {
+              image.hidden = link.hidden = false;
+            };
+            image.onerror = () => {
+              failed.add(item.file);
+              image.hidden = link.hidden = true;
+              retry.hidden = false;
+              status();
+            };
+            retry.onclick = () => {
+              retry.hidden = true;
+              failed.delete(item.file);
+              status();
+              image.hidden = false;
+              image.loading = 'eager';
+              image.src = link.href + '?retry=' + Date.now();
+            };
+            image.src = link.href;
+            grid.append(figure);
+            cards.push({ figure, query: normalize(title + key + name + item.file) });
+          }
+          sections.push({ section, key, title, cards });
+        }
+        function filter() {
+          visible = 0;
+          const text = normalize(find.value);
+          for (const { section, key, title, cards } of sections) {
+            let count = 0;
+            for (const { figure, query } of cards) {
+              figure.hidden = !!(collection.value && collection.value !== key) || !query.includes(text);
+              if (!figure.hidden) count++;
+            }
+            section.hidden = !count;
+            section.querySelector('h2').textContent = title + ' · ' + count + ' 張';
+            visible += count;
+          }
+          status();
+          $('empty').hidden = !!visible;
+        }
+        collection.onchange = find.oninput = filter;
+        filter();
+      })().catch((e) => {
+        $('status').textContent = '錯誤：' + e.message;
+      });
+    </script>
+  </body>
+</html>
