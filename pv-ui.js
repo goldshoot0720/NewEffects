@@ -68,9 +68,23 @@
     play.setAttribute('aria-label', (play.title = on ? '暫停' : '播放'));
   };
   const filter = $('filter'),
+    category = $('queueCategory'),
     list = $('tracks');
   function drawQueue({ groups, current, cast, changeSong }) {
     const normal = (s) => s.normalize('NFKC').toLowerCase().replace(/\s/g, '');
+    const kinds = { anime: '動畫', game: '遊戲', radio: '廣播', song: '獨立歌曲' };
+    for (const [kind, label] of Object.entries(kinds)) {
+      const section = document.createElement('optgroup');
+      section.label = label;
+      const matches = groups.filter((g) => g.kind === kind);
+      if (!matches.length) continue;
+      section.append(new Option('全部' + label, kind));
+      for (const group of matches) section.append(new Option(SongOrder.categoryLabel(group), group.id));
+      category.append(section);
+    }
+    const previous = new URLSearchParams(location.search).get('list');
+    if (previous) category.value = previous;
+    if (category.selectedIndex < 0) category.value = '';
     const items = [];
     let currentRow;
     for (const group of groups)
@@ -98,25 +112,32 @@
           node.setAttribute('aria-current', 'true');
           currentRow = node;
           node.onclick = () => $('play').click();
-        } else node.onclick = () => changeSong(s.index);
+        } else node.onclick = () => changeSong(s.index, undefined, category.value);
         list.append(node);
         const names = s.cast.map(([sheet, index, name]) => (cast[sheet]?.[index]?.name || '') + name);
         items.push({
           node,
+          group,
           match: normal([track, node.title, s.ver, group.label, s.tv, s.series, ...names].join(' ')),
         });
       }
     function update() {
       const q = normal(filter.value);
+      const selected = category.value;
       let n = 0;
-      for (const { node, match } of items) {
-        node.hidden = !match.includes(q);
+      for (const { node, group, match } of items) {
+        const included = !selected || selected === group.id || selected === group.kind;
+        node.hidden = !included || !match.includes(q);
         if (!node.hidden) n++;
       }
       $('count').textContent = n + ' 首';
       $('empty').hidden = !!n;
-      list.scrollTop = q ? 0 : Math.max(0, currentRow.offsetTop - list.offsetTop - list.clientHeight / 3);
+      list.scrollTop =
+        q || currentRow.hidden
+          ? 0
+          : Math.max(0, currentRow.offsetTop - list.offsetTop - list.clientHeight / 3);
     }
+    category.onchange = update;
     filter.oninput = update;
     update();
   }

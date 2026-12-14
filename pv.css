@@ -146,6 +146,7 @@ svg {
 .volume,
 .transport,
 .view,
+.queue-category,
 .search,
 .queue-title,
 .track {
@@ -487,6 +488,7 @@ input[type='range']:hover {
   font-size: 13px;
   color: var(--muted);
 }
+.queue-category,
 .search {
   height: 40px;
   border-radius: 10px;
@@ -499,6 +501,34 @@ input[type='range']:hover {
   margin: 0 17px 14px;
   font-size: 14px;
 }
+.queue-category {
+  position: relative;
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--accent);
+}
+.queue-category select {
+  width: 100%;
+  height: 100%;
+  padding: 0 38px;
+  appearance: none;
+  border-radius: inherit;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+.queue-category select:hover {
+  background: var(--hover);
+}
+.queue-category svg {
+  position: absolute;
+  left: 12px;
+  pointer-events: none;
+}
+.queue-category svg:last-child {
+  left: auto;
+  right: 12px;
+}
+.queue-category svg,
 .search svg {
   width: 17px;
   height: 17px;
@@ -853,12 +883,14 @@ input[type='range']:hover {
   .queue-title {
     margin: 0 16px 12px;
   }
+  .queue-category,
   .search {
-    margin: 0 14px 12px;
+    margin-inline: 14px;
     height: 44px;
-  }
-  .search input {
     font-size: 16px;
+  }
+  .search {
+    margin-bottom: 12px;
   }
   .track {
     padding: 8px;

@@ -2314,11 +2314,12 @@ function updateModeLink(){
   $('#modeLink').href = `pv.html?${pvQuery(songIndex, !CHARACTER_PV)}`;
 }
 let navigating = false;
-function changeSong(index, autoplay){
+function changeSong(index, autoplay, queueCategory){
   // 自動下一首和主迴圈可能同時判定播完，只排一次換頁
   if(navigating) return;
   navigating = true;
   const query = pvQuery((index+SONGS.length)%SONGS.length, CHARACTER_PV);
+  if(queueCategory) query.set('list',queueCategory);
   if(autoplay ?? (previewAudio && !previewAudio.paused)) query.set('autoplay','1');
   location.search = query.toString();
 }
