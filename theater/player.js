@@ -215,6 +215,7 @@
     lastLine = lastFrame = -1
     key = id
     film = theaterFilms[key]
+    frame.width = film.width ?? 1920
     scene = film.fps === 24 ? createStoryScene : createMusicScene
     images = loading = render = null
     frame.setAttribute('aria-label', film.description)

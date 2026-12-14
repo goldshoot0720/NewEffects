@@ -1,8 +1,9 @@
 // Programmatic music video stage. All geometry is in 720-unit stage space.
 function createMusicScene(canvas, film, cues, art = null) {
   const G = film === 'g',
+    P = film === 'p',
     c = canvas.getContext('2d', { alpha: false }),
-    W = 1280,
+    W = P ? 960 : 1280,
     H = 720,
     { sin, cos, PI, abs, floor, sqrt, min, max, pow } = Math,
     TAU = 2 * PI,
@@ -155,32 +156,44 @@ function createMusicScene(canvas, film, cues, art = null) {
     seg = 0,
     age = 0,
     pulse = 0,
-    speed = G ? 130 : 174
+    speed = G ? 130 : P ? 140 : 174
   const cuts = G
     ? [
         0, 4.39, 9.75, 12.9, 14.4, 17.14, 18.95, 21.63, 25.13, 28.5, 31.59, 33.08, 37.01, 40.3, 44.2, 48.04, 51.04,
         54.9, 58.6, 61.7, 64.35, 68.03, 72.03, 75.44, 79.08, 82.81, 86.41, 90.36, 94.37, 98.07, 101.69, 105.51,
         110.55, 114.03, 118.15, 121.53, 125.45, 128.84, 132.61, 136.46, 140.22, 143.24, 145.21, 149.514,
       ]
-    : [
-        0, 3.25, 5.96, 8.73, 11.44, 14.32, 17.12, 19.97, 22.78, 25.58, 28.33, 31.22, 34.94, 38.32, 40.32, 42.91,
-        45.63, 51.1, 56.49, 59.66, 62.64, 65.74, 68.4, 71.08, 73.87, 76.67, 79.4, 82.14, 85.06, 88.77, 92.1, 94.02,
-        96.78, 99.32, 104.8, 110.56, 113.69, 116.45, 119.22, 122.05, 125.41, 128.87, 132.35, 136.2, 141.205,
-      ]
+    : P
+      ? [
+          0, 1.32, 2.16, 4.58, 7.3, 8.9, 10.74, 12.13, 14.06, 15.64, 17.7, 19.43, 21.13, 22.6, 24.6, 26, 28.03,
+          29.77, 31.5, 32.7, 34.8, 36.83, 39.19, 41.7, 43.5, 45.17, 46.53, 47.23, 48.2, 50.07, 52.47, 53.7, 57.23,
+          58.63, 60.57, 63.07, 65.87, 67.95, 70.7,
+        ]
+      : [
+          0, 3.25, 5.96, 8.73, 11.44, 14.32, 17.12, 19.97, 22.78, 25.58, 28.33, 31.22, 34.94, 38.32, 40.32, 42.91,
+          45.63, 51.1, 56.49, 59.66, 62.64, 65.74, 68.4, 71.08, 73.87, 76.67, 79.4, 82.14, 85.06, 88.77, 92.1,
+          94.02, 96.78, 99.32, 104.8, 110.56, 113.69, 116.45, 119.22, 122.05, 125.41, 128.87, 132.35, 136.2,
+          141.205,
+        ]
   const shots = G
     ? [
         32, 33, 34, 35, 35, 0, 1, 2, 3, 7, 0, 4, 5, 6, 7, 8, 5, 9, 3, 0, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
         21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 30, 31,
       ]
-    : [
-        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 25, 26, 27,
-        28, 29, 30, 31, 32, 33, 34, 35, 36, 18, 19, 37, 38, 32, 39,
-      ]
+    : P
+      ? [
+          0, 1, 2, 3, 1, 4, 5, 6, 7, 8, 9, 10, 1, 11, 11, 12, 13, 13, 14, 15, 16, 17, 18, 19, 20, 21, 21, 22, 23,
+          23, 24, 25, 26, 27, 28, 29, 30, 31,
+        ]
+      : [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 25, 26, 27,
+          28, 29, 30, 31, 32, 33, 34, 35, 36, 18, 19, 37, 38, 32, 39,
+        ]
   function timing(seconds) {
     t = seconds
     F = floor(t * 30 + 0.0001)
     frame = t * 30
-    beat = ((t - 0.41) * TAU * speed) / 60
+    beat = ((t - (P ? 0.26 : 0.41)) * TAU * speed) / 60
     pulse = pow(0.5 + 0.5 * cos(beat), 4)
     active = cues.find((a) => F >= a[0] && F < a[1])
     seg = max(
@@ -234,7 +247,7 @@ function createMusicScene(canvas, film, cues, art = null) {
     }
     end()
   }
-  function letters(str, x, y, sz, col = iv, strokeCol = ink, lw = 5, serif = false) {
+  function letters(str, x, y, sz, col = iv, strokeCol = ink, lw = 5, serif = P) {
     c.font = '900 ' + sz + 'px ' + (serif ? '"Noto Serif TC","Songti SC","STSong","SimSun",serif' : fontFam)
     c.textAlign = 'center'
     c.textBaseline = 'middle'
@@ -249,9 +262,9 @@ function createMusicScene(canvas, film, cues, art = null) {
   function lyrics() {
     if (!active) return
     const [a, b, txt, mark] = active,
-      sz = txt.length > 17 ? 50 : txt.length > 14 ? 55 : 59,
+      sz = P ? 57 : txt.length > 17 ? 50 : txt.length > 14 ? 55 : 59,
       lh = sz * 1.064,
-      y = 635,
+      y = P ? 643 : 635,
       widths = Array.from(txt, (k) => (/[ICU0-9]/.test(k) ? 0.67 * lh : lh)),
       off = cx - widths.reduce((a, b) => a + b, 0) / 2
     let hits = mark || Array.from(txt, (_, i) => a + (((b - a) * i) / txt.length) * 0.94)
@@ -265,6 +278,48 @@ function createMusicScene(canvas, film, cues, art = null) {
       letters(txt[i], 0, 0, sz, d < 0 ? '#fffef2' : grad(0, -24, 0, 30, '#fff2a0', '#ffd247', '#ffad33'), ink, 4)
       end()
     }
+  }
+  function dataBox() {
+    const groups = [
+      [1044, '一起猜硬幣', '還剩 14 億人'],
+      [1124, '連猜中 6 次', '還剩 2187 萬人'],
+      [1137, '連猜中 12 次', '還剩 34 萬人'],
+      [1149, '連猜中 18 次', '還剩 5341 人'],
+      [1162, '連猜中 24 次', '還剩 83 人'],
+      [1176, '連猜中 30 次', '還剩 1 個人'],
+    ]
+    let [at, s1, s2] = groups.findLast((e) => e[0] <= F)
+    start(147, 117, 1 + 0.04 * cos((F - at) / 2) * Math.exp(-(F - at) / 5))
+    rect(-121, -54, 242, 108, 10, '#111129e0', '#e8bc69', 2)
+    letters(s1, 0, -21, 26, iv, ink, 1)
+    letters(s2, 0, 18, 30, lemon, ink, 1)
+    end()
+  }
+  function opening() {
+    if (t >= 2.16) return
+    start(176, 125 - 12 * smo(t / 0.44), 0.98)
+    c.globalAlpha = 1 - smo((t - 1.83) / 0.32)
+    rect(-147, -49, 294, 98, 12, '#150f26ed', '#f2c775', 2.5)
+    rect(-140, -42, 280, 84, 8, null, '#f2c77577', 1.6)
+    letters('愛拼不會贏', 0, -2, 47, lemon, ink, 3, true)
+    end()
+  }
+  function sign() {
+    rect(W - 199, 22, 177, 48, 8, '#100e24ca', '#f5cf86c0', 1.4)
+    twinkle(W - 177, 46, 0.86, lemon)
+    type('矽谷老實人', W - 99, 45, 25, '#fff7e3', 'center', 800, 190)
+  }
+  function credits() {
+    start(26, 391 + 30 * (1 - smo((t - 68) / 0.32)))
+    c.globalAlpha *= smo((t - 67.96) / 0.25)
+    rect(0, 0, 342, 280, 12, '#0c1022eb', '#e6bf82', 2)
+    rect(9, 9, 324, 262, 8, null, '#c1956188', 1)
+    letters('《愛拼不會贏》', 171, 46, 36, lemon, ink, 2)
+    line([30, 81, 312, 81], '#e6bf82', 1.4)
+    ;['原作詞　矽谷老實人', '原作曲　Suno 6', '原生圖　GPT-6 Astra', '原剪輯　Claude Opus 5.5'].forEach((a, i) =>
+      type(a, 26, 111 + i * 40, 22, iv, 'left', 600, 289),
+    )
+    end()
   }
   function frametitle() {
     let init = t < 3.25
@@ -284,10 +339,15 @@ function createMusicScene(canvas, film, cues, art = null) {
     end()
   }
   function layers(cc) {
-    if (G) billing()
+    if (P) {
+      opening()
+      if (F >= 1044 && F < 1250) dataBox()
+      if (t > 67.95) credits()
+      sign()
+    } else if (G) billing()
     else if (t < 3.25 || t > 136.2) frametitle()
     if (cc) lyrics()
-    let opacity = G ? sat((t - 148.46) / 1.05) : sat((t - 140.39) / 0.815)
+    let opacity = G ? sat((t - 148.46) / 1.05) : P ? sat((t - 70.25) / 0.45) : sat((t - 140.39) / 0.815)
     if (opacity > 0) {
       start()
       c.globalAlpha = opacity
@@ -967,7 +1027,7 @@ function createMusicScene(canvas, film, cues, art = null) {
         ex = 85 * d
         ey = 140
       }
-      if (pose === 'spread') {
+      if (pose === 'spread' || pose === 'strings') {
         X = 163 * d
         Y = 72 + 43 * j * d
         ex = 107 * d
@@ -997,9 +1057,19 @@ function createMusicScene(canvas, film, cues, art = null) {
         ex = 95 * d
         ey = d < 0 ? 141 : 165
       }
+      if (pose === 'strings') {
+        for (let [px, py] of [
+          [X, Y],
+          [ex, ey],
+          [d * 55, 85],
+        ]) {
+          line([px, py, px * 0.77, -770], '#fff4baac', 1.9)
+        }
+      }
       bodyline([d * 57, 98, ex, ey, X, Y], 35, tu ? skin : cloth)
       if (tu) bodyline([d * 55, 93, d * 55 * 0.3 + ex * 0.7, 96 * 0.3 + ey * 0.7], 40, cloth)
       else if (!w) line([d * 59, 91, ex - 3 * d, ey - 6], '#ffffff31', 5)
+      if (pose === 'strings') dot(ex, ey, 8, gold, ink, 2)
       if (pose === 'drum' || (pose === 'write' && d === -1))
         bodyline(
           [X, Y, X + d * (pose === 'write' ? 14 : 67), Y - (pose === 'write' ? 70 : 75 - 60 * j * d)],
@@ -1012,13 +1082,13 @@ function createMusicScene(canvas, film, cues, art = null) {
     for (let [X, Y] of hands) {
       ell(X, Y, 21, 20, cat ? cream : pp || m ? '#ffdcc6' : skin, ink, 4)
       if (cat) paw(X, Y, 0.85)
-      else if (['cheer', 'wave', 'spread', 'dance'].includes(pose)) {
+      else if (['cheer', 'wave', 'spread', 'strings', 'dance'].includes(pose)) {
         let d = Math.sign(X)
         line([X - 12 * d, Y, X - 22 * d, Y - 10], ink, 13)
         line([X - 10 * d, Y, X - 22 * d, Y - 10], pp || m ? '#ffdcc6' : skin, 7)
       }
     }
-    let sing = !!active,
+    let sing = !!active && (!P || pp),
       happy = ['dance', 'cheer', 'wish', 'clap'].includes(pose)
     start(
       3 * h,
@@ -1037,6 +1107,7 @@ function createMusicScene(canvas, film, cues, art = null) {
     end()
     end()
   }
+
   function stars(n = 64) {
     for (let i = 0; i < n; i++) {
       let x = rand(i * 2.15 + 61) * W,
@@ -1051,6 +1122,92 @@ function createMusicScene(canvas, film, cues, art = null) {
     for (let j = 0; j < 8; j++) line([0, y + j * j * 4, W, y + j * j * 4], '#38163275', 2)
     for (let i = -8; i <= 8; i++) line([cx + 56 * i, y, cx + 153 * i, 720], '#38163280', 1.8)
   }
+  function curtain(gap = 0) {
+    for (let d of both) {
+      start(cx, 0)
+      c.scale(d, 1)
+      c.translate(-cx, 0)
+      let w = 144 + gap
+      for (let i = 5; i >= 0; i--) {
+        let a = w * (0.2 + i * 0.155),
+          b = w * 0.105
+        curve(
+          [
+            [-5, -10],
+            [a, -10],
+            [a + 15, 155, a * 0.4 + 14 * sin(i + t), 328],
+            [a * 0.72, 487, a * 0.69, 576],
+            [-5, 604],
+          ],
+          grad(-10, 0, a, 0, '#3a0a25', '#981134', '#f24541', '#740c2c'),
+          ink,
+          2,
+        )
+        curve(
+          [
+            [a * 0.57, -12],
+            [a * 0.55, 173, a * 0.2, 321],
+          ],
+          null,
+          '#ff9d696b',
+          4,
+        )
+      }
+      rect(-5, 320, w * 0.47, 25, 10, '#e6a33a', ink, 3)
+      line([20, 330, w * 0.48, 378, w * 0.48, 465], gold, 6)
+      dot(w * 0.48, 399, 11, lemon)
+      for (let j = 0; j < 5; j++) line([w * 0.48, 410, w * 0.48 + j * 4 - 8, 465], gold, 3)
+      end()
+    }
+  }
+  function proscenium() {
+    box(0, 0, W, 720, grad(0, 0, 0, 650, '#130b2c', '#272450', '#126970'))
+    stars()
+    dot(649, 139, 62, '#ffefb0')
+    dot(627, 120, 56, '#231a44')
+    for (let i = 0; i < 3; i++) {
+      let y = 353 + 57 * i
+      for (let j = 0; j < 7; j++)
+        ell(141 * j + 20 * sin(t * 0.55 + i), y + 22 * sin(i + j), 120, 52, ['#574078', '#3b3876', '#2d2e64'][i])
+    }
+    floorboards()
+    for (let d of both) {
+      start(cx, 0)
+      c.scale(d, 1)
+      rect(325, 20, 71, 494, 5, '#10565c', '#051b36', 5)
+      for (let i = 0; i < 4; i++) line([332 + 16 * i, 31, 332 + 16 * i, 504], '#1d7874', 5)
+      for (let a of [62, 82, 477, 498]) rect(309, a, 104, 17, 4, gold, navy, 3)
+      end()
+    }
+    curve(
+      [
+        [-30, -40],
+        [W + 30, -40],
+        [W, 112],
+        [675, 91, 480, 47],
+        [245, 100, 0, 104],
+      ],
+      '#7f172e',
+      gold,
+      6,
+    )
+    for (let j = 0; j < 32; j++) {
+      let a = j / 31
+      dot(a * 960, 111 - 51 * (1 - abs(2 * a - 1)), 5.4, iv)
+      if (j % 4 === 1) twinkle(a * 960, 111 - 51 * (1 - abs(2 * a - 1)), 0.9, lemon)
+    }
+    curtain()
+    for (let j = 0; j < 2; j++) {
+      let x = 212 + 530 * j,
+        w = 90 + 36 * sin(beat * 0.25 + j)
+      poly(
+        [x - 31, -2, x + 29, -2, cx + 1.7 * w, 538, cx - 1.7 * w, 538],
+        grad(0, 0, 0, 530, '#fff6ba12', '#fff6bc47'),
+      )
+    }
+    ell(cx, 542, 244, 40, '#ffe78569')
+    sparkle(27)
+  }
   function lamp(x, y, k = 1) {
     start(x, y, k, 0.054 * sin(t * 2 + x))
     line([0, -305, 0, -55], ink, 3)
@@ -1059,6 +1216,23 @@ function createMusicScene(canvas, film, cues, art = null) {
     for (let i = 1; i < 4; i++) ell(0, 0, 14 * i, 50, null, '#932432ab', 2.5)
     line([0, 55, 0, 94], gold, 7)
     glow(-11, -7, 87, '#ffcf725b')
+    end()
+  }
+  function timepiece(x, y, k) {
+    start(x, y, k)
+    dot(0, 0, 113, '#c28b42', ink, 5)
+    dot(0, 0, 102, cream, ink, 3)
+    for (let e = 0; e < 12; e++) {
+      start(0, 0, 1, (e * PI) / 6)
+      line([0, -89, 0, -75], ink, 5)
+      end()
+    }
+    for (let e = 0; e < 2; e++) {
+      start(0, 0, 1, t * (e ? 1.9 : 0.159) + 3.08)
+      line([0, 14, 0, e ? -69 : -49], e ? red : ink, 7)
+      end()
+    }
+    dot(0, 0, 9, gold, ink, 2)
     end()
   }
   function city(night = 0, scroll = 0) {
@@ -1773,6 +1947,303 @@ function createMusicScene(canvas, film, cues, art = null) {
     sparkle(19, 11)
   }
 
+  const cset = ['財富', '地位', '權力', '家教', '智力', '體魄', '外貌', '福', '禍', '奮鬥']
+  function card(x, y, k, label, n, rot = 0, r = 1) {
+    start(x, y, k, rot)
+    c.scale(max(abs(r), 0.018), 1)
+    let clr = [
+      '#9d3530',
+      '#206d74',
+      '#812541',
+      '#51528a',
+      '#247364',
+      '#c16524',
+      '#712343',
+      '#bb2d31',
+      '#395983',
+      '#055b5c',
+    ][n % 10]
+    rect(-55, -75, 110, 150, 7, clr, ink, 4)
+    rect(-50, -69, 100, 138, 4, null, lemon, 2)
+    for (let i of both) for (let j of both) twinkle(i * 43, j * 60, 0.56, iv)
+    if (r > 0) {
+      dot(0, -17, 36, cream, lemon, 3)
+      if (n == 9) timepiece(0, -17, 0.26)
+      else if (n === 5 || n === 0) coin(0, -17, 0.86)
+      else if (n === 2) poly([-27, -30, -14, -15, 0, -37, 14, -15, 27, -30, 21, -4, -21, -4], gold, clr, 3)
+      else if (n === 4) for (let i = 0; i < 3; i++) ell(0, -17, 28, 10, null, clr, 2, (i * PI) / 3)
+      else if (n === 6) {
+        ell(-3, -21, 16, 21, ice, clr, 3)
+        line([3, -1, 10, 10], clr, 5)
+      } else if (n === 3) {
+        for (let j of both) poly([0, -27, j * 24, -34, j * 24, -2, 0, 4], gold, clr, 2)
+      } else if (n === 7 || n === 8) letters(label, 0, -17, 49, clr, ink, 0)
+      else twinkle(0, -17, 2, clr)
+      letters(label, 0, 40, 28, iv, ink, 2)
+    } else {
+      for (let j = 0; j < 5; j++) ell(0, 0, 41, 14, null, lemon, 2, (PI * j) / 5)
+      dot(0, 0, 21, clr, iv, 2)
+      twinkle(0, 0, 1.3, lemon)
+    }
+    end()
+  }
+  function desk() {
+    box(0, 425, W, 300, grad(0, 425, 0, 720, '#12685b', '#0f5049', '#092435'))
+    box(0, 412, W, 18, '#673037')
+    line([0, 412, W, 412], lemon, 4)
+    curve(
+      [
+        [27, 458],
+        [480, 552, 936, 458],
+      ],
+      null,
+      '#edc47788',
+      3,
+    )
+    for (let j of both) for (let a = 0; a < 4; a++) ell(cx + j * 363, 491 - a * 10, 35, 11, '#ffc655', '#873825', 3)
+  }
+  function dealer(from, count) {
+    proscenium()
+    actor('p', cx, 205, 1.32, 'strings', 0.65)
+    desk()
+    if (!count) {
+      for (let j = 0; j < 4; j++)
+        for (let i = 0; i <= j; i++) card(cx + (i - j / 2) * 101, 449 + j * 51, 0.65, '', i, 0, -1)
+      return
+    }
+    for (let i = 0; i < count; i++) {
+      let a = i - (count - 1) * 0.5,
+        p = smo((age - 0.09 * i) * 2.5),
+        l = from + i
+      card(
+        cx + a * min(200, 765 / count),
+        505 - 44 * p + 14 * abs(a) + 10 * sin(beat * 0.5 + i),
+        1 + 0.34 * p,
+        cset[l],
+        l,
+        0.15 * a,
+        -cos(PI * p),
+      )
+    }
+  }
+  function gate(icy = false) {
+    box(
+      0,
+      0,
+      W,
+      720,
+      grad(0, 0, 0, H, icy ? '#0d1635' : '#ffc23f', icy ? '#416494' : '#feebe1', icy ? '#b9e4ff' : '#df8550'),
+    )
+    dot(cx, 247, 143, icy ? '#d7faff' : '#fffce6')
+    for (let i = 0; i < 27; i++) {
+      let z = mod(i + t * 3, 27),
+        d = 46 + z * z * 0.67
+      rect(cx - d, 240 + z * z * 0.66, 2 * d, 13 + z * 1.35, 3, icy ? '#6ea9d6' : '#c1402c', icy ? iv : lemon, 3)
+    }
+    let l = icy ? '#83b8d7' : red,
+      accent = icy ? iv : lemon,
+      p = icy ? 1 : smo((t - 27.63) / 0.97)
+    for (let q of both) {
+      start(cx, 0)
+      c.scale(q, 1)
+      rect(321, 0, 182, 720, 1, icy ? '#31517e' : '#84223a', ink, 3)
+      for (let i = 0; i < 4; i++) rect(342 + 42 * i, 47, 26, 622, 6, l, ink, 3)
+      start(330, 4)
+      c.scale(1 - p * 0.85, 1)
+      rect(-333, 0, 331, 661, 4, l, ink, 6)
+      rect(-316, 27, 298, 594, 6, null, accent, 9)
+      for (let x = 0; x < 4; x++)
+        for (let y = 0; y < 6; y++) dot(-279 + x * 71, 68 + y * 98, 13, accent, '#a64630', 3)
+      dot(-242, 276, 47, accent, ink, 5)
+      dot(-242, 313, 37, null, ink, 15)
+      dot(-242, 313, 37, null, accent, 9)
+      end()
+      end()
+    }
+    rect(0, -18, W, 104, 5, icy ? '#31517e' : '#144d50', accent, 7)
+    for (let n = 0; n < 16; n++) twinkle(30 + n * 60, 35, 1.42, accent)
+    if (!icy) {
+      actor('w', 723, 305, 0.76, 'wave', 0.53)
+      actor('p', 273 + 111 * p, 289 - p * 39, 1, p ? 'run' : 'wave', 0)
+      if (t > 28.76 && t < 29.92) {
+        rect(464, 152, 216, 120, 7, cream, ink, 4)
+        letters('苟利國家生死以', 572, 187, 26, wine, ink, 0)
+        letters('豈因禍福避趨之', 572, 232, 26, wine, ink, 0)
+      }
+    } else {
+      actor('w', 210, 244, 0.79, 'spread', 2)
+      let v = sat((t - 31.5) / 3.3)
+      start(433 + 224 * v, 168 + 185 * v, 0.79 + 0.21 * v, -0.12 - v * 0.63)
+      rect(-98, 332, 202, 57, 14, ice, iv, 4)
+      actor('p', 0, 0, 1, 'spread')
+      end()
+      sparkle(91, 71, true)
+    }
+  }
+  function theatre() {
+    let s = shot
+    if (s === 0 || s >= 28) {
+      proscenium()
+      if (s === 0 || s === 31) {
+        let x = cx + 40 * sin(t * 3),
+          y = 224 + 14 * sin(beat * 0.5)
+        actor('p', x, y, 0.88, 'strings', 0.4)
+        start(cx, 65, 1, 0.09 * sin(beat * 0.5))
+        rect(-161, -5, 322, 19, 5, gold, ink, 4)
+        rect(-18, -93, 36, 175, 6, tan, ink, 4)
+        for (let j = -2; j <= 2; j++) ell(j * 19, -19 + 3 * abs(j), 12, 30, skin, ink, 3)
+        end()
+      } else if (s === 29) actor('p', cx, 241, 1.64, 'wish')
+      else if (s === 30) {
+        for (let i = 0; i < 4; i++) actor(['m', 'w', 'c', 't'][i], [118, 287, 665, 833][i], 273, 0.81, 'clap', i)
+        actor('p', cx, 195, 1.03, 'dance')
+      } else {
+        actor('p', cx, 218, 1.16, 'dance')
+        for (let j = 0; j < 9; j++) {
+          let q = j % 2 ? 1 : -1
+          card(
+            cx + q * (111 + 500 * u + 97 * rand(j)),
+            419 - 438 * sin(PI * u) * rand(j) + 233 * u,
+            0.87,
+            cset[j],
+            j,
+            q * (1 + j + 5 * u),
+          )
+        }
+      }
+      if (s >= 28 && s !== 31) flakes(48, 0, 36)
+    } else if (s === 1 || s === 2 || s === 4 || s === 8 || s === 11 || s === 19) {
+      if (s === 2) dealer(0, 4)
+      else if (s === 4) dealer(4, 3)
+      else if (s === 8) {
+        proscenium()
+        actor('p', cx, 205, 1.28, 'cheer')
+        desk()
+        for (let i = 0; i < 3; i++)
+          card(258 + 221 * i, 465 + 10 * sin(i + beat * 0.5), 1.3, ['健康', '精力', '性格'][i], i, 0.1 * (i - 1))
+      } else if (s === 11) dealer(7, 2)
+      else if (s === 19) dealer(9, 1)
+      else dealer(0, 0)
+    } else if (s === 3) {
+      box(0, 0, W, H, grad(0, 0, 0, 620, '#783a6d', '#ffbb70', '#f8e8b3'))
+      dot(cx, 185, 151, '#ffeab4')
+      for (let q of both) {
+        rect(cx + q * 366 - 49, 0, 98, 650, 22, iv, tan, 4)
+        for (let j = 0; j < 4; j++) box(cx + 366 * q - 42 + 26 * j, 0, 10, 581, '#d9b186')
+        rect(cx + q * 366 - 65, 62, 130, 32, 8, lemon, ink, 3)
+      }
+      floorboards()
+      rect(289, 95, 312, 484, 103, wine, gold, 16)
+      actor('p', 436, 212, 1.12, 'wave')
+      actor('c', 729, 289, 0.77, 'table')
+      ell(726, 418, 105, 15, iv, ink, 4)
+      for (let j = 0; j < 13; j++)
+        dot(
+          666 + 32 * (j % 4) + 4 * floor(j / 4),
+          399 - 23 * floor(j / 4),
+          17,
+          j % 4 ? '#633b83' : '#be2d43',
+          ink,
+          2,
+        )
+      poly([343, 132, 321, 57, 390, 85, 436, 21, 478, 86, 531, 59, 517, 138], gold, ink, 4)
+    } else if (s === 5 || s === 6 || s === 9) {
+      box(0, 0, W, H, grad(0, 0, 0, 720, '#102242', '#0d6470'))
+      stars()
+      rect(44, 70, 873, 500, 22, '#11494f', tan, 13)
+      if (s === 9) {
+        for (let i = 0; i < 50; i++) {
+          let x = i * 14 + 129,
+            y = 255 + 113 * sin(i * 0.25 + t * 4)
+          line([x, y, x, 510 - y], iv, 2)
+          dot(x, y, 8, lemon)
+          dot(x, 510 - y, 8, ice)
+        }
+        actor('p', 305, 351, 1.22, 'flip')
+      } else {
+        for (let i = 0; i < 5; i++) ell(588, 252, 178, 68, null, '#f5ebc4bb', 3, (i * PI) / 5 + t * 0.4)
+        for (let i = 0; i < 4; i++)
+          dot(588 + 178 * cos(i * 1.57 + t * 0.4), 252 + 178 * sin(i * 1.57 + t * 0.4), 11, gold)
+        type('E = mc²', 242, 147, 46, iv)
+        actor('w', 775, 341, 0.83, 'clap')
+        actor('p', 289, 290, 1.16, 'wave')
+      }
+      sparkle(52)
+    } else if (s === 7 || s === 10) {
+      box(0, 0, W, H, grad(0, 0, 0, 480, '#2298cc', '#ffe7a1'))
+      dot(169, 129, 73, cream)
+      for (let j = 0; j < 6; j++) ell(300 * j - 150 - mod(t * 62, 300), 141 + sin(j) * 38, 110, 24, cream)
+      for (let j = 0; j < 4; j++)
+        for (let i = 0; i < 42; i++)
+          dot(i * 25, 315 + 31 * j + sin(i + t * 4) * 5, 15, [wine, sea, iv, tan][(i * 3 + j) % 4])
+      box(0, 429, W, 290, '#d66341')
+      for (let j = 0; j < 7; j++) line([0, 433 + j * 56, W, 433 + j * 56], iv, 4)
+      actor(s === 7 ? 'm' : 't', 204, 293, 0.78, 'wave')
+      if (s === 10) {
+        rect(745, 34, 47, 159, 4, iv, ink, 3)
+        ell(687, 130, 80, 16, null, red, 9)
+        for (let i = 0; i <= 6; i++) line([610 + 25 * i, 136, 647 + 14 * i, 208], iv, 3)
+        let x = 372 + 304 * u,
+          y = 289 - 183 * u
+        actor('p', x - 86, y + 66, 0.82, 'cheer', 0.3, -0.14)
+        dot(x, 197 - 135 * sin(2.64 * u), 46, orange, ink, 5)
+        ell(x, 197 - 135 * sin(2.64 * u), 19, 45, null, ink, 3, t * 4)
+      } else actor('p', 327 + 380 * u, 215, 1.01, 'run', 1, 0.1)
+    } else if (s < 16) gate(s >= 14)
+    else if (s < 19) {
+      dealer(0, 0)
+      let n = F < 1124 ? 30 : F < 1137 ? 24 : F < 1149 ? 18 : F < 1162 ? 12 : F < 1176 ? 6 : 1
+      for (let j = 0; j < n; j++) {
+        let a = rand(j * 7 + 51),
+          y = 453 - abs(sin(t * 4 + j)) * 151 * rand(j + 12)
+        coin(
+          n === 1 ? cx + 137 : cx + (a - 0.5) * 779,
+          n === 1 ? 361 + 63 * cos(beat * 0.5) : y,
+          n === 1 ? 2.1 : 0.7 + 0.38 * rand(j + 6),
+          t * 7 + j,
+        )
+      }
+    } else if (s <= 22 || s === 27) {
+      box(0, 0, W, H, grad(0, 0, 0, H, '#0c1736', '#1d666b'))
+      stars()
+      timepiece(488, 129, 0.92)
+      for (let i = 0; i < 12; i++) rect(13 + i * 80, 263 - rand(i) * 130, 72, 359, 4, '#17243d', ink, 2)
+      actor(s === 22 ? 'm' : s === 27 ? 'w' : 't', 696, 258, 1, s === 22 || s === 27 ? 'wave' : 'write', 1)
+      actor('p', 339, 224, 1.16, s === 27 ? 'sleep' : 'write', 0.1, s === 27 ? 0.35 : 0)
+      box(0, 430, W, 310, '#743e3c')
+      box(0, 428, W, 23, tan)
+      for (let i = 0; i < 5; i++)
+        rect(71 + (i % 2) * 14, 454 - 27 * i, 133, 24, 5, [wine, lemon, teal][i % 3], ink, 3)
+      poly([215, 457, 452, 457, 497, 550, 204, 550], cream, ink, 4)
+      for (let i = 0; i < 4; i++)
+        line([251, 470 + 16 * i, 301 + 99 * abs(sin(beat * 0.25 + i)), 470 + 16 * i], navy, 3)
+      if (s === 27)
+        for (let i = 0; i < 3; i++) type('Z', 406 + i * 44, 192 - i * 41 + 10 * jitter(i), 36 + i * 8, ice)
+    } else {
+      proscenium()
+      actor('p', cx, 297, 0.82, s === 26 ? 'cheer' : 'strings')
+      if (s === 23 || s === 24) {
+        for (let j = 0; j < 9; j++) {
+          let a = (j - 4) * 0.34 + 0.064 * cos(beat * 0.25),
+            x = cx + 385 * sin(a),
+            y = 104 + 306 * (1 - cos(a))
+          line([x, y, x + 32 * sin(t), -42], lemon, 1.2)
+          card(x, y, 0.83, cset[j], j, a * 0.57)
+        }
+      } else {
+        let x = s === 26 ? cx : 281
+        card(x, s === 26 ? 479 : 336 + 32 * jitter(0), 1.51, cset[9], 9, -0.08)
+        if (s === 26) flakes(86, 0, 19)
+        else
+          for (let j = 0; j < 9; j++)
+            twinkle(261 + 134 * sin(t + (TAU * j) / 9), 331 + 178 * cos(t + (TAU * j) / 9), 1.14, lemon)
+      }
+    }
+  }
+  function jitter(i) {
+    return sin(t * 3 + i)
+  }
+
   function cake(x, y, k = 1, lit = true) {
     start(x, y, k)
     ell(0, 0, 138, 27, iv, ink, 5)
@@ -2046,6 +2517,7 @@ function createMusicScene(canvas, film, cues, art = null) {
     start(cx, 350, 1.018 + 0.012 * sin(t * 1.33) + 0.002 * pulse)
     c.translate(-cx, -350)
     if (G) showtime()
+    else if (P) theatre()
     else party()
     end()
     if (age < 0.1 && seg > 0 && shots[seg - 1] !== shot) {
@@ -2077,26 +2549,49 @@ function createMusicScene(canvas, film, cues, art = null) {
     let z = 1.014 + 0.112 * q,
       dx = rand(seed) * 1.7 - 0.85,
       dy = -0.5
-    if (!G && [9, 16, 24, 32, 37].includes(id)) {
+    if (!P && !G && [9, 16, 24, 32, 37].includes(id)) {
       z = 1.138
       dx = 1.76 * a - 0.88
     }
-    if (id === 25) {
+    if (P && id === 12) {
+      z = 1 + 0.38 * a
+      dy = 0.33
+    }
+    if (P && id === 11) {
+      z = i === 13 ? 1.28 - 0.25 * a : 1.06 + 0.2 * a
+      dx = i === 13 ? -0.44 : 0.48
+    }
+    if (P && id === 1 && i > 1) z = 1.19 + 0.13 * (1 - q)
+    if (P && id === 13) {
+      z = i === 16 ? 1.19 - 0.18 * a : 1 + 0.13 * a
+      dy = i === 16 ? 0.45 : -0.51
+    }
+    if (!P && id === 25) {
       z = i === 25 ? 1.36 - 0.24 * a : 1.06 - 0.05 * a
       dx = i === 25 ? -0.35 : 0.48
     }
-    if (i === 38) {
+    if (P && id === 23) {
+      z = i === 28 ? 1.42 - 0.31 * a : 1.08 - 0.07 * a
+    }
+    if (P && id === 21) {
+      z = i === 25 ? 1 + 0.14 * a : 1.25 + 0.07 * a
+    }
+    if (!P && i === 38) {
       z = 1.24 - 0.11 * a
       dx = -0.55
     }
-    if (i === 39) {
+    if (!P && i === 39) {
       z = 1.14 + 0.08 * a
       dx = 0.54
     }
-    if (i === 42) {
+    if (!P && i === 42) {
       z = 1.14 - 0.12 * a
     }
-    if (id === 39) {
+    if (P && id === 31) {
+      z = 1.32 - 0.31 * a
+      dx = -0.1
+    }
+    if (!P && id === 39) {
       z = 1.03 + 0.1 * a
       dy = 0
     }
@@ -2150,7 +2645,7 @@ function createMusicScene(canvas, film, cues, art = null) {
   function drawIllustration(seconds, cc = true) {
     timing(seconds)
 
-    let transition = seg === 0 || (G && seg === 4) ? 1 : smo(age / 0.255)
+    let transition = seg === 0 || (G && seg === 4) ? 1 : smo(age / (P ? 0.155 : 0.255))
     if (transition < 1) {
       lens(seg - 1, 1)
       start()
@@ -2165,9 +2660,11 @@ function createMusicScene(canvas, film, cues, art = null) {
       layers(cc)
       return
     }
-    sparkle(43, 60, false)
-    if ([4, 7, 11, 15, 17, 26, 31, 33].includes(shot)) flakes(43, 0, 6)
-    if ([7, 15, 31].includes(shot)) {
+    let ice = P && (shot === 14 || shot === 15)
+    sparkle(ice ? 95 : 43, 60, ice)
+    if ((!P && [4, 7, 11, 15, 17, 26, 31, 33].includes(shot)) || (P && [26, 28, 30].includes(shot)))
+      flakes(43, 0, 6)
+    if ((P && shot === 17) || (!P && [7, 15, 31].includes(shot))) {
       for (let i = 0; i < 19; i++) {
         let z = 0.4 + 0.7 * rand(i + 6),
           x = mod(rand(i + 75) * W + t * 89, W),
@@ -2175,17 +2672,18 @@ function createMusicScene(canvas, film, cues, art = null) {
         if (abs(x - cx) > 0.27 * W || y > 438) coin(x, y, z, i + 5 * t)
       }
     }
-    if ([18, 19, 20, 34, 35, 36].includes(shot)) {
+    if (!P && [18, 19, 20, 34, 35, 36].includes(shot)) {
       notes()
       glow(102 + 100 * sin(t * 3), 14, 373 + pulse * 98, '#faffa162')
       glow(W - 130, 680, 311 + pulse * 132, '#36dfff49')
     }
-    if ([23, 37, 33].includes(shot)) {
+    if (!P && [23, 37, 33].includes(shot)) {
       fire(W * 0.19, 151, 0, 0.78)
       fire(W * 0.81, 199, 0.6, 0.61, '#ff9988')
     }
-    if ([6, 9, 22, 25, 27].includes(shot)) glow(W * (0.42 + 0.18 * u), 340, 126 + 59 * sin(t * 4), '#ffc25a41')
-    if ([4, 11, 15, 22, 31, 36, 38].includes(shot)) {
+    if (!P && [6, 9, 22, 25, 27].includes(shot))
+      glow(W * (0.42 + 0.18 * u), 340, 126 + 59 * sin(t * 4), '#ffc25a41')
+    if ((P && [3, 13, 14, 20, 26, 29].includes(shot)) || (!P && [4, 11, 15, 22, 31, 36, 38].includes(shot))) {
       if (age < 0.28) {
         start()
         c.globalAlpha = (1 - age / 0.28) ** 2 * 0.55
@@ -2193,11 +2691,12 @@ function createMusicScene(canvas, film, cues, art = null) {
         end()
       }
     }
-    let vign = c.createRadialGradient(cx, 334, 244, cx, 334, 769)
+    let vign = c.createRadialGradient(cx, 334, 244, cx, 334, P ? 610 : 769)
     vign.addColorStop(0, '#00001600')
     vign.addColorStop(1, '#06011d55')
     box(0, 0, W, H, vign)
     layers(cc)
   }
+
   return art ? drawIllustration : render
 }

@@ -175,6 +175,7 @@ aside {
   display: block;
   width: 100%;
   aspect-ratio: 16/9;
+  object-fit: contain;
   cursor: pointer;
 }
 #screen:fullscreen {
@@ -186,7 +187,6 @@ aside {
 #screen:fullscreen #frame {
   min-height: 0;
   flex: 1;
-  object-fit: contain;
 }
 #screen:fullscreen .controls {
   flex: none;
@@ -314,6 +314,8 @@ h2 {
   width: 200%;
   height: 200%;
   display: block;
+  object-fit: cover;
+  object-position: left top;
 }
 .thumb img[data-panel='1'] {
   transform: translateX(-50%);
@@ -397,6 +399,9 @@ h2 {
   }
 }
 @media (max-width: 860px) {
+  #frame {
+    aspect-ratio: auto;
+  }
   .layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;

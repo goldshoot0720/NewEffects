@@ -4,7 +4,9 @@
 
 ## 鋒兄音樂劇場與鋒兄劇場
 
-[鋒兄音樂劇場](https://neweffects.vercel.app/theater.html)收錄[請叫我的名字](https://neweffects.vercel.app/theater.html#duet)、[統一發票頭獎得主鋒兄・威力彩頭獎得主塗哥](https://neweffects.vercel.app/theater.html#lottery)與[台北有鋒兄真好](https://neweffects.vercel.app/theater.html#taipei)。[鋒兄劇場](https://neweffects.vercel.app/theater.html#exam)播出《高考三級資訊處理榜首鋒兄小劇場》。
+[鋒兄音樂劇場](https://neweffects.vercel.app/theater.html)收錄[請叫我的名字](https://neweffects.vercel.app/theater.html#duet)、[統一發票頭獎得主鋒兄・威力彩頭獎得主塗哥](https://neweffects.vercel.app/theater.html#lottery)、[台北有鋒兄真好](https://neweffects.vercel.app/theater.html#taipei)與[愛拼不會贏](https://neweffects.vercel.app/theater.html#penguin)。[鋒兄劇場](https://neweffects.vercel.app/theater.html#exam)播出《高考三級資訊處理榜首鋒兄小劇場》。
+
+《愛拼不會贏》保留 4:3 畫面，可從 [GitHub Releases](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-penguin-2026-12-14) 下載原版、重新繪製版和程式碼版 MP4。
 
 在歌詞 PV 控制列選擇劇場，播放中可隨時切換「程式碼影片」與「圖片影片」。兩個版本共用音軌與繁體中文字幕。點選段落、歌詞或台詞即可跳轉。《請叫我的名字》保留日文歌曲，由不同的合成聲音為塗哥、鋒兄、芷萱配上中文人名與稱謂。
 
