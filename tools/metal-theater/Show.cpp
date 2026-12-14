@@ -1,0 +1,256 @@
+#include "Players.hpp"
+#include <sstream>
+using std::cos;
+using std::sin;
+
+namespace {
+bool oneOf(int n, std::initializer_list<int> list) {
+  return std::find(list.begin(), list.end(), n) != list.end();
+}
+vector<string> lines(string s) {
+  std::replace(s.begin(), s.end(), '|', '\n');
+  std::istringstream in(s);
+  vector<string> v;
+  for (string line; std::getline(in, line);)
+    if (!line.empty())
+      v.push_back(line);
+  return v;
+}
+struct Show : Cast {
+  const Film &f;
+  int frame, chapter = 0, cue = -1, cut = 0, k = 0;
+  float W, X, v = 0, age = 0, pulse, local;
+  const Cue *lyric = nullptr;
+  Show(Draw &draw, const Film &film, int i)
+      : Cast{draw, i / float(film.fps), 0, 0}, f(film), frame(i), W(f.width), X(W * .5f) {
+    float bpm = f.id == "duet"         ? 130
+                : f.id == "third-year" ? 101
+                : f.id == "gemini"     ? 96
+                : f.id == "lottery"    ? 174
+                : f.id == "penguin"    ? 140
+                : f.id == "taipei"     ? 90
+                                       : 112.5;
+    float off = f.id == "third-year" ? 23.04f : f.id == "gemini" ? .11f : f.id == "penguin" ? .26f : .41f;
+    beat = (t - off) * tau * bpm / 60;
+    pulse = std::pow(.5f + .5f * cos(beat), 4.f);
+    level = f.amplitude[min(int(t * 30), int(f.amplitude.size()) - 1)];
+    for (auto &c : f.cues) {
+      if (i < c.a - 2)
+        break;
+      if (i < c.b) {
+        lyric = &c;
+        cue = int(&c - f.cues.data());
+        break;
+      }
+    }
+    while (chapter + 1 < int(f.chapters.size()) && t >= f.chapters[chapter + 1].first)
+      chapter++;
+    local = t - f.chapters[chapter].first;
+    if (!f.shots.empty()) {
+      while (cut + 2 < int(f.shots.size()) && t >= f.shots[cut + 1].first)
+        ++cut;
+      k = f.shots[cut].second;
+      age = t - f.shots[cut].first;
+      v = sat(age / (f.shots[cut + 1].first - f.shots[cut].first));
+    } else {
+      cut = int(local / 3.3f);
+      v = fract(local / 3.3f);
+      age = v * 3.3f;
+    }
+  }
+  bool singing() const { return lyric && frame >= lyric->a && frame < lyric->b; }
+  void lights(int n, Color c = Gold, bool rain = false) {
+    for (int i = 0; i < n; i++) {
+      float x = rnd(i + 338) * W + 26 * sin(t * .8f + 12 * i);
+      float y = rain ? 800 * fract(rnd(i + 110) + t * (.1f + rnd(i) * .25f)) - 45
+                     : 552 * fract(rnd(i + 110) - t * (.01f + rnd(i) * .027f));
+      float q = .5f + .5f * sin(i + t * (1 + 4 * rnd(i)));
+      if (rain) {
+        d.push(x, y, 1, t * 2 + i);
+        d.box(0, 0, 4 + 3 * sin(t * 6 + i), 11, i % 3 == 1 ? Rose : i % 3 == 2 ? Aqua : c, 1);
+        d.pop();
+      } else if (i % 6 == 0) {
+        d.glow(x, y, 48, 48, c, q * .57);
+        d.spark(x, y, 4 + q * 12, White, t * .35 + i);
+      } else {
+        d.glow(x, y, 16 + q * 19, 16 + q * 19, c, q * .36);
+        d.disc(x, y, 1.5f + 2 * q, c);
+      }
+    }
+  }
+  void floor(float y, Color top, Color bottom) {
+    d.box(X, (720 + y) * .5, W, 720 - y, top, 0, 0, Ink, bottom);
+    for (int i = -12; i <= 12; i++)
+      d.seg({X + i * 63, y}, {X + i * 167, 721}, 2, White, .14);
+    for (float dy : {9, 24, 49, 86, 147, 239})
+      d.seg({0, y + dy}, {W, y + dy}, 1.6, White, .22);
+    for (int j = 0; j < 5; j++)
+      d.glow(X + (j - 2) * W * .22f, y + 56, 110, 172, j % 2 ? Aqua : Gold, .19);
+  }
+  void marquee(int style) {
+    bool retro = style == 1, neon = style == 2, puppet = style == 3;
+    Color accent = neon ? Aqua : retro ? 0xffe499 : puppet ? 0xe99550 : 0xffc37f;
+    auto &bg = d.put(5, {X, 360}, X, 360,
+                     neon     ? 0x101445
+                     : retro  ? 0x390f33
+                     : puppet ? 0x160e22
+                              : 0x161033,
+                     neon     ? 0x783abb
+                     : retro  ? 0xf1764b
+                     : puppet ? 0x923840
+                              : 0x974d9e,
+                     neon ? 0x6fceff : 0xfdc689);
+    bg.u = t * .62;
+    bg.v = pulse;
+    if (neon) {
+      for (int j = 0; j < 6; j++) {
+        d.push(X, 293, .88f + .055 * j, t * .08f + j * .11f);
+        float r = 286 + 12 * j;
+        for (int i = 0; i < 6; i++)
+          d.seg(polar(i * Pi / 3, r), polar((i + 1) * Pi / 3, r), 5, j % 2 ? Aqua : Rose, .55);
+        d.pop();
+      }
+      for (int j = 0; j < 32; j++) {
+        float h = (28 + 158 * level) * (.35f + .65f * std::abs(sin(5 * t + j * 3.27f)));
+        d.box(20 + 40 * j, 492 - h * .5, 23, h, j % 3 ? Aqua : Rose, 6, 0, Ink, 0, .47);
+      }
+    } else {
+      float rx = .445 * W;
+      for (int j = 0; j < 3; j++)
+        d.arc(X, 468, rx + j * 18, 423 + j * 18, Pi, 2 * Pi, j == 1 ? 30 : 5, j == 1 ? Ink : accent, 80);
+      for (int j = 0; j <= 50; j++) {
+        float a = Pi + j * Pi / 50, x = X + (rx + 18) * cos(a), y = 468 + (423 + 18) * sin(a);
+        bool on = fract(j * .2f - t * 1.35f) < .62;
+        d.glow(x, y, on ? 59 : 25, on ? 59 : 25, accent, on ? .78 : .48);
+        d.disc(x, y, on ? 7 : 5, on ? White : accent);
+        d.disc(x, y, 2.4, White);
+      }
+      for (float s : {-1.f, 1.f}) {
+        d.push(X + s * X, 0, 1, 0, 1, -s);
+        Color cloth = retro ? 0xbf2738 : puppet ? 0x982339 : 0x582668;
+        for (int i = 3; i >= 0; i--) {
+          d.oval(-60 + 22 * i, -106, 190, 342, cloth, 4, accent, mix(cloth, Ink, .68));
+          d.curve({110.f + 18 * i, -5}, {70.f + 12 * i, 199}, {8.f + 11 * i, 267}, 12, cloth);
+        }
+        d.poly({{0, 246}, {40, 248}, {109, 551}, {0, 583}}, cloth, 3, accent);
+        d.seg({0, 242}, {43, 236}, 14, accent);
+        d.seg({43, 236}, {54, 287}, 4, Gold);
+        d.oval(54, 287, 7, 18, Gold);
+        d.pop();
+      }
+      if (retro) {
+        for (int j = 0; j < 44; j++) {
+          float a = j * tau / 44;
+          d.seg({X + 208 * cos(a), 314 + 208 * sin(a)}, {X + 233 * cos(a), 314 + 233 * sin(a)}, 8, Gold, .55);
+        }
+        d.arc(X, 314, 193, 193, 0, tau, 4, Gold, 64);
+      }
+    }
+    floor(471, neon ? 0x453da5 : retro ? 0x962750 : 0x573670, 0x0f0c28);
+    d.box(X, 466, W, 6, accent);
+    d.glow(X, 468, W * .77, 32, accent, .63);
+    lights(66, accent);
+  }
+  void sign(float x, float y, string s, float w, Color color = Gold, int font = 33) {
+    d.box(x + 4, y + 6, w, 59, Ink, 29);
+    d.box(x, y, w, 59, 0x281b41, 29, 3, color, 0x191636);
+    d.spark(x - w * .5 + 26, y, 11, color, t * .7f);
+    d.spark(x + w * .5 - 26, y, 11, color, -t * .7f);
+    d.txt(s, x, y - 1, font, color, w - 77);
+  }
+  void finale(string title, string sub = "", float y = 554, float a = 1) {
+    d.push(X, y, 1 + .025 * sin(t * 2), 0, a);
+    d.glow(0, 15, X * 1.42, 191, 0x160b27, .91);
+    d.txt(title, 0, 1, 69, Gold, W - 110);
+    if (!sub.empty())
+      d.txt(sub, 0, 71, 33, White, W - 130);
+    d.pop();
+  }
+  void captions() {
+    if (!lyric)
+      return;
+    const auto &c = *lyric;
+    bool ja = f.id == "third-year", spoken = f.id == "exam";
+    auto parts = lines(c.line);
+    if (ja)
+      parts.push_back(c.extra);
+    int n = int(parts.size());
+    float spacing = spoken ? 38 : n > 2 ? 44 : 57;
+    int sz = spoken ? 32 : ja ? 49 : n > 2 ? 38 : n == 2 ? 46 : 54;
+    float y0 = (n == 1 ? 630 : 661) - (n - 1) * spacing;
+    d.put(7, {X, (720 + y0 - 122) * .5f}, X, (720 - y0 + 122) * .5f, 0x100c26);
+    Color accent = ja && c.who == "F" ? Aqua : f.id == "gemini" ? 0x96ffef : 0xffdc76;
+    if (spoken && !c.extra.empty()) {
+      auto note = lines(c.extra);
+      d.box(210, 77, 368, 118, 0x1b2037, 16, 3, Gold);
+      for (int i = 0; i < int(note.size()); i++)
+        d.txt(note[i], 210, 41 + i * 35, 26, i ? White : Gold, 338);
+    }
+    float p = sat((frame - c.a + .65f) / (c.b - c.a));
+    int chars = 0, prev = 0;
+    for (int j = 0; j < (ja ? 1 : n); ++j)
+      chars += int(d.font.layout(parts[j], sz, ja).offsets.size()) - 1;
+    for (int j = 0; j < n; j++) {
+      int size = (ja && j == 1) ? 41 : sz;
+      const auto &g = d.font.layout(parts[j], size, ja && j == 0);
+      int last = int(g.offsets.size()) - 1;
+      float pos = std::clamp(max(.08f, p * chars) - prev, 0.f, float(last));
+      if (!c.marks.empty() && n == 1) {
+        int idx = 0;
+        while (idx + 1 < int(c.marks.size()) && frame >= c.marks[idx + 1])
+          ++idx;
+        int end = idx + 1 < int(c.marks.size()) ? c.marks[idx + 1] : c.b;
+        pos = min(float(last),
+                  idx + .09f + .91f * sat((frame - c.marks[idx] + .5f) / max(1, end - c.marks[idx])));
+      }
+      int index = min(int(pos), last - 1);
+      float fraction = last > 0 ? std::lerp(g.offsets[index], g.offsets[index + 1], pos - index) : 0;
+      float width = min(W - 105, g.advance);
+      float y = y0 + j * spacing;
+      if (j == 0 && !spoken) {
+        for (float s : {-1.f, 1.f})
+          d.spark(X + s * (width * .5 + 29), y, 9 + 4 * pulse, accent, .15);
+      }
+      d.txt(parts[j], X, y, size, j && ja ? 0xffefd8 : White, W - 105, 0x100b21,
+            spoken || (ja && j == 1) ? 0 : fraction, accent, ja && j == 0);
+      prev += last;
+    }
+  }
+  void duet(bool third);
+  void gemini();
+  void lottery();
+  void taipei();
+  void penguin();
+  void exam();
+  void run() {
+    if (f.id == "third-year" || f.id == "duet")
+      duet(f.id == "third-year");
+    else if (f.id == "gemini")
+      gemini();
+    else if (f.id == "lottery")
+      lottery();
+    else if (f.id == "taipei")
+      taipei();
+    else if (f.id == "penguin")
+      penguin();
+    else if (f.id == "exam")
+      exam();
+    else
+      throw std::runtime_error("Unknown show");
+    if (age < .105f && t > .5f)
+      d.box(X, 360, W, 720, White, 0, 0, Ink, 0, .11f * (1 - age / .105f));
+    auto &filter = d.put(6, {X, 360}, X, 360, 0);
+    filter.u = t;
+    captions();
+    d.box(X, 360, W, 720, 0x090619, 0, 0, Ink, 0, 1 - smooth((f.length - t) / .68f));
+  }
+};
+#include "Concerts.hpp"
+#include "Festival.hpp"
+#include "Taipei.hpp"
+#include "Rally.hpp"
+#include "Cards.hpp"
+} // namespace
+void compose(Draw &d, const Film &f, int frame) {
+  Show(d, f, frame).run();
+}

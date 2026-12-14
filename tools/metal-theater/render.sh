@@ -1,0 +1,58 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+src=tools/metal-theater
+out=${OUT:-"$HOME/Movies/NewEffects-Metal"}
+mkdir -p "$out/work" "$out/成片" "$out/預覽"
+bin="$out/work/stage"
+compile() {
+  xcrun clang++ -std=c++20 -O3 -Wall -fobjc-arc "$src/Renderer.mm" "$src/Show.cpp" \
+    -o "$bin.tmp.$$" -framework Foundation -framework Metal -framework CoreGraphics -framework CoreText
+  mv "$bin.tmp.$$" "$bin"
+}
+
+if [[ ! -x "$bin" ]]; then
+  compile
+else
+  for f in "$src"/*.hpp "$src"/*.cpp "$src"/*.mm; do
+    if [[ "$f" -nt "$bin" ]]; then
+      compile
+      break
+    fi
+  done
+fi
+
+render() {
+  local id=$1
+  shift
+  local meta="$out/work/$id.json"
+  local title width fps count
+  IFS=$'\t' read -r title width fps count < <(node "$src/prepare.cjs" "$id" "$meta")
+  local args=(-v error -nostdin -y -f rawvideo -pix_fmt bgra -s:v "${width}x1080" -r "$fps" -i pipe:0)
+  if [[ $# -gt 0 ]]; then
+    "$bin" "$meta" "$src/Stage.metal" 1080 "$@" | \
+      ffmpeg "${args[@]}" -q:v 2 "$out/預覽/$id-%02d.jpg"
+    return
+  fi
+
+  local tmp="$out/work/$id.mp4"
+  "$bin" "$meta" "$src/Stage.metal" 1080 | \
+    ffmpeg "${args[@]}" -i "theater/$id/sound.m4a" -map 0:v -map 1:a -c:a copy \
+      -vf 'scale=out_color_matrix=bt709:out_range=tv,format=nv12' \
+      -c:v h264_videotoolbox -profile:v high -b:v 8500k -g "$((fps*2))" \
+      -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart \
+      -metadata title="$title" -metadata comment='NewEffects · C++ / Metal' "$tmp"
+  local actual
+  actual=$(ffprobe -v error -select_streams v -show_entries stream=nb_frames -of csv=p=0 "$tmp")
+  if [[ "$actual" != "$count" ]]; then
+    echo "$id expected $count frames, got $actual" >&2
+    return 1
+  fi
+  mv "$tmp" "$out/成片/$title-Metal.mp4"
+}
+
+if [[ ${1:-all} == all ]]; then
+  for id in third-year gemini duet lottery taipei penguin exam; do render "$id"; done
+else
+  render "$@"
+fi
