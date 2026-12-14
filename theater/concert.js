@@ -165,8 +165,7 @@ function createConcertScene(canvas, data, paintings = null) {
       gold = '#ffcf72',
       cream = '#fff4dc',
       skin = '#ffe2cb',
-      midnight = '#131229',
-      copper = '#9d3424'
+      midnight = '#131229'
     const maleIDs = [4, 6, 14, 20, 22],
       femaleIDs = [7, 8, 9, 10, 11, 13, 23, 24, 25, 27, 29]
     let chorus
@@ -249,359 +248,396 @@ function createConcertScene(canvas, data, paintings = null) {
       if (d)
         path([x - 212, 0, x - 134, 0, x + 175, 615, x - 175, 615], grad(x, 0, x, 620, '#ffeccf08', '#ffe7db2a'))
     }
+    // Cast in audience coordinates: Feng stands left, Zhixuan stands right.
+    const hairInk = '#651c2b',
+      faceEdge = '#854535'
+    function zhixuanHair(turn, bowDown) {
+      const red = grad(-14, -58, 8, 52, '#fc7859', '#d84637', '#952436')
+      oval(0, -1, 59, 65, red, hairInk, 2.8)
+      for (const d of sides) {
+        push()
+        c.scale(d, 1)
+        // The pigtails trail the head, with a second, lighter curl at the tip.
+        const flick = 7 * sin(beat * 0.5 - 0.78 + d * 0.4) + 4 * sin(beat - 1) + bowDown * 9
+        push(55, -34, 1, 0.06 * sin(beat * 0.5 + d) - 0.08 * turn * d)
+        path(
+          [
+            -7,
+            2,
+            [31, -21, 35, 22, 40, 45],
+            [52, 80, 30 + flick, 83, 28 + flick, 104],
+            [26 + flick, 94, 19 + flick, 89, 24, 73],
+            [17, 79, 5 + flick, 90, 12 + flick, 99],
+            [-6 + flick, 89, 18, 53, 7, 34],
+            [-4, 14, -5, 7, -7, 2],
+          ],
+          red,
+          hairInk,
+          2.1,
+        )
+        line([9, 1, [28, 13, 43, 55, 30 + flick, 72]], '#ff8b68', 2)
+        line([15, 31, [30, 55, 14 + flick, 67, 14 + flick, 81]], '#8e2232', 1.6)
+        path([22, 14, [54, 41, 36, 75, 48 + flick, 81], [33 + flick, 78, 49, 58, 19, 12]], '#f36749', hairInk, 1)
+        pop()
+        push(40, -45, 1, 0.045 * sin(beat + d) + 0.08 * bowDown)
+        path([-21, -4, [-11, -20, 7, -29, 19, -38], [28, -24, 23, -4, 16, 13]], red, hairInk, 2.6)
+        path([-10, -6, [3, -23, 8, -23, 15, -28], 17, -8, 13, -5, 15, 0, 9, -1, 6, 5], '#ffb599', hairInk, 1.2)
+        path([-5, -8, 3, -16, 2, -12, 14, -20, 12, -11, 16, -12, 11, 0, -1, 1], cream)
+        line([19, -34, 21, -18], '#ffae6c', 2)
+        pop()
+        pop()
+      }
+    }
+    function zhixuanFringe() {
+      const red = grad(-18, -60, 22, 12, '#fb8763', '#e94f3c', '#b72631')
+      path(
+        [
+          -54,
+          15,
+          [-67, -35, -41, -63, -8, -64],
+          [34, -72, 64, -40, 54, 15],
+          [43, 0, 29, -14, 27, -35],
+          [24, -20, 32, -11, 27, -6],
+          [10, -17, 6, -25, 2, -40],
+          [-2, -22, 10, -8, 4, 3],
+          [-15, -9, -21, -22, -19, -38],
+          [-25, -18, -40, -4, -45, 1],
+          -48,
+          16,
+        ],
+        red,
+        hairInk,
+        1.9,
+      )
+      for (let d of sides) {
+        push()
+        c.scale(d, 1)
+        path([44, -26, [39, 9, 53, 21, 36, 51], [56, 44, 61, 16, 56, -10]], red, hairInk, 1.7)
+        line([50, -4, [48, 13, 56, 18, 43, 42]], '#fb7552', 2)
+        line([1, -60, [17, -64, 38, -54, 49, -28]], '#ffab74', 2)
+        path([13, -42, 21, -45, 22, -40, 30, -44, 36, -34, 24, -36, 20, -32], '#ffac81a8')
+        push(55, -32, 0.64, d * 0.04 - 0.34)
+        path([-6, 5, -18, 32, -6, 25, 2, 31, 6, 7, 22, 21, 21, 12, 29, 13, 9, -1], midnight, ink, 2)
+        bow(0, 0, 1, '#312535', 0)
+        line([-21, -9, -8, -4], '#77707d', 2)
+        pop()
+        pop()
+      }
+      line([-9, -55, [-15, -32, -8, -15, -2, -10]], '#ff9772', 1.7)
+    }
+    function fengHair() {
+      const locks = grad(-11, -72, 4, 8, '#4c3b40', '#24212a', '#171425')
+      path(
+        [
+          -48,
+          18,
+          -56,
+          -4,
+          -59,
+          -22,
+          -66,
+          -17,
+          [-65, -37, -54, -51, -42, -52],
+          [-50, -54, -55, -51, -59, -46],
+          [-52, -62, -33, -64, -26, -61],
+          [-18, -82, 11, -78, 31, -65],
+          [49, -56, 57, -40, 58, -25],
+          64,
+          -30,
+          53,
+          14,
+          47,
+          19,
+          43,
+          -12,
+          [38, -28, 24, -41, 8, -44],
+          [-9, -49, -22, -40, -34, -25],
+          [-27, -39, -9, -46, 8, -43],
+          [-14, -34, -27, -30, -34, -13],
+          -39,
+          -21,
+          [-48, -17, -43, 9, -48, 18],
+        ],
+        locks,
+        ink,
+        2.3,
+      )
+      path(
+        [
+          -47,
+          -28,
+          [-35, -49, -7, -59, 18, -53],
+          [36, -49, 49, -36, 50, -22],
+          [28, -45, 3, -46, -7, -43],
+          [-23, -40, -35, -32, -39, -18],
+          -40,
+          -26,
+        ],
+        locks,
+      )
+      line([-27, -54, [-13, -72, 21, -72, 44, -46]], '#7d64624f', 4.8)
+      line([-6, -57, [14, -64, 33, -52, 45, -36]], '#8f73736e', 2)
+      line([-51, -38, [-47, -52, -32, -55, -28, -53]], '#78605e', 2)
+      line([-24, -56, [-17, -80, 7, -76, 24, -69]], '#ffc281aa', 2)
+      line([-42, -12, [-36, -37, -14, -40, 7, -41]], ink, 1.7)
+    }
     function vocalistHead(g, talk, turn, lean, bowDown) {
       const rx = turn * (g ? -1 : 1)
       push(rx * 7, 0, 1, lean)
-      if (g) {
-        oval(0, 1, 62, 66, '#dd5727', copper, 3)
-        for (let d of sides) oval(50 * d, 13, 10, 14, skin, copper, 2)
-        path(
-          [
-            -51,
-            -12,
-            [-49, 28, -38, 45, -4, 55],
-            [3, 58, 11, 53, 14, 51],
-            [49, 35, 53, 18, 50, -16],
-            [37, -67, -48, -72, -51, -12],
-          ],
-          grad(0, -22, 0, 48, '#e8977c', skin, '#ffe9d4'),
-          copper,
-          2.5,
-        )
-        push(rx * 8, 1 + bowDown * 11)
-        let angry = [7, 8, 10, 13, 23, 25, 26, 29].includes(k)
-        for (let d of sides) {
-          push(23 * d, 11)
-          c.scale(d, 1)
-          oval(5, 14, 10, 4, '#ff816248')
-          let blink = sin(2.33 * t + 0.8) > 0.986 || bowDown > 0.7 || ((k === 11 || k === 27) && v > 0.22)
-          if (blink) line([-12, -1, [0, 10, 14, -2]], '#5c231e', 3.4)
-          else {
-            oval(0, 0, 13.8, 9.3, '#fff9f2')
-            push(-turn * 2.8 * d)
-            oval(0, 0.2, 8.4, 10, grad(0, -9, 0, 9, '#5f1d2f', '#cb5720', '#ffc539'), '#692229', 1.1)
-            oval(0, -1, 3.8, 6.2, '#572033')
-            dot(3 * d, -4, 3.1, white)
-            dot(-2, 5, 1.6, '#ffedb9')
-            pop()
-            path([-13, -1, [0, -16, 13, -7], 20, -10, 15, -3, 19, -4, 13, 1, [5, -11, -13, -1]], '#4d1721')
-          }
-          line([-11, angry ? -13 : -17, [0, -20, 12, angry ? -20 : -14]], '#903324', 2)
-          pop()
-        }
-        line([-1, 22, 1, 23], '#df9069', 1.8)
-        if (talk > 0.07) {
-          let h = 1 + talk * sing * 7
-          oval(0, 35, 6 + sing * 2, h, '#7f252d', '#aa402b', 1.4)
-          if (h > 4) {
-            oval(0, 35 + h * 0.56, 4.2, h * 0.36, '#f48671')
-            oval(0, 35 - h * 0.65, 4, h * 0.18, white)
-          }
-        } else line([-6, 35, [0, angry ? 31 : 39, 6, 34]], '#b4503d', 1.6)
-        pop()
-        const hair = grad(-54, -31, 46, 11, '#d24b24', '#ff8d40', '#fa7434', '#b3311e')
-        path(
-          [
-            -55,
-            22,
-            [-76, -18, -48, -67, -3, -69],
-            [38, -72, 73, -38, 54, 17],
-            [28, 9, 21, -16, 12, -35],
-            [17, -12, 2, -5, 1, 0],
-            [-1, -13, -14, -16, -12, -39],
-            [-17, -19, -27, -6, -44, -2],
-            [-27, -13, -28, -18, -26, -27],
-            [-37, -13, -50, 3, -55, 22],
-          ],
-          hair,
-          copper,
-          2,
-        )
-        for (let d of sides) {
-          push()
-          c.scale(d, 1)
-          let a = sin(t * 2 + d) * 5
-          path(
-            [
-              45,
-              -23,
-              [43, 26, 35, 57, 56 + a, 81],
-              [68 + a, 94, 81 + a, 111, 68 + a, 123],
-              [102 + a, 97, 49, 76, 58, 33],
-              [59, 8, 63, -9, 45, -23],
-            ],
-            hair,
-            copper,
-            2,
+      if (g) zhixuanHair(turn, bowDown)
+      else oval(0, -7, 57, 60, '#201d29', ink, 3)
+      const edge = g ? hairInk : faceEdge
+      for (let d of sides) {
+        oval(51 * d, 9, 9, 14, g ? '#ffc5af' : '#da916d', edge, 1.9)
+        line([55 * d, 5, [50 * d, 2, 51 * d, 14]], '#bc6b55', 1.9)
+      }
+      const chin = rx * 7
+      const face = grad(
+        0,
+        -36,
+        0,
+        58,
+        ...(g ? ['#f6a68c', '#ffe3cc', '#fff0df'] : ['#d77b56', '#f5bb8d', '#ffd2a6']),
+      )
+      path(
+        [
+          -51,
+          -19,
+          [-51, 21, -46, 43, chin - 8, 54],
+          [chin, 58, chin + 7, 55, chin + 12, 52],
+          [43, 38, 52, 23, 51, -23],
+          [37, -69, -44, -67, -51, -19],
+        ],
+        face,
+        edge,
+        2.5,
+      )
+      push(rx * 8, 1 + bowDown * 9)
+      const stern = g && [7, 8, 10, 13, 23, 25, 26, 29].includes(k)
+      const blink =
+        sin(2.33 * t + (g ? 0.8 : 3.3)) > 0.986 || bowDown > 0.64 || (g && (k === 11 || k === 27) && v > 0.22)
+      for (let d of sides) {
+        push(22 * d, g ? 9 : 5)
+        c.scale(d, 1)
+        oval(5, g ? 17 : 15, 11, 3.8, g ? '#ff736259' : '#d5695021')
+        if (blink) line([-11, -1, [1, 9, 13, -2]], g ? '#641d20' : ink, 2.8)
+        else {
+          let eh = g ? 11 : 7
+          oval(0, 0, 13.4, eh, white)
+          push((rx * 2.6 + 0.58 * sin(t * 2)) * d, 0)
+          oval(
+            0,
+            0,
+            g ? 8.4 : 6.4,
+            eh,
+            grad(0, -eh, 0, eh, ...(g ? ['#61212b', '#ce501f', '#ffcb42'] : ['#1e1821', '#59372c', '#9d683a'])),
+            g ? '#702128' : '#301d20',
+            1.2,
           )
-          line([50, 2, [46, 38, 52, 63, 63 + a, 80]], '#ffb55a', 2)
-          line([d === 1 ? 9 : 1, -61, [27, -58, 43, -39, 46, -28]], '#ffcf84bb', 3)
-          line([8, -53, [20, -51, 28, -44, 34, -37]], '#ffdc9399', 5)
+          oval(0, -1, g ? 4 : 3.6, eh * 0.61, '#321420')
+          dot(2.8 * d, -eh * 0.45, g ? 3.25 : 2.1, white)
+          dot(-3 * d, eh * 0.48, 1.45, g ? '#fff1b9' : '#ffdebb')
           pop()
+          if (g) path([-13, -1, [0, -18, 13, -9], 20, -12, 15, -6, 18, -6, 13, 1, [5, -13, -13, -1]], '#491b21')
+          else line([-12, -0.5, [-2, -10, 12, -2]], '#411f23', 2.6)
         }
-        path([51, -20, 86, 25, 73, 21, 73, 39, 53, 1, 58, 33, 47, 24], midnight, ink, 1.5)
-        bow(57, -16, 0.74, ink, 0.81)
-        flower(51, -31, 1.08)
-        dot(53, 24, 3.6, gold)
-        line([53, 25, 55 + sin(3 * t) * 3, 43], gold, 2)
-        star(55 + sin(3 * t) * 3, 44, 6, gold)
-      } else {
-        let dark = grad(-53, -60, 19, 38, '#403661', '#161733', '#080c20')
-        oval(0, -8, 62, 62, dark, ink, 3)
-        path([-53, -20, [-53, 25, -24, 53, 0, 55], [25, 53, 53, 25, 53, -18]], skin, ink)
-        for (let d of sides) oval(50 * d, 10, 10, 15, '#ffc8a5', ink, 2)
-        path(
-          [
-            -48,
-            24,
-            -65,
-            1,
-            -58,
-            -9,
-            -74,
-            -12,
-            -58,
-            -25,
-            -67,
-            -31,
-            [-41, -41, -49, -68, -9, -63],
-            [-12, -71, -2, -75, 14, -74],
-            8,
-            -68,
-            [35, -72, 46, -46, 62, -45],
-            54,
-            -43,
-            73,
-            -30,
-            61,
-            -26,
-            72,
-            -10,
-            57,
-            -14,
-            49,
-            21,
-            40,
-            -7,
-            20,
-            -25,
-            [-4, -8, -23, 0, -33, -11],
-            -40,
-            11,
-            -46,
-            -2,
-          ],
-          dark,
-          ink,
-          2.5,
+        let worry = !g && [6, 20, 21, 22, 28].includes(k)
+        line(
+          [-11, stern ? -14 : worry ? -22 : -17, [0, -21, 11, stern ? -22 : -17]],
+          g ? '#8a2726' : '#34222a',
+          g ? 2.4 : 3.6,
         )
-        for (let j = 0; j < 6; j++)
-          line(
-            [
-              -52 + j * 16,
-              -29 - 12 * sin(j * 0.6),
-              [-36 + j * 16, -32 - 13 * sin(j * 0.6), -40 + j * 16, -48 - 9 * sin(j * 0.6)],
-            ],
-            '#7466ac69',
-            3,
-          )
-        push(rx * 7, 10 + 5 * bowDown, 1, 0.092 + 0.068 * sin(beat * 0.25))
-        rect(-47, -38, 102, 93, '#190e2238')
-        path(
-          [-50, -42, 50, -42, 50, 41, 40, 51, -50, 51],
-          grad(0, -42, 15, 48, '#fff4bd', '#ffe2a1'),
-          '#9b653a',
-          1.6,
-        )
-        path([40, 51, 40, 41, 50, 41], '#fffcce', '#b78a4f', 1.1)
-        rect(-10, -54, 21, 24, '#de9f49df')
-        c.font = 'italic 600 31px "Avenir Next","Arial",sans-serif'
-        c.textAlign = 'center'
-        c.textBaseline = 'middle'
-        c.fillStyle = ink
-        c.fillText('User', 0, 6)
+        if (!g) {
+          panel(-17, -10, 35, 23, 6, '#b0eeff13', '#211d2b', 3)
+          line([-18, -9, 19, -9, 29, -6], '#211d2b', 2.6)
+          line([-12, -5, -6, -5], '#ffffffae', 1.7)
+          dot(14, -6, 1.1, '#f8d69d')
+        }
         pop()
       }
+      if (g) line([-1, 22, 1, 23], '#d57d62', 1.7)
+      else {
+        line([-5, 3, [0, 0, 5, 3]], '#211d2b', 2.7)
+        line([rx * 2, 10, rx * 4 - 2, 19, rx * 4 + 2, 20], '#b56b4a', 1.5)
+        path(
+          [
+            -14,
+            30,
+            [-9, 24, -5, 24, 0, 26],
+            [5, 24, 10, 24, 14, 30],
+            [6, 28, 3, 28, 0, 29],
+            [-2, 27, -8, 28, -14, 30],
+          ],
+          '#433033',
+        )
+        path(
+          [-11, 47, [-8, 49, -7, 50, -5, 48], -4, 50, 0, 48, 4, 50, 8, 48, 12, 46, [9, 55, -8, 57, -11, 47]],
+          '#4c3432',
+        )
+      }
+      const my = g ? 35 : 36
+      if (talk > 0.07) {
+        let h = 1 + talk * sing * (g ? 7 : 6)
+        oval(0, my, 6.5 + sing * 2, h, '#732531', '#903429', 1.3)
+        if (h > 3.2) {
+          oval(0, my + h * 0.52, 4.6, h * 0.34, '#fc907e')
+          oval(0, my - h * 0.6, 4, h * 0.18, white)
+        }
+      } else line([-7, my, [0, stern ? my - 4 : my + 6, 7, my - 0.5]], '#963c35', 1.9)
+      pop()
+      if (g) zhixuanFringe()
+      else fengHair()
       pop()
     }
 
     function clothes(g, step, swish) {
       if (g) {
-        const gown = grad(
-          -121,
-          185,
-          138,
-          214,
-          '#a56b59',
-          '#fff3de',
-          '#d5b399',
-          '#fff9f1',
-          '#ffeecc',
-          '#cc9a87',
-          '#ffdfba',
-        )
-        for (let d of sides) {
-          push(d * 33 + step, 427 - abs(step) * 0.3)
-          oval(0, 0, 22, 11, '#fff0de', ink, 2)
-          pop()
-        }
-        push(swish, 0)
-        path(
-          [-41, 164, [-71, 221, -92, 303, -165, 401], [-120, 428, 91, 446, 166, 401], [98, 319, 76, 209, 41, 164]],
-          gown,
-          '#995f51',
-          2.6,
-        )
-        for (let d of sides) {
-          push()
+        for (const d of sides) {
+          push(d * 30, 208)
           c.scale(d, 1)
-          for (let j = 1; j <= 4; j++) {
-            let i = j / 4
-            path(
-              [
-                37 * i,
-                184,
-                [55 * i, 266, 104 * i, 380, 154 * i, 405],
-                133 * i,
-                411,
-                [90 * i, 312, 52 * i, 219, 37 * i, 184],
-              ],
-              '#af69522f',
-            )
-            line([42 * i, 190, [60 * i, 280, 95 * i, 335, 149 * i, 399]], '#fff7e7ad', 2)
-          }
-          for (let j = 0; j < 3; j++) {
-            let y = 188 + j * 45,
-              x = 86 + j * 24
-            path(
-              [0, 172, [12, y + 29, x - 49, y + 75, x, y + 93], [x - 14, y + 57, x - 25, y + 17, 43, 168]],
-              gown,
-              '#b3714e',
-              2,
-            )
-            line([0, 172, [12, y + 28, x - 49, y + 69, x - 3, y + 87]], gold, 2.7)
-          }
-          pop()
-        }
-        line([-155, 390, [-54, 430, 61, 428, 155, 391]], '#a86538', 2.8)
-        for (let j = -9; j <= 9; j++) star(j * 16, 406 - j * j * 0.28, 3.5, '#d5903b')
-        pop()
-        path(
-          [
-            -17,
-            31,
-            -18,
-            61,
-            [-34, 65, -62, 57, -69, 87],
-            -47,
-            122,
-            45,
-            122,
-            68,
-            88,
-            [65, 58, 43, 67, 18, 61],
-            17,
-            31,
-          ],
-          skin,
-          '#974f46',
-          2.6,
-        )
-        path([-56, 84, [-36, 80, -17, 86, 0, 100], [16, 85, 32, 80, 56, 84], 47, 129, -47, 129], gown, ink, 3)
-        for (let d of sides) {
-          push()
-          c.scale(d, 1)
+          const swing = d * step * 0.57
           path(
             [
-              0,
-              103,
-              [23, 89, 53, 87, 72, 77],
-              81,
-              96,
-              [76, 101, 68, 92, 63, 101],
-              [53, 108, 47, 98, 41, 104],
-              [29, 110, 27, 105, 19, 108],
-              0,
-              118,
+              -19,
+              -9,
+              21,
+              -9,
+              [18, 63, swing + 15, 91, swing + 13, 122],
+              swing - 14,
+              122,
+              [swing - 13, 69, -19, 53, -19, -9],
             ],
-            cream,
-            '#b47648',
-            1.7,
+            skin,
+            faceEdge,
+            2.3,
           )
-          line([1, 107, [34, 89, 45, 97, 73, 84]], gold, 2)
+          push(swing, 0)
+          path(
+            [-14, 110, [0, 116, 14, 110], [18, 152, 10, 167, 9, 197], -10, 198, [-12, 173, -20, 133, -14, 110]],
+            grad(-15, 0, 16, 0, '#241d2a', '#413044', '#191828'),
+            ink,
+            2,
+          )
+          path(
+            [
+              -12,
+              190,
+              [3, 186, 13, 191],
+              17,
+              202,
+              [28, 205, 29, 215, 26, 223],
+              -16,
+              223,
+              [-19, 206, -15, 198, -12, 190],
+            ],
+            grad(0, 190, 0, 222, '#32202a', '#764439', '#321c20'),
+            ink,
+            2.2,
+          )
+          line([-11, 202, [0, 198, 17, 202]], ink, 5)
+          line([-4, 211, [5, 208, 17, 211]], '#dfa689', 1.7)
+          line([-15, 222, 24, 222], '#22182a', 4)
+          pop()
           pop()
         }
-        line([-22, 60, [0, 86, 22, 60]], ink, 5)
-        flower(0, 70, 0.48)
+        push(swish * 0.8, 0, 1, -0.0045 * step)
+        const blackDress = grad(-90, 165, 92, 178, '#191725', '#3d2d38', '#221f2a', '#41313d', '#1b1925')
         path(
-          [-47, 118, [0, 132, 47, 118], 41, 168, 0, 196, -41, 168],
-          grad(-46, 134, 51, 134, midnight, '#483044', midnight),
+          [-45, 151, [-59, 179, -74, 200, -101, 236], [-62, 256, 56, 257, 101, 236], [85, 211, 61, 171, 45, 151]],
+          blackDress,
           ink,
-          3,
+          2.8,
         )
-        line([-44, 122, [0, 136, 44, 122]], gold, 2)
-        line([-40, 164, 0, 188, 42, 164], gold, 2)
-        for (let d of sides) for (let j = 0; j < 3; j++) dot(19 * d, 136 + 14 * j, 2.6, gold)
-        path([36, 166, 64, 251, 52, 245, 45, 261, 32, 187, 14, 239, 5, 227, 1, 228, 29, 164], midnight, ink, 2)
-        flower(36, 170, 0.95)
-        flower(53, 156, 0.5)
-      } else {
-        for (let d of sides) {
-          push(0, 0)
-          c.scale(d, 1)
-          let z = d * step
-          path(
-            [0, 177, 62, 177, 60 + z * 0.5, 309, 71 + z, 418, 19 + z, 421, 13 + 0.5 * z, 308, 0, 221],
-            grad(0, 260, 64, 270, '#131024', '#312939', '#0d0c1c'),
-            ink,
-            2.4,
-          )
-          line([36, 239, 41 + 0.5 * z, 293, 37 + 0.5 * z, 307, 47 + z, 414], '#504256', 2)
-          path(
-            [22 + z, 410, 64 + z, 410, 68 + z, 416, [88 + z, 422, 96 + z, 426, 90 + z, 438], 18 + z, 438],
-            midnight,
-            ink,
-            2.4,
-          )
-          line([66 + z, 421, 79 + z, 426], '#938da0', 2.4)
-          pop()
+        for (let n = -3; n <= 3; n++) {
+          const h = n * 11.8
+          path([h, 159, h * 2 - 6, 248 - n * n * 0.86, h * 2 + 6, 248 - n * n * 0.86], '#100d1c77')
+          line([h, 163, h * 2, 246 - n * n * 0.86], '#150c1d', 1.25)
         }
-        path([-22, 42, -23, 65, -69, 77, -46, 188, 54, 185, 67, 75, 24, 63, 23, 34], skin, ink, 2)
+        line([-93, 227, [-53, 245, 54, 245, 93, 227]], '#fa4240', 3.5)
+        line([-95, 233, [-58, 250, 59, 250, 95, 233]], '#cb2730', 2.4)
+        pop()
         path(
-          [-34, 59, 0, 71, 32, 59, 63, 77, 24, 193, -29, 193, -63, 75],
-          grad(0, 68, 0, 149, '#fffcf3', '#c9bdd3', '#fffaf5'),
-          ink,
+          [-19, 36, -20, 61, -58, 69, -45, 117, -44, 159, 44, 159, 45, 117, 58, 69, 20, 61, 19, 36],
+          skin,
+          faceEdge,
           2,
         )
-        for (let j = 0; j < 4; j++) dot(0, 91 + j * 16, 2.6, ink)
+        path([-25, 59, -64, 71, -50, 115, -44, 154, 44, 154, 50, 115, 64, 71, 25, 59, 0, 80], blackDress, ink, 2.8)
+        path([-23, 57, -30, 68, 0, 115, 30, 68, 23, 57, 0, 70], white, '#614442', 1.5)
+        for (let i = 0; i < 2; i++) dot(0, 119 + i * 16, 3.9, gold, ink, 1.3)
         for (let d of sides) {
           push()
           c.scale(d, 1)
-          path(
-            [28, 59, 74, 72, [104, 76, 64, 142, 62, 160], 72, 224, [19, 223, 0, 207, -2, 175]],
-            grad(0, 170, 84, 170, '#151123', '#343041', '#110d1c'),
-            ink,
-            3,
-          )
-          path(
-            [0, 167, 52, 94, 38, 88, 53, 77, 29, 58],
-            grad(14, 85, 51, 108, '#171125', '#4a415e', '#191627'),
-            ink,
-            1.6,
-          )
-          line([30, 61, 1, 166], '#92717c', 1.2)
+          line([28, 85, [43, 102, 22, 130, 25, 145]], '#1d1320', 1.5)
+          path([2, 76, 18, 104, 25, 98, 13, 75], '#dc2136', '#791926', 1.7)
           pop()
         }
-        path([39, 116, 47, 107, 50, 111, 59, 106, 60, 116], cream)
-        line([35, 118, 63, 118], ink, 3)
-        bow(0, 72, 0.92, ink)
-        dot(0, 72, 4, '#453343')
-        dot(3, 171, 3, gold)
+        bow(0, 77, 0.96, '#e02c38', 0.035 * sin(beat))
+        panel(-47, 146, 94, 14, 3, '#160f1a', '#100e18', 1.4)
+        panel(-11, 144, 22, 18, 2, '#34222a', '#f6b54f', 3.2)
+        line([0, 153, 10, 153], gold, 1.7)
+      } else {
+        for (const d of sides) {
+          push()
+          c.scale(d, 1)
+          const z = d * step
+          path(
+            [0, 172, 58, 178, 55 + z * 0.52, 300, 63 + z, 407, 17 + z, 409, 12 + 0.45 * z, 307, 0, 219],
+            grad(1, 183, 63, 194, '#263657', '#5278a1', '#6083a6', '#324d73'),
+            ink,
+            2.7,
+          )
+          line([48, 208, 47 + z * 0.5, 292, 53 + z, 399], '#bbccd787', 1.5)
+          line([51 + z * 0.5, 299, 29 + z * 0.5, 307, 43 + z * 0.5, 314], '#30486b', 2.7)
+          line([17 + z, 396, 54 + z, 391], '#354d6e', 3)
+          path(
+            [18 + z, 406, 56 + z, 404, 61 + z, 413, [81 + z, 416, 87 + z, 426, 80 + z, 434], 14 + z, 434],
+            grad(0, 405, 0, 434, '#e4d5d6', '#fffefd', '#b3a5b3'),
+            ink,
+            2.7,
+          )
+          line([17 + z, 427, 82 + z, 427], '#fffff8', 4)
+          for (let i = 0; i < 3; i++)
+            line([43 + z + i * 5, 410 + i * 2, 51 + z + i * 5, 410 + i * 2], '#9a8b90', 1.6)
+          pop()
+        }
+        path(
+          [-21, 39, -24, 64, -66, 79, -54, 190, 54, 190, 66, 79, 24, 64, 21, 39],
+          grad(0, 36, 0, 74, '#b76545', '#efb487'),
+          faceEdge,
+          2,
+        )
+        path(
+          [-29, 61, [-12, 82, 12, 82, 29, 61], 60, 79, 51, 193, [-5, 198, -6, 198, -51, 193], -60, 79],
+          grad(0, 77, 0, 193, '#34313d', '#12141e'),
+          ink,
+          2.4,
+        )
+        line([-23, 72, [0, 89, 23, 72]], '#51424b', 2.2)
+        for (const d of sides) {
+          push()
+          c.scale(d, 1)
+          path(
+            [28, 56, 75, 71, [82, 93, 65, 122, 66, 149], 72, 190, 55, 199, 31, 197, 24, 118],
+            grad(23, 63, 78, 78, '#d0a070', '#ffe0b8', '#c59267'),
+            ink,
+            2.4,
+          )
+          path([21, 54, 37, 52, 57, 76, 51, 89, 35, 80, 25, 86], '#202b49', ink, 2)
+          path([21, 54, 37, 51, 55, 71, 34, 64, 25, 74], '#616c82', ink, 1.6)
+          dot(45, 78, 2.5, gold, '#5b3824', 1.4)
+          line([26, 85, 35, 195], '#855c43', 1.6)
+          line([34, 183, 67, 180], '#ad8052', 2.4)
+          line([58, 142, 45, 164], '#bc875a', 3.2)
+          pop()
+        }
+        path([36, 106, 61, 103, 60, 129, 47, 134, 37, 130], null, '#ad7d52', 1.5)
+        line([36, 110, 61, 107], '#ba8b65', 1.3)
       }
     }
     function finger(x, y, dir, g, point) {
-      const shade = g ? '#c59483' : '#a75848',
-        fill = g ? white : skin
+      const shade = g ? '#ae6755' : faceEdge,
+        fill = g ? skin : '#f6bd8e'
       push(x, y, 1, dir)
       for (let i = 0; i < 4; i++) {
         let length = point ? (i === 0 ? 28 : 10) : [21, 25, 21, 16][i]
@@ -615,22 +651,21 @@ function createConcertScene(canvas, data, paintings = null) {
       pop()
     }
     function arm(g, hold, motion, lift, side, bowing) {
-      // Animate shoulder, elbow and wrist separately. Mirror for the partner facing left.
-      const sleeve = g ? '#ffefdc' : '#242032',
-        shadow = g ? '#a96651' : ink,
-        hand = g ? '#fff6ea' : skin
-      let sx = g ? 60 : 74,
-        sy = 86,
-        ex = g ? 85 : 106,
+      const hand = g ? skin : '#f6bd8e',
+        sleeve = g ? skin : '#bd8b63',
+        shadow = g ? '#a3644c' : '#62402e'
+      let sx = g ? 55 : 66,
+        sy = 85,
+        ex = g ? 83 : 101,
         ey = 152
       let hx, hy, angle
+      const point = g && [9, 12, 13, 25, 26, 29].includes(k)
       if (hold) {
-        hx = (g ? 47 : 53) - lift * 11 + motion * 4
-        hy = 159 - 80 * lift + 6 * motion + 5 * bowing
-        angle = -0.25 + 0.58 * lift
+        hx = (g ? 47 : 53) - lift * 8 + motion * 4
+        hy = 159 - 74 * lift + 5 * motion + 6 * bowing
+        angle = -0.2 + 0.61 * lift
       } else {
         const open = (row ? lift : 0.6) * (0.68 + 0.27 * motion)
-        let point = g && [9, 12, 13, 25, 26, 29].includes(k)
         hx = 77 + 100 * open
         hy = 206 - 130 * open
         ex = 82 + 50 * open
@@ -642,11 +677,11 @@ function createConcertScene(canvas, data, paintings = null) {
           hx = 154 + motion * 7
           hy = 72 + motion * 14
           angle = k === 29 ? -1.43 : -0.34
-        } else if ((g && k === 24) || (!g && k === 22)) {
+        } else if ((g && k === 24) || (!g && (k === 22 || k === 30))) {
           ex = 119
-          ey = 100
+          ey = 93
           hx = 70
-          hy = 27 + motion * 8
+          hy = 22 + motion * 8
           angle = -1.78
         } else if (k === 6 || k === 11 || k === 23) {
           ex = 93
@@ -654,6 +689,18 @@ function createConcertScene(canvas, data, paintings = null) {
           hx = 21 + motion * 4
           hy = 106
           angle = -2.77
+        } else if (g && (k === 7 || k === 21)) {
+          ex = 89
+          ey = 135
+          hx = 39
+          hy = 144
+          angle = 2.97
+        } else if (k === 19 || k === 17 || k === 15) {
+          ex = 115
+          ey = 91
+          hx = 172
+          hy = 69 + motion * 15
+          angle = -0.43
         }
         if (bowing > 0.5) {
           hx = 47
@@ -663,30 +710,42 @@ function createConcertScene(canvas, data, paintings = null) {
       }
       push()
       c.scale(side, 1)
-      let w = g ? 24 : 34
-      const upper = [sx, sy, ex, ey],
-        lower = [ex, ey, hx, hy]
-      for (let a of [upper, lower]) {
-        line(a, shadow, w + 4)
-        line(a, sleeve, w)
-        line([a[0] + 5, a[1], a[2] + 5, a[3]], g ? '#fffaf1' : '#403447', g ? 6 : 4)
+      const w = g ? 20 : 34
+      for (const [x1, y1, x2, y2] of [
+        [sx, sy, ex, ey],
+        [ex, ey, hx, hy],
+      ]) {
+        line([x1, y1, x2, y2], shadow, w + 3)
+        line([x1, y1, x2, y2], sleeve, w)
+        line([x1 + 4, y1, x2 + 4, y2], g ? '#ffeddb' : '#d9af85', g ? 4 : 10)
       }
       if (g) {
-        path([51, 78, [73, 73, 77, 93, 89, 100], 66, 114, 50, 105], cream, '#b6734a', 2)
-        line([54, 98, 68, 106, 85, 98], gold, 2)
-        line([ex, ey, hx, hy], white, 22)
-        dot(ex, ey, 12, white)
-      } else {
-        const a = Math.atan2(hy - ey, hx - ex)
-        push(hx, hy, 1, a)
-        rect(-18, -15, 19, 30, white)
-        rect(-22, -15, 4, 30, ink)
-        dot(-10, 7, 2.7, gold)
+        push(sx, sy, 1, -Math.atan2(ex - sx, ey - sy))
+        path(
+          [-13, -15, [-1, -25, 15, -21, 19, -10], [26, 3, 18, 12, 14, 21], -14, 21, [-18, 11, -23, -6, -13, -15]],
+          grad(-16, -8, 15, 18, '#473544', '#17141f'),
+          ink,
+          1.8,
+        )
+        panel(-15, 17, 30, 8, 2, '#231b28', ink, 1.5)
         pop()
       }
+      const a = Math.atan2(hy - ey, hx - ex)
+      push(hx, hy, 1, a)
+      if (g) {
+        if (!hold) for (let j = -11; j <= 11; j += 5.5) dot(-10, j, 3.1, '#ef9e39', '#94431b', 1)
+      } else {
+        panel(-22, -18, 16, 36, 3, '#d2a882', '#714830', 1.4)
+        if (hold) {
+          panel(-13, -16, 10, 32, 3, '#28202a', ink, 1)
+          panel(-17, -8, 15, 16, 4, '#364158', ink, 2)
+          line([-13, -5, -7, -5], '#8597ad', 2)
+        }
+      }
+      pop()
       if (hold) {
         push(hx, hy, 1, -angle)
-        line([0, 40, [1, 115, -65, 232, 20, 435]], '#140d21', 2.8)
+        line([0, 40, [1, 115, -65, 232, 20, 435]], '#140d21', 2.6)
         panel(-7, -26, 14, 67, 5, grad(-6, 1, 7, 1, '#38304c', '#ccc5cb', '#463958'), ink, 2)
         panel(-15, -46, 30, 35, 14, grad(-13, -40, 16, -20, '#392a48', '#d6d5dc', '#78627e', '#261d39'), ink, 2)
         for (let j = 0; j < 4; j++) line([-12, -38 + 6 * j, 12, -38 + 6 * j], ink, 2)
@@ -694,7 +753,7 @@ function createConcertScene(canvas, data, paintings = null) {
         panel(-12, -10, 29, 26, 10, hand, g ? '#a36956' : '#ac5841', 1.6)
         for (let i = -4; i <= 10; i += 6) line([-9, i, 5, i], '#bc836a', 1.1)
         pop()
-      } else finger(hx, hy, angle, g, g && [9, 12, 13, 25, 26].includes(k))
+      } else finger(hx, hy, angle, g, point && k !== 29)
       pop()
     }
 
@@ -715,50 +774,13 @@ function createConcertScene(canvas, data, paintings = null) {
       const turn = k === 15 || (k === 21 && g) ? -0.95 : k === 31 ? 0 : sin(beat * 0.125) * 0.28 + 0.6
       push(x, 615, scale)
       push(sway, -435 + 3 * wave + 2 * bump + bowDown * 24, 1, 0.023 * wave + dir * turn * 0.025)
-      if (g) {
-        const a = 18 * wave + 8 * breath
-        path(
-          [
-            -58,
-            -8,
-            [-64, 74, -142, 186, -97 + a, 254],
-            [-58, 281, 36, 253, 103 + a, 234],
-            [129, 145, 54, 66, 56, -7],
-          ],
-          grad(-110, 0, 110, 25, '#e4612d', '#822423', '#c34722'),
-          copper,
-          3,
-        )
-        for (let d of sides) {
-          push()
-          c.scale(d, 1)
-          for (let j = 0; j < 3; j++) {
-            let i = sin(t * 2.5 + d + j * 0.4) * 14 * d,
-              h = j * 14
-            path(
-              [
-                41,
-                0,
-                [84 + h, 59, 40 + h, 115, 91 + h + i, 168],
-                [147 + h + i, 219, 101 + h + i, 248, 82 + h + i, 231],
-                [123 + h + i, 240, 115 + h + i, 206, 70 + h + i, 173],
-                [13 + h, 131, 67 + h, 65, 41, 0],
-              ],
-              grad(70, 20, 135, 236, '#b43222', '#ff8733', '#d64724'),
-              copper,
-              1.7,
-            )
-            line([59 + h, 36, [79 + h, 131, 137 + h + i, 190, 113 + h + i, 216]], '#ffc47b', 1.7)
-          }
-          pop()
-        }
-      }
       clothes(g, step, wave * 4)
-      arm(g, false, wave, lift, -dir, bowDown)
+      const micSide = g && [9, 12, 13, 25, 26, 29].includes(k) ? 1 : dir
+      arm(g, false, wave, lift, -micSide, bowDown)
       push(bowDown * dir * 19, 46 * bowDown + 2 * breath)
       vocalistHead(g, now ? lift : 0, turn, 0.066 * wave + dir * 0.085 * turn + dir * bowDown * 0.22, bowDown)
       pop()
-      arm(g, true, wave, lift, dir, bowDown)
+      arm(g, true, wave, lift, micSide, bowDown)
       if (k === 22 && !g) {
         for (let i = 0; i < 3; i++) star(86 + i * 12, -17 - i * 14 + wave * 4, 5 + i, '#a5f1ff')
       }
@@ -768,7 +790,7 @@ function createConcertScene(canvas, data, paintings = null) {
     function program() {
       let mono = maleIDs.includes(k) ? -1 : femaleIDs.includes(k) ? 1 : 0
       const wide = [0, 3, 15, 16, 17, 18, 19, 31].includes(k)
-      const distance = mono ? 485 : k === 15 ? 123 : wide ? 184 : 176
+      const distance = mono ? 485 : k === 15 ? 137 : wide ? 184 : 171
       const left = 640 - distance,
         right = 640 + distance
       let zoom = mono
@@ -781,15 +803,15 @@ function createConcertScene(canvas, data, paintings = null) {
             : 1.05
           : 1.61
       let target = mono ? 640 + distance * mono : 640
-      let y = wide ? 360 : mono ? (mono < 0 ? 111 : 146) + 277 / zoom : 265
-      let aside = mono ? mono * 74 : 0
+      let y = wide ? 360 : mono ? (mono < 0 ? 96 : 109) + 278 / zoom : 255
+      let aside = mono ? mono * 152 : 0
       if (k === 16) {
         zoom = 2.13
-        y = 544
+        y = 533
       }
       if (k === 1) {
-        zoom = 2.54
-        y = 342
+        zoom = 2.02
+        y = 314
       }
       if (k === 18) {
         zoom = 1.24

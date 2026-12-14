@@ -6,7 +6,7 @@
 
 [鋒兄音樂劇場](https://neweffects.vercel.app/theater.html)收錄[請叫我的名字](https://neweffects.vercel.app/theater.html#duet)、[統一發票頭獎得主鋒兄・威力彩頭獎得主塗哥](https://neweffects.vercel.app/theater.html#lottery)、[台北有鋒兄真好](https://neweffects.vercel.app/theater.html#taipei)、[愛拼不會贏](https://neweffects.vercel.app/theater.html#penguin)、[三年的見異思遷](https://neweffects.vercel.app/theater.html#third-year)與[Gemini認為妳出現幻覺](https://neweffects.vercel.app/theater.html#gemini)。[鋒兄劇場](https://neweffects.vercel.app/theater.html#exam)播出《高考三級資訊處理榜首鋒兄小劇場》。
 
-《三年的見異思遷》由かなえ先生與犬山たまき日文對唱，可點選日文歌詞或繁中翻譯跳轉。《Gemini認為妳出現幻覺》由十位角色同台演出。GitHub Releases 提供[三年的見異思遷](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-third-year-2026-12-14)與[Gemini認為妳出現幻覺](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-gemini-2026-12-14)的圖片版及程式碼版 MP4。
+《三年的見異思遷》由鋒兄（畫面左側）與芷萱（畫面右側）同台演出，保留かなえ先生與犬山たまき的日文對唱，可點選日文歌詞或繁中翻譯跳轉。《Gemini認為妳出現幻覺》由十位角色同台演出。GitHub Releases 提供[三年的見異思遷（鋒兄與芷萱版）](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-third-year-2026-12-14-v2)、[三年的見異思遷（初版）](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-third-year-2026-12-14)與[Gemini認為妳出現幻覺](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-gemini-2026-12-14)的圖片版及程式碼版 MP4。
 
 《愛拼不會贏》保留 4:3 畫面，可從 [GitHub Releases](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-penguin-2026-12-14) 下載原版、重新繪製版和程式碼版 MP4。
 
