@@ -537,7 +537,7 @@ const BASE_CHARACTER_GROUPS = [
   {sheet:'stage',title:'舞台九人 · 黃昏演出',src:'assets/ref/stage9.webp',colors:['#918be8','#f9b38e'],count:9,solo:true,lineup:true}
 ];
 const CHARACTER_GROUPS = song.cast[0][0] === 'anaru'
-  ? [{sheet:'anaru', title:'生徒会六人', src:'assets/ref/anaru6.png', colors:['#49b4ef','#ffe14a'], count:6}]
+  ? [{sheet:'anaru', title:'生徒会六人', src:'assets/ref/anaru6.png', colors:['#49b4ef','#ffe14a'], count:6, solo:true, lineup:true}]
   : song.cast[0][0] === 'kaze'
   // 風の中は走るっきゃないっ！：官方 OP 立繪六人＋單曲封面少女的跑步造型
   ? [{sheet:'kaze', title:'風の中 · 七人（含封面少女）', src:'assets/ref/kaze/group.png', colors:['#3fd0d8','#f7a9c0'], count:7, solo:true}]

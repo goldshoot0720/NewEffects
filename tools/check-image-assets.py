@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Validate deployed artwork and the shared outlines of adjacent cutouts (Pillow)."""
+from collections import defaultdict
+from hashlib import sha256
 import json
 import re
 import subprocess
@@ -36,17 +38,40 @@ for members in cast.values():
         name = (CAST / member['file']).as_posix()
         assert sizes.get(name) == (member['w'], member['h']), f'Incorrect cutout dimensions: {name}'
 
-# These shoe, sleeve and hand pixels belong to only one performer in the original lineups.
-contacts = [('kaiji', 2, 434, 690), ('kaiji', 4, 854, 325), ('kaiji', 4, 850, 698),
-            ('matryoshka', 4, 1060, 285), ('matryoshka', 3, 675, 679)]
-for group, expected, x, y in contacts:
-    owners = []
-    for index, member in enumerate(cast[group]):
+# Gallery artwork can be rearranged across sheets. Check every pair of
+# intersecting crop rectangles in source space, including hands and footwear.
+sheets = defaultdict(list)
+portraits, hashes = set(), set()
+for group, members in cast.items():
+    if group == 'mirai':  # Retired composite, never listed as an individual.
+        continue
+    for member in members:
+        file = ROOT / CAST / member['file']
+        sheet = member['sheet']
+        assert sheet.startswith('live/'), f'Unexpected artwork source: {file}'
+        assert member['portrait'] not in portraits, f'Repeated portrait: {file}'
+        portraits.add(member['portrait'])
+        digest = sha256(file.read_bytes()).digest()
+        assert digest not in hashes, f'Duplicate figure: {file}'
+        hashes.add(digest)
+        with Image.open(file) as image:
+            assert image.mode == 'RGBA', f'Missing alpha: {file}'
+            alpha = image.getchannel('A')
+            l, t, r, b = alpha.getbbox()
+            assert min(l, t, image.width - r, image.height - b) >= 4, f'Insufficient padding: {file}'
+            assert 0 <= member['headX'] < image.width and 0 <= member['headY'] < image.height, file
         sx, sy = member['source']
-        if 0 <= x - sx < member['w'] and 0 <= y - sy < member['h']:
-            with Image.open(ROOT / CAST / member['file']) as image:
-                if image.getpixel((x - sx, y - sy))[3] > 100:
-                    owners.append(index)
-    assert owners == [expected], f'{group} pixel {(x, y)}: expected {expected}, found {owners}'
+        for x, y, other, filename in sheets[sheet]:
+            left, top = max(x, sx), max(y, sy)
+            right = min(x + other.width, sx + alpha.width)
+            bottom = min(y + other.height, sy + alpha.height)
+            if left >= right or top >= bottom:
+                continue
+            a = alpha.crop((left - sx, top - sy, right - sx, bottom - sy))
+            b = other.crop((left - x, top - y, right - x, bottom - y))
+            assert all(not (i and j) for i, j in zip(a.tobytes(), b.tobytes())), (file, filename)
+        sheets[sheet].append((sx, sy, alpha, file.name))
 
-print(f'Checked {len(sizes)} raster images and {sum(map(len, cast.values()))} cutouts.')
+assert portraits == set(range(160)), 'Incomplete cast or portrait indices'
+assert sizes[str(CAST / 'portraits.webp')] == (16 * 96, 10 * 96)
+print(f'Checked {len(sizes)} raster images and {len(portraits)} cutouts from {len(sheets)} sheets.')

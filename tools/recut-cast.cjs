@@ -1,5 +1,5 @@
 // node tools/recut-cast.cjs [transparent-sheet-directory] (npm package sharp).
-// An optional six-pair set 0,2,...10.png + roof,idola,idolb.png supplies new artwork.
+// Supply all sheets or just the sets to replace. cast.json specifies membership and order.
 // With no arguments re-trim existing individual PNGs and refresh the portrait atlas.
 const fs = require("node:fs"),
   path = require("node:path"),
@@ -8,6 +8,21 @@ const root = path.resolve(__dirname, "../assets/ref/cast");
 const manifest = path.join(root, "cast.json");
 const cast = JSON.parse(fs.readFileSync(manifest));
 const sheets = process.argv[2];
+// For raised hands, hats and long ponytails the topmost pixels are off-centre.
+// Locate these faces in normalized sprite coordinates for playlist thumbnails.
+const portraitCenters = {
+  "anaru-1.png": [0.72, 0.19],
+  "anaru-2.png": [0.42, 0.22],
+  "kaguya-1.png": [0.64, 0.13],
+  "kaze-2.png": [0.51, 0.20],
+  "lucky-0.png": [0.50, 0.21],
+  "lucky-1.png": [0.50, 0.19],
+  "major-3.png": [0.52, 0.19],
+  "major-6.png": [0.47, 0.21],
+  "stage-0.png": [0.55, 0.16],
+  "stage-8.png": [0.44, 0.17],
+  "vwest-3.png": [0.57, 0.21],
+};
 const tile = 96,
   cols = 16;
 // Segment by alpha, not fixed-width columns. Hands, hair and shoes can cross the
@@ -96,7 +111,6 @@ async function cut(m, image, parts, sheet) {
     m.headY = Math.round(height * 0.105) + pad;
     m.sheet = "live/" + sheet + ".png";
     m.source = [left, top];
-    m.intact = true;
   } else {
     m.headX -= left;
     m.headY -= top;
@@ -111,7 +125,7 @@ async function cut(m, image, parts, sheet) {
 async function split(id, targets) {
   const image = await pixels(path.join(sheets, id + ".png"));
   const figures = image.parts
-    .filter((p) => p.n > image.w * image.h * 0.05)
+    .filter((p) => p.n > image.w * image.h * 0.023 && p.bot - p.top > image.h * 0.52)
     .sort((a, b) => a.lo - b.lo);
   if (figures.length !== targets.length)
     throw Error("Check silhouettes in sheet " + id);
@@ -120,10 +134,21 @@ async function split(id, targets) {
 }
 async function main() {
   if (sheets) {
-    for (let i = 0; i < 12; i += 2) await split(i, cast.casual.slice(i, i + 2));
-    await split("roof", cast.rooftop.slice(0, 3));
-    await split("idola", cast.idol.slice(0, 3));
-    await split("idolb", cast.idol.slice(3));
+    const groups = new Map();
+    for (const member of Object.values(cast).flat()) {
+      if (!member.sheet.startsWith("live/")) continue;
+      const id = path.basename(member.sheet, ".png");
+      if (!groups.has(id)) groups.set(id, []);
+      groups.get(id).push(member);
+    }
+    let updated = 0;
+    for (const [id, targets] of groups) {
+      if (!fs.existsSync(path.join(sheets, id + ".png"))) continue;
+      await split(id, targets);
+      updated += targets.length;
+    }
+    if (!updated) throw Error("No known cast sheets in " + sheets);
+    console.log("New illustrations:", updated);
   }
   for (const [sheet, order] of [
     ["idol", [4, 0, 1, 2, 3]],
@@ -138,13 +163,18 @@ async function main() {
     if (key === "mirai") continue; // old composite, not a gallery cutout
     for (const m of items) {
       const source = path.join(root, m.file);
-      if (!sheets || !m.sheet.startsWith("live/")) {
+      if (!sheets) {
         const image = await pixels(source);
         // Keep separate accessories; discard isolated specks below 0.002% of area.
         const parts = image.parts.filter(
           (p) => p.n >= Math.max(4, image.parts[0].n * 0.00002),
         );
         await cut(m, image, parts);
+      }
+      const center = portraitCenters[m.file];
+      if (center) {
+        m.headX = Math.round(m.w * center[0]);
+        m.headY = Math.round(m.h * center[1]);
       }
       const size = Math.min(m.w, Math.round(m.h * 0.3));
       const left = Math.max(
