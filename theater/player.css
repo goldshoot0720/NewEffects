@@ -320,6 +320,9 @@ h2 {
 .thumb img[data-panel='1'] {
   transform: translateX(-50%);
 }
+.thumb img[data-panel='2'] {
+  transform: translateY(-50%);
+}
 #playlist strong {
   display: block;
   font-size: 15px;
@@ -372,6 +375,11 @@ h2 {
 }
 #lines button[aria-current] {
   font-weight: 650;
+}
+#lines button small {
+  display: block;
+  font-size: 0.93em;
+  color: var(--muted);
 }
 #lines button:focus-visible {
   outline-offset: -3px;

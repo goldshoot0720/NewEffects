@@ -29,7 +29,7 @@
       f = Math.floor(t * film.fps + 0.00001)
     if (!force && lastFrame === f) return
     lastFrame = f
-    render(t, captions)
+    render(t === 0 && audio.paused && film.preview ? film.preview : t, captions)
     seek.value = t
     seek.setAttribute('aria-valuetext', clock(t))
     $('clock').textContent = clock(t) + ' / ' + clock(film.seconds)
@@ -84,7 +84,8 @@
     $('code').setAttribute('aria-pressed', String(!art))
     status.textContent = ''
     const draw = () => {
-      render = scene(frame, film.scene, film.cues, illustrated ? images : null)
+      const sheets = illustrated ? images : null
+      render = film.shots ? createConcertScene(frame, film, sheets) : scene(frame, film.scene, film.cues, sheets)
       paint(true)
     }
     if (!art || images) {
@@ -133,6 +134,7 @@
     $('byline').textContent = film.subtitle
     $('program').textContent = section
     $('cueHeading').textContent = story ? '逐句台詞' : '逐句歌詞'
+    $('cc').title = film.bilingual ? '顯示或關閉日文與繁體中文字幕' : '顯示或關閉繁體中文字幕'
     $(story ? 'storyLink' : 'musicLink').setAttribute('aria-current', 'page')
     $(story ? 'musicLink' : 'storyLink').removeAttribute('aria-current')
     const rows = []
@@ -166,7 +168,17 @@
           time = document.createElement('time')
         const sec = cue[0] / film.fps
         time.textContent = clock(sec)
-        button.append(time, document.createTextNode(textOf(film, cue)))
+        button.append(time)
+        if (film.bilingual) {
+          const pair = document.createElement('span'),
+            lyric = document.createElement('span'),
+            translation = document.createElement('small')
+          lyric.lang = 'ja'
+          lyric.textContent = cue[2]
+          translation.textContent = cue[3]
+          pair.append(lyric, translation)
+          button.append(pair)
+        } else button.append(textOf(film, cue))
         button.onclick = () => jump(sec + 0.003)
         li.append(button)
         return li
