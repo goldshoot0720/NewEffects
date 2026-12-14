@@ -4,17 +4,32 @@
 
 ## 鋒兄音樂劇場與鋒兄劇場
 
-[鋒兄音樂劇場](https://neweffects.vercel.app/theater.html)收錄[請叫我的名字](https://neweffects.vercel.app/theater.html#duet)、[統一發票頭獎得主鋒兄・威力彩頭獎得主塗哥](https://neweffects.vercel.app/theater.html#lottery)、[台北有鋒兄真好](https://neweffects.vercel.app/theater.html#taipei)、[愛拼不會贏](https://neweffects.vercel.app/theater.html#penguin)、[三年的見異思遷](https://neweffects.vercel.app/theater.html#third-year)與[Gemini認為妳出現幻覺](https://neweffects.vercel.app/theater.html#gemini)。[鋒兄劇場](https://neweffects.vercel.app/theater.html#exam)播出《高考三級資訊處理榜首鋒兄小劇場》。
+[鋒兄音樂劇場](https://neweffects.vercel.app/theater.html)共有 14 部音樂影片。從播放清單選擇「[劇情新作](https://neweffects.vercel.app/theater.html?list=episodes#wedding)」可單獨瀏覽新加入的八首中文原曲。點選「跳到段落」或歌詞，播放器下方的劇情會跟著切換。
+
+| 原曲 | 劇情版 | 故事 |
+| --- | --- | --- |
+| [PV 46](https://neweffects.vercel.app/pv.html?track=46) | [最瞎結婚理由](https://neweffects.vercel.app/theater.html?list=episodes#wedding) | 牙妹和魚妹各寫了一張號碼單。開獎之夜，兩個人同時去買戒指。 |
+| [PV 50](https://neweffects.vercel.app/pv.html?track=50) | [鋒兄進化 Show！🔥](https://neweffects.vercel.app/theater.html?list=episodes#evolution) | 塗哥拿起麥克風，鋒兄從高考榜單一路唱進 2040 年的台北市政府。 |
+| [PV 54](https://neweffects.vercel.app/pv.html?track=54) | [喵布布本喵掉的毛](https://neweffects.vercel.app/theater.html?list=episodes#bubu) | 喵布布把一根貓毛送上拍賣台。槌子落下前，牠決定自己收藏。 |
+| [PV 58](https://neweffects.vercel.app/pv.html?track=58) | [水電進化 Show](https://neweffects.vercel.app/theater.html?list=episodes#plumbing) | 漏水聲打出第一拍，塗哥把水管接成樂器，帶團員一路演到兩廳院。 |
+| [PV 62](https://neweffects.vercel.app/pv.html?track=62) | [鋒塗力百年夢](https://neweffects.vercel.app/theater.html?list=episodes#century) | 鋒兄和塗哥在一張桌上畫下三條線，從第一盞燈，接到一百年後的家。 |
+| [PV 66](https://neweffects.vercel.app/pv.html?track=66) | [我與國中畢業紀念冊的對話](https://neweffects.vercel.app/theater.html?list=episodes#yearbook) | 三十三歲的鋒兄翻開舊相簿，四個班號排成六個問題。這次，換紀念冊提問。 |
+| [PV 70](https://neweffects.vercel.app/pv.html?track=70) | [塗哥水電王子爆紅](https://neweffects.vercel.app/theater.html?list=episodes#prince) | 畢業紀念冊上的簽名一路跑進電視、課本和電影。塗哥追著自己的名字，發現只差一個字。 |
+| [PV 74](https://neweffects.vercel.app/pv.html?track=74) | [鋒兄的傳奇人生](https://neweffects.vercel.app/theater.html?list=episodes#legend) | 一張發票打開四扇時間之門。鋒兄在創業和公職之間，走過一場想像中的人生。 |
+
+[下載八首劇情版 Metal 影片](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-episodes-2026-12-14)。圖片版有 454 張分鏡，程式碼版使用 Canvas 繪製，Metal 版則以 C++ 和 Metal 輸出 1080p 影片。
+
+劇場也收錄[請叫我的名字](https://neweffects.vercel.app/theater.html#duet)、[統一發票頭獎得主鋒兄・威力彩頭獎得主塗哥](https://neweffects.vercel.app/theater.html#lottery)、[台北有鋒兄真好](https://neweffects.vercel.app/theater.html#taipei)、[愛拼不會贏](https://neweffects.vercel.app/theater.html#penguin)、[三年的見異思遷](https://neweffects.vercel.app/theater.html#third-year)與[Gemini認為妳出現幻覺](https://neweffects.vercel.app/theater.html#gemini)。[鋒兄劇場](https://neweffects.vercel.app/theater.html#exam)播出《高考三級資訊處理榜首鋒兄小劇場》。
 
 《三年的見異思遷》由鋒兄（畫面左側）與芷萱（畫面右側）同台演出，保留かなえ先生與犬山たまき的日文對唱，可點選日文歌詞或繁中翻譯跳轉。《Gemini認為妳出現幻覺》由十位角色同台演出。GitHub Releases 提供[三年的見異思遷（鋒兄與芷萱版）](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-third-year-2026-12-14-v2)、[三年的見異思遷（初版）](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-third-year-2026-12-14)與[Gemini認為妳出現幻覺](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-gemini-2026-12-14)的圖片版及程式碼版 MP4。
 
-《愛拼不會贏》保留 4:3 畫面，可從 [GitHub Releases](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-penguin-2026-12-14) 下載原版、重新繪製版和程式碼版 MP4。
+《愛拼不會贏》保留 4:3 畫面，可從 [GitHub Releases](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-penguin-2026-12-14) 下載原版、重新繪製版、程式碼版和 Metal 版 MP4。
 
 在歌詞 PV 控制列選擇劇場，播放中可切換「程式碼影片」、「圖片影片」和「Metal」，接續目前進度。點選段落、歌詞或台詞即可跳轉。《請叫我的名字》保留日文歌曲，由不同的合成聲音為塗哥、鋒兄、芷萱配上中文人名與稱謂。
 
 [音樂劇場 Metal 版](https://neweffects.vercel.app/theater.html?version=metal#gemini)與[小劇場 Metal 版](https://neweffects.vercel.app/theater.html?version=metal#exam)播放由 [C++ 與 Metal](tools/metal-theater/README.md) 預先繪製的 MP4，字幕已嵌入畫面。從播放器下方的「Metal MP4」下載單部影片，或到 [GitHub Releases](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-metal-2026-12-14) 取得七部影片、精華和原始碼。
 
-使用 `./serve.sh` 即可在本機觀看。三個版本共用 `theater/catalog.js` 的章節與逐句時間。程式碼影片與圖片影片由瀏覽器即時繪製，可開關字幕。Metal 版需連線至 GitHub Releases 載入影片。
+使用 `./serve.sh` 即可在本機觀看。三個版本共用 `theater/catalog.js` 和 `theater/episodes.js` 的章節與逐句時間。程式碼影片與圖片影片由瀏覽器即時繪製，可開關字幕。Metal 版需連線至 GitHub Releases 載入影片。
 
 ## 歌曲清單
 

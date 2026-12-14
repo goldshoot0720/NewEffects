@@ -102,9 +102,23 @@
               Metal MP4
             </a>
           </div>
+          <section id="plot" aria-labelledby="sceneTitle" hidden>
+            <div class="sceneHead">
+              <span id="sceneNumber"></span>
+              <h2 id="sceneTitle"></h2>
+              <a id="sourcePV" href="pv.html">原曲 PV</a>
+            </div>
+            <p id="sceneStory"></p>
+          </section>
         </div>
         <aside>
-          <h2 id="program">鋒兄音樂劇場</h2>
+          <div class="programHead">
+            <h2 id="program">鋒兄音樂劇場</h2>
+            <select id="programFilter" aria-label="篩選劇場作品">
+              <option value="all">全部作品</option>
+              <option value="episodes">劇情新作</option>
+            </select>
+          </div>
           <div id="playlist"></div>
           <div class="cueTitle">
             <h2 id="cueHeading">逐句歌詞</h2>
@@ -116,6 +130,8 @@
     </main>
     <script src="volume.js"></script>
     <script src="theater/catalog.js"></script>
+    <script src="theater/episodes.js"></script>
+    <script src="theater/drama.js"></script>
     <script src="theater/stories.js"></script>
     <script src="theater/music.js"></script>
     <script src="theater/concert.js"></script>

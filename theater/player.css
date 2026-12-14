@@ -574,3 +574,100 @@ select:disabled {
     transform: none;
   }
 }
+
+/* Keep the current song and its cues in view while browsing the longer program. */
+.programHead,
+.sceneHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#programFilter {
+  margin-left: auto;
+  padding: 0 8px;
+  min-height: 44px;
+  border-radius: 8px;
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 650;
+}
+#playlist {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  max-height: clamp(300px, 30vw, 462px);
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+}
+#playlist a[hidden] {
+  display: none;
+}
+#playlist time {
+  display: inline-block;
+}
+#playlist small {
+  display: inline-block;
+  font-size: 13px;
+  color: var(--accent);
+  margin-left: 12px;
+  font-weight: 650;
+}
+#playlist a:focus-visible {
+  outline-offset: -3px;
+}
+#plot {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+#sceneNumber {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#sourcePV {
+  margin-left: auto;
+  color: var(--accent);
+  font-weight: 650;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+}
+#sourcePV:hover {
+  text-decoration: underline;
+}
+#sceneStory {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 16px;
+  min-height: 3.4em;
+}
+@media (max-width: 860px) {
+  #playlist {
+    max-height: 336px;
+  }
+  #plot {
+    margin-top: 12px;
+    padding-top: 8px;
+  }
+}
+@media (max-width: 540px) {
+  .sceneHead {
+    flex-wrap: wrap;
+    gap: 0 8px;
+  }
+  #sceneTitle {
+    flex-basis: 100%;
+    order: 1;
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+  #sceneStory {
+    font-size: 15px;
+  }
+}

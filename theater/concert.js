@@ -140,19 +140,18 @@ function createConcertScene(canvas, data, paintings = null) {
   // Shot times are in seconds and cue times are in frames. The last shot marks
   // the end of the video, just before the recording's AAC padding.
   const drawScene = data.scene === 'third-year' ? thirdYear() : gemini()
-  const end = data.shots.at(-1)[0]
+  const end = data.panels ? data.seconds : data.shots.at(-1)[0]
   return function draw(seconds, cc = true) {
     t = min(end - 0.001, max(0, seconds))
     f = floor(t * data.fps + 0.0001)
-    s = max(
-      0,
-      data.shots.findLastIndex((q) => q[0] <= t),
-    )
-    const shot = data.shots[s]
-    k = shot[1]
-    age = t - shot[0]
-    v = sat(age / (data.shots[s + 1][0] - shot[0]))
-    pulse = (data.envelope[floor(t * 25)] || 0) / 99
+    if (!data.panels) {
+      s = max(0, data.shots.findLastIndex((q) => q[0] <= t))
+      const shot = data.shots[s]
+      k = shot[1]
+      age = t - shot[0]
+      v = sat(age / (data.shots[s + 1][0] - shot[0]))
+      pulse = (data.envelope[floor(t * 25)] || 0) / 99
+    }
     row = data.cues.find(([a, b]) => a <= f && f < b)
     c.setTransform(canvas.width / 1280, 0, 0, canvas.height / 720, 0, 0)
     c.lineCap = 'round'
@@ -2294,6 +2293,17 @@ function createConcertScene(canvas, data, paintings = null) {
       }
     }
 
+    if (data.panels) {
+      const episode = createDramaRenderer(data, paintings, {
+        c, actor, push, pop, panel, rect, oval, dot, path, line, grad, glow, star, label, flower,
+      })
+      return function drawEpisode(cc) {
+        beat = t * T * 1.8
+        bump = pow(0.5 + 0.5 * cos(beat), 5)
+        sing = row ? sat(0.46 + 0.32 * sin(t * 33) + 0.2 * sin(t * 19)) : 0
+        episode(t, f, cc)
+      }
+    }
     return function drawGemini(cc) {
       beat = ((t - 0.11) * T) / 0.625
       bump = pow(0.5 + 0.5 * cos(beat), 5)

@@ -1,0 +1,372 @@
+// A scene follows the audio clock, including after a seek or a switch of editions.
+// The picture edition streams four-panel sheets. The live edition uses the ten
+// concert actors, with different blocking and animated props for each chapter.
+function createDramaRenderer(data, getSheet, tools) {
+  const { c, actor, push, pop, panel, rect, oval, dot, path, line, grad, glow, star, label, flower } = tools
+  const roles = { F: 1, T: 9, B: 8, K: 5, Z: 7, P: 0, Y: 4, W: 2 }
+  const { cos, sin, PI, max, min } = Math
+  const ink = '#211738',
+    paper = '#fff9e6',
+    yellow = '#ffdb6e',
+    blue = '#73e8e4',
+    red = '#ff6584'
+  const palettes = {
+    city: ['#305aa6', '#ffbb8b', '#443b82'],
+    night: ['#171b51', '#9659b8', '#423172'],
+    stage: ['#5a143a', '#eb6066', '#612346'],
+    studio: ['#112b59', '#585ed8', '#252453'],
+    garden: ['#558fa7', '#ffe1a8', '#467252'],
+    civic: ['#185279', '#f68f7d', '#753952'],
+    school: ['#723c51', '#ffd39a', '#8f4839'],
+    room: ['#9d4f46', '#f8be87', '#7c4749'],
+    desk: ['#1a2245', '#7767aa', '#393864'],
+    workshop: ['#185475', '#59a6a6', '#244673'],
+  }
+  const arc = (x, y, r, start, end, color, width) => {
+    c.beginPath()
+    c.arc(x, y, r, start, end)
+    c.strokeStyle = color
+    c.lineWidth = width
+    c.stroke()
+  }
+  function set(stage, t, beat) {
+    const [top, sky, base] = palettes[stage]
+    rect(0, 0, 1280, 720, grad(0, 0, 0, 545, top, sky))
+    glow(640, 323, 520, '#ffcf9399')
+    if (stage === 'stage' || stage === 'studio') {
+      for (let j = -2; j <= 2; j++) {
+        const x = 640 + 284 * j,
+          end = x + 175 * cos(t + j)
+        path([x - 13, 0, x + 13, 0, end + 165, 555, end - 165, 555], j % 2 ? '#ff9fe935' : '#ffeaac38')
+        oval(x, 8, 42, 19, paper, ink, 6)
+        glow(x, 10, 160, '#ffebb685')
+      }
+      for (let j = 0; j < 40; j++) {
+        const h = 65 + 112 * (0.5 + 0.5 * sin(j * 7.5 + beat))
+        panel(32 * j + 4, 536 - h, 23, h, 7, j % 3 ? '#ffffff3d' : '#ffc48575')
+      }
+      for (let j = 0; j < 37; j++) {
+        const a = (j * PI) / 36
+        dot(640 + 591 * cos(a), 524 - 482 * sin(a), 9, (j + Math.floor(t * 6)) % 4 ? yellow : paper)
+      }
+    } else if (stage === 'city' || stage === 'night' || stage === 'civic') {
+      dot(1014, 150, 91, yellow)
+      glow(1014, 155, 202, '#ffda9899')
+      for (let layer = 0; layer < 2; layer++)
+        for (let i = 0; i < 20; i++) {
+          const x = ((i * 85 + 1700 - ((t * (layer + 1) * 9) % 1700)) % 1700) - 124
+          const h = 174 + 73 * sin(39 * i + layer) + 92 * (1 - layer),
+            y = 540 - h
+          rect(x, y, 83, h, layer ? base : '#41386588')
+          for (let j = 0; j < 4; j++)
+            for (let k = 0; k < 6; k++)
+              if (k * 22 + 35 < h)
+                rect(x + 7 + j * 20, y + 15 + k * 22, 11, 8, sin(j + 13 * k + i) > 0 ? '#ffedaf9a' : '#d7f7ff40')
+        }
+      if (stage === 'civic') {
+        rect(358, 246, 564, 290, '#b6534c')
+        for (let j = 0; j < 12; j++) panel(370 + j * 46, 280, 25, 250, 11, paper)
+        rect(330, 207, 620, 57, '#8d3d4e')
+        rect(330, 207, 620, 6, yellow)
+      } else {
+        line([786, 39, 786, 220], ink, 6)
+        for (let j = 0; j < 8; j++) {
+          const y = 101 + j * 56,
+            w = 52 + j * 4
+          path([786 - w, y, 786 + w, y, 786 + w - 14, y + 56, 786 - w + 14, y + 56], '#24667d', blue, 3)
+          line([780, y + 8, 780, y + 42], blue, 4)
+        }
+      }
+    } else if (stage === 'garden') {
+      for (let j = 0; j < 14; j++) {
+        const x = ((t * 19 + 137 * j) % 1620) - 165
+        oval(x, 102 + 85 * sin(j), 138, 33, '#fff7df83')
+        oval(j * 105, 545, 194, 150 + 65 * cos(7 * j), '#51846b')
+      }
+      for (let j = 0; j < 28; j++) {
+        const x = j * 51,
+          y = 453 + 35 * sin(j * 4)
+        line([x, y, x - 15, 558], '#31575f', 6)
+        flower(x, y, 1.15 + 0.19 * cos(t + j))
+      }
+      for (let i = 0; i < 43; i++) {
+        const a = (i / 42) * PI
+        dot(640 + 537 * cos(a), 416 - 367 * sin(a), 18, i % 2 ? red : paper, ink, 2)
+      }
+    } else if (stage === 'workshop') {
+      for (let i = 0; i < 8; i++) {
+        const x = i * 178 - 16,
+          y = 112 + 65 * (i % 4)
+        const route = [x, 0, x, y, x + 91, y, x + 91, 534]
+        line(route, ink, 36)
+        line(route, i % 2 ? '#f99264' : blue, 25)
+        panel(x + 62, 349, 58, 37, 9, '#b3ddea', ink, 4)
+        dot(x + 91, 362, 25, '#bf4357', ink, 4)
+        line([x + 81, 362, x + 101, 362], paper, 5)
+      }
+    } else if (stage === 'school') {
+      panel(94, 60, 1092, 420, 12, '#185550', '#ad6636', 22)
+      for (let i = 0; i < 9; i++) line([122, 118 + i * 37, 1158, 118 + i * 37], '#fffdeb28', 2)
+      rect(68, 472, 1144, 22, '#e49565')
+      rect(969, 455, 69, 14, paper)
+    } else {
+      for (let j = 0; j < 11; j++) rect(j * 126, 0, 4, 552, '#ffffff1b')
+      for (let side of [0, 1]) {
+        const x = side ? 861 : 78
+        panel(x, 86, 332, 376, 16, grad(0, 80, 0, 402, '#4e70b3', '#f9c58e'), ink, 10)
+        for (let j = 0; j < 8; j++) rect(x + 8 + j * 40, 310 + 44 * sin(7 * j), 39, 91 - 44 * sin(7 * j), '#4b4571')
+        line([x + 166, 88, x + 166, 459], ink, 8)
+        line([x + 4, 255, x + 327, 255], ink, 8)
+      }
+      for (let j = 0; j < 10; j++)
+        rect(462 + 35 * j, 240 + 32 * cos(j), 32, 200 - 32 * cos(j), [blue, red, yellow][j % 3])
+      rect(440, 440, 400, 19, ink)
+    }
+    rect(0, 520, 1280, 200, grad(0, 520, 0, 720, base, ink))
+    rect(0, 519, 1280, 5, yellow)
+    for (let j = -8; j <= 8; j++) line([640 + 83 * j, 524, 640 + 153 * j, 720], '#fff4ea30', 2)
+    for (let j = 0; j < 31; j++) {
+      const x = 640 + 620 * sin(732 * j + 0.09 * t),
+        y = 255 + 231 * cos(179 * j + t * 0.19)
+      star(x, y, 3 + 6 * (0.5 + 0.5 * sin(j + t * 3)), paper, j + t * 0.3)
+    }
+  }
+  function prop(name, x, y, z, t, beat) {
+    push(x, y + 8 * sin(t * 2), z, 0.036 * sin(t * 2.4))
+    glow(0, 0, 212, '#ffb68499')
+    if (name === 'rings') {
+      for (const side of [-1, 1]) {
+        arc(52 * side, 11, 79, 0, PI * 2, ink, 26)
+        arc(52 * side, 11, 79, 0, PI * 2, yellow, 17)
+        arc(52 * side, 10, 79, PI, PI * 1.66, paper, 5)
+      }
+      path([-44, -91, -26, -113, 26, -113, 44, -91, 0, -47], blue, ink, 5)
+      star(14, -98, 27 + 12 * cos(beat), paper, t)
+    } else if (name === 'balls' || name === 'coins') {
+      for (let i = 0; i < 5; i++) {
+        const x = (i - 2) * 69,
+          y = -57 * Math.abs(sin(beat * 0.47 + i))
+        dot(x, y, 35, name === 'coins' ? yellow : i % 2 ? red : blue, ink, 6)
+        label(name === 'coins' ? '$' : '0539★'[i], x, y, 40, ink)
+      }
+      panel(-173, 52, 346, 45, 20, red, ink, 6)
+      for (let i = -4; i <= 4; i++) dot(i * 35, 74, 7, paper)
+    } else if (name === 'book' || name === 'grid') {
+      panel(-179, -104, 358, 240, 22, '#c45047', ink, 7)
+      for (const side of [-1, 1]) {
+        push(82 * side, 0, 1, side * 0.05 * sin(t * 3))
+        panel(-81, -116, 162, 231, 9, paper, '#a27459')
+        for (let j = -4; j <= 4; j++) rect(-65, j * 20, 130, 3, '#f6d7b8')
+        if (name === 'book') {
+          oval(0, -22, 14, 22, ink)
+          dot(4, -27, 5, paper)
+          oval(0, 16, 19, 9, '#ff9779')
+        } else {
+          for (let j = 0; j < 2; j++) {
+            panel(-49, j * 99 - 87, 98, 76, 12, j ? blue : yellow, ink)
+            label(String((side < 0 ? [5, 18] : [12, 23])[j]), 0, j * 99 - 48, 44, ink)
+          }
+        }
+        pop()
+      }
+      if (name === 'book') oval(0, 34, 21, 10 + 7 * sin(beat * 3), red, ink)
+    } else if (name === 'letter' || name === 'ballot') {
+      panel(-144, -90, 288, 192, 16, '#ffac81', ink, 6)
+      if (name === 'letter') {
+        path([-141, -80, 0, 28, 141, -80], paper, ink, 5)
+        dot(0, 23, 29, red, ink, 5)
+        star(0, 23, 18, yellow, t)
+      } else {
+        panel(-94, -134 + 26 * cos(t * 3), 188, 94, 6, paper, ink, 4)
+        dot(0, -92 + 26 * cos(t * 3), 22, red)
+        panel(-159, -65, 318, 31, 8, yellow, ink, 5)
+        label('投 票', 0, 30, 47, ink)
+      }
+    } else if (name === 'medal' || name === 'crown') {
+      if (name === 'crown') {
+        path([-114, 68, -155, -88, -64, -12, 0, -111, 65, -12, 155, -88, 114, 68], yellow, ink, 6)
+        panel(-133, 59, 266, 43, 9, yellow, ink, 5)
+        dot(0, 4, 28, red, ink, 5)
+      } else {
+        path([-108, -130, -35, -130, 0, -57, 35, -130, 108, -130, 0, 36], red, ink, 5)
+        dot(0, 31, 97, yellow, ink, 7)
+        dot(0, 31, 74, '#e89140', paper, 5)
+        label('1', 0, 31, 91, paper, ink, 7)
+      }
+      star(100, -60, 20 + 10 * cos(beat), paper, t)
+    } else if (name === 'fur' || name === 'stamp') {
+      dot(0, -10, 118, name === 'stamp' ? paper : '#9df9ff5a', paper, 5)
+      if (name === 'stamp') {
+        oval(0, 16, 64, 47, red)
+        for (let j = -1; j <= 1; j++) dot(j * 51, -54 + 19 * Math.abs(j), 20, red)
+      } else
+        for (let j = 0; j < 6; j++) {
+          const a = -64 + 22 * j,
+            b = 48 * cos(t + j)
+          line([b - 29, a + 24, [b + 18, a + 9, b + 31, a - 20]], j % 2 ? yellow : paper, 7)
+        }
+      panel(-146, 99, 292, 38, 14, red, ink, 6)
+    } else if (name === 'pipes') {
+      for (let j = -2; j <= 2; j++) {
+        const h = 134 + 50 * cos(j + beat * 0.48)
+        panel(j * 66 - 21, 100 - h, 42, h, 8, blue, ink, 6)
+        panel(j * 66 - 30, 94 - h, 60, 31, 8, paper, ink, 5)
+        dot(j * 66, 56 - h + 22 * sin(j + beat), 9, blue)
+      }
+      panel(-178, 79, 356, 44, 19, blue, ink, 6)
+    } else if (name === 'mic' || name === 'guitar') {
+      push(0, 0, 1, 0.32 + 0.16 * sin(beat * 0.5))
+      if (name === 'mic') {
+        panel(-20, -38, 40, 177, 20, '#66539b', ink, 5)
+        dot(0, -60, 75, yellow, ink, 7)
+        for (let j = -2; j <= 2; j++) line([-50, -60 + 17 * j, 50, -60 + 17 * j], '#cd6950', 5)
+      } else {
+        push(0, 0, 1, -0.83)
+        dot(-97, 0, 77, '#de6c32', ink, 6)
+        dot(-22, 0, 58, '#fe9947', ink, 5)
+        panel(-33, -15, 196, 30, 8, '#8d4b44', ink)
+        dot(-69, 0, 33, ink, yellow, 4)
+        for (let j = -2; j <= 2; j++) line([-125, 5 * j, 142, 5 * j], paper, 2)
+        panel(136, -26, 63, 52, 8, yellow, ink, 5)
+        pop()
+      }
+      pop()
+    } else if (name === 'plan' || name === 'house') {
+      if (name === 'plan') panel(-178, -126, 356, 252, 6, '#264c83', blue, 5)
+      panel(-103, -26, 206, 133, 9, paper, ink, 6)
+      path([-127, -24, 0, -120, 127, -24], red, ink, 6)
+      panel(23, 25, 55, 81, 4, '#885245', ink, 5)
+      rect(-72, 12, 63, 54, yellow)
+      glow(-40, 43, 60 + 25 * sin(beat), '#ffd576e3')
+    } else if (name === 'drink') {
+      for (const i of [-1, 1]) {
+        push(73 * i, 0, 1, i * 0.1 * sin(t * 3))
+        line([0, 0, 35 * i, -136], red, 13)
+        path([-55, -72, 55, -72, 43, 95, -43, 95], '#8adb9c', ink, 6)
+        panel(-70, -83, 140, 25, 7, paper, ink, 5)
+        dot(0, 3, 30, '#ffad50', ink, 4)
+        pop()
+      }
+    } else {
+      const w = name === 'phone' ? 168 : 318
+      if (name === 'robot') {
+        line([0, -100, 0, -142], ink, 9)
+        dot(0, -144, 17, red, ink)
+      }
+      panel(-w / 2, -111, w, 222, 26, '#9286b2', ink, 6)
+      panel(-w / 2 + 15, -95, w - 30, 190, 14, ink)
+      if (name === 'signal') {
+        for (let i = -5; i <= 5; i++) {
+          const h = 30 + 122 * Math.abs(sin(beat + i * 0.51))
+          panel(i * 23 - 7, -h / 2, 14, h, 6, i % 2 ? blue : yellow)
+        }
+      } else if (name === 'robot') {
+        for (let i of [-1, 1]) oval(i * 61, -16, 19, 27, blue)
+        arc(0, 11, 40, 0.18, PI - 0.18, blue, 9)
+      } else {
+        dot(0, 0, 54, red)
+        path([-13, -26, 30, 0, -13, 26], paper)
+      }
+    }
+    pop()
+  }
+  function subtitle(frame) {
+    const cue = data.cues.find(([a, b]) => frame >= a - 2 && frame < b)
+    if (!cue) return
+    const [start, end, text] = cue,
+      chars = Array.from(text)
+    const size = min(58, Math.floor(1120 / chars.length))
+    c.font = '900 ' + size + 'px "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif'
+    const w = c.measureText(text).width
+    const p = max(0.08, ((frame - start + 0.6) * chars.length) / (end - start))
+    const index = min(chars.length, Math.floor(p))
+    const filled =
+      c.measureText(chars.slice(0, index).join('')).width + (p - index) * c.measureText(chars[index] || '').width
+    rect(0, 492, 1280, 228, grad(0, 492, 0, 720, '#100b2400', '#100b24ec'))
+    label(text, 640, 634, size, paper, ink, 9, 1150)
+    push()
+    c.beginPath()
+    c.rect(640 - min(1150, w) / 2 - 1, 571, (filled + 1) * min(1, 1150 / w), 128)
+    c.clip()
+    label(text, 640, 634, size, yellow, null, 0, 1150)
+    pop()
+  }
+  return function draw(t, frame, cc) {
+    const sceneIdx = max(
+      0,
+      data.chapters.findLastIndex(([s]) => s <= t),
+    )
+    const [, title, , stage, cast, object, detail] = data.chapters[sceneIdx]
+    const shot = max(
+      0,
+      data.panels.findLastIndex((start) => start <= frame),
+    )
+    const art = getSheet?.(Math.floor(shot / 4))
+    if (art) {
+      const w = art.naturalWidth / 2,
+        h = art.naturalHeight / 2
+      c.drawImage(art, (shot % 2) * w, (Math.floor(shot / 2) % 2) * h, w, h, 0, 0, 1280, 720)
+      // A moving foreground between painted cuts. Keep each pose intact.
+      for (let j = 0; j < 20; j++)
+        star(
+          640 + 615 * sin(j * 34.9 + t * 0.2),
+          280 + 263 * cos(j * 11 + t * 0.4),
+          5 + 4 * sin(t * 3 + j),
+          '#fff9c7bb',
+          t,
+        )
+    } else {
+      const beat = t * PI * 3.6
+      set(stage, t, beat)
+      const n = cast.length,
+        wide = n > 2,
+        hero = shot % n
+      const focus = n === 1 || (!wide && shot % 3 === 1)
+      const lead = { 54: 'B', 58: 'T', 70: 'T', 74: 'F' }[data.track]
+      const who = cast.includes(lead) ? cast.indexOf(lead) : hero
+      const left = n === 1 ? shot % 4 !== 3 : who === 0
+      for (let i = 0; i < n; i++) {
+        if (focus && i !== who) continue
+        const x = wide
+          ? 640 + (i - (n - 1) / 2) * (n === 4 ? 275 : 349)
+          : focus
+            ? left
+              ? 325
+              : 955
+            : i === 0
+              ? 272
+              : 1008
+        const size = wide ? 0.94 : focus ? (shot % 2 ? 1.65 : 1.39) : 1.27
+        const pose =
+          who === i
+            ? object === 'balls'
+              ? 'jump'
+              : stage === 'stage'
+                ? 'belt'
+                : shot % 2
+                  ? 'point'
+                  : 'sing'
+            : shot % 2
+              ? 'wait'
+              : 'light'
+        actor(
+          roles[cast[i]],
+          x,
+          wide ? 582 : focus ? 665 : 565,
+          size,
+          pose,
+          i * 0.81,
+          x < 640 ? 1 : -1,
+          object === 'coins' ? 'shock' : 'happy',
+        )
+      }
+      prop(object, focus ? (left ? 906 : 374) : 640, wide ? 171 : 310, wide ? 0.58 : focus ? 1.26 : 1, t, beat)
+      const width = min(970, max(460, detail.length * 32 + title.length * 27 + 130))
+      panel(640 - width / 2, 22, width, 62, 31, ink, yellow, 3)
+      label(title + '   /   ' + detail, 640, 53, 31, paper, null, 0, width - 48)
+      if ((t < 3 || t > data.seconds - 4) && !data.cues.some(([a, b]) => frame >= a - 2 && frame < b))
+        label(data.title, 640, 625, 68, yellow, ink, 10, 1140)
+    }
+    if (cc) subtitle(frame)
+  }
+}

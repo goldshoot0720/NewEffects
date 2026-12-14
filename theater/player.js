@@ -10,8 +10,11 @@
     lines = $('lines'),
     status = $('status')
   const pathFor = (id, asset) => window.theaterMedia?.[id + '/' + asset] || 'theater/' + id + '/' + asset
-  const release = 'https://github.com/goldshoot0720/NewEffects/releases/download/pv-feng-metal-2026-12-14/'
-  const movie = (id) => release + 'feng-' + id + '-metal.mp4'
+  const release = 'https://github.com/goldshoot0720/NewEffects/releases/download/'
+  const movie = (id) => {
+    const collection = theaterFilms[id].track ? 'pv-feng-episodes-2026-12-14' : 'pv-feng-metal-2026-12-14'
+    return release + collection + '/feng-' + id + '-metal.mp4'
+  }
   const poster = (id) => 'theater/metal/' + id + '.webp'
   const requested = new URLSearchParams(location.search).get('version')
   const clock = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')
@@ -25,6 +28,7 @@
     media = audio,
     pending = null,
     captions = true,
+    lastChapter = -1,
     lastLine = -1,
     request = 0,
     lastFrame = -1,
@@ -39,18 +43,24 @@
 
   function paint(force = false) {
     const t = pending?.time ?? media.currentTime ?? 0,
-      f = Math.floor(t * film.fps + 0.00001)
+      f = Math.floor(t * film.fps + 0.0001)
     if (!force && lastFrame === f) return
     lastFrame = f
     if (media === audio && render) render(t === 0 && media.paused && film.preview ? film.preview : t, captions)
     seek.value = t
     seek.setAttribute('aria-valuetext', clock(t))
     $('clock').textContent = clock(t) + ' / ' + clock(film.seconds)
-    if (document.activeElement !== chapters)
-      chapters.selectedIndex = Math.max(
-        0,
-        film.chapters.findLastIndex(([a]) => a <= t),
-      )
+    const current = Math.max(
+      0,
+      film.chapters.findLastIndex(([a]) => a <= t + 0.000001),
+    )
+    if (document.activeElement !== chapters) chapters.selectedIndex = current
+    if (current !== lastChapter && film.track) {
+      lastChapter = current
+      $('sceneNumber').textContent = '劇情 ' + String(current + 1).padStart(2, '0') + ' / ' + film.chapters.length
+      $('sceneTitle').textContent = film.chapters[current][1]
+      $('sceneStory').textContent = film.chapters[current][2]
+    }
     const index = film.cues.findIndex(([a, b]) => f >= a && f < b)
     if (index === lastLine) return
     lines.children[lastLine]?.firstChild.removeAttribute('aria-current')
@@ -95,7 +105,44 @@
     tick()
   }
 
-  // Canvas scenes use the M4A clock. Metal has its own synchronized audio and picture.
+  // Decode only the current sheet and its successor, even for long dialogue scenes.
+  function storyboard(id) {
+    const cache = new Map()
+    const names = theaterFilms[id].sheets
+    let current = -1
+    function read(index) {
+      if (!names[index] || cache.has(index)) return
+      const image = new Image()
+      cache.set(index, image)
+      image.src = pathFor(id, names[index] + '.webp')
+      image
+        .decode()
+        .then(() => {
+          if (current === index && images === selectSheet && version === 'art') paint(true)
+        })
+        .catch(() => {
+          if (cache.get(index) !== image) return
+          cache.delete(index)
+          if (current === index && images === selectSheet && version === 'art') {
+            images = null
+            setVersion('code')
+            status.textContent = '分鏡圖未載入，已切換至程式碼影片。'
+          }
+        })
+    }
+    function selectSheet(index) {
+      if (index !== current) {
+        current = index
+        for (const old of cache.keys()) if (old !== index && old !== index + 1) cache.delete(old)
+        read(index)
+        read(index + 1)
+      }
+      const sheet = cache.get(index)
+      return sheet?.naturalWidth && sheet.complete ? sheet : null
+    }
+    return selectSheet
+  }
+  // Canvas scenes use the original audio clock. Metal has its own synchronized audio and picture.
   function setVersion(next, newFilm = false) {
     if (!newFilm && next === version) return
     const useVideo = next === 'metal'
@@ -137,9 +184,13 @@
       reflectPlayback()
     }
     if (useVideo) return
+    if (film.panels && !images) images = storyboard(key)
     const draw = () => {
       const sheets = version === 'art' ? images : null
-      render = film.shots ? createConcertScene(frame, film, sheets) : scene(frame, film.scene, film.cues, sheets)
+      render =
+        film.shots || film.panels
+          ? createConcertScene(frame, film, sheets)
+          : scene(frame, film.scene, film.cues, sheets)
       paint(true)
     }
     if (version === 'code' || images) {
@@ -185,7 +236,7 @@
       const id = link.hash.slice(1)
       const img = link.querySelector('img')
       const [sheet, panel] = theaterFilms[id].poster
-      const useVideo = version === 'metal'
+      const useVideo = version === 'metal' || !!theaterFilms[id].track
       if (img.hasAttribute('src') && img.classList.contains('metalPoster') === useVideo) continue
       img.classList.toggle('metalPoster', useVideo)
       if (useVideo) delete img.dataset.panel
@@ -193,12 +244,35 @@
       img.src = useVideo ? poster(id) : pathFor(id, sheet + '.webp')
     }
   }
+  function filterProgram() {
+    const list = $('playlist')
+    const filter = $('programFilter')
+    const active = list.querySelector('[aria-current]')
+    for (const link of list.children)
+      link.hidden = !filter.hidden && filter.value === 'episodes' && !theaterFilms[link.hash.slice(1)].track
+    list.scrollTop = active && !active.hidden ? active.offsetTop - (list.clientHeight - active.offsetHeight) / 2 : 0
+  }
+  $('programFilter').onchange = () => {
+    filterProgram()
+    const url = new URL(location.href)
+    if ($('programFilter').value === 'episodes') url.searchParams.set('list', 'episodes')
+    else url.searchParams.delete('list')
+    history.replaceState(history.state, '', url)
+  }
   function showProgram() {
+    $('plot').hidden = !film.track
+    if (film.track) {
+      $('sourcePV').href = 'pv.html?track=' + film.track
+      $('sourcePV').textContent = '原曲 PV ' + film.track + ' ↗'
+    }
     $('downloadMetal').href = movie(key)
     $('downloadMetal').setAttribute('aria-label', '下載《' + film.title + '》Metal 版 MP4')
     screen.style.setProperty('--ratio', frame.width + ' / 1080')
     video.setAttribute('aria-label', film.description + '（含內嵌字幕）')
     const story = key === 'exam'
+    $('programFilter').hidden = story
+    const list = new URLSearchParams(location.search).get('list')
+    $('programFilter').value = !story && list === 'episodes' ? 'episodes' : 'all'
     const section = story ? '鋒兄劇場' : '鋒兄音樂劇場'
     document.title = film.title + ' | ' + section
     $('title').textContent = film.title
@@ -218,6 +292,7 @@
       if (key === id) a.setAttribute('aria-current', 'true')
       picture.className = 'thumb'
       img.alt = ''
+      img.loading = 'lazy'
       picture.append(img)
       const body = document.createElement('span'),
         title = document.createElement('strong'),
@@ -225,10 +300,16 @@
       title.textContent = item.title
       time.textContent = clock(item.seconds)
       body.append(title, time)
+      if (item.track) {
+        const kind = document.createElement('small')
+        kind.textContent = '劇情'
+        body.append(kind)
+      }
       a.append(picture, body)
       rows.push(a)
     }
     $('playlist').replaceChildren(...rows)
+    filterProgram()
     chapters.replaceChildren(...film.chapters.map(([t, s]) => new Option(clock(t) + '　' + s, t)))
     lines.replaceChildren(
       ...film.cues.map((cue) => {
@@ -273,7 +354,7 @@
   async function loadAudio(id) {
     fetchAudio = new AbortController()
     const { signal } = fetchAudio
-    const src = pathFor(id, 'sound.m4a')
+    const src = theaterFilms[id].audio || pathFor(id, 'sound.m4a')
     if (src.startsWith('data:') || location.protocol === 'file:') {
       audio.src = src
       return
@@ -296,7 +377,7 @@
     media.pause()
     clearAudio()
     cancelAnimationFrame(request)
-    lastLine = lastFrame = -1
+    lastLine = lastFrame = lastChapter = -1
     key = id
     film = theaterFilms[key]
     frame.width = film.width ?? 1920
@@ -317,7 +398,11 @@
   }
   $('rewind').onclick = () => jump(media.currentTime - 5)
   $('forward').onclick = () => jump(media.currentTime + 5)
-  chapters.onchange = () => jump(Number(chapters.value))
+  // MP3 seeking can round a fractional frame down by a few microseconds.
+  chapters.onchange = () => {
+    const start = Number(chapters.value)
+    jump(start ? start + 0.003 : 0)
+  }
   seek.oninput = () => jump(Number(seek.value))
   function ready() {
     if (media.readyState < 1) return
@@ -375,6 +460,20 @@
       jump(media.currentTime + (e.key === 'ArrowRight' ? 5 : -5))
     }
   })
+  const fromPV = new URL(location.href)
+  const track = Number(fromPV.searchParams.get('track'))
+  if (fromPV.searchParams.get('list') === 'episodes' && !track && !fromPV.hash) {
+    fromPV.hash = 'wedding'
+    history.replaceState(history.state, '', fromPV)
+  }
+  if (track && !fromPV.hash) {
+    const match = Object.keys(theaterFilms).find((id) => theaterFilms[id].track === track)
+    if (match) {
+      fromPV.hash = match
+      fromPV.searchParams.delete('track')
+      history.replaceState(history.state, '', fromPV)
+    }
+  }
   window.addEventListener('hashchange', select)
   select()
 })()

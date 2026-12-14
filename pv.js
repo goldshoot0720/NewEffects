@@ -2333,6 +2333,11 @@ async function init(){
   autoNextControl = window.PlayerLoop?.bindNext($('#autoNext')) || null;
   window.SpriteRig?.setCacheLimit?.(Math.max(MEMBERS.length,...(CHARACTER_PV?CHARACTER_GROUPS.map(g=>g.count):[])));
   if(RENDER) document.body.classList.add('render');
+  const theaterLink = $('#musicTheater');
+  if (theaterLink && [46,50,54,58,62,66,70,74].includes(position+1)) {
+    theaterLink.href = 'theater.html?track=' + (position+1);
+    theaterLink.title = '觀看《' + SONGS[songIndex].title + '》劇情版';
+  }
   const sel = $('#song');
   const category=$('#category');
   function syncPickerText(){
