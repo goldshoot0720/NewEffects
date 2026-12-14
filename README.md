@@ -19,7 +19,9 @@
 
 劇場預設播放圖片影片。14 首歌曲和高考小劇場共用 690 幅分鏡插畫，其中 336 幅是這次新增的，每幅只用一次。《最瞎結婚理由》裡，鋒兄向紅髮貓耳的牙妹求婚，塗哥捧著戒指追上深棕長髮的魚妹。《喵布布本喵掉的毛》由穿黑外套、米色帽衫的三花貓喵布布主持拍賣會。
 
-播放器下方可下載當前作品的「圖片 MP4」或「Metal MP4」。[GitHub Releases 合輯](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-theater-2026-12-14-v2) 收錄全部 30 支含字幕的 1080p 影片。
+播放器下方的 MP4 下載連結會隨分頁切換。GitHub Releases 提供[程式碼影片合輯](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-theater-code-2026-12-14)和[圖片影片與 Metal 合輯](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-theater-2026-12-14-v2)，每部作品都有三個含字幕的 1080p 版本。
+
+程式碼版透過 [Canvas 輸出工具](tools/render-theater-code.cjs) 逐格繪製。備妥 Node.js、`@napi-rs/canvas`、FFmpeg、ffprobe 和中日文字型後，可執行 `node tools/render-theater-code.cjs all "$HOME/Movies/NewEffects-Code"`。把 `all` 換成 `exam` 或 `yearbook` 等劇場網址中的作品代號即可單獨輸出。
 
 劇場也收錄[請叫我的名字](https://neweffects.vercel.app/theater.html#duet)、[統一發票頭獎得主鋒兄・威力彩頭獎得主塗哥](https://neweffects.vercel.app/theater.html#lottery)、[台北有鋒兄真好](https://neweffects.vercel.app/theater.html#taipei)、[愛拼不會贏](https://neweffects.vercel.app/theater.html#penguin)、[三年的見異思遷](https://neweffects.vercel.app/theater.html#third-year)與[Gemini認為妳出現幻覺](https://neweffects.vercel.app/theater.html#gemini)。[鋒兄劇場](https://neweffects.vercel.app/theater.html#exam)播出《高考三級資訊處理榜首鋒兄小劇場》。
 

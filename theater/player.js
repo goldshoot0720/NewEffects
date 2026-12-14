@@ -12,7 +12,13 @@
   const pathFor = (id, asset) => window.theaterMedia?.[id + '/' + asset] || 'theater/' + id + '/' + asset
   const release = 'https://github.com/goldshoot0720/NewEffects/releases/download/'
   const collection = release + 'pv-feng-theater-2026-12-14-v2/'
+  const codeCollection = release + 'pv-feng-theater-code-2026-12-14/'
   const movie = (id) => collection + 'feng-' + id + '-metal.mp4'
+  const downloads = {
+    code: ['程式碼', (id) => codeCollection + 'feng-' + id + '-code.mp4'],
+    art: ['圖片', (id) => collection + 'feng-' + id + '-illustrated.mp4'],
+    metal: ['Metal', movie],
+  }
   const poster = (id) => 'theater/metal/' + id + '.webp'
   const requested = new URLSearchParams(location.search).get('version')
   const clock = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')
@@ -177,10 +183,9 @@
     frame.hidden = useVideo
     video.hidden = !useVideo
     status.textContent = ''
-    const illustrated = version === 'art'
-    const edition = illustrated ? '圖片' : 'Metal'
+    const [edition, getDownload] = downloads[version]
     const download = $('downloadMetal')
-    download.href = illustrated ? collection + 'feng-' + key + '-illustrated.mp4' : movie(key)
+    download.href = getDownload(key)
     $('downloadLabel').textContent = edition + ' MP4'
     download.title = '下載含字幕的' + edition + '版 MP4'
     download.setAttribute('aria-label', '下載《' + film.title + '》' + edition + '版 MP4')

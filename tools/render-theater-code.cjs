@@ -1,0 +1,81 @@
+// Run from a checkout with @napi-rs/canvas, FFmpeg and ffprobe installed.
+// Usage: node tools/render-theater-code.cjs <film-id|all> <output-directory>
+const fs = require('node:fs')
+const path = require('node:path')
+const { spawn, execFileSync } = require('node:child_process')
+const { once } = require('node:events')
+const { createCanvas } = require('@napi-rs/canvas')
+const root = path.resolve(__dirname, '..')
+const scripts = ['catalog', 'episodes', 'details', 'drama', 'stories', 'music', 'concert']
+const source = scripts.map((name) => fs.readFileSync(path.join(root, 'theater', name + '.js'), 'utf8')).join('\n')
+const { films, createConcertScene, createMusicScene, createStoryScene, drawTheaterDetails } = Function(
+  source + '\nreturn { films: theaterFilms, createConcertScene, createMusicScene, createStoryScene, drawTheaterDetails }',
+)()
+
+function createStage(id) {
+  if (!Object.hasOwn(films, id)) throw Error('Unknown film ' + id)
+  const film = films[id]
+  const canvas = createCanvas(film.width || 1920, 1080)
+  const scene = film.fps === 24 ? createStoryScene : createMusicScene
+  const render = film.shots || film.panels
+    ? createConcertScene(canvas, film)
+    : scene(canvas, film.scene, film.cues)
+  const audio = path.resolve(root, film.audio || 'theater/' + id + '/sound.m4a')
+  const count = Math.ceil(film.seconds * film.fps)
+  function draw(frame) {
+    const t = frame / film.fps
+    render(t, true)
+    drawTheaterDetails(canvas, film, t)
+  }
+  return { canvas, draw, count, audio }
+}
+
+async function renderFilm(id, dir) {
+  const { canvas, draw, count, audio } = createStage(id)
+  const { fps, title } = films[id]
+  fs.mkdirSync(dir, { recursive: true })
+  const dest = path.join(dir, 'feng-' + id + '-code.mp4')
+  if (fs.existsSync(dest)) throw Error('Output already exists: ' + dest)
+  const tmp = dest + '.' + process.pid + '.mp4'
+  const codec = films[id].audio ? ['-c:a', 'aac', '-b:a', '224k'] : ['-c:a', 'copy']
+  const ff = spawn('ffmpeg', [
+    '-v', 'error', '-nostdin', '-n', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s:v', canvas.width + 'x1080',
+    '-framerate', String(fps), '-i', 'pipe:0', '-i', audio, '-map', '0:v:0', '-map', '1:a:0', ...codec,
+    '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
+    '-c:v', 'libx264', '-threads:v', '3', '-preset', 'veryfast', '-crf', '17', '-g', String(fps * 2),
+    '-colorspace', 'bt709', '-color_trc', 'bt709', '-color_primaries', 'bt709', '-movflags', '+faststart',
+    '-metadata', 'title=' + title, '-metadata', 'comment=NewEffects · JavaScript / Canvas · 程式碼影片', tmp,
+  ], { stdio: ['pipe', 'ignore', 'inherit'] })
+  const done = once(ff, 'close')
+  const start = Date.now()
+  try {
+    for (let i = 0; i < count; i++) {
+      draw(i)
+      if (!ff.stdin.write(canvas.data())) await once(ff.stdin, 'drain')
+      if ((i + 1) % 600 === 0 || i + 1 === count) console.log(id, i + 1, '/', count, (Date.now() - start) / 1000)
+    }
+    ff.stdin.end()
+    const [code] = await done
+    if (code !== 0) throw Error('FFmpeg failed for ' + id)
+    const actual = execFileSync('ffprobe', [
+      '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=nb_frames', '-of', 'csv=p=0', tmp,
+    ])
+    if (Number(actual) !== count) throw Error('Incomplete frame count for ' + id)
+    fs.renameSync(tmp, dest)
+  } finally {
+    if (ff.exitCode == null) ff.kill()
+    fs.rmSync(tmp, { force: true })
+  }
+}
+
+async function main() {
+  const [id, dir] = process.argv.slice(2)
+  if (!id || !dir) throw Error('Usage: node tools/render-theater-code.cjs <film-id|all> <output-directory>')
+  for (const key of id === 'all' ? Object.keys(films) : [id]) await renderFilm(key, dir)
+}
+
+module.exports = { films, createStage }
+if (require.main === module) main().catch((e) => {
+  console.error(e)
+  process.exitCode = 1
+})
