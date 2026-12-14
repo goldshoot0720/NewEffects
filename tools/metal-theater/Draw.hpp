@@ -194,6 +194,7 @@ struct Cue {
   string line, extra, who;
   vector<int> marks;
 };
+struct Scene { string setting, cast, prop, label; };
 struct Film {
   string id, title;
   float length;
@@ -202,4 +203,7 @@ struct Film {
   vector<std::pair<float, string>> chapters;
   vector<std::pair<float, int>> shots;
   vector<float> amplitude;
+  vector<Scene> scenes;
+  vector<int> panels;
+  bool illustration = false;
 };

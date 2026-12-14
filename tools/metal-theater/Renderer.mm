@@ -36,6 +36,13 @@ static Film readFilm(NSString *path) {
   }
   for (NSArray *ch in d[@"chapters"])
     film.chapters.emplace_back([ch[0] floatValue], str(ch[1]));
+  if (d[@"panels"]) {
+    for (NSArray *ch in d[@"chapters"])
+      film.scenes.push_back({str(ch[3]), str(ch[4]), str(ch[5]), str(ch[6])});
+    for (NSNumber *frame in d[@"panels"])
+      film.panels.push_back(frame.intValue);
+    film.illustration = [d[@"illustration"] boolValue];
+  }
   for (NSArray *s in d[@"shots"])
     film.shots.emplace_back([s[0] floatValue], [s[1] intValue]);
   for (NSNumber *v in d[@"amplitude"])

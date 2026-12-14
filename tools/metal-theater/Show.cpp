@@ -222,8 +222,11 @@ struct Show : Cast {
   void taipei();
   void penguin();
   void exam();
+  void episode();
   void run() {
-    if (f.id == "third-year" || f.id == "duet")
+    if (!f.scenes.empty())
+      episode();
+    else if (f.id == "third-year" || f.id == "duet")
       duet(f.id == "third-year");
     else if (f.id == "gemini")
       gemini();
@@ -241,7 +244,7 @@ struct Show : Cast {
       d.box(X, 360, W, 720, White, 0, 0, Ink, 0, .11f * (1 - age / .105f));
     auto &filter = d.put(6, {X, 360}, X, 360, 0);
     filter.u = t;
-    captions();
+    if (!f.illustration) captions();
     d.box(X, 360, W, 720, 0x090619, 0, 0, Ink, 0, 1 - smooth((f.length - t) / .68f));
   }
 };
@@ -250,6 +253,7 @@ struct Show : Cast {
 #include "Taipei.hpp"
 #include "Rally.hpp"
 #include "Cards.hpp"
+#include "Episodes.hpp"
 } // namespace
 void compose(Draw &d, const Film &f, int frame) {
   Show(d, f, frame).run();

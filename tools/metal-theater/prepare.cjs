@@ -3,22 +3,36 @@ const fs = require('node:fs')
 const vm = require('node:vm')
 const { execFileSync } = require('node:child_process')
 const [id, out] = process.argv.slice(2)
-const films = vm.runInNewContext(fs.readFileSync('theater/catalog.js', 'utf8') + ';theaterFilms')
+const files = ['theater/catalog.js', 'theater/episodes.js'].filter((file) => fs.existsSync(file))
+const films = vm.runInNewContext(files.map((file) => fs.readFileSync(file, 'utf8')).join('\n') + '\ntheaterFilms')
 if (!Object.hasOwn(films, id)) throw new Error('Unknown film ' + id)
 const film = films[id]
 const pcm = execFileSync(
   'ffmpeg',
-  ['-v', 'error', '-i', 'theater/' + id + '/sound.m4a', '-ac', '1', '-ar', '12000', '-f', 's16le', '-'],
+  [
+    '-v',
+    'error',
+    '-i',
+    film.audio || 'theater/' + id + '/sound.m4a',
+    '-ac',
+    '1',
+    '-ar',
+    '12000',
+    '-f',
+    's16le',
+    '-',
+  ],
   { maxBuffer: 16777216 },
 )
 const wave = []
 for (let start = 0; start < pcm.length; start += 800) {
   let power = 0
-  for (let i = start; i < Math.min(pcm.length, start + 800); i += 2)
-    power += (pcm.readInt16LE(i) / 32768) ** 2
+  for (let i = start; i < Math.min(pcm.length, start + 800); i += 2) power += (pcm.readInt16LE(i) / 32768) ** 2
   wave.push(Math.sqrt(power / 400))
 }
 const peak = wave.slice().sort((x, y) => x - y)[Math.floor(wave.length * 0.96)] || 1
 film.amplitude = wave.map((x) => Math.min(1, x / peak))
 fs.writeFileSync(out, JSON.stringify({ ...film, id }))
-console.log([film.title, film.width || 1920, film.fps, Math.ceil(film.seconds * film.fps)].join('\t'))
+console.log(
+  [film.title, film.width || 1920, film.fps, Math.ceil(film.seconds * film.fps), film.audio || ''].join('\t'),
+)

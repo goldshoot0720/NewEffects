@@ -26,8 +26,8 @@ render() {
   local id=$1
   shift
   local meta="$out/work/$id.json"
-  local title width fps count
-  IFS=$'\t' read -r title width fps count < <(node "$src/prepare.cjs" "$id" "$meta")
+  local title width fps count audio
+  IFS=$'\t' read -r title width fps count audio < <(node "$src/prepare.cjs" "$id" "$meta")
   local args=(-v error -nostdin -y -f rawvideo -pix_fmt bgra -s:v "${width}x1080" -r "$fps" -i pipe:0)
   if [[ $# -gt 0 ]]; then
     "$bin" "$meta" "$src/Stage.metal" 1080 "$@" | \
@@ -36,10 +36,16 @@ render() {
   fi
 
   local tmp="$out/work/$id.mp4"
+  local sound=(-i "theater/$id/sound.m4a" -c:a copy)
+  local bitrate=8500k
+  if [[ -n "$audio" ]]; then
+    sound=(-i "$audio" -c:a aac -b:a 224k)
+    bitrate=5400k
+  fi
   "$bin" "$meta" "$src/Stage.metal" 1080 | \
-    ffmpeg "${args[@]}" -i "theater/$id/sound.m4a" -map 0:v -map 1:a -c:a copy \
+    ffmpeg "${args[@]}" "${sound[@]}" -map 0:v -map 1:a \
       -vf 'scale=out_color_matrix=bt709:out_range=tv,format=nv12' \
-      -c:v h264_videotoolbox -profile:v high -b:v 8500k -g "$((fps*2))" \
+      -c:v h264_videotoolbox -profile:v high -b:v "$bitrate" -g "$((fps*2))" \
       -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart \
       -metadata title="$title" -metadata comment='NewEffects · C++ / Metal' "$tmp"
   local actual
@@ -52,7 +58,7 @@ render() {
 }
 
 if [[ ${1:-all} == all ]]; then
-  for id in third-year gemini duet lottery taipei penguin exam; do render "$id"; done
+  for id in third-year gemini duet lottery taipei penguin exam wedding evolution bubu plumbing century yearbook prince legend; do render "$id"; done
 else
   render "$@"
 fi

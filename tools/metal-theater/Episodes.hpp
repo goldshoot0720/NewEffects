@@ -1,0 +1,435 @@
+// Eight narrative music films. The browser and this renderer share scene entrances,
+// cast blocking and props. Coordinates use the same 1280 x 720 stage as Concerts.
+int role(char key) {
+  switch (key) {
+  case 'F':
+    return Feng;
+  case 'T':
+    return Tu;
+  case 'B':
+    return Bubu;
+  case 'K':
+    return Kitty;
+  case 'Z':
+    return Zhixuan;
+  case 'W':
+    return Whale;
+  case 'Y':
+    return Sun;
+  case 'P':
+    return Penguin;
+  default:
+    throw std::runtime_error("Unknown cast member");
+  }
+}
+void gardenFlower(Draw &d, float x, float y, float scale, float wind, Color color) {
+  d.push(x, y, scale, wind);
+  d.seg({0, 0}, {0, 140}, 6, 0x207370);
+  d.oval(11, 66, 15, 8, 0x7dd680);
+  for (int i = 0; i < 10; i++) {
+    d.push(0, 0, 1, i * tau / 10);
+    d.oval(0, -18, 8, 17, color, 1.4, 0x923451);
+    d.pop();
+  }
+  d.disc(0, 0, 13, 0x873953, 2);
+  d.disc(-3, -4, 4, Gold);
+  d.pop();
+}
+void sceneSet(Show &s, const Scene &p, float drift) {
+  auto &d = s.d;
+  float t = s.t;
+  const auto &bg = p.setting;
+  bool night = bg == "night", civic = bg == "civic", garden = bg == "garden", school = bg == "school";
+  if (bg == "stage" || bg == "studio") {
+    s.marquee(bg == "studio" ? 2 : 1);
+    for (int i = 0; i < 5; i++) {
+      float x = 120 + i * 260, y = 392 + 30 * cos(t + i);
+      float dx = 170 * sin(t * .68 + i);
+      d.tri({x, -1}, {x + dx - 120, y}, {x + dx + 120, y}, i % 2 ? 0x373368 : 0x502c58);
+      d.shapes.back().alpha = .18;
+      d.glow(x + dx, y, 170, 62, i % 2 ? Rose : Aqua, .37);
+      d.oval(x, 5, 35, 15, White, 4, Gold);
+    }
+    // Soft pools of light on the theatrical backdrop.
+    d.glow(640, 285, 636, 386, 0xed6297, .25);
+    s.lights(44);
+    return;
+  }
+  if (garden || night || civic || bg == "city") {
+    skyline(d, t, night || civic, drift, garden);
+    if (garden) {
+      for (int i = -1; i <= 1; i += 2) {
+        d.box(640 + 452 * i, 355, 33, 388, 0xffecce, 8, 4, 0xab635e);
+        d.box(640 + 452 * i, 174, 65, 32, Gold, 6, 3, 0xac5056);
+      }
+      d.arc(640, 184, 452, 160, Pi, 2 * Pi, 20, 0xffe4cc, 60);
+      for (int i = 0; i <= 32; i++) {
+        float a = Pi + i * Pi / 32;
+        d.disc(640 + 452 * cos(a), 184 + 160 * sin(a), 15 + 5 * sin(i), i % 2 ? 0xe65869 : 0xffba73, 2,
+               White);
+      }
+      for (int i = 0; i < 34; i++)
+        gardenFlower(d, 39 * i + drift * .35, 476 + 24 * sin(i * 4), .6f + rnd(i) * .64f, .15 * sin(t + i),
+                     i % 3 ? Gold : 0xffa4b8);
+      for (int i = 0; i < 44; i++) {
+        float u = fract(rnd(i + 78) + t * .094);
+        d.push(1320 * rnd(i) + 57 * sin(u * 7 + i), 650 * u - 50, 1, u * 8 + i);
+        d.oval(0, 0, 5, 10, i % 2 ? 0xffbdc4 : White);
+        d.pop();
+      }
+    } else {
+      float x = night ? 987 : 219;
+      d.seg({x, 36}, {x, 346}, 6, Aqua);
+      for (int j = 0; j < 8; j++) {
+        float y = 96 + j * 43, w = 52 + j * 6;
+        d.poly({{x - w, y}, {x + w, y}, {x + w - 9, y + 42}, {x - w + 9, y + 42}},
+               j % 2 ? 0x2c798f : 0x326686, 3, 0x98eae1);
+        for (int k = -2; k <= 2; k++)
+          d.seg({x + 12 * k, y + 6}, {x + 12 * k, y + 34}, 3, night ? Gold : Aqua, .67);
+      }
+      if (civic) {
+        for (int i = -2; i <= 2; i++) {
+          float h = i % 2 == 0 ? 266 : 218;
+          d.box(640 + i * 154, 500 - h * .5, 150, h, 0xb76653, 4, 4, Gold, 0x613453);
+          for (int j = 0; j < 4; j++)
+            d.box(640 + i * 154 - 55 + j * 37, 403, 13, 133, White, 6);
+        }
+        d.box(640, 259, 812, 50, 0x9c4245, 5, 3, Gold);
+      }
+      for (int i = 0; i < 4; i++) {
+        float xx = 1580 * fract(.273 * i + t * .047) - 130;
+        d.box(xx, 484, 144, 43, i % 2 ? 0xff6959 : 0xffcc63, 12, 4, Ink);
+        d.box(xx, 466, 91, 35, 0x597796, 9, 4, Ink);
+        for (float z : {-45.f, 45.f})
+          d.disc(xx + z, 505, 12, Ink);
+      }
+    }
+    d.box(640, 622, 1280, 218, garden ? 0xd58171 : 0x575580, 0, 0, Ink, 0x241e43);
+    d.box(640, 514, 1280, 6, Gold);
+    for (int j = -8; j <= 8; j++)
+      d.seg({640 + j * 93, 520}, {640 + j * 160, 720}, 2, White, .18);
+    s.lights(28);
+    return;
+  }
+  bool lab = bg == "workshop", desk = bg == "desk";
+  Color wall = school ? 0xd49455 : lab ? 0x387882 : desk ? 0x424178 : 0xf49e72;
+  d.box(640, 360, 1280, 720, wall, 0, 0, Ink, 0x281a41);
+  for (int i = 0; i < 34; i++)
+    d.seg({i * 40, 0}, {i * 40, 520}, 3, White, .06);
+  if (school) {
+    d.box(640, 252, 976, 401, 0x1a615c, 11, 14, 0xdf9e62, 0x143a47);
+    for (int j = 0; j < 8; j++) {
+      float y = 108 + j * 38;
+      d.seg({210, y}, {1070, y}, 1.5, White, .14);
+      for (int i = 0; i < 5; i++)
+        d.seg({244 + 154 * i, y - 7}, {291 + 154 * i + 38 * rnd(i * j + 38), y - 7}, 3, White, .18);
+    }
+    d.box(640, 454, 1028, 16, Gold);
+    d.box(922, 437, 79, 16, White, 3);
+  } else if (lab) {
+    for (int i = 0; i < 5; i++) {
+      float x = 64 + i * 275, y = 84 + i * 41;
+      for (int pass = 0; pass < 2; pass++) {
+        float thick = pass ? 22 : 32;
+        Color col = pass ? (i % 2 ? 0x75dce3 : 0xe78751) : Ink;
+        d.seg({x, -16}, {x, y}, thick, col);
+        d.seg({x, y}, {x + 104, y}, thick, col);
+        d.seg({x + 104, y}, {x + 104, 516}, thick, col);
+      }
+      d.box(x + 104, 385, 47, 22, 0x88a9c6, 6, 3);
+    }
+  } else {
+    for (float side : {-1.f, 1.f}) {
+      float x = 640 + side * 406 + drift * .4;
+      d.box(x, 242, 340, 374, desk ? 0x181745 : 0x4387b9, 18, 10, 0x49334e, desk ? 0xa75c9f : 0xffda93);
+      for (int i = -3; i <= 3; i++) {
+        float h = 60 + rnd(i + 22) * 125;
+        d.box(x + i * 44, 422 - h * .5, 43, h, desk ? 0x312657 : 0x555282);
+        for (int j = 0; j < 4; j++)
+          d.box(x + i * 44, 397 - 13 * j, 21, 6, Gold);
+      }
+      d.seg({x, 61}, {x, 424}, 8, 0x7b4652);
+      d.seg({x - 163, 218}, {x + 163, 218}, 8, 0x7b4652);
+    }
+    for (int i = -2; i <= 2; i++) {
+      float x = 640 + 75 * i;
+      d.box(x, 343, 54, 179 - 14 * abs(i), i % 2 ? 0x8ab4ba : 0xd0796b, 5, 4);
+      d.box(x, 315, 38, 13, Gold);
+    }
+    d.box(640, 438, 414, 21, 0x52344c, 4);
+  }
+  for (int i = 0; i < 3; i++) {
+    float x = 177 + 463 * i;
+    d.seg({x, 0}, {x, 60}, 4, Ink);
+    d.glow(x, 87, 150, 130, Gold, .57);
+    d.disc(x, 69, 26, White);
+    d.box(x, 52, 96, 45, 0x252033, 17, 3, Gold);
+  }
+  s.floor(507, lab ? 0x456170 : 0x9c585b, 0x231d40);
+  s.lights(21);
+}
+
+void objectOfStory(Show &s, const Scene &p, float x, float y, float z, float turn) {
+  auto &d = s.d;
+  float t = s.t, b = s.beat, a = sin(b) * 5;
+  auto &o = p.prop;
+  d.push(x, y, z, turn);
+  d.glow(0, 3, 247, 181, Gold, .42);
+  d.oval(0, 123, 156, 14, Ink, 0, Ink, 0, .27);
+  if (o == "rings") {
+    for (float i : {-1.f, 1.f}) {
+      d.arc(47 * i, 10 + i * a, 72, 72, 0, tau, 27, 0x9b4731, 48);
+      d.arc(47 * i, 6 + i * a, 72, 72, 0, tau, 16, Gold, 48);
+      d.arc(47 * i, 4 + i * a, 71, 71, Pi, 1.7 * Pi, 4, White);
+    }
+    d.poly({{-43, -88}, {-22, -110}, {24, -110}, {43, -88}, {0, -45}}, Aqua, 5);
+    d.spark(7, -91, 25 + s.pulse * 18, White, t);
+  } else if (o == "balls" || o == "coins") {
+    for (int j = 0; j < 5; j++) {
+      float px = (j - 2) * 70, py = 25 + 14 * cos(j + b * .6) - 46 * std::abs(sin(t * 2 + j));
+      bool coin = o == "coins";
+      d.oval(px, py, coin ? 24 + 9 * sin(t * 4 + j) : 36, 36,
+             coin    ? Gold
+             : j % 2 ? Rose
+                     : Aqua,
+             5, Ink, coin ? 0xe78929 : 0xf27a54);
+      d.txt(coin ? "$" : j == 0 ? "0" : j == 1 ? "5" : j == 2 ? "3" : j == 3 ? "9" : "★", px, py, 30, White);
+      d.oval(px - 13, py - 18, 6, 4, White);
+    }
+    d.box(0, 80, 359, 40, 0xa03748, 16, 6, Ink, Rose);
+    for (int i = -4; i <= 4; i++)
+      d.disc(i * 37, 80, 7, i % 2 ? Gold : White);
+  } else if (o == "book" || o == "grid") {
+    d.box(0, 4, 346, 226, 0xad4938, 18, 7);
+    for (float side : {-1.f, 1.f}) {
+      d.push(side * 3, 0, 1, side * .035 * sin(t * 2));
+      d.box(78 * side, -4, 153, 201, White, 9, 2, 0x875d45, 0xffd797);
+      for (int i = -3; i <= 3; i++)
+        d.box(78 * side, i * 23, 109, 4, 0xd39773, 2);
+      d.pop();
+    }
+    if (o == "grid") {
+      const char *nums[] = {"5", "12", "18", "23"};
+      for (int j = 0; j < 4; j++) {
+        float px = j % 2 ? 82 : -82, py = j < 2 ? -50 : 42;
+        d.box(px, py, 97, 67, ((s.frame / 16) % 4 == j) ? Gold : 0x357586, 12, 4);
+        d.txt(nums[j], px, py, 41, White);
+      }
+    } else {
+      for (float sign : {-1.f, 1.f}) {
+        d.oval(60 * sign, -17, 17, 23, Ink);
+        d.disc(60 * sign + 5, -24, 5, White);
+        d.oval(82 * sign, 19, 19, 9, 0xf48e7d);
+      }
+      d.oval(0, 30, 23, s.singing() ? 10 + 11 * s.level : 5, 0xb64e49, 4);
+      d.poly({{98, -102}, {127, -102}, {127, -32}, {112, -48}, {98, -32}}, Rose, 3);
+    }
+  } else if (o == "letter" || o == "ballot") {
+    if (o == "letter") {
+      d.box(0, 0, 301, 195, 0xffc990, 14, 6, Ink, 0xff9268);
+      d.poly({{-148, -88}, {0, 24}, {148, -88}}, White, 5);
+      d.disc(0, 22, 30, 0xc93e47, 4, Ink);
+      d.spark(0, 22, 17, Gold, t * .41);
+    } else {
+      d.box(0, 47, 278, 152, 0x5aaacb, 12, 6, Ink, 0x20659c);
+      d.push(0, -126 + 88 * fract(t * .74), 1, .1 * sin(b));
+      d.box(0, 0, 146, 99, White, 5, 5);
+      d.disc(0, -4, 23, Rose);
+      d.disc(0, -4, 15, White);
+      d.pop();
+      d.box(0, -20, 310, 33, Gold, 8, 5);
+      d.txt("投 票", 0, 55, 42);
+    }
+  } else if (o == "crown" || o == "medal") {
+    if (o == "crown") {
+      d.poly({{-113, 59}, {-145, -88}, {-62, -20}, {0, -119}, {61, -20}, {145, -88}, {113, 59}}, Gold, 6);
+      for (int i = -1; i <= 1; i++)
+        d.disc(i * 145, -119 + 31 * abs(i), 15, White, 4);
+      d.box(0, 71, 262, 41, Gold, 12, 5);
+      d.disc(0, 7, 27, Rose, 5);
+    } else {
+      for (float i : {-1.f, 1.f})
+        d.poly({{0, 26}, {i * 130, -119}, {i * 59, -119}, {0, -58}}, i < 0 ? Rose : 0x347ccd, 4);
+      d.disc(0, 31, 95, Gold, 7);
+      d.disc(0, 31, 76, 0xe58e2b, 4, White);
+      d.txt("1", 0, 26, 105, White);
+    }
+    d.spark(86, -66, 16 + 14 * s.pulse, White, t);
+  } else if (o == "stamp" || o == "fur") {
+    d.box(0, 96, 306, 40, 0xcd555d, 12, 5, Ink, 0x963059);
+    if (o == "stamp") {
+      d.disc(0, -18, 104, White, 7, 0xb33942);
+      d.oval(0, 8, 56, 38, Rose);
+      for (int j = -1; j <= 1; j++)
+        d.disc(j * 46, -55 + 19 * abs(j), 19, Rose);
+    } else {
+      d.oval(0, -5, 130, 111, 0x63cde4, 5, White, 0x2e82b7, .48);
+      d.arc(0, -5, 115, 96, 3.5, 4.52, 8, White);
+      for (int j = 0; j < 5; j++) {
+        float px = 44 * sin(t * 1.2 + j * 2), py = -62 + 25 * j + 13 * cos(t * 1.8 + j);
+        d.curve({px - 29, py + 14}, {px + 21, py + 3 + a}, {px + 26, py - 24}, 6, j % 2 ? Gold : White);
+      }
+    }
+  } else if (o == "pipes" || o == "guitar" || o == "mic") {
+    if (o == "pipes") {
+      for (int j = 0; j < 5; j++) {
+        float h = 120 + 50 * sin(j + 1) + 22 * cos(b + j), px = j * 60 - 120;
+        d.box(px, 92 - h / 2, 41, h, 0x7bd7e1, 8, 5, Ink, 0x236a95);
+        d.box(px, 92 - h, 57, 28, 0xe0fafa, 6, 4);
+        d.disc(px, 75 - h - 72 * fract(t + j * .21), 8, Aqua, 2);
+      }
+      d.box(0, 98, 335, 42, 0x70c1d7, 16, 5);
+    } else if (o == "guitar") {
+      d.push(-55, -170, 1.12, -.07 + .08 * sin(b));
+      s.guitar();
+      d.pop();
+    } else {
+      d.push(0, -4, 1, .36 + .12 * sin(b));
+      d.box(0, 46, 50, 166, 0x433e6d, 17, 5);
+      d.disc(0, -53, 66, Gold, 7);
+      for (int j = -2; j <= 2; j++)
+        d.seg({-49, -53 + 14 * j}, {49, -53 + 14 * j}, 4, 0x9e5e38);
+      d.box(0, 10, 88, 24, Rose, 9, 5);
+      d.pop();
+    }
+  } else if (o == "house" || o == "plan") {
+    if (o == "plan") {
+      d.box(0, 0, 333, 221, 0x21508e, 12, 6);
+      for (int i = -5; i <= 5; i++)
+        d.seg({28 * i, -98}, {28 * i, 98}, 2, Aqua, .34);
+      for (int j = -3; j <= 3; j++)
+        d.seg({-150, 28 * j}, {150, 28 * j}, 2, Aqua, .34);
+    }
+    d.box(0, 32, 192, 143, o == "plan" ? 0x347eab : White, 6, 5);
+    d.poly({{-134, -29}, {0, -119}, {134, -29}}, o == "plan" ? Aqua : Rose, 6);
+    d.box(43, 54, 46, 94, 0x814033, 6, 5);
+    d.box(-42, 25, 56, 56, Gold, 4, 5);
+    d.glow(-42, 25, 83, 80, Gold, .43 + .37 * s.pulse);
+  } else if (o == "drink") {
+    for (float j : {-1.f, 1.f}) {
+      d.push(72 * j, 12, 1, j * (.08 + .09 * sin(t * 2)));
+      d.seg({0, -37}, {j * 36, -146}, 14, Rose);
+      d.poly({{-61, -80}, {60, -80}, {45, 90}, {-45, 90}}, 0x96d892, 6);
+      d.box(0, -82, 146, 29, White, 9, 5);
+      d.disc(0, 1, 33, 0xff9849, 4);
+      d.disc(0, 1, 15, Ink);
+      d.pop();
+    }
+  } else {
+    bool robot = o == "robot", phone = o == "phone";
+    float w = phone ? 167 : 316;
+    if (robot) {
+      d.seg({0, -90}, {0, -140}, 9, Ink);
+      d.disc(0, -140, 16, Rose, 4);
+    }
+    d.box(0, 0, w, phone ? 284 : 218, robot ? 0xa4d0db : 0x554873, 32, 7, Ink, 0x232442);
+    d.box(0, 0, w - 29, phone ? 239 : 166, 0x122441, 22, 4, 0xa6daeb);
+    if (robot) {
+      for (float i : {-1.f, 1.f})
+        d.box(59 * i, -20, 38, 43 + a, Aqua, 13);
+      d.arc(0, 20, 42, 26, 0, Pi, 7, Aqua);
+    } else if (o == "tv" || phone) {
+      d.disc(0, 0, 52, Rose);
+      d.poly({{-14, -26}, {27, 0}, {-14, 26}}, White);
+      if (!phone)
+        d.txt("ON AIR", 0, 66, 19, Gold);
+    } else {
+      for (int j = -6; j <= 6; j++)
+        d.box(j * 19, 0, 11, 16 + 102 * s.level * std::abs(sin(b + .45 * j)), j % 2 ? Aqua : Gold, 5);
+    }
+  }
+  d.pop();
+}
+void Show::episode() {
+  const auto &p = f.scenes[chapter];
+  const int n = int(p.cast.size());
+  const int idx = int(std::upper_bound(f.panels.begin(), f.panels.end(), frame) - f.panels.begin()) - 1;
+  const int first = f.panels[idx];
+  const int next = idx + 1 < int(f.panels.size()) ? f.panels[idx + 1] : int(f.length * f.fps);
+  const float progress = sat((frame - first) / float(max(1, next - first)));
+  age = (frame - first) / float(f.fps);
+  const bool title = t < 3.1f || (t > f.length - 5 && !lyric);
+  int angle = title ? 0 : (idx + 2 * chapter) % 5;
+  if (n > 2)
+    angle = 0;
+  const bool portrait = angle == 1 || angle == 3;
+  const bool insert = angle == 4;
+  float shift = (progress - .5f) * (idx % 2 ? 1 : -1);
+  sceneSet(*this, p, shift * 105);
+  float zoom = 1.005f + (idx % 2 ? 1 - progress : progress) * .061f;
+  d.push(X, 335, zoom);
+  d.push(-X, -335);
+  int speaking = idx % n;
+  if (f.id == "bubu")
+    speaking = int(p.cast.find('B'));
+  if (f.id == "prince" || f.id == "plumbing")
+    speaking = int(p.cast.find('T'));
+  if (f.id == "legend")
+    speaking = int(p.cast.find('F'));
+  bool left = n == 1 ? angle != 3 : speaking == 0;
+  float objectX = n == 1 || portrait ? (left ? 913 : 367) : X;
+  float objectY = n > 2 ? 183 : portrait ? 318 : 286;
+  float objectSize = n > 2 ? .66f : insert ? 1.37f : n == 2 && !portrait ? .91f : 1.1f;
+  if (n == 1 && insert)
+    objectX = left ? 785 : 495;
+  for (int j = 0; j < n; j++) {
+    if (portrait && j != speaking)
+      continue;
+    int member = role(p.cast[j]);
+    bool solo = j == speaking;
+    float x = n > 2      ? 640 + (j - (n - 1) * .5f) * (n == 3 ? 357 : 278)
+              : portrait ? (left ? 343 : 937)
+              : n == 1   ? (left ? 310 : 970)
+              : j        ? 1001
+                         : 279;
+    float scale = n > 2        ? (n == 3 ? .96f : .84f)
+                  : portrait   ? 2.05f
+                  : insert     ? .91f
+                  : angle == 2 ? 1.48f
+                               : 1.17f;
+    float y = n > 2 ? 366 : portrait ? 312 : insert ? 324 : angle == 2 ? 255 : 241;
+    if (insert)
+      x += x < 640 ? -67 : 67;
+    Act motion = solo ? Sing : Present;
+    if (n > 2)
+      motion = solo ? Jump : Wave;
+    else if (solo && p.prop == "guitar")
+      motion = Guitar;
+    else if (solo && p.prop == "book")
+      motion = Hold;
+    else if (solo && p.prop == "balls")
+      motion = Jump;
+    else if (solo && angle == 2)
+      motion = Point;
+    else if (!solo && angle == 4)
+      motion = Cheer;
+    if (member == Bubu && p.prop == "crown")
+      motion = Wave;
+    if (!singing() && t > f.length - 3)
+      motion = Bow;
+    player(member, x + shift * 18, y, scale, motion, solo && singing(), x < X ? 1 : -1, false, .7f * j);
+  }
+  objectOfStory(*this, p, objectX, objectY + 7 * sin(t * 2), objectSize, .039 * sin(t * 2.1));
+  d.pop();
+  d.pop();
+  if (!title || lyric) {
+    sign(X, 56, p.label, min(780.f, max(365.f, float(p.label.length()) * 13 + 75)),
+         f.illustration ? Aqua : Gold, 32);
+  } else {
+    string name = f.title;
+    auto emoji = name.find("🔥");
+    if (emoji != string::npos)
+      name.resize(emoji);
+    finale(name, p.label, 581);
+  }
+  if (p.prop == "rings" || p.setting == "stage" || p.prop == "medal")
+    lights(47, Gold, true);
+  if (f.illustration) {
+    // Thin gilt corners mark the picture-book edition.
+    for (float x : {32.f, 1248.f})
+      for (float y : {28.f, 692.f}) {
+        d.seg({x, y}, {x + (x < X ? 54 : -54), y}, 4, Gold);
+        d.seg({x, y}, {x, y + (y < 360 ? 48 : -48)}, 4, Gold);
+      }
+  }
+}
