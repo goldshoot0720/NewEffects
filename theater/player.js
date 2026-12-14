@@ -11,10 +11,8 @@
     status = $('status')
   const pathFor = (id, asset) => window.theaterMedia?.[id + '/' + asset] || 'theater/' + id + '/' + asset
   const release = 'https://github.com/goldshoot0720/NewEffects/releases/download/'
-  const movie = (id) => {
-    const collection = theaterFilms[id].track ? 'pv-feng-episodes-2026-12-14' : 'pv-feng-metal-2026-12-14'
-    return release + collection + '/feng-' + id + '-metal.mp4'
-  }
+  const collection = release + 'pv-feng-theater-2026-12-14-v2/'
+  const movie = (id) => collection + 'feng-' + id + '-metal.mp4'
   const poster = (id) => 'theater/metal/' + id + '.webp'
   const requested = new URLSearchParams(location.search).get('version')
   const clock = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')
@@ -31,8 +29,7 @@
     lastChapter = -1,
     lastLine = -1,
     request = 0,
-    lastFrame = -1,
-    loading
+    lastFrame = -1
   PlayerVolume.bind(audio)
   function syncVolume() {
     video.volume = audio.volume
@@ -105,11 +102,16 @@
     tick()
   }
 
-  // A cutaway can return to an earlier painting. Keep decoded images for this song only.
+  // Keep only the current and next sheet decoded, including during arbitrary seeks.
   function storyboard(id) {
     const cache = new Map()
-    const names = theaterFilms[id].sheets
-    let current = -1, upcoming
+    const {
+      art: { names, frames, camera },
+      fps,
+      seconds,
+      width,
+    } = theaterFilms[id]
+    let current = -1
     function read(index) {
       if (!names[index] || cache.has(index)) return
       const image = new Image()
@@ -130,15 +132,35 @@
           }
         })
     }
-    function selectSheet(index, next) {
-      if (current !== index || upcoming !== next) {
-        current = index
-        upcoming = next
-        read(index)
-        read(next)
-      }
+    function selectSheet(c, time) {
+      const frame = Math.floor(time * fps + 0.0001)
+      const i = frames.findLastIndex((start) => start <= frame)
+      const [index, x, y, from, to, left, top, w, h] = camera[i]
+      const next = camera[i + 1]?.[0]
+      current = index
+      for (const k of cache.keys()) if (k !== index && k !== next) cache.delete(k)
+      read(index)
+      read(next)
       const sheet = cache.get(index)
-      return sheet?.naturalWidth && sheet.complete ? sheet : null
+      if (!sheet?.naturalWidth || !sheet.complete) return null
+      const elapsed = frame - frames[i]
+      const u = Math.min(1, elapsed / ((frames[i + 1] ?? Math.ceil(seconds * fps)) - frames[i]))
+      const scale = from + (to - from) * u * u * (3 - 2 * u)
+      const sw = sheet.naturalWidth,
+        sh = sheet.naturalHeight
+      c.imageSmoothingQuality = 'high'
+      c.drawImage(
+        sheet,
+        (left + w * (1 - scale) * x) * sw,
+        (top + h * (1 - scale) * y) * sh,
+        scale * w * sw,
+        scale * h * sh,
+        0,
+        0,
+        width === 1440 ? 960 : 1280,
+        720,
+      )
+      return { i, dt: elapsed / fps }
     }
     return selectSheet
   }
@@ -154,12 +176,10 @@
     frame.hidden = useVideo
     video.hidden = !useVideo
     status.textContent = ''
-    const illustrated = version === 'art' && film.camera
+    const illustrated = version === 'art'
     const edition = illustrated ? '圖片' : 'Metal'
     const download = $('downloadMetal')
-    download.href = illustrated
-      ? release + 'pv-feng-illustrated-2026-12-14/feng-' + key + '-illustrated.mp4'
-      : movie(key)
+    download.href = illustrated ? collection + 'feng-' + key + '-illustrated.mp4' : movie(key)
     $('downloadLabel').textContent = edition + ' MP4'
     download.title = '下載含字幕的' + edition + '版 MP4'
     download.setAttribute('aria-label', '下載《' + film.title + '》' + edition + '版 MP4')
@@ -193,51 +213,13 @@
       reflectPlayback()
     }
     if (useVideo) return
-    if (film.panels && !images) images = storyboard(key)
-    const draw = () => {
-      const sheets = version === 'art' ? images : null
-      render =
-        film.shots || film.panels
-          ? createConcertScene(frame, film, sheets)
-          : scene(frame, film.scene, film.cues, sheets)
-      paint(true)
-    }
-    if (version === 'code' || images) {
-      draw()
-      return
-    }
-    if (!render) draw()
-    status.textContent = '載入插畫中…'
-    if (loading) return
-    const page = film,
-      entry = key
-    const current = Promise.all(
-      page.sheets.map(async (name) => {
-        const image = new Image()
-        image.src = pathFor(entry, name + '.webp')
-        await image.decode()
-        return image
-      }),
-    )
-    loading = current
-    current
-      .then((sheets) => {
-        if (current !== loading) return
-        loading = null
-        images = page.fps === 24 ? Object.fromEntries(page.sheets.map((name, i) => [name, sheets[i]])) : sheets
-        if (version === 'art') {
-          status.textContent = ''
-          draw()
-        }
-      })
-      .catch(() => {
-        if (current !== loading) return
-        loading = null
-        if (version === 'art') {
-          setVersion('code')
-          status.textContent = '插畫未載入，請點「圖片影片」重試。'
-        }
-      })
+    if (version === 'art' && !images) images = storyboard(key)
+    const picture = version === 'art' ? images : null
+    render =
+      film.shots || film.panels
+        ? createConcertScene(frame, film, picture)
+        : scene(frame, film.scene, film.cues, picture)
+    paint(true)
   }
 
   function updatePosters() {
@@ -248,7 +230,7 @@
       const useVideo = version === 'metal' || (version === 'code' && !!theaterFilms[id].track)
       const src = useVideo ? poster(id) : pathFor(id, sheet + '.webp')
       if (img.getAttribute('src') === src) continue
-      img.classList.toggle('metalPoster', useVideo || !!theaterFilms[id].camera)
+      img.classList.toggle('metalPoster', useVideo || !!theaterFilms[id].track)
       if (useVideo) delete img.dataset.panel
       else img.dataset.panel = panel
       img.src = src
@@ -260,7 +242,8 @@
     const active = list.querySelector('[aria-current]')
     for (const link of list.children)
       link.hidden = !filter.hidden && filter.value === 'episodes' && !theaterFilms[link.hash.slice(1)].track
-    list.scrollTop = active && !active.hidden ? active.offsetTop - (list.clientHeight - active.offsetHeight) / 2 : 0
+    list.scrollTop =
+      active && !active.hidden ? active.offsetTop - (list.clientHeight - active.offsetHeight) / 2 : 0
   }
   $('programFilter').onchange = () => {
     filterProgram()
@@ -390,7 +373,7 @@
     film = theaterFilms[key]
     frame.width = film.width ?? 1920
     scene = film.fps === 24 ? createStoryScene : createMusicScene
-    images = loading = render = null
+    images = render = null
     frame.setAttribute('aria-label', film.description)
     seek.max = film.seconds
     showProgram()

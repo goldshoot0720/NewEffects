@@ -198,7 +198,7 @@ struct Cue {
 struct Scene { string setting, cast, prop, label; };
 struct Painting {
   int index;
-  float x, y, from, to;
+  float x, y, from, to, left, top, width, height;
 };
 struct Film {
   string id, title;

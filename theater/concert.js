@@ -841,29 +841,6 @@ function createConcertScene(canvas, data, paintings = null) {
       }
     }
 
-    function illustrated() {
-      const im = paintings[floor(k / 4)],
-        wid = im.width * 0.5,
-        ht = im.height * 0.5
-      const z = 1.028 + (s % 2 ? soft(v) : 1 - soft(v)) * ([10, 20, 25, 27, 29, 31].includes(k) ? 0.044 : 0.084)
-      const x = wid * (k % 2),
-        y = ht * (floor(k / 2) % 2),
-        w = wid / z,
-        h = ht / z
-      c.imageSmoothingEnabled = true
-      c.imageSmoothingQuality = 'high'
-      c.drawImage(
-        im,
-        x + 6 + (wid - w - 12) * (0.5 + 0.37 * sin(2 * v + s * 2)),
-        y + 5 + (ht - h - 10) * (0.33 + 0.19 * cos(s + 1.6 * v)),
-        w,
-        h,
-        0,
-        0,
-        1280,
-        720,
-      )
-    }
     function atmospheric() {
       push()
       c.globalCompositeOperation = 'screen'
@@ -954,8 +931,9 @@ function createConcertScene(canvas, data, paintings = null) {
       bump = pow(0.5 + 0.5 * cos(beat), 4)
       sing = sat(0.4 + 0.25 * sin(31 * t) + 0.18 * sin(17 * t) + 0.37 * pulse)
       chorus = (t > 72.9 && t < 92) || (t >= 161.1 && t < 199.2)
-      if (paintings) illustrated()
-      else program()
+      if (paintings) {
+        if (!paintings(c, t)) return
+      } else program()
       atmospheric()
       titleCard(t > 106)
       if (cc) captions()
@@ -2049,59 +2027,6 @@ function createConcertScene(canvas, data, paintings = null) {
       glitter(23)
     }
 
-    function camera(i, u) {
-      const id = data.shots[i][1],
-        image = paintings[floor(id / 4)],
-        sw = image.width / 2,
-        sh = image.height / 2
-      const cx = sw * (id % 2),
-        cy = sh * (floor(id / 2) % 2),
-        bw = sw - 16,
-        bh = sh - 16
-      let ease = 0.52 * u + 0.48 * soft(u),
-        q = i % 2 ? 1 - ease : ease
-      let z = 1.008 + q * 0.102,
-        dx = 0.46 + 0.31 * sin(3 * id),
-        dy = 0.37
-      if ([7, 26, 45].includes(id)) {
-        z = id === 26 ? 1.085 : 1.15
-        dx = 0.96 - 0.93 * ease
-        dy = id === 26 ? 0.005 : 0.2
-      }
-      if ([4, 15, 32, 44].includes(id)) {
-        z = 1.035 + 0.184 * ease
-        dx = 0.39
-        dy = 0.28
-      }
-      if ([18, 35, 43, 50].includes(id)) {
-        z = 1.21 - 0.206 * ease
-        dy = 0.2
-      }
-      if ([14, 20, 22, 28, 38, 48].includes(id)) {
-        z = 1.016 + 0.115 * (1 - Math.exp(-u * 9)) + 0.04 * u
-        dy = 0.12
-      }
-      if ([2, 8, 39].includes(id)) {
-        z = 1.01 + q * 0.054
-        dy = 0.24
-      }
-      if ([37, 31].includes(id)) {
-        z = 1.114
-        dx = 0.82 - 0.75 * ease
-        dy = 0.46
-      }
-      if (id === 51) {
-        z = 1.025 + 0.11 * ease
-        dy = 0.22
-      }
-      if (id === 49) {
-        z = 1.024
-        dy = 0.3
-      }
-      const w = bw / z,
-        h = bh / z
-      c.drawImage(image, cx + 8 + dx * (bw - w), cy + 8 + dy * (bh - h), w, h, 0, 0, 1280, 720)
-    }
     function glitter(count, mode = 0) {
       for (let i = 0; i < count; i++) {
         const v = 0.3 + 0.7 * rnd(4 * i + 20),
@@ -2133,14 +2058,6 @@ function createConcertScene(canvas, data, paintings = null) {
       }
     }
     function illustrated() {
-      const overlap = s > 0 && age < 0.17 && (s % 4 === 0 || [5, 16, 30, 31, 32, 37, 49, 51].includes(k))
-      if (overlap) {
-        camera(s - 1, 1)
-        push()
-        c.globalAlpha = soft(age / 0.17)
-        camera(s, v)
-        pop()
-      } else camera(s, v)
       if ([15, 16, 30, 32, 33].includes(k)) {
         glow(640 + 510 * sin(1.8 * t), 212, 247, '#74dbfa45')
         for (let i = 0; i < 18; i++) {
@@ -2160,7 +2077,7 @@ function createConcertScene(canvas, data, paintings = null) {
         glow(18, 480, 223, '#87ecff4b')
       }
       if (k !== 49) glitter(29)
-      if (!overlap && age < 0.12 && [7, 8, 14, 16, 20, 24, 28, 30, 35, 40, 43, 48, 50].includes(k)) {
+      if (age < 0.12 && [7, 8, 14, 16, 20, 24, 28, 30, 35, 40, 43, 48, 50].includes(k)) {
         push()
         c.globalAlpha = (1 - age / 0.12) ** 2 * 0.32
         rect(0, 0, 1280, 720, white)
@@ -2308,8 +2225,10 @@ function createConcertScene(canvas, data, paintings = null) {
       beat = ((t - 0.11) * T) / 0.625
       bump = pow(0.5 + 0.5 * cos(beat), 5)
       sing = sat(0.48 + 0.36 * sin(35 * t) + 0.16 * sin(20 * t) + 0.14 * pulse)
-      if (paintings) illustrated()
-      else program()
+      if (paintings) {
+        if (!paintings(c, t)) return
+        illustrated()
+      } else program()
       extras()
       if (cc) lyrics()
       if (t > 147.98) {

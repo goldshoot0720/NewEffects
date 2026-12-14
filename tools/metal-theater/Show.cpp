@@ -223,6 +223,26 @@ struct Show : Cast {
   void penguin();
   void exam();
   void episode();
+  void route() {
+    int leg = chapter == 3 ? 0 : chapter == 5 ? 1 : chapter == 7 ? 2 : 3;
+    float p = leg == 3 ? .6f + .4f * sat((t - 104.43f) / 34) : .2f * (leg + sat(local / 10));
+    auto point = [](float u) -> P { return {260*u, 17*sin(u*12) - 9*sin(u*19)}; };
+    d.push(934, 80);
+    d.box(138, 2, 329, 90, Ink, 22, 0, Ink, 0, .88);
+    for (int i = 0; i < 40; i++)
+      d.seg(point(i/40.f), point((i+1)/40.f), 5, i+1 <= p*40 ? Gold : 0x8195af);
+    for (int i = 0; i < 4; i++) {
+      P a = point(.2f*i);
+      d.disc(a.x, a.y, 6, White);
+    }
+    d.seg(point(1), {260,-30}, 3, White);
+    for (int i = 0; i < 12; i++)
+      d.box(263 + i%4*7, -27 + i/4*7, 7, 7, (i+i/4)%2 ? Ink : White);
+    P car = point(p);
+    d.disc(car.x, car.y, 11 + 2*sin(9*t), Gold, 3);
+    d.disc(car.x, car.y, 5, 0x227d80);
+    d.pop();
+  }
   void illustrated() {
     const auto &starts = f.panels;
     auto next = std::upper_bound(starts.begin(), starts.end(), frame);
@@ -232,9 +252,10 @@ struct Show : Cast {
     const float scale = std::lerp(shot.from, shot.to, smooth((frame - start) / float(end - start)));
     d.paintingIndex = shot.index;
     auto &image = d.put(8, {X, 360}, X, 360, 0);
-    image.u = (1 - scale) * shot.x;
-    image.v = (1 - scale) * shot.y;
-    image.w = image.h = scale;
+    image.u = shot.left + shot.width * (1 - scale) * shot.x;
+    image.v = shot.top + shot.height * (1 - scale) * shot.y;
+    image.w = shot.width * scale;
+    image.h = shot.height * scale;
     lights(14, Gold);
     if (t < 4 && !lyric && !f.cues.empty() && frame < f.cues.front().a - 2) {
       d.put(7, {X, 600}, X, 120, 0x100c26);
@@ -260,6 +281,13 @@ struct Show : Cast {
       exam();
     else
       throw std::runtime_error("Unknown show");
+    if (f.id == "exam" && oneOf(chapter, {3, 5, 7, 9, 10}) && t < 141.2f) {
+      route();
+      if (!f.camera.empty()) {
+        int rank = chapter == 3 ? 7 : chapter == 5 ? 5 : chapter == 7 ? 3 : t < 109.5 ? 3 : t < 138 ? 2 : 1;
+        sign(213, 74, "資訊處理　No. " + std::to_string(rank), 356, Gold, 31);
+      }
+    }
     if (f.camera.empty() && age < .105f && t > .5f)
       d.box(X, 360, W, 720, White, 0, 0, Ink, 0, .11f * (1 - age / .105f));
     auto &filter = d.put(6, {X, 360}, X, 360, 0);

@@ -228,7 +228,15 @@ function createStoryScene(canvas, film, cues, art = null) {
     if (art) storyboard()
     else if (A) rally()
     else song()
-    if (A) teamTags()
+    if (A) {
+      teamTags()
+      const leg = t >= 45.36 && t < 55.42 ? 0 : t >= 65.52 && t < 75.52 ? 1 :
+        t >= 85.6 && t < 95.8 ? 2 : t >= 104.43 && t < 141.2 ? 3 : -1
+      if (leg >= 0) {
+        if (art) position(leg < 3 ? [7, 5, 3][leg] : t >= 138 ? 1 : t > 109.5 ? 2 : 3)
+        raceRoute(leg)
+      }
+    }
     if (cc && active) {
       caption(active[2])
       caption(active[3], true)
@@ -899,6 +907,25 @@ function createStoryScene(canvas, film, cues, art = null) {
       for (let j = 0; j < 16; j++)
         if (((j % 4) + floor(j / 4)) % 2) box(z * 444 - 46 + 23 * (j % 4), -390 + 23 * floor(j / 4), 23, 23, iv)
     type(title, 0, -348, 61, ink, 'center', 900, 735)
+    end()
+  }
+  // The three sponsor breaks suspend the route indicator. A seek resumes at the same checkpoint.
+  function raceRoute(leg) {
+    const base = [45.36, 65.52, 85.6, 104.43][leg]
+    const progress = leg === 3 ? .6 + .4 * sat((t - base) / 34) : .2 * (leg + sat((t - base) / 10))
+    const y = u => 17 * sin(u * 12) - 9 * sin(u * 19)
+    start(934, 80)
+    rect(-26, -43, 329, 90, 22, '#142336df')
+    for (let i = 0; i < 40; i++) {
+      const u = i / 40, v = (i + 1) / 40
+      line([260*u, y(u), 260*v, y(v)], v <= progress ? gold : '#8195af', 5)
+    }
+    for (let i = 0; i < 4; i++) dot(i*52, y(i*.2), 6, iv)
+    line([260, y(1), 260, -30], iv, 3)
+    for (let i = 0; i < 12; i++)
+      box(260 + i%4*7, -30 + floor(i/4)*7, 7, 7, (i+floor(i/4))%2 ? ink : iv)
+    dot(260*progress, y(progress), 11 + 2*sin(9*t), gold, ink, 3)
+    dot(260*progress, y(progress), 5, teal)
     end()
   }
   function position(n) {
@@ -1646,113 +1673,6 @@ function createStoryScene(canvas, film, cues, art = null) {
   }
 
   // Independent shot lists for the two illustrated edits. 24 fps master, edit points in seconds.
-  const cutsA = [
-    [0, 'start0'],
-    [3.28, 'start2'],
-    [5.04, 'start1'],
-    [6.5, 'start3'],
-    [10, 'cars0'],
-    [13.1, 'cars3'],
-    [15.1, 'cars1'],
-    [19.93, 'cars2'],
-    [25.12, 'crew0'],
-    [30.48, 'crew1'],
-    [35.8, 'crew2'],
-    [40.55, 'crew3'],
-    [45.36, 'race0'],
-    [47.3, 'cars1'],
-    [49.08, 'race1'],
-    [51.2, 'race2'],
-    [53.43, 'cars3'],
-    [55.42, 'ads1'],
-    [58.68, 'ads0'],
-    [62.96, 'ads1'],
-    [65.52, 'race1'],
-    [69.5, 'cars1'],
-    [71.42, 'race2'],
-    [73.27, 'cars0'],
-    [75.52, 'ads2'],
-    [80, 'ads3'],
-    [83.7, 'ads2'],
-    [85.6, 'race0'],
-    [87.38, 'cars1'],
-    [90.13, 'race2'],
-    [92.8, 'cars3'],
-    [95.8, 'extra0'],
-    [99.18, 'extra1'],
-    [102.45, 'extra0'],
-    [104.43, 'race2'],
-    [107.03, 'cars3'],
-    [108.9, 'race3'],
-    [112.02, 'cars0'],
-    [114.3, 'cars1'],
-    [116.68, 'cars3'],
-    [119.93, 'extra2'],
-    [122.2, 'fly0'],
-    [125.2, 'fly1'],
-    [128.14, 'fly2'],
-    [131.23, 'cars3'],
-    [133.42, 'fly1'],
-    [135.6, 'fly2'],
-    [139.25, 'fly3'],
-    [142.73, 'fly3'],
-    [146.36, 'win0'],
-    [151.31, 'win1'],
-    [156.33, 'win2'],
-    [161.375, 'win3'],
-    [164.04, 'extra3'],
-  ]
-  const cutsB = [
-    [0, 'city0'],
-    [3.35, 'spring2'],
-    [6.24, 'city1'],
-    [9.95, 'city2'],
-    [15.2, 'city3'],
-    [18.1, 'spring2'],
-    [21.32, 'city3'],
-    [25.85, 'city2'],
-    [28.45, 'garden0'],
-    [32.97, 'garden1'],
-    [35.55, 'spring2'],
-    [38.35, 'garden0'],
-    [42.38, 'garden2'],
-    [45.05, 'garden3'],
-    [47.92, 'garden2'],
-    [50.5, 'spring2'],
-    [53.46, 'garden3'],
-    [58.48, 'garden2'],
-    [62.72, 'neon0'],
-    [66.87, 'neon1'],
-    [70.91, 'neon0'],
-    [73, 'neon1'],
-    [75, 'neon2'],
-    [79.95, 'neon3'],
-    [83.11, 'spring2'],
-    [85.4, 'neon3'],
-    [89.97, 'neon2'],
-    [93.35, 'ridge0'],
-    [96.94, 'ridge1'],
-    [100.66, 'ridge0'],
-    [103, 'ridge1'],
-    [106.57, 'ridge2'],
-    [111.03, 'ridge3'],
-    [114.36, 'spring2'],
-    [117.27, 'ridge3'],
-    [121.82, 'ridge2'],
-    [125.92, 'dusk0'],
-    [130.89, 'dusk1'],
-    [134.73, 'dusk0'],
-    [138.6, 'dusk1'],
-    [142.06, 'dusk2'],
-    [146.4, 'dusk3'],
-    [149.35, 'dusk2'],
-    [153.79, 'dusk3'],
-    [156.4, 'spring0'],
-    [161.44, 'spring1'],
-    [165.65, 'spring2'],
-    [169.42, 'city2'],
-    [171.39, 'spring3'],
-  ]
   function air(rushing = false) {
     for (let i = 0; i < 63; i++) {
       let v = rand(i + 170),
@@ -1777,65 +1697,11 @@ function createStoryScene(canvas, film, cues, art = null) {
     end()
   }
   function storyboard() {
-    const list = A ? cutsA : cutsB,
-      { i, id, s, e, p, dt } = sequence(list),
-      isRace =
-        A &&
-        (t < 25 ||
-          (t >= 45.36 && t < 55.4) ||
-          (t >= 65.5 && t < 75.5) ||
-          (t >= 85.6 && t < 95.8) ||
-          (t >= 104.4 && t < 146.36))
-    const angle = i % 2 ? 1 : -1
-    function shoot(k, u, l = 1) {
-      let name = list[k][1],
-        im = art[name.slice(0, -1)],
-        num = Number(name.slice(-1)),
-        half = im.width / 2,
-        v = im.height / 2,
-        a = half * (num % 2) + 6,
-        b = v * floor(num / 2) + 6,
-        w = half - 12,
-        h = v - 12
-      let speed = k % 2 ? u : 1 - u,
-        z = 1.016 + 0.145 * speed,
-        fx = 0.5 + 0.25 * sin(k * 2.2),
-        fy = 0.36 + 0.18 * cos(k * 1.8)
-      if (isRace) {
-        z += 0.032 + 0.07 * speed + 0.027 * (1 - smo(u * 8))
-        fy = 0.53
-      }
-      if (!A) z += 0.011 * sin(beat) * sin(PI * u)
-      if (name === 'start0') {
-        fy = 0.05
-        z = 1.012 + u * 0.075
-      }
-      if (name === 'start2') fy = 0.2
-      if (name === 'race3') fx = 0.7
-      if (name === 'extra3') fy = 0.21
-      if (name === 'fly2' || name === 'fly1' || name === 'fly3') fy = 0.1
-      if (!A) fy = 0.18
-      if (name.startsWith('crew') || name.startsWith('win')) {
-        fy = 0.16
-        z = 1.01 + speed * 0.085
-      }
-      if (name === 'fly3' && list[k][0] === 139.25) z = 1.37 - u * 0.31
-      if (name === 'fly3' && list[k][0] === 142.73) z = 1.06 - u * 0.04
-      if (name === 'extra1' || name === 'extra0') z = 1.01 + 0.06 * u
-      if (name === 'ads1' && k % 2) z = 1.23 - 0.18 * u
-      let shake = isRace ? 1.5 : 0
-      start()
-      c.globalAlpha = l
-      c.imageSmoothingEnabled = true
-      c.imageSmoothingQuality = 'low'
-      let dw = W * z,
-        dh = H * z
-      c.drawImage(im, a, b, w, h, (W - dw) * fx + shake * sin(46 * t), (H - dh) * fy + shake * cos(58 * t), dw, dh)
-      end()
-    }
-    shoot(i, p)
-    if (i && dt < 0.32 && !isRace && (!A || t >= 146.36 || id.startsWith('ads')))
-      shoot(i - 1, 1, 1 - smo(dt / 0.32))
+    const shot = art(c, t)
+    if (!shot) return
+    const { i, dt } = shot
+    const isRace = A && (t < 25 || (t >= 45.36 && t < 55.4) || (t >= 65.5 && t < 75.5) ||
+      (t >= 85.6 && t < 95.8) || (t >= 104.4 && t < 146.36))
     if (isRace) {
       air(true)
       for (let j = 0; j < 78; j++) {

@@ -2529,105 +2529,6 @@ function createMusicScene(canvas, film, cues, art = null) {
     layers(cc)
   }
 
-  // Film camera and animated foreground for the 2 x 2 painted production sheets
-  function lens(i, v) {
-    let id = shots[i]
-    if (G) {
-      if (i === 15) id = 36
-      if (i === 16) id = 37
-      if (i === 26) id = v < 0.611 ? 38 : 39
-    }
-    let im = art[floor(id / 4)],
-      w = im.width / 2,
-      h = im.height / 2,
-      l = (id % 2) * w,
-      r = floor((id % 4) / 2) * h,
-      seed = id * 4.81 + i
-    let d = i % 2 ? 1 : -1,
-      a = 0.6 * v + 0.4 * smo(v),
-      q = d === 1 ? 1 - a : a
-    let z = 1.014 + 0.112 * q,
-      dx = rand(seed) * 1.7 - 0.85,
-      dy = -0.5
-    if (!P && !G && [9, 16, 24, 32, 37].includes(id)) {
-      z = 1.138
-      dx = 1.76 * a - 0.88
-    }
-    if (P && id === 12) {
-      z = 1 + 0.38 * a
-      dy = 0.33
-    }
-    if (P && id === 11) {
-      z = i === 13 ? 1.28 - 0.25 * a : 1.06 + 0.2 * a
-      dx = i === 13 ? -0.44 : 0.48
-    }
-    if (P && id === 1 && i > 1) z = 1.19 + 0.13 * (1 - q)
-    if (P && id === 13) {
-      z = i === 16 ? 1.19 - 0.18 * a : 1 + 0.13 * a
-      dy = i === 16 ? 0.45 : -0.51
-    }
-    if (!P && id === 25) {
-      z = i === 25 ? 1.36 - 0.24 * a : 1.06 - 0.05 * a
-      dx = i === 25 ? -0.35 : 0.48
-    }
-    if (P && id === 23) {
-      z = i === 28 ? 1.42 - 0.31 * a : 1.08 - 0.07 * a
-    }
-    if (P && id === 21) {
-      z = i === 25 ? 1 + 0.14 * a : 1.25 + 0.07 * a
-    }
-    if (!P && i === 38) {
-      z = 1.24 - 0.11 * a
-      dx = -0.55
-    }
-    if (!P && i === 39) {
-      z = 1.14 + 0.08 * a
-      dx = 0.54
-    }
-    if (!P && i === 42) {
-      z = 1.14 - 0.12 * a
-    }
-    if (P && id === 31) {
-      z = 1.32 - 0.31 * a
-      dx = -0.1
-    }
-    if (!P && id === 39) {
-      z = 1.03 + 0.1 * a
-      dy = 0
-    }
-    if (G && id === 35) {
-      z = 1.01 + 0.055 * sat((t - 12.9) / 4.24)
-      dy = -1
-      dx = 0.26
-    }
-    if (G && id === 33) {
-      z = 1.01 + 0.044 * v
-      dy = -0.7
-      dx = -0.6
-    }
-    if (G && id >= 36) {
-      z = 1.006 + 0.066 * (id === 38 ? v : id === 39 ? 1 - v : q)
-      dy = -0.72
-      dx = id === 38 ? -0.91 : 0
-    }
-    z += 0.0025 * pulse
-    let border = 6,
-      sw = w - 2 * border,
-      sh = h - 2 * border,
-      ww = sw / z,
-      hh = sh / z
-    c.drawImage(
-      im,
-      l + border + (sw - ww) * (0.5 + 0.5 * dx),
-      r + border + (sh - hh) * (0.5 + 0.5 * dy),
-      ww,
-      hh,
-      0,
-      0,
-      W,
-      H,
-    )
-  }
   function notes() {
     for (let j = 0; j < 7; j++) {
       let a = j * 0.88 + t * 1.5,
@@ -2645,14 +2546,7 @@ function createMusicScene(canvas, film, cues, art = null) {
   function drawIllustration(seconds, cc = true) {
     timing(seconds)
 
-    let transition = seg === 0 || (G && seg === 4) ? 1 : smo(age / (P ? 0.155 : 0.255))
-    if (transition < 1) {
-      lens(seg - 1, 1)
-      start()
-      c.globalAlpha = transition
-      lens(seg, u)
-      end()
-    } else lens(seg, u)
+    if (!art(c, t)) return
     if (G) {
       sparkle(38)
       if ([13, 17, 31].includes(shot)) flakes(43, 0, 72)

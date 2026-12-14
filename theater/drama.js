@@ -302,15 +302,7 @@ function createDramaRenderer(data, getSheet, tools) {
       data.panels.findLastIndex((start) => start <= frame),
     )
     if (getSheet) {
-      const [index, x, y, from, to] = data.camera[shot]
-      const art = getSheet(index, data.camera[shot + 1]?.[0])
-      if (!art) return // Keep the last frame until the image decodes, including after a seek.
-      const start = data.panels[shot]
-      const end = data.panels[shot + 1] ?? Math.ceil(data.seconds * data.fps)
-      const u = (frame - start) / (end - start)
-      const scale = from + (to - from) * u * u * (3 - 2 * u)
-      const w = art.naturalWidth, h = art.naturalHeight
-      c.drawImage(art, x * (1 - scale) * w, y * (1 - scale) * h, scale * w, scale * h, 0, 0, 1280, 720)
+      if (!getSheet(c, t)) return
       // A moving foreground between painted cuts. Keep each pose intact.
       for (let j = 0; j < 14; j++)
         star(

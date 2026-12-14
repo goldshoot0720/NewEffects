@@ -3,14 +3,17 @@ const fs = require('node:fs')
 const vm = require('node:vm')
 const { execFileSync } = require('node:child_process')
 const [id, out] = process.argv.slice(2)
-const files = ['theater/catalog.js', 'theater/episodes.js'].filter((file) => fs.existsSync(file))
+const files = ['theater/catalog.js', 'theater/episodes.js', 'theater/storyboards.js'].filter((file) => fs.existsSync(file))
 const films = vm.runInNewContext(files.map((file) => fs.readFileSync(file, 'utf8')).join('\n') + '\ntheaterFilms')
 if (!Object.hasOwn(films, id)) throw new Error('Unknown film ' + id)
 const film = films[id]
 if (process.env.EDITION === 'art') {
-  if (!film.camera) throw Error('No illustrated episode for ' + id)
+  film.camera = film.art.camera
+  film.sheets = film.art.names
+  film.panels = film.art.frames
   film.pictureMovie = true
 }
+delete film.art
 const pcm = execFileSync(
   'ffmpeg',
   [

@@ -65,9 +65,7 @@ render() {
   mv "$tmp" "$out/成片/$title-$edition.mp4"
 }
 
-if [[ ${1:-all} == all && $edition != Metal ]]; then
-  for id in wedding evolution bubu plumbing century yearbook prince legend; do render "$id"; done
-elif [[ ${1:-all} == all ]]; then
+if [[ ${1:-all} == all ]]; then
   for id in third-year gemini duet lottery taipei penguin exam wedding evolution bubu plumbing century yearbook prince legend; do render "$id"; done
 else
   render "$@"

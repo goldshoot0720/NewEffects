@@ -38,8 +38,9 @@ static Film readFilm(NSString *path) {
   for (NSArray *ch in d[@"chapters"])
     film.chapters.emplace_back([ch[0] floatValue], str(ch[1]));
   if (d[@"panels"]) {
-    for (NSArray *ch in d[@"chapters"])
-      film.scenes.push_back({str(ch[3]), str(ch[4]), str(ch[5]), str(ch[6])});
+    if (![d[@"pictureMovie"] boolValue])
+      for (NSArray *ch in d[@"chapters"])
+        film.scenes.push_back({str(ch[3]), str(ch[4]), str(ch[5]), str(ch[6])});
     for (NSNumber *frame in d[@"panels"])
       film.panels.push_back(frame.intValue);
     film.illustration = [d[@"illustration"] boolValue];
@@ -48,7 +49,8 @@ static Film readFilm(NSString *path) {
         film.paintings.push_back("theater/" + film.id + "/" + str(name) + ".webp");
       for (NSArray *shot in d[@"camera"])
         film.camera.push_back({[shot[0] intValue], [shot[1] floatValue], [shot[2] floatValue],
-                               [shot[3] floatValue], [shot[4] floatValue]});
+                               [shot[3] floatValue], [shot[4] floatValue], [shot[5] floatValue],
+                               [shot[6] floatValue], [shot[7] floatValue], [shot[8] floatValue]});
       if (film.camera.empty() || film.camera.size() != film.panels.size())
         throw std::runtime_error("Incomplete camera timeline");
     }
