@@ -4,11 +4,16 @@
   const screen = $('screen'),
     frame = $('frame'),
     audio = $('audio'),
+    video = $('metalVideo'),
     seek = $('seek'),
     chapters = $('chapters'),
     lines = $('lines'),
     status = $('status')
   const pathFor = (id, asset) => window.theaterMedia?.[id + '/' + asset] || 'theater/' + id + '/' + asset
+  const release = 'https://github.com/goldshoot0720/NewEffects/releases/download/pv-feng-metal-2026-12-14/'
+  const movie = (id) => release + 'feng-' + id + '-metal.mp4'
+  const poster = (id) => 'theater/metal/' + id + '.webp'
+  const requested = new URLSearchParams(location.search).get('version')
   const clock = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')
   const textOf = (film, row) => (film.fps === 24 ? row.slice(2).join('|') : row[2]).replaceAll('|', '　')
   let key,
@@ -16,20 +21,28 @@
     scene,
     images,
     render,
-    illustrated = true,
+    version = ['metal', 'code'].includes(requested) ? requested : 'art',
+    media = audio,
+    pending = null,
     captions = true,
     lastLine = -1,
     request = 0,
     lastFrame = -1,
     loading
   PlayerVolume.bind(audio)
+  function syncVolume() {
+    video.volume = audio.volume
+    video.muted = audio.muted
+  }
+  audio.addEventListener('volumechange', syncVolume)
+  syncVolume()
 
   function paint(force = false) {
-    const t = audio.currentTime || 0,
+    const t = pending?.time ?? media.currentTime ?? 0,
       f = Math.floor(t * film.fps + 0.00001)
     if (!force && lastFrame === f) return
     lastFrame = f
-    render(t === 0 && audio.paused && film.preview ? film.preview : t, captions)
+    if (media === audio && render) render(t === 0 && media.paused && film.preview ? film.preview : t, captions)
     seek.value = t
     seek.setAttribute('aria-valuetext', clock(t))
     $('clock').textContent = clock(t) + ' / ' + clock(film.seconds)
@@ -52,43 +65,84 @@
   function tick() {
     cancelAnimationFrame(request)
     paint()
-    if (!audio.paused) request = requestAnimationFrame(tick)
+    if (!media.paused) request = requestAnimationFrame(tick)
   }
   function jump(t) {
     if (seek.disabled) return
-    audio.currentTime = Math.max(0, Math.min(t, film.seconds))
+    media.currentTime = Math.max(0, Math.min(t, film.seconds))
     paint(true)
   }
   function toggle() {
     if ($('play').disabled) return
-    if (!audio.paused) {
-      audio.pause()
+    if (!media.paused) {
+      media.pause()
       return
     }
-    if (audio.ended) jump(0)
-    audio.play().catch((err) => {
-      if (err.name !== 'AbortError') status.textContent = '音訊暫時無法播放，請再試一次。'
+    if (media.ended) jump(0)
+    startPlayback()
+  }
+  function startPlayback() {
+    const source = media
+    source.play().catch((err) => {
+      if (source !== media || err.name === 'AbortError' || source.error) return
+      status.textContent = '請按播放鍵繼續。'
     })
   }
   function reflectPlayback() {
-    const stop = audio.paused
+    const stop = media.paused
     $('playIcon').setAttribute('d', stop ? 'M5 2L22 12 5 22Z' : 'M5 3H10V21H5Z M14 3H19V21H14Z')
-    $('play').setAttribute('aria-label', stop ? (audio.ended ? '重播' : '播放') : '暫停')
+    $('play').setAttribute('aria-label', stop ? (media.ended ? '重播' : '播放') : '暫停')
     tick()
   }
 
-  // Every renderer samples the same audio clock, including while switching versions.
-  function setVersion(art) {
-    illustrated = art
-    $('art').setAttribute('aria-pressed', String(art))
-    $('code').setAttribute('aria-pressed', String(!art))
+  // Canvas scenes use the M4A clock. Metal has its own synchronized audio and picture.
+  function setVersion(next, newFilm = false) {
+    if (!newFilm && next === version) return
+    const useVideo = next === 'metal'
+    const target = useVideo ? video : audio
+    version = next
+    for (const id of ['code', 'art', 'metal']) $(id).setAttribute('aria-pressed', String(id === version))
+    $('cc').hidden = useVideo
+    $('fixedCC').hidden = !useVideo
+    frame.hidden = useVideo
+    video.hidden = !useVideo
     status.textContent = ''
+    updatePosters()
+    if (!newFilm) {
+      const url = new URL(location.href)
+      if (next === 'art') url.searchParams.delete('version')
+      else url.searchParams.set('version', next)
+      history.replaceState(history.state, '', url)
+    }
+
+    if (newFilm || target !== media) {
+      // A second click during metadata loading must not lose the original position.
+      pending = newFilm
+        ? { time: 0, playing: false }
+        : pending || { time: media.currentTime, playing: !media.paused }
+      media.pause()
+      cancelAnimationFrame(request)
+      media = target
+      enableTransport(false)
+      if (useVideo) {
+        video.poster = poster(key)
+        video.src = movie(key)
+        status.textContent = '載入 Metal 版…'
+      } else {
+        video.removeAttribute('src')
+        video.load()
+        if (!audio.hasAttribute('src') && !fetchAudio) loadAudio(key)
+        if (audio.readyState >= 1) ready()
+      }
+      reflectPlayback()
+    }
+    if (useVideo) return
     const draw = () => {
-      const sheets = illustrated ? images : null
+      const sheets = version === 'art' ? images : null
       render = film.shots ? createConcertScene(frame, film, sheets) : scene(frame, film.scene, film.cues, sheets)
       paint(true)
     }
-    if (!art || images) {
+    if (version === 'code' || images) {
       draw()
       return
     }
@@ -111,7 +165,7 @@
         if (current !== loading) return
         loading = null
         images = page.fps === 24 ? Object.fromEntries(page.sheets.map((name, i) => [name, sheets[i]])) : sheets
-        if (illustrated) {
+        if (version === 'art') {
           status.textContent = ''
           draw()
         }
@@ -119,14 +173,31 @@
       .catch(() => {
         if (current !== loading) return
         loading = null
-        if (illustrated) {
-          setVersion(false)
+        if (version === 'art') {
+          setVersion('code')
           status.textContent = '插畫未載入，請點「圖片影片」重試。'
         }
       })
   }
 
+  function updatePosters() {
+    for (const link of $('playlist').children) {
+      const id = link.hash.slice(1)
+      const img = link.querySelector('img')
+      const [sheet, panel] = theaterFilms[id].poster
+      const useVideo = version === 'metal'
+      if (img.hasAttribute('src') && img.classList.contains('metalPoster') === useVideo) continue
+      img.classList.toggle('metalPoster', useVideo)
+      if (useVideo) delete img.dataset.panel
+      else img.dataset.panel = panel
+      img.src = useVideo ? poster(id) : pathFor(id, sheet + '.webp')
+    }
+  }
   function showProgram() {
+    $('downloadMetal').href = movie(key)
+    $('downloadMetal').setAttribute('aria-label', '下載《' + film.title + '》Metal 版 MP4')
+    screen.style.setProperty('--ratio', frame.width + ' / 1080')
+    video.setAttribute('aria-label', film.description + '（含內嵌字幕）')
     const story = key === 'exam'
     const section = story ? '鋒兄劇場' : '鋒兄音樂劇場'
     document.title = film.title + ' | ' + section
@@ -146,9 +217,7 @@
       a.href = '#' + id
       if (key === id) a.setAttribute('aria-current', 'true')
       picture.className = 'thumb'
-      img.src = pathFor(id, item.poster[0] + '.webp')
       img.alt = ''
-      img.dataset.panel = item.poster[1]
       picture.append(img)
       const body = document.createElement('span'),
         title = document.createElement('strong'),
@@ -193,15 +262,17 @@
       el.disabled = !ready
     }
   }
-  async function loadAudio(id) {
+  function clearAudio() {
     fetchAudio?.abort()
-    fetchAudio = new AbortController()
-    const { signal } = fetchAudio
-    enableTransport(false)
+    fetchAudio = null
     audio.removeAttribute('src')
     audio.load()
     if (blobUrl) URL.revokeObjectURL(blobUrl)
     blobUrl = null
+  }
+  async function loadAudio(id) {
+    fetchAudio = new AbortController()
+    const { signal } = fetchAudio
     const src = pathFor(id, 'sound.m4a')
     if (src.startsWith('data:') || location.protocol === 'file:') {
       audio.src = src
@@ -222,7 +293,8 @@
     const hash = location.hash.slice(1)
     const id = Object.hasOwn(theaterFilms, hash) ? hash : 'duet'
     if (key === id) return
-    audio.pause()
+    media.pause()
+    clearAudio()
     cancelAnimationFrame(request)
     lastLine = lastFrame = -1
     key = id
@@ -233,31 +305,57 @@
     frame.setAttribute('aria-label', film.description)
     seek.max = film.seconds
     showProgram()
-    loadAudio(key)
-    setVersion(illustrated)
-    reflectPlayback()
+    setVersion(version, true)
   }
 
-  $('play').onclick = frame.onclick = toggle
-  $('code').onclick = () => setVersion(false)
-  $('art').onclick = () => setVersion(true)
+  $('play').onclick = frame.onclick = video.onclick = toggle
+  for (const id of ['code', 'art', 'metal']) $(id).onclick = () => setVersion(id)
   $('cc').onclick = () => {
     captions = !captions
     $('cc').setAttribute('aria-pressed', String(captions))
     paint(true)
   }
-  $('rewind').onclick = () => jump(audio.currentTime - 5)
-  $('forward').onclick = () => jump(audio.currentTime + 5)
+  $('rewind').onclick = () => jump(media.currentTime - 5)
+  $('forward').onclick = () => jump(media.currentTime + 5)
   chapters.onchange = () => jump(Number(chapters.value))
   seek.oninput = () => jump(Number(seek.value))
-  audio.onplay = audio.onpause = audio.onended = reflectPlayback
-  audio.onseeked = () => paint(true)
-  audio.onloadedmetadata = () => {
+  function ready() {
+    if (media.readyState < 1) return
+    const resume = pending
+    pending = null
     enableTransport(true)
+    if (media === video) status.textContent = ''
+    if (resume && resume.time !== media.currentTime) media.currentTime = Math.min(resume.time, media.duration)
     paint(true)
+    if (resume?.playing) startPlayback()
+  }
+  for (const source of [audio, video]) {
+    source.onplay =
+      source.onpause =
+      source.onended =
+        () => {
+          if (media === source) reflectPlayback()
+        }
+    source.onseeked = () => {
+      if (media === source) paint(true)
+    }
+    source.onloadedmetadata = () => {
+      if (media === source) ready()
+    }
   }
   audio.onerror = () => {
-    status.textContent = '音訊載入失敗，請檢查連線或重新載入。'
+    if (media === audio) status.textContent = '音訊載入失敗，請檢查連線或重新載入。'
+  }
+  video.onwaiting = () => {
+    if (media === video) status.textContent = '載入 Metal 版…'
+  }
+  video.onplaying = video.oncanplay = () => {
+    if (media === video) status.textContent = ''
+  }
+  video.onerror = () => {
+    if (media !== video || !video.error) return
+    setVersion('code')
+    status.textContent = 'Metal 版暫時無法播放，已切換至程式碼影片。可點選下方連結下載。'
   }
   $('full').hidden = !document.fullscreenEnabled
   $('full').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : screen.requestFullscreen())
@@ -274,7 +372,7 @@
     }
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
       e.preventDefault()
-      jump(audio.currentTime + (e.key === 'ArrowRight' ? 5 : -5))
+      jump(media.currentTime + (e.key === 'ArrowRight' ? 5 : -5))
     }
   })
   window.addEventListener('hashchange', select)

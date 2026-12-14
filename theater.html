@@ -6,7 +6,7 @@
     <title>鋒兄音樂劇場 | NewEffects</title>
     <meta
       name="description"
-      content="欣賞鋒兄音樂劇場與鋒兄劇場，隨時切換程式碼動畫與重繪插畫，點選歌詞或台詞即可跳轉。"
+      content="欣賞鋒兄音樂劇場與鋒兄劇場，切換程式碼、圖片和 Metal 版，點選歌詞或台詞即可跳轉。"
     />
     <link rel="stylesheet" href="theater/player.css" />
   </head>
@@ -48,6 +48,12 @@
               <circle cx="9" cy="8" r="1.3" /></svg
             >圖片影片
           </button>
+          <button id="metal" type="button" aria-pressed="false" title="播放 C++ 與 Metal 重繪的影片">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5" />
+            </svg>
+            Metal
+          </button>
         </div>
       </div>
       <noscript>請啟用 JavaScript 播放影片。</noscript>
@@ -55,6 +61,7 @@
         <div class="viewer">
           <section id="screen" aria-label="影片播放器">
             <canvas id="frame" width="1920" height="1080" role="img">鋒兄劇場</canvas>
+            <video id="metalVideo" playsinline preload="metadata" hidden></video>
             <audio id="audio" preload="auto" aria-label="影片音軌"></audio>
             <div class="controls">
               <input type="range" id="seek" min="0" max="150" step="0.01" value="0" aria-label="播放位置" />
@@ -74,6 +81,7 @@
                   hidden
                 ></span>
                 <button id="cc" aria-pressed="true" title="顯示或關閉繁體中文字幕">字幕</button>
+                <span id="fixedCC" hidden>內嵌字幕</span>
                 <button id="full" title="全螢幕" aria-label="全螢幕">
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" />
@@ -87,6 +95,12 @@
             <label for="chapters">跳到段落</label>
             <select id="chapters"></select>
             <span class="keys">空白鍵播放或暫停　方向鍵前後 5 秒</span>
+            <a id="downloadMetal" download title="下載含字幕的 Metal 版 MP4">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+              </svg>
+              Metal MP4
+            </a>
           </div>
         </div>
         <aside>
