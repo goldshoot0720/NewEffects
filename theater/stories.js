@@ -230,8 +230,16 @@ function createStoryScene(canvas, film, cues, art = null) {
     else song()
     if (A) {
       teamTags()
-      const leg = t >= 45.36 && t < 55.42 ? 0 : t >= 65.52 && t < 75.52 ? 1 :
-        t >= 85.6 && t < 95.8 ? 2 : t >= 104.43 && t < 141.2 ? 3 : -1
+      const leg =
+        t >= 45.36 && t < 55.42
+          ? 0
+          : t >= 65.52 && t < 75.52
+            ? 1
+            : t >= 85.6 && t < 95.8
+              ? 2
+              : t >= 104.43 && t < 141.2
+                ? 3
+                : -1
       if (leg >= 0) {
         if (art) position(leg < 3 ? [7, 5, 3][leg] : t >= 138 ? 1 : t > 109.5 ? 2 : 3)
         raceRoute(leg)
@@ -912,20 +920,21 @@ function createStoryScene(canvas, film, cues, art = null) {
   // The three sponsor breaks suspend the route indicator. A seek resumes at the same checkpoint.
   function raceRoute(leg) {
     const base = [45.36, 65.52, 85.6, 104.43][leg]
-    const progress = leg === 3 ? .6 + .4 * sat((t - base) / 34) : .2 * (leg + sat((t - base) / 10))
-    const y = u => 17 * sin(u * 12) - 9 * sin(u * 19)
+    const progress = leg === 3 ? 0.6 + 0.4 * sat((t - base) / 34) : 0.2 * (leg + sat((t - base) / 10))
+    const y = (u) => 17 * sin(u * 12) - 9 * sin(u * 19)
     start(934, 80)
     rect(-26, -43, 329, 90, 22, '#142336df')
     for (let i = 0; i < 40; i++) {
-      const u = i / 40, v = (i + 1) / 40
-      line([260*u, y(u), 260*v, y(v)], v <= progress ? gold : '#8195af', 5)
+      const u = i / 40,
+        v = (i + 1) / 40
+      line([260 * u, y(u), 260 * v, y(v)], v <= progress ? gold : '#8195af', 5)
     }
-    for (let i = 0; i < 4; i++) dot(i*52, y(i*.2), 6, iv)
+    for (let i = 0; i < 4; i++) dot(i * 52, y(i * 0.2), 6, iv)
     line([260, y(1), 260, -30], iv, 3)
     for (let i = 0; i < 12; i++)
-      box(260 + i%4*7, -30 + floor(i/4)*7, 7, 7, (i+floor(i/4))%2 ? ink : iv)
-    dot(260*progress, y(progress), 11 + 2*sin(9*t), gold, ink, 3)
-    dot(260*progress, y(progress), 5, teal)
+      box(260 + (i % 4) * 7, -30 + floor(i / 4) * 7, 7, 7, (i + floor(i / 4)) % 2 ? ink : iv)
+    dot(260 * progress, y(progress), 11 + 2 * sin(9 * t), gold, ink, 3)
+    dot(260 * progress, y(progress), 5, teal)
     end()
   }
   function position(n) {
@@ -1269,7 +1278,9 @@ function createStoryScene(canvas, film, cues, art = null) {
       for (let j = 0; j < 29; j++) {
         let x = mod(j * 64 - dx * (1 + layer), 1856) - 130,
           y = 485 - 155 * rand(j * 3.8 + layer) - layer * 3
-        let sw = night ? ['#72537c', '#493d69', '#3a3056', '#1b3353'] : ['#8eb6bb', '#719eae', '#507790', '#346982']
+        let sw = night
+          ? ['#72537c', '#493d69', '#3a3056', '#1b3353']
+          : ['#8eb6bb', '#719eae', '#507790', '#346982']
         rect(x, y, 70, 270, 1, sw[layer * 2 + (j % 2)])
         box(x + 51, y, 12, 260, '#16314736')
         box(x + 8, y - 9, 23, 10, sw[layer * 2 + (j % 2)])
@@ -1700,8 +1711,13 @@ function createStoryScene(canvas, film, cues, art = null) {
     const shot = art(c, t)
     if (!shot) return
     const { i, dt } = shot
-    const isRace = A && (t < 25 || (t >= 45.36 && t < 55.4) || (t >= 65.5 && t < 75.5) ||
-      (t >= 85.6 && t < 95.8) || (t >= 104.4 && t < 146.36))
+    const isRace =
+      A &&
+      (t < 25 ||
+        (t >= 45.36 && t < 55.4) ||
+        (t >= 65.5 && t < 75.5) ||
+        (t >= 85.6 && t < 95.8) ||
+        (t >= 104.4 && t < 146.36))
     if (isRace) {
       air(true)
       for (let j = 0; j < 78; j++) {

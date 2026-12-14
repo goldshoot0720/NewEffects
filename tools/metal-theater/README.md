@@ -36,21 +36,27 @@ bash tools/metal-theater/render.sh all
 
 ## 八部劇情音樂影片
 
-劇情寫在 tools/episode-plans.cjs。每幕依序指定起始歌詞行號（從一開始，零為片頭，負值代表間奏秒數）、幕名、劇情、場景、演員、道具與道具標題。圖片影片使用各曲目錄下的 `art-NN.webp`。在 tools/episode-art.cjs 設定每幕的插畫順序及各幅取景中心。修改後請先重建時間軸，再檢查圖檔並輸出影片。
+劇情寫在 tools/episode-plans.cjs。每幕依序指定起始歌詞行號（從一開始，零為片頭，負值代表間奏秒數）、幕名、劇情、場景、演員、道具與道具標題。修改劇情後請先重建時間軸。
+
+## 全部十五部作品的圖片影片
+
+在 `theater/storyboards.js` 設定每幕的插畫順序。每列的第一個數字是開場圖片編號，之後每兩個數字依序是全片秒數和圖片編號。負數取絕對值對應各片的 `take-NN.webp`。八部劇情新作的正數對應 `art-NN.webp`，其餘七部的非負數對應原有四格圖中從零開始的格號。變更後請檢查所有分鏡再輸出。
 
 ```bash
 node tools/build-episodes.cjs
 node tools/test-episodes.cjs --assets
+node tools/test-storyboards.cjs
 EDITION=art bash tools/metal-theater/render.sh bubu
 EDITION=art bash tools/metal-theater/render.sh all
 ```
 
-圖片影片用 108 幅插畫剪成 454 個鏡頭，網頁和 MP4 共用取景、章節和歌詞時間。MP4 以 MetalKit 讀入插畫，Metal 負責運鏡、燈光與字幕，輸出到 `成片/歌名-圖片影片.mp4`。未指定 EDITION 時照常輸出由 Episodes.hpp 繪製的 Metal 版。
+十五部圖片影片的 690 個鏡頭各用一幅插畫，網頁和 MP4 共用取景、章節和歌詞時間。MP4 以 MetalKit 讀入插畫，Metal 負責運鏡、燈光與字幕，輸出到 `成片/歌名-圖片影片.mp4`。未指定 EDITION 時輸出程式繪製的 Metal 版。
 
 如需檢視 Metal 版的無字幕分鏡，可安裝 cwebp 後執行 `bash tools/metal-theater/panels.sh bubu`。指令更新 Metal 封面並將分鏡表寫至 `$OUT/panels/bubu`，保留網站使用的插畫。
 
 ## 修改分鏡和人物
 
+- `theater/details.js` 定義程式碼版和 Metal 版共用的前景道具、入場時間和位置。
 - prepare.cjs 從 theater/catalog.js 讀取片名、原生影格時間、章節和字幕，以 FFmpeg 解碼音訊來計算每秒 30 次的音量。製作 MP4 時沿用原始 AAC 音軌，八部劇情新作則把 PV 的 MP3 轉為 AAC。
 - Show.cpp 依影格時間安排章節與歌詞。已有逐字標記的句子依標記填色，其餘唱詞依句長估算。日文對唱保留繁中翻譯，下方的譯文稍小。拉力賽旁白保留原來的口誤註記。
 - Players.hpp 繪製角色，透過關節位置控制抬手、持麥、彈吉他、跳躍和鞠躬。開口幅度依演唱段落與音量變化，並非逐音素對嘴。

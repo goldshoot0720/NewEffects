@@ -200,6 +200,16 @@ struct Painting {
   int index;
   float x, y, from, to, left, top, width, height;
 };
+struct DetailPart {
+  float x, y, w, h;
+  Color color;
+  float radius;
+};
+struct Detail {
+  float start, end, direction;
+  vector<DetailPart> parts;
+};
+struct BookPage { int frame, mask, top, bottom, step; };
 struct Film {
   string id, title;
   float length;
@@ -209,6 +219,8 @@ struct Film {
   vector<std::pair<float, int>> shots;
   vector<float> amplitude;
   vector<Scene> scenes;
+  vector<Detail> details;
+  vector<BookPage> pages;
   vector<int> panels;
   vector<Painting> camera;
   vector<string> paintings;

@@ -3,7 +3,7 @@
 // concert actors, with different blocking and animated props for each chapter.
 function createDramaRenderer(data, getSheet, tools) {
   const { c, actor, push, pop, panel, rect, oval, dot, path, line, grad, glow, star, label, flower } = tools
-  const roles = { F: 1, T: 9, B: 8, K: 5, Z: 7, P: 0, Y: 4, W: 2 }
+  const roles = { F: 1, T: 9, B: 8, K: 5, Z: 7, P: 0, Y: 7, W: 3 }
   const { cos, sin, PI, max, min } = Math
   const ink = '#211738',
     paper = '#fff9e6',
@@ -114,7 +114,8 @@ function createDramaRenderer(data, getSheet, tools) {
       for (let side of [0, 1]) {
         const x = side ? 861 : 78
         panel(x, 86, 332, 376, 16, grad(0, 80, 0, 402, '#4e70b3', '#f9c58e'), ink, 10)
-        for (let j = 0; j < 8; j++) rect(x + 8 + j * 40, 310 + 44 * sin(7 * j), 39, 91 - 44 * sin(7 * j), '#4b4571')
+        for (let j = 0; j < 8; j++)
+          rect(x + 8 + j * 40, 310 + 44 * sin(7 * j), 39, 91 - 44 * sin(7 * j), '#4b4571')
         line([x + 166, 88, x + 166, 459], ink, 8)
         line([x + 4, 255, x + 327, 255], ink, 8)
       }
@@ -131,7 +132,7 @@ function createDramaRenderer(data, getSheet, tools) {
       star(x, y, 3 + 6 * (0.5 + 0.5 * sin(j + t * 3)), paper, j + t * 0.3)
     }
   }
-  function prop(name, x, y, z, t, beat) {
+  function prop(name, x, y, z, t, beat, frame) {
     push(x, y + 8 * sin(t * 2), z, 0.036 * sin(t * 2.4))
     glow(0, 0, 212, '#ffb68499')
     if (name === 'rings') {
@@ -152,7 +153,8 @@ function createDramaRenderer(data, getSheet, tools) {
       panel(-173, 52, 346, 45, 20, red, ink, 6)
       for (let i = -4; i <= 4; i++) dot(i * 35, 74, 7, paper)
     } else if (name === 'book' || name === 'grid') {
-      panel(-179, -104, 358, 240, 22, '#c45047', ink, 7)
+      const page = name === 'grid' && data.pages.findLast((p) => p[0] <= frame)
+      panel(-179, -104, 358, 240, 22, data.track === 66 ? '#19665b' : '#c45047', ink, 7)
       for (const side of [-1, 1]) {
         push(82 * side, 0, 1, side * 0.05 * sin(t * 3))
         panel(-81, -116, 162, 231, 9, paper, '#a27459')
@@ -161,10 +163,22 @@ function createDramaRenderer(data, getSheet, tools) {
           oval(0, -22, 14, 22, ink)
           dot(4, -27, 5, paper)
           oval(0, 16, 19, 9, '#ff9779')
+        } else if (page[2]) {
+          const left = side < 0,
+            n = page[left ? 2 : 3]
+          const first = page[2] - page[4] === 8
+          label((first ? ['市長', '議會'] : ['總統', '立院'])[left ? 0 : 1], 0, -72, 29, ink)
+          panel(-60, -40, 120, 83, 12, left ? blue : yellow, ink)
+          label(String(n), 0, 0, 58, ink)
+          if (page[4]) label('+' + page[4], 0, 78, 32, ink)
         } else {
           for (let j = 0; j < 2; j++) {
-            panel(-49, j * 99 - 87, 98, 76, 12, j ? blue : yellow, ink)
-            label(String((side < 0 ? [5, 18] : [12, 23])[j]), 0, j * 99 - 48, 44, ink)
+            const cell = j * 2 + (side > 0 ? 1 : 0)
+            const lit = page[1] & (1 << cell)
+            const y = j * 99 - 48
+            panel(-49, y - 38, 98, 76, 12, lit ? yellow : '#32607b', ink)
+            label(String([5, 12, 18, 23][cell]), 0, y, 44, lit ? ink : paper)
+            if (lit) star(44, y - 29, 11 + 4 * cos(beat), paper, t)
           }
         }
         pop()
@@ -368,7 +382,15 @@ function createDramaRenderer(data, getSheet, tools) {
           object === 'coins' ? 'shock' : 'happy',
         )
       }
-      prop(object, focus ? (left ? 906 : 374) : 640, wide ? 171 : 310, wide ? 0.58 : focus ? 1.26 : 1, t, beat)
+      prop(
+        object,
+        focus ? (left ? 906 : 374) : 640,
+        wide ? 171 : 310,
+        wide ? 0.58 : focus ? 1.26 : 1,
+        t,
+        beat,
+        frame,
+      )
       const width = min(970, max(460, detail.length * 32 + title.length * 27 + 130))
       panel(640 - width / 2, 22, width, 62, 31, ink, yellow, 3)
       label(title + '   /   ' + detail, 640, 53, 31, paper, null, 0, width - 48)

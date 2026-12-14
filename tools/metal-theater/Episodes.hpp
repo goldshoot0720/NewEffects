@@ -13,9 +13,9 @@ int role(char key) {
   case 'Z':
     return Zhixuan;
   case 'W':
-    return Whale;
+    return Yuru;
   case 'Y':
-    return Sun;
+    return Zhixuan;
   case 'P':
     return Penguin;
   default:
@@ -200,7 +200,7 @@ void objectOfStory(Show &s, const Scene &p, float x, float y, float z, float tur
     for (int i = -4; i <= 4; i++)
       d.disc(i * 37, 80, 7, i % 2 ? Gold : White);
   } else if (o == "book" || o == "grid") {
-    d.box(0, 4, 346, 226, 0xad4938, 18, 7);
+    d.box(0, 4, 346, 226, s.f.id == "yearbook" ? 0x19665b : 0xad4938, 18, 7);
     for (float side : {-1.f, 1.f}) {
       d.push(side * 3, 0, 1, side * .035 * sin(t * 2));
       d.box(78 * side, -4, 153, 201, White, 9, 2, 0x875d45, 0xffd797);
@@ -209,11 +209,29 @@ void objectOfStory(Show &s, const Scene &p, float x, float y, float z, float tur
       d.pop();
     }
     if (o == "grid") {
-      const char *nums[] = {"5", "12", "18", "23"};
-      for (int j = 0; j < 4; j++) {
-        float px = j % 2 ? 82 : -82, py = j < 2 ? -50 : 42;
-        d.box(px, py, 97, 67, ((s.frame / 16) % 4 == j) ? Gold : 0x357586, 12, 4);
-        d.txt(nums[j], px, py, 41, White);
+      BookPage page{};
+      for (const auto &next : s.f.pages) {
+        if (next.frame > s.frame) break;
+        page = next;
+      }
+      if (page.top) {
+        bool city = page.top - page.step == 8;
+        for (int i = 0; i < 2; i++) {
+          float px = i ? 82 : -82;
+          d.txt(city ? (i ? "議會" : "市長") : (i ? "立院" : "總統"), px, -73, 29, White);
+          d.box(px, -6, 118, 72, i ? Gold : Aqua, 12, 4);
+          d.txt(std::to_string(i ? page.bottom : page.top), px, -6, 51, White);
+          if (page.step) d.txt("+" + std::to_string(page.step), px, 64, 32, White);
+        }
+      } else {
+        const char *nums[] = {"5", "12", "18", "23"};
+        for (int j = 0; j < 4; j++) {
+          float px = j % 2 ? 82 : -82, py = j < 2 ? -50 : 42;
+          bool lit = page.mask & (1 << j);
+          d.box(px, py, 97, 67, lit ? Gold : 0x357586, 12, 4);
+          d.txt(nums[j], px, py, 41, White);
+          if (lit) d.spark(px + 44, py - 29, 11 + 4*cos(b), White, t);
+        }
       }
     } else {
       for (float sign : {-1.f, 1.f}) {

@@ -4,7 +4,7 @@ const vm = require('node:vm')
 const assert = require('node:assert/strict')
 const { createHash } = require('node:crypto')
 const films = vm.runInNewContext(
-  ['catalog', 'episodes', 'storyboards']
+  ['catalog', 'episodes', 'storyboards', 'details']
     .map((name) => fs.readFileSync('theater/' + name + '.js', 'utf8'))
     .join('\n') + '\ntheaterFilms',
 )
@@ -37,3 +37,20 @@ for (const [id, film] of Object.entries(films)) {
   console.log(id, frames.length, 'shots', names.length - film.sheets.length, 'new')
 }
 console.log(seen.size, 'distinct pictures')
+const { pages, cues } = films.yearbook
+const pageAt = (line) => pages.findLast((p) => p[0] <= cues[line - 1][0])
+assert.deepEqual(
+  [14, 15, 16, 17, 18, 19].map((line) => pageAt(line)[1]),
+  [3, 5, 9, 6, 10, 12],
+)
+assert.deepEqual(Array.from(pageAt(73).slice(2)), [12, 18, 4])
+assert.deepEqual(Array.from(pageAt(89).slice(2)), [23, 18, 7])
+for (const [id, film] of Object.entries(films)) {
+  if (id === 'exam' || id === 'yearbook') continue
+  assert(film.details?.length, id)
+  for (const [start, end, direction, parts] of film.details) {
+    assert(start >= 0 && start < end && end <= film.seconds && Math.abs(direction) === 1 && parts.length)
+    for (const part of parts)
+      assert(part.length === 6 && part.every(Number.isFinite) && part[2] > 0 && part[3] > 0)
+  }
+}

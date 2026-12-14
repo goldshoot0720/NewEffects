@@ -17,9 +17,9 @@
 | [PV 70](https://neweffects.vercel.app/pv.html?track=70) | [塗哥水電王子爆紅](https://neweffects.vercel.app/theater.html?list=episodes#prince) | 畢業紀念冊上的簽名一路跑進電視、課本和電影。塗哥追著自己的名字，發現只差一個字。 |
 | [PV 74](https://neweffects.vercel.app/pv.html?track=74) | [鋒兄的傳奇人生](https://neweffects.vercel.app/theater.html?list=episodes#legend) | 一張發票打開四扇時間之門。鋒兄在創業和公職之間，走過一場想像中的人生。 |
 
-八首劇情新作預設播放圖片影片。108 幅插畫依原曲剪成 454 個鏡頭，涵蓋 90 幕。《最瞎結婚理由》裡，鋒兄向紅髮貓耳的牙妹求婚，塗哥捧著戒指追上深棕長髮的魚妹。《喵布布本喵掉的毛》由穿黑外套、米色帽衫的三花貓喵布布主持拍賣會。
+劇場預設播放圖片影片。14 首歌曲和高考小劇場共用 690 幅分鏡插畫，其中 336 幅是這次新增的，每幅只用一次。《最瞎結婚理由》裡，鋒兄向紅髮貓耳的牙妹求婚，塗哥捧著戒指追上深棕長髮的魚妹。《喵布布本喵掉的毛》由穿黑外套、米色帽衫的三花貓喵布布主持拍賣會。
 
-播放器下方的「圖片 MP4」可下載當前歌曲的字幕版。切換到 Metal 分頁即可下載原有的 Metal 版。兩套 1080p 影片也收錄在 GitHub Releases 的[圖片影片合輯](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-illustrated-2026-12-14)與 [Metal 影片合輯](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-episodes-2026-12-14)。
+播放器下方可下載當前作品的「圖片 MP4」或「Metal MP4」。[GitHub Releases 合輯](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-theater-2026-12-14-v2) 收錄全部 30 支含字幕的 1080p 影片。
 
 劇場也收錄[請叫我的名字](https://neweffects.vercel.app/theater.html#duet)、[統一發票頭獎得主鋒兄・威力彩頭獎得主塗哥](https://neweffects.vercel.app/theater.html#lottery)、[台北有鋒兄真好](https://neweffects.vercel.app/theater.html#taipei)、[愛拼不會贏](https://neweffects.vercel.app/theater.html#penguin)、[三年的見異思遷](https://neweffects.vercel.app/theater.html#third-year)與[Gemini認為妳出現幻覺](https://neweffects.vercel.app/theater.html#gemini)。[鋒兄劇場](https://neweffects.vercel.app/theater.html#exam)播出《高考三級資訊處理榜首鋒兄小劇場》。
 
@@ -29,7 +29,7 @@
 
 在歌詞 PV 控制列選擇劇場，播放中可切換「程式碼影片」、「圖片影片」和「Metal」，接續目前進度。點選段落、歌詞或台詞即可跳轉。《請叫我的名字》保留日文歌曲，由不同的合成聲音為塗哥、鋒兄、芷萱配上中文人名與稱謂。
 
-[音樂劇場 Metal 版](https://neweffects.vercel.app/theater.html?version=metal#gemini)與[小劇場 Metal 版](https://neweffects.vercel.app/theater.html?version=metal#exam)播放由 [C++ 與 Metal](tools/metal-theater/README.md) 預先繪製的 MP4，字幕已嵌入畫面。從播放器下方的「Metal MP4」下載單部影片，或到 [GitHub Releases](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-metal-2026-12-14) 取得七部影片、精華和原始碼。
+[音樂劇場 Metal 版](https://neweffects.vercel.app/theater.html?version=metal#gemini)與[小劇場 Metal 版](https://neweffects.vercel.app/theater.html?version=metal#exam)播放由 [C++ 與 Metal](tools/metal-theater/README.md) 預先繪製的 MP4，字幕已嵌入畫面。程式碼影片與 Metal 版同步加入劇情道具。《我與國中畢業紀念冊的對話》隨歌詞顯示班號推算，高考小劇場以賽道路線和名次呈現鋒兄的超車過程。
 
 使用 `./serve.sh` 即可在本機觀看。三個版本共用 `theater/catalog.js` 和 `theater/episodes.js` 的章節與逐句時間。程式碼影片與圖片影片由瀏覽器即時繪製，可開關字幕。Metal 版需連線至 GitHub Releases 載入影片。
 

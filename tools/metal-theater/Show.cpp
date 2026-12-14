@@ -223,6 +223,26 @@ struct Show : Cast {
   void penguin();
   void exam();
   void episode();
+  // Stage coordinates and absolute timing match drawTheaterDetails in the web player.
+  void details() {
+    for (const auto &event : f.details) {
+      if (t < event.start || t >= event.end) continue;
+      float fade = min(1.f, 3 * min(t - event.start, event.end - t));
+      for (int i = 0; i < 8; i++) {
+        float u = fract((t - event.start) * .34f + i * .373f), side = i % 2 ? -1 : 1;
+        float x = X + side * (X - 84 + 42 * sin(i * 4 + u * 6));
+        float y = 310 + event.direction * (u - .5f) * 412;
+        float z = (.65f + .18f * (i % 3)) * sin(Pi * u) * fade;
+        if (z < .01f) continue;
+        d.push(x, y, z, side * (.57f * sin(i + u * 6) + .14f));
+        for (const auto &p : event.parts) {
+          if (p.radius < 0) d.oval(p.x, p.y, p.w / 2, p.h / 2, p.color);
+          else d.box(p.x, p.y, p.w, p.h, p.color, p.radius);
+        }
+        d.pop();
+      }
+    }
+  }
   void route() {
     int leg = chapter == 3 ? 0 : chapter == 5 ? 1 : chapter == 7 ? 2 : 3;
     float p = leg == 3 ? .6f + .4f * sat((t - 104.43f) / 34) : .2f * (leg + sat(local / 10));
@@ -290,6 +310,7 @@ struct Show : Cast {
     }
     if (f.camera.empty() && age < .105f && t > .5f)
       d.box(X, 360, W, 720, White, 0, 0, Ink, 0, .11f * (1 - age / .105f));
+    details();
     auto &filter = d.put(6, {X, 360}, X, 360, 0);
     filter.u = t;
     if (!f.illustration) captions();

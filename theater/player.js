@@ -44,6 +44,7 @@
     if (!force && lastFrame === f) return
     lastFrame = f
     if (media === audio && render) render(t === 0 && media.paused && film.preview ? film.preview : t, captions)
+    if (version === 'code' && render) drawTheaterDetails(frame, film, t)
     seek.value = t
     seek.setAttribute('aria-valuetext', clock(t))
     $('clock').textContent = clock(t) + ' / ' + clock(film.seconds)

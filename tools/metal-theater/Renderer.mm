@@ -55,6 +55,16 @@ static Film readFilm(NSString *path) {
         throw std::runtime_error("Incomplete camera timeline");
     }
   }
+  for (NSArray *page in d[@"pages"])
+    film.pages.push_back({[page[0] intValue], [page[1] intValue], [page[2] intValue],
+                          [page[3] intValue], [page[4] intValue]});
+  for (NSArray *event in d[@"details"]) {
+    Detail detail{[event[0] floatValue], [event[1] floatValue], [event[2] floatValue]};
+    for (NSArray *part in event[3])
+      detail.parts.push_back({[part[0] floatValue], [part[1] floatValue], [part[2] floatValue],
+                              [part[3] floatValue], [part[4] unsignedIntValue], [part[5] floatValue]});
+    film.details.push_back(std::move(detail));
+  }
   for (NSArray *s in d[@"shots"])
     film.shots.emplace_back([s[0] floatValue], [s[1] intValue]);
   for (NSNumber *v in d[@"amplitude"])

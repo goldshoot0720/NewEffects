@@ -1,5 +1,5 @@
 void Show::exam() {
-  const Color paint[] = {0xe92937, 0x2954b9, 0x149776, 0xe49334, 0x9348aa};
+  const Color paint[] = {0x35865e, 0xb7793b, 0x2954a5, 0xe94b37, 0xefaa34};
   const string team[] = {"資訊處理", "財稅行政", "衛生技術"};
   const int squad[] = {Feng, Bubu, San};
   bool sprint = chapter == 9 || chapter == 10;
