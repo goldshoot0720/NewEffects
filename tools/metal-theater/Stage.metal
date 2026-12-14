@@ -25,12 +25,15 @@ vertex Varying project(uint v [[vertex_id]], uint i [[instance_id]], constant fl
 }
 half3 rgb(uint c) { return half3((c >> 16) & 255, (c >> 8) & 255, c & 255) / 255.h; }
 fragment half4 ink(Varying in [[stage_in]], const device Instance *list [[buffer(1)]],
-                   texture2d<half> atlas [[texture(0)]]) {
+                   texture2d<half> atlas [[texture(0)]], texture2d<half> painting [[texture(1)]]) {
   const device Instance &s = list[in.id];
   float2 q = in.local, p = q * s.extent;
   half a = half(s.alpha);
   half3 col = mix(rgb(s.top), rgb(s.bottom), half(saturate(.5 + .5 * q.y)));
-  if (s.kind < 2) {
+  if (s.kind == 8) {
+    constexpr sampler camera(filter::linear, address::clamp_to_edge);
+    return painting.sample(camera, s.uv.xy + (.5f + .5f * q) * s.uv.zw);
+  } else if (s.kind < 2) {
     float2 d = abs(p) - s.extent + s.radius;
     float sd = s.kind == 1 ? (length(q) - 1) * min(s.extent.x, s.extent.y)
                            : length(max(d, 0.0f)) + min(max(d.x, d.y), 0.0f) - s.radius;

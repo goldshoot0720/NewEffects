@@ -3,11 +3,17 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 src=tools/metal-theater
 out=${OUT:-"$HOME/Movies/NewEffects-Metal"}
+edition=Metal
+comment='NewEffects · C++ / Metal'
+if [[ ${EDITION:-} == art ]]; then
+  edition=圖片影片
+  comment="NewEffects · C++ / Metal · $edition"
+fi
 mkdir -p "$out/work" "$out/成片" "$out/預覽"
 bin="$out/work/stage"
 compile() {
   xcrun clang++ -std=c++20 -O3 -Wall -fobjc-arc "$src/Renderer.mm" "$src/Show.cpp" \
-    -o "$bin.tmp.$$" -framework Foundation -framework Metal -framework CoreGraphics -framework CoreText
+    -o "$bin.tmp.$$" -framework Foundation -framework Metal -framework MetalKit -framework CoreGraphics -framework CoreText
   mv "$bin.tmp.$$" "$bin"
 }
 
@@ -26,6 +32,7 @@ render() {
   local id=$1
   shift
   local meta="$out/work/$id.json"
+  if [[ $edition != Metal ]]; then meta="$out/work/$id-art.json"; fi
   local title width fps count audio
   IFS=$'\t' read -r title width fps count audio < <(node "$src/prepare.cjs" "$id" "$meta")
   local args=(-v error -nostdin -y -f rawvideo -pix_fmt bgra -s:v "${width}x1080" -r "$fps" -i pipe:0)
@@ -35,29 +42,32 @@ render() {
     return
   fi
 
-  local tmp="$out/work/$id.mp4"
+  local tmp="$out/work/$id-$edition.mp4"
   local sound=(-i "theater/$id/sound.m4a" -c:a copy)
   local bitrate=8500k
   if [[ -n "$audio" ]]; then
     sound=(-i "$audio" -c:a aac -b:a 224k)
     bitrate=5400k
+    if [[ $edition != Metal ]]; then bitrate=4200k; fi
   fi
   "$bin" "$meta" "$src/Stage.metal" 1080 | \
     ffmpeg "${args[@]}" "${sound[@]}" -map 0:v -map 1:a \
       -vf 'scale=out_color_matrix=bt709:out_range=tv,format=nv12' \
       -c:v h264_videotoolbox -profile:v high -b:v "$bitrate" -g "$((fps*2))" \
       -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart \
-      -metadata title="$title" -metadata comment='NewEffects · C++ / Metal' "$tmp"
+      -metadata title="$title" -metadata comment="$comment" "$tmp"
   local actual
   actual=$(ffprobe -v error -select_streams v -show_entries stream=nb_frames -of csv=p=0 "$tmp")
   if [[ "$actual" != "$count" ]]; then
     echo "$id expected $count frames, got $actual" >&2
     return 1
   fi
-  mv "$tmp" "$out/成片/$title-Metal.mp4"
+  mv "$tmp" "$out/成片/$title-$edition.mp4"
 }
 
-if [[ ${1:-all} == all ]]; then
+if [[ ${1:-all} == all && $edition != Metal ]]; then
+  for id in wedding evolution bubu plumbing century yearbook prince legend; do render "$id"; done
+elif [[ ${1:-all} == all ]]; then
   for id in third-year gemini duet lottery taipei penguin exam wedding evolution bubu plumbing century yearbook prince legend; do render "$id"; done
 else
   render "$@"

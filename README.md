@@ -17,7 +17,9 @@
 | [PV 70](https://neweffects.vercel.app/pv.html?track=70) | [塗哥水電王子爆紅](https://neweffects.vercel.app/theater.html?list=episodes#prince) | 畢業紀念冊上的簽名一路跑進電視、課本和電影。塗哥追著自己的名字，發現只差一個字。 |
 | [PV 74](https://neweffects.vercel.app/pv.html?track=74) | [鋒兄的傳奇人生](https://neweffects.vercel.app/theater.html?list=episodes#legend) | 一張發票打開四扇時間之門。鋒兄在創業和公職之間，走過一場想像中的人生。 |
 
-[下載八首劇情版 Metal 影片](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-episodes-2026-12-14)。圖片版有 454 張分鏡，程式碼版使用 Canvas 繪製，Metal 版則以 C++ 和 Metal 輸出 1080p 影片。
+八首劇情新作預設播放圖片影片。108 幅插畫依原曲剪成 454 個鏡頭，涵蓋 90 幕。《最瞎結婚理由》裡，鋒兄向紅髮貓耳的牙妹求婚，塗哥捧著戒指追上深棕長髮的魚妹。《喵布布本喵掉的毛》由穿黑外套、米色帽衫的三花貓喵布布主持拍賣會。
+
+播放器下方的「圖片 MP4」可下載當前歌曲的字幕版。切換到 Metal 分頁即可下載原有的 Metal 版。兩套 1080p 影片也收錄在 GitHub Releases 的[圖片影片合輯](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-illustrated-2026-12-14)與 [Metal 影片合輯](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-episodes-2026-12-14)。
 
 劇場也收錄[請叫我的名字](https://neweffects.vercel.app/theater.html#duet)、[統一發票頭獎得主鋒兄・威力彩頭獎得主塗哥](https://neweffects.vercel.app/theater.html#lottery)、[台北有鋒兄真好](https://neweffects.vercel.app/theater.html#taipei)、[愛拼不會贏](https://neweffects.vercel.app/theater.html#penguin)、[三年的見異思遷](https://neweffects.vercel.app/theater.html#third-year)與[Gemini認為妳出現幻覺](https://neweffects.vercel.app/theater.html#gemini)。[鋒兄劇場](https://neweffects.vercel.app/theater.html#exam)播出《高考三級資訊處理榜首鋒兄小劇場》。
 

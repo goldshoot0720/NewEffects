@@ -36,15 +36,18 @@ bash tools/metal-theater/render.sh all
 
 ## 八部劇情音樂影片
 
-劇情寫在 tools/episode-plans.cjs。每幕依序指定起始歌詞行號（從一開始，零為片頭，負值代表間奏秒數）、幕名、劇情、場景、演員、道具與道具標題。字幕或配樂有改動時，先用下列命令同步時間軸。產生圖片版需另裝 cwebp，指令會重建指定曲目的 WebP 圖檔。
+劇情寫在 tools/episode-plans.cjs。每幕依序指定起始歌詞行號（從一開始，零為片頭，負值代表間奏秒數）、幕名、劇情、場景、演員、道具與道具標題。圖片影片使用各曲目錄下的 `art-NN.webp`。在 tools/episode-art.cjs 設定每幕的插畫順序及各幅取景中心。修改後請先重建時間軸，再檢查圖檔並輸出影片。
 
 ```bash
 node tools/build-episodes.cjs
-bash tools/metal-theater/panels.sh wedding evolution bubu plumbing century yearbook prince legend
 node tools/test-episodes.cjs --assets
+EDITION=art bash tools/metal-theater/render.sh bubu
+EDITION=art bash tools/metal-theater/render.sh all
 ```
 
-Episodes.hpp 負責場景與鏡位。圖片版在每個鏡位選取一張無字幕畫面，四張合成一個圖檔。程式碼版與圖片版在瀏覽器內對時，Metal 版在輸出時繪入字幕。
+圖片影片用 108 幅插畫剪成 454 個鏡頭，網頁和 MP4 共用取景、章節和歌詞時間。MP4 以 MetalKit 讀入插畫，Metal 負責運鏡、燈光與字幕，輸出到 `成片/歌名-圖片影片.mp4`。未指定 EDITION 時照常輸出由 Episodes.hpp 繪製的 Metal 版。
+
+如需檢視 Metal 版的無字幕分鏡，可安裝 cwebp 後執行 `bash tools/metal-theater/panels.sh bubu`。指令更新 Metal 封面並將分鏡表寫至 `$OUT/panels/bubu`，保留網站使用的插畫。
 
 ## 修改分鏡和人物
 

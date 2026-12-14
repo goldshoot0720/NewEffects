@@ -7,6 +7,10 @@ const files = ['theater/catalog.js', 'theater/episodes.js'].filter((file) => fs.
 const films = vm.runInNewContext(files.map((file) => fs.readFileSync(file, 'utf8')).join('\n') + '\ntheaterFilms')
 if (!Object.hasOwn(films, id)) throw new Error('Unknown film ' + id)
 const film = films[id]
+if (process.env.EDITION === 'art') {
+  if (!film.camera) throw Error('No illustrated episode for ' + id)
+  film.pictureMovie = true
+}
 const pcm = execFileSync(
   'ffmpeg',
   [

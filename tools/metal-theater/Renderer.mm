@@ -1,4 +1,5 @@
 #import <Metal/Metal.h>
+#import <MetalKit/MTKTextureLoader.h>
 #import <Foundation/Foundation.h>
 #import <CoreText/CoreText.h>
 #include "Draw.hpp"
@@ -42,6 +43,15 @@ static Film readFilm(NSString *path) {
     for (NSNumber *frame in d[@"panels"])
       film.panels.push_back(frame.intValue);
     film.illustration = [d[@"illustration"] boolValue];
+    if ([d[@"pictureMovie"] boolValue]) {
+      for (NSString *name in d[@"sheets"])
+        film.paintings.push_back("theater/" + film.id + "/" + str(name) + ".webp");
+      for (NSArray *shot in d[@"camera"])
+        film.camera.push_back({[shot[0] intValue], [shot[1] floatValue], [shot[2] floatValue],
+                               [shot[3] floatValue], [shot[4] floatValue]});
+      if (film.camera.empty() || film.camera.size() != film.panels.size())
+        throw std::runtime_error("Incomplete camera timeline");
+    }
   }
   for (NSArray *s in d[@"shots"])
     film.shots.emplace_back([s[0] floatValue], [s[1] intValue]);
@@ -171,6 +181,18 @@ static int render(int argc, const char **argv) {
     throw std::runtime_error(str(error.localizedDescription));
   auto queue = [dev newCommandQueue];
   Atlas atlas(dev);
+  NSMutableArray<id<MTLTexture>> *pictures = [NSMutableArray array];
+  if (!film.camera.empty()) {
+    auto loader = [[MTKTextureLoader alloc] initWithDevice:dev];
+    for (const auto &path : film.paintings) {
+      auto texture = [loader newTextureWithContentsOfURL:[NSURL fileURLWithPath:ns(path)]
+                                                options:@{ MTKTextureLoaderOptionSRGB : @NO }
+                                                  error:&error];
+      if (!texture)
+        throw std::runtime_error(path + ": " + str(error.localizedDescription));
+      [pictures addObject:texture];
+    }
+  }
   Draw d(atlas);
   std::array<Slot, 3> ring{};
   for (auto &s : ring) {
@@ -202,7 +224,8 @@ static int render(int argc, const char **argv) {
       auto &s = ring[i % 3];
       s.finish();
       d.shapes.clear();
-      compose(d, film, argc > 4 ? std::stoi(argv[4 + i]) : i);
+      int frame = argc > 4 ? std::stoi(argv[4 + i]) : i;
+      compose(d, film, frame);
       if (!d.stack.empty() || d.shapes.size() * sizeof(Shape) > s.instances.length)
         throw std::runtime_error("Invalid draw list");
       memcpy(s.instances.contents, d.shapes.data(), d.shapes.size() * sizeof(Shape));
@@ -218,6 +241,7 @@ static int render(int argc, const char **argv) {
       [e setVertexBuffer:s.instances offset:0 atIndex:1];
       [e setFragmentBuffer:s.instances offset:0 atIndex:1];
       [e setFragmentTexture:atlas.tex atIndex:0];
+      [e setFragmentTexture:pictures.count ? pictures[d.paintingIndex] : atlas.tex atIndex:1];
       [e drawPrimitives:MTLPrimitiveTypeTriangleStrip
             vertexStart:0
             vertexCount:4

@@ -105,11 +105,11 @@
     tick()
   }
 
-  // Decode only the current sheet and its successor, even for long dialogue scenes.
+  // A cutaway can return to an earlier painting. Keep decoded images for this song only.
   function storyboard(id) {
     const cache = new Map()
     const names = theaterFilms[id].sheets
-    let current = -1
+    let current = -1, upcoming
     function read(index) {
       if (!names[index] || cache.has(index)) return
       const image = new Image()
@@ -130,12 +130,12 @@
           }
         })
     }
-    function selectSheet(index) {
-      if (index !== current) {
+    function selectSheet(index, next) {
+      if (current !== index || upcoming !== next) {
         current = index
-        for (const old of cache.keys()) if (old !== index && old !== index + 1) cache.delete(old)
+        upcoming = next
         read(index)
-        read(index + 1)
+        read(next)
       }
       const sheet = cache.get(index)
       return sheet?.naturalWidth && sheet.complete ? sheet : null
@@ -154,6 +154,15 @@
     frame.hidden = useVideo
     video.hidden = !useVideo
     status.textContent = ''
+    const illustrated = version === 'art' && film.camera
+    const edition = illustrated ? '圖片' : 'Metal'
+    const download = $('downloadMetal')
+    download.href = illustrated
+      ? release + 'pv-feng-illustrated-2026-12-14/feng-' + key + '-illustrated.mp4'
+      : movie(key)
+    $('downloadLabel').textContent = edition + ' MP4'
+    download.title = '下載含字幕的' + edition + '版 MP4'
+    download.setAttribute('aria-label', '下載《' + film.title + '》' + edition + '版 MP4')
     updatePosters()
     if (!newFilm) {
       const url = new URL(location.href)
@@ -236,12 +245,13 @@
       const id = link.hash.slice(1)
       const img = link.querySelector('img')
       const [sheet, panel] = theaterFilms[id].poster
-      const useVideo = version === 'metal' || !!theaterFilms[id].track
-      if (img.hasAttribute('src') && img.classList.contains('metalPoster') === useVideo) continue
-      img.classList.toggle('metalPoster', useVideo)
+      const useVideo = version === 'metal' || (version === 'code' && !!theaterFilms[id].track)
+      const src = useVideo ? poster(id) : pathFor(id, sheet + '.webp')
+      if (img.getAttribute('src') === src) continue
+      img.classList.toggle('metalPoster', useVideo || !!theaterFilms[id].camera)
       if (useVideo) delete img.dataset.panel
       else img.dataset.panel = panel
-      img.src = useVideo ? poster(id) : pathFor(id, sheet + '.webp')
+      img.src = src
     }
   }
   function filterProgram() {
@@ -265,8 +275,6 @@
       $('sourcePV').href = 'pv.html?track=' + film.track
       $('sourcePV').textContent = '原曲 PV ' + film.track + ' ↗'
     }
-    $('downloadMetal').href = movie(key)
-    $('downloadMetal').setAttribute('aria-label', '下載《' + film.title + '》Metal 版 MP4')
     screen.style.setProperty('--ratio', frame.width + ' / 1080')
     video.setAttribute('aria-label', film.description + '（含內嵌字幕）')
     const story = key === 'exam'

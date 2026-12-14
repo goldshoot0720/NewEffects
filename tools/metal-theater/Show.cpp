@@ -223,8 +223,28 @@ struct Show : Cast {
   void penguin();
   void exam();
   void episode();
+  void illustrated() {
+    const auto &starts = f.panels;
+    auto next = std::upper_bound(starts.begin(), starts.end(), frame);
+    const auto &shot = f.camera.at(next - starts.begin() - 1);
+    const int start = *(next - 1), end = next == starts.end() ? int(ceil(f.length * f.fps)) : *next;
+    age = (frame - start) / float(f.fps);
+    const float scale = std::lerp(shot.from, shot.to, smooth((frame - start) / float(end - start)));
+    d.paintingIndex = shot.index;
+    auto &image = d.put(8, {X, 360}, X, 360, 0);
+    image.u = (1 - scale) * shot.x;
+    image.v = (1 - scale) * shot.y;
+    image.w = image.h = scale;
+    lights(14, Gold);
+    if (t < 4 && !lyric && !f.cues.empty() && frame < f.cues.front().a - 2) {
+      d.put(7, {X, 600}, X, 120, 0x100c26);
+      d.txt(f.title, X, 614, 65, White, W - 130);
+    }
+  }
   void run() {
-    if (!f.scenes.empty())
+    if (!f.camera.empty())
+      illustrated();
+    else if (!f.scenes.empty())
       episode();
     else if (f.id == "third-year" || f.id == "duet")
       duet(f.id == "third-year");
@@ -240,7 +260,7 @@ struct Show : Cast {
       exam();
     else
       throw std::runtime_error("Unknown show");
-    if (age < .105f && t > .5f)
+    if (f.camera.empty() && age < .105f && t > .5f)
       d.box(X, 360, W, 720, White, 0, 0, Ink, 0, .11f * (1 - age / .105f));
     auto &filter = d.put(6, {X, 360}, X, 360, 0);
     filter.u = t;

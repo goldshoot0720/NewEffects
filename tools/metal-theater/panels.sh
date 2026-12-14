@@ -1,14 +1,15 @@
 #!/bin/bash
-# Draw caption-free panels for the switchable picture edition, packed in 2x2 WebPs.
+# Export Metal preview sheets separately from the hand-directed illustrated edition.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 export OUT=${OUT:-"$HOME/Movies/NewEffects-Metal"}
+export EDITION=metal
 src=tools/metal-theater
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 for id in "${@:-wedding}"; do
   bash "$src/render.sh" "$id" 20
-  mkdir -p "theater/$id" theater/metal
+  mkdir -p "$OUT/panels/$id" theater/metal
   cwebp -quiet -resize 960 540 -q 83 "$OUT/預覽/$id-01.jpg" -o "theater/metal/$id.webp"
   frames=$(node - "$OUT/work/$id.json" "$tmp/panels.json" <<'JS'
 const film = require(process.argv[2])
@@ -29,6 +30,6 @@ JS
       -vf 'scale=960:540:flags=lanczos,tile=2x2' "$tmp/$id-%d.png"
   for sheet in "$tmp/$id-"*.png; do
     n=${sheet##*-}
-    cwebp -quiet -q 81 -m 3 "$sheet" -o "theater/$id/${n%.png}.webp"
+    cwebp -quiet -q 81 -m 3 "$sheet" -o "$OUT/panels/$id/${n%.png}.webp"
   done
 done

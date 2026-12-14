@@ -1,5 +1,5 @@
 // A scene follows the audio clock, including after a seek or a switch of editions.
-// The picture edition streams four-panel sheets. The live edition uses the ten
+// The picture edition follows the same camera cuts as the MP4. The live edition uses the ten
 // concert actors, with different blocking and animated props for each chapter.
 function createDramaRenderer(data, getSheet, tools) {
   const { c, actor, push, pop, panel, rect, oval, dot, path, line, grad, glow, star, label, flower } = tools
@@ -301,20 +301,36 @@ function createDramaRenderer(data, getSheet, tools) {
       0,
       data.panels.findLastIndex((start) => start <= frame),
     )
-    const art = getSheet?.(Math.floor(shot / 4))
-    if (art) {
-      const w = art.naturalWidth / 2,
-        h = art.naturalHeight / 2
-      c.drawImage(art, (shot % 2) * w, (Math.floor(shot / 2) % 2) * h, w, h, 0, 0, 1280, 720)
+    if (getSheet) {
+      const [index, x, y, from, to] = data.camera[shot]
+      const art = getSheet(index, data.camera[shot + 1]?.[0])
+      if (!art) return // Keep the last frame until the image decodes, including after a seek.
+      const start = data.panels[shot]
+      const end = data.panels[shot + 1] ?? Math.ceil(data.seconds * data.fps)
+      const u = (frame - start) / (end - start)
+      const scale = from + (to - from) * u * u * (3 - 2 * u)
+      const w = art.naturalWidth, h = art.naturalHeight
+      c.drawImage(art, x * (1 - scale) * w, y * (1 - scale) * h, scale * w, scale * h, 0, 0, 1280, 720)
       // A moving foreground between painted cuts. Keep each pose intact.
-      for (let j = 0; j < 20; j++)
+      for (let j = 0; j < 14; j++)
         star(
           640 + 615 * sin(j * 34.9 + t * 0.2),
           280 + 263 * cos(j * 11 + t * 0.4),
-          5 + 4 * sin(t * 3 + j),
-          '#fff9c7bb',
+          3 + 2 * sin(t * 3 + j),
+          '#fff9c798',
           t,
         )
+      if (t < 4 && frame < data.cues[0][0] - 2) {
+        rect(0, 480, 1280, 240, grad(0, 480, 0, 720, '#100b2400', '#100b24ec'))
+        label(data.title, 640, 614, 65, paper, ink, 7, 1150)
+      }
+      if (t > data.seconds - 0.68) {
+        const fade = (data.seconds - t) / 0.68
+        push()
+        c.globalAlpha = 1 - fade * fade * (3 - 2 * fade)
+        rect(0, 0, 1280, 720, '#090619')
+        pop()
+      }
     } else {
       const beat = t * PI * 3.6
       set(stage, t, beat)

@@ -70,6 +70,7 @@ struct alignas(16) Shape {
 static_assert(sizeof(Shape) == 80);
 struct Draw {
   Typography &font;
+  int paintingIndex = 0;
   vector<Shape> shapes;
   vector<Pose> stack;
   Pose m;
@@ -195,6 +196,10 @@ struct Cue {
   vector<int> marks;
 };
 struct Scene { string setting, cast, prop, label; };
+struct Painting {
+  int index;
+  float x, y, from, to;
+};
 struct Film {
   string id, title;
   float length;
@@ -205,5 +210,7 @@ struct Film {
   vector<float> amplitude;
   vector<Scene> scenes;
   vector<int> panels;
+  vector<Painting> camera;
+  vector<string> paintings;
   bool illustration = false;
 };
