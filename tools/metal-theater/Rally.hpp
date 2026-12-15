@@ -141,7 +141,8 @@ void Show::exam() {
       player(San, 1046, 250, 1.06, Wave, false, -.5);
       player(Feng, X, 185, 1.16, chapter == 11 ? Present : Cheer, false);
       if (chapter == 11) {
-        d.push(X - 177, 271 - 28 * sin(beat * .5f + float(Feng) * .54f));
+        const float lift = 28 * sin(beat * .5f + float(Feng) * .54f);
+        d.push(X + 177, 271 + lift);
         for (int m : {-1, 1})
           d.arc(m * 41, -61, 29, 29, 0, tau, 10, Gold);
         d.box(0, -23, 19, 72, Gold, 5, 3);
@@ -149,7 +150,7 @@ void Show::exam() {
         d.poly({{-53, -96}, {54, -96}, {30, -38}, {0, -22}, {-30, -38}}, Gold, 5);
         d.spark(0, -60, 20, White, t);
         d.pop();
-        d.push(X + 177, 274 + 28 * sin(beat * .5f + float(Feng) * .54f));
+        d.push(X - 177, 274 - lift);
         d.box(0, 0, 140, 164, White, 5, 5);
         d.box(0, 0, 125, 148, White, 3, 2, 0xe89453);
         d.txt("榜首獎狀", 0, -43, 25, Ink, 109, White);

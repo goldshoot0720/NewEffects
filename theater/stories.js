@@ -652,7 +652,7 @@ function createStoryScene(canvas, film, cues, art = null) {
         let xx = wave ? q * (145 + 25 * sin(clock * 1.4)) : q * (award ? 121 : reach ? 118 : 101),
           yy = wave ? -270 + 9 * dir : award ? -125 : reach ? -187 - 35 * bop : -12 + 5 * dir
         bodyline([q * 74, -165, q * 121, wave ? -166 : -86, xx, yy], 42, cloth)
-        if (award && q === -1) {
+        if (award && q === 1) {
           for (let z of [-1, 1]) ell(xx + z * 45, yy - 72, 25, 32, null, '#b67218', 10)
           rect(xx - 10, yy - 56, 20, 79, 7, gold, ink, 4)
           rect(xx - 48, yy + 15, 96, 23, 4, '#7c4121', ink, 4)
@@ -668,7 +668,7 @@ function createStoryScene(canvas, film, cues, art = null) {
           rect(xx - 55, yy - 114, 110, 11, 4, gold, ink, 3)
           twinkle(xx + 36, yy - 101, 1.7 + sin(t * 8))
         }
-        if (award && q === 1) {
+        if (award && q === -1) {
           rect(xx - 52, yy - 96, 108, 138, 2, iv, ink, 4)
           rect(xx - 46, yy - 90, 96, 125, 1, null, '#ba6439', 2)
           type('榜首獎狀', xx, yy - 65, 20, ink)
