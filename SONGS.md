@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 51 個不同曲名、78 個可播放版本。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 52 個不同曲名、79 個可播放版本。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -82,3 +82,4 @@
 | 76 | [鋒兄的傳奇人生(日文歌詞)](https://neweffects.vercel.app/pv.html?track=76) | Suno v6-mini |
 | 77 | [鋒兄的傳奇人生(粵文歌詞)](https://neweffects.vercel.app/pv.html?track=77) | Suno v6-mini |
 | 78 | [葛飾ラプソディー](https://neweffects.vercel.app/pv.html?track=78) | 音ノ乃のの＆セレナーデ・オックスブラッド |
+| 79 | [おはよう。](https://neweffects.vercel.app/pv.html?track=79) | 千代浦蝶美 |

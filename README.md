@@ -39,7 +39,7 @@
 
 ## 歌曲清單
 
-**總歌曲數：78 個可播放版本，涵蓋 51 個不同曲名。** 各版本按播放器的分類與曲目順序編為 01–78，點選歌名即可播放。
+**總歌曲數：79 個可播放版本，涵蓋 52 個不同曲名。** 各版本按播放器的分類與曲目順序編為 01–79，點選歌名即可播放。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -121,6 +121,7 @@
 | 76 | [鋒兄的傳奇人生(日文歌詞)](https://neweffects.vercel.app/pv.html?track=76) | Suno v6-mini |
 | 77 | [鋒兄的傳奇人生(粵文歌詞)](https://neweffects.vercel.app/pv.html?track=77) | Suno v6-mini |
 | 78 | [葛飾ラプソディー](https://neweffects.vercel.app/pv.html?track=78) | 音ノ乃のの＆セレナーデ・オックスブラッド |
+| 79 | [おはよう。](https://neweffects.vercel.app/pv.html?track=79) | 千代浦蝶美 |
 
 ## 啟動
 
@@ -268,7 +269,7 @@ macOS 也可雙擊 `啟動播放器.command`，會在終端機啟動伺服器並
 
 ### gnosinA -ODYSSEY-
 
-《gnosinA -ODYSSEY-》收錄的[葛飾ラプソディー](https://neweffects.vercel.app/pv.html?track=78)由音ノ乃のの與セレナーデ・オックスブラッド合唱，附日文歌詞、繁中翻譯與依封面重繪的[六人立繪](https://neweffects.vercel.app/pv.html?mode=characters&cast=gnosina)。[專輯發行資料](https://prtimes.jp/main/html/rd/p/000000021.000091327.html)
+《gnosinA -ODYSSEY-》收錄的[葛飾ラプソディー](https://neweffects.vercel.app/pv.html?track=78)由音ノ乃のの與セレナーデ・オックスブラッド合唱，[おはよう。](https://neweffects.vercel.app/pv.html?track=79)由千代浦蝶美獨唱。兩首皆附日文歌詞、繁中翻譯與依封面重繪的[六人立繪](https://neweffects.vercel.app/pv.html?mode=characters&cast=gnosina)。[專輯發行資料](https://prtimes.jp/main/html/rd/p/000000021.000091327.html)
 
 ### アイドルマスター ミリオンライブ！
 

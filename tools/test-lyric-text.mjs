@@ -84,7 +84,7 @@ for(const name of fs.readdirSync(subtitleDir).filter(f=>f.endsWith('.srt'))){
     assert.deepEqual(JSON.parse(JSON.stringify(player.unitTimes(units,times))),expected);
   }
   assert.equal(player.unitTimes(units,[[1,2]]),null);
-  for(const file of ['katsushika']){
+  for(const file of ['katsushika','ohayo']){
     const data=JSON.parse(fs.readFileSync(path.join(root,'assets/ref/gnosina',file+'.json'),'utf8'));
     const cues=v2(fs.readFileSync(path.join(subtitleDir,data.song+'.srt'),'utf8')).filter(c=>c.text);
     assert.equal(data.lines.length,cues.length);

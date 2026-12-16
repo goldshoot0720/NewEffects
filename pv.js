@@ -376,6 +376,9 @@ const SONGS = [
    cast:[['unmei',0,'春日未来','#eb6e88'],['unmei',1,'最上静香','#648bdc'],['unmei',2,'箱崎星梨花','#dfaf59']]},
   {title:'葛飾ラプソディー', ver:'音ノ乃のの＆セレナーデ・オックスブラッド', file:'葛飾ラプソディー', subs:'葛飾ラプソディー.srt', fill:'assets/ref/gnosina/katsushika.json',
    theme:'sunrise', art:'gnosina', photoAspect:1.36, featureVocals:true, lead:2, centers:[2,1], series:'gnosinA -ODYSSEY-', tv:'こちら葛飾区亀有公園前派出所', kicker:'OP カバー',
+   cast:[['gnosina',0,'巫てんり','#a35740'],['gnosina',1,'セレナーデ・オックスブラッド','#a02c46'],['gnosina',2,'音ノ乃のの','#7861bb'],['gnosina',3,'松永依織','#646a47'],['gnosina',4,'涼海ネモ','#307ca4'],['gnosina',5,'千代浦蝶美','#ca4374']]},
+  {title:'おはよう。', ver:'千代浦蝶美', file:'おはよう。', subs:'おはよう。.srt', fill:'assets/ref/gnosina/ohayo.json',
+   theme:'summer', art:'gnosina', photoAspect:1.36, featureVocals:true, outroMontage:true, lead:5, series:'gnosinA -ODYSSEY-', tv:'HUNTER×HUNTER', kicker:'OP カバー',
    cast:[['gnosina',0,'巫てんり','#a35740'],['gnosina',1,'セレナーデ・オックスブラッド','#a02c46'],['gnosina',2,'音ノ乃のの','#7861bb'],['gnosina',3,'松永依織','#646a47'],['gnosina',4,'涼海ネモ','#307ca4'],['gnosina',5,'千代浦蝶美','#ca4374']]}
 ];
 
@@ -863,7 +866,17 @@ function buildShots(){
       else add('stage', c.end, gapEnd, {variant: 'break'});
     }
   });
-  add('outro', outroStart, A.dur);
+  // 長尾奏讓全員輪流登場，最後一段才收進合照。
+  if(song.outroMontage && A.dur - outroStart > 20){
+    const photo = A.dur - 10, count = Math.ceil((photo - outroStart)/9);
+    const step = (photo - outroStart)/count;
+    for(let i = 0; i < count; i++){
+      const start = outroStart + i*step, end = i === count - 1 ? photo : outroStart + (i + 1)*step;
+      if(i%2) add('film', start, end, {rotationOffset:i*2});
+      else add('stage', start, end, {variant:i ? 'close' : 'wide'});
+    }
+    add('outro', photo, A.dur);
+  } else add('outro', outroStart, A.dur);
   return out;
 }
 function shotAt(t){

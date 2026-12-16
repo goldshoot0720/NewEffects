@@ -22,7 +22,7 @@
     return scripts.en;
   };
   // 專輯新曲排在既有曲目後面，保留劇場與已分享的 01–77 曲號。
-  const appended=new Set(['葛飾ラプソディー']);
+  const appended=new Set(['葛飾ラプソディー','おはよう。']);
   function group(items,reference=items){
     const byId=new Map(reference.filter(s=>s.id!=null).map(s=>[s.id,s]));
     const meta=new Map();   // 歌名（去掉語言標註）→ {語言, 首次出現順序}
@@ -40,6 +40,7 @@
   }
   const animeTitles={
     'こちら葛飾区亀有公園前派出所':['葛飾ラプソディー'],
+    'HUNTER×HUNTER':['おはよう。'],
     '逆転裁判':['逆転Winner','人生は素晴らしい'],
     'Extreme Hearts':['大好きだよって叫ぶんだ','SUNRISE','HELLO HERO','明日へのBreakShoot'],
     '生徒会にも穴はある！':['風の中は走るっきゃないっ！','ぴ'],
