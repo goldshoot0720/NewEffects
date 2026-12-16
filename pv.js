@@ -1141,9 +1141,15 @@ function karaokeCue(c, t, o, alpha = 1, dy = 0){
   if(alpha <= 0) return;
   const L = layout(c.ju, jpFont, o.size, o.maxW, 2), s = L.size, rowH = s*1.5;
   const sung = prog(c, t)*c.jW;
-  const y0 = o.y - (L.rows.length - 1)*rowH + dy;
+  // 依實際翻譯寬度排版，預留鏡頭跟拍放大和底部節拍指示的空間。
+  g.save();
+  const requested = LyricText.mainIsEnOrJa(c.jp) ? s : o.zhSize;
+  const zs = c.zh && o.zhSize ? fitFont(c.zh, zhFont, LyricText.translationSize(c.jp, s, requested), o.maxW) : 0;
+  const gap = zs ? s*.3 + zs*1.03 : 0;
+  const baseline = Math.min(o.y, H - 50 - gap) + dy;
+  const y0 = baseline - (L.rows.length - 1)*rowH;
   const appear = t - c.start + .25;
-  g.save(); g.lineJoin = 'round'; g.textBaseline = 'alphabetic';
+  g.lineJoin = 'round'; g.textBaseline = 'alphabetic';
   let k = 0;
   L.rows.forEach((row, ri) => {
     const rx = o.cx - row.w/2, ry = y0 + ri*rowH;
@@ -1172,9 +1178,8 @@ function karaokeCue(c, t, o, alpha = 1, dy = 0){
       }
     }
   });
-  if(c.zh && o.zhSize){
-    const zs = fitFont(c.zh, zhFont, LyricText.translationSize(c.jp, s, o.zhSize), o.maxW*1.05);
-    g.font = zhFont(zs); const zw = g.measureText(c.zh).width, zx = o.cx - zw/2, zy = y0 + (L.rows.length - 1)*rowH + s*.55 + zs*1.15;
+  if(zs){
+    g.font = zhFont(zs); const zw = g.measureText(c.zh).width, zx = o.cx - zw/2, zy = baseline + gap;
     g.globalAlpha = alpha*easeOut(appear/.25);
     g.lineWidth = zs*.18; g.strokeStyle = `rgba(${INK},.75)`; g.strokeText(c.zh, zx, zy);
     g.fillStyle = 'rgba(255,255,255,.72)'; g.fillText(c.zh, zx, zy);
@@ -2262,16 +2267,16 @@ function hud(t, sh){
   g.font = `18px ${FONT.mono}`; g.fillText(tc, W - 60, 70);
   g.font = `15px ${FONT.mono}`; g.fillText(`BAR ${pad(bar, 3)} / ${pad(total, 3)}`, W - 60, 96);
   g.textAlign = 'left';
-  g.fillText(`♩=${A.bpm.toFixed(1)}`, 60, H - 62);
+  g.fillText(`♩=${A.bpm.toFixed(1)}`, 60, H - 24);
   [['LO', A.low], ['MI', A.mid], ['AL', A.rms]].forEach(([n, arr], i) => {
     const v = clamp(sample(arr, t)/1.1);
-    g.fillText(n, 160 + i*96, H - 62); g.globalAlpha = .3; g.fillRect(186 + i*96, H - 72, 50, 8); g.globalAlpha = 1; g.fillRect(186 + i*96, H - 72, 50*v, 8);
+    g.fillText(n, 160 + i*96, H - 24); g.globalAlpha = .3; g.fillRect(186 + i*96, H - 34, 50, 8); g.globalAlpha = 1; g.fillRect(186 + i*96, H - 34, 50*v, 8);
   });
   const beatInBar = ((Math.floor(b - A.barOff) % 4) + 4) % 4;
-  for(let i = 0; i < 4; i++){ g.globalAlpha = i === beatInBar ? 1 : .3; g.beginPath(); g.arc(W - 150 + i*26, H - 68, 7, 0, Math.PI*2); g.fill(); }
+  for(let i = 0; i < 4; i++){ g.globalAlpha = i === beatInBar ? 1 : .3; g.beginPath(); g.arc(W - 150 + i*26, H - 30, 7, 0, Math.PI*2); g.fill(); }
   g.globalAlpha = 1;
-  g.fillStyle = dark ? 'rgba(20,20,60,.2)' : 'rgba(255,255,255,.2)'; g.fillRect(60, H - 44, W - 120, 3);
-  g.fillStyle = T.accent; g.fillRect(60, H - 44, (W - 120)*clamp(t/A.dur), 3);
+  g.fillStyle = dark ? 'rgba(20,20,60,.2)' : 'rgba(255,255,255,.2)'; g.fillRect(60, 34, W - 120, 3);
+  g.fillStyle = T.accent; g.fillRect(60, 34, (W - 120)*clamp(t/A.dur), 3);
   g.letterSpacing = '0px';
   g.restore();
 }

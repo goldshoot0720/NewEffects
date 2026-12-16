@@ -123,7 +123,13 @@ if(song.title === 'SUNRISE'){
   const translations = new Set(cues.map(c => c.zh).filter(Boolean));
   function subtitlesAt(t){
     const drawn = [];
-    ctx.strokeText = text => { if(translations.has(text)) drawn.push(text); };
+    ctx.strokeText = (text, x, y) => {
+      if(!translations.has(text)) return;
+      drawn.push(text);
+      assert.ok(y <= 1030, 'leave room below the translation for playback indicators');
+      const size = parseFloat(ctx.font.match(/([\d.]+)px/)[1]);
+      assert.ok(size >= 40 && size <= 48, 'keep short translations close to the 48px main text');
+    };
     T.SHOTS.characters(t, {group: 0, start: 30, end: 45}, (t - 30)/15);
     delete ctx.strokeText;
     return drawn;
