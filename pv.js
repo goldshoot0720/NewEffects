@@ -14,6 +14,7 @@ const $ = s => document.querySelector(s);
 
 // 主視覺：參考圖與臉部座標（Ken Burns 鏡頭的目標）；cast 第一位是主唱，sprite 由 tools/cutout.mjs 從參考圖去背
 const ARTS = {
+  gnosina: {src:'assets/ref/gnosina/cover.webp', crop:[0,0,720,720], faces:[[159,230],[374,197],[567,222],[169,405],[365,427],[547,397]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -372,7 +373,10 @@ const SONGS = [
    series:'逆転裁判', tv:'逆転裁判', kicker:'第1期 OP2', cast:[['ace',0,'成歩堂龍一','#6593cd'], ['ace',1,'綾里真宵','#bf83bc'], ['ace',2,'糸鋸圭介','#93a66c'],['ace',3,'矢張政志','#6eacc7'], ['ace',4,'綾里春美','#df9eb4']]},
   {title:'U・N・M・E・Iライブ', ver:'春日未来・最上静香・箱崎星梨花', file:'U・N・M・E・Iライブ', subs:'U・N・M・E・Iライブ.srt', theme:'summer', art:'unmei', lead:0, compactIntro:true,
    series:'アイドルマスター ミリオンライブ！', kicker:'ラジオ「アイドルマスター ミリオンラジオ！」テーマソング',
-   cast:[['unmei',0,'春日未来','#eb6e88'],['unmei',1,'最上静香','#648bdc'],['unmei',2,'箱崎星梨花','#dfaf59']]}
+   cast:[['unmei',0,'春日未来','#eb6e88'],['unmei',1,'最上静香','#648bdc'],['unmei',2,'箱崎星梨花','#dfaf59']]},
+  {title:'葛飾ラプソディー', ver:'音ノ乃のの＆セレナーデ・オックスブラッド', file:'葛飾ラプソディー', subs:'葛飾ラプソディー.srt', fill:'assets/ref/gnosina/katsushika.json',
+   theme:'sunrise', art:'gnosina', photoAspect:1.36, featureVocals:true, lead:2, centers:[2,1], series:'gnosinA -ODYSSEY-', tv:'こちら葛飾区亀有公園前派出所', kicker:'OP カバー',
+   cast:[['gnosina',0,'巫てんり','#a35740'],['gnosina',1,'セレナーデ・オックスブラッド','#a02c46'],['gnosina',2,'音ノ乃のの','#7861bb'],['gnosina',3,'松永依織','#646a47'],['gnosina',4,'涼海ネモ','#307ca4'],['gnosina',5,'千代浦蝶美','#ca4374']]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -530,6 +534,7 @@ const MEMBERS = song.cast.map(([sheet, idx, name, color], i) => ({sheet, idx, na
 const LEAD = clamp(+(song.lead ?? 0) | 0, 0, MEMBERS.length - 1);
 const OTHERS = MEMBERS.map((_, i) => i).filter(i => i !== LEAD);
 const CENTERS = song.centers || (song.cast[0][0] === 'lucky' ? [2,3] : [LEAD]);
+const SUPPORTING = MEMBERS.map((_,i)=>i).filter(i=>!CENTERS.includes(i));
 const BASE_CHARACTER_GROUPS = [
   {sheet:'casual',title:'十二人 · 制服與便服',src:'assets/ref/casual-remade/group.png',colors:['#11bbde','#ff86b1'],count:12,solo:true},
   {sheet:'rooftop',title:'屋頂六人 · SUNRISE',src:'assets/ref/rooftop6.webp',colors:['#70ccff','#bdf1bc'],count:6,solo:true,lineup:true},
@@ -549,7 +554,7 @@ const CHARACTER_GROUPS = song.cast[0][0] === 'anaru'
   ? [{sheet:'aiura', title:'あいうら · 奏香・彩生・歩子', src:'assets/ref/aiura-group.png', colors:['#7fbfba','#ffe3b2'], count:3, solo:true}]
   : song.cast[0][0] === 'growup'
   ? [{sheet:'growup', title:'ひまわりサーカス · 十人', src:'assets/ref/growup/group.png', colors:['#e8a72f','#ffd968'], count:10, solo:true}]
-  : ['major','since','ace','unmei'].includes(song.cast[0][0])
+  : ['major','since','ace','unmei','gnosina'].includes(song.cast[0][0])
   ? [{sheet:song.cast[0][0], title:song.series, src:ART.src, colors:[T.accent,T.cool], count:MEMBERS.length, indices:MEMBERS.map(m=>m.idx), solo:true, lineup:true}]
   : song.cast[0][0] === 'vwest'
   ? [{sheet:'vwest',title:'V西2025 · 選手16人＋監督',src:'assets/ref/vwest/group.png',colors:['#ffcc43','#55cee4'],count:17,solo:true}]
@@ -826,7 +831,10 @@ function buildShots(){
       const k = n[type]++;
       const o = {cue: c};
       if(type === 'stage') o.variant = ['wide', 'close', 'screen', 'close2'][k % 4];
-      if(type === 'typo'){ o.member = k % 2 ? OTHERS[(k >> 1) % OTHERS.length] : LEAD; o.side = k % 2; }
+      if(type === 'typo'){
+        o.member = song.featureVocals ? CENTERS[k % CENTERS.length] : k % 2 ? OTHERS[(k >> 1) % OTHERS.length] : LEAD;
+        o.side = k % 2;
+      }
       if(type === 'film'){
         o.rotationOffset=k*2;
         o.pair = [k*2 % MEMBERS.length, (k*2+1) % MEMBERS.length];
@@ -1323,6 +1331,14 @@ function strip(x, w, tape, pos, t, kind){
 function rotatingMembers(t,sh,count){
   const offset=sh.rotationOffset ?? 0;
   const turn=Math.floor(Math.max(0,t-sh.start)/2.4);
+  if(song.featureVocals && sh.cue){
+    const lineup = CENTERS.slice(0,count);
+    while(lineup.length<Math.min(count,MEMBERS.length)){
+      lineup.push(SUPPORTING[(offset+turn+lineup.length)%SUPPORTING.length]);
+    }
+    if(lineup.length===3) lineup.unshift(lineup.pop());
+    return lineup;
+  }
   return Array.from({length:Math.min(count,MEMBERS.length)},(_,i)=>(offset+turn*count+i)%MEMBERS.length);
 }
 function shotFilm(t, sh, u){
@@ -1511,7 +1527,7 @@ function shotWindows(t, sh, u){
     g.font = `800 26px ${FONT.jp}`; g.fillStyle = '#ffffff'; g.textBaseline = 'middle';
     g.beginPath(); g.arc(x + 30, y + bar/2, 13, 0, Math.PI*2); g.fill();
     g.fillStyle = mem.color; g.beginPath(); g.arc(x + 30, y + bar/2, 6, 0, Math.PI*2); g.fill();
-    g.fillStyle = '#ffffff'; g.fillText(mem.name, x + 54, y + bar/2 + 1);
+    g.fillStyle = '#ffffff'; g.fillText(mem.name, x + 54, y + bar/2 + 1, w - 284);
     g.font = `700 15px ${FONT.cond}`; g.letterSpacing = '4px'; g.textAlign = 'right';
     g.fillText(`MEMBER ${pad(m + 1)}`, x + w - 120, y + bar/2 + 1); g.letterSpacing = '0px'; g.textAlign = 'left';
     for(let b = 0; b < 3; b++){ g.beginPath(); g.arc(x + w - 84 + b*28, y + bar/2, 10, 0, Math.PI*2); g.lineWidth = 3; g.strokeStyle = T.deep; g.fillStyle = '#ffffff'; g.fill(); g.stroke(); }
@@ -1634,9 +1650,8 @@ function shotStage(t, sh, u){
   // 舞者：依卡司人數排成後排／中排／前排，中央是主唱。
   // nx、ny 是安全框裡的位置（ny 是把抬手和鞋底的餘裕算進去之後的腳底），nh 是希望的身高占比。
   const O = OTHERS, duo = CENTERS.length===2, soloLucky = song.cast[0][0]==='lucky' && !duo;
-  const supporting=MEMBERS.map((_,i)=>i).filter(i=>!CENTERS.includes(i));
   const spots = duo
-    ? [...supporting.map((m,i)=>({nx:[.07,.20,.32,.68,.80,.93][i],ny:.72,nh:.40,m})),
+    ? [...SUPPORTING.map((m,i)=>({nx:(SUPPORTING.length===4 ? [.10,.27,.73,.90] : [.07,.20,.32,.68,.80,.93])[i],ny:.72,nh:.40,m})),
        {nx:.42,ny:1,nh:.56,m:CENTERS[0]},{nx:.58,ny:1,nh:.56,m:CENTERS[1]}]
     : soloLucky
     ? [...O.slice(0,4).map((m,i)=>({nx:[.14,.38,.62,.86][i],ny:.64,nh:.34,m})),
@@ -1952,7 +1967,7 @@ function shotBike(t, sh, u){
   drawRoad(t, horizon, 380);
   // Every cast member gets a bicycle; the featured pair share the foreground.
   const ride = (m, cx, cy, sc, o) => { g.save(); g.translate(cx, cy); g.scale(sc, sc); drawRider(m, 0, 0, R, t, o); g.restore(); };
-  const others=MEMBERS.map((_,i)=>i).filter(i=>!CENTERS.includes(i));
+  const others=SUPPORTING;
   const rows=Math.ceil(others.length/6),cols=Math.ceil(others.length/Math.max(1,rows));
   const oldTop = horizon + (rows === 1 ? 170 : 70), oldFront = horizon + 420;
   const topY = Math.min(oldTop - 40, horizon + 80);
@@ -1986,10 +2001,11 @@ function shotBike(t, sh, u){
 // 依人數排成一～三排、主唱放前排正中央；舞姿手腳都在動（手臂大擺、雙腿開合踏步）。
 function groupPhoto(t, lt, cw, ch){
   const N = MEMBERS.length, rows = N <= 4 ? 1 : N > 12 ? 3 : 2, cols = Math.ceil(N/rows);
-  const order = MEMBERS.map((_, i) => i).filter(i => i !== LEAD);
-  const center = (rows-1)*cols + Math.floor((N-(rows-1)*cols)/2);
-  order.splice(Math.min(center, order.length), 0, LEAD);
-  if(CENTERS.length===2) order.splice(0,order.length,0,1,4,5,6,2,3,7);
+  // 主唱在最前排，合唱時讓兩人相鄰。
+  const order = SUPPORTING.slice();
+  const front = (rows-1)*cols, count = N-front;
+  const center = front + Math.floor((count-CENTERS.length+1)/2);
+  order.splice(Math.min(center,order.length),0,...CENTERS);
   const cellW = cw/cols, cellH = ch/rows, pl = pulse(t), en = Math.max(energy(t), .7);
   order.forEach((m, k) => {
     const mem = MEMBERS[m]; if(!mem?.img) return;

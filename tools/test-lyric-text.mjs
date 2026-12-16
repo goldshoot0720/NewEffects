@@ -72,6 +72,31 @@ for(const name of fs.readdirSync(subtitleDir).filter(f=>f.endsWith('.srt'))){
   assert.equal(player.sourceCue(first),null);
   assert.equal(player.lineSpan(first),1.44);
 }
+// v2 把含假名的複合詞畫在同一個元素內，整詞和逐字兩種時間軸都要保留。
+{
+  const code=fs.readFileSync(path.join(root,'v2.html'),'utf8');
+  const player={};
+  const start=code.indexOf('function tokenize(text)');
+  vm.runInNewContext(code.slice(start,code.indexOf('const plainText',start)),player);
+  const units=player.tokenize('頭領(かしら)　に');
+  const expected=[[1,3],null,[3,4]];
+  for(const times of [[[1,2],[2,3],[3,4]],[[1,3],[3,4]]]){
+    assert.deepEqual(JSON.parse(JSON.stringify(player.unitTimes(units,times))),expected);
+  }
+  assert.equal(player.unitTimes(units,[[1,2]]),null);
+  for(const file of ['katsushika']){
+    const data=JSON.parse(fs.readFileSync(path.join(root,'assets/ref/gnosina',file+'.json'),'utf8'));
+    const cues=v2(fs.readFileSync(path.join(subtitleDir,data.song+'.srt'),'utf8')).filter(c=>c.text);
+    assert.equal(data.lines.length,cues.length);
+    for(const line of data.lines){
+      const cue=cues[line.i];
+      assert.equal(cue.text,LyricText.clean(line.jp));
+      assert.equal(cue.t,line.start);
+      assert.equal(cue.end,line.end);
+      assert.ok(player.unitTimes(player.tokenize(cue.text),line.t),cue.text);
+    }
+  }
+}
 // Forever＆ever 的逐字填色時間：每個字要對得上 tokenize() 切出來的字母數，時間也不能倒退。
 {
   const code=fs.readFileSync(path.join(root,'pv.js'),'utf8');

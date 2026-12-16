@@ -2616,5 +2616,97 @@
    "intact": true,
    "portrait": 159
   }
+ ],
+ "gnosina": [
+  {
+   "file": "gnosina-0.png",
+   "w": 537,
+   "h": 1045,
+   "headX": 248,
+   "headY": 118,
+   "source": [
+    85,
+    2
+   ],
+   "sheet": "live/gnosina-0.png",
+   "name": "巫てんり",
+   "intact": true,
+   "portrait": 160
+  },
+  {
+   "file": "gnosina-1.png",
+   "w": 678,
+   "h": 1056,
+   "headX": 342,
+   "headY": 119,
+   "source": [
+    13,
+    -3
+   ],
+   "sheet": "live/gnosina-1.png",
+   "name": "セレナーデ・オックスブラッド",
+   "intact": true,
+   "portrait": 161
+  },
+  {
+   "file": "gnosina-2.png",
+   "w": 454,
+   "h": 1041,
+   "headX": 223,
+   "headY": 117,
+   "source": [
+    134,
+    6
+   ],
+   "sheet": "live/gnosina-2.png",
+   "name": "音ノ乃のの",
+   "intact": true,
+   "portrait": 162
+  },
+  {
+   "file": "gnosina-3.png",
+   "w": 564,
+   "h": 1058,
+   "headX": 262,
+   "headY": 119,
+   "source": [
+    54,
+    -2
+   ],
+   "sheet": "live/gnosina-3.png",
+   "name": "松永依織",
+   "intact": true,
+   "portrait": 163
+  },
+  {
+   "file": "gnosina-4.png",
+   "w": 629,
+   "h": 1054,
+   "headX": 324,
+   "headY": 119,
+   "source": [
+    27,
+    -1
+   ],
+   "sheet": "live/gnosina-4.png",
+   "name": "涼海ネモ",
+   "intact": true,
+   "portrait": 164
+  },
+  {
+   "file": "gnosina-5.png",
+   "w": 676,
+   "h": 1057,
+   "headX": 345,
+   "headY": 119,
+   "source": [
+    11,
+    -6
+   ],
+   "sheet": "live/gnosina-5.png",
+   "name": "千代浦蝶美",
+   "intact": true,
+   "portrait": 165
+  }
  ]
 }

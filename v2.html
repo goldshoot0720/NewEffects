@@ -560,7 +560,8 @@ const DEFAULT_SONGS = [
   {id:'Q6C6n0fLkUA',title:'光と影のラプラス [亜咲花]',audio:'光と影のラプラス.mp3',subs:'光と影のラプラス.srt',cover:'assets/ref/since/cover.webp',lead:0,cast:'since'},
   {id:'FG5AQv41Nss',title:'逆転Winner [WEST.]',audio:'逆転Winner.mp3',subs:'逆転Winner.srt',cover:'assets/ref/ace/cover.webp',lead:0,cast:'ace'},
   {id:'Zn8ot7SSsjs',title:'人生は素晴らしい [WEST.]',audio:'人生は素晴らしい.mp3',subs:'人生は素晴らしい.srt',cover:'assets/ref/ace/cover.webp',lead:1,cast:'ace'},
-  {id:'NhLbMsll6Aw',title:'U・N・M・E・Iライブ [春日未来・最上静香・箱崎星梨花]',audio:'U・N・M・E・Iライブ.mp3',subs:'U・N・M・E・Iライブ.srt',cover:'assets/ref/unmei/cover.webp',lead:0,cast:'unmei'}
+  {id:'NhLbMsll6Aw',title:'U・N・M・E・Iライブ [春日未来・最上静香・箱崎星梨花]',audio:'U・N・M・E・Iライブ.mp3',subs:'U・N・M・E・Iライブ.srt',cover:'assets/ref/unmei/cover.webp',lead:0,cast:'unmei'},
+  {id:'hvoHPKydQU8',title:'葛飾ラプソディー [音ノ乃のの＆セレナーデ・オックスブラッド]',audio:'葛飾ラプソディー.mp3',subs:'葛飾ラプソディー.srt',fill:'assets/ref/gnosina/katsushika.json',cover:'assets/ref/gnosina/cover.webp',lead:2,cast:'gnosina'}
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -723,6 +724,7 @@ $('#srcSeg').addEventListener('click', e => {
   applySource(curSong, was, t);
 });
 const LEAD_NAMES = {
+  gnosina:['巫てんり','セレナーデ・オックスブラッド','音ノ乃のの','松永依織','涼海ネモ','千代浦蝶美'],
   unmei:['春日未来','最上静香','箱崎星梨花'],
   ace:['成歩堂龍一','綾里真宵','糸鋸圭介','矢張政志','綾里春美'],
   major:['茂野吾郎', 'ジェフ・キーン', '清水薫', '陣内アリス', 'サンダース', '佐藤寿也'],
@@ -1034,6 +1036,21 @@ function tokenize(text){
   }
   return units;
 }
+// 「頭領(かしら)」是一個 ruby，時間軸可能按整詞或按兩個漢字記錄。空白不佔時間。
+function unitTimes(units, ft){
+  if(!ft) return null;
+  const perUnit = ft.length === units.filter(u => u.base.trim()).length;
+  const times = [];
+  let ti = 0;
+  for(const u of units){
+    if(!u.base.trim()){ times.push(null); continue; }
+    const count = perUnit || !u.ruby ? 1 : [...u.base.replace(/\s/g,'')].length;
+    if(ti + count > ft.length) return null;
+    times.push(count === 1 ? ft[ti] : [ft[ti][0], ft[ti + count - 1][1]]);
+    ti += count;
+  }
+  return ti === ft.length ? times : null;
+}
 const plainText = t => t.replace(/([\u4e00-\u9fff々〆ヶ]+|[A-Za-z]+(?: +[A-Za-z]+)*)[(（][\u3041-\u309f\u30a0-\u30ff]+[)）]/gu, '$1')
   .replace(/^[［《\[](.*?)[］》\]]$/, '$1').replace(/[［《\[](.*?)[］》\]]/g, ' ($1)');
 // 主句維持一行。日文歌的主句是日文，中文歌的主句是中文，翻譯行各自另外排。
@@ -1146,18 +1163,7 @@ function showLine(L){
       el.appendChild(s); return s;
     });
     el._dur = lineSpan(L);
-    // 逐字時間（有的歌才有）：空白沒有時間，逐字時間要略過空白
-    const ft = sourceCue(L)?.fill;
-    if(ft){
-      const arr = [];
-      let ti = 0, ok = true;
-      for(const u of units){
-        if(!u.base.trim()){ arr.push(null); continue; }
-        if(ti >= ft.length){ ok = false; break; }
-        arr.push(ft[ti++]);
-      }
-      el._times = ok && ti === ft.length ? arr : null;
-    }
+    el._times = unitTimes(units, sourceCue(L)?.fill);
     wrap.appendChild(el);
     const zh = zhMap[L.text];
     if(zh){
