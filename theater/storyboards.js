@@ -209,28 +209,34 @@
     const frames = [],
       camera = []
     const seen = new Set()
-    if (edits[id].length !== film.chapters.length) throw Error('Missing chapter in ' + id)
-    edits[id].forEach((row, chapter) => {
-      for (let j = 0; j < row.length; j += 2) {
-        const n = row[j]
-        const time = j ? row[j - 1] : film.chapters[chapter][0]
-        const frame = Math.round(time * film.fps)
-        if (seen.has(n) || (frames.length && frame <= frames.at(-1))) throw Error('Invalid cut ' + id + ' ' + time)
-        seen.add(n)
-        const grid = !film.track && n >= 0
-        let index = grid ? Math.floor(n / 4) : n - 1
-        if (n < 0) index = names.push('take-' + String(-n).padStart(2, '0')) - 1
-        // Keep seams outside the frame. Only the new widescreen penguin stills need a 4:3 aperture.
-        const w = grid ? 0.486 : n < 0 && film.width === 1440 ? 0.75 : 1
-        const h = grid ? 0.486 : 1
-        const left = grid ? (n % 2) / 2 + 0.007 : (1 - w) / 2
-        const top = grid ? (n % 4 >= 2 ? 0.5 : 0) + 0.007 : 0
-        const pull = frames.length % 3 === 1 || j === row.length - 1
-        const near = grid ? 0.9 : 0.94
-        frames.push(frame)
-        camera.push([index, 0.5, 0.32, pull ? near : 1, pull ? 1 : near, left, top, w, h])
-      }
-    })
+    function cut(frame, n, last) {
+      if (seen.has(n) || (frames.length && frame <= frames.at(-1))) throw Error('Invalid cut ' + id + ' ' + frame)
+      seen.add(n)
+      const grid = !film.track && n >= 0 ? film.grid || 2 : 0
+      let index = grid ? Math.floor(n / (grid * grid)) : n - 1
+      if (n < 0) index = names.push('take-' + String(-n).padStart(2, '0')) - 1
+      // Inset to avoid seams. Individual penguin paintings need a 4:3 aperture.
+      const h = grid ? 1 / grid - 0.014 : 1
+      const w = n < 0 && film.width === 1440 ? 0.75 : h
+      const left = grid ? (n % grid) / grid + 0.007 : (1 - w) / 2
+      const top = grid ? (Math.floor(n / grid) % grid) / grid + 0.007 : 0
+      const pull = frames.length % 3 === 1 || last
+      const near = grid ? 0.9 : 0.94
+      frames.push(frame)
+      camera.push([index, 0.5, 0.32, pull ? near : 1, pull ? 1 : near, left, top, w, h])
+    }
+    if (film.grid) {
+      // The studio films' sheets are already in shooting order.
+      film.panels.forEach((frame, n) => cut(frame, n, n % 2 === 1))
+    } else {
+      if (edits[id].length !== film.chapters.length) throw Error('Missing chapter in ' + id)
+      edits[id].forEach((row, chapter) => {
+        for (let j = 0; j < row.length; j += 2) {
+          const time = j ? row[j - 1] : film.chapters[chapter][0]
+          cut(Math.round(time * film.fps), row[j], j === row.length - 1)
+        }
+      })
+    }
     film.art = { names, frames, camera }
   }
 })()

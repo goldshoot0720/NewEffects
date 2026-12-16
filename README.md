@@ -4,10 +4,12 @@
 
 ## 鋒兄音樂劇場與鋒兄劇場
 
-[鋒兄音樂劇場](https://neweffects.vercel.app/theater.html)共有 14 部音樂影片。從播放清單選擇「[劇情新作](https://neweffects.vercel.app/theater.html?list=episodes#wedding)」可單獨瀏覽新加入的八首中文原曲。點選「跳到段落」或歌詞，播放器下方的劇情會跟著切換。
+[鋒兄音樂劇場](https://neweffects.vercel.app/theater.html)共有 16 部音樂影片。從播放清單選擇「[劇情新作](https://neweffects.vercel.app/theater.html?list=episodes#wedding)」可單獨瀏覽十首劇情歌曲。點選「跳到段落」或歌詞，播放器下方的劇情會跟著切換。
 
 | 原曲 | 劇情版 | 故事 |
 | --- | --- | --- |
+| [Secmon是谁呢](https://www.bilibili.com/video/BV1N8C3zeEBk/) | [畫圖拍片找我呀](https://neweffects.vercel.app/theater.html?list=episodes#minimax) | 牙妹和企鵝女孩把片場搬到徐匯江邊。喵布布跳水時多出來的貓爪，讓剪接室整晚亮著燈。 |
+| [观月时雨_sigure](https://www.bilibili.com/video/BV1Sjkxz1EPa/) | [小大老師・小章魚・AGI](https://neweffects.vercel.app/theater.html?list=episodes#agi) | 小章魚幫月亮上的狐狸搬家，改了七版設計圖，終於有時間畫自己的夢。 |
 | [PV 46](https://neweffects.vercel.app/pv.html?track=46) | [最瞎結婚理由](https://neweffects.vercel.app/theater.html?list=episodes#wedding) | 牙妹和魚妹各寫了一張號碼單。開獎之夜，兩個人同時去買戒指。 |
 | [PV 50](https://neweffects.vercel.app/pv.html?track=50) | [鋒兄進化 Show！🔥](https://neweffects.vercel.app/theater.html?list=episodes#evolution) | 塗哥拿起麥克風，鋒兄從高考榜單一路唱進 2040 年的台北市政府。 |
 | [PV 54](https://neweffects.vercel.app/pv.html?track=54) | [喵布布本喵掉的毛](https://neweffects.vercel.app/theater.html?list=episodes#bubu) | 喵布布把一根貓毛送上拍賣台。槌子落下前，牠決定自己收藏。 |
@@ -17,9 +19,9 @@
 | [PV 70](https://neweffects.vercel.app/pv.html?track=70) | [塗哥水電王子爆紅](https://neweffects.vercel.app/theater.html?list=episodes#prince) | 畢業紀念冊上的簽名一路跑進電視、課本和電影。塗哥追著自己的名字，發現只差一個字。 |
 | [PV 74](https://neweffects.vercel.app/pv.html?track=74) | [鋒兄的傳奇人生](https://neweffects.vercel.app/theater.html?list=episodes#legend) | 一張發票打開四扇時間之門。鋒兄在創業和公職之間，走過一場想像中的人生。 |
 
-劇場預設播放圖片影片。14 首歌曲和高考小劇場共用 690 幅分鏡插畫，其中 336 幅是這次新增的，每幅只用一次。《最瞎結婚理由》裡，鋒兄向紅髮貓耳的牙妹求婚，塗哥捧著戒指追上深棕長髮的魚妹。《喵布布本喵掉的毛》由穿黑外套、米色帽衫的三花貓喵布布主持拍賣會。
+劇場預設播放圖片影片。16 首歌曲和高考小劇場共用 798 幅分鏡插畫，每幅只用一次。《最瞎結婚理由》裡，鋒兄向紅髮貓耳的牙妹求婚，塗哥捧著戒指追上深棕長髮的魚妹。《喵布布本喵掉的毛》由穿黑外套、米色帽衫的三花貓喵布布主持拍賣會。
 
-播放器下方的 MP4 下載連結會隨分頁切換。GitHub Releases 提供[程式碼影片合輯](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-theater-code-2026-12-14)和[圖片影片與 Metal 合輯](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-theater-2026-12-14-v2)，每部作品都有三個含字幕的 1080p 版本。
+播放器下方的 MP4 下載連結會隨分頁切換。兩首新歌收錄在 [MiniMax 雙曲合輯](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-minimax-2026-12-16)。其餘作品收錄在[程式碼影片合輯](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-theater-code-2026-12-14)和[圖片影片與 Metal 合輯](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-theater-2026-12-14-v2)，每部作品都有三個含字幕的 1080p 版本。
 
 程式碼版透過 [Canvas 輸出工具](tools/render-theater-code.cjs) 逐格繪製。備妥 Node.js、`@napi-rs/canvas`、FFmpeg、ffprobe 和中日文字型後，可執行 `node tools/render-theater-code.cjs all "$HOME/Movies/NewEffects-Code"`。把 `all` 換成 `exam` 或 `yearbook` 等劇場網址中的作品代號即可單獨輸出。
 

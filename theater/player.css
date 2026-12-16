@@ -344,6 +344,10 @@ h2 {
   object-fit: cover;
   object-position: left top;
 }
+.thumb img.studioPoster {
+  width: 300%;
+  height: 300%;
+}
 .thumb img.metalPoster {
   width: 100%;
   height: 100%;

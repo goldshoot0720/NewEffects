@@ -3,7 +3,7 @@
 // concert actors, with different blocking and animated props for each chapter.
 function createDramaRenderer(data, getSheet, tools) {
   const { c, actor, push, pop, panel, rect, oval, dot, path, line, grad, glow, star, label, flower } = tools
-  const roles = { F: 1, T: 9, B: 8, K: 5, Z: 7, P: 0, Y: 7, W: 3 }
+  const roles = { F: 1, T: 9, B: 8, K: 5, Z: 7, P: 0, Y: 7, W: 3, H: 2, S: 4, D: 6 }
   const { cos, sin, PI, max, min } = Math
   const ink = '#211738',
     paper = '#fff9e6',
@@ -135,7 +135,65 @@ function createDramaRenderer(data, getSheet, tools) {
   function prop(name, x, y, z, t, beat, frame) {
     push(x, y + 8 * sin(t * 2), z, 0.036 * sin(t * 2.4))
     glow(0, 0, 212, '#ffb68499')
-    if (name === 'rings') {
+    if (name === 'octopus') {
+      // Animate each arm in a different phase, with the head bobbing above them.
+      const coral = '#ff605d'
+      for (let i = 0; i < 8; i++) {
+        const dx = i - 3.5, x = dx * 41, y = 103 - dx * dx * 5 + 14 * sin(beat + i)
+        const arm = [dx * 18, 16, [dx * 32, 138, x - dx * 7, y - 19, x, y]]
+        line(arm, ink, 40)
+        line(arm, coral, 31)
+        dot(x, y, 7, '#ffad91')
+      }
+      push(0, -21 + 5 * sin(beat))
+      oval(0, 0, 106, 95, coral, ink, 6)
+      for (const side of [-1, 1]) {
+        oval(side * 39, -6, 13, 19, ink)
+        dot(side * 39 - 3, -14, 5, paper)
+        oval(side * 65, 19, 14, 7, '#ffb49b')
+      }
+      arc(0, 10, 17, 0.12, PI - 0.12, ink, 6)
+      oval(-43, -64, 19, 8, '#ffccc0', null, 0, -0.4)
+      pop()
+    } else if (name === 'camera') {
+      path([85, -32, 155, -65, 155, 73, 85, 41], blue, ink, 7)
+      panel(-126, -59, 220, 151, 21, '#514572', ink, 7)
+      for (const x of [-74, 33]) {
+        dot(x, -87, 54, paper, ink, 6)
+        for (let i = 0; i < 5; i++) {
+          const a = i * PI * 0.4 + t * 2
+          dot(x + 31 * cos(a), -87 + 31 * sin(a), 11, ink)
+        }
+      }
+      dot(-87, -21, 11, sin(beat) > 0 ? red : yellow)
+      path([-31, -20, 25, 15, -31, 50], yellow)
+    } else if (name === 'palette') {
+      oval(0, 0, 151, 104, paper, ink, 7, -0.25)
+      oval(65, 28, 25, 18, ink)
+      ;[red, yellow, blue, '#65c875', '#925ad0'].forEach((color, i) => {
+        const a = 2.6 + i * 0.72
+        dot(109 * cos(a), 71 * sin(a), 21 + 3 * sin(beat + i), color)
+      })
+      push(0, 23, 1, -0.68 + 0.24 * sin(beat * 0.5))
+      panel(-65, -10, 212, 20, 10, yellow, ink, 4)
+      oval(-88, 0, 32, 20, red, ink, 4)
+      pop()
+    } else if (name === 'slate') {
+      panel(-143, -51, 286, 168, 11, ink, paper, 5)
+      for (const y of [21, 64]) rect(-116, y, 232, 4, paper)
+      push(-143, -48, 1, -0.46 * max(0, sin(beat * 0.5)))
+      panel(0, -36, 286, 36, 5, ink, paper, 4)
+      for (let x = 8; x < 275; x += 46) path([x, -3, x + 17, -33, x + 37, -33, x + 20, -3], paper)
+      pop()
+    } else if (name === 'planet') {
+      dot(0, 0, 109, '#4383ef', ink, 6)
+      oval(-32, -45, 40, 22, blue, null, 0, -0.42)
+      oval(41, 29, 36, 25, blue, null, 0, 0.46)
+      push(0, 0, 1, -0.37)
+      line([-110, -28, [-264, 46, 264, 46, 110, -28]], yellow, 11)
+      star(171 * cos(t * 1.8), 55 * sin(t * 1.8), 23, paper, t)
+      pop()
+    } else if (name === 'rings') {
       for (const side of [-1, 1]) {
         arc(52 * side, 11, 79, 0, PI * 2, ink, 26)
         arc(52 * side, 11, 79, 0, PI * 2, yellow, 17)
@@ -338,7 +396,7 @@ function createDramaRenderer(data, getSheet, tools) {
         pop()
       }
     } else {
-      const beat = t * PI * 3.6
+      const beat = t * PI * ((data.bpm || 108) / 30)
       set(stage, t, beat)
       const n = cast.length,
         wide = n > 2,

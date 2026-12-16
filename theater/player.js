@@ -13,10 +13,15 @@
   const release = 'https://github.com/goldshoot0720/NewEffects/releases/download/'
   const collection = release + 'pv-feng-theater-2026-12-14-v2/'
   const codeCollection = release + 'pv-feng-theater-code-2026-12-14/'
-  const movie = (id) => collection + 'feng-' + id + '-metal.mp4'
+  const editionUrl = (id, type) => {
+    const tag = theaterFilms[id].release
+    const base = tag ? release + tag + '/' : type === 'code' ? codeCollection : collection
+    return base + 'feng-' + id + '-' + type + '.mp4'
+  }
+  const movie = (id) => editionUrl(id, 'metal')
   const downloads = {
-    code: ['程式碼', (id) => codeCollection + 'feng-' + id + '-code.mp4'],
-    art: ['圖片', (id) => collection + 'feng-' + id + '-illustrated.mp4'],
+    code: ['程式碼', (id) => editionUrl(id, 'code')],
+    art: ['圖片', (id) => editionUrl(id, 'illustrated')],
     metal: ['Metal', movie],
   }
   const poster = (id) => 'theater/metal/' + id + '.webp'
@@ -59,7 +64,7 @@
       film.chapters.findLastIndex(([a]) => a <= t + 0.000001),
     )
     if (document.activeElement !== chapters) chapters.selectedIndex = current
-    if (current !== lastChapter && film.track) {
+    if (current !== lastChapter && film.panels) {
       lastChapter = current
       $('sceneNumber').textContent = '劇情 ' + String(current + 1).padStart(2, '0') + ' / ' + film.chapters.length
       $('sceneTitle').textContent = film.chapters[current][1]
@@ -233,10 +238,11 @@
       const id = link.hash.slice(1)
       const img = link.querySelector('img')
       const [sheet, panel] = theaterFilms[id].poster
-      const useVideo = version === 'metal' || (version === 'code' && !!theaterFilms[id].track)
+      const useVideo = version === 'metal' || (version === 'code' && !!theaterFilms[id].panels)
       const src = useVideo ? poster(id) : pathFor(id, sheet + '.webp')
       if (img.getAttribute('src') === src) continue
       img.classList.toggle('metalPoster', useVideo || !!theaterFilms[id].track)
+      img.classList.toggle('studioPoster', !useVideo && theaterFilms[id].grid === 3)
       if (useVideo) delete img.dataset.panel
       else img.dataset.panel = panel
       img.src = src
@@ -247,7 +253,7 @@
     const filter = $('programFilter')
     const active = list.querySelector('[aria-current]')
     for (const link of list.children)
-      link.hidden = !filter.hidden && filter.value === 'episodes' && !theaterFilms[link.hash.slice(1)].track
+      link.hidden = !filter.hidden && filter.value === 'episodes' && !theaterFilms[link.hash.slice(1)].panels
     list.scrollTop =
       active && !active.hidden ? active.offsetTop - (list.clientHeight - active.offsetHeight) / 2 : 0
   }
@@ -259,10 +265,10 @@
     history.replaceState(history.state, '', url)
   }
   function showProgram() {
-    $('plot').hidden = !film.track
-    if (film.track) {
-      $('sourcePV').href = 'pv.html?track=' + film.track
-      $('sourcePV').textContent = '原曲 PV ' + film.track + ' ↗'
+    $('plot').hidden = !film.panels
+    if (film.panels) {
+      $('sourcePV').href = film.source || 'pv.html?track=' + film.track
+      $('sourcePV').textContent = film.source ? '原曲影片 ↗' : '原曲 PV ' + film.track + ' ↗'
     }
     screen.style.setProperty('--ratio', frame.width + ' / 1080')
     video.setAttribute('aria-label', film.description + '（含內嵌字幕）')
@@ -297,7 +303,7 @@
       title.textContent = item.title
       time.textContent = clock(item.seconds)
       body.append(title, time)
-      if (item.track) {
+      if (item.panels) {
         const kind = document.createElement('small')
         kind.textContent = '劇情'
         body.append(kind)

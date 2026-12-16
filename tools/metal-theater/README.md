@@ -1,12 +1,12 @@
 # 鋒兄音樂劇場 · Metal 重繪版
 
-這套離線渲染器在 macOS 上輸出十五支有聲 MP4。角色、服裝、道具、燈光和字幕由程式繪製，僅需劇場的時間表與各片原音。影片不依賴瀏覽器或三視圖的原始路徑。
+這套離線渲染器在 macOS 上輸出十七支有聲 MP4。角色、服裝、道具、燈光和字幕由程式繪製，僅需劇場的時間表與各片原音。影片不依賴瀏覽器或三視圖的原始路徑。
 
 ## 重新繪製
 
 在配備 Metal 的 Apple Silicon Mac 上使用 Xcode Command Line Tools、Node.js、FFmpeg 和 ffprobe。影片編碼使用 FFmpeg 的 h264_videotoolbox。已在 Apple M4 以 Apple Clang 21 與 Node.js 24 實測。中文字型使用蘋方，日文使用 Hiragino Sans。
 
-從專案根目錄執行下列命令。第一行只輸出三張預覽，數字代表從零開始計算的影格。第二行輸出整首歌，第三行輸出全部十五部。
+從專案根目錄執行下列命令。第一行只輸出三張預覽，數字代表從零開始計算的影格。第二行輸出整首歌，第三行輸出全部十七部。
 
 ```bash
 bash tools/metal-theater/render.sh third-year 182 2256 6346
@@ -20,6 +20,8 @@ bash tools/metal-theater/render.sh all
 | --- | --- | --- |
 | third-year | 三年的見異思遷 | 1920 × 1080，30 fps |
 | gemini | Gemini認為妳出現幻覺 | 1920 × 1080，30 fps |
+| minimax | 畫圖拍片找我呀 | 1920 × 1080，30 fps |
+| agi | 小大老師・小章魚・AGI | 1920 × 1080，30 fps |
 | duet | 請叫我的名字 | 1920 × 1080，30 fps |
 | lottery | 統一發票頭獎得主鋒兄・威力彩頭獎得主塗哥 | 1920 × 1080，30 fps |
 | taipei | 台北有鋒兄真好 | 1920 × 1080，24 fps |
@@ -34,13 +36,17 @@ bash tools/metal-theater/render.sh all
 | prince | 塗哥水電王子爆紅 | 1920 × 1080，30 fps |
 | legend | 鋒兄的傳奇人生 | 1920 × 1080，30 fps |
 
-## 八部劇情音樂影片
+## 劇情音樂影片
+
+《畫圖拍片找我呀》和《小大老師・小章魚・AGI》的分鏡與歌詞寫在 `theater/catalog.js`。各曲以六張 3×3 圖集依序播放，`scenes` 各列的首個切點也是章節起點。
+
+### 八首有 SRT 字幕的原曲
 
 劇情寫在 tools/episode-plans.cjs。每幕依序指定起始歌詞行號（從一開始，零為片頭，負值代表間奏秒數）、幕名、劇情、場景、演員、道具與道具標題。修改劇情後請先重建時間軸。
 
-## 全部十五部作品的圖片影片
+## 全部十七部作品的圖片影片
 
-在 `theater/storyboards.js` 設定每幕的插畫順序。每列的第一個數字是開場圖片編號，之後每兩個數字依序是全片秒數和圖片編號。負數取絕對值對應各片的 `take-NN.webp`。八部劇情新作的正數對應 `art-NN.webp`，其餘七部的非負數對應原有四格圖中從零開始的格號。變更後請檢查所有分鏡再輸出。
+兩首 MiniMax 劇目依照 `theater/catalog.js` 的切點逐格讀取九格圖。其他作品在 `theater/storyboards.js` 設定每幕的插畫順序。每列的第一個數字是開場圖片編號，之後每兩個數字依序是全片秒數和圖片編號。負數取絕對值對應各片的 `take-NN.webp`。八部劇情新作的正數對應 `art-NN.webp`，其餘七部的非負數對應原有四格圖中從零開始的格號。變更後請檢查所有分鏡再輸出。
 
 ```bash
 node tools/build-episodes.cjs
@@ -50,7 +56,7 @@ EDITION=art bash tools/metal-theater/render.sh bubu
 EDITION=art bash tools/metal-theater/render.sh all
 ```
 
-十五部圖片影片的 690 個鏡頭各用一幅插畫，網頁和 MP4 共用取景、章節和歌詞時間。MP4 以 MetalKit 讀入插畫，Metal 負責運鏡、燈光與字幕，輸出到 `成片/歌名-圖片影片.mp4`。未指定 EDITION 時輸出程式繪製的 Metal 版。
+十七部圖片影片的 798 個鏡頭各用一幅插畫，網頁和 MP4 共用取景、章節和歌詞時間。MP4 以 MetalKit 讀入插畫，Metal 負責運鏡、燈光與字幕，輸出到 `成片/歌名-圖片影片.mp4`。未指定 EDITION 時輸出程式繪製的 Metal 版。
 
 如需檢視 Metal 版的無字幕分鏡，可安裝 cwebp 後執行 `bash tools/metal-theater/panels.sh bubu`。指令更新 Metal 封面並將分鏡表寫至 `$OUT/panels/bubu`，保留網站使用的插畫。
 

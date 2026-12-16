@@ -2215,7 +2215,7 @@ function createConcertScene(canvas, data, paintings = null) {
         c, actor, push, pop, panel, rect, oval, dot, path, line, grad, glow, star, label, flower,
       })
       return function drawEpisode(cc) {
-        beat = t * T * 1.8
+        beat = t * T * ((data.bpm || 108) / 60)
         bump = pow(0.5 + 0.5 * cos(beat), 5)
         sing = row ? sat(0.46 + 0.32 * sin(t * 33) + 0.2 * sin(t * 19)) : 0
         episode(t, f, cc)

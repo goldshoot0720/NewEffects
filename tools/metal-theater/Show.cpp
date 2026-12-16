@@ -31,7 +31,7 @@ struct Show : Cast {
                 : f.id == "taipei"     ? 90
                                        : 112.5;
     float off = f.id == "third-year" ? 23.04f : f.id == "gemini" ? .11f : f.id == "penguin" ? .26f : .41f;
-    beat = (t - off) * tau * bpm / 60;
+    beat = f.bpm ? t * tau * f.bpm / 60 : (t - off) * tau * bpm / 60;
     pulse = std::pow(.5f + .5f * cos(beat), 4.f);
     level = f.amplitude[min(int(t * 30), int(f.amplitude.size()) - 1)];
     for (auto &c : f.cues) {

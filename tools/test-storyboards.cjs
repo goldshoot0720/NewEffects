@@ -9,12 +9,24 @@ const films = vm.runInNewContext(
     .join('\n') + '\ntheaterFilms',
 )
 const seen = new Set()
-assert.equal(Object.keys(films).length, 15)
+assert.equal(Object.keys(films).length, 17)
 for (const [id, film] of Object.entries(films)) {
   const { frames, camera, names } = film.art
   assert.equal(frames[0], 0)
   assert.equal(frames.length, camera.length)
-  assert.ok(frames.length > (film.track ? film.sheets.length : film.sheets.length * 4), id)
+  if (film.grid) {
+    assert.equal(frames.length, names.length * film.grid ** 2)
+    assert.deepEqual(frames, film.panels)
+    const cast = new Set(film.chapters.map((chapter) => chapter[4]).join(''))
+    assert.equal([...cast].sort().join(''), 'BDFHKPSTWY')
+    assert.ok(fs.statSync('theater/' + id + '/sound.m4a').size > 0)
+    assert.ok(fs.statSync('theater/metal/' + id + '.webp').size > 0)
+    let previous = 0
+    for (const [start, end, text] of film.cues) {
+      assert(start >= previous && start < end && end <= film.seconds * film.fps && text, id + ' lyric ' + start)
+      previous = end
+    }
+  } else assert.ok(frames.length > (film.track ? film.sheets.length : film.sheets.length * 4), id)
   const hashes = names.map((name) =>
     createHash('sha256')
       .update(fs.readFileSync('theater/' + id + '/' + name + '.webp'))
@@ -25,7 +37,7 @@ for (const [id, film] of Object.entries(films)) {
       hashes[index] && frames[i] < film.seconds * film.fps && (!i || frames[i] > frames[i - 1]),
       id + ' cut ' + i,
     )
-    const key = [hashes[index], Math.floor(left * 2), Math.floor(top * 2)].join('/')
+    const key = [hashes[index], Math.floor(left * (film.grid || 2)), Math.floor(top * (film.grid || 2))].join('/')
     assert(!seen.has(key), id + ' repeats ' + names[index] + ' at cut ' + i)
     seen.add(key)
     for (const v of [x, y, from, to, left, top, left + w, top + h]) assert(v >= 0 && v <= 1, id)
@@ -34,7 +46,7 @@ for (const [id, film] of Object.entries(films)) {
   for (const [start, chapter] of film.chapters) {
     assert(frames.includes(Math.round(start * film.fps)), id + ' missing ' + chapter)
   }
-  console.log(id, frames.length, 'shots', names.length - film.sheets.length, 'new')
+  console.log(id, frames.length, 'shots', film.grid ? frames.length : names.length - film.sheets.length, 'new')
 }
 console.log(seen.size, 'distinct pictures')
 const { pages, cues } = films.yearbook

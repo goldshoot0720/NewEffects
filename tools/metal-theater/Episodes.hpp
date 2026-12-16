@@ -1,4 +1,4 @@
-// Eight narrative music films. The browser and this renderer share scene entrances,
+// Narrative music films. The browser and this renderer share scene entrances,
 // cast blocking and props. Coordinates use the same 1280 x 720 stage as Concerts.
 int role(char key) {
   switch (key) {
@@ -18,6 +18,12 @@ int role(char key) {
     return Zhixuan;
   case 'P':
     return Penguin;
+  case 'H':
+    return Whale;
+  case 'S':
+    return Sun;
+  case 'D':
+    return Dragon;
   default:
     throw std::runtime_error("Unknown cast member");
   }
@@ -176,7 +182,68 @@ void objectOfStory(Show &s, const Scene &p, float x, float y, float z, float tur
   d.push(x, y, z, turn);
   d.glow(0, 3, 247, 181, Gold, .42);
   d.oval(0, 123, 156, 14, Ink, 0, Ink, 0, .27);
-  if (o == "rings") {
+  if (o == "octopus") {
+    for (int i = 0; i < 8; ++i) {
+      float u = i - 3.5f;
+      P start{u * 16, 15}, bend{u * 31, 134}, tip{u * 41, 99 - u * u * 5 + 16 * sin(b + i)};
+      d.curve(start, bend, tip, 39, Ink);
+      d.curve(start, bend, tip, 30, 0xf85559);
+      d.disc(tip.x, tip.y, 7, 0xffad91);
+    }
+    d.push(0, -20 + a);
+    d.oval(0, 0, 105, 94, 0xff7c62, 6, Ink, 0xf53c61);
+    for (float side : {-1.f, 1.f}) {
+      d.oval(side * 39, -6, 13, 19, Ink);
+      d.disc(side * 39 - 3, -14, 5, White);
+      d.oval(side * 65, 19, 14, 7, 0xffbe9b);
+    }
+    d.oval(0, 18, 14, 4 + s.level * 14, Ink);
+    d.oval(-42, -64, 20, 8, 0xffccc0);
+    d.pop();
+  } else if (o == "camera") {
+    d.poly({{85, -32}, {155, -65}, {155, 73}, {85, 41}}, Aqua, 7);
+    d.glow(163, 0, 90, 143, White, s.level * .8f);
+    d.box(-16, 16, 220, 151, 0x675399, 21, 7, Ink, 0x363163);
+    for (float x : {-74.f, 33.f}) {
+      d.disc(x, -87, 54, White, 6);
+      for (int i = 0; i < 5; ++i) {
+        float phase = i * tau / 5 + t * 2;
+        d.disc(x + 31 * cos(phase), -87 + 31 * sin(phase), 11, Ink);
+      }
+    }
+    d.disc(-87, -21, 11, a > 0 ? Rose : Gold);
+    d.tri({-31, -20}, {25, 15}, {-31, 50}, Gold);
+  } else if (o == "palette") {
+    d.oval(0, 0, 151, 104, White, 7, Ink, 0xffdba9);
+    d.oval(65, 28, 25, 18, Ink);
+    int i = 0;
+    for (Color paint : {Rose, Gold, Aqua, 0x65c875u, 0x925ad0u}) {
+      float phase = 2.6f + i++ * .72f;
+      d.disc(109 * cos(phase), 71 * sin(phase), 21 + 3 * sin(b + i), paint, 2);
+    }
+    d.push(0, 23, 1, -.68f + .24f * sin(b * .5f));
+    d.box(41, 0, 212, 20, Gold, 10, 4);
+    d.oval(-88, 0, 32, 20, Rose, 4);
+    d.pop();
+  } else if (o == "slate") {
+    d.box(0, 33, 286, 168, Ink, 11, 5, White);
+    for (int y : {23, 66})
+      d.box(0, y, 232, 4, White);
+    d.push(-143, -48, 1, -.46f * max(0.f, sin(b * .5f)));
+    d.box(143, -18, 286, 36, Ink, 5, 4, White);
+    for (int x = 8; x < 275; x += 46)
+      d.poly({{x, -3}, {x + 17, -33}, {x + 37, -33}, {x + 20, -3}}, White);
+    d.pop();
+  } else if (o == "planet") {
+    d.glow(0, 0, 214, 214, Aqua, .65f);
+    d.oval(0, 0, 109, 109, 0x43b3ef, 6, Ink, 0x4232ab);
+    d.oval(-32, -45, 40, 22, Aqua);
+    d.oval(41, 29, 36, 25, Aqua);
+    d.push(0, 0, 1, -.37f);
+    d.arc(0, 0, 171, 48, -.75f, Pi + .75f, 11, Gold, 48);
+    d.spark(171 * cos(t * 1.8f), 48 * sin(t * 1.8f), 23, White, t);
+    d.pop();
+  } else if (o == "rings") {
     for (float i : {-1.f, 1.f}) {
       d.arc(47 * i, 10 + i * a, 72, 72, 0, tau, 27, 0x9b4731, 48);
       d.arc(47 * i, 6 + i * a, 72, 72, 0, tau, 16, Gold, 48);

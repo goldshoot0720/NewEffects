@@ -214,6 +214,7 @@ struct Film {
   string id, title;
   float length;
   int fps, width;
+  float bpm = 0;
   vector<Cue> cues;
   vector<std::pair<float, string>> chapters;
   vector<std::pair<float, int>> shots;

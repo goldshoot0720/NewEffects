@@ -65,6 +65,27 @@
   ]
   // Start, end, direction (1 falls, -1 rises), artwork. Keep the face and subtitle areas clear.
   const events = {
+    minimax: [
+      [0, 10.5, 1, reel],
+      [42.7, 49.6, -1, bubble],
+      [63.8, 67.3, -1, note],
+      [74.3, 81.4, -1, seed],
+      [85.1, 95.4, 1, coin],
+      [141.2, 148.2, 1, envelope],
+      [158.8, 169.4, -1, chip],
+      [197, 204.9, 1, reel],
+    ],
+    agi: [
+      [8.4, 12, 1, paper],
+      [23.5, 26.5, -1, note],
+      [54, 66.3, 1, envelope],
+      [69.4, 75.6, -1, bubble],
+      [99.9, 103, 1, coin],
+      [103, 115.1, 1, print],
+      [139.6, 152, 1, paper],
+      [196.3, 206.2, -1, seed],
+      [225.4, 231.4, 1, envelope],
+    ],
     duet: [
       [94.37, 110.55, 1, print],
       [125.45, 140.22, 1, print],
