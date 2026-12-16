@@ -118,6 +118,19 @@ for(const [name, fn] of Object.entries(T.SHOTS)){
   }
 }
 console.log(`鏡頭函式：${ok} 次通過、${fail} 次失敗`);
+// 在實際畫布輸出核對換句，避免上一句淡出時和下一句疊在一起。
+if(song.title === 'SUNRISE'){
+  const translations = new Set(cues.map(c => c.zh).filter(Boolean));
+  function subtitlesAt(t){
+    const drawn = [];
+    ctx.strokeText = text => { if(translations.has(text)) drawn.push(text); };
+    T.SHOTS.characters(t, {group: 0, start: 30, end: 45}, (t - 30)/15);
+    delete ctx.strokeText;
+    return drawn;
+  }
+  assert.deepEqual(subtitlesAt(33), [cues[3].zh], 'previous line must be gone after the change');
+  assert.deepEqual(subtitlesAt(32.90), [cues[2].zh], 'keep the current line until 32.925s');
+}
 // Previously the character shot was skipped entirely. Exercise every member
 // with real sprite dimensions, including entry animation and later beats.
 const cast = JSON.parse(fs.readFileSync(path.join(ROOT,'assets/ref/cast/cast.json'),'utf8'));

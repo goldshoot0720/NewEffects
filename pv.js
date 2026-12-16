@@ -734,7 +734,14 @@ function prog(c, t){
   return clamp(Math.min((1 - w)*lin + w*en, lin + .15));
 }
 function lastStarted(t){ let r = null; for(const c of cues){ if(c.start <= t) r = c; else break; } return r; }
-function activeCue(t){ const c = lastStarted(t + .25); return c && t < c.end + .35 ? c : null; }
+function activeCue(t){
+  const current = lastStarted(t);
+  // 上一句還在唱時保留它。只有空檔才讓下一句提前進場。
+  if(current && t < current.end) return current;
+  const next = cues[current ? current.i + 1 : 0];
+  if(next && next.start <= t + .25) return next;
+  return current && t < current.end + .35 ? current : null;
+}
 
 function buildSections(){
   const lv = cues.map(c => { let s = 0, n = 0; for(let x = c.start; x < c.end; x += 1/FPS){ s += sample(A.rms, x); n++; } return s/Math.max(1, n); });
@@ -1143,7 +1150,8 @@ function karaokeCue(c, t, o, alpha = 1, dy = 0){
     for(const it of row.items){
       const u = it.u; k++;
       if(u.sp) continue;
-      const e = easeOut((appear - k*.015)/.3);
+      const delay = Math.min(k*.015, .15);
+      const e = easeOut((appear - delay)/(.25 - delay));
       const a = alpha*e; if(a <= 0) continue;
       const fs = u.bk ? s*.72 : s, x = rx + it.x, y = ry + (1 - e)*s*.3;
       g.globalAlpha = a; g.font = jpFont(fs);
@@ -1167,7 +1175,7 @@ function karaokeCue(c, t, o, alpha = 1, dy = 0){
   if(c.zh && o.zhSize){
     const zs = fitFont(c.zh, zhFont, LyricText.translationSize(c.jp, s, o.zhSize), o.maxW*1.05);
     g.font = zhFont(zs); const zw = g.measureText(c.zh).width, zx = o.cx - zw/2, zy = y0 + (L.rows.length - 1)*rowH + s*.55 + zs*1.15;
-    g.globalAlpha = alpha*easeOut((appear - .15)/.4);
+    g.globalAlpha = alpha*easeOut(appear/.25);
     g.lineWidth = zs*.18; g.strokeStyle = `rgba(${INK},.75)`; g.strokeText(c.zh, zx, zy);
     g.fillStyle = 'rgba(255,255,255,.72)'; g.fillText(c.zh, zx, zy);
     const zhP = c.fillZh ? fillProg(c.fillZh, c.zW, t) : prog(c, t);
@@ -1177,9 +1185,6 @@ function karaokeCue(c, t, o, alpha = 1, dy = 0){
 }
 function karaoke(t, o){
   const c = activeCue(t); if(!c) return;
-  const i = cues.indexOf(c), prev = cues[i - 1];
-  // 兩句中間空超過淡出，上一句已經離場。下一句出現時不再把舊字幕畫回來。
-  if(prev && t < prev.end + .35 && t < c.start + .35 && t >= prev.end - .1){ const u = clamp((t - Math.max(prev.end - .1, c.start - .25))/.35); karaokeCue(prev, t, o, 1 - u, -u*o.size*.8); }
   const fadeOut = clamp((t - c.end)/.35);
   karaokeCue(c, t, o, 1 - fadeOut, -fadeOut*o.size*.5);
 }

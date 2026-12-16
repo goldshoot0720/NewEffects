@@ -152,6 +152,8 @@ macOS 也可雙擊 `啟動播放器.command`，會在終端機啟動伺服器並
 
 ## 歌詞 PV
 
+〈SUNRISE〉（小日向理瀬 ver.）可線上播放[歌詞版](https://neweffects.vercel.app/pv.html?track=1)或[人物版](https://neweffects.vercel.app/pv.html?track=1&mode=characters)，也可[下載兩版 1080p MP4](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-sunrise-redrawn-2026-12-16)。兩版共用原曲、日文歌詞與繁體中文翻譯。
+
 2026-11-25 複核了全曲庫 71 首、3,099 句的時間軸，依人聲微調 24 首的 46 句。第二版播放器也會採用內建字幕的句尾與逐字時間。[核對範圍與調整記錄](assets/ref/sync-audit/2026-11-25.md)
 
 2026-11-21 的最近 24 小時新增歌曲、字幕與人物檢查見 [檢查記錄](assets/ref/sync-audit/2026-11-21.md)。16 首素材與站位檢查通過；歌詞尚有未可靠核對的段落，不能視為全曲同步保證。
@@ -167,7 +169,7 @@ macOS 也可雙擊 `啟動播放器.command`，會在終端機啟動伺服器並
 
 每首歌有自己的配色主題（`pv.js` 的 `THEMES`）。〈我與國中畢業紀念冊的對話〉四語版用 `yearbook`（牛皮紙與午後陽光，天空 `#4a2e06 → #d99b1d → #ffeaa8`、歌詞填色 `#ffd63c → #ff9227`），其餘歌曲沿用原本的 `twilight`、`sunrise`、`lucky` 等。膠卷窗、舞台 LED 螢幕、地板倒影、歌詞描邊與壓暗、騎車路面這些深色底會跟著主題走；主題沒指定時仍是原本的深藍紫，換色不會動到別首。
 
-人物由使用者提供的參考圖去背切出來：把參考圖放進 `assets/ref/`（`rise5.webp` 五人演出服白底、`lineup12.webp` 十二人色條底、`rooftop6.webp`、`stage9.webp`），執行 `node tools/cutout.mjs` 產生 `assets/ref/cast/` 的角色 PNG 與 `cast.json`。每首歌的主視覺與成員在 `pv.js` 的 `ARTS`、`SONGS[].cast` 設定（`lead` 是主唱，預設第一位）：大好きだよって叫ぶんだ 用 RISE 演出服，SUNRISE 用制服，HELLO HERO 用智的隊伍，風の中は走るっきゃないっ！ 用官方 OP 六人加單曲封面少女（`assets/ref/cast/kaze-0..6.png`，主視覺 `assets/ref/kaze-cover.jpg`），統一發票頭獎得主… 用招財喵布布八人（見下節），私は、わたしの事が好き。用超かぐや姫！三人（見下節），月に向かって撃て 用月夜十一人（見下節）。角色以切圖分條彎曲、跳躍、壓縮做出跟拍舞動。
+每首歌的主視覺與成員由 `pv.js` 的 `ARTS` 和 `SONGS[].cast` 設定。`lead` 指定主唱，預設為第一位。〈SUNRISE〉使用制服與便服組，小日向理瀬擔任主唱。角色標記為 `intact` 時，播放器會保留整張立繪及原本的動作。各組早期素材製作紀錄見下文。
 
 ### 超かぐや姫！三人（畫面擷取後重畫）
 
@@ -420,12 +422,12 @@ WEST. 演唱的兩首第一季片頭曲共用五位重新繪製的人物立繪�
 
 - 開啟 `http://127.0.0.1:8765/pv.html?mode=characters` 或從歌詞 PV 按「人物 PV」。也可使用 `serve.sh` 的 8765 埠。
 - 完整歌曲、1920×1080、30 fps；一般歌曲會輪替十二人制服與便服、屋頂六人、RISE 五人演出服、黃昏九人舞台服（每 15 秒換一組），持續到配樂結束，並隨整首歌曲驅動節拍、側擺、微跳、聚光與轉場；招財喵布布則固定用幸運八人這一組。
-- `cast.html` 可檢查與下載全部 115 張透明 PNG，十五組分別為 `casual`（12）、`rooftop`（6）、`idol`（5）、`stage`（9）、`anaru`（6）、`kaze`（7）、`lucky`（8）、`kaguya`（3）、`aiura`（3）、`growup`（10）、`vwest`（17）、`forever`（6）、`tsuki`（11）、`osewa`（8）、`fx`（4）。這是各組造型切圖數量，包含重複人物。
-- 屋頂與黃昏原圖背景先使用內建 imagegen 分離，透明圖層保存在 `assets/ref/*-matte.png`；切圖工具保留 alpha 並依連通區塊分配人物。去背提示記錄於 [assets/ref/CUTOUTS.md](assets/ref/CUTOUTS.md)。原圖中互相遮擋的部分未補畫；黃昏段落用完整透明群像側彎，保留相連裙襬的接縫。
-- 輸出：`node render-pv.mjs --mode characters --out pv/characters/full`；預設輸出三首完整歌曲 MP4，含音樂淡入淡出。可指定一首歌曲的收錄索引，例如 `node render-pv.mjs 1 --mode characters`；需要短片段時使用 `--from` / `--to`。
+- [人物切圖一覽](https://neweffects.vercel.app/cast.html)可預覽及下載透明 PNG。〈SUNRISE〉雙版本發行時的圖庫共 23 組、160 張重繪切圖，同一人物的不同造型分開計算。
+- 這批切圖取自 53 張透明原圖。黃昏舞台的九位角色各有獨立立繪。執行 `node tools/recut-cast.cjs` 可從現有 PNG 重建頭像圖集與索引，重新拆圖的步驟見[人物切圖說明](assets/ref/CUTOUTS.md)。
+- 執行 `node render-pv.mjs 1 --mode characters` 匯出〈SUNRISE〉人物版。可用 `--from` 和 `--to` 指定片段，省略收錄索引會匯出整個曲庫。
 - macOS 可加 `--encoder h264_videotoolbox` 使用硬體 H.264 編碼（16 Mbps）；預設仍使用 `libx264`。
 - 每支壓縮至 100 MB 以下：`node tools/compress-pv.mjs`。輸出至 `pv/characters/under100mb/`，保留全曲、原解析度與幀率；使用兩遍 H.264 編碼、128 kbps AAC 音訊，並驗證實際大小及完整解碼。MB 以 1,000,000 bytes 計算，預留 5% 空間。可用 `--in 資料夾 --out 資料夾 --max-mb 100` 自訂。
-- 播放進度支援跳轉；切換配樂保留人物模式。MP4 依既有規則留在本機，程式與切圖提交 Git。
+- 切換配樂時保留人物模式，也能跳轉播放進度。人物版 MP4 預設留在本機，〈SUNRISE〉兩版一同發行至 GitHub Releases。Git 僅收錄程式與素材。
 
 鏡頭依歌詞與音訊自動編排：片頭立體貼紙字標題、膠卷逐字歌詞（左日文右中文）、成員視窗＋搜尋列歌詞、大字逐字蹦出、副歌舞台（LED 螢幕、聚光燈、彩帶）、騎自行車段落、尾聲拍立得。**每個鏡頭裡的角色都是 `SpriteRig` 實際在跳的**（膠卷鏡頭中央的視窗放兩位成員跳舞，不是靜態主視覺；尾聲的拍立得也是全員在框裡跳，見下節）。節拍由 MP3 偵測，舞步、轉場與 HUD（時間碼、小節、段落）都跟著節拍走。BEST 4U 封面在 `assets/best4u-cover.webp`。輸出的 MP4 在 `pv/`，不進 repo。
 
@@ -491,4 +493,4 @@ WEST. 演唱的兩首第一季片頭曲共用五位重新繪製的人物立繪�
 
 ## 人物素材
 
-播放器的「參考人物」和 PV 共用 `assets/ref/cast/` 的去背切圖（由 `node tools/cutout.mjs` 與 `node tools/cutout-solo.mjs` 從 `assets/ref/` 的參考圖產生）。`dance-sprites.js` 依目前歌曲的卡司載入對應人數的人物（`best4u` 六人、`anaru` 六人、`lucky` 八人），舞動交給共用的 `dance-rig.js`（見上節）；素材無法載入時自動改用 Canvas Q 版舞者。
+播放器的「參考人物」和 PV 共用 `assets/ref/cast/` 的透明切圖。`dance-sprites.js` 依歌曲載入對應人物，由 `dance-rig.js` 控制動作。素材無法載入時自動改用 Canvas Q 版舞者。
