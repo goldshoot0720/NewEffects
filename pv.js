@@ -15,6 +15,8 @@ const $ = s => document.querySelector(s);
 // 主視覺：參考圖與臉部座標（Ken Burns 鏡頭的目標）；cast 第一位是主唱，sprite 由 tools/cutout.mjs 從參考圖去背
 const ARTS = {
   gnosina: {src:'assets/ref/gnosina/cover.webp', crop:[0,0,720,720], faces:[[159,230],[374,197],[567,222],[169,405],[365,427],[547,397]]},
+  gnosina1: {src:'assets/ref/gnosina1/cover.webp', crop:[0,0,720,720], faces:[[108,135],[258,113],[369,103],[502,122],[642,182],[284,369],[482,407]]},
+  gnosinaBeyond: {src:'assets/ref/gnosinaBeyond/cover.webp', crop:[0,0,720,720], faces:[[206,67],[340,98],[464,152],[157,209],[343,225],[467,281]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -379,7 +381,34 @@ const SONGS = [
    cast:[['gnosina',0,'巫てんり','#a35740'],['gnosina',1,'セレナーデ・オックスブラッド','#a02c46'],['gnosina',2,'音ノ乃のの','#7861bb'],['gnosina',3,'松永依織','#646a47'],['gnosina',4,'涼海ネモ','#307ca4'],['gnosina',5,'千代浦蝶美','#ca4374']]},
   {title:'おはよう。', ver:'千代浦蝶美', file:'おはよう。', subs:'おはよう。.srt', fill:'assets/ref/gnosina/ohayo.json',
    theme:'summer', art:'gnosina', photoAspect:1.36, featureVocals:true, outroMontage:true, lead:5, series:'gnosinA -ODYSSEY-', tv:'HUNTER×HUNTER', kicker:'OP カバー',
-   cast:[['gnosina',0,'巫てんり','#a35740'],['gnosina',1,'セレナーデ・オックスブラッド','#a02c46'],['gnosina',2,'音ノ乃のの','#7861bb'],['gnosina',3,'松永依織','#646a47'],['gnosina',4,'涼海ネモ','#307ca4'],['gnosina',5,'千代浦蝶美','#ca4374']]}
+   cast:[['gnosina',0,'巫てんり','#a35740'],['gnosina',1,'セレナーデ・オックスブラッド','#a02c46'],['gnosina',2,'音ノ乃のの','#7861bb'],['gnosina',3,'松永依織','#646a47'],['gnosina',4,'涼海ネモ','#307ca4'],['gnosina',5,'千代浦蝶美','#ca4374']]},
+  {title:'そばかす', ver:'セレナーデ・オックスブラッド', file:'そばかす', subs:'そばかす.srt', fill:'assets/ref/gnosina/sobakasu.json',
+   theme:'sunrise', art:'gnosina', photoAspect:1.36, featureVocals:true, outroMontage:true, lead:1, series:'gnosinA -ODYSSEY-', tv:'るろうに剣心 -明治剣客浪漫譚-', kicker:'OP カバー',
+   cast:[['gnosina',0,'巫てんり','#a35740'],['gnosina',1,'セレナーデ・オックスブラッド','#a02c46'],['gnosina',2,'音ノ乃のの','#7861bb'],['gnosina',3,'松永依織','#646a47'],['gnosina',4,'涼海ネモ','#307ca4'],['gnosina',5,'千代浦蝶美','#ca4374']]},
+  {title:'ヒカリへ', ver:'巫てんり', file:'ヒカリへ', subs:'ヒカリへ.srt', fill:'assets/ref/gnosina/hikari.json',
+   theme:'summer', art:'gnosina', photoAspect:1.36, featureVocals:true, outroMontage:true, lead:0, series:'gnosinA -ODYSSEY-', tv:'ONE PIECE', kicker:'OP カバー',
+   cast:[['gnosina',0,'巫てんり','#a35740'],['gnosina',1,'セレナーデ・オックスブラッド','#a02c46'],['gnosina',2,'音ノ乃のの','#7861bb'],['gnosina',3,'松永依織','#646a47'],['gnosina',4,'涼海ネモ','#307ca4'],['gnosina',5,'千代浦蝶美','#ca4374']]},
+  {title:'青い栞', ver:'YuNi＆ChumuNote', file:'青い栞', subs:'青い栞.srt', fill:'assets/ref/gnosina1/aoi.json',
+   theme:'summer', art:'gnosina1', photoAspect:1.36, featureVocals:true, outroMontage:true, lead:2, centers:[2,6], series:'gnosinA', tv:'あの日見た花の名前を僕達はまだ知らない。', kicker:'OP カバー',
+   cast:[['gnosina1',0,'久遠たま','#8952af'],['gnosina1',1,'獅子神レオナ','#b35c27'],['gnosina1',2,'YuNi','#388c84'],['gnosina1',3,'KMNZ LITA','#b43644'],['gnosina1',4,'KMNZ LIZ','#9c4778'],['gnosina1',5,'朝ノ瑠璃','#6b4aaa'],['gnosina1',6,'ChumuNote','#417ab0']]},
+  {title:'嘘の火花', ver:'朝ノ瑠璃＆久遠たま', file:'嘘の火花', subs:'嘘の火花.srt', fill:'assets/ref/gnosina1/uso.json',
+   theme:'twilight', art:'gnosina1', photoAspect:1.36, featureVocals:true, outroMontage:true, lead:5, centers:[5,0], series:'gnosinA', tv:'クズの本懐', kicker:'OP カバー',
+   cast:[['gnosina1',0,'久遠たま','#8952af'],['gnosina1',1,'獅子神レオナ','#b35c27'],['gnosina1',2,'YuNi','#388c84'],['gnosina1',3,'KMNZ LITA','#b43644'],['gnosina1',4,'KMNZ LIZ','#9c4778'],['gnosina1',5,'朝ノ瑠璃','#6b4aaa'],['gnosina1',6,'ChumuNote','#417ab0']]},
+  {title:'平行線', ver:'松永依織', file:'平行線', subs:'平行線.srt', fill:'assets/ref/gnosinaBeyond/heikousen.json',
+   theme:'twilight', art:'gnosinaBeyond', photoAspect:1.36, featureVocals:true, outroMontage:true, lead:2, series:'gnosinA -Beyond-', tv:'クズの本懐', kicker:'ED カバー',
+   cast:[['gnosinaBeyond',0,'久遠たま','#8557b9'],['gnosinaBeyond',1,'詩趣ミンゴス','#5769b2'],['gnosinaBeyond',2,'松永依織','#597446'],['gnosinaBeyond',3,'千代浦蝶美','#b06542'],['gnosinaBeyond',4,'よしか⁂','#bc457e'],['gnosinaBeyond',5,'天羽しろっぷ','#2a79a1']]},
+  {title:'君色シグナル', ver:'久遠たま', file:'君色シグナル', subs:'君色シグナル.srt', fill:'assets/ref/gnosinaBeyond/kimiiro.json',
+   theme:'wind', art:'gnosinaBeyond', photoAspect:1.36, featureVocals:true, outroMontage:true, lead:0, series:'gnosinA -Beyond-', tv:'冴えない彼女の育てかた', kicker:'OP カバー',
+   cast:[['gnosinaBeyond',0,'久遠たま','#8557b9'],['gnosinaBeyond',1,'詩趣ミンゴス','#5769b2'],['gnosinaBeyond',2,'松永依織','#597446'],['gnosinaBeyond',3,'千代浦蝶美','#b06542'],['gnosinaBeyond',4,'よしか⁂','#bc457e'],['gnosinaBeyond',5,'天羽しろっぷ','#2a79a1']]},
+  {title:'光るなら', ver:'よしか⁂', file:'光るなら', subs:'光るなら.srt', fill:'assets/ref/gnosinaBeyond/hikaru.json',
+   theme:'sunrise', art:'gnosinaBeyond', photoAspect:1.36, featureVocals:true, outroMontage:true, lead:4, series:'gnosinA -Beyond-', tv:'四月は君の嘘', kicker:'OP1 カバー',
+   cast:[['gnosinaBeyond',0,'久遠たま','#8557b9'],['gnosinaBeyond',1,'詩趣ミンゴス','#5769b2'],['gnosinaBeyond',2,'松永依織','#597446'],['gnosinaBeyond',3,'千代浦蝶美','#b06542'],['gnosinaBeyond',4,'よしか⁂','#bc457e'],['gnosinaBeyond',5,'天羽しろっぷ','#2a79a1']]},
+  {title:'七色シンフォニー', ver:'天羽しろっぷ', file:'七色シンフォニー', subs:'七色シンフォニー.srt', fill:'assets/ref/gnosinaBeyond/nanairo.json',
+   theme:'summer', art:'gnosinaBeyond', photoAspect:1.36, featureVocals:true, outroMontage:true, lead:5, series:'gnosinA -Beyond-', tv:'四月は君の嘘', kicker:'OP2 カバー',
+   cast:[['gnosinaBeyond',0,'久遠たま','#8557b9'],['gnosinaBeyond',1,'詩趣ミンゴス','#5769b2'],['gnosinaBeyond',2,'松永依織','#597446'],['gnosinaBeyond',3,'千代浦蝶美','#b06542'],['gnosinaBeyond',4,'よしか⁂','#bc457e'],['gnosinaBeyond',5,'天羽しろっぷ','#2a79a1']]},
+  {title:'フィクション', ver:'天羽しろっぷ＆よしか⁂', file:'フィクション', subs:'フィクション.srt', fill:'assets/ref/gnosinaBeyond/fiction.json',
+   theme:'wind', art:'gnosinaBeyond', photoAspect:1.36, featureVocals:true, outroMontage:true, lead:5, centers:[5,4], series:'gnosinA -Beyond-', tv:'ヲタクに恋は難しい', kicker:'OP カバー',
+   cast:[['gnosinaBeyond',0,'久遠たま','#8557b9'],['gnosinaBeyond',1,'詩趣ミンゴス','#5769b2'],['gnosinaBeyond',2,'松永依織','#597446'],['gnosinaBeyond',3,'千代浦蝶美','#b06542'],['gnosinaBeyond',4,'よしか⁂','#bc457e'],['gnosinaBeyond',5,'天羽しろっぷ','#2a79a1']]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -557,7 +586,7 @@ const CHARACTER_GROUPS = song.cast[0][0] === 'anaru'
   ? [{sheet:'aiura', title:'あいうら · 奏香・彩生・歩子', src:'assets/ref/aiura-group.png', colors:['#7fbfba','#ffe3b2'], count:3, solo:true}]
   : song.cast[0][0] === 'growup'
   ? [{sheet:'growup', title:'ひまわりサーカス · 十人', src:'assets/ref/growup/group.png', colors:['#e8a72f','#ffd968'], count:10, solo:true}]
-  : ['major','since','ace','unmei','gnosina'].includes(song.cast[0][0])
+  : ['major','since','ace','unmei','gnosina','gnosina1','gnosinaBeyond'].includes(song.cast[0][0])
   ? [{sheet:song.cast[0][0], title:song.series, src:ART.src, colors:[T.accent,T.cool], count:MEMBERS.length, indices:MEMBERS.map(m=>m.idx), solo:true, lineup:true}]
   : song.cast[0][0] === 'vwest'
   ? [{sheet:'vwest',title:'V西2025 · 選手16人＋監督',src:'assets/ref/vwest/group.png',colors:['#ffcc43','#55cee4'],count:17,solo:true}]

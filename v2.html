@@ -562,7 +562,16 @@ const DEFAULT_SONGS = [
   {id:'Zn8ot7SSsjs',title:'人生は素晴らしい [WEST.]',audio:'人生は素晴らしい.mp3',subs:'人生は素晴らしい.srt',cover:'assets/ref/ace/cover.webp',lead:1,cast:'ace'},
   {id:'NhLbMsll6Aw',title:'U・N・M・E・Iライブ [春日未来・最上静香・箱崎星梨花]',audio:'U・N・M・E・Iライブ.mp3',subs:'U・N・M・E・Iライブ.srt',cover:'assets/ref/unmei/cover.webp',lead:0,cast:'unmei'},
   {id:'hvoHPKydQU8',title:'葛飾ラプソディー [音ノ乃のの＆セレナーデ・オックスブラッド]',audio:'葛飾ラプソディー.mp3',subs:'葛飾ラプソディー.srt',fill:'assets/ref/gnosina/katsushika.json',cover:'assets/ref/gnosina/cover.webp',lead:2,cast:'gnosina'},
-  {id:'1VuE0I70lkY',title:'おはよう。 [千代浦蝶美]',audio:'おはよう。.mp3',subs:'おはよう。.srt',fill:'assets/ref/gnosina/ohayo.json',cover:'assets/ref/gnosina/cover.webp',lead:5,cast:'gnosina'}
+  {id:'1VuE0I70lkY',title:'おはよう。 [千代浦蝶美]',audio:'おはよう。.mp3',subs:'おはよう。.srt',fill:'assets/ref/gnosina/ohayo.json',cover:'assets/ref/gnosina/cover.webp',lead:5,cast:'gnosina'},
+  {id:'Tcg3GcOJU9s',title:'そばかす [セレナーデ・オックスブラッド]',audio:'そばかす.mp3',subs:'そばかす.srt',fill:'assets/ref/gnosina/sobakasu.json',cover:'assets/ref/gnosina/cover.webp',lead:1,cast:'gnosina'},
+  {id:'F6_k0DKqA-8',title:'ヒカリへ [巫てんり]',audio:'ヒカリへ.mp3',subs:'ヒカリへ.srt',fill:'assets/ref/gnosina/hikari.json',cover:'assets/ref/gnosina/cover.webp',lead:0,cast:'gnosina'},
+  {id:'VzTIX64I28g',title:'青い栞 [YuNi＆ChumuNote]',audio:'青い栞.mp3',subs:'青い栞.srt',fill:'assets/ref/gnosina1/aoi.json',cover:'assets/ref/gnosina1/cover.webp',lead:2,cast:'gnosina1'},
+  {id:'Jvvs0ADMWUE',title:'嘘の火花 [朝ノ瑠璃＆久遠たま]',audio:'嘘の火花.mp3',subs:'嘘の火花.srt',fill:'assets/ref/gnosina1/uso.json',cover:'assets/ref/gnosina1/cover.webp',lead:5,cast:'gnosina1'},
+  {id:'_tn_u99ipSk',title:'平行線 [松永依織]',audio:'平行線.mp3',subs:'平行線.srt',fill:'assets/ref/gnosinaBeyond/heikousen.json',cover:'assets/ref/gnosinaBeyond/cover.webp',lead:2,cast:'gnosinaBeyond'},
+  {id:'x7VPmyS7BMg',title:'君色シグナル [久遠たま]',audio:'君色シグナル.mp3',subs:'君色シグナル.srt',fill:'assets/ref/gnosinaBeyond/kimiiro.json',cover:'assets/ref/gnosinaBeyond/cover.webp',lead:0,cast:'gnosinaBeyond'},
+  {id:'7ygm9l74N2o',title:'光るなら [よしか⁂]',audio:'光るなら.mp3',subs:'光るなら.srt',fill:'assets/ref/gnosinaBeyond/hikaru.json',cover:'assets/ref/gnosinaBeyond/cover.webp',lead:4,cast:'gnosinaBeyond'},
+  {id:'rpCKPDy9o0o',title:'七色シンフォニー [天羽しろっぷ]',audio:'七色シンフォニー.mp3',subs:'七色シンフォニー.srt',fill:'assets/ref/gnosinaBeyond/nanairo.json',cover:'assets/ref/gnosinaBeyond/cover.webp',lead:5,cast:'gnosinaBeyond'},
+  {id:'ND9p29QxRyQ',title:'フィクション [天羽しろっぷ＆よしか⁂]',audio:'フィクション.mp3',subs:'フィクション.srt',fill:'assets/ref/gnosinaBeyond/fiction.json',cover:'assets/ref/gnosinaBeyond/cover.webp',lead:5,cast:'gnosinaBeyond'}
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -726,6 +735,8 @@ $('#srcSeg').addEventListener('click', e => {
 });
 const LEAD_NAMES = {
   gnosina:['巫てんり','セレナーデ・オックスブラッド','音ノ乃のの','松永依織','涼海ネモ','千代浦蝶美'],
+  gnosina1:['久遠たま','獅子神レオナ','YuNi','KMNZ LITA','KMNZ LIZ','朝ノ瑠璃','ChumuNote'],
+  gnosinaBeyond:['久遠たま','詩趣ミンゴス','松永依織','千代浦蝶美','よしか⁂','天羽しろっぷ'],
   unmei:['春日未来','最上静香','箱崎星梨花'],
   ace:['成歩堂龍一','綾里真宵','糸鋸圭介','矢張政志','綾里春美'],
   major:['茂野吾郎', 'ジェフ・キーン', '清水薫', '陣内アリス', 'サンダース', '佐藤寿也'],

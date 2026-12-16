@@ -2708,5 +2708,204 @@
    "intact": true,
    "portrait": 165
   }
+ ],
+ "gnosina1": [
+  {
+   "file": "gnosina1-0.png",
+   "sheet": "live/gnosina1-0.png",
+   "name": "久遠たま",
+   "intact": true,
+   "w": 493,
+   "h": 1022,
+   "headX": 269,
+   "headY": 115,
+   "source": [
+    22,
+    -3
+   ],
+   "portrait": 166
+  },
+  {
+   "file": "gnosina1-1.png",
+   "sheet": "live/gnosina1-0.png",
+   "name": "獅子神レオナ",
+   "intact": true,
+   "w": 474,
+   "h": 1012,
+   "headX": 289,
+   "headY": 113,
+   "source": [
+    535,
+    1
+   ],
+   "portrait": 167
+  },
+  {
+   "file": "gnosina1-2.png",
+   "sheet": "live/gnosina1-0.png",
+   "name": "YuNi",
+   "intact": true,
+   "w": 476,
+   "h": 1027,
+   "headX": 240,
+   "headY": 116,
+   "source": [
+    1030,
+    -5
+   ],
+   "portrait": 168
+  },
+  {
+   "file": "gnosina1-3.png",
+   "sheet": "live/gnosina1-3.png",
+   "name": "KMNZ LITA",
+   "intact": true,
+   "w": 486,
+   "h": 1177,
+   "headX": 257,
+   "headY": 132,
+   "source": [
+    140,
+    6
+   ],
+   "portrait": 169
+  },
+  {
+   "file": "gnosina1-4.png",
+   "sheet": "live/gnosina1-3.png",
+   "name": "KMNZ LIZ",
+   "intact": true,
+   "w": 477,
+   "h": 1170,
+   "headX": 240,
+   "headY": 132,
+   "source": [
+    725,
+    16
+   ],
+   "portrait": 170
+  },
+  {
+   "file": "gnosina1-5.png",
+   "sheet": "live/gnosina1-5.png",
+   "name": "朝ノ瑠璃",
+   "intact": true,
+   "w": 537,
+   "h": 1204,
+   "headX": 198,
+   "headY": 135,
+   "source": [
+    146,
+    -11
+   ],
+   "portrait": 171
+  },
+  {
+   "file": "gnosina1-6.png",
+   "sheet": "live/gnosina1-5.png",
+   "name": "ChumuNote",
+   "intact": true,
+   "w": 411,
+   "h": 1205,
+   "headX": 171,
+   "headY": 135,
+   "source": [
+    743,
+    -11
+   ],
+   "portrait": 172
+  }
+ ],
+ "gnosinaBeyond": [
+  {
+   "file": "gnosinaBeyond-0.png",
+   "sheet": "live/gnosinaBeyond-0.png",
+   "name": "久遠たま",
+   "intact": true,
+   "w": 444,
+   "h": 1006,
+   "headX": 246,
+   "headY": 113,
+   "source": [
+    49,
+    -2
+   ],
+   "portrait": 173
+  },
+  {
+   "file": "gnosinaBeyond-1.png",
+   "sheet": "live/gnosinaBeyond-0.png",
+   "name": "詩趣ミンゴス",
+   "intact": true,
+   "w": 494,
+   "h": 990,
+   "headX": 237,
+   "headY": 111,
+   "source": [
+    521,
+    21
+   ],
+   "portrait": 174
+  },
+  {
+   "file": "gnosinaBeyond-2.png",
+   "sheet": "live/gnosinaBeyond-0.png",
+   "name": "松永依織",
+   "intact": true,
+   "w": 360,
+   "h": 990,
+   "headX": 169,
+   "headY": 111,
+   "source": [
+    1083,
+    16
+   ],
+   "portrait": 175
+  },
+  {
+   "file": "gnosinaBeyond-3.png",
+   "sheet": "live/gnosinaBeyond-3.png",
+   "name": "千代浦蝶美",
+   "intact": true,
+   "w": 360,
+   "h": 1023,
+   "headX": 177,
+   "headY": 115,
+   "source": [
+    110,
+    0
+   ],
+   "portrait": 176
+  },
+  {
+   "file": "gnosinaBeyond-4.png",
+   "sheet": "live/gnosinaBeyond-3.png",
+   "name": "よしか⁂",
+   "intact": true,
+   "w": 416,
+   "h": 1026,
+   "headX": 236,
+   "headY": 116,
+   "source": [
+    559,
+    -4
+   ],
+   "portrait": 177
+  },
+  {
+   "file": "gnosinaBeyond-5.png",
+   "sheet": "live/gnosinaBeyond-3.png",
+   "name": "天羽しろっぷ",
+   "intact": true,
+   "w": 394,
+   "h": 1026,
+   "headX": 202,
+   "headY": 116,
+   "source": [
+    1072,
+    -4
+   ],
+   "portrait": 178
+  }
  ]
 }

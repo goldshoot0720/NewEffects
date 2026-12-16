@@ -39,7 +39,7 @@
 
 ## 歌曲清單
 
-**總歌曲數：79 個可播放版本，涵蓋 52 個不同曲名。** 各版本按播放器的分類與曲目順序編為 01–79，點選歌名即可播放。
+**總歌曲數：88 個可播放版本，涵蓋 61 個不同曲名。** 各版本按播放器的分類與曲目順序編為 01–88，點選歌名即可播放。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -122,6 +122,15 @@
 | 77 | [鋒兄的傳奇人生(粵文歌詞)](https://neweffects.vercel.app/pv.html?track=77) | Suno v6-mini |
 | 78 | [葛飾ラプソディー](https://neweffects.vercel.app/pv.html?track=78) | 音ノ乃のの＆セレナーデ・オックスブラッド |
 | 79 | [おはよう。](https://neweffects.vercel.app/pv.html?track=79) | 千代浦蝶美 |
+| 80 | [そばかす](https://neweffects.vercel.app/pv.html?track=80) | セレナーデ・オックスブラッド |
+| 81 | [ヒカリへ](https://neweffects.vercel.app/pv.html?track=81) | 巫てんり |
+| 82 | [青い栞](https://neweffects.vercel.app/pv.html?track=82) | YuNi＆ChumuNote |
+| 83 | [嘘の火花](https://neweffects.vercel.app/pv.html?track=83) | 朝ノ瑠璃＆久遠たま |
+| 84 | [平行線](https://neweffects.vercel.app/pv.html?track=84) | 松永依織 |
+| 85 | [君色シグナル](https://neweffects.vercel.app/pv.html?track=85) | 久遠たま |
+| 86 | [光るなら](https://neweffects.vercel.app/pv.html?track=86) | よしか⁂ |
+| 87 | [七色シンフォニー](https://neweffects.vercel.app/pv.html?track=87) | 天羽しろっぷ |
+| 88 | [フィクション](https://neweffects.vercel.app/pv.html?track=88) | 天羽しろっぷ＆よしか⁂ |
 
 ## 啟動
 
@@ -270,6 +279,8 @@ macOS 也可雙擊 `啟動播放器.command`，會在終端機啟動伺服器並
 ### gnosinA -ODYSSEY-
 
 《gnosinA -ODYSSEY-》收錄的[葛飾ラプソディー](https://neweffects.vercel.app/pv.html?track=78)由音ノ乃のの與セレナーデ・オックスブラッド合唱，[おはよう。](https://neweffects.vercel.app/pv.html?track=79)由千代浦蝶美獨唱。兩首皆附日文歌詞、繁中翻譯與依封面重繪的[六人立繪](https://neweffects.vercel.app/pv.html?mode=characters&cast=gnosina)。[專輯發行資料](https://prtimes.jp/main/html/rd/p/000000021.000091327.html)
+
+曲號 80–88 新增九首翻唱。80–81 沿用《gnosinA -ODYSSEY-》六人立繪，82–83 使用[《gnosinA》](https://yuzuriharecords.jp/2023/12/14/discography-03/)七人立繪，84–88 使用[《gnosinA -Beyond-》](https://yuzuriharecords.jp/2024/12/10/%E3%80%8Cgnosina-beyond-%E3%80%8D-various-artists/)六人立繪。歌詞 PV、人物 PV 與第二版播放器共用原始音檔、日文歌詞、繁中翻譯及逐字時間軸。〈ヒカリへ〉的日文由音檔聽寫，其餘依提供的歌詞與實際演唱分段。逐字時間以人聲對齊，多字音節與延音採內插估算。
 
 ### アイドルマスター ミリオンライブ！
 

@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 52 個不同曲名、79 個可播放版本。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 61 個不同曲名、88 個可播放版本。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -83,3 +83,12 @@
 | 77 | [鋒兄的傳奇人生(粵文歌詞)](https://neweffects.vercel.app/pv.html?track=77) | Suno v6-mini |
 | 78 | [葛飾ラプソディー](https://neweffects.vercel.app/pv.html?track=78) | 音ノ乃のの＆セレナーデ・オックスブラッド |
 | 79 | [おはよう。](https://neweffects.vercel.app/pv.html?track=79) | 千代浦蝶美 |
+| 80 | [そばかす](https://neweffects.vercel.app/pv.html?track=80) | セレナーデ・オックスブラッド |
+| 81 | [ヒカリへ](https://neweffects.vercel.app/pv.html?track=81) | 巫てんり |
+| 82 | [青い栞](https://neweffects.vercel.app/pv.html?track=82) | YuNi＆ChumuNote |
+| 83 | [嘘の火花](https://neweffects.vercel.app/pv.html?track=83) | 朝ノ瑠璃＆久遠たま |
+| 84 | [平行線](https://neweffects.vercel.app/pv.html?track=84) | 松永依織 |
+| 85 | [君色シグナル](https://neweffects.vercel.app/pv.html?track=85) | 久遠たま |
+| 86 | [光るなら](https://neweffects.vercel.app/pv.html?track=86) | よしか⁂ |
+| 87 | [七色シンフォニー](https://neweffects.vercel.app/pv.html?track=87) | 天羽しろっぷ |
+| 88 | [フィクション](https://neweffects.vercel.app/pv.html?track=88) | 天羽しろっぷ＆よしか⁂ |

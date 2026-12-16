@@ -17,12 +17,12 @@
   const scriptOf=base=>{
     const name=bareName(base);
     if(/[\u3040-\u30ff]/.test(name)) return scripts.ja;
-    if(JA_ONLY.test(name)) return scripts.ja;
+    if(name==='平行線'||JA_ONLY.test(name)) return scripts.ja;
     if(/[\u3400-\u9fff]/.test(name)) return scripts.zh;
     return scripts.en;
   };
   // 專輯新曲排在既有曲目後面，保留劇場與已分享的 01–77 曲號。
-  const appended=new Set(['葛飾ラプソディー','おはよう。']);
+  const appended=new Set(['葛飾ラプソディー','おはよう。','そばかす','ヒカリへ','青い栞','嘘の火花','平行線','君色シグナル','光るなら','七色シンフォニー','フィクション']);
   function group(items,reference=items){
     const byId=new Map(reference.filter(s=>s.id!=null).map(s=>[s.id,s]));
     const meta=new Map();   // 歌名（去掉語言標註）→ {語言, 首次出現順序}
@@ -41,6 +41,13 @@
   const animeTitles={
     'こちら葛飾区亀有公園前派出所':['葛飾ラプソディー'],
     'HUNTER×HUNTER':['おはよう。'],
+    'るろうに剣心 -明治剣客浪漫譚-':['そばかす'],
+    'ONE PIECE':['ヒカリへ'],
+    'あの日見た花の名前を僕達はまだ知らない。':['青い栞'],
+    'クズの本懐':['嘘の火花','平行線'],
+    '冴えない彼女の育てかた':['君色シグナル'],
+    '四月は君の嘘':['光るなら','七色シンフォニー'],
+    'ヲタクに恋は難しい':['フィクション'],
     '逆転裁判':['逆転Winner','人生は素晴らしい'],
     'Extreme Hearts':['大好きだよって叫ぶんだ','SUNRISE','HELLO HERO','明日へのBreakShoot'],
     '生徒会にも穴はある！':['風の中は走るっきゃないっ！','ぴ'],
