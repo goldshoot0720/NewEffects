@@ -87,6 +87,7 @@ const ARTS = {
   track160: {src:'assets/ref/cast/taso-0.png', crop:[0,0,348,949], faces:[[186,97]]},
   track161: {src:'assets/ref/cast/taso-1.png', crop:[0,0,467,1010], faces:[[151,83]]},
   track162: {src:'assets/ref/cast/taso-0.png', crop:[0,0,348,949], faces:[[186,97]]},
+  track163: {src:'assets/ref/cast/konin-0.png', crop:[0,0,437,1007], faces:[[195,116]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -701,7 +702,10 @@ const SONGS = [
    cast:[['taso',0,'塚原音子','#4c60ae'],['taso',1,'阿鳥遥斗','#dd5375'],['taso',2,'大外聖生','#307183'],['taso',3,'支配人','#b8822c'],['taso',4,'ルリ','#4c60ae'],['taso',5,'瑪瑙','#dd5375'],['taso',6,'切子','#307183']]},
   {title:'誰ソ彼パピヨン回廊', ver:'ALI PROJECT', file:'papillon', subs:'papillon.srt', fill:'assets/ref/taso/papillon.json',
    theme:'twilight', art:'track162', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'誰ソ彼ホテル', series:'誰ソ彼ホテル', kicker:'主題歌',
-   cast:[['taso',0,'塚原音子','#4c60ae'],['taso',1,'阿鳥遥斗','#dd5375'],['taso',2,'大外聖生','#307183'],['taso',3,'支配人','#b8822c'],['taso',4,'ルリ','#4c60ae'],['taso',5,'瑪瑙','#dd5375'],['taso',6,'切子','#307183']]}
+   cast:[['taso',0,'塚原音子','#4c60ae'],['taso',1,'阿鳥遥斗','#dd5375'],['taso',2,'大外聖生','#307183'],['taso',3,'支配人','#b8822c'],['taso',4,'ルリ','#4c60ae'],['taso',5,'瑪瑙','#dd5375'],['taso',6,'切子','#307183']]},
+  {title:'未完成婚姻論', ver:'Dannie May', file:'mikansei-koninron', subs:'mikansei-koninron.srt', fill:'assets/ref/konin/mikansei-koninron.json',
+   theme:'voice', art:'track163', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:'MERAKI', kicker:'未完成婚姻論', compactIntro:true,
+   cast:[['konin',0,'司賀りこ','#b57915'],['konin',1,'轟はじめ','#7d6db1'],['konin',2,'渚トラウト','#24748b'],['konin',3,'ロボ子さん','#c74369'],['konin',4,'水宮枢','#297dba'],['konin',5,'白髪・サングラス','#92364c'],['konin',6,'赤髪・お団子','#c32d50']]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -895,7 +899,7 @@ const CHARACTER_GROUPS = song.cast[0][0] === 'anaru'
   ? [{sheet:'growup', title:'ひまわりサーカス · 十人', src:'assets/ref/growup/group.png', colors:['#e8a72f','#ffd968'], count:10, solo:true}]
   : ['mil','riot','seika','mumu','nube','kami','trillion','liar','hotel'].includes(song.cast[0][0])
   ? splitLineup()
-  : ['major','since','ace','unmei','gnosina','gnosina1','gnosinaBeyond','shiunji','lemon','turkey','kirare','ortensia','lights','tenro','isesuma','puraore','kaidan','bit','pencils','taso'].includes(song.cast[0][0])
+  : ['major','since','ace','unmei','gnosina','gnosina1','gnosinaBeyond','shiunji','lemon','turkey','kirare','ortensia','lights','tenro','isesuma','puraore','kaidan','bit','pencils','taso','konin'].includes(song.cast[0][0])
   ? [{sheet:song.cast[0][0], title:song.series, src:ART.src, colors:[T.accent,T.cool], count:MEMBERS.length, indices:MEMBERS.map(m=>m.idx), solo:true, lineup:true}]
   : song.cast[0][0] === 'hatsuboshi'
   ? [{sheet:'hatsuboshi',title:song.kicker,src:ART.src,colors:[T.accent,T.cool],count:MEMBERS.length,solo:true}]

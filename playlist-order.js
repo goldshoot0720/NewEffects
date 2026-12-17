@@ -30,7 +30,8 @@
     '恥ずかしいか青春は','キミに100パーセント','Zzz','ミカヅキ','ロックンロールは鳴り止まないっ',
     'チェリー','だから僕は音楽を辞めた','POP STAR','奏','アイマイモコ','明日の私に幸あれ','宇宙的MYSTERY','なんとなく','ふしぎなきみ','MOVE MOVE','さよなら人類','すばらしい日々',
     'ファイオー・ファイト！','グロウアップ','Sexy Sexy','バリバリ最強No.1','ミエナイチカラ ～INVISIBLE ONE～','SPIRIT','P0WER-悪霊退散-','ひまわり','65535','リンク～past and future～',
-    'コイノシルシ','たった一度の奇跡','ハッピークレセント','初めて恋をした記憶','すいみん不足','キズナノユクエ','アイノヨカン','かのん100%','夏色サプライズ','Oh! My☆God!!','ALL 4 YOU','LOVE KANON','Dangerholic','Beat the odds','over the top','アンビリーバブル','EGOIST','あぶく','Merry Go Round','黄昏ラビリンス','たそかれ','Twilight','誰ソ彼パピヨン回廊']);
+    'コイノシルシ','たった一度の奇跡','ハッピークレセント','初めて恋をした記憶','すいみん不足','キズナノユクエ','アイノヨカン','かのん100%','夏色サプライズ','Oh! My☆God!!','ALL 4 YOU','LOVE KANON','Dangerholic','Beat the odds','over the top','アンビリーバブル','EGOIST','あぶく','Merry Go Round','黄昏ラビリンス','たそかれ','Twilight','誰ソ彼パピヨン回廊',
+    '未完成婚姻論']);
   function group(items,reference=items){
     const byId=new Map(reference.filter(s=>s.id!=null).map(s=>[s.id,s]));
     const meta=new Map();   // 歌名（去掉語言標註）→ {語言, 首次出現順序}
@@ -92,6 +93,7 @@
   const animeByTitle=new Map(Object.entries(animeTitles).flatMap(([name,titles])=>titles.map(t=>[t,name])));
   const workKey=title=>title.normalize('NFKC').replace(/\s*&\s*/g,'&');
   const worksByTitle=new Map([
+    [workKey('未完成婚姻論'),{kind:'artist',label:'Dannie May'}],
     ...['恥ずかしいか青春は','キミに100パーセント','Zzz','ミカヅキ'].map(title=>[workKey(title),{kind:'artist',label:'ミリプロ'}]),
     ...['ロックンロールは鳴り止まないっ','チェリー','だから僕は音楽を辞めた','POP STAR','奏','アイマイモコ','明日の私に幸あれ'].map(title=>[workKey(title),{kind:'artist',label:'RIOT MUSIC'}]),
     ...['メタモルフォーゼ','自己肯定感爆上げ↑↑しゅきしゅきソング','Agitato','世界一可愛い私','Love & Joy'].map(title=>[workKey(title),{kind:'game',label:'学園アイドルマスター'}]),

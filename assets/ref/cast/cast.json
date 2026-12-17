@@ -6875,5 +6875,119 @@
    ],
    "portrait": 429
   }
+ ],
+ "konin": [
+  {
+   "name": "司賀りこ",
+   "sheet": "live/konin-a.png",
+   "file": "konin-0.png",
+   "intact": true,
+   "still": true,
+   "w": 437,
+   "h": 1007,
+   "headX": 195,
+   "headY": 116,
+   "source": [
+    86,
+    17
+   ],
+   "portrait": 430
+  },
+  {
+   "name": "轟はじめ",
+   "sheet": "live/konin-a.png",
+   "file": "konin-1.png",
+   "intact": true,
+   "still": true,
+   "w": 364,
+   "h": 1003,
+   "headX": 186,
+   "headY": 100,
+   "source": [
+    576,
+    20
+   ],
+   "portrait": 431
+  },
+  {
+   "name": "渚トラウト",
+   "sheet": "live/konin-a.png",
+   "file": "konin-2.png",
+   "intact": true,
+   "still": true,
+   "w": 397,
+   "h": 1023,
+   "headX": 189,
+   "headY": 96,
+   "source": [
+    1064,
+    -1
+   ],
+   "portrait": 432
+  },
+  {
+   "name": "ロボ子さん",
+   "sheet": "live/Robocosan_pr-img_05.webp",
+   "file": "konin-3.png",
+   "intact": true,
+   "still": true,
+   "w": 814,
+   "h": 1755,
+   "headX": 285,
+   "headY": 175,
+   "source": [
+    669,
+    160
+   ],
+   "portrait": 433
+  },
+  {
+   "name": "水宮枢",
+   "sheet": "live/Mizumiya-Su_pr-img_01_a.webp",
+   "file": "konin-4.png",
+   "intact": true,
+   "still": true,
+   "w": 1068,
+   "h": 1800,
+   "headX": 602,
+   "headY": 289,
+   "source": [
+    439,
+    90
+   ],
+   "portrait": 434
+  },
+  {
+   "name": "白髪・サングラス",
+   "sheet": "live/konin-c.png",
+   "file": "konin-5.png",
+   "intact": true,
+   "still": true,
+   "w": 551,
+   "h": 1263,
+   "headX": 295,
+   "headY": 156,
+   "source": [
+    32,
+    -5
+   ],
+   "portrait": 435
+  },
+  {
+   "name": "赤髪・お団子",
+   "sheet": "live/konin-c.png",
+   "file": "konin-6.png",
+   "intact": true,
+   "still": true,
+   "w": 377,
+   "h": 1264,
+   "headX": 169,
+   "headY": 132,
+   "source": [
+    770,
+    -5
+   ],
+   "portrait": 436
+  }
  ]
 }

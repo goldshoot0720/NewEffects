@@ -24,6 +24,13 @@ assert.equal(SongOrder.formatDuration(durations[0]),'4:57');
 assert.equal(SongOrder.formatDuration(durations[112]),'4:28');
 assert.equal(SongOrder.formatDuration(durations.slice(0,129).reduce((a,b)=>a+b,0)),'8:01:06');
 assert.equal(SongOrder.formatDuration(durations.slice(0,162).reduce((a,b)=>a+b,0)),'10:08:12');
+assert.equal(playback[162].title,'未完成婚姻論');
+assert.equal(playback[162].ver,'Dannie May');
+assert.equal(groups.find(g=>g.items.includes(playback[162])).label,'Dannie May');
+assert.equal(playback[162].cast.length,7);
+assert.equal(playback[162].tv,undefined);
+assert.equal(SongOrder.formatDuration(durations[162]),'3:10');
+assert.equal(SongOrder.formatDuration(durations.slice(0,163).reduce((a,b)=>a+b,0)),'10:11:22');
 assert.deepEqual(Array.from(v2Playback,SongOrder.durationOf),durations);
 assert.equal(SongOrder.durationOf({id:'custom'}),undefined);
 assert.equal(SongOrder.formatDuration(undefined),'—');
@@ -116,7 +123,7 @@ const showCover=vm.runInNewContext(v2.slice(v2.indexOf('function showCover('),v2
   cfgOf:id=>DEFAULT_SONGS.find(s=>s.id===id)||{},
   $:()=>({style:{setProperty(){}},classList:{toggle:(name,on)=>on?coverClasses.add(name):coverClasses.delete(name)}})
 });
-for(const song of v2Playback.slice(112,162)){
+for(const song of v2Playback.slice(112,163)){
   showCover(song.id);
   assert.ok(coverClasses.has('portrait'),song.title);
   const members=gallery[song.cast==='kaidanED' ? 'kaidan' : song.cast];

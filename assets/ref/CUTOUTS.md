@@ -2,7 +2,7 @@
 
 ## 音樂演出切圖
 
-圖庫共 50 組、430 張透明 PNG。前 205 張由內建 imagegen 參考專案角色重新繪製。前一批的 20 張與第二批的 140 張共用 53 張透明原圖。《gnosinA -ODYSSEY-》的六人各用一張透明原圖，依專輯封面由左至右、由上至下排列。《gnosinA》與《gnosinA -Beyond-》的 13 張立繪來自另外 5 張透明原圖。《紫雲寺家の子供たち》的卡片與飲料兩組造型、《Turkey!》的保齡球部及 KiRaRe 通學服合計 21 張立繪，來自 8 張透明原圖。〈Yes, We Are!!!〉的オルタンシア兩人與ステラマリス三人各用一張合圖，共五張獨立立繪。《自動販売機に生まれ変わった俺は迷宮を彷徨う》的 15 張立繪取自使用者提供的透明原圖，人物 PV 每組五位輪播，三張歌曲封面依ハッコン和ラッミス的原圖分別繪製。舊 mirai 合圖不列入圖庫。
+圖庫共 51 組、437 張透明 PNG。前 205 張由內建 imagegen 參考專案角色重新繪製。前一批的 20 張與第二批的 140 張共用 53 張透明原圖。《gnosinA -ODYSSEY-》的六人各用一張透明原圖，依專輯封面由左至右、由上至下排列。《gnosinA》與《gnosinA -Beyond-》的 13 張立繪來自另外 5 張透明原圖。《紫雲寺家の子供たち》的卡片與飲料兩組造型、《Turkey!》的保齡球部及 KiRaRe 通學服合計 21 張立繪，來自 8 張透明原圖。〈Yes, We Are!!!〉的オルタンシア兩人與ステラマリス三人各用一張合圖，共五張獨立立繪。《自動販売機に生まれ変わった俺は迷宮を彷徨う》的 15 張立繪取自使用者提供的透明原圖，人物 PV 每組五位輪播，三張歌曲封面依ハッコン和ラッミス的原圖分別繪製。舊 mirai 合圖不列入圖庫。
 
 《学園アイドルマスター》的 15 張半身立繪來自[官方角色頁](https://gakuen.idolmaster-official.jp/idol/)。曲目 101–105 的歌詞版顯示演唱者，人物版另列 15 位角色。兩版皆保留原圖的姿勢和比例。
 
@@ -21,6 +21,8 @@
 - 140–151 依專輯封面和[神のみぞ知るセカイ第二季](https://www.tv-tokyo.co.jp/anime/kaminomi2/chara/)與[女神篇](https://www.tv-tokyo.co.jp/anime/kaminomi3/chara/)的角色造型重繪十六位角色和 2B PENCILS 五人組。
 - 152–158 採用[トリリオンゲーム](https://trilliongame-anime.com/character/)十六位角色的重繪立繪、[LIAR GAME](https://www.liargame-anime.com/character/)三十四位與[ホテル・インヒューマンズ](https://hotel-inhumans.com/character.html)二十三位角色。
 - 159–162 的《誰ソ彼ホテル》七位角色依提供的塚原音子截圖與[遊戲角色頁](https://se-ec.co.jp/appgames/tasokarehotel-re/character/neko-tsukahara/)重繪。
+
+曲目 163〈未完成婚姻論〉使用 Dannie May 原唱音檔。七位人物中，五位依提供的截圖重繪，[ロボ子さん](https://hololive.hololivepro.com/talents/roboco-san/)與[水宮枢](https://hololive.hololivepro.com/talents/mizumiya-su/)使用 hololive 官方全身立繪。司賀りこ為封面人物。最後兩位暫按造型標示。
 
 播放清單的頭像來自同一批 PNG。歌詞 PV 依各曲的 cast 選角，人物 PV 另有屋頂、演出服和黃昏舞台三組造型。各組的「播放人物 PV」可直接進入對應分鏡。黃昏舞台使用九張獨立立繪。舞台、演出服、屋頂及學生會組依個別圖寬排列。
 
