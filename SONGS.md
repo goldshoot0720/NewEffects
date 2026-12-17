@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 168 個不同曲名、195 個可播放版本，總時長 12:12:30。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 169 個不同曲名、196 個可播放版本，總時長 12:15:41。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -199,3 +199,4 @@
 | 193 | [キセキ](https://neweffects.vercel.app/pv.html?track=193) | UMM.com × しるぐりしゃけんがん |
 | 194 | [ライラック](https://neweffects.vercel.app/pv.html?track=194) | UMM.com |
 | 195 | [ぎゅむ！](https://neweffects.vercel.app/pv.html?track=195) | ぷにる（篠原侑） |
+| 196 | [唱](https://neweffects.vercel.app/pv.html?track=196) | ぷにる（篠原侑） |
