@@ -8199,5 +8199,187 @@
    ],
    "portrait": 526
   }
+ ],
+ "bishonen": [
+  {
+   "name": "瞳島眉美",
+   "sheet": "live/bishonen-62.png",
+   "file": "bishonen-0.png",
+   "intact": true,
+   "w": 231,
+   "h": 811,
+   "headX": 104,
+   "headY": 97,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 527
+  },
+  {
+   "name": "双頭院学",
+   "sheet": "live/bishonen-63.png",
+   "file": "bishonen-1.png",
+   "intact": true,
+   "w": 284,
+   "h": 763,
+   "headX": 149,
+   "headY": 84,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 528
+  },
+  {
+   "name": "咲口長広",
+   "sheet": "live/bishonen-64.png",
+   "file": "bishonen-2.png",
+   "intact": true,
+   "w": 423,
+   "h": 917,
+   "headX": 229,
+   "headY": 87,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 529
+  },
+  {
+   "name": "袋井満",
+   "sheet": "live/bishonen-65.png",
+   "file": "bishonen-3.png",
+   "intact": true,
+   "w": 329,
+   "h": 910,
+   "headX": 139,
+   "headY": 86,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 530
+  },
+  {
+   "name": "足利飆太",
+   "sheet": "live/bishonen-66.png",
+   "file": "bishonen-4.png",
+   "intact": true,
+   "w": 350,
+   "h": 808,
+   "headX": 231,
+   "headY": 96,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 531
+  },
+  {
+   "name": "指輪創作",
+   "sheet": "live/bishonen-67.png",
+   "file": "bishonen-5.png",
+   "intact": true,
+   "w": 260,
+   "h": 838,
+   "headX": 122,
+   "headY": 80,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 532
+  },
+  {
+   "name": "麗",
+   "sheet": "live/bishonen-68.png",
+   "file": "bishonen-6.png",
+   "intact": true,
+   "w": 357,
+   "h": 918,
+   "headX": 144,
+   "headY": 130,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 533
+  },
+  {
+   "name": "札槻嘘",
+   "sheet": "live/bishonen-69.png",
+   "file": "bishonen-7.png",
+   "intact": true,
+   "w": 246,
+   "h": 870,
+   "headX": 123,
+   "headY": 91,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 534
+  },
+  {
+   "name": "永久井こわ子",
+   "sheet": "live/bishonen-70.png",
+   "file": "bishonen-8.png",
+   "intact": true,
+   "w": 313,
+   "h": 842,
+   "headX": 200,
+   "headY": 92,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 535
+  },
+  {
+   "name": "川池湖滝",
+   "sheet": "live/bishonen-71.png",
+   "file": "bishonen-9.png",
+   "intact": true,
+   "w": 310,
+   "h": 704,
+   "headX": 142,
+   "headY": 91,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 536
+  },
+  {
+   "name": "沃野禁止郎",
+   "sheet": "live/bishonen-7.png",
+   "file": "bishonen-10.png",
+   "intact": true,
+   "w": 248,
+   "h": 888,
+   "headX": 127,
+   "headY": 92,
+   "source": [
+    1285,
+    -1
+   ],
+   "portrait": 537
+  },
+  {
+   "name": "長縄和菜",
+   "sheet": "live/bishonen-72.png",
+   "file": "bishonen-11.png",
+   "intact": true,
+   "w": 393,
+   "h": 838,
+   "headX": 193,
+   "headY": 100,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 538
+  }
  ]
 }

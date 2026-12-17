@@ -83,6 +83,7 @@ window.TrackSeconds = Object.freeze({
   "sayonara-jinrui.mp3": 324.293333,
   "seizon.mp3": 234.196479,
   "sexy-sexy.mp3": 243.986667,
+  "shake-shake.mp3": 248.767,
   "sky-full-of-magic.mp3": 278.733333,
   "space-mystery.mp3": 209.002667,
   "spirit.mp3": 220.438646,

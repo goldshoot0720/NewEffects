@@ -110,6 +110,7 @@ const ARTS = {
   track183: {src:'assets/ref/cast/howto-0.png', crop:[0,0,275,724], faces:[[146,79]]},
   track184: {src:'assets/ref/cast/cider-0.png', crop:[0,0,334,708], faces:[[172,71]]},
   track185: {src:'assets/ref/cast/pyoco-0.png', crop:[0,0,324,407], faces:[[169,157]]},
+  track186: {src:'assets/ref/cast/bishonen-0.png', crop:[0,0,231,811], faces:[[104,97]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -793,7 +794,10 @@ const SONGS = [
    category:{"kind":"artist","label":"YuNi × 巫てんり × 花鋏キョウ"}, cast:[["cider",0,"YuNi","#4c60ae"],["cider",1,"巫てんり","#dd5375"],["cider",2,"花鋏キョウ","#307183"]]},
   {title:"ピョコピョコ ウルトラ", ver:"モーニング娘。", file:'pyoco-ultra', subs:'pyoco-ultra.srt', fill:'assets/ref/pyoco/pyoco-ultra.json',
    theme:'sunrise', art:'track185', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"モーニング娘。", kicker:"モーニング娘。",
-   category:{"kind":"artist","label":"モーニング娘。"}, cast:[["pyoco",0,"たまご","#4c60ae"],["pyoco",1,"ヘッドホン","#dd5375"],["pyoco",2,"ベレー帽","#307183"]]}
+   category:{"kind":"artist","label":"モーニング娘。"}, cast:[["pyoco",0,"たまご","#4c60ae"],["pyoco",1,"ヘッドホン","#dd5375"],["pyoco",2,"ベレー帽","#307183"]]},
+  {title:"Shake & Shake", ver:"一二三剣司", file:'shake-shake', subs:'shake-shake.srt', fill:'assets/ref/bishonen/shake-shake.json',
+   theme:'twilight', art:'track186', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"美少年探偵団", kicker:"OP COVER", tv:"美少年探偵団", originalArtist:"sumika",
+   category:{"kind":"anime","label":"美少年探偵団"}, cast:[["bishonen",0,"瞳島眉美","#4c60ae"],["bishonen",1,"双頭院学","#dd5375"],["bishonen",2,"咲口長広","#307183"],["bishonen",3,"袋井満","#b8822c"],["bishonen",4,"足利飆太","#775fa3"],["bishonen",5,"指輪創作","#c84456"],["bishonen",6,"麗","#4c60ae"],["bishonen",7,"札槻嘘","#dd5375"],["bishonen",8,"永久井こわ子","#307183"],["bishonen",9,"川池湖滝","#b8822c"],["bishonen",10,"沃野禁止郎","#775fa3"],["bishonen",11,"長縄和菜","#c84456"]]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
