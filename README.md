@@ -39,7 +39,7 @@
 
 ## 歌曲清單
 
-**共 169 個可播放版本，涵蓋 142 個不同曲名，總時長 10:33:25。** 各版本按播放器的分類與曲目順序編為 01–169，點選歌名即可播放。
+**共 170 個可播放版本，涵蓋 143 個不同曲名，總時長 10:37:00。** 各版本按播放器的分類與曲目順序編為 01–170，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 
@@ -214,6 +214,7 @@
 | 167 | [地球最後の告白を](https://neweffects.vercel.app/pv.html?track=167) | 仲町あられ |
 | 168 | [これはぼくたちの生存のあらすじ](https://neweffects.vercel.app/pv.html?track=168) | 夢限大みゅーたいぷ |
 | 169 | [うちゅうのふしぎ](https://neweffects.vercel.app/pv.html?track=169) | 夢限大みゅーたいぷ |
+| 170 | [夢現妄想世界](https://neweffects.vercel.app/pv.html?track=170) | 夢限大みゅーたいぷ |
 
 ## 啟動
 

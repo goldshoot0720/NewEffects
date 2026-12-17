@@ -56,6 +56,7 @@ window.TrackSeconds = Object.freeze({
   "mikazuki.mp3": 269.502417,
   "mixed-nuts-only.mp3": 222.006,
   "move-move.mp3": 216.421604,
+  "mugen-moso.mp3": 215.678563,
   "nantonaku.mp3": 202.304,
   "natsu-surprise.mp3": 285.413333,
   "oh-my-god.mp3": 277.072125,
