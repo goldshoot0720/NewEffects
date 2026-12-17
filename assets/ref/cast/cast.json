@@ -9949,5 +9949,22 @@
    ],
    "portrait": 642
   }
+ ],
+ "oraf": [
+  {
+   "name": "おらふくん",
+   "sheet": "live/oraf-8.png",
+   "file": "oraf-0.png",
+   "intact": true,
+   "w": 377,
+   "h": 714,
+   "headX": 146,
+   "headY": 73,
+   "source": [
+    1705,
+    6
+   ],
+   "portrait": 643
+  }
  ]
 }

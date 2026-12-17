@@ -25,6 +25,7 @@ window.TrackSeconds = Object.freeze({
   "another-world.mp3": 239.893333,
   "as-one.mp3": 201.119646,
   "ashita-ni-sachiare.mp3": 216.170667,
+  "ashita-oraf.mp3": 291.305958,
   "bad-surprise.mp3": 232.092396,
   "baibai-fight.mp3": 257.172625,
   "bari-bari-no1.mp3": 316.608,
