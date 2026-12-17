@@ -39,7 +39,7 @@
 
 ## 歌曲清單
 
-**共 228 個可播放版本，涵蓋 201 個不同曲名，總時長 14:21:38。** 各版本按播放器的分類與曲目順序編為 01–228，點選歌名即可播放。
+**共 229 個可播放版本，涵蓋 202 個不同曲名，總時長 14:26:54。** 各版本按播放器的分類與曲目順序編為 01–229，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 
@@ -273,6 +273,7 @@
 | 226 | [Promise](https://neweffects.vercel.app/pv.html?track=226) | TiA |
 | 227 | [小さな詩](https://neweffects.vercel.app/pv.html?track=227) | MARIA |
 | 228 | [SUNDAY](https://neweffects.vercel.app/pv.html?track=228) | ザ・ベイビースターズ |
+| 229 | [To All Tha Dreamers](https://neweffects.vercel.app/pv.html?track=229) | SOUL'd OUT |
 
 ## 啟動
 

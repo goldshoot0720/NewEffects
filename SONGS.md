@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 201 個不同曲名、228 個可播放版本，總時長 14:21:38。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 202 個不同曲名、229 個可播放版本，總時長 14:26:54。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -232,3 +232,4 @@
 | 226 | [Promise](https://neweffects.vercel.app/pv.html?track=226) | TiA |
 | 227 | [小さな詩](https://neweffects.vercel.app/pv.html?track=227) | MARIA |
 | 228 | [SUNDAY](https://neweffects.vercel.app/pv.html?track=228) | ザ・ベイビースターズ |
+| 229 | [To All Tha Dreamers](https://neweffects.vercel.app/pv.html?track=229) | SOUL'd OUT |
