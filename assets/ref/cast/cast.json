@@ -4679,5 +4679,2201 @@
    ],
    "portrait": 293
   }
+ ],
+ "puraore": [
+  {
+   "name": "水沢愛佳",
+   "sheet": "live/puraore-0.png",
+   "file": "puraore-0.png",
+   "intact": true,
+   "still": true,
+   "w": 458,
+   "h": 804,
+   "headX": 237,
+   "headY": 233,
+   "source": [
+    16,
+    -5
+   ],
+   "portrait": 294
+  },
+  {
+   "name": "水沢彩佳",
+   "sheet": "live/puraore-1.png",
+   "file": "puraore-1.png",
+   "intact": true,
+   "still": true,
+   "w": 349,
+   "h": 768,
+   "headX": 177,
+   "headY": 203,
+   "source": [
+    86,
+    33
+   ],
+   "portrait": 295
+  },
+  {
+   "name": "清瀬優",
+   "sheet": "live/puraore-2.png",
+   "file": "puraore-2.png",
+   "intact": true,
+   "still": true,
+   "w": 391,
+   "h": 721,
+   "headX": 169,
+   "headY": 119,
+   "source": [
+    59,
+    81
+   ],
+   "portrait": 296
+  },
+  {
+   "name": "鷺沼梨子",
+   "sheet": "live/puraore-3.png",
+   "file": "puraore-3.png",
+   "intact": true,
+   "still": true,
+   "w": 449,
+   "h": 792,
+   "headX": 244,
+   "headY": 200,
+   "source": [
+    46,
+    7
+   ],
+   "portrait": 297
+  },
+  {
+   "name": "高木尚実",
+   "sheet": "live/puraore-4.png",
+   "file": "puraore-4.png",
+   "intact": true,
+   "still": true,
+   "w": 455,
+   "h": 749,
+   "headX": 242,
+   "headY": 175,
+   "source": [
+    32,
+    53
+   ],
+   "portrait": 298
+  },
+  {
+   "name": "柳田薫子",
+   "sheet": "live/puraore-5.png",
+   "file": "puraore-5.png",
+   "intact": true,
+   "still": true,
+   "w": 465,
+   "h": 770,
+   "headX": 175,
+   "headY": 189,
+   "source": [
+    5,
+    32
+   ],
+   "portrait": 299
+  },
+  {
+   "name": "小野真美",
+   "sheet": "live/puraore-6.png",
+   "file": "puraore-6.png",
+   "intact": true,
+   "still": true,
+   "w": 368,
+   "h": 689,
+   "headX": 145,
+   "headY": 94,
+   "source": [
+    41,
+    113
+   ],
+   "portrait": 300
+  }
+ ],
+ "kaidan": [
+  {
+   "name": "宮ノ下さつき",
+   "sheet": "live/kaidan-girls.png",
+   "file": "kaidan-0.png",
+   "intact": true,
+   "still": true,
+   "w": 367,
+   "h": 1152,
+   "headX": 177,
+   "headY": 130,
+   "source": [
+    102,
+    85
+   ],
+   "portrait": 301
+  },
+  {
+   "name": "恋ヶ窪桃子",
+   "sheet": "live/kaidan-girls.png",
+   "file": "kaidan-1.png",
+   "intact": true,
+   "still": true,
+   "w": 383,
+   "h": 1238,
+   "headX": 214,
+   "headY": 135,
+   "source": [
+    770,
+    11
+   ],
+   "portrait": 302
+  },
+  {
+   "name": "青山ハジメ",
+   "sheet": "live/kaidan-boys.png",
+   "file": "kaidan-2.png",
+   "intact": true,
+   "still": true,
+   "w": 329,
+   "h": 941,
+   "headX": 163,
+   "headY": 103,
+   "source": [
+    119,
+    -2
+   ],
+   "portrait": 303
+  },
+  {
+   "name": "柿ノ木レオ",
+   "sheet": "live/kaidan-boys.png",
+   "file": "kaidan-3.png",
+   "intact": true,
+   "still": true,
+   "w": 311,
+   "h": 875,
+   "headX": 138,
+   "headY": 95,
+   "source": [
+    691,
+    61
+   ],
+   "portrait": 304
+  },
+  {
+   "name": "宮ノ下敬一郎",
+   "sheet": "live/kaidan-boys.png",
+   "file": "kaidan-4.png",
+   "intact": true,
+   "still": true,
+   "w": 272,
+   "h": 772,
+   "headX": 122,
+   "headY": 85,
+   "source": [
+    1255,
+    163
+   ],
+   "portrait": 305
+  },
+  {
+   "name": "織夢りちぇ",
+   "sheet": "live/kaidan-5.png",
+   "file": "kaidan-5.png",
+   "intact": true,
+   "still": true,
+   "w": 736,
+   "h": 1540,
+   "headX": 424,
+   "headY": 166,
+   "source": [
+    151,
+    -4
+   ],
+   "portrait": 306
+  }
+ ],
+ "nube": [
+  {
+   "name": "鵺野鳴介",
+   "sheet": "live/nube-0.png",
+   "file": "nube-0.png",
+   "intact": true,
+   "still": true,
+   "w": 694,
+   "h": 1808,
+   "headX": 239,
+   "headY": 305,
+   "source": [
+    252,
+    -10
+   ],
+   "portrait": 307
+  },
+  {
+   "name": "立野広",
+   "sheet": "live/nube-1.png",
+   "file": "nube-1.png",
+   "intact": true,
+   "still": true,
+   "w": 587,
+   "h": 1410,
+   "headX": 232,
+   "headY": 146,
+   "source": [
+    215,
+    214
+   ],
+   "portrait": 308
+  },
+  {
+   "name": "稲葉郷子",
+   "sheet": "live/nube-2.png",
+   "file": "nube-2.png",
+   "intact": true,
+   "still": true,
+   "w": 712,
+   "h": 1447,
+   "headX": 382,
+   "headY": 167,
+   "source": [
+    114,
+    193
+   ],
+   "portrait": 309
+  },
+  {
+   "name": "細川美樹",
+   "sheet": "live/nube-3.png",
+   "file": "nube-3.png",
+   "intact": true,
+   "still": true,
+   "w": 704,
+   "h": 1480,
+   "headX": 417,
+   "headY": 170,
+   "source": [
+    118,
+    179
+   ],
+   "portrait": 310
+  },
+  {
+   "name": "木村克也",
+   "sheet": "live/nube-4.png",
+   "file": "nube-4.png",
+   "intact": true,
+   "still": true,
+   "w": 524,
+   "h": 1508,
+   "headX": 245,
+   "headY": 161,
+   "source": [
+    246,
+    144
+   ],
+   "portrait": 311
+  },
+  {
+   "name": "栗田まこと",
+   "sheet": "live/nube-5.png",
+   "file": "nube-5.png",
+   "intact": true,
+   "still": true,
+   "w": 699,
+   "h": 1168,
+   "headX": 343,
+   "headY": 171,
+   "source": [
+    159,
+    314
+   ],
+   "portrait": 312
+  },
+  {
+   "name": "高橋律子",
+   "sheet": "live/nube-6.png",
+   "file": "nube-6.png",
+   "intact": true,
+   "still": true,
+   "w": 935,
+   "h": 1641,
+   "headX": 482,
+   "headY": 142,
+   "source": [
+    123,
+    147
+   ],
+   "portrait": 313
+  },
+  {
+   "name": "ゆきめ",
+   "sheet": "live/nube-7.png",
+   "file": "nube-7.png",
+   "intact": true,
+   "still": true,
+   "w": 1214,
+   "h": 1662,
+   "headX": 603,
+   "headY": 175,
+   "source": [
+    -8,
+    125
+   ],
+   "portrait": 314
+  },
+  {
+   "name": "玉藻京介",
+   "sheet": "live/nube-8.png",
+   "file": "nube-8.png",
+   "intact": true,
+   "still": true,
+   "w": 1063,
+   "h": 1814,
+   "headX": 581,
+   "headY": 331,
+   "source": [
+    84,
+    -9
+   ],
+   "portrait": 315
+  },
+  {
+   "name": "山口晶",
+   "sheet": "live/nube-9.png",
+   "file": "nube-9.png",
+   "intact": true,
+   "still": true,
+   "w": 616,
+   "h": 1368,
+   "headX": 355,
+   "headY": 147,
+   "source": [
+    180,
+    235
+   ],
+   "portrait": 316
+  },
+  {
+   "name": "白戸秀一",
+   "sheet": "live/nube-10.png",
+   "file": "nube-10.png",
+   "intact": true,
+   "still": true,
+   "w": 493,
+   "h": 1408,
+   "headX": 226,
+   "headY": 176,
+   "source": [
+    303,
+    195
+   ],
+   "portrait": 317
+  },
+  {
+   "name": "中島法子",
+   "sheet": "live/nube-11.png",
+   "file": "nube-11.png",
+   "intact": true,
+   "still": true,
+   "w": 487,
+   "h": 1417,
+   "headX": 198,
+   "headY": 181,
+   "source": [
+    309,
+    195
+   ],
+   "portrait": 318
+  },
+  {
+   "name": "菊池静",
+   "sheet": "live/nube-12.png",
+   "file": "nube-12.png",
+   "intact": true,
+   "still": true,
+   "w": 724,
+   "h": 1402,
+   "headX": 289,
+   "headY": 166,
+   "source": [
+    224,
+    210
+   ],
+   "portrait": 319
+  },
+  {
+   "name": "金田勝",
+   "sheet": "live/nube-13.png",
+   "file": "nube-13.png",
+   "intact": true,
+   "still": true,
+   "w": 682,
+   "h": 1434,
+   "headX": 373,
+   "headY": 136,
+   "source": [
+    140,
+    202
+   ],
+   "portrait": 320
+  },
+  {
+   "name": "木村愛美",
+   "sheet": "live/nube-14.png",
+   "file": "nube-14.png",
+   "intact": true,
+   "still": true,
+   "w": 583,
+   "h": 1108,
+   "headX": 326,
+   "headY": 137,
+   "source": [
+    187,
+    365
+   ],
+   "portrait": 321
+  }
+ ],
+ "bit": [
+  {
+   "name": "秋里コノハ",
+   "sheet": "live/bit-0.png",
+   "file": "bit-0.png",
+   "intact": true,
+   "still": true,
+   "w": 590,
+   "h": 1451,
+   "headX": 291,
+   "headY": 215,
+   "source": [
+    5,
+    49
+   ],
+   "portrait": 322
+  },
+  {
+   "name": "六田守",
+   "sheet": "live/bit-1.png",
+   "file": "bit-1.png",
+   "intact": true,
+   "still": true,
+   "w": 521,
+   "h": 1446,
+   "headX": 312,
+   "headY": 130,
+   "source": [
+    39,
+    52
+   ],
+   "portrait": 323
+  },
+  {
+   "name": "上原メイ子",
+   "sheet": "live/bit-2.png",
+   "file": "bit-2.png",
+   "intact": true,
+   "still": true,
+   "w": 564,
+   "h": 1460,
+   "headX": 274,
+   "headY": 183,
+   "source": [
+    18,
+    45
+   ],
+   "portrait": 324
+  },
+  {
+   "name": "下田かおり",
+   "sheet": "live/bit-3.png",
+   "file": "bit-3.png",
+   "intact": true,
+   "still": true,
+   "w": 509,
+   "h": 1456,
+   "headX": 178,
+   "headY": 140,
+   "source": [
+    45,
+    47
+   ],
+   "portrait": 325
+  },
+  {
+   "name": "六田勝",
+   "sheet": "live/bit-4.png",
+   "file": "bit-4.png",
+   "intact": true,
+   "still": true,
+   "w": 521,
+   "h": 1549,
+   "headX": 289,
+   "headY": 146,
+   "source": [
+    39,
+    0
+   ],
+   "portrait": 326
+  },
+  {
+   "name": "五味川清",
+   "sheet": "live/bit-5.png",
+   "file": "bit-5.png",
+   "intact": true,
+   "still": true,
+   "w": 613,
+   "h": 1543,
+   "headX": 290,
+   "headY": 138,
+   "source": [
+    -7,
+    3
+   ],
+   "portrait": 327
+  },
+  {
+   "name": "山田冬夜",
+   "sheet": "live/bit-6.png",
+   "file": "bit-6.png",
+   "intact": true,
+   "still": true,
+   "w": 573,
+   "h": 1502,
+   "headX": 302,
+   "headY": 136,
+   "source": [
+    13,
+    24
+   ],
+   "portrait": 328
+  }
+ ],
+ "kami": [
+  {
+   "name": "桂木桂馬",
+   "sheet": "live/exec-20abea06-e0a7-4240-852e-7dbe3258f6f0.png",
+   "file": "kami-0.png",
+   "intact": true,
+   "still": true,
+   "w": 255,
+   "h": 726,
+   "headX": 136,
+   "headY": 79,
+   "source": [
+    146,
+    0
+   ],
+   "portrait": 329
+  },
+  {
+   "name": "エルシィ",
+   "sheet": "live/exec-20abea06-e0a7-4240-852e-7dbe3258f6f0.png",
+   "file": "kami-1.png",
+   "intact": true,
+   "still": true,
+   "w": 403,
+   "h": 724,
+   "headX": 219,
+   "headY": 92,
+   "source": [
+    586,
+    0
+   ],
+   "portrait": 330
+  },
+  {
+   "name": "ハクア",
+   "sheet": "live/exec-20abea06-e0a7-4240-852e-7dbe3258f6f0.png",
+   "file": "kami-2.png",
+   "intact": true,
+   "still": true,
+   "w": 420,
+   "h": 722,
+   "headX": 196,
+   "headY": 82,
+   "source": [
+    1151,
+    3
+   ],
+   "portrait": 331
+  },
+  {
+   "name": "鮎川天理",
+   "sheet": "live/exec-20abea06-e0a7-4240-852e-7dbe3258f6f0.png",
+   "file": "kami-3.png",
+   "intact": true,
+   "still": true,
+   "w": 286,
+   "h": 724,
+   "headX": 132,
+   "headY": 90,
+   "source": [
+    1735,
+    1
+   ],
+   "portrait": 332
+  },
+  {
+   "name": "中川かのん",
+   "sheet": "live/exec-a1e0f2dd-9f40-4f56-a1c4-2a0d47946f82.png",
+   "file": "kami-4.png",
+   "intact": true,
+   "still": true,
+   "w": 323,
+   "h": 712,
+   "headX": 160,
+   "headY": 106,
+   "source": [
+    141,
+    7
+   ],
+   "portrait": 333
+  },
+  {
+   "name": "高原歩美",
+   "sheet": "live/exec-a1e0f2dd-9f40-4f56-a1c4-2a0d47946f82.png",
+   "file": "kami-5.png",
+   "intact": true,
+   "still": true,
+   "w": 309,
+   "h": 707,
+   "headX": 167,
+   "headY": 95,
+   "source": [
+    650,
+    13
+   ],
+   "portrait": 334
+  },
+  {
+   "name": "青山美生",
+   "sheet": "live/exec-a1e0f2dd-9f40-4f56-a1c4-2a0d47946f82.png",
+   "file": "kami-6.png",
+   "intact": true,
+   "still": true,
+   "w": 381,
+   "h": 709,
+   "headX": 176,
+   "headY": 87,
+   "source": [
+    1170,
+    11
+   ],
+   "portrait": 335
+  },
+  {
+   "name": "汐宮栞",
+   "sheet": "live/exec-a1e0f2dd-9f40-4f56-a1c4-2a0d47946f82.png",
+   "file": "kami-7.png",
+   "intact": true,
+   "still": true,
+   "w": 216,
+   "h": 711,
+   "headX": 117,
+   "headY": 95,
+   "source": [
+    1772,
+    9
+   ],
+   "portrait": 336
+  },
+  {
+   "name": "小阪ちひろ",
+   "sheet": "live/exec-99ebdf43-e372-417a-aa86-5aa9022432c0.png",
+   "file": "kami-8.png",
+   "intact": true,
+   "still": true,
+   "w": 261,
+   "h": 873,
+   "headX": 155,
+   "headY": 92,
+   "source": [
+    90,
+    11
+   ],
+   "portrait": 337
+  },
+  {
+   "name": "春日楠",
+   "sheet": "live/exec-99ebdf43-e372-417a-aa86-5aa9022432c0.png",
+   "file": "kami-9.png",
+   "intact": true,
+   "still": true,
+   "w": 401,
+   "h": 868,
+   "headX": 198,
+   "headY": 89,
+   "source": [
+    473,
+    15
+   ],
+   "portrait": 338
+  },
+  {
+   "name": "長瀬純",
+   "sheet": "live/exec-99ebdf43-e372-417a-aa86-5aa9022432c0.png",
+   "file": "kami-10.png",
+   "intact": true,
+   "still": true,
+   "w": 218,
+   "h": 884,
+   "headX": 107,
+   "headY": 93,
+   "source": [
+    987,
+    0
+   ],
+   "portrait": 339
+  },
+  {
+   "name": "飛鳥空",
+   "sheet": "live/exec-99ebdf43-e372-417a-aa86-5aa9022432c0.png",
+   "file": "kami-11.png",
+   "intact": true,
+   "still": true,
+   "w": 358,
+   "h": 878,
+   "headX": 161,
+   "headY": 117,
+   "source": [
+    1367,
+    6
+   ],
+   "portrait": 340
+  },
+  {
+   "name": "九条月夜",
+   "sheet": "live/exec-e38a03d5-aa10-4e6d-8448-db5759f51f44.png",
+   "file": "kami-12.png",
+   "intact": true,
+   "still": true,
+   "w": 324,
+   "h": 843,
+   "headX": 184,
+   "headY": 87,
+   "source": [
+    40,
+    26
+   ],
+   "portrait": 341
+  },
+  {
+   "name": "五位堂結",
+   "sheet": "live/exec-e38a03d5-aa10-4e6d-8448-db5759f51f44.png",
+   "file": "kami-13.png",
+   "intact": true,
+   "still": true,
+   "w": 387,
+   "h": 858,
+   "headX": 132,
+   "headY": 89,
+   "source": [
+    510,
+    13
+   ],
+   "portrait": 342
+  },
+  {
+   "name": "リューネ",
+   "sheet": "live/exec-e38a03d5-aa10-4e6d-8448-db5759f51f44.png",
+   "file": "kami-14.png",
+   "intact": true,
+   "still": true,
+   "w": 407,
+   "h": 844,
+   "headX": 213,
+   "headY": 84,
+   "source": [
+    877,
+    25
+   ],
+   "portrait": 343
+  },
+  {
+   "name": "ノーラ",
+   "sheet": "live/exec-e38a03d5-aa10-4e6d-8448-db5759f51f44.png",
+   "file": "kami-15.png",
+   "intact": true,
+   "still": true,
+   "w": 370,
+   "h": 877,
+   "headX": 180,
+   "headY": 99,
+   "source": [
+    1362,
+    1
+   ],
+   "portrait": 344
+  }
+ ],
+ "pencils": [
+  {
+   "name": "小阪ちひろ",
+   "sheet": "live/exec-c540b124-7a97-4b0b-9bec-74fd43465f4d.png",
+   "file": "pencils-0.png",
+   "intact": true,
+   "still": true,
+   "w": 289,
+   "h": 720,
+   "headX": 126,
+   "headY": 81,
+   "source": [
+    214,
+    8
+   ],
+   "portrait": 345
+  },
+  {
+   "name": "高原歩美",
+   "sheet": "live/exec-c540b124-7a97-4b0b-9bec-74fd43465f4d.png",
+   "file": "pencils-1.png",
+   "intact": true,
+   "still": true,
+   "w": 317,
+   "h": 729,
+   "headX": 139,
+   "headY": 84,
+   "source": [
+    548,
+    0
+   ],
+   "portrait": 346
+  },
+  {
+   "name": "寺田京",
+   "sheet": "live/exec-c540b124-7a97-4b0b-9bec-74fd43465f4d.png",
+   "file": "pencils-2.png",
+   "intact": true,
+   "still": true,
+   "w": 271,
+   "h": 729,
+   "headX": 143,
+   "headY": 77,
+   "source": [
+    933,
+    -2
+   ],
+   "portrait": 347
+  },
+  {
+   "name": "エルシィ",
+   "sheet": "live/exec-c540b124-7a97-4b0b-9bec-74fd43465f4d.png",
+   "file": "pencils-3.png",
+   "intact": true,
+   "still": true,
+   "w": 320,
+   "h": 737,
+   "headX": 156,
+   "headY": 83,
+   "source": [
+    1283,
+    -7
+   ],
+   "portrait": 348
+  },
+  {
+   "name": "五位堂結",
+   "sheet": "live/exec-c540b124-7a97-4b0b-9bec-74fd43465f4d.png",
+   "file": "pencils-4.png",
+   "intact": true,
+   "still": true,
+   "w": 295,
+   "h": 722,
+   "headX": 136,
+   "headY": 90,
+   "source": [
+    1660,
+    5
+   ],
+   "portrait": 349
+  }
+ ],
+ "trillion": [
+  {
+   "name": "天王寺陽",
+   "sheet": "live/exec-c5b0857e-8832-45e6-972e-65e745a13aaa.png",
+   "file": "trillion-0.png",
+   "intact": true,
+   "still": true,
+   "w": 286,
+   "h": 883,
+   "headX": 96,
+   "headY": 81,
+   "source": [
+    137,
+    2
+   ],
+   "portrait": 350
+  },
+  {
+   "name": "平学",
+   "sheet": "live/exec-c5b0857e-8832-45e6-972e-65e745a13aaa.png",
+   "file": "trillion-1.png",
+   "intact": true,
+   "still": true,
+   "w": 295,
+   "h": 878,
+   "headX": 160,
+   "headY": 76,
+   "source": [
+    500,
+    6
+   ],
+   "portrait": 351
+  },
+  {
+   "name": "黒龍キリカ",
+   "sheet": "live/exec-c5b0857e-8832-45e6-972e-65e745a13aaa.png",
+   "file": "trillion-2.png",
+   "intact": true,
+   "still": true,
+   "w": 309,
+   "h": 874,
+   "headX": 156,
+   "headY": 83,
+   "source": [
+    947,
+    9
+   ],
+   "portrait": 352
+  },
+  {
+   "name": "祁答院一輝",
+   "sheet": "live/exec-c5b0857e-8832-45e6-972e-65e745a13aaa.png",
+   "file": "trillion-3.png",
+   "intact": true,
+   "still": true,
+   "w": 294,
+   "h": 885,
+   "headX": 145,
+   "headY": 84,
+   "source": [
+    1393,
+    0
+   ],
+   "portrait": 353
+  },
+  {
+   "name": "高橋凜々",
+   "sheet": "live/exec-be26d78d-8fbb-4a18-946b-5459fdb5f672.png",
+   "file": "trillion-4.png",
+   "intact": true,
+   "still": true,
+   "w": 203,
+   "h": 859,
+   "headX": 103,
+   "headY": 77,
+   "source": [
+    124,
+    25
+   ],
+   "portrait": 354
+  },
+  {
+   "name": "黒龍一真",
+   "sheet": "live/exec-be26d78d-8fbb-4a18-946b-5459fdb5f672.png",
+   "file": "trillion-5.png",
+   "intact": true,
+   "still": true,
+   "w": 350,
+   "h": 870,
+   "headX": 157,
+   "headY": 75,
+   "source": [
+    478,
+    11
+   ],
+   "portrait": 355
+  },
+  {
+   "name": "長瀬",
+   "sheet": "live/exec-be26d78d-8fbb-4a18-946b-5459fdb5f672.png",
+   "file": "trillion-6.png",
+   "intact": true,
+   "still": true,
+   "w": 311,
+   "h": 875,
+   "headX": 155,
+   "headY": 72,
+   "source": [
+    927,
+    10
+   ],
+   "portrait": 356
+  },
+  {
+   "name": "水樹",
+   "sheet": "live/exec-be26d78d-8fbb-4a18-946b-5459fdb5f672.png",
+   "file": "trillion-7.png",
+   "intact": true,
+   "still": true,
+   "w": 305,
+   "h": 862,
+   "headX": 187,
+   "headY": 73,
+   "source": [
+    1360,
+    23
+   ],
+   "portrait": 357
+  },
+  {
+   "name": "桜",
+   "sheet": "live/exec-4f315392-5fa0-4415-b371-eb092bfadf4d.png",
+   "file": "trillion-8.png",
+   "intact": true,
+   "still": true,
+   "w": 270,
+   "h": 893,
+   "headX": 146,
+   "headY": 96,
+   "source": [
+    104,
+    -2
+   ],
+   "portrait": 358
+  },
+  {
+   "name": "二葉",
+   "sheet": "live/exec-4f315392-5fa0-4415-b371-eb092bfadf4d.png",
+   "file": "trillion-9.png",
+   "intact": true,
+   "still": true,
+   "w": 302,
+   "h": 836,
+   "headX": 122,
+   "headY": 74,
+   "source": [
+    532,
+    51
+   ],
+   "portrait": 359
+  },
+  {
+   "name": "斜森",
+   "sheet": "live/exec-4f315392-5fa0-4415-b371-eb092bfadf4d.png",
+   "file": "trillion-10.png",
+   "intact": true,
+   "still": true,
+   "w": 320,
+   "h": 880,
+   "headX": 167,
+   "headY": 85,
+   "source": [
+    904,
+    14
+   ],
+   "portrait": 360
+  },
+  {
+   "name": "巨椋",
+   "sheet": "live/exec-4f315392-5fa0-4415-b371-eb092bfadf4d.png",
+   "file": "trillion-11.png",
+   "intact": true,
+   "still": true,
+   "w": 410,
+   "h": 829,
+   "headX": 200,
+   "headY": 85,
+   "source": [
+    1297,
+    62
+   ],
+   "portrait": 361
+  },
+  {
+   "name": "蛇島透",
+   "sheet": "live/exec-ddf62a9a-f5c0-4a03-a2f0-4d01ae16f9ee.png",
+   "file": "trillion-12.png",
+   "intact": true,
+   "still": true,
+   "w": 329,
+   "h": 895,
+   "headX": 142,
+   "headY": 74,
+   "source": [
+    81,
+    -2
+   ],
+   "portrait": 362
+  },
+  {
+   "name": "皇",
+   "sheet": "live/exec-ddf62a9a-f5c0-4a03-a2f0-4d01ae16f9ee.png",
+   "file": "trillion-13.png",
+   "intact": true,
+   "still": true,
+   "w": 289,
+   "h": 890,
+   "headX": 160,
+   "headY": 82,
+   "source": [
+    505,
+    0
+   ],
+   "portrait": 363
+  },
+  {
+   "name": "白虎あかり",
+   "sheet": "live/exec-ddf62a9a-f5c0-4a03-a2f0-4d01ae16f9ee.png",
+   "file": "trillion-14.png",
+   "intact": true,
+   "still": true,
+   "w": 257,
+   "h": 872,
+   "headX": 108,
+   "headY": 86,
+   "source": [
+    948,
+    17
+   ],
+   "portrait": 364
+  },
+  {
+   "name": "功刀",
+   "sheet": "live/exec-ddf62a9a-f5c0-4a03-a2f0-4d01ae16f9ee.png",
+   "file": "trillion-15.png",
+   "intact": true,
+   "still": true,
+   "w": 425,
+   "h": 885,
+   "headX": 204,
+   "headY": 104,
+   "source": [
+    1282,
+    7
+   ],
+   "portrait": 365
+  }
+ ],
+ "liar": [
+  {
+   "name": "カンザキナオ",
+   "sheet": "live/liar-0.png",
+   "file": "liar-0.png",
+   "intact": true,
+   "still": true,
+   "w": 246,
+   "h": 948,
+   "headX": 107,
+   "headY": 76,
+   "source": [
+    141,
+    0
+   ],
+   "portrait": 366
+  },
+  {
+   "name": "アキヤマシンイチ",
+   "sheet": "live/liar-1.png",
+   "file": "liar-1.png",
+   "intact": true,
+   "still": true,
+   "w": 318,
+   "h": 1180,
+   "headX": 201,
+   "headY": 88,
+   "source": [
+    129,
+    86
+   ],
+   "portrait": 367
+  },
+  {
+   "name": "フクナガユウジ",
+   "sheet": "live/liar-2.png",
+   "file": "liar-2.png",
+   "intact": true,
+   "still": true,
+   "w": 402,
+   "h": 937,
+   "headX": 189,
+   "headY": 68,
+   "source": [
+    74,
+    23
+   ],
+   "portrait": 368
+  },
+  {
+   "name": "ヨコヤノリヒコ",
+   "sheet": "live/liar-3.png",
+   "file": "liar-3.png",
+   "intact": true,
+   "still": true,
+   "w": 368,
+   "h": 1020,
+   "headX": 144,
+   "headY": 75,
+   "source": [
+    118,
+    -10
+   ],
+   "portrait": 369
+  },
+  {
+   "name": "フジサワカズオ",
+   "sheet": "live/liar-4.png",
+   "file": "liar-4.png",
+   "intact": true,
+   "still": true,
+   "w": 361,
+   "h": 1070,
+   "headX": 153,
+   "headY": 90,
+   "source": [
+    147,
+    141
+   ],
+   "portrait": 370
+  },
+  {
+   "name": "エダテルユキ",
+   "sheet": "live/liar-5.png",
+   "file": "liar-5.png",
+   "intact": true,
+   "still": true,
+   "w": 328,
+   "h": 905,
+   "headX": 171,
+   "headY": 77,
+   "source": [
+    98,
+    -10
+   ],
+   "portrait": 371
+  },
+  {
+   "name": "キクザワタカヒロ",
+   "sheet": "live/liar-6.png",
+   "file": "liar-6.png",
+   "intact": true,
+   "still": true,
+   "w": 306,
+   "h": 956,
+   "headX": 146,
+   "headY": 77,
+   "source": [
+    130,
+    6
+   ],
+   "portrait": 372
+  },
+  {
+   "name": "キタムラヒロト",
+   "sheet": "live/liar-7.png",
+   "file": "liar-7.png",
+   "intact": true,
+   "still": true,
+   "w": 272,
+   "h": 956,
+   "headX": 143,
+   "headY": 71,
+   "source": [
+    130,
+    12
+   ],
+   "portrait": 373
+  },
+  {
+   "name": "サトウテツゾウ",
+   "sheet": "live/liar-8.png",
+   "file": "liar-8.png",
+   "intact": true,
+   "still": true,
+   "w": 327,
+   "h": 937,
+   "headX": 167,
+   "headY": 75,
+   "source": [
+    106,
+    -10
+   ],
+   "portrait": 374
+  },
+  {
+   "name": "タムラマキコ",
+   "sheet": "live/liar-9.png",
+   "file": "liar-9.png",
+   "intact": true,
+   "still": true,
+   "w": 343,
+   "h": 910,
+   "headX": 178,
+   "headY": 91,
+   "source": [
+    88,
+    13
+   ],
+   "portrait": 375
+  },
+  {
+   "name": "ダンノダイスケ",
+   "sheet": "live/liar-10.png",
+   "file": "liar-10.png",
+   "intact": true,
+   "still": true,
+   "w": 293,
+   "h": 989,
+   "headX": 166,
+   "headY": 72,
+   "source": [
+    114,
+    -10
+   ],
+   "portrait": 376
+  },
+  {
+   "name": "ツノダコウスケ",
+   "sheet": "live/liar-11.png",
+   "file": "liar-11.png",
+   "intact": true,
+   "still": true,
+   "w": 287,
+   "h": 1022,
+   "headX": 135,
+   "headY": 115,
+   "source": [
+    127,
+    -10
+   ],
+   "portrait": 377
+  },
+  {
+   "name": "ニシハラレイナ",
+   "sheet": "live/liar-12.png",
+   "file": "liar-12.png",
+   "intact": true,
+   "still": true,
+   "w": 282,
+   "h": 948,
+   "headX": 136,
+   "headY": 79,
+   "source": [
+    130,
+    14
+   ],
+   "portrait": 378
+  },
+  {
+   "name": "フジタシンゴ",
+   "sheet": "live/liar-13.png",
+   "file": "liar-13.png",
+   "intact": true,
+   "still": true,
+   "w": 347,
+   "h": 1000,
+   "headX": 199,
+   "headY": 79,
+   "source": [
+    84,
+    -10
+   ],
+   "portrait": 379
+  },
+  {
+   "name": "ホソエジュン",
+   "sheet": "live/liar-14.png",
+   "file": "liar-14.png",
+   "intact": true,
+   "still": true,
+   "w": 296,
+   "h": 922,
+   "headX": 147,
+   "headY": 74,
+   "source": [
+    115,
+    9
+   ],
+   "portrait": 380
+  },
+  {
+   "name": "マキハラユキ",
+   "sheet": "live/liar-15.png",
+   "file": "liar-15.png",
+   "intact": true,
+   "still": true,
+   "w": 244,
+   "h": 920,
+   "headX": 117,
+   "headY": 67,
+   "source": [
+    145,
+    2
+   ],
+   "portrait": 381
+  },
+  {
+   "name": "マツバラフミオ",
+   "sheet": "live/liar-16.png",
+   "file": "liar-16.png",
+   "intact": true,
+   "still": true,
+   "w": 262,
+   "h": 929,
+   "headX": 146,
+   "headY": 75,
+   "source": [
+    141,
+    26
+   ],
+   "portrait": 382
+  },
+  {
+   "name": "ミウラタカヨシ",
+   "sheet": "live/liar-17.png",
+   "file": "liar-17.png",
+   "intact": true,
+   "still": true,
+   "w": 265,
+   "h": 997,
+   "headX": 116,
+   "headY": 108,
+   "source": [
+    135,
+    5
+   ],
+   "portrait": 383
+  },
+  {
+   "name": "ミヤハラヒトミ",
+   "sheet": "live/liar-18.png",
+   "file": "liar-18.png",
+   "intact": true,
+   "still": true,
+   "w": 356,
+   "h": 928,
+   "headX": 117,
+   "headY": 66,
+   "source": [
+    134,
+    13
+   ],
+   "portrait": 384
+  },
+  {
+   "name": "アカギコウタ",
+   "sheet": "live/liar-19.png",
+   "file": "liar-19.png",
+   "intact": true,
+   "still": true,
+   "w": 333,
+   "h": 1020,
+   "headX": 194,
+   "headY": 85,
+   "source": [
+    96,
+    -10
+   ],
+   "portrait": 385
+  },
+  {
+   "name": "イケゾエケンジ",
+   "sheet": "live/liar-20.png",
+   "file": "liar-20.png",
+   "intact": true,
+   "still": true,
+   "w": 306,
+   "h": 994,
+   "headX": 167,
+   "headY": 70,
+   "source": [
+    109,
+    16
+   ],
+   "portrait": 386
+  },
+  {
+   "name": "シバヤマユウスケ",
+   "sheet": "live/liar-21.png",
+   "file": "liar-21.png",
+   "intact": true,
+   "still": true,
+   "w": 333,
+   "h": 1020,
+   "headX": 160,
+   "headY": 85,
+   "source": [
+    95,
+    -10
+   ],
+   "portrait": 387
+  },
+  {
+   "name": "タジマカケル",
+   "sheet": "live/liar-22.png",
+   "file": "liar-22.png",
+   "intact": true,
+   "still": true,
+   "w": 345,
+   "h": 1020,
+   "headX": 218,
+   "headY": 78,
+   "source": [
+    90,
+    -10
+   ],
+   "portrait": 388
+  },
+  {
+   "name": "ツムラアキラ",
+   "sheet": "live/liar-23.png",
+   "file": "liar-23.png",
+   "intact": true,
+   "still": true,
+   "w": 360,
+   "h": 1020,
+   "headX": 148,
+   "headY": 85,
+   "source": [
+    82,
+    -10
+   ],
+   "portrait": 389
+  },
+  {
+   "name": "ハセガワヒロシ",
+   "sheet": "live/liar-24.png",
+   "file": "liar-24.png",
+   "intact": true,
+   "still": true,
+   "w": 374,
+   "h": 1078,
+   "headX": 194,
+   "headY": 86,
+   "source": [
+    75,
+    -10
+   ],
+   "portrait": 390
+  },
+  {
+   "name": "ムラタマコト",
+   "sheet": "live/liar-25.png",
+   "file": "liar-25.png",
+   "intact": true,
+   "still": true,
+   "w": 325,
+   "h": 1020,
+   "headX": 162,
+   "headY": 92,
+   "source": [
+    100,
+    -10
+   ],
+   "portrait": 391
+  },
+  {
+   "name": "ワダタツジ",
+   "sheet": "live/liar-26.png",
+   "file": "liar-26.png",
+   "intact": true,
+   "still": true,
+   "w": 282,
+   "h": 976,
+   "headX": 155,
+   "headY": 76,
+   "source": [
+    121,
+    10
+   ],
+   "portrait": 392
+  },
+  {
+   "name": "キクチショウ",
+   "sheet": "live/liar-27.png",
+   "file": "liar-27.png",
+   "intact": true,
+   "still": true,
+   "w": 293,
+   "h": 1014,
+   "headX": 160,
+   "headY": 76,
+   "source": [
+    130,
+    69
+   ],
+   "portrait": 393
+  },
+  {
+   "name": "コサカタダコ",
+   "sheet": "live/liar-28.png",
+   "file": "liar-28.png",
+   "intact": true,
+   "still": true,
+   "w": 412,
+   "h": 984,
+   "headX": 188,
+   "headY": 85,
+   "source": [
+    70,
+    57
+   ],
+   "portrait": 394
+  },
+  {
+   "name": "ニシダユウイチ",
+   "sheet": "live/liar-29.png",
+   "file": "liar-29.png",
+   "intact": true,
+   "still": true,
+   "w": 336,
+   "h": 936,
+   "headX": 184,
+   "headY": 76,
+   "source": [
+    89,
+    55
+   ],
+   "portrait": 395
+  },
+  {
+   "name": "レロニラ",
+   "sheet": "live/liar-30.png",
+   "file": "liar-30.png",
+   "intact": true,
+   "still": true,
+   "w": 321,
+   "h": 1205,
+   "headX": 164,
+   "headY": 97,
+   "source": [
+    144,
+    73
+   ],
+   "portrait": 396
+  },
+  {
+   "name": "ネアルコ",
+   "sheet": "live/liar-31.png",
+   "file": "liar-31.png",
+   "intact": true,
+   "still": true,
+   "w": 355,
+   "h": 1071,
+   "headX": 174,
+   "headY": 89,
+   "source": [
+    84,
+    -10
+   ],
+   "portrait": 397
+  },
+  {
+   "name": "ソラリオ",
+   "sheet": "live/liar-32.png",
+   "file": "liar-32.png",
+   "intact": true,
+   "still": true,
+   "w": 364,
+   "h": 1064,
+   "headX": 182,
+   "headY": 82,
+   "source": [
+    91,
+    -3
+   ],
+   "portrait": 398
+  },
+  {
+   "name": "谷村光男",
+   "sheet": "live/liar-33.png",
+   "file": "liar-33.png",
+   "intact": true,
+   "still": true,
+   "w": 486,
+   "h": 1010,
+   "headX": 320,
+   "headY": 91,
+   "source": [
+    -3,
+    171
+   ],
+   "portrait": 399
+  }
+ ],
+ "hotel": [
+  {
+   "name": "星生朗",
+   "sheet": "live/hotel-0.png",
+   "file": "hotel-0.png",
+   "intact": true,
+   "still": true,
+   "w": 180,
+   "h": 509,
+   "headX": 64,
+   "headY": 47,
+   "source": [
+    86,
+    1
+   ],
+   "portrait": 400
+  },
+  {
+   "name": "灰咲沙羅",
+   "sheet": "live/hotel-1.png",
+   "file": "hotel-1.png",
+   "intact": true,
+   "still": true,
+   "w": 169,
+   "h": 473,
+   "headX": 83,
+   "headY": 45,
+   "source": [
+    67,
+    37
+   ],
+   "portrait": 401
+  },
+  {
+   "name": "桐原シバ",
+   "sheet": "live/hotel-2.png",
+   "file": "hotel-2.png",
+   "intact": true,
+   "still": true,
+   "w": 198,
+   "h": 469,
+   "headX": 57,
+   "headY": 49,
+   "source": [
+    91,
+    41
+   ],
+   "portrait": 402
+  },
+  {
+   "name": "ドクター",
+   "sheet": "live/hotel-3.png",
+   "file": "hotel-3.png",
+   "intact": true,
+   "still": true,
+   "w": 543,
+   "h": 998,
+   "headX": 261,
+   "headY": 80,
+   "source": [
+    39,
+    12
+   ],
+   "portrait": 403
+  },
+  {
+   "name": "ロイ・マードック",
+   "sheet": "live/hotel-4.png",
+   "file": "hotel-4.png",
+   "intact": true,
+   "still": true,
+   "w": 415,
+   "h": 1014,
+   "headX": 219,
+   "headY": 88,
+   "source": [
+    93,
+    -4
+   ],
+   "portrait": 404
+  },
+  {
+   "name": "泉子",
+   "sheet": "live/hotel-5.png",
+   "file": "hotel-5.png",
+   "intact": true,
+   "still": true,
+   "w": 222,
+   "h": 986,
+   "headX": 112,
+   "headY": 80,
+   "source": [
+    188,
+    24
+   ],
+   "portrait": 405
+  },
+  {
+   "name": "シャオ",
+   "sheet": "live/hotel-6.png",
+   "file": "hotel-6.png",
+   "intact": true,
+   "still": true,
+   "w": 288,
+   "h": 1000,
+   "headX": 108,
+   "headY": 86,
+   "source": [
+    156,
+    10
+   ],
+   "portrait": 406
+  },
+  {
+   "name": "加瀬俊哉",
+   "sheet": "live/hotel-7.png",
+   "file": "hotel-7.png",
+   "intact": true,
+   "still": true,
+   "w": 264,
+   "h": 998,
+   "headX": 134,
+   "headY": 76,
+   "source": [
+    166,
+    12
+   ],
+   "portrait": 407
+  },
+  {
+   "name": "ニナ",
+   "sheet": "live/hotel-8.png",
+   "file": "hotel-8.png",
+   "intact": true,
+   "still": true,
+   "w": 311,
+   "h": 976,
+   "headX": 199,
+   "headY": 82,
+   "source": [
+    101,
+    34
+   ],
+   "portrait": 408
+  },
+  {
+   "name": "長谷川伊織",
+   "sheet": "live/hotel-9.png",
+   "file": "hotel-9.png",
+   "intact": true,
+   "still": true,
+   "w": 239,
+   "h": 976,
+   "headX": 115,
+   "headY": 82,
+   "source": [
+    181,
+    34
+   ],
+   "portrait": 409
+  },
+  {
+   "name": "リンゴ・アデール",
+   "sheet": "live/hotel-10.png",
+   "file": "hotel-10.png",
+   "intact": true,
+   "still": true,
+   "w": 298,
+   "h": 890,
+   "headX": 102,
+   "headY": 84,
+   "source": [
+    190,
+    120
+   ],
+   "portrait": 410
+  },
+  {
+   "name": "門脇善典",
+   "sheet": "live/hotel-11.png",
+   "file": "hotel-11.png",
+   "intact": true,
+   "still": true,
+   "w": 330,
+   "h": 930,
+   "headX": 166,
+   "headY": 92,
+   "source": [
+    134,
+    80
+   ],
+   "portrait": 411
+  },
+  {
+   "name": "鈴村篤彦",
+   "sheet": "live/hotel-12.png",
+   "file": "hotel-12.png",
+   "intact": true,
+   "still": true,
+   "w": 290,
+   "h": 872,
+   "headX": 148,
+   "headY": 98,
+   "source": [
+    156,
+    138
+   ],
+   "portrait": 412
+  },
+  {
+   "name": "ダニカ",
+   "sheet": "live/hotel-13.png",
+   "file": "hotel-13.png",
+   "intact": true,
+   "still": true,
+   "w": 380,
+   "h": 868,
+   "headX": 150,
+   "headY": 82,
+   "source": [
+    150,
+    142
+   ],
+   "portrait": 413
+  },
+  {
+   "name": "チェタナ",
+   "sheet": "live/hotel-14.png",
+   "file": "hotel-14.png",
+   "intact": true,
+   "still": true,
+   "w": 252,
+   "h": 930,
+   "headX": 128,
+   "headY": 88,
+   "source": [
+    168,
+    80
+   ],
+   "portrait": 414
+  },
+  {
+   "name": "与田昴",
+   "sheet": "live/hotel-15.png",
+   "file": "hotel-15.png",
+   "intact": true,
+   "still": true,
+   "w": 181,
+   "h": 501,
+   "headX": 107,
+   "headY": 49,
+   "source": [
+    43,
+    9
+   ],
+   "portrait": 415
+  },
+  {
+   "name": "ヒューズ",
+   "sheet": "live/hotel-16.png",
+   "file": "hotel-16.png",
+   "intact": true,
+   "still": true,
+   "w": 162,
+   "h": 500,
+   "headX": 81,
+   "headY": 52,
+   "source": [
+    67,
+    10
+   ],
+   "portrait": 416
+  },
+  {
+   "name": "岸",
+   "sheet": "live/hotel-17.png",
+   "file": "hotel-17.png",
+   "intact": true,
+   "still": true,
+   "w": 241,
+   "h": 507,
+   "headX": 87,
+   "headY": 47,
+   "source": [
+    63,
+    3
+   ],
+   "portrait": 417
+  },
+  {
+   "name": "関谷",
+   "sheet": "live/hotel-18.png",
+   "file": "hotel-18.png",
+   "intact": true,
+   "still": true,
+   "w": 167,
+   "h": 504,
+   "headX": 78,
+   "headY": 40,
+   "source": [
+    72,
+    6
+   ],
+   "portrait": 418
+  },
+  {
+   "name": "浅見",
+   "sheet": "live/hotel-19.png",
+   "file": "hotel-19.png",
+   "intact": true,
+   "still": true,
+   "w": 169,
+   "h": 504,
+   "headX": 84,
+   "headY": 42,
+   "source": [
+    66,
+    6
+   ],
+   "portrait": 419
+  },
+  {
+   "name": "松来光留",
+   "sheet": "live/hotel-20.png",
+   "file": "hotel-20.png",
+   "intact": true,
+   "still": true,
+   "w": 167,
+   "h": 499,
+   "headX": 66,
+   "headY": 51,
+   "source": [
+    84,
+    11
+   ],
+   "portrait": 420
+  },
+  {
+   "name": "松来満留",
+   "sheet": "live/hotel-21.png",
+   "file": "hotel-21.png",
+   "intact": true,
+   "still": true,
+   "w": 172,
+   "h": 494,
+   "headX": 94,
+   "headY": 46,
+   "source": [
+    52,
+    16
+   ],
+   "portrait": 421
+  },
+  {
+   "name": "空島実歌",
+   "sheet": "live/hotel-22.png",
+   "file": "hotel-22.png",
+   "intact": true,
+   "still": true,
+   "w": 205,
+   "h": 499,
+   "headX": 106,
+   "headY": 51,
+   "source": [
+    42,
+    11
+   ],
+   "portrait": 422
+  }
+ ],
+ "taso": [
+  {
+   "name": "塚原音子",
+   "sheet": "live/exec-f54d1e0d-87a2-4877-8ba7-e87fcabdd39c.png",
+   "file": "taso-0.png",
+   "intact": true,
+   "still": true,
+   "w": 348,
+   "h": 949,
+   "headX": 186,
+   "headY": 97,
+   "source": [
+    137,
+    62
+   ],
+   "portrait": 423
+  },
+  {
+   "name": "阿鳥遥斗",
+   "sheet": "live/exec-f54d1e0d-87a2-4877-8ba7-e87fcabdd39c.png",
+   "file": "taso-1.png",
+   "intact": true,
+   "still": true,
+   "w": 467,
+   "h": 1010,
+   "headX": 151,
+   "headY": 83,
+   "source": [
+    559,
+    5
+   ],
+   "portrait": 424
+  },
+  {
+   "name": "大外聖生",
+   "sheet": "live/exec-f54d1e0d-87a2-4877-8ba7-e87fcabdd39c.png",
+   "file": "taso-2.png",
+   "intact": true,
+   "still": true,
+   "w": 320,
+   "h": 990,
+   "headX": 148,
+   "headY": 84,
+   "source": [
+    1059,
+    21
+   ],
+   "portrait": 425
+  },
+  {
+   "name": "支配人",
+   "sheet": "live/exec-e09d6aae-c85c-43ae-8b53-26d2c7d1b7ad.png",
+   "file": "taso-3.png",
+   "intact": true,
+   "still": true,
+   "w": 440,
+   "h": 893,
+   "headX": 209,
+   "headY": 134,
+   "source": [
+    63,
+    -2
+   ],
+   "portrait": 426
+  },
+  {
+   "name": "ルリ",
+   "sheet": "live/exec-e09d6aae-c85c-43ae-8b53-26d2c7d1b7ad.png",
+   "file": "taso-4.png",
+   "intact": true,
+   "still": true,
+   "w": 355,
+   "h": 774,
+   "headX": 146,
+   "headY": 85,
+   "source": [
+    517,
+    110
+   ],
+   "portrait": 427
+  },
+  {
+   "name": "瑪瑙",
+   "sheet": "live/exec-e09d6aae-c85c-43ae-8b53-26d2c7d1b7ad.png",
+   "file": "taso-5.png",
+   "intact": true,
+   "still": true,
+   "w": 370,
+   "h": 828,
+   "headX": 201,
+   "headY": 87,
+   "source": [
+    916,
+    57
+   ],
+   "portrait": 428
+  },
+  {
+   "name": "切子",
+   "sheet": "live/exec-e09d6aae-c85c-43ae-8b53-26d2c7d1b7ad.png",
+   "file": "taso-6.png",
+   "intact": true,
+   "still": true,
+   "w": 355,
+   "h": 690,
+   "headX": 173,
+   "headY": 85,
+   "source": [
+    1338,
+    185
+   ],
+   "portrait": 429
+  }
  ]
 }

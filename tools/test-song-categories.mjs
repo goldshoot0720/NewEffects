@@ -8,7 +8,8 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const pv=fs.readFileSync(path.join(root,'pv.js'),'utf8'),v2=fs.readFileSync(path.join(root,'v2.html'),'utf8');
 const registry=(s,key)=>{const a=s.indexOf(`const ${key} = [`),b=s.indexOf('\n];',a);return vm.runInNewContext(s.slice(a,b+3)+`;${key}`);};
 const SONGS=registry(pv,'SONGS'),DEFAULT_SONGS=registry(v2,'DEFAULT_SONGS');
-const box={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'playlist-order.js'),'utf8'),box);
+const box={window:{}};
+for(const script of ['track-durations.js','playlist-order.js'])vm.runInNewContext(fs.readFileSync(path.join(root,script),'utf8'),box);
 const {SongOrder}=box.window;
 const entries=SONGS.map((s,index)=>({...s,index})),groups=SongOrder.categories(entries);
 const playback=groups.flatMap(g=>g.items);
@@ -18,7 +19,19 @@ const v2Playback=SongOrder.categories(DEFAULT_SONGS).flatMap(g=>g.items);
 assert.equal(playback[0].title,'SUNRISE');
 assert.deepEqual(Array.from(v2Playback,s=>s.audio),Array.from(playback,s=>s.audio||s.file+'.mp3'));
 assert.deepEqual(Array.from(v2Playback,s=>s.subs),Array.from(playback,s=>s.subs));
+const durations=Array.from(playback,SongOrder.durationOf);
+assert.equal(SongOrder.formatDuration(durations[0]),'4:57');
+assert.equal(SongOrder.formatDuration(durations[112]),'4:28');
+assert.equal(SongOrder.formatDuration(durations.slice(0,129).reduce((a,b)=>a+b,0)),'8:01:06');
+assert.equal(SongOrder.formatDuration(durations.slice(0,162).reduce((a,b)=>a+b,0)),'10:08:12');
+assert.deepEqual(Array.from(v2Playback,SongOrder.durationOf),durations);
+assert.equal(SongOrder.durationOf({id:'custom'}),undefined);
+assert.equal(SongOrder.formatDuration(undefined),'—');
+assert.equal(SongOrder.formatDuration(59.9),'1:00');
+assert.equal(SongOrder.formatDuration(3599.9),'1:00:00');
 for(const song of DEFAULT_SONGS){
+  assert.ok(SongOrder.durationOf(song)>0,`Missing duration for ${song.audio}. Run node tools/build-track-durations.mjs`);
+  assert.equal(SongOrder.durationOf({audio:song.audio.normalize('NFD')}),SongOrder.durationOf(song));
   assert.ok(fs.statSync(path.join(root,'audio',song.audio)).isFile(),song.audio);
   assert.ok(fs.statSync(path.join(root,'subtitles',song.subs)).isFile(),song.subs);
 }
@@ -77,7 +90,10 @@ const growup=groups.find(g=>g.label==='グロウアップショウ ～ひまわ�
 assert.deepEqual(Array.from(growup.items,s=>s.index).sort((a,b)=>a-b),[8,52]);
 assert.ok(!groups.some(g=>g.id==='song:yurariyureru'),'romanized audio filenames must not create their own category');
 const memories=groups.find(g=>g.items.some(s=>s.index===46));
-for(const [label,key,size,n] of [['Lapis Re:LiGHTs','lights',5,3],['ばっどがーる','tenro',4,2],['異世界はスマートフォンとともに。','isesuma',7,2],['ミリプロ','mil',12,4],['RIOT MUSIC','riot',11,7],['俺は星間国家の悪徳領主！','seika',10,2],['宇宙人ムームー','mumu',10,4]]){
+for(const [label,key,size,n] of [['Lapis Re:LiGHTs','lights',5,3],['ばっどがーる','tenro',4,2],['異世界はスマートフォンとともに。','isesuma',7,2],['ミリプロ','mil',12,4],['RIOT MUSIC','riot',11,7],['俺は星間国家の悪徳領主！','seika',10,2],['宇宙人ムームー','mumu',10,4],
+  ['プラオレ！～PRIDE OF ORANGE～','puraore',7,1],['地獄先生ぬ〜べ〜','nube',15,5],
+  ['16bitセンセーション ANOTHER LAYER','bit',7,2],['トリリオンゲーム','trillion',16,5],
+  ['LIAR GAME','liar',34,1],['ホテル・インヒューマンズ','hotel',23,1],['誰ソ彼ホテル','taso',7,4]]){
   const group=groups.find(g=>g.label===label);
   assert.equal(group.items.length,n);
   assert.equal(gallery[key].length,size);
@@ -100,10 +116,16 @@ const showCover=vm.runInNewContext(v2.slice(v2.indexOf('function showCover('),v2
   cfgOf:id=>DEFAULT_SONGS.find(s=>s.id===id)||{},
   $:()=>({style:{setProperty(){}},classList:{toggle:(name,on)=>on?coverClasses.add(name):coverClasses.delete(name)}})
 });
-for(const song of v2Playback.slice(112,129)){
+for(const song of v2Playback.slice(112,162)){
   showCover(song.id);
   assert.ok(coverClasses.has('portrait'),song.title);
-  const duet=song.centers?.length===2, n=gallery[song.cast].length-(duet?2:1);
+  const members=gallery[song.cast==='kaidanED' ? 'kaidan' : song.cast];
+  const roster=song.cast==='kaidanED' ? members.slice(0,5) : members;
+  const entry=playback.find(s=>s.subs===song.subs);
+  assert.deepEqual(Array.from(entry.cast,m=>m[2]),roster.map(m=>m.name),song.title);
+  assert.equal(song.lead,entry.lead);
+  if(roster.length<10) continue;
+  const duet=song.centers?.length===2, n=roster.length-(duet?2:1);
   const slots=wingSlots(n,duet);
   assert.equal(new Set(slots.map(String)).size,n);
   assert.ok(slots.every(([x,y])=>x>0 && x<1 && Math.abs(x-.5)>(duet ? .16 : .12) && y>0 && y<.56));

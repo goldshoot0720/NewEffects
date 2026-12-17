@@ -72,7 +72,7 @@
     list = $('tracks');
   function drawQueue({ groups, current, cast, changeSong }) {
     const normal = (s) => s.normalize('NFKC').toLowerCase().replace(/\s/g, '');
-    const kinds = { anime: '動畫', game: '遊戲', radio: '廣播', song: '獨立歌曲' };
+    const kinds = { anime: '動畫', game: '遊戲', radio: '廣播', artist: '歌手', song: '獨立歌曲' };
     for (const [kind, label] of Object.entries(kinds)) {
       const section = document.createElement('optgroup');
       section.label = label;
@@ -95,7 +95,7 @@
         const node = document.createElement('button');
         node.className = 'track';
         node.innerHTML =
-          '<span class="index"><span class="num"></span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="portrait"></span><span class="track-copy"><strong></strong><small></small></span>';
+          '<span class="index"><span class="num"></span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="portrait"></span><span class="track-copy"><strong></strong><small></small><span class="track-duration"></span></span>';
         node.querySelector('.num').textContent = String(track).padStart(2, '0');
         const art = node.querySelector('.portrait');
         if (lead?.portrait != null) {
@@ -107,6 +107,8 @@
         node.querySelector('strong').textContent = s.title;
         const sub = s.originalArtist || s.ver || group.label;
         node.querySelector('small').textContent = sub;
+        const duration = SongOrder.durationOf(s);
+        node.querySelector('.track-duration').textContent = SongOrder.formatDuration(duration);
         node.title = s.title + ' · ' + sub;
         if (current === s.index) {
           node.setAttribute('aria-current', 'true');
@@ -118,6 +120,7 @@
         items.push({
           node,
           group,
+          duration,
           match: normal([track, node.title, s.ver, group.label, s.tv, s.series, ...names].join(' ')),
         });
       }
@@ -125,12 +128,16 @@
       const q = normal(filter.value);
       const selected = category.value;
       let n = 0;
-      for (const { node, group, match } of items) {
+      let seconds = 0;
+      for (const { node, group, match, duration } of items) {
         const included = !selected || selected === group.id || selected === group.kind;
         node.hidden = !included || !match.includes(q);
-        if (!node.hidden) n++;
+        if (!node.hidden) {
+          n++;
+          seconds += duration;
+        }
       }
-      $('count').textContent = n + ' 首';
+      $('count').textContent = n + ' 首' + (n && Number.isFinite(seconds) ? ' · ' + SongOrder.formatDuration(seconds) : '');
       $('empty').hidden = !!n;
       list.scrollTop =
         q || currentRow.hidden

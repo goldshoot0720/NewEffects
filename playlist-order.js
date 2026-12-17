@@ -28,7 +28,9 @@
     'メタモルフォーゼ','自己肯定感爆上げ↑↑しゅきしゅきソング','Agitato','世界一可愛い私','Love & Joy',
     'プラネタリウム','私たちのSTARTRAIL','700,000,000,000,000,000,000,000の空で','BAD SURPRISE','すーぱーびっぐらぶ！','Another World','純情エモーショナル',
     '恥ずかしいか青春は','キミに100パーセント','Zzz','ミカヅキ','ロックンロールは鳴り止まないっ',
-    'チェリー','だから僕は音楽を辞めた','POP STAR','奏','アイマイモコ','明日の私に幸あれ','宇宙的MYSTERY','なんとなく','ふしぎなきみ','MOVE MOVE','さよなら人類','すばらしい日々']);
+    'チェリー','だから僕は音楽を辞めた','POP STAR','奏','アイマイモコ','明日の私に幸あれ','宇宙的MYSTERY','なんとなく','ふしぎなきみ','MOVE MOVE','さよなら人類','すばらしい日々',
+    'ファイオー・ファイト！','グロウアップ','Sexy Sexy','バリバリ最強No.1','ミエナイチカラ ～INVISIBLE ONE～','SPIRIT','P0WER-悪霊退散-','ひまわり','65535','リンク～past and future～',
+    'コイノシルシ','たった一度の奇跡','ハッピークレセント','初めて恋をした記憶','すいみん不足','キズナノユクエ','アイノヨカン','かのん100%','夏色サプライズ','Oh! My☆God!!','ALL 4 YOU','LOVE KANON','Dangerholic','Beat the odds','over the top','アンビリーバブル','EGOIST','あぶく','Merry Go Round','黄昏ラビリンス','たそかれ','Twilight','誰ソ彼パピヨン回廊']);
   function group(items,reference=items){
     const byId=new Map(reference.filter(s=>s.id!=null).map(s=>[s.id,s]));
     const meta=new Map();   // 歌名（去掉語言標註）→ {語言, 首次出現順序}
@@ -63,6 +65,15 @@
     '異世界はスマートフォンとともに。':['Another World','純情エモーショナル'],
     '俺は星間国家の悪徳領主！':['宇宙的MYSTERY','なんとなく'],
     '宇宙人ムームー':['ふしぎなきみ','MOVE MOVE','さよなら人類','すばらしい日々'],
+    'プラオレ！～PRIDE OF ORANGE～':['ファイオー・ファイト！'],
+    '学校の怪談':['グロウアップ','Sexy Sexy'],
+    '地獄先生ぬ〜べ〜':['バリバリ最強No.1','ミエナイチカラ ～INVISIBLE ONE～','SPIRIT','P0WER-悪霊退散-','ひまわり'],
+    '16bitセンセーション ANOTHER LAYER':['65535','リンク～past and future～'],
+    '神のみぞ知るセカイ':['コイノシルシ','たった一度の奇跡','ハッピークレセント','初めて恋をした記憶','すいみん不足','キズナノユクエ','アイノヨカン','かのん100%','夏色サプライズ','Oh! My☆God!!','ALL 4 YOU','LOVE KANON'],
+    'トリリオンゲーム':['Dangerholic','Beat the odds','over the top','アンビリーバブル','EGOIST'],
+    'LIAR GAME':['あぶく'],
+    'ホテル・インヒューマンズ':['Merry Go Round'],
+    '誰ソ彼ホテル':['黄昏ラビリンス','たそかれ','Twilight','誰ソ彼パピヨン回廊'],
     '逆転裁判':['逆転Winner','人生は素晴らしい'],
     'Extreme Hearts':['大好きだよって叫ぶんだ','SUNRISE','HELLO HERO','明日へのBreakShoot'],
     '生徒会にも穴はある！':['風の中は走るっきゃないっ！','ぴ'],
@@ -125,5 +136,15 @@
   function numberedOption(category,offset){
     return numberLabel(category.firstNumber+offset)+'　'+optionLabel(category.items[offset],category);
   }
-  window.SongOrder={group,categories,optionLabel,numberLabel,categoryLabel,numberedOption};
+  function durationOf(song){
+    const file=song.audio || (song.file && song.file+'.mp3');
+    return file ? window.TrackSeconds?.[file.normalize('NFC')] : undefined;
+  }
+  function formatDuration(seconds){
+    if(!Number.isFinite(seconds)) return '—';
+    const total=Math.round(seconds), minutes=Math.floor(total/60);
+    const mm=minutes<60 ? minutes : Math.floor(minutes/60)+':'+String(minutes%60).padStart(2,'0');
+    return mm+':'+String(total%60).padStart(2,'0');
+  }
+  window.SongOrder={group,categories,optionLabel,numberLabel,categoryLabel,numberedOption,durationOf,formatDuration};
 })();

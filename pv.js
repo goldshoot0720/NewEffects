@@ -54,6 +54,39 @@ const ARTS = {
   move: {src:'assets/ref/cast/mumu-0.png', crop:[0,0,823,1825], faces:[[391,205]]},
   fare: {src:'assets/ref/cast/mumu-0.png', crop:[0,0,823,1825], faces:[[391,205]]},
   wonderful: {src:'assets/ref/cast/mumu-1.png', crop:[0,0,1085,1942], faces:[[564,218]]},
+  track130: {src:'assets/ref/cast/puraore-0.png', crop:[0,0,458,804], faces:[[237,233]]},
+  track131: {src:'assets/ref/cast/kaidan-5.png', crop:[0,0,736,1540], faces:[[424,166]]},
+  track132: {src:'assets/ref/cast/kaidan-0.png', crop:[0,0,367,1152], faces:[[177,130]]},
+  track133: {src:'assets/ref/cast/nube-0.png', crop:[0,0,694,1808], faces:[[239,305]]},
+  track134: {src:'assets/ref/cast/nube-7.png', crop:[0,0,1214,1662], faces:[[603,175]]},
+  track135: {src:'assets/ref/cast/nube-3.png', crop:[0,0,704,1480], faces:[[417,170]]},
+  track136: {src:'assets/ref/cast/nube-0.png', crop:[0,0,694,1808], faces:[[239,305]]},
+  track137: {src:'assets/ref/cast/nube-2.png', crop:[0,0,712,1447], faces:[[382,167]]},
+  track138: {src:'assets/ref/cast/bit-0.png', crop:[0,0,590,1451], faces:[[291,215]]},
+  track139: {src:'assets/ref/cast/bit-0.png', crop:[0,0,590,1451], faces:[[291,215]]},
+  track140: {src:'assets/ref/cast/kami-1.png', crop:[0,0,403,724], faces:[[219,92]]},
+  track141: {src:'assets/ref/cast/kami-11.png', crop:[0,0,358,878], faces:[[161,117]]},
+  track142: {src:'assets/ref/cast/kami-4.png', crop:[0,0,323,712], faces:[[160,106]]},
+  track143: {src:'assets/ref/cast/pencils-0.png', crop:[0,0,289,720], faces:[[126,81]]},
+  track144: {src:'assets/ref/cast/kami-8.png', crop:[0,0,261,873], faces:[[155,92]]},
+  track145: {src:'assets/ref/cast/kami-3.png', crop:[0,0,286,724], faces:[[132,90]]},
+  track146: {src:'assets/ref/cast/kami-2.png', crop:[0,0,420,722], faces:[[196,82]]},
+  track147: {src:'assets/ref/cast/kami-4.png', crop:[0,0,323,712], faces:[[160,106]]},
+  track148: {src:'assets/ref/cast/kami-4.png', crop:[0,0,323,712], faces:[[160,106]]},
+  track149: {src:'assets/ref/cast/kami-1.png', crop:[0,0,403,724], faces:[[219,92]]},
+  track150: {src:'assets/ref/cast/kami-4.png', crop:[0,0,323,712], faces:[[160,106]]},
+  track151: {src:'assets/ref/cast/kami-4.png', crop:[0,0,323,712], faces:[[160,106]]},
+  track152: {src:'assets/ref/cast/trillion-0.png', crop:[0,0,286,883], faces:[[96,81]]},
+  track153: {src:'assets/ref/cast/trillion-1.png', crop:[0,0,295,878], faces:[[160,76]]},
+  track154: {src:'assets/ref/cast/trillion-0.png', crop:[0,0,286,883], faces:[[96,81]]},
+  track155: {src:'assets/ref/cast/trillion-2.png', crop:[0,0,309,874], faces:[[156,83]]},
+  track156: {src:'assets/ref/cast/trillion-0.png', crop:[0,0,286,883], faces:[[96,81]]},
+  track157: {src:'assets/ref/cast/liar-1.png', crop:[0,0,318,1180], faces:[[201,88]]},
+  track158: {src:'assets/ref/cast/hotel-0.png', crop:[0,0,180,509], faces:[[64,47]]},
+  track159: {src:'assets/ref/cast/taso-0.png', crop:[0,0,348,949], faces:[[186,97]]},
+  track160: {src:'assets/ref/cast/taso-0.png', crop:[0,0,348,949], faces:[[186,97]]},
+  track161: {src:'assets/ref/cast/taso-1.png', crop:[0,0,467,1010], faces:[[151,83]]},
+  track162: {src:'assets/ref/cast/taso-0.png', crop:[0,0,348,949], faces:[[186,97]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -569,7 +602,106 @@ const SONGS = [
    cast:[['mumu',0,'ムームー','#4c60ae'],['mumu',1,'梅屋敷桜子','#dd5375'],['mumu',2,'デシマル','#307183'],['mumu',3,'鶴見アキヒロ','#b8822c'],['mumu',4,'鮫洲美輪','#4c60ae'],['mumu',5,'天空橋わたる','#dd5375'],['mumu',6,'六郷保','#307183'],['mumu',7,'花月園子','#b8822c'],['mumu',8,'シベリア','#4c60ae'],['mumu',9,'穴守順一郎','#dd5375']]},
   {title:'すばらしい日々', ver:'さくらこ＆ムームー', file:'subarashii-hibi', subs:'subarashii-hibi.srt', fill:'assets/ref/mumu/wonderful.json',
    theme:'sunrise', art:'wonderful', lead:1, centers:[1,0], noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'宇宙人ムームー', series:'宇宙人ムームー', kicker:'ED 2',
-   cast:[['mumu',0,'ムームー','#4c60ae'],['mumu',1,'梅屋敷桜子','#dd5375'],['mumu',2,'デシマル','#307183'],['mumu',3,'鶴見アキヒロ','#b8822c'],['mumu',4,'鮫洲美輪','#4c60ae'],['mumu',5,'天空橋わたる','#dd5375'],['mumu',6,'六郷保','#307183'],['mumu',7,'花月園子','#b8822c'],['mumu',8,'シベリア','#4c60ae'],['mumu',9,'穴守順一郎','#dd5375']]}
+   cast:[['mumu',0,'ムームー','#4c60ae'],['mumu',1,'梅屋敷桜子','#dd5375'],['mumu',2,'デシマル','#307183'],['mumu',3,'鶴見アキヒロ','#b8822c'],['mumu',4,'鮫洲美輪','#4c60ae'],['mumu',5,'天空橋わたる','#dd5375'],['mumu',6,'六郷保','#307183'],['mumu',7,'花月園子','#b8822c'],['mumu',8,'シベリア','#4c60ae'],['mumu',9,'穴守順一郎','#dd5375']]},
+  {title:'ファイオー・ファイト！', ver:'SMILE PRINCESS', file:'fai-o-fight', subs:'fai-o-fight.srt', fill:'assets/ref/puraore/hockey.json',
+   theme:'days', art:'track130', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'プラオレ！～PRIDE OF ORANGE～', series:'プラオレ！～PRIDE OF ORANGE～', kicker:'OP',
+   cast:[['puraore',0,'水沢愛佳','#4c60ae'],['puraore',1,'水沢彩佳','#dd5375'],['puraore',2,'清瀬優','#307183'],['puraore',3,'鷺沼梨子','#b8822c'],['puraore',4,'高木尚実','#4c60ae'],['puraore',5,'柳田薫子','#dd5375'],['puraore',6,'小野真美','#307183']]},
+  {title:'グロウアップ', ver:'織夢りちぇ', file:'grow-up', subs:'grow-up.srt', fill:'assets/ref/kaidan/riche.json',
+   theme:'pit', art:'track131', lead:5, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'学校の怪談', series:'学校の怪談', kicker:'OP · COVER',
+   cast:[['kaidan',0,'宮ノ下さつき','#4c60ae'],['kaidan',1,'恋ヶ窪桃子','#dd5375'],['kaidan',2,'青山ハジメ','#307183'],['kaidan',3,'柿ノ木レオ','#b8822c'],['kaidan',4,'宮ノ下敬一郎','#4c60ae'],['kaidan',5,'織夢りちぇ','#dd5375']]},
+  {title:'Sexy Sexy', ver:'CASCADE', file:'sexy-sexy', subs:'sexy-sexy.srt', fill:'assets/ref/kaidan/ghost.json',
+   theme:'twilight', art:'track132', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'学校の怪談', series:'学校の怪談', kicker:'ED',
+   cast:[['kaidan',0,'宮ノ下さつき','#4c60ae'],['kaidan',1,'恋ヶ窪桃子','#dd5375'],['kaidan',2,'青山ハジメ','#307183'],['kaidan',3,'柿ノ木レオ','#b8822c'],['kaidan',4,'宮ノ下敬一郎','#4c60ae']]},
+  {title:'バリバリ最強No.1', ver:'FEEL SO BAD', file:'bari-bari-no1', subs:'bari-bari-no1.srt', fill:'assets/ref/nube/bari-bari-no1.json',
+   theme:'sunrise', art:'track133', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'地獄先生ぬ〜べ〜', series:'地獄先生ぬ〜べ〜', kicker:'1996 · OP',
+   cast:[['nube',0,'鵺野鳴介','#4c60ae'],['nube',1,'立野広','#dd5375'],['nube',2,'稲葉郷子','#307183'],['nube',3,'細川美樹','#b8822c'],['nube',4,'木村克也','#4c60ae'],['nube',5,'栗田まこと','#dd5375'],['nube',6,'高橋律子','#307183'],['nube',7,'ゆきめ','#b8822c'],['nube',8,'玉藻京介','#4c60ae'],['nube',9,'山口晶','#dd5375'],['nube',10,'白戸秀一','#307183'],['nube',11,'中島法子','#b8822c'],['nube',12,'菊池静','#4c60ae'],['nube',13,'金田勝','#dd5375'],['nube',14,'木村愛美','#307183']]},
+  {title:'ミエナイチカラ ～INVISIBLE ONE～', ver:'B\'z（High Pitch）', file:'mienai-chikara', subs:'mienai-chikara.srt', fill:'assets/ref/nube/mienai-chikara.json',
+   theme:'voice', art:'track134', lead:7, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'地獄先生ぬ〜べ〜', series:'地獄先生ぬ〜べ〜', kicker:'1996 · ED 1',
+   cast:[['nube',0,'鵺野鳴介','#4c60ae'],['nube',1,'立野広','#dd5375'],['nube',2,'稲葉郷子','#307183'],['nube',3,'細川美樹','#b8822c'],['nube',4,'木村克也','#4c60ae'],['nube',5,'栗田まこと','#dd5375'],['nube',6,'高橋律子','#307183'],['nube',7,'ゆきめ','#b8822c'],['nube',8,'玉藻京介','#4c60ae'],['nube',9,'山口晶','#dd5375'],['nube',10,'白戸秀一','#307183'],['nube',11,'中島法子','#b8822c'],['nube',12,'菊池静','#4c60ae'],['nube',13,'金田勝','#dd5375'],['nube',14,'木村愛美','#307183']]},
+  {title:'SPIRIT', ver:'PAMELAH', file:'spirit', subs:'spirit.srt', fill:'assets/ref/nube/spirit.json',
+   theme:'summer', art:'track135', lead:3, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'地獄先生ぬ〜べ〜', series:'地獄先生ぬ〜べ〜', kicker:'1996 · ED 2',
+   cast:[['nube',0,'鵺野鳴介','#4c60ae'],['nube',1,'立野広','#dd5375'],['nube',2,'稲葉郷子','#307183'],['nube',3,'細川美樹','#b8822c'],['nube',4,'木村克也','#4c60ae'],['nube',5,'栗田まこと','#dd5375'],['nube',6,'高橋律子','#307183'],['nube',7,'ゆきめ','#b8822c'],['nube',8,'玉藻京介','#4c60ae'],['nube',9,'山口晶','#dd5375'],['nube',10,'白戸秀一','#307183'],['nube',11,'中島法子','#b8822c'],['nube',12,'菊池静','#4c60ae'],['nube',13,'金田勝','#dd5375'],['nube',14,'木村愛美','#307183']]},
+  {title:'P0WER-悪霊退散-', ver:'-真天地開闢集団-ジグザグ', file:'power-akuryo', subs:'power-akuryo.srt', fill:'assets/ref/nube/power-akuryo.json',
+   theme:'twilight', art:'track136', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'地獄先生ぬ〜べ〜', series:'地獄先生ぬ〜べ〜', kicker:'2025 · OP',
+   cast:[['nube',0,'鵺野鳴介','#4c60ae'],['nube',1,'立野広','#dd5375'],['nube',2,'稲葉郷子','#307183'],['nube',3,'細川美樹','#b8822c'],['nube',4,'木村克也','#4c60ae'],['nube',5,'栗田まこと','#dd5375'],['nube',6,'高橋律子','#307183'],['nube',7,'ゆきめ','#b8822c'],['nube',8,'玉藻京介','#4c60ae'],['nube',9,'山口晶','#dd5375'],['nube',10,'白戸秀一','#307183'],['nube',11,'中島法子','#b8822c'],['nube',12,'菊池静','#4c60ae'],['nube',13,'金田勝','#dd5375'],['nube',14,'木村愛美','#307183']]},
+  {title:'ひまわり', ver:'Chilli Beans.', file:'himawari', subs:'himawari.srt', fill:'assets/ref/nube/himawari.json',
+   theme:'days', art:'track137', lead:2, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'地獄先生ぬ〜べ〜', series:'地獄先生ぬ〜べ〜', kicker:'2025 · ED',
+   cast:[['nube',0,'鵺野鳴介','#4c60ae'],['nube',1,'立野広','#dd5375'],['nube',2,'稲葉郷子','#307183'],['nube',3,'細川美樹','#b8822c'],['nube',4,'木村克也','#4c60ae'],['nube',5,'栗田まこと','#dd5375'],['nube',6,'高橋律子','#307183'],['nube',7,'ゆきめ','#b8822c'],['nube',8,'玉藻京介','#4c60ae'],['nube',9,'山口晶','#dd5375'],['nube',10,'白戸秀一','#307183'],['nube',11,'中島法子','#b8822c'],['nube',12,'菊池静','#4c60ae'],['nube',13,'金田勝','#dd5375'],['nube',14,'木村愛美','#307183']]},
+  {title:'65535', ver:'中川翔子', file:'65535', subs:'65535.srt', fill:'assets/ref/bit/65535.json',
+   theme:'pit', art:'track138', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'16bitセンセーション ANOTHER LAYER', series:'16bitセンセーション ANOTHER LAYER', kicker:'OP',
+   cast:[['bit',0,'秋里コノハ','#4c60ae'],['bit',1,'六田守','#dd5375'],['bit',2,'上原メイ子','#307183'],['bit',3,'下田かおり','#b8822c'],['bit',4,'六田勝','#4c60ae'],['bit',5,'五味川清','#dd5375'],['bit',6,'山田冬夜','#307183']]},
+  {title:'リンク～past and future～', ver:'秋里コノハ（CV.古賀葵）', file:'link-past-and-future', subs:'link-past-and-future.srt', fill:'assets/ref/bit/link-past-and-future.json',
+   theme:'voice', art:'track139', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'16bitセンセーション ANOTHER LAYER', series:'16bitセンセーション ANOTHER LAYER', kicker:'ED',
+   cast:[['bit',0,'秋里コノハ','#4c60ae'],['bit',1,'六田守','#dd5375'],['bit',2,'上原メイ子','#307183'],['bit',3,'下田かおり','#b8822c'],['bit',4,'六田勝','#4c60ae'],['bit',5,'五味川清','#dd5375'],['bit',6,'山田冬夜','#307183']]},
+  {title:'コイノシルシ', ver:'神のみぞ知り隊', file:'koi-no-shirushi', subs:'koi-no-shirushi.srt', fill:'assets/ref/kami/koi-no-shirushi.json',
+   theme:'days', art:'track140', lead:1, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'神のみぞ知るセカイ', series:'神のみぞ知るセカイ', kicker:'1期 ED',
+   cast:[['kami',0,'桂木桂馬','#4c60ae'],['kami',1,'エルシィ','#dd5375'],['kami',2,'ハクア','#307183'],['kami',3,'鮎川天理','#b8822c'],['kami',4,'中川かのん','#4c60ae'],['kami',5,'高原歩美','#dd5375'],['kami',6,'青山美生','#307183'],['kami',7,'汐宮栞','#b8822c'],['kami',8,'小阪ちひろ','#4c60ae'],['kami',9,'春日楠','#dd5375'],['kami',10,'長瀬純','#307183'],['kami',11,'飛鳥空','#b8822c'],['kami',12,'九条月夜','#4c60ae'],['kami',13,'五位堂結','#dd5375'],['kami',14,'リューネ','#307183'],['kami',15,'ノーラ','#b8822c']]},
+  {title:'たった一度の奇跡', ver:'飛鳥空（CV.櫻井智）', file:'tatta-ichido-no-kiseki', subs:'tatta-ichido-no-kiseki.srt', fill:'assets/ref/kami/tatta-ichido-no-kiseki.json',
+   theme:'voice', art:'track141', lead:11, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'神のみぞ知るセカイ', series:'神のみぞ知るセカイ', kicker:'キャラクターソング',
+   cast:[['kami',0,'桂木桂馬','#4c60ae'],['kami',1,'エルシィ','#dd5375'],['kami',2,'ハクア','#307183'],['kami',3,'鮎川天理','#b8822c'],['kami',4,'中川かのん','#4c60ae'],['kami',5,'高原歩美','#dd5375'],['kami',6,'青山美生','#307183'],['kami',7,'汐宮栞','#b8822c'],['kami',8,'小阪ちひろ','#4c60ae'],['kami',9,'春日楠','#dd5375'],['kami',10,'長瀬純','#307183'],['kami',11,'飛鳥空','#b8822c'],['kami',12,'九条月夜','#4c60ae'],['kami',13,'五位堂結','#dd5375'],['kami',14,'リューネ','#307183'],['kami',15,'ノーラ','#b8822c']]},
+  {title:'ハッピークレセント', ver:'中川かのん（CV.東山奈央）', file:'happy-crescent', subs:'happy-crescent.srt', fill:'assets/ref/kami/happy-crescent.json',
+   theme:'summer', art:'track142', lead:4, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'神のみぞ知るセカイ', series:'神のみぞ知るセカイ', kicker:'キャラクターソング',
+   cast:[['kami',0,'桂木桂馬','#4c60ae'],['kami',1,'エルシィ','#dd5375'],['kami',2,'ハクア','#307183'],['kami',3,'鮎川天理','#b8822c'],['kami',4,'中川かのん','#4c60ae'],['kami',5,'高原歩美','#dd5375'],['kami',6,'青山美生','#307183'],['kami',7,'汐宮栞','#b8822c'],['kami',8,'小阪ちひろ','#4c60ae'],['kami',9,'春日楠','#dd5375'],['kami',10,'長瀬純','#307183'],['kami',11,'飛鳥空','#b8822c'],['kami',12,'九条月夜','#4c60ae'],['kami',13,'五位堂結','#dd5375'],['kami',14,'リューネ','#307183'],['kami',15,'ノーラ','#b8822c']]},
+  {title:'初めて恋をした記憶', ver:'2B PENCILS＆中川かのん', file:'hajimete-koi', subs:'hajimete-koi.srt', fill:'assets/ref/pencils/hajimete-koi.json',
+   theme:'twilight', art:'track143', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'神のみぞ知るセカイ', series:'神のみぞ知るセカイ', kicker:'女神篇 ED',
+   cast:[['pencils',0,'小阪ちひろ','#4c60ae'],['pencils',1,'高原歩美','#dd5375'],['pencils',2,'寺田京','#307183'],['pencils',3,'エルシィ','#b8822c'],['pencils',4,'五位堂結','#4c60ae']]},
+  {title:'すいみん不足', ver:'小阪ちひろ（CV.阿澄佳奈）', file:'suimin', subs:'suimin.srt', fill:'assets/ref/kami/suimin.json',
+   theme:'pit', art:'track144', lead:8, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'神のみぞ知るセカイ', series:'神のみぞ知るセカイ', kicker:'COVER',
+   cast:[['kami',0,'桂木桂馬','#4c60ae'],['kami',1,'エルシィ','#dd5375'],['kami',2,'ハクア','#307183'],['kami',3,'鮎川天理','#b8822c'],['kami',4,'中川かのん','#4c60ae'],['kami',5,'高原歩美','#dd5375'],['kami',6,'青山美生','#307183'],['kami',7,'汐宮栞','#b8822c'],['kami',8,'小阪ちひろ','#4c60ae'],['kami',9,'春日楠','#dd5375'],['kami',10,'長瀬純','#307183'],['kami',11,'飛鳥空','#b8822c'],['kami',12,'九条月夜','#4c60ae'],['kami',13,'五位堂結','#dd5375'],['kami',14,'リューネ','#307183'],['kami',15,'ノーラ','#b8822c']]},
+  {title:'キズナノユクエ', ver:'ユピテルの姉妹', file:'kizuna', subs:'kizuna.srt', fill:'assets/ref/kami/kizuna.json',
+   theme:'wind', art:'track145', lead:3, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'神のみぞ知るセカイ', series:'神のみぞ知るセカイ', kicker:'女神篇 ED',
+   cast:[['kami',0,'桂木桂馬','#4c60ae'],['kami',1,'エルシィ','#dd5375'],['kami',2,'ハクア','#307183'],['kami',3,'鮎川天理','#b8822c'],['kami',4,'中川かのん','#4c60ae'],['kami',5,'高原歩美','#dd5375'],['kami',6,'青山美生','#307183'],['kami',7,'汐宮栞','#b8822c'],['kami',8,'小阪ちひろ','#4c60ae'],['kami',9,'春日楠','#dd5375'],['kami',10,'長瀬純','#307183'],['kami',11,'飛鳥空','#b8822c'],['kami',12,'九条月夜','#4c60ae'],['kami',13,'五位堂結','#dd5375'],['kami',14,'リューネ','#307183'],['kami',15,'ノーラ','#b8822c']]},
+  {title:'アイノヨカン', ver:'神のみぞ知り隊', file:'ai-no-yokan', subs:'ai-no-yokan.srt', fill:'assets/ref/kami/ai-no-yokan.json',
+   theme:'sunrise', art:'track146', lead:2, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'神のみぞ知るセカイ', series:'神のみぞ知るセカイ', kicker:'2期 ED',
+   cast:[['kami',0,'桂木桂馬','#4c60ae'],['kami',1,'エルシィ','#dd5375'],['kami',2,'ハクア','#307183'],['kami',3,'鮎川天理','#b8822c'],['kami',4,'中川かのん','#4c60ae'],['kami',5,'高原歩美','#dd5375'],['kami',6,'青山美生','#307183'],['kami',7,'汐宮栞','#b8822c'],['kami',8,'小阪ちひろ','#4c60ae'],['kami',9,'春日楠','#dd5375'],['kami',10,'長瀬純','#307183'],['kami',11,'飛鳥空','#b8822c'],['kami',12,'九条月夜','#4c60ae'],['kami',13,'五位堂結','#dd5375'],['kami',14,'リューネ','#307183'],['kami',15,'ノーラ','#b8822c']]},
+  {title:'かのん100%', ver:'中川かのん（CV.東山奈央）', file:'kanon100', subs:'kanon100.srt', fill:'assets/ref/kami/kanon100.json',
+   theme:'summer', art:'track147', lead:4, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'神のみぞ知るセカイ', series:'神のみぞ知るセカイ', kicker:'OVA OP',
+   cast:[['kami',0,'桂木桂馬','#4c60ae'],['kami',1,'エルシィ','#dd5375'],['kami',2,'ハクア','#307183'],['kami',3,'鮎川天理','#b8822c'],['kami',4,'中川かのん','#4c60ae'],['kami',5,'高原歩美','#dd5375'],['kami',6,'青山美生','#307183'],['kami',7,'汐宮栞','#b8822c'],['kami',8,'小阪ちひろ','#4c60ae'],['kami',9,'春日楠','#dd5375'],['kami',10,'長瀬純','#307183'],['kami',11,'飛鳥空','#b8822c'],['kami',12,'九条月夜','#4c60ae'],['kami',13,'五位堂結','#dd5375'],['kami',14,'リューネ','#307183'],['kami',15,'ノーラ','#b8822c']]},
+  {title:'夏色サプライズ', ver:'中川かのん（CV.東山奈央）', file:'natsu-surprise', subs:'natsu-surprise.srt', fill:'assets/ref/kami/natsu-surprise.json',
+   theme:'summer', art:'track148', lead:4, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'神のみぞ知るセカイ', series:'神のみぞ知るセカイ', kicker:'OVA OP',
+   cast:[['kami',0,'桂木桂馬','#4c60ae'],['kami',1,'エルシィ','#dd5375'],['kami',2,'ハクア','#307183'],['kami',3,'鮎川天理','#b8822c'],['kami',4,'中川かのん','#4c60ae'],['kami',5,'高原歩美','#dd5375'],['kami',6,'青山美生','#307183'],['kami',7,'汐宮栞','#b8822c'],['kami',8,'小阪ちひろ','#4c60ae'],['kami',9,'春日楠','#dd5375'],['kami',10,'長瀬純','#307183'],['kami',11,'飛鳥空','#b8822c'],['kami',12,'九条月夜','#4c60ae'],['kami',13,'五位堂結','#dd5375'],['kami',14,'リューネ','#307183'],['kami',15,'ノーラ','#b8822c']]},
+  {title:'Oh! My☆God!!', ver:'エルシィ（CV.伊藤かな恵）', file:'oh-my-god', subs:'oh-my-god.srt', fill:'assets/ref/kami/oh-my-god.json',
+   theme:'days', art:'track149', lead:1, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'神のみぞ知るセカイ', series:'神のみぞ知るセカイ', kicker:'キャラクターソング',
+   cast:[['kami',0,'桂木桂馬','#4c60ae'],['kami',1,'エルシィ','#dd5375'],['kami',2,'ハクア','#307183'],['kami',3,'鮎川天理','#b8822c'],['kami',4,'中川かのん','#4c60ae'],['kami',5,'高原歩美','#dd5375'],['kami',6,'青山美生','#307183'],['kami',7,'汐宮栞','#b8822c'],['kami',8,'小阪ちひろ','#4c60ae'],['kami',9,'春日楠','#dd5375'],['kami',10,'長瀬純','#307183'],['kami',11,'飛鳥空','#b8822c'],['kami',12,'九条月夜','#4c60ae'],['kami',13,'五位堂結','#dd5375'],['kami',14,'リューネ','#307183'],['kami',15,'ノーラ','#b8822c']]},
+  {title:'ALL 4 YOU', ver:'中川かのん（CV.東山奈央）', file:'all-4-you', subs:'all-4-you.srt', fill:'assets/ref/kami/all-4-you.json',
+   theme:'summer', art:'track150', lead:4, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'神のみぞ知るセカイ', series:'神のみぞ知るセカイ', kicker:'キャラクターソング',
+   cast:[['kami',0,'桂木桂馬','#4c60ae'],['kami',1,'エルシィ','#dd5375'],['kami',2,'ハクア','#307183'],['kami',3,'鮎川天理','#b8822c'],['kami',4,'中川かのん','#4c60ae'],['kami',5,'高原歩美','#dd5375'],['kami',6,'青山美生','#307183'],['kami',7,'汐宮栞','#b8822c'],['kami',8,'小阪ちひろ','#4c60ae'],['kami',9,'春日楠','#dd5375'],['kami',10,'長瀬純','#307183'],['kami',11,'飛鳥空','#b8822c'],['kami',12,'九条月夜','#4c60ae'],['kami',13,'五位堂結','#dd5375'],['kami',14,'リューネ','#307183'],['kami',15,'ノーラ','#b8822c']]},
+  {title:'LOVE KANON', ver:'中川かのん（CV.東山奈央）', file:'love-kanon', subs:'love-kanon.srt', fill:'assets/ref/kami/love-kanon.json',
+   theme:'sunrise', art:'track151', lead:4, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'神のみぞ知るセカイ', series:'神のみぞ知るセカイ', kicker:'キャラクターソング',
+   cast:[['kami',0,'桂木桂馬','#4c60ae'],['kami',1,'エルシィ','#dd5375'],['kami',2,'ハクア','#307183'],['kami',3,'鮎川天理','#b8822c'],['kami',4,'中川かのん','#4c60ae'],['kami',5,'高原歩美','#dd5375'],['kami',6,'青山美生','#307183'],['kami',7,'汐宮栞','#b8822c'],['kami',8,'小阪ちひろ','#4c60ae'],['kami',9,'春日楠','#dd5375'],['kami',10,'長瀬純','#307183'],['kami',11,'飛鳥空','#b8822c'],['kami',12,'九条月夜','#4c60ae'],['kami',13,'五位堂結','#dd5375'],['kami',14,'リューネ','#307183'],['kami',15,'ノーラ','#b8822c']]},
+  {title:'Dangerholic', ver:'Snow Man', file:'dangerholic', subs:'dangerholic.srt', fill:'assets/ref/trillion/dangerholic.json',
+   theme:'twilight', art:'track152', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'トリリオンゲーム', series:'トリリオンゲーム', kicker:'ドラマ主題歌',
+   cast:[['trillion',0,'天王寺陽','#4c60ae'],['trillion',1,'平学','#dd5375'],['trillion',2,'黒龍キリカ','#307183'],['trillion',3,'祁答院一輝','#b8822c'],['trillion',4,'高橋凜々','#4c60ae'],['trillion',5,'黒龍一真','#dd5375'],['trillion',6,'長瀬','#307183'],['trillion',7,'水樹','#b8822c'],['trillion',8,'桜','#4c60ae'],['trillion',9,'二葉','#dd5375'],['trillion',10,'斜森','#307183'],['trillion',11,'巨椋','#b8822c'],['trillion',12,'蛇島透','#4c60ae'],['trillion',13,'皇','#dd5375'],['trillion',14,'白虎あかり','#307183'],['trillion',15,'功刀','#b8822c']]},
+  {title:'Beat the odds', ver:'&TEAM', file:'beat-the-odds', subs:'beat-the-odds.srt', fill:'assets/ref/trillion/beat-the-odds.json',
+   theme:'pit', art:'track153', lead:1, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'トリリオンゲーム', series:'トリリオンゲーム', kicker:'OP 1',
+   cast:[['trillion',0,'天王寺陽','#4c60ae'],['trillion',1,'平学','#dd5375'],['trillion',2,'黒龍キリカ','#307183'],['trillion',3,'祁答院一輝','#b8822c'],['trillion',4,'高橋凜々','#4c60ae'],['trillion',5,'黒龍一真','#dd5375'],['trillion',6,'長瀬','#307183'],['trillion',7,'水樹','#b8822c'],['trillion',8,'桜','#4c60ae'],['trillion',9,'二葉','#dd5375'],['trillion',10,'斜森','#307183'],['trillion',11,'巨椋','#b8822c'],['trillion',12,'蛇島透','#4c60ae'],['trillion',13,'皇','#dd5375'],['trillion',14,'白虎あかり','#307183'],['trillion',15,'功刀','#b8822c']]},
+  {title:'over the top', ver:'宮本浩次', file:'over-the-top', subs:'over-the-top.srt', fill:'assets/ref/trillion/over-the-top.json',
+   theme:'sunrise', art:'track154', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'トリリオンゲーム', series:'トリリオンゲーム', kicker:'OP 2',
+   cast:[['trillion',0,'天王寺陽','#4c60ae'],['trillion',1,'平学','#dd5375'],['trillion',2,'黒龍キリカ','#307183'],['trillion',3,'祁答院一輝','#b8822c'],['trillion',4,'高橋凜々','#4c60ae'],['trillion',5,'黒龍一真','#dd5375'],['trillion',6,'長瀬','#307183'],['trillion',7,'水樹','#b8822c'],['trillion',8,'桜','#4c60ae'],['trillion',9,'二葉','#dd5375'],['trillion',10,'斜森','#307183'],['trillion',11,'巨椋','#b8822c'],['trillion',12,'蛇島透','#4c60ae'],['trillion',13,'皇','#dd5375'],['trillion',14,'白虎あかり','#307183'],['trillion',15,'功刀','#b8822c']]},
+  {title:'アンビリーバブル', ver:'Klang Ruler', file:'unbelievable', subs:'unbelievable.srt', fill:'assets/ref/trillion/unbelievable.json',
+   theme:'days', art:'track155', lead:2, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'トリリオンゲーム', series:'トリリオンゲーム', kicker:'ED 1',
+   cast:[['trillion',0,'天王寺陽','#4c60ae'],['trillion',1,'平学','#dd5375'],['trillion',2,'黒龍キリカ','#307183'],['trillion',3,'祁答院一輝','#b8822c'],['trillion',4,'高橋凜々','#4c60ae'],['trillion',5,'黒龍一真','#dd5375'],['trillion',6,'長瀬','#307183'],['trillion',7,'水樹','#b8822c'],['trillion',8,'桜','#4c60ae'],['trillion',9,'二葉','#dd5375'],['trillion',10,'斜森','#307183'],['trillion',11,'巨椋','#b8822c'],['trillion',12,'蛇島透','#4c60ae'],['trillion',13,'皇','#dd5375'],['trillion',14,'白虎あかり','#307183'],['trillion',15,'功刀','#b8822c']]},
+  {title:'EGOIST', ver:'imase', file:'egoist', subs:'egoist.srt', fill:'assets/ref/trillion/egoist.json',
+   theme:'voice', art:'track156', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'トリリオンゲーム', series:'トリリオンゲーム', kicker:'ED 2',
+   cast:[['trillion',0,'天王寺陽','#4c60ae'],['trillion',1,'平学','#dd5375'],['trillion',2,'黒龍キリカ','#307183'],['trillion',3,'祁答院一輝','#b8822c'],['trillion',4,'高橋凜々','#4c60ae'],['trillion',5,'黒龍一真','#dd5375'],['trillion',6,'長瀬','#307183'],['trillion',7,'水樹','#b8822c'],['trillion',8,'桜','#4c60ae'],['trillion',9,'二葉','#dd5375'],['trillion',10,'斜森','#307183'],['trillion',11,'巨椋','#b8822c'],['trillion',12,'蛇島透','#4c60ae'],['trillion',13,'皇','#dd5375'],['trillion',14,'白虎あかり','#307183'],['trillion',15,'功刀','#b8822c']]},
+  {title:'あぶく', ver:'ヨルシカ', file:'abuku', subs:'abuku.srt', fill:'assets/ref/liar/abuku.json',
+   theme:'twilight', art:'track157', lead:1, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'LIAR GAME', series:'LIAR GAME', kicker:'OP',
+   cast:[['liar',0,'カンザキナオ','#4c60ae'],['liar',1,'アキヤマシンイチ','#dd5375'],['liar',2,'フクナガユウジ','#307183'],['liar',3,'ヨコヤノリヒコ','#b8822c'],['liar',4,'フジサワカズオ','#4c60ae'],['liar',5,'エダテルユキ','#dd5375'],['liar',6,'キクザワタカヒロ','#307183'],['liar',7,'キタムラヒロト','#b8822c'],['liar',8,'サトウテツゾウ','#4c60ae'],['liar',9,'タムラマキコ','#dd5375'],['liar',10,'ダンノダイスケ','#307183'],['liar',11,'ツノダコウスケ','#b8822c'],['liar',12,'ニシハラレイナ','#4c60ae'],['liar',13,'フジタシンゴ','#dd5375'],['liar',14,'ホソエジュン','#307183'],['liar',15,'マキハラユキ','#b8822c'],['liar',16,'マツバラフミオ','#4c60ae'],['liar',17,'ミウラタカヨシ','#dd5375'],['liar',18,'ミヤハラヒトミ','#307183'],['liar',19,'アカギコウタ','#b8822c'],['liar',20,'イケゾエケンジ','#4c60ae'],['liar',21,'シバヤマユウスケ','#dd5375'],['liar',22,'タジマカケル','#307183'],['liar',23,'ツムラアキラ','#b8822c'],['liar',24,'ハセガワヒロシ','#4c60ae'],['liar',25,'ムラタマコト','#dd5375'],['liar',26,'ワダタツジ','#307183'],['liar',27,'キクチショウ','#b8822c'],['liar',28,'コサカタダコ','#4c60ae'],['liar',29,'ニシダユウイチ','#dd5375'],['liar',30,'レロニラ','#307183'],['liar',31,'ネアルコ','#b8822c'],['liar',32,'ソラリオ','#4c60ae'],['liar',33,'谷村光男','#dd5375']]},
+  {title:'Merry Go Round', ver:'NOA', file:'merry-go-round', subs:'merry-go-round.srt', fill:'assets/ref/hotel/merry-go-round.json',
+   theme:'voice', art:'track158', lead:0, centers:[0,1], noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'ホテル・インヒューマンズ', series:'ホテル・インヒューマンズ', kicker:'ED',
+   cast:[['hotel',0,'星生朗','#4c60ae'],['hotel',1,'灰咲沙羅','#dd5375'],['hotel',2,'桐原シバ','#307183'],['hotel',3,'ドクター','#b8822c'],['hotel',4,'ロイ・マードック','#4c60ae'],['hotel',5,'泉子','#dd5375'],['hotel',6,'シャオ','#307183'],['hotel',7,'加瀬俊哉','#b8822c'],['hotel',8,'ニナ','#4c60ae'],['hotel',9,'長谷川伊織','#dd5375'],['hotel',10,'リンゴ・アデール','#307183'],['hotel',11,'門脇善典','#b8822c'],['hotel',12,'鈴村篤彦','#4c60ae'],['hotel',13,'ダニカ','#dd5375'],['hotel',14,'チェタナ','#307183'],['hotel',15,'与田昴','#b8822c'],['hotel',16,'ヒューズ','#4c60ae'],['hotel',17,'岸','#dd5375'],['hotel',18,'関谷','#307183'],['hotel',19,'浅見','#b8822c'],['hotel',20,'松来光留','#4c60ae'],['hotel',21,'松来満留','#dd5375'],['hotel',22,'空島実歌','#307183']]},
+  {title:'黄昏ラビリンス', ver:'不破湊', file:'tasogare-labyrinth', subs:'tasogare-labyrinth.srt', fill:'assets/ref/taso/tasogare-labyrinth.json',
+   theme:'pit', art:'track159', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'誰ソ彼ホテル', series:'誰ソ彼ホテル', kicker:'蕾 · 主題歌',
+   cast:[['taso',0,'塚原音子','#4c60ae'],['taso',1,'阿鳥遥斗','#dd5375'],['taso',2,'大外聖生','#307183'],['taso',3,'支配人','#b8822c'],['taso',4,'ルリ','#4c60ae'],['taso',5,'瑪瑙','#dd5375'],['taso',6,'切子','#307183']]},
+  {title:'たそかれ', ver:'吉澤嘉代子', file:'tasokare', subs:'tasokare.srt', fill:'assets/ref/taso/tasokare.json',
+   theme:'twilight', art:'track160', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'誰ソ彼ホテル', series:'誰ソ彼ホテル', kicker:'OP',
+   cast:[['taso',0,'塚原音子','#4c60ae'],['taso',1,'阿鳥遥斗','#dd5375'],['taso',2,'大外聖生','#307183'],['taso',3,'支配人','#b8822c'],['taso',4,'ルリ','#4c60ae'],['taso',5,'瑪瑙','#dd5375'],['taso',6,'切子','#307183']]},
+  {title:'Twilight', ver:'りぶ', file:'twilight-rib', subs:'twilight-rib.srt', fill:'assets/ref/taso/twilight-rib.json',
+   theme:'wind', art:'track161', lead:1, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'誰ソ彼ホテル', series:'誰ソ彼ホテル', kicker:'ED',
+   cast:[['taso',0,'塚原音子','#4c60ae'],['taso',1,'阿鳥遥斗','#dd5375'],['taso',2,'大外聖生','#307183'],['taso',3,'支配人','#b8822c'],['taso',4,'ルリ','#4c60ae'],['taso',5,'瑪瑙','#dd5375'],['taso',6,'切子','#307183']]},
+  {title:'誰ソ彼パピヨン回廊', ver:'ALI PROJECT', file:'papillon', subs:'papillon.srt', fill:'assets/ref/taso/papillon.json',
+   theme:'twilight', art:'track162', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'誰ソ彼ホテル', series:'誰ソ彼ホテル', kicker:'主題歌',
+   cast:[['taso',0,'塚原音子','#4c60ae'],['taso',1,'阿鳥遥斗','#dd5375'],['taso',2,'大外聖生','#307183'],['taso',3,'支配人','#b8822c'],['taso',4,'ルリ','#4c60ae'],['taso',5,'瑪瑙','#dd5375'],['taso',6,'切子','#307183']]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -734,12 +866,16 @@ const BASE_CHARACTER_GROUPS = [
   {sheet:'idol',title:'RISE 五人 · 演出服',src:'assets/ref/rise5.webp',colors:['#284b92','#f1c265'],count:5,solo:true,lineup:true},
   {sheet:'stage',title:'舞台九人 · 黃昏演出',src:'assets/ref/stage9.webp',colors:['#918be8','#f9b38e'],count:9,solo:true,lineup:true}
 ];
-// 大編制分兩組輪替，全身仍清楚可見。第一組由主唱居中，兩組合計每人一次。
+// 每組最多六人，先把主唱排在第一組中央，其餘角色平均分配。
 function splitLineup(){
-  const count=Math.ceil(MEMBERS.length/2), first=SUPPORTING.slice(0,count-CENTERS.length);
-  const second=SUPPORTING.slice(first.length);
-  first.splice(Math.floor(first.length/2),0,...CENTERS);
-  return [first,second].map(group=>({
+  const count=Math.ceil(MEMBERS.length/6), rest=SUPPORTING.slice();
+  const groups=Array.from({length:count},(_,i)=>{
+    const size=Math.floor(MEMBERS.length/count)+(i<MEMBERS.length%count ? 1 : 0);
+    const group=rest.splice(0,i===0 ? size-CENTERS.length : size);
+    if(i===0) group.splice(Math.floor(group.length/2),0,...CENTERS);
+    return group;
+  });
+  return groups.map(group=>({
     sheet:song.cast[0][0], title:song.series, src:ART.src, colors:[T.accent,T.cool],
     count:group.length, indices:group.map(i=>MEMBERS[i].idx), solo:true, lineup:true
   }));
@@ -757,9 +893,9 @@ const CHARACTER_GROUPS = song.cast[0][0] === 'anaru'
   ? [{sheet:'aiura', title:'あいうら · 奏香・彩生・歩子', src:'assets/ref/aiura-group.png', colors:['#7fbfba','#ffe3b2'], count:3, solo:true}]
   : song.cast[0][0] === 'growup'
   ? [{sheet:'growup', title:'ひまわりサーカス · 十人', src:'assets/ref/growup/group.png', colors:['#e8a72f','#ffd968'], count:10, solo:true}]
-  : ['mil','riot','seika','mumu'].includes(song.cast[0][0])
+  : ['mil','riot','seika','mumu','nube','kami','trillion','liar','hotel'].includes(song.cast[0][0])
   ? splitLineup()
-  : ['major','since','ace','unmei','gnosina','gnosina1','gnosinaBeyond','shiunji','lemon','turkey','kirare','ortensia','lights','tenro','isesuma'].includes(song.cast[0][0])
+  : ['major','since','ace','unmei','gnosina','gnosina1','gnosinaBeyond','shiunji','lemon','turkey','kirare','ortensia','lights','tenro','isesuma','puraore','kaidan','bit','pencils','taso'].includes(song.cast[0][0])
   ? [{sheet:song.cast[0][0], title:song.series, src:ART.src, colors:[T.accent,T.cool], count:MEMBERS.length, indices:MEMBERS.map(m=>m.idx), solo:true, lineup:true}]
   : song.cast[0][0] === 'hatsuboshi'
   ? [{sheet:'hatsuboshi',title:song.kicker,src:ART.src,colors:[T.accent,T.cool],count:MEMBERS.length,solo:true}]
@@ -3061,7 +3197,8 @@ function preview(buf){
   });
   play.disabled = false;
   PVControls.setPlaying(false);
-  $('#duration').textContent = fmt(A.dur);
+  const duration = SongOrder.formatDuration(A.dur);
+  $('#duration').textContent = duration;
   play.onclick = () => {
     window.PV.hold=false;
     if(audio.currentTime>=A.dur) audio.currentTime=0;
@@ -3102,10 +3239,10 @@ function preview(buf){
       }
     }
     if(!seekDragging){ writingSeek = true; seek.value = Math.round(t/A.dur*1000); writingSeek = false; }
-    const elapsed=fmt(t);
+    const elapsed=t>=A.dur ? duration : fmt(t);
     if(time.textContent!==elapsed || !seek.hasAttribute('aria-valuetext')){
       time.textContent=elapsed;
-      seek.setAttribute('aria-valuetext',elapsed+' / '+fmt(A.dur));
+      seek.setAttribute('aria-valuetext',elapsed+' / '+duration);
     }
     PVControls.trackFill(seek);
     $('#ui').classList.toggle('idle', !audio.paused && !$('#ui').contains(document.activeElement) && performance.now() - idle > 2500);

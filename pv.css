@@ -485,6 +485,8 @@ input[type='range']:hover {
 }
 #count {
   margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   font-size: 13px;
   color: var(--muted);
 }
@@ -594,6 +596,10 @@ input[type='range']:hover {
   overflow: hidden;
 }
 .track-copy {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 8px;
   min-width: 0;
 }
 .track-copy strong,
@@ -604,15 +610,19 @@ input[type='range']:hover {
   overflow: hidden;
 }
 .track-copy strong {
+  grid-column: 1 / -1;
   font-size: 14px;
   font-weight: 600;
 }
-.track-copy small {
+.track-copy small,
+.track-duration {
   font-size: 12px;
   color: var(--timer);
-  margin-top: 4px;
 }
-.track[aria-current] small {
+.track-duration {
+  font-variant-numeric: tabular-nums;
+}
+.track[aria-current] :is(small, .track-duration) {
   color: var(--selected-sub);
 }
 .bars {

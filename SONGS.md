@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 102 個不同曲名、129 個可播放版本。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 135 個不同曲名、162 個可播放版本，總時長 10:08:12。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -133,3 +133,36 @@
 | 127 | [MOVE MOVE](https://neweffects.vercel.app/pv.html?track=127) | a子 |
 | 128 | [さよなら人類](https://neweffects.vercel.app/pv.html?track=128) | さくらこ＆ムームー |
 | 129 | [すばらしい日々](https://neweffects.vercel.app/pv.html?track=129) | さくらこ＆ムームー |
+| 130 | [ファイオー・ファイト！](https://neweffects.vercel.app/pv.html?track=130) | SMILE PRINCESS |
+| 131 | [グロウアップ](https://neweffects.vercel.app/pv.html?track=131) | 織夢りちぇ |
+| 132 | [Sexy Sexy](https://neweffects.vercel.app/pv.html?track=132) | CASCADE |
+| 133 | [バリバリ最強No.1](https://neweffects.vercel.app/pv.html?track=133) | FEEL SO BAD |
+| 134 | [ミエナイチカラ ～INVISIBLE ONE～](https://neweffects.vercel.app/pv.html?track=134) | B'z（High Pitch） |
+| 135 | [SPIRIT](https://neweffects.vercel.app/pv.html?track=135) | PAMELAH |
+| 136 | [P0WER-悪霊退散-](https://neweffects.vercel.app/pv.html?track=136) | -真天地開闢集団-ジグザグ |
+| 137 | [ひまわり](https://neweffects.vercel.app/pv.html?track=137) | Chilli Beans. |
+| 138 | [65535](https://neweffects.vercel.app/pv.html?track=138) | 中川翔子 |
+| 139 | [リンク～past and future～](https://neweffects.vercel.app/pv.html?track=139) | 秋里コノハ（CV.古賀葵） |
+| 140 | [コイノシルシ](https://neweffects.vercel.app/pv.html?track=140) | 神のみぞ知り隊 |
+| 141 | [たった一度の奇跡](https://neweffects.vercel.app/pv.html?track=141) | 飛鳥空（CV.櫻井智） |
+| 142 | [ハッピークレセント](https://neweffects.vercel.app/pv.html?track=142) | 中川かのん（CV.東山奈央） |
+| 143 | [初めて恋をした記憶](https://neweffects.vercel.app/pv.html?track=143) | 2B PENCILS＆中川かのん |
+| 144 | [すいみん不足](https://neweffects.vercel.app/pv.html?track=144) | 小阪ちひろ（CV.阿澄佳奈） |
+| 145 | [キズナノユクエ](https://neweffects.vercel.app/pv.html?track=145) | ユピテルの姉妹 |
+| 146 | [アイノヨカン](https://neweffects.vercel.app/pv.html?track=146) | 神のみぞ知り隊 |
+| 147 | [かのん100%](https://neweffects.vercel.app/pv.html?track=147) | 中川かのん（CV.東山奈央） |
+| 148 | [夏色サプライズ](https://neweffects.vercel.app/pv.html?track=148) | 中川かのん（CV.東山奈央） |
+| 149 | [Oh! My☆God!!](https://neweffects.vercel.app/pv.html?track=149) | エルシィ（CV.伊藤かな恵） |
+| 150 | [ALL 4 YOU](https://neweffects.vercel.app/pv.html?track=150) | 中川かのん（CV.東山奈央） |
+| 151 | [LOVE KANON](https://neweffects.vercel.app/pv.html?track=151) | 中川かのん（CV.東山奈央） |
+| 152 | [Dangerholic](https://neweffects.vercel.app/pv.html?track=152) | Snow Man |
+| 153 | [Beat the odds](https://neweffects.vercel.app/pv.html?track=153) | &TEAM |
+| 154 | [over the top](https://neweffects.vercel.app/pv.html?track=154) | 宮本浩次 |
+| 155 | [アンビリーバブル](https://neweffects.vercel.app/pv.html?track=155) | Klang Ruler |
+| 156 | [EGOIST](https://neweffects.vercel.app/pv.html?track=156) | imase |
+| 157 | [あぶく](https://neweffects.vercel.app/pv.html?track=157) | ヨルシカ |
+| 158 | [Merry Go Round](https://neweffects.vercel.app/pv.html?track=158) | NOA |
+| 159 | [黄昏ラビリンス](https://neweffects.vercel.app/pv.html?track=159) | 不破湊 |
+| 160 | [たそかれ](https://neweffects.vercel.app/pv.html?track=160) | 吉澤嘉代子 |
+| 161 | [Twilight](https://neweffects.vercel.app/pv.html?track=161) | りぶ |
+| 162 | [誰ソ彼パピヨン回廊](https://neweffects.vercel.app/pv.html?track=162) | ALI PROJECT |

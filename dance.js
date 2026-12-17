@@ -299,7 +299,7 @@ function frame(dt, playing){
     m.blinkT = Math.max(0, m.blinkT - dt);
   }
 
-  const wings = prefs.danceStyle==='anime' && cnt>=10 && ['mil','riot','seika','mumu'].includes(set);
+  const wings = prefs.danceStyle==='anime' && cnt>=10 && ['mil','riot','seika','mumu','nube','kami','trillion','liar','hotel'].includes(set);
   const slots = wings ? wingSlots(order.length,centers.length===2)
     : centers.length===2 && order.length<=6 ? [[.07,.60],[.20,.60],[.32,.60],[.68,.60],[.80,.60],[.93,.60]] : backSlots(order.length);
   order.forEach((mi, k) => {

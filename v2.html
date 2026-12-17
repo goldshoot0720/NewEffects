@@ -221,6 +221,8 @@ kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2p
 #songs li.on .no{color:var(--pink)}
 #songs .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #songs li.on .nm{color:var(--pink2);font-weight:700}
+#songs .meta{display:grid;justify-items:end;gap:2px;flex:none}
+#songs .track-duration{font-size:12px;font-variant-numeric:tabular-nums}
 #songs .st{font-size:11.5px;color:var(--muted);flex:none}
 #songs .st.ok{color:#7fe0b0}
 #songs .del{border:0;background:none;color:var(--muted);cursor:pointer;opacity:0;padding:0 2px;font-size:15px;flex:none}
@@ -345,6 +347,7 @@ kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2p
 
 <script src="volume.js"></script>
 <script src="loop.js"></script>
+<script src="track-durations.js"></script>
 <script src="playlist-order.js"></script>
 <script src="lyric-text.js"></script>
 <script>
@@ -614,7 +617,40 @@ const DEFAULT_SONGS = [
   {id:'qH93FeygK5w',title:'ふしぎなきみ [サバシスター]',audio:'fushigi-na-kimi.mp3',subs:'fushigi-na-kimi.srt',fill:'assets/ref/mumu/fushi.json',cover:'assets/ref/cast/mumu-1.png',lead:1,cast:'mumu'},
   {id:'BNYiiWdIIB0',title:'MOVE MOVE [a子]',audio:'move-move.mp3',subs:'move-move.srt',fill:'assets/ref/mumu/move.json',cover:'assets/ref/cast/mumu-0.png',lead:0,cast:'mumu'},
   {id:'zfTpAeaGjnE',title:'さよなら人類 [さくらこ＆ムームー]',audio:'sayonara-jinrui.mp3',subs:'sayonara-jinrui.srt',fill:'assets/ref/mumu/fare.json',cover:'assets/ref/cast/mumu-0.png',lead:0,centers:[1,0], cast:'mumu'},
-  {id:'psM6yRotcSI',title:'すばらしい日々 [さくらこ＆ムームー]',audio:'subarashii-hibi.mp3',subs:'subarashii-hibi.srt',fill:'assets/ref/mumu/wonderful.json',cover:'assets/ref/cast/mumu-1.png',lead:1,centers:[1,0], cast:'mumu'}
+  {id:'psM6yRotcSI',title:'すばらしい日々 [さくらこ＆ムームー]',audio:'subarashii-hibi.mp3',subs:'subarashii-hibi.srt',fill:'assets/ref/mumu/wonderful.json',cover:'assets/ref/cast/mumu-1.png',lead:1,centers:[1,0], cast:'mumu'},
+  {id:'5LlAePbsKB8',title:'ファイオー・ファイト！ [SMILE PRINCESS]',audio:'fai-o-fight.mp3',subs:'fai-o-fight.srt',fill:'assets/ref/puraore/hockey.json',cover:'assets/ref/cast/puraore-0.png',lead:0,cast:'puraore'},
+  {id:'La0hsfMM6ZQ',title:'グロウアップ [織夢りちぇ]',audio:'grow-up.mp3',subs:'grow-up.srt',fill:'assets/ref/kaidan/riche.json',cover:'assets/ref/cast/kaidan-5.png',lead:5,cast:'kaidan'},
+  {id:'9LfXBsKvCb8',title:'Sexy Sexy [CASCADE]',audio:'sexy-sexy.mp3',subs:'sexy-sexy.srt',fill:'assets/ref/kaidan/ghost.json',cover:'assets/ref/cast/kaidan-0.png',lead:0,cast:'kaidanED'},
+  {id:'bari-bari-no1',title:'バリバリ最強No.1 [FEEL SO BAD]',audio:'bari-bari-no1.mp3',subs:'bari-bari-no1.srt',fill:'assets/ref/nube/bari-bari-no1.json',cover:'assets/ref/cast/nube-0.png',lead:0,cast:'nube'},
+  {id:'WfkwXy6Vgi4',title:'ミエナイチカラ ～INVISIBLE ONE～ [B\'z（High Pitch）]',audio:'mienai-chikara.mp3',subs:'mienai-chikara.srt',fill:'assets/ref/nube/mienai-chikara.json',cover:'assets/ref/cast/nube-7.png',lead:7,cast:'nube'},
+  {id:'FTwKZcNnBd0',title:'SPIRIT [PAMELAH]',audio:'spirit.mp3',subs:'spirit.srt',fill:'assets/ref/nube/spirit.json',cover:'assets/ref/cast/nube-3.png',lead:3,cast:'nube'},
+  {id:'bezvNBpQk0E',title:'P0WER-悪霊退散- [-真天地開闢集団-ジグザグ]',audio:'power-akuryo.mp3',subs:'power-akuryo.srt',fill:'assets/ref/nube/power-akuryo.json',cover:'assets/ref/cast/nube-0.png',lead:0,cast:'nube'},
+  {id:'yhnJAI2qPRY',title:'ひまわり [Chilli Beans.]',audio:'himawari.mp3',subs:'himawari.srt',fill:'assets/ref/nube/himawari.json',cover:'assets/ref/cast/nube-2.png',lead:2,cast:'nube'},
+  {id:'6xXu0cneaSY',title:'65535 [中川翔子]',audio:'65535.mp3',subs:'65535.srt',fill:'assets/ref/bit/65535.json',cover:'assets/ref/cast/bit-0.png',lead:0,cast:'bit'},
+  {id:'-ubJ_DIm2P8',title:'リンク～past and future～ [秋里コノハ（CV.古賀葵）]',audio:'link-past-and-future.mp3',subs:'link-past-and-future.srt',fill:'assets/ref/bit/link-past-and-future.json',cover:'assets/ref/cast/bit-0.png',lead:0,cast:'bit'},
+  {id:'0esUbeigC6s',title:'コイノシルシ [神のみぞ知り隊]',audio:'koi-no-shirushi.mp3',subs:'koi-no-shirushi.srt',fill:'assets/ref/kami/koi-no-shirushi.json',cover:'assets/ref/cast/kami-1.png',lead:1,cast:'kami'},
+  {id:'zPXk5EZXpRA',title:'たった一度の奇跡 [飛鳥空（CV.櫻井智）]',audio:'tatta-ichido-no-kiseki.mp3',subs:'tatta-ichido-no-kiseki.srt',fill:'assets/ref/kami/tatta-ichido-no-kiseki.json',cover:'assets/ref/cast/kami-11.png',lead:11,cast:'kami'},
+  {id:'dQ0oNQWjGes',title:'ハッピークレセント [中川かのん（CV.東山奈央）]',audio:'happy-crescent.mp3',subs:'happy-crescent.srt',fill:'assets/ref/kami/happy-crescent.json',cover:'assets/ref/cast/kami-4.png',lead:4,cast:'kami'},
+  {id:'P5OO6p_FKnM',title:'初めて恋をした記憶 [2B PENCILS＆中川かのん]',audio:'hajimete-koi.mp3',subs:'hajimete-koi.srt',fill:'assets/ref/pencils/hajimete-koi.json',cover:'assets/ref/cast/pencils-0.png',lead:0,cast:'pencils'},
+  {id:'5IINGJujlXA',title:'すいみん不足 [小阪ちひろ（CV.阿澄佳奈）]',audio:'suimin.mp3',subs:'suimin.srt',fill:'assets/ref/kami/suimin.json',cover:'assets/ref/cast/kami-8.png',lead:8,cast:'kami'},
+  {id:'JuyT26Ap3sk',title:'キズナノユクエ [ユピテルの姉妹]',audio:'kizuna.mp3',subs:'kizuna.srt',fill:'assets/ref/kami/kizuna.json',cover:'assets/ref/cast/kami-3.png',lead:3,cast:'kami'},
+  {id:'QJHeYeZiqeg',title:'アイノヨカン [神のみぞ知り隊]',audio:'ai-no-yokan.mp3',subs:'ai-no-yokan.srt',fill:'assets/ref/kami/ai-no-yokan.json',cover:'assets/ref/cast/kami-2.png',lead:2,cast:'kami'},
+  {id:'QyGHt6iGqgI',title:'かのん100% [中川かのん（CV.東山奈央）]',audio:'kanon100.mp3',subs:'kanon100.srt',fill:'assets/ref/kami/kanon100.json',cover:'assets/ref/cast/kami-4.png',lead:4,cast:'kami'},
+  {id:'TO68TgqXRwI',title:'夏色サプライズ [中川かのん（CV.東山奈央）]',audio:'natsu-surprise.mp3',subs:'natsu-surprise.srt',fill:'assets/ref/kami/natsu-surprise.json',cover:'assets/ref/cast/kami-4.png',lead:4,cast:'kami'},
+  {id:'OREus3lwt5Q',title:'Oh! My☆God!! [エルシィ（CV.伊藤かな恵）]',audio:'oh-my-god.mp3',subs:'oh-my-god.srt',fill:'assets/ref/kami/oh-my-god.json',cover:'assets/ref/cast/kami-1.png',lead:1,cast:'kami'},
+  {id:'dxnXvh2CTTM',title:'ALL 4 YOU [中川かのん（CV.東山奈央）]',audio:'all-4-you.mp3',subs:'all-4-you.srt',fill:'assets/ref/kami/all-4-you.json',cover:'assets/ref/cast/kami-4.png',lead:4,cast:'kami'},
+  {id:'TWAtxbr3DPs',title:'LOVE KANON [中川かのん（CV.東山奈央）]',audio:'love-kanon.mp3',subs:'love-kanon.srt',fill:'assets/ref/kami/love-kanon.json',cover:'assets/ref/cast/kami-4.png',lead:4,cast:'kami'},
+  {id:'i-PnC1tYnGM',title:'Dangerholic [Snow Man]',audio:'dangerholic.mp3',subs:'dangerholic.srt',fill:'assets/ref/trillion/dangerholic.json',cover:'assets/ref/cast/trillion-0.png',lead:0,cast:'trillion'},
+  {id:'9mWZcpKZ_vQ',title:'Beat the odds [&TEAM]',audio:'beat-the-odds.mp3',subs:'beat-the-odds.srt',fill:'assets/ref/trillion/beat-the-odds.json',cover:'assets/ref/cast/trillion-1.png',lead:1,cast:'trillion'},
+  {id:'e3-TFUTPVS4',title:'over the top [宮本浩次]',audio:'over-the-top.mp3',subs:'over-the-top.srt',fill:'assets/ref/trillion/over-the-top.json',cover:'assets/ref/cast/trillion-0.png',lead:0,cast:'trillion'},
+  {id:'K_dopQXEzi0',title:'アンビリーバブル [Klang Ruler]',audio:'unbelievable.mp3',subs:'unbelievable.srt',fill:'assets/ref/trillion/unbelievable.json',cover:'assets/ref/cast/trillion-2.png',lead:2,cast:'trillion'},
+  {id:'BtwiIRlpyQ0',title:'EGOIST [imase]',audio:'egoist.mp3',subs:'egoist.srt',fill:'assets/ref/trillion/egoist.json',cover:'assets/ref/cast/trillion-0.png',lead:0,cast:'trillion'},
+  {id:'OHAjc-ayhus',title:'あぶく [ヨルシカ]',audio:'abuku.mp3',subs:'abuku.srt',fill:'assets/ref/liar/abuku.json',cover:'assets/ref/cast/liar-1.png',lead:1,cast:'liar'},
+  {id:'agN5U3CxT2Q',title:'Merry Go Round [NOA]',audio:'merry-go-round.mp3',subs:'merry-go-round.srt',fill:'assets/ref/hotel/merry-go-round.json',cover:'assets/ref/cast/hotel-0.png',lead:0,centers:[0,1], cast:'hotel'},
+  {id:'Ic2D_vUHXzA',title:'黄昏ラビリンス [不破湊]',audio:'tasogare-labyrinth.mp3',subs:'tasogare-labyrinth.srt',fill:'assets/ref/taso/tasogare-labyrinth.json',cover:'assets/ref/cast/taso-0.png',lead:0,cast:'taso'},
+  {id:'Cke6-XXZaO8',title:'たそかれ [吉澤嘉代子]',audio:'tasokare.mp3',subs:'tasokare.srt',fill:'assets/ref/taso/tasokare.json',cover:'assets/ref/cast/taso-0.png',lead:0,cast:'taso'},
+  {id:'ps_0f8FTTZQ',title:'Twilight [りぶ]',audio:'twilight-rib.mp3',subs:'twilight-rib.srt',fill:'assets/ref/taso/twilight-rib.json',cover:'assets/ref/cast/taso-1.png',lead:1,cast:'taso'},
+  {id:'U-HBkrwEUjg',title:'誰ソ彼パピヨン回廊 [ALI PROJECT]',audio:'papillon.mp3',subs:'papillon.srt',fill:'assets/ref/taso/papillon.json',cover:'assets/ref/cast/taso-0.png',lead:0,cast:'taso'}
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -693,8 +729,9 @@ function renderSongs(){
     const li = document.createElement('li');
     li.dataset.id = s.id;
     li.classList.toggle('on', mediaKey === 'yt:' + s.id);
-    li.innerHTML = `<span class="no">${SongOrder.numberLabel(active.firstNumber+i)}</span><span class="nm"></span><span class="st"></span><button class="del" title="從清單移除">×</button>`;
+    li.innerHTML = `<span class="no">${SongOrder.numberLabel(active.firstNumber+i)}</span><span class="nm"></span><span class="meta"><span class="track-duration"></span><span class="st"></span></span><button class="del" title="從清單移除">×</button>`;
     li.querySelector('.nm').textContent = s.title;
+    li.querySelector('.track-duration').textContent = SongOrder.formatDuration(SongOrder.durationOf(s));
     const st = li.querySelector('.st');
     st.textContent = (cfgOf(s.id).audio ? 'MP3 · ' : '') + (!n ? '無歌詞' : nt === n ? '已對時' : `${nt}/${n} 句`);
     st.classList.toggle('ok', n > 0 && nt === n);
@@ -796,6 +833,17 @@ const LEAD_NAMES = {
   riot:['朝倉杏子','皇美緒奈','伊月知世','白河しらせ','時庭らんぜ','ミナミイズミ','朱名','メーメントヴァニタス','電信柱ちゃん','宮島ルシェル','傘屋くぐる'],
   seika:['リアム・セラ・バンフィールド（青年期）','リアム・セラ・バンフィールド（幼少期）','天城','ニアス・カーリン','クリスティアナ・レタ・ローズブレイア','案内人','安士','ブライアン・ボーモント','ゴアズ','前世の俺'],
   mumu:['ムームー','梅屋敷桜子','デシマル','鶴見アキヒロ','鮫洲美輪','天空橋わたる','六郷保','花月園子','シベリア','穴守順一郎'],
+  puraore:['水沢愛佳','水沢彩佳','清瀬優','鷺沼梨子','高木尚実','柳田薫子','小野真美'],
+  kaidan:['宮ノ下さつき','恋ヶ窪桃子','青山ハジメ','柿ノ木レオ','宮ノ下敬一郎','織夢りちぇ'],
+  kaidanED:['宮ノ下さつき','恋ヶ窪桃子','青山ハジメ','柿ノ木レオ','宮ノ下敬一郎'],
+  nube:['鵺野鳴介','立野広','稲葉郷子','細川美樹','木村克也','栗田まこと','高橋律子','ゆきめ','玉藻京介','山口晶','白戸秀一','中島法子','菊池静','金田勝','木村愛美'],
+  bit:['秋里コノハ','六田守','上原メイ子','下田かおり','六田勝','五味川清','山田冬夜'],
+  kami:['桂木桂馬','エルシィ','ハクア','鮎川天理','中川かのん','高原歩美','青山美生','汐宮栞','小阪ちひろ','春日楠','長瀬純','飛鳥空','九条月夜','五位堂結','リューネ','ノーラ'],
+  pencils:['小阪ちひろ','高原歩美','寺田京','エルシィ','五位堂結'],
+  trillion:['天王寺陽','平学','黒龍キリカ','祁答院一輝','高橋凜々','黒龍一真','長瀬','水樹','桜','二葉','斜森','巨椋','蛇島透','皇','白虎あかり','功刀'],
+  liar:['カンザキナオ','アキヤマシンイチ','フクナガユウジ','ヨコヤノリヒコ','フジサワカズオ','エダテルユキ','キクザワタカヒロ','キタムラヒロト','サトウテツゾウ','タムラマキコ','ダンノダイスケ','ツノダコウスケ','ニシハラレイナ','フジタシンゴ','ホソエジュン','マキハラユキ','マツバラフミオ','ミウラタカヨシ','ミヤハラヒトミ','アカギコウタ','イケゾエケンジ','シバヤマユウスケ','タジマカケル','ツムラアキラ','ハセガワヒロシ','ムラタマコト','ワダタツジ','キクチショウ','コサカタダコ','ニシダユウイチ','レロニラ','ネアルコ','ソラリオ','谷村光男'],
+  hotel:['星生朗','灰咲沙羅','桐原シバ','ドクター','ロイ・マードック','泉子','シャオ','加瀬俊哉','ニナ','長谷川伊織','リンゴ・アデール','門脇善典','鈴村篤彦','ダニカ','チェタナ','与田昴','ヒューズ','岸','関谷','浅見','松来光留','松来満留','空島実歌'],
+  taso:['塚原音子','阿鳥遥斗','大外聖生','支配人','ルリ','瑪瑙','切子'],
   unmei:['春日未来','最上静香','箱崎星梨花'],
   ace:['成歩堂龍一','綾里真宵','糸鋸圭介','矢張政志','綾里春美'],
   major:['茂野吾郎', 'ジェフ・キーン', '清水薫', '陣内アリス', 'サンダース', '佐藤寿也'],
@@ -1368,7 +1416,7 @@ function frame(ts){
 
   if(playing !== wasPlaying){ wasPlaying = playing; $('#playBtn').innerHTML = playing ? ICON_PAUSE : ICON_PLAY; }
   if(dur && !seeking) $('#seek').value = raw/dur*1000;
-  if((raw|0) !== lastSec || !dur){ lastSec = raw|0; $('#timeLbl').textContent = fmtShort(raw) + ' / ' + fmtShort(dur); }
+  if((raw|0) !== lastSec || !dur){ lastSec = raw|0; $('#timeLbl').textContent = fmtShort(raw) + ' / ' + SongOrder.formatDuration(dur); }
 
   let L = null;
   for(const l of timed){ if(l.t <= now) L = l; else break; }

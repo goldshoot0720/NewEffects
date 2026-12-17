@@ -2,7 +2,7 @@
 
 ## 音樂演出切圖
 
-圖庫共 40 組、294 張透明 PNG。前 205 張由內建 imagegen 參考專案角色重新繪製。前一批的 20 張與第二批的 140 張共用 53 張透明原圖。《gnosinA -ODYSSEY-》的六人各用一張透明原圖，依專輯封面由左至右、由上至下排列。《gnosinA》與《gnosinA -Beyond-》的 13 張立繪來自另外 5 張透明原圖。《紫雲寺家の子供たち》的卡片與飲料兩組造型、《Turkey!》的保齡球部及 KiRaRe 通學服合計 21 張立繪，來自 8 張透明原圖。〈Yes, We Are!!!〉的オルタンシア兩人與ステラマリス三人各用一張合圖，共五張獨立立繪。《自動販売機に生まれ変わった俺は迷宮を彷徨う》的 15 張立繪取自使用者提供的透明原圖，人物 PV 每組五位輪播，三張歌曲封面依ハッコン和ラッミス的原圖分別繪製。舊 mirai 合圖不列入圖庫。
+圖庫共 50 組、430 張透明 PNG。前 205 張由內建 imagegen 參考專案角色重新繪製。前一批的 20 張與第二批的 140 張共用 53 張透明原圖。《gnosinA -ODYSSEY-》的六人各用一張透明原圖，依專輯封面由左至右、由上至下排列。《gnosinA》與《gnosinA -Beyond-》的 13 張立繪來自另外 5 張透明原圖。《紫雲寺家の子供たち》的卡片與飲料兩組造型、《Turkey!》的保齡球部及 KiRaRe 通學服合計 21 張立繪，來自 8 張透明原圖。〈Yes, We Are!!!〉的オルタンシア兩人與ステラマリス三人各用一張合圖，共五張獨立立繪。《自動販売機に生まれ変わった俺は迷宮を彷徨う》的 15 張立繪取自使用者提供的透明原圖，人物 PV 每組五位輪播，三張歌曲封面依ハッコン和ラッミス的原圖分別繪製。舊 mirai 合圖不列入圖庫。
 
 《学園アイドルマスター》的 15 張半身立繪來自[官方角色頁](https://gakuen.idolmaster-official.jp/idol/)。曲目 101–105 的歌詞版顯示演唱者，人物版另列 15 位角色。兩版皆保留原圖的姿勢和比例。
 
@@ -13,6 +13,14 @@
 曲目 118–123 沿用 RIOT MUSIC 圖庫。124–125 使用[星間國家官網](https://seikankokka-anime.com/character/)的九位角色，包含兩個時期的リアム。126–129 使用[宇宙人ムームー官網](https://ucyujin-mumu.com/)全十位角色的立繪。
 
 113–129 與 112 沿用相同分鏡。歌詞版依樂段切換膠卷、分窗、歌詞字卡、舞台及尾聲合照。人物版分兩組輪替，每組 5–6 位，主唱在第一組居中，腳下預留字幕區。標記 still 的人物保留靜態原圖。
+
+曲目 130–162 新增 10 組、136 張全身立繪。人物 PV 的大型陣容分組輪替，主唱在第一組。各組按原姿勢整張顯示。角色與造型參考如下。
+
+- 130–132 採用[プラオレ！](https://puraore.com/index.html)七位球員，並依提供的截圖重繪[学校の怪談](https://pierrot.jp/archive/2000/tv00_04.html)五位學生與翻唱者織夢りちぇ。片尾曲僅使用五位學生。
+- 133–139 採用[地獄先生ぬ〜べ〜](https://nube-anime.com/character/)十五位與[16bitセンセーション](https://16bitsensation-al.com/character/)七位角色。
+- 140–151 依專輯封面和[神のみぞ知るセカイ第二季](https://www.tv-tokyo.co.jp/anime/kaminomi2/chara/)與[女神篇](https://www.tv-tokyo.co.jp/anime/kaminomi3/chara/)的角色造型重繪十六位角色和 2B PENCILS 五人組。
+- 152–158 採用[トリリオンゲーム](https://trilliongame-anime.com/character/)十六位角色的重繪立繪、[LIAR GAME](https://www.liargame-anime.com/character/)三十四位與[ホテル・インヒューマンズ](https://hotel-inhumans.com/character.html)二十三位角色。
+- 159–162 的《誰ソ彼ホテル》七位角色依提供的塚原音子截圖與[遊戲角色頁](https://se-ec.co.jp/appgames/tasokarehotel-re/character/neko-tsukahara/)重繪。
 
 播放清單的頭像來自同一批 PNG。歌詞 PV 依各曲的 cast 選角，人物 PV 另有屋頂、演出服和黃昏舞台三組造型。各組的「播放人物 PV」可直接進入對應分鏡。黃昏舞台使用九張獨立立繪。舞台、演出服、屋頂及學生會組依個別圖寬排列。
 
