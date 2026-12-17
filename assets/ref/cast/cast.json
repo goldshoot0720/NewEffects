@@ -8398,5 +8398,22 @@
    ],
    "portrait": 539
   }
+ ],
+ "nazuna": [
+  {
+   "name": "花芽なずな",
+   "sheet": "live/nazuna-7.png",
+   "file": "nazuna-0.png",
+   "intact": true,
+   "w": 360,
+   "h": 883,
+   "headX": 177,
+   "headY": 105,
+   "source": [
+    698,
+    3
+   ],
+   "portrait": 540
+  }
  ]
 }

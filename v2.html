@@ -675,7 +675,8 @@ const DEFAULT_SONGS = [
   {id:"v4hbRxOIIHM",title:"初恋サイダー [YuNi × 巫てんり × 花鋏キョウ]",audio:'hatsukoi-cider.mp3',subs:'hatsukoi-cider.srt',fill:'assets/ref/cider/hatsukoi-cider.json',cover:'assets/ref/cast/cider-0.png',lead:0,cast:'cider',category:{"kind":"artist","label":"YuNi × 巫てんり × 花鋏キョウ"}, originalArtist:"Buono!"},
   {id:"481q8FTwxZQ",title:"ピョコピョコ ウルトラ [モーニング娘。]",audio:'pyoco-ultra.mp3',subs:'pyoco-ultra.srt',fill:'assets/ref/pyoco/pyoco-ultra.json',cover:'assets/ref/cast/pyoco-0.png',lead:0,cast:'pyoco',category:{"kind":"artist","label":"モーニング娘。"}},
   {id:"7a_jzTvR0m0",title:"Shake & Shake [一二三剣司]",audio:'shake-shake.mp3',subs:'shake-shake.srt',fill:'assets/ref/bishonen/shake-shake.json',cover:'assets/ref/cast/bishonen-0.png',lead:0,cast:'bishonen',category:{"kind":"anime","label":"美少年探偵団"}, originalArtist:"sumika"},
-  {id:"tcc4AMu3X_Q",title:"カタオモイ [菊花はる]",audio:'kataomoi-haru.mp3',subs:'kataomoi-haru.srt',fill:'assets/ref/haru/kataomoi-haru.json',cover:'assets/ref/cast/haru-0.png',lead:0,cast:'haru',category:{"kind":"artist","label":"菊花はる"}, originalArtist:"Aimer"}
+  {id:"tcc4AMu3X_Q",title:"カタオモイ [菊花はる]",audio:'kataomoi-haru.mp3',subs:'kataomoi-haru.srt',fill:'assets/ref/haru/kataomoi-haru.json',cover:'assets/ref/cast/haru-0.png',lead:0,cast:'haru',category:{"kind":"artist","label":"菊花はる"}, originalArtist:"Aimer"},
+  {id:"MoQXrOaD-UU",title:"watch me! [花芽なずな]",audio:'watch-me.mp3',subs:'watch-me.srt',fill:'assets/ref/nazuna/watch-me.json',cover:'assets/ref/cast/nazuna-0.png',lead:0,cast:'nazuna',category:{"kind":"anime","label":"ウィッチウォッチ"}, originalArtist:"YOASOBI"}
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -871,6 +872,7 @@ const LEAD_NAMES = {
   hotel:['星生朗','灰咲沙羅','桐原シバ','ドクター','ロイ・マードック','泉子','シャオ','加瀬俊哉','ニナ','長谷川伊織','リンゴ・アデール','門脇善典','鈴村篤彦','ダニカ','チェタナ','与田昴','ヒューズ','岸','関谷','浅見','松来光留','松来満留','空島実歌'],
   taso:['塚原音子','阿鳥遥斗','大外聖生','支配人','ルリ','瑪瑙','切子'],
   konin:['司賀りこ','轟はじめ','渚トラウト','ロボ子さん','水宮枢','白髪・サングラス','赤髪・お団子'],
+  nazuna:["花芽なずな"],
   haru:["菊花はる"],
   bishonen:["瞳島眉美","双頭院学","咲口長広","袋井満","足利飆太","指輪創作","麗","札槻嘘","永久井こわ子","川池湖滝","沃野禁止郎","長縄和菜"],
   pyoco:["たまご","ヘッドホン","ベレー帽"],
