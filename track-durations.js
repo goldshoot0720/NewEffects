@@ -45,6 +45,7 @@ window.TrackSeconds = Object.freeze({
   "egoist.mp3": 191.320833,
   "fai-o-fight.mp3": 218.933333,
   "fushigi-na-kimi.mp3": 184.145854,
+  "genjitsu.mp3": 260.0635,
   "give-me.mp3": 254.058688,
   "grow-up.mp3": 210.709333,
   "guilty-future.mp3": 217.088,

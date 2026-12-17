@@ -10738,5 +10738,67 @@
    ],
    "portrait": 693
   }
+ ],
+ "bakuman": [
+  {
+   "name": "亜豆美保",
+   "sheet": "live/bakuman-13.png",
+   "file": "bakuman-0.png",
+   "intact": true,
+   "w": 197,
+   "h": 666,
+   "headX": 96,
+   "headY": 70,
+   "source": [
+    791,
+    51
+   ],
+   "portrait": 694
+  },
+  {
+   "name": "真城最高",
+   "sheet": "live/bakuman-13.png",
+   "file": "bakuman-1.png",
+   "intact": true,
+   "w": 219,
+   "h": 706,
+   "headX": 98,
+   "headY": 77,
+   "source": [
+    1145,
+    12
+   ],
+   "portrait": 695
+  },
+  {
+   "name": "高木秋人",
+   "sheet": "live/bakuman-13.png",
+   "file": "bakuman-2.png",
+   "intact": true,
+   "w": 217,
+   "h": 705,
+   "headX": 121,
+   "headY": 63,
+   "source": [
+    1504,
+    13
+   ],
+   "portrait": 696
+  },
+  {
+   "name": "見吉香耶",
+   "sheet": "live/bakuman-13.png",
+   "file": "bakuman-3.png",
+   "intact": true,
+   "w": 213,
+   "h": 677,
+   "headX": 105,
+   "headY": 75,
+   "source": [
+    1885,
+    41
+   ],
+   "portrait": 697
+  }
  ]
 }
