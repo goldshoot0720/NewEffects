@@ -63,6 +63,7 @@ window.TrackSeconds = Object.freeze({
   "our-startrail.mp3": 250.733333,
   "over-the-top.mp3": 248.000729,
   "papillon.mp3": 249.32,
+  "planet-x.mp3": 174.544417,
   "planetarium.mp3": 261.4,
   "pop-star.mp3": 275.969167,
   "power-akuryo.mp3": 248.917917,
