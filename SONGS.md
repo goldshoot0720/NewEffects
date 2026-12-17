@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 176 個不同曲名、203 個可播放版本，總時長 12:43:20。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 177 個不同曲名、204 個可播放版本，總時長 12:46:57。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -207,3 +207,4 @@
 | 201 | [オトメチック初心者でーす](https://neweffects.vercel.app/pv.html?track=201) | 九重りん・鏡黒・宇佐美々 |
 | 202 | [愛情◎エデュケイション](https://neweffects.vercel.app/pv.html?track=202) | Little Non |
 | 203 | [れっつ！おひめさまだっこ](https://neweffects.vercel.app/pv.html?track=203) | 九重りん・鏡黒・宇佐美々 |
+| 204 | [Guilty Future](https://neweffects.vercel.app/pv.html?track=204) | 喜多村英梨 |

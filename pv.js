@@ -131,6 +131,7 @@ const ARTS = {
   track201: {src:'assets/ref/cast/jikan-0.png', crop:[0,0,512,719], faces:[[270,164]]},
   track202: {src:'assets/ref/cast/jikan-0.png', crop:[0,0,512,719], faces:[[270,164]]},
   track203: {src:'assets/ref/cast/jikan-0.png', crop:[0,0,512,719], faces:[[270,164]]},
+  track204: {src:'assets/ref/cast/jikan-0.png', crop:[0,0,512,719], faces:[[270,164]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -868,6 +869,9 @@ const SONGS = [
    category:{"kind":"anime","label":"こどものじかん"}, cast:[["jikan",0,"九重りん","#4c60ae"],["jikan",1,"鏡黒","#dd5375"],["jikan",2,"宇佐美々","#307183"]]},
   {title:"れっつ！おひめさまだっこ", ver:"九重りん・鏡黒・宇佐美々", file:'ohime', subs:'ohime.srt', fill:'assets/ref/jikan/ohime.json',
    theme:'summer', art:'track203', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"こどものじかん", kicker:"OP", tv:"こどものじかん",
+   category:{"kind":"anime","label":"こどものじかん"}, cast:[["jikan",0,"九重りん","#4c60ae"],["jikan",1,"鏡黒","#dd5375"],["jikan",2,"宇佐美々","#307183"]]},
+  {title:"Guilty Future", ver:"喜多村英梨", file:'guilty-future', subs:'guilty-future.srt', fill:'assets/ref/jikan/guilty-future.json',
+   theme:'pit', art:'track204', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"こどものじかん", kicker:"2学期 OP", tv:"こどものじかん",
    category:{"kind":"anime","label":"こどものじかん"}, cast:[["jikan",0,"九重りん","#4c60ae"],["jikan",1,"鏡黒","#dd5375"],["jikan",2,"宇佐美々","#307183"]]}
 ];
 

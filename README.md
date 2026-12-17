@@ -39,7 +39,7 @@
 
 ## 歌曲清單
 
-**共 203 個可播放版本，涵蓋 176 個不同曲名，總時長 12:43:20。** 各版本按播放器的分類與曲目順序編為 01–203，點選歌名即可播放。
+**共 204 個可播放版本，涵蓋 177 個不同曲名，總時長 12:46:57。** 各版本按播放器的分類與曲目順序編為 01–204，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 
@@ -248,6 +248,7 @@
 | 201 | [オトメチック初心者でーす](https://neweffects.vercel.app/pv.html?track=201) | 九重りん・鏡黒・宇佐美々 |
 | 202 | [愛情◎エデュケイション](https://neweffects.vercel.app/pv.html?track=202) | Little Non |
 | 203 | [れっつ！おひめさまだっこ](https://neweffects.vercel.app/pv.html?track=203) | 九重りん・鏡黒・宇佐美々 |
+| 204 | [Guilty Future](https://neweffects.vercel.app/pv.html?track=204) | 喜多村英梨 |
 
 ## 啟動
 

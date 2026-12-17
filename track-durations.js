@@ -43,6 +43,7 @@ window.TrackSeconds = Object.freeze({
   "fai-o-fight.mp3": 218.933333,
   "fushigi-na-kimi.mp3": 184.145854,
   "grow-up.mp3": 210.709333,
+  "guilty-future.mp3": 217.088,
   "gyumu.mp3": 205.927313,
   "hajimete-koi.mp3": 229.6,
   "hanamaru.mp3": 226.389333,
