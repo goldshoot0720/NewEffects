@@ -39,7 +39,7 @@
 
 ## 歌曲清單
 
-**共 198 個可播放版本，涵蓋 171 個不同曲名，總時長 12:23:57。** 各版本按播放器的分類與曲目順序編為 01–198，點選歌名即可播放。
+**共 199 個可播放版本，涵蓋 172 個不同曲名，總時長 12:28:11。** 各版本按播放器的分類與曲目順序編為 01–199，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 
@@ -243,6 +243,7 @@
 | 196 | [唱](https://neweffects.vercel.app/pv.html?track=196) | ぷにる（篠原侑） |
 | 197 | [青と夏](https://neweffects.vercel.app/pv.html?track=197) | ぷにる（篠原侑） |
 | 198 | [Brun-Brun](https://neweffects.vercel.app/pv.html?track=198) | ぷにる（篠原侑） |
+| 199 | [メルト](https://neweffects.vercel.app/pv.html?track=199) | ぷにる（篠原侑） |
 
 ## 啟動
 
