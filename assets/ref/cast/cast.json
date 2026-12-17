@@ -10383,5 +10383,112 @@
    ],
    "portrait": 670
   }
+ ],
+ "level99": [
+  {
+   "name": "ユミエラ・ドルクネス",
+   "sheet": "live/level99-181.png",
+   "file": "level99-0.png",
+   "intact": true,
+   "w": 579,
+   "h": 1044,
+   "headX": 299,
+   "headY": 108,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 671
+  },
+  {
+   "name": "パトリック・アッシュバトン",
+   "sheet": "live/level99-182.png",
+   "file": "level99-1.png",
+   "intact": true,
+   "w": 392,
+   "h": 1044,
+   "headX": 176,
+   "headY": 98,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 672
+  },
+  {
+   "name": "アリシア・エンライト",
+   "sheet": "live/level99-183.png",
+   "file": "level99-2.png",
+   "intact": true,
+   "w": 623,
+   "h": 1044,
+   "headX": 297,
+   "headY": 108,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 673
+  },
+  {
+   "name": "エドウィン・バルシャイン",
+   "sheet": "live/level99-184.png",
+   "file": "level99-3.png",
+   "intact": true,
+   "w": 437,
+   "h": 1044,
+   "headX": 145,
+   "headY": 103,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 674
+  },
+  {
+   "name": "ウィリアム・アレス",
+   "sheet": "live/level99-185.png",
+   "file": "level99-4.png",
+   "intact": true,
+   "w": 422,
+   "h": 1044,
+   "headX": 245,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 675
+  },
+  {
+   "name": "オズワルド・グリムザード",
+   "sheet": "live/level99-186.png",
+   "file": "level99-5.png",
+   "intact": true,
+   "w": 436,
+   "h": 1044,
+   "headX": 272,
+   "headY": 108,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 676
+  },
+  {
+   "name": "エレノーラ・ヒルローズ",
+   "sheet": "live/level99-187.png",
+   "file": "level99-6.png",
+   "intact": true,
+   "w": 638,
+   "h": 1044,
+   "headX": 309,
+   "headY": 112,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 677
+  }
  ]
 }

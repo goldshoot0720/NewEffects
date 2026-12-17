@@ -139,6 +139,7 @@ const ARTS = {
   track209: {src:'assets/ref/cast/hamehura-0.png', crop:[0,0,352,658], faces:[[164,65]]},
   track210: {src:'assets/ref/cast/hamehura-0.png', crop:[0,0,352,658], faces:[[164,65]]},
   track211: {src:'assets/ref/cast/hamehura-1.png', crop:[0,0,345,717], faces:[[116,66]]},
+  track212: {src:'assets/ref/cast/level99-0.png', crop:[0,0,579,1044], faces:[[299,108]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -900,7 +901,10 @@ const SONGS = [
    category:{"kind":"anime","label":"乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった…"}, cast:[["hamehura",0,"カタリナ・クラエス","#4c60ae"],["hamehura",1,"ジオルド・スティアート","#dd5375"],["hamehura",2,"キース・クラエス","#307183"],["hamehura",3,"アラン・スティアート","#b8822c"],["hamehura",4,"ニコル・アスカルト","#775fa3"],["hamehura",5,"メアリ・ハント","#c84456"],["hamehura",6,"ソフィア・アスカルト","#4c60ae"],["hamehura",7,"マリア・キャンベル","#dd5375"],["hamehura",8,"シリウス・ディーク","#307183"],["hamehura",9,"アン・シェリー","#b8822c"]]},
   {title:"give me ♡ me", ver:"蒼井翔太", file:'give-me', subs:'give-me.srt', fill:'assets/ref/hamehura/give-me.json',
    theme:'voice', art:'track211', lead:1, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった…", kicker:"X ED", tv:"乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった…",
-   category:{"kind":"anime","label":"乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった…"}, cast:[["hamehura",0,"カタリナ・クラエス","#4c60ae"],["hamehura",1,"ジオルド・スティアート","#dd5375"],["hamehura",2,"キース・クラエス","#307183"],["hamehura",3,"アラン・スティアート","#b8822c"],["hamehura",4,"ニコル・アスカルト","#775fa3"],["hamehura",5,"メアリ・ハント","#c84456"],["hamehura",6,"ソフィア・アスカルト","#4c60ae"],["hamehura",7,"マリア・キャンベル","#dd5375"],["hamehura",8,"シリウス・ディーク","#307183"],["hamehura",9,"アン・シェリー","#b8822c"]]}
+   category:{"kind":"anime","label":"乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった…"}, cast:[["hamehura",0,"カタリナ・クラエス","#4c60ae"],["hamehura",1,"ジオルド・スティアート","#dd5375"],["hamehura",2,"キース・クラエス","#307183"],["hamehura",3,"アラン・スティアート","#b8822c"],["hamehura",4,"ニコル・アスカルト","#775fa3"],["hamehura",5,"メアリ・ハント","#c84456"],["hamehura",6,"ソフィア・アスカルト","#4c60ae"],["hamehura",7,"マリア・キャンベル","#dd5375"],["hamehura",8,"シリウス・ディーク","#307183"],["hamehura",9,"アン・シェリー","#b8822c"]]},
+  {title:"Ray of Light", ver:"花たん", file:'ray-light', subs:'ray-light.srt', fill:'assets/ref/level99/ray-light.json',
+   theme:'wind', art:'track212', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"悪役令嬢レベル99 ～私は裏ボスですが魔王ではありません～", kicker:"挿入歌", tv:"悪役令嬢レベル99 ～私は裏ボスですが魔王ではありません～",
+   category:{"kind":"anime","label":"悪役令嬢レベル99 ～私は裏ボスですが魔王ではありません～"}, cast:[["level99",0,"ユミエラ・ドルクネス","#4c60ae"],["level99",1,"パトリック・アッシュバトン","#dd5375"],["level99",2,"アリシア・エンライト","#307183"],["level99",3,"エドウィン・バルシャイン","#b8822c"],["level99",4,"ウィリアム・アレス","#775fa3"],["level99",5,"オズワルド・グリムザード","#c84456"],["level99",6,"エレノーラ・ヒルローズ","#4c60ae"]]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風

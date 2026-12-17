@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 184 個不同曲名、211 個可播放版本，總時長 13:17:25。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 185 個不同曲名、212 個可播放版本，總時長 13:20:50。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -215,3 +215,4 @@
 | 209 | [アンダンテに恋をして！](https://neweffects.vercel.app/pv.html?track=209) | angela |
 | 210 | [あなたがくれたヒカリ](https://neweffects.vercel.app/pv.html?track=210) | angela |
 | 211 | [give me ♡ me](https://neweffects.vercel.app/pv.html?track=211) | 蒼井翔太 |
+| 212 | [Ray of Light](https://neweffects.vercel.app/pv.html?track=212) | 花たん |

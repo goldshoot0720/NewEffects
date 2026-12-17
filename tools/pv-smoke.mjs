@@ -169,7 +169,11 @@ for(const [i,group] of T.CHARACTER_GROUPS.entries()){
 if(song.category || ['mil','riot','seika','mumu','nube','kami','trillion','liar','hotel'].includes(song.cast[0][0])){
   const groups=T.CHARACTER_GROUPS;
   assert.equal(groups.length,Math.ceil(T.MEMBERS.length/6));
-  assert.ok(groups.every(group=>group.lineup && group.count>=Math.min(T.MEMBERS.length,4) && group.count<=6));
+  // Seven performers split into groups of four and three. Check the actual
+  // balance for any cast size, including the last group.
+  const size=T.MEMBERS.length/groups.length;
+  assert.ok(groups.every(group=>group.lineup && group.count===group.indices.length &&
+    group.count>=Math.floor(size) && group.count<=Math.ceil(size)));
   const order=Array.from(groups).flatMap(group=>Array.from(group.indices));
   assert.deepEqual(order.sort((a,b)=>a-b),Array.from(T.MEMBERS,m=>m.idx).sort((a,b)=>a-b));
   for(const i of song.centers || [T.LEAD]) assert.ok(groups[0].indices.includes(T.MEMBERS[i].idx));
