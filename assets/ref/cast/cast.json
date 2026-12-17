@@ -9966,5 +9966,112 @@
    ],
    "portrait": 643
   }
+ ],
+ "kiseki": [
+  {
+   "name": "しゃけみー",
+   "sheet": "live/kiseki-9.png",
+   "file": "kiseki-0.png",
+   "intact": true,
+   "w": 204,
+   "h": 711,
+   "headX": 101,
+   "headY": 64,
+   "source": [
+    110,
+    8
+   ],
+   "portrait": 644
+  },
+  {
+   "name": "スタンガン",
+   "sheet": "live/kiseki-9.png",
+   "file": "kiseki-1.png",
+   "intact": true,
+   "w": 199,
+   "h": 705,
+   "headX": 104,
+   "headY": 63,
+   "source": [
+    420,
+    14
+   ],
+   "portrait": 645
+  },
+  {
+   "name": "まるぐり",
+   "sheet": "live/kiseki-9.png",
+   "file": "kiseki-2.png",
+   "intact": true,
+   "w": 184,
+   "h": 701,
+   "headX": 94,
+   "headY": 59,
+   "source": [
+    717,
+    18
+   ],
+   "portrait": 646
+  },
+  {
+   "name": "SILVANA",
+   "sheet": "live/kiseki-9.png",
+   "file": "kiseki-3.png",
+   "intact": true,
+   "w": 198,
+   "h": 653,
+   "headX": 95,
+   "headY": 71,
+   "source": [
+    991,
+    64
+   ],
+   "portrait": 647
+  },
+  {
+   "name": "ゆとり",
+   "sheet": "live/kiseki-9.png",
+   "file": "kiseki-4.png",
+   "intact": true,
+   "w": 208,
+   "h": 719,
+   "headX": 108,
+   "headY": 64,
+   "source": [
+    1270,
+    0
+   ],
+   "portrait": 648
+  },
+  {
+   "name": "無音",
+   "sheet": "live/kiseki-9.png",
+   "file": "kiseki-5.png",
+   "intact": true,
+   "w": 203,
+   "h": 695,
+   "headX": 92,
+   "headY": 59,
+   "source": [
+    1575,
+    23
+   ],
+   "portrait": 649
+  },
+  {
+   "name": "もるでお",
+   "sheet": "live/kiseki-9.png",
+   "file": "kiseki-6.png",
+   "intact": true,
+   "w": 232,
+   "h": 705,
+   "headX": 114,
+   "headY": 64,
+   "source": [
+    1847,
+    14
+   ],
+   "portrait": 650
+  }
  ]
 }
