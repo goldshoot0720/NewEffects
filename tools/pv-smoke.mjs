@@ -16,9 +16,13 @@ const raw = fs.readFileSync(path.join(ROOT, 'pv.js'), 'utf8');
 // 把 init() 換成測試掛勾，其餘原封不動地載入
 const cut = raw.lastIndexOf('init().catch(');
 if(cut < 0) throw new Error('找不到 init()，pv.js 結構可能變了');
-const hook = `window.__t = {buildShots, SHOTS, MEMBERS, LEAD, OTHERS, parseSrt, SONGS, CHARACTER_GROUPS, characterLineup, duetWing,
+const hook = `window.__t = {buildShots, characterShotLength, SHOTS, MEMBERS, LEAD, OTHERS, parseSrt, SONGS, CHARACTER_GROUPS, characterLineup, duetWing,
   setA(a){ A = a; },
   setup(list, cast){
+    for(const m of MEMBERS){
+      m.meta=cast[m.sheet][m.idx];
+      m.img={width:m.meta.w,height:m.meta.h,file:m.meta.file};
+    }
     for(const group of CHARACTER_GROUPS){
       group.members=characterEntries(group,cast).map(meta=>({meta,img:{width:meta.w,height:meta.h}}));
       group.backdrop={width:1920,height:1080};
@@ -54,8 +58,15 @@ const ctx = new Proxy({}, {
 const el = () => ({getContext: () => ctx, width: 1920, height: 1080, style: {setProperty(){}}, classList: {add(){}, remove(){}, toggle(){}},
   textContent: '', addEventListener(){}, appendChild(){}, querySelector: () => el(), href: '', options: [], value: ''});
 
+const drawn = new Set();
 const sandbox = {
-  SpriteRig:{draw(){}},
+  SpriteRig:{measure:()=>({ok:false}), bake:()=>null, draw(ctx,img,x,y,h,state){
+    assert.ok([x,y,h].every(Number.isFinite),'Invalid character position');
+    if(img.file){
+      assert.ok(!drawn.has(img.file),'Repeated character '+img.file);
+      drawn.add(img.file);
+    }
+  }},
   console, Math, Date, JSON, Number, String, Array, Object, Float32Array, Int32Array, Uint8Array, Uint8ClampedArray,
   ImageData: class { constructor(d, w, h){ this.data = d; this.width = w; this.height = h; } },
   URLSearchParams, performance: {now: () => Date.now()},
@@ -95,6 +106,7 @@ T.setup(cues, JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/ref/cast/cast.j
 
 console.log(`歌曲 ${songIndex}「${song.title}」  成員 ${T.MEMBERS.length} 位、主唱 #${T.LEAD}、歌詞 ${cues.length} 句`);
 const shots = T.buildShots();
+assert.ok(T.characterShotLength()*T.CHARACTER_GROUPS.length<=dur+.001,'Not all groups fit');
 console.log(`分鏡 ${shots.length} 個：${[...new Set(shots.map(s => s.type))].join(', ')}`);
 for(const type of ['film', 'bike', 'windows', 'typo', 'stage', 'outro']){
   const list = shots.filter(s => s.type === type);
@@ -112,6 +124,7 @@ for(const [name, fn] of Object.entries(T.SHOTS)){
       if(t < sh.start - .5 || t > sh.end + .5) continue;
       const probe = Object.assign({}, sh, {cue: cues[Math.min(cues.length - 1, Math.floor(t/7))] || cues[0],
         pair: sh.pair || [T.LEAD, (T.LEAD + 1) % T.MEMBERS.length], members: sh.members || [T.LEAD, 1, 2], layout: sh.layout || 0});
+      drawn.clear();
       try{ fn(t, probe, (t - sh.start)/Math.max(.01, sh.end - sh.start)); ok++; }
       catch(e){ fail++; console.log(`  ✘ ${name} @${t.toFixed(1)}s：${e.message}`); }
     }
@@ -153,10 +166,10 @@ for(const [i,group] of T.CHARACTER_GROUPS.entries()){
   }
   for(const t of [0,.3,1,7,14])T.SHOTS.characters(t,{group:i,start:0,end:15},t/15);
 }
-if(['mil','riot','seika','mumu','nube','kami','trillion','liar','hotel'].includes(song.cast[0][0])){
+if(song.category || ['mil','riot','seika','mumu','nube','kami','trillion','liar','hotel'].includes(song.cast[0][0])){
   const groups=T.CHARACTER_GROUPS;
   assert.equal(groups.length,Math.ceil(T.MEMBERS.length/6));
-  assert.ok(groups.every(group=>group.lineup && group.count>=4 && group.count<=6));
+  assert.ok(groups.every(group=>group.lineup && group.count>=Math.min(T.MEMBERS.length,4) && group.count<=6));
   const order=Array.from(groups).flatMap(group=>Array.from(group.indices));
   assert.deepEqual(order.sort((a,b)=>a-b),Array.from(T.MEMBERS,m=>m.idx).sort((a,b)=>a-b));
   for(const i of song.centers || [T.LEAD]) assert.ok(groups[0].indices.includes(T.MEMBERS[i].idx));

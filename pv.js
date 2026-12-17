@@ -5,7 +5,10 @@
 const W = 1920, H = 1080, FPS = 30;
 const params = new URLSearchParams(location.search);
 const CHARACTER_PV = params.get('mode') === 'characters';
-const CHARACTER_SHOT_LENGTH = 15;
+// 大型卡司也要在曲終前至少輪完一遍。
+function characterShotLength(){
+  return Math.min(15, A.dur/CHARACTER_GROUPS.length);
+}
 const RENDER = params.has('render');
 const JOB = params.get('job') || '0';
 const cv = document.getElementById('pv');
@@ -1279,10 +1282,11 @@ const sectionAt = t => { let r = sections[0]; for(const s of sections){ if(s.sta
 function buildShots(){
   if(CHARACTER_PV){
     const out=[];
-    for(let start=0,i=0;start<A.dur;start+=CHARACTER_SHOT_LENGTH,i++){
-      const end=Math.min(start+CHARACTER_SHOT_LENGTH,A.dur);
+    const span=characterShotLength();
+    for(let start=0,i=0;start<A.dur;start+=span,i++){
+      const end=Math.min(start+span,A.dur);
       // Keep a short song tail in the preceding shot instead of flashing a new group.
-      if(end-start<2 && out.length){out[out.length-1].end=end;break;}
+      if(end-start<2 && out.length>=CHARACTER_GROUPS.length){out[out.length-1].end=end;break;}
       out.push({type:'characters',group:i%CHARACTER_GROUPS.length,start,end,seed:i+1});
     }
     return out;
@@ -1332,7 +1336,7 @@ function buildShots(){
       }
       if(type === 'film'){
         o.rotationOffset=k*2;
-        o.pair = [k*2 % MEMBERS.length, (k*2+1) % MEMBERS.length];
+        o.pair = Array.from({length:Math.min(2,MEMBERS.length)},(_,i)=>(k*2+i)%MEMBERS.length);
       }
       if(type === 'windows'){ o.rotationOffset=k*3; o.members=Array.from({length:Math.min(3,MEMBERS.length)},(_,i)=>(k*3+i)%MEMBERS.length); o.layout = k % 2; }
       add(type, s, e, o);
@@ -2540,7 +2544,7 @@ function shotOutro(t, sh, u){
   g.restore();
   g.restore();
   sparkles(t, 14, 11);
-  if(song.series) stickerText(song.series, W/2, 900, 78, [T.accent, '#ffffff', T.cool, T.accent2], sh.start + .6, t);
+  if(song.series) stickerText(song.series, W/2, 900, Math.min(78,1680/[...song.series].length), [T.accent, '#ffffff', T.cool, T.accent2], sh.start + .6, t);
   else logo(W/2, 900, 150, sh.start + .6, t);
   g.save(); g.globalAlpha = clamp((lt - 1.4)/.6); g.textAlign = 'center';
   g.font = `600 34px ${FONT.jp}`; g.fillStyle = '#fff'; g.fillText(`${song.title}  ／  ${song.ver}`, W/2, 1010);
@@ -2611,7 +2615,7 @@ function shotCharacters(t,sh,u){
     g.globalAlpha=entry;g.fillText(pad(i+1),x,y+24);g.restore();
   });
   g.save();g.fillStyle=`rgba(${CHAR_TINT},.5)`;roundRect(42,30,620,96,18);g.fill();
-  g.fillStyle='#fff';g.font=`700 34px ${FONT.zh}`;g.fillText(group.title,66,76);
+  g.fillStyle='#fff';g.font=`700 34px ${FONT.zh}`;g.fillText(group.title,66,76,570);
   g.font=`500 18px ${FONT.mono}`;g.fillStyle=group.colors[1];g.fillText(`CHARACTER PV  ·  ${pad(sh.group+1)} / ${pad(CHARACTER_GROUPS.length)}`,68,106);
   g.textAlign='right';g.font=`600 24px ${FONT.mono}`;g.fillStyle='#fff';g.fillText(`${group.count} MEMBERS`,W-60,74);g.restore();
   sparkles(t,20,sh.group+20,[40,110,W-80,740]);
@@ -2689,7 +2693,7 @@ function titleCard(t){
     g.globalAlpha=clamp((4.7-t)/.7);
     g.textAlign='center'; g.font=`600 24px ${FONT.jp}`;
     g.fillStyle='#fff'; g.shadowColor='#132238'; g.shadowBlur=6;
-    g.fillText(kickerOf(song)+' · '+song.ver,W/2,104);
+    g.fillText(kickerOf(song)+' · '+song.ver,W/2,104,W-160);
     g.restore();
     return;
   }
@@ -2702,16 +2706,16 @@ function titleCard(t){
     // Tracks with no instrumental intro need the full lyric frame right away.
     if(PREVIEW_IDLE) return liveCover(t,1);
     if(cues[0].start<2.5 || t>=cues[0].start) return;
-    return liveCover(t,Math.min(a,clamp((cues[0].start-t)/.7)));
+    if(a===1 && t<=cues[0].start-.7) return liveCover(t,1);
   }
   g.save();
   g.fillStyle = `rgba(8,6,24,${.45*a})`; g.fillRect(0, 0, W, H);
   g.globalAlpha = a; g.translate(0, -out*60);
   g.textAlign = 'center'; g.font = `600 24px ${FONT.cond}`; g.letterSpacing = '8px'; g.fillStyle = 'rgba(255,255,255,.85)';
-  g.globalAlpha = a*clamp((t - .3)/.6); g.fillText(kickerOf(song), W/2, 250); g.letterSpacing = '0px';
+  g.globalAlpha = a*clamp((t - .3)/.6); g.fillText(kickerOf(song), W/2, 250, W-140); g.letterSpacing = '0px';
   g.globalAlpha = a;
   sparkleFade = a; sparkles(t, 12, 12, [200, 180, 1520, 700]); sparkleFade = 1;
-  if(song.series) stickerText(song.series, W/2, 360, 72, [T.accent, '#ffffff', T.cool, T.accent2], .5, t);
+  if(song.series) stickerText(song.series, W/2, 360, Math.min(72,1680/[...song.series].length), [T.accent, '#ffffff', T.cool, T.accent2], .5, t);
   else logo(W/2, 360, 120, .5, t);
   const size = Math.min(200, 1600/[...song.title].length/.96);
   stickerText(song.title, W/2, 590, size, POP_T, 1.1, t);
@@ -3217,7 +3221,7 @@ function preview(buf){
   audio.onpause = () => { PVControls.setPlaying(false); };
   seek.oninput = () => { if(writingSeek) return; window.PV.hold=false; audio.currentTime = seek.value/1000*A.dur; };
   const groupIndex=CHARACTER_PV ? CHARACTER_GROUPS.findIndex(g=>g.sheet===params.get('cast')) : -1;
-  const groupStart=groupIndex>=0 ? groupIndex*CHARACTER_SHOT_LENGTH+1.4 : 0;
+  const groupStart=groupIndex>=0 ? groupIndex*characterShotLength()+1.4 : 0;
   const start = clamp(+(params.get('t') ?? groupStart),0,A.dur);
   // Set the initial offset once. Decoding can finish after the user has sought.
   audio.currentTime=start;
