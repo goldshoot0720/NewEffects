@@ -60,6 +60,7 @@ header .pv-link+.pv-link{margin-left:0}
 #dance[hidden]{display:none}
 #cover .bg,#cover .art{background-image:var(--img,none),linear-gradient(145deg,#342344,#171328 62%,#552d49)}
 #stage.dancing #cover .art{opacity:.12;filter:blur(3px);height:100%;top:50%}
+#cover.still .art{animation:none;transform:none!important;background-size:contain,cover;background-repeat:no-repeat}
 #stage.dancing #cover .bg{filter:blur(38px) brightness(.25) saturate(1.2)}
 #stage.dancing #titlecard{justify-content:flex-start;padding-top:3%}
 #stage.dancing #titlecard .t1{font-size:3.5cqw}
@@ -583,7 +584,12 @@ const DEFAULT_SONGS = [
   {id:'29QVMXA0C-8',title:'Yes, We Are!!! [オルタンシア]',audio:'yes-we-are.mp3',subs:'yes-we-are.srt',fill:'assets/ref/ortensia/yes.json',cover:'assets/ref/ortensia/cover.webp',lead:0,cast:'ortensia'},
   {id:'kau-MRoDh1c',title:'ファンファーレ [BRADIO]',audio:'ファンファーレ.mp3',subs:'ファンファーレ.srt',fill:'assets/ref/vending/fanfare.json',cover:'assets/ref/vending/fanfare.webp',lead:0,cast:'vending'},
   {id:'91TFFfdwTZs',title:'いつものスープ [Peel the Apple]',audio:'いつものスープ.mp3',subs:'いつものスープ.srt',fill:'assets/ref/vending/soup.json',cover:'assets/ref/vending/soup.webp',lead:1,cast:'vending'},
-  {id:'nYrbevdC-NQ',title:'未来サイダー [BRADIO]',audio:'未来サイダー.mp3',subs:'未来サイダー.srt',fill:'assets/ref/vending/cider.json',cover:'assets/ref/vending/cider.webp',lead:0,cast:'vending'}
+  {id:'nYrbevdC-NQ',title:'未来サイダー [BRADIO]',audio:'未来サイダー.mp3',subs:'未来サイダー.srt',fill:'assets/ref/vending/cider.json',cover:'assets/ref/vending/cider.webp',lead:0,cast:'vending'},
+  {id:'Y_I_NOHVwzI',title:'メタモルフォーゼ [氷渡香名江]',audio:'メタモルフォーゼ.mp3',subs:'メタモルフォーゼ.srt',fill:'assets/ref/hatsuboshi/meta.json',cover:'assets/ref/cast/hatsuboshi-13.png',lead:13,centers:[13],cast:'hatsuboshi'},
+  {id:'WCDLyXJgbIo',title:'自己肯定感爆上げ↑↑しゅきしゅきソング [藤田ことね]',audio:'自己肯定感爆上げ↑↑しゅきしゅきソング.mp3',subs:'自己肯定感爆上げ↑↑しゅきしゅきソング.srt',fill:'assets/ref/hatsuboshi/shuki.json',cover:'assets/ref/cast/hatsuboshi-2.png',lead:2,centers:[2],cast:'hatsuboshi'},
+  {id:'hSg9Yb28vZA',title:'Agitato [花海咲季・葛城リーリヤ・花海佑芽]',audio:'Agitato.mp3',subs:'Agitato.srt',fill:'assets/ref/hatsuboshi/agitato.json',cover:'assets/ref/cast/hatsuboshi-0.png',lead:0,centers:[0, 4, 9],cast:'hatsuboshi'},
+  {id:'cHaEJgn4HYc',title:'世界一可愛い私 [藤田ことね]',audio:'世界一可愛い私.mp3',subs:'世界一可愛い私.srt',fill:'assets/ref/hatsuboshi/kawaii.json',cover:'assets/ref/cast/hatsuboshi-2.png',lead:2,centers:[2],cast:'hatsuboshi'},
+  {id:'YzBr_c61TsU',title:'Love & Joy [紫雲清夏]',audio:'Love & Joy.mp3',subs:'Love & Joy.srt',fill:'assets/ref/hatsuboshi/love.json',cover:'assets/ref/cast/hatsuboshi-6.png',lead:6,centers:[6],cast:'hatsuboshi'}
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -736,6 +742,7 @@ function audioUrl(id){
 function showCover(id){
   const c = $('#cover');
   c.hidden = !id;
+  c.classList.toggle('still',!!id && cfgOf(id).cast==='hatsuboshi');
   const cover = cfgOf(id).cover || (/^[\w-]{11}$/.test(id) ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null);
   c.style.setProperty('--img', cover ? `url("${cover}")` : 'none');
 }
@@ -755,6 +762,7 @@ const LEAD_NAMES = {
   kirare:['式宮舞菜','市杵島瑞葉','長谷川みい','柊かえ','月坂紗由','本城香澄'],
   ortensia:['伊津村陽花','伊津村紫','一条瑠夏','式宮碧音','岬珊瑚'],
   vending:['ハッコン','ラッミス','ヒュールミ','シュイ','ケリオイル','フィルミナ','熊会長','赤','白','ミシュエル','ヘブイ','キコユ','スルリィム','ピティー','灰'],
+  hatsuboshi:['花海咲季','月村手毬','藤田ことね','有村麻央','葛城リーリヤ','倉本千奈','紫雲清夏','篠澤広','姫崎莉波','花海佑芽','秦谷美鈴','十王星南','雨夜燕','氷渡香名江','根緒亜紗里'],
   unmei:['春日未来','最上静香','箱崎星梨花'],
   ace:['成歩堂龍一','綾里真宵','糸鋸圭介','矢張政志','綾里春美'],
   major:['茂野吾郎', 'ジェフ・キーン', '清水薫', '陣内アリス', 'サンダース', '佐藤寿也'],

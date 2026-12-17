@@ -11,6 +11,7 @@ const LyricText=box.window.LyricText;
 assert.equal(LyricText.clean('「你好，世界！」🔥♪'),'你好世界');
 assert.equal(LyricText.clean("Don't—stop! Thirty-seven"),'Dont stop Thirty seven');
 assert.equal(LyricText.clean('祝(いわ)う！ [hey]'),'祝(いわ)う hey');
+assert.equal(LyricText.clean('全部(しゅきっ）肯定!(しゅきっ）'),'全部 しゅきっ肯定しゅきっ');
 assert.equal(LyricText.plain('祝(いわ)う！ [hey]'),'祝う hey');
 assert.equal(LyricText.clean('20,250,000'),'20250000');
 assert.equal(LyricText.clean('0.7%　祈って'),'0.7%　祈って');

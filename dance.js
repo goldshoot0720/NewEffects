@@ -262,7 +262,17 @@ function frame(dt, playing){
     window.SpriteRig?.setCacheLimit?.(cnt);
   }
   const lead = Math.max(0, Math.min(cnt - 1, prefs.danceLead === 'auto' ? (song.lead || 0) : (+prefs.danceLead || 0)));
-  const centers=prefs.danceLead==='auto' ? (song.centers || (set==='lucky' ? [2,3] : [lead])) : [lead];
+  const selected=prefs.danceLead==='auto' ? (song.centers || (set==='lucky' ? [2,3] : [lead])) : [lead];
+  // 素材尚未載入時只有六位預設舞者，避免用完整卡司的編號取值。
+  const centers=selected.every(i=>i<cnt) ? selected : [lead];
+  if(set==='hatsuboshi' && prefs.danceStyle==='anime' && window.SpriteDancers?.ready){
+    const h=Math.min(CH*.7,CW*.96/centers.length);
+    centers.forEach((index,i)=>SpriteDancers.draw(g,index,CW/2+(i-(centers.length-1)/2)*h*.84,CH*.76,h,{}));
+    const label=centers.length+' 位演唱者 · 初星學園立繪';
+    if(label!==lastStatus){lastStatus=label;const el=document.getElementById('danceStatus');if(el)el.textContent=label;}
+    info={style:'anime',count:cnt,lead,centers,playing,singing,mouth:0,phase:0,mode:label};
+    return;
+  }
   const order = Array.from({length: cnt - 1}, (_, k) => (lead + k + 1) % cnt).filter(i=>!centers.includes(i));
   const p = phase(), moveFn = MOVES[Math.floor(p/8) % MOVES.length];
   const strength=+prefs.danceEnergy || 1;
@@ -296,7 +306,7 @@ function frame(dt, playing){
   const mouth = singing && playing ? clamp((vocal - .1)*3.2, 0, 1) : 0;
   const hopL = playing ? AS(p)*amp*.55*mv.hop : Math.max(0, breath);
   const sx = CW*(centers.length===2?.42:.55), sy = CH*(centers.length===2?.76:.72), ss = unit*.38;
-  centers.forEach((mi,i)=>drawDancer(dancers[mi],centers.length===2?CW*[.42,.58][i]:sx,sy,ss,{
+  centers.forEach((mi,i)=>drawDancer(dancers[mi],centers.length>1?CW*(.5+(i-(centers.length-1)/2)*.16):sx,sy,ss,{
     la: singing ? mv.la : mv.la, ra: 2.72 + .08*S(p), tilt: mv.tilt*.5,
     hopY: hopL, squash: playing ? .04*Math.pow(1 - AS(p), 6)*level : 0, flare: hopL*.25,
     sway: S(p/2),armWave:S(p/2),energy:playing ? strength : 0,

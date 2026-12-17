@@ -24,7 +24,8 @@
   // 專輯新曲排在既有曲目後面，保留劇場與已分享的 01–77 曲號。
   const appended=new Set(['葛飾ラプソディー','おはよう。','そばかす','ヒカリへ','青い栞','嘘の火花','平行線','君色シグナル','光るなら','七色シンフォニー','フィクション',
     'LIKE YOU o (ᐳᐸ = ᐳᐸ) o LOVE YOU?','ハニーレモン','ヒャクニチソウ','もしも','Don’t think, スマイル!!','憧れFuture Sign','キライキライCЯY','キラメキFuture','Yes, We Are!!!',
-    'ファンファーレ','いつものスープ','未来サイダー']);
+    'ファンファーレ','いつものスープ','未来サイダー',
+    'メタモルフォーゼ','自己肯定感爆上げ↑↑しゅきしゅきソング','Agitato','世界一可愛い私','Love & Joy']);
   function group(items,reference=items){
     const byId=new Map(reference.filter(s=>s.id!=null).map(s=>[s.id,s]));
     const meta=new Map();   // 歌名（去掉語言標註）→ {語言, 首次出現順序}
@@ -72,6 +73,7 @@
   const animeByTitle=new Map(Object.entries(animeTitles).flatMap(([name,titles])=>titles.map(t=>[t,name])));
   const workKey=title=>title.normalize('NFKC').replace(/\s*&\s*/g,'&');
   const worksByTitle=new Map([
+    ...['メタモルフォーゼ','自己肯定感爆上げ↑↑しゅきしゅきソング','Agitato','世界一可愛い私','Love & Joy'].map(title=>[workKey(title),{kind:'game',label:'学園アイドルマスター'}]),
     [workKey('光と影のラプラス'),{kind:'game',label:'Memories Offシリーズ'}],
     [workKey('Forever＆ever'),{kind:'game',label:'ゲーム「メモリーズオフ 双想 Break out of my shell」'}],
     [workKey('U・N・M・E・Iライブ'),{kind:'radio',label:'アイドルマスター ミリオンライブ！'}]

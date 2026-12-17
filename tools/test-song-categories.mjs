@@ -77,6 +77,14 @@ const growup=groups.find(g=>g.label==='グロウアップショウ ～ひまわ�
 assert.deepEqual(Array.from(growup.items,s=>s.index).sort((a,b)=>a-b),[8,52]);
 assert.ok(!groups.some(g=>g.id==='song:yurariyureru'),'romanized audio filenames must not create their own category');
 const memories=groups.find(g=>g.items.some(s=>s.index===46));
+const hatsuboshi=groups.find(g=>g.label==='学園アイドルマスター');
+assert.equal(hatsuboshi.kind,'game');
+assert.deepEqual(Array.from(hatsuboshi.items,s=>s.title),['メタモルフォーゼ','自己肯定感爆上げ↑↑しゅきしゅきソング','Agitato','世界一可愛い私','Love & Joy']);
+for(const s of hatsuboshi.items){
+  const v=DEFAULT_SONGS.find(track=>track.subs===s.subs);
+  assert.equal(Array.from(s.centers,i=>s.cast[i][2]).join('・'),s.ver);
+  assert.equal(Array.from(v.centers,i=>gallery[v.cast][i].name).join('・'),s.ver);
+}
 assert.equal(memories.kind,'game');
 assert.equal(memories.label,'ゲーム「メモリーズオフ 双想 Break out of my shell」');
 assert.equal(SongOrder.optionLabel(memories.items[0],memories),'Forever＆ever（彩音）');

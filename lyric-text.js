@@ -8,6 +8,8 @@
       ruby.push(match);
       return '\uE000'+(ruby.length-1)+'\uE001';
     }).replace(rubyPattern,(_,base,reading)=>{
+      // 合唱回應與漢字讀音要分開，否則回應的音節會被併入前一個字。
+      if(reading==='しゅきっ') return base+' '+reading;
       ruby.push(`${base}(${reading})`);
       return `\uE000${ruby.length-1}\uE001`;
     });

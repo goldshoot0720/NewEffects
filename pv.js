@@ -29,6 +29,11 @@ const ARTS = {
   fanfare: {src:'assets/ref/vending/fanfare.webp', crop:[0,0,1000,1000], faces:[[290,513],[577,370]]},
   soup: {src:'assets/ref/vending/soup.webp', crop:[0,0,1000,1000], faces:[[331,355],[685,449]]},
   cider: {src:'assets/ref/vending/cider.webp', crop:[0,0,1000,1000], faces:[[284,366],[620,368]]},
+  meta: {src:'assets/ref/cast/hatsuboshi-13.png', crop:[0,0,868,1517], faces:[[396,170]]},
+  shuki: {src:'assets/ref/cast/hatsuboshi-2.png', crop:[0,0,1186,1482], faces:[[675,167]]},
+  agitato: {src:'assets/ref/cast/hatsuboshi-0.png', crop:[0,0,1114,1496], faces:[[577,168]]},
+  kawaii: {src:'assets/ref/cast/hatsuboshi-2.png', crop:[0,0,1186,1482], faces:[[675,167]]},
+  love: {src:'assets/ref/cast/hatsuboshi-6.png', crop:[0,0,1373,1513], faces:[[704,170]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -459,7 +464,20 @@ const SONGS = [
   {title:'未来サイダー', ver:'BRADIO', file:'未来サイダー', subs:'未来サイダー.srt', fill:'assets/ref/vending/cider.json',
    theme:'summer', art:'cider', noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, lead:0, centers:[0,1],
    series:'自動販売機に生まれ変わった俺は迷宮を彷徨う', tv:'自動販売機に生まれ変わった俺は迷宮を彷徨う', kicker:'第2期 OP',
-   cast:[['vending',0,'ハッコン','#e98731'],['vending',1,'ラッミス','#df903b'],['vending',2,'ヒュールミ','#a15787'],['vending',3,'シュイ','#508459'],['vending',4,'ケリオイル','#946147'],['vending',5,'フィルミナ','#416ba6'],['vending',6,'熊会長','#406451'],['vending',7,'赤','#bb4c55'],['vending',8,'白','#7984a6'],['vending',9,'ミシュエル','#ab801c'],['vending',10,'ヘブイ','#756491'],['vending',11,'キコユ','#5f9bc3'],['vending',12,'スルリィム','#8b76af'],['vending',13,'ピティー','#739445'],['vending',14,'灰','#527fa5']]}
+   cast:[['vending',0,'ハッコン','#e98731'],['vending',1,'ラッミス','#df903b'],['vending',2,'ヒュールミ','#a15787'],['vending',3,'シュイ','#508459'],['vending',4,'ケリオイル','#946147'],['vending',5,'フィルミナ','#416ba6'],['vending',6,'熊会長','#406451'],['vending',7,'赤','#bb4c55'],['vending',8,'白','#7984a6'],['vending',9,'ミシュエル','#ab801c'],['vending',10,'ヘブイ','#756491'],['vending',11,'キコユ','#5f9bc3'],['vending',12,'スルリィム','#8b76af'],['vending',13,'ピティー','#739445'],['vending',14,'灰','#527fa5']]},
+  ...[
+    {title:'メタモルフォーゼ', ver:'氷渡香名江', file:'メタモルフォーゼ', subs:'メタモルフォーゼ.srt', fill:'assets/ref/hatsuboshi/meta.json',
+     theme:'wind', art:'meta', lead:13, centers:[13]},
+    {title:'自己肯定感爆上げ↑↑しゅきしゅきソング', ver:'藤田ことね', file:'自己肯定感爆上げ↑↑しゅきしゅきソング', subs:'自己肯定感爆上げ↑↑しゅきしゅきソング.srt', fill:'assets/ref/hatsuboshi/shuki.json',
+     theme:'sunrise', art:'shuki', lead:2, centers:[2]},
+    {title:'Agitato', ver:'花海咲季・葛城リーリヤ・花海佑芽', file:'Agitato', subs:'Agitato.srt', fill:'assets/ref/hatsuboshi/agitato.json',
+     theme:'twilight', art:'agitato', lead:0, centers:[0, 4, 9]},
+    {title:'世界一可愛い私', ver:'藤田ことね', file:'世界一可愛い私', subs:'世界一可愛い私.srt', fill:'assets/ref/hatsuboshi/kawaii.json',
+     theme:'summer', art:'kawaii', lead:2, centers:[2]},
+    {title:'Love & Joy', ver:'紫雲清夏', file:'Love & Joy', subs:'Love & Joy.srt', fill:'assets/ref/hatsuboshi/love.json',
+     theme:'twilight', art:'love', lead:6, centers:[6]}
+  ].map(track=>({...track, series:'学園アイドルマスター', kicker:'初星学園', noBike:true,
+    cast:[['hatsuboshi',0,'花海咲季','#d64c55'],['hatsuboshi',1,'月村手毬','#3177a9'],['hatsuboshi',2,'藤田ことね','#dc9334'],['hatsuboshi',3,'有村麻央','#9a6986'],['hatsuboshi',4,'葛城リーリヤ','#8d89cc'],['hatsuboshi',5,'倉本千奈','#ce7543'],['hatsuboshi',6,'紫雲清夏','#307d65'],['hatsuboshi',7,'篠澤広','#74898b'],['hatsuboshi',8,'姫崎莉波','#cc7d8b'],['hatsuboshi',9,'花海佑芽','#c75728'],['hatsuboshi',10,'秦谷美鈴','#524573'],['hatsuboshi',11,'十王星南','#b78c3b'],['hatsuboshi',12,'雨夜燕','#4b567a'],['hatsuboshi',13,'氷渡香名江','#2e7981'],['hatsuboshi',14,'根緒亜紗里','#88678a']]}))
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -639,6 +657,8 @@ const CHARACTER_GROUPS = song.cast[0][0] === 'anaru'
   ? [{sheet:'growup', title:'ひまわりサーカス · 十人', src:'assets/ref/growup/group.png', colors:['#e8a72f','#ffd968'], count:10, solo:true}]
   : ['major','since','ace','unmei','gnosina','gnosina1','gnosinaBeyond','shiunji','lemon','turkey','kirare','ortensia'].includes(song.cast[0][0])
   ? [{sheet:song.cast[0][0], title:song.series, src:ART.src, colors:[T.accent,T.cool], count:MEMBERS.length, indices:MEMBERS.map(m=>m.idx), solo:true, lineup:true}]
+  : song.cast[0][0] === 'hatsuboshi'
+  ? [{sheet:'hatsuboshi',title:song.kicker,src:ART.src,colors:[T.accent,T.cool],count:MEMBERS.length,solo:true}]
   : song.cast[0][0] === 'vending'
   // 15 位角色分三組輪替，保留全身與原圖比例。
   ? [[2,1,0,3,6],[7,4,5,8,9],[13,10,11,12,14]].map(indices=>({
@@ -2400,10 +2420,106 @@ function hud(t, sh){
   g.restore();
 }
 
+// 初星學園官網提供半身圖。用靜態唱片封套展示原構圖，歌曲進度與字幕另繪。
+function hatsuboshiSleeve(){
+  const canvas = mk(W,H), ctx = canvas.getContext('2d');
+  const [paper,ink,accent,light] = {
+    meta:   ['#faf3e6','#153e42','#287879','#b9e5d9'],
+    shuki:  ['#fff5eb','#50224c','#cf2867','#ffb6cf'],
+    agitato:['#f4f1ff','#231e49','#5045af','#b4abfe'],
+    kawaii: ['#fff6ed','#501734','#d63044','#ffcb81'],
+    love:   ['#e9fff2','#152b45','#136753','#77e9c5']
+  }[song.art];
+  const box=(color,x,y,w,h)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h);};
+  const type=(text,x,y,font,color,maxW)=>{
+    ctx.font=font;ctx.fillStyle=color;ctx.fillText(text,x,y,maxW);
+  };
+  const star=(x,y,r,color)=>{
+    ctx.save();ctx.translate(x,y);ctx.beginPath();ctx.moveTo(0,-r);
+    for(let i=0;i<4;i++){
+      ctx.quadraticCurveTo(r*.08,-r*.08,r,0);ctx.rotate(Math.PI/2);
+    }
+    ctx.fillStyle=color;ctx.fill();ctx.restore();
+  };
+  box(paper,0,0,W,H);
+  const edge=CHARACTER_PV?1030:940;
+  ctx.save();ctx.beginPath();ctx.rect(edge,0,W-edge,730);ctx.clip();
+  box(light,edge,0,W-edge,730);
+  const center=(W+edge)/2;
+  // 唱片溝紋
+  for(let i=0;i<33;i++){
+    ctx.beginPath();ctx.arc(center,413,135+14*i,0,Math.PI*2);
+    ctx.strokeStyle=i%6===0?paper:accent+'50';ctx.lineWidth=i%6===0?5:1.5;ctx.stroke();
+  }
+  if(CHARACTER_PV){
+    ctx.textAlign="center";
+    MEMBERS.forEach(({img,meta,name},i)=>{
+      if(!img) return;
+      const x=edge+30+(i%5)*168,y=28+Math.floor(i/5)*231;
+      const selected=CENTERS.includes(i),size=Math.min(meta.w,meta.h*.51);
+      box(selected?ink:paper,x,y,158,214);
+      ctx.drawImage(img,clamp(meta.headX-size/2,0,meta.w-size),0,size,size, x,y+5,158,158);
+      type(name,x+79,y+196,jpFont(22),selected?paper:ink,148);
+    });
+  }else{
+    const trio=CENTERS.length===3;
+    // 三人曲的主唱居中，兩側保留各自的原始比例。
+    const slots=trio?[[1,-293,565],[2,283,568],[0,0,688]]:[[0,0,707]];
+    for(const [j,dx,h] of slots){
+      const {img}=MEMBERS[CENTERS[j]];
+      if(img){
+        const w=img.width*h/img.height;
+        ctx.drawImage(img,center+dx-w/2,737-h,w,h);
+      }
+    }
+    star(edge+93,154,63,paper);star(W-100,550,49,paper);star(W-143,97,30,ink);
+  }
+  ctx.restore();
+  star(106,96,45,accent);star(145,57,13,ink);
+  type('初星学園',178,110,jpFont(44),ink,205);
+  type('H A T S U B O S H I   /   G A K U E N',410,105,'700 23px '+FONT.cond,accent,412);
+  box(ink,80,160,edge-160,3);
+  const title=song.art==='shuki'?['自己肯定感爆上げ↑↑','しゅきしゅきソング']:[song.title];
+  const latin=/^[A-Za-z]/.test(song.title);
+  const font=latin?'italic 800 163px '+FONT.logo:'800 '+(title.length>1?82:110)+'px '+FONT.jp;
+  title.forEach((line,i)=>type(line,75,title.length>1?310+i*106:374,font,ink,edge-150));
+  box(accent,80,487,54,8);
+  type(song.ver,161,511,jpFont(47),accent,edge-230);
+  box(ink,80,603,edge-160,2);
+  type('TRACK   '+(position+1),80,670,'bold 29px '+FONT.mono,ink,270);
+  type(song.series,edge-350,668,jpFont(24),ink,290);
+  box('#131627',0,730,W,H-730);
+  return canvas;
+}
+function renderHatsuboshi(t){
+  C.sleeve ??= hatsuboshiSleeve();
+  g.drawImage(C.sleeve,0,0);
+  const cue=activeCue(t),progress=clamp(t/A.dur);
+  for(let i=0;i<160;i++){
+    const v=sample(A.rms,t+(i-80)*.016),h=4+24*v;
+    g.fillStyle=i/160<=progress?T.accent:'#7981a3';
+    g.fillRect(80+i*11,753-h/2,7,h);
+  }
+  if(cue) karaoke(t,{cx:960,y:934,size:66,maxW:1740,zhSize:44});
+  else{
+    g.save();g.textAlign='center';
+    g.fillStyle=T.accent;
+    const label=t<cues[0].start?'INTRO':t>cues[cues.length-1].end?'OUTRO':'INTERLUDE';
+    g.font='700 30px '+FONT.mono;g.fillText(label,960,872);
+    for(let i=-22;i<=22;i++){
+      const h=6+116*sample(A.mid,t+i*.038)*(1-Math.abs(i)/28);
+      g.fillStyle=i%4===0?T.accent:T.cool;
+      g.fillRect(954+i*24,960-h/2,12,h);
+    }
+    g.restore();
+  }
+}
+
 function render(t){
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
   g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.letterSpacing = '0px'; g.shadowBlur = 0;
   T0 = t;
+  if(MEMBERS[0].sheet==='hatsuboshi') return renderHatsuboshi(t);
   const sh = shotAt(t), u = clamp((t - sh.start)/(sh.end - sh.start));
   const z = 1 + (sh.type === 'stage' ? .016 : .006)*pulse(t)*energy(t);
   g.save(); g.translate(W/2, H/2); g.scale(z, z); g.translate(-W/2, -H/2);

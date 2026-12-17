@@ -183,7 +183,7 @@ async function main() {
         m.headX = Math.round(m.w * center[0]);
         m.headY = Math.round(m.h * center[1]);
       }
-      const size = Math.min(m.w, Math.round(m.h * 0.3));
+      const size = Math.min(m.w, Math.round(m.h * (key === "hatsuboshi" ? 0.48 : 0.3)));
       const left = Math.max(
         0,
         Math.min(m.w - size, Math.round(m.headX - size * 0.5)),

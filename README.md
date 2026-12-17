@@ -39,7 +39,7 @@
 
 ## 歌曲清單
 
-**總歌曲數：100 個可播放版本，涵蓋 73 個不同曲名。** 各版本按播放器的分類與曲目順序編為 01–100，點選歌名即可播放。
+**總歌曲數：105 個可播放版本，涵蓋 78 個不同曲名。** 各版本按播放器的分類與曲目順序編為 01–105，點選歌名即可播放。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -143,6 +143,11 @@
 | 98 | [ファンファーレ](https://neweffects.vercel.app/pv.html?track=98) | BRADIO |
 | 99 | [いつものスープ](https://neweffects.vercel.app/pv.html?track=99) | Peel the Apple |
 | 100 | [未来サイダー](https://neweffects.vercel.app/pv.html?track=100) | BRADIO |
+| 101 | [メタモルフォーゼ](https://neweffects.vercel.app/pv.html?track=101) | 氷渡香名江 |
+| 102 | [自己肯定感爆上げ↑↑しゅきしゅきソング](https://neweffects.vercel.app/pv.html?track=102) | 藤田ことね |
+| 103 | [Agitato](https://neweffects.vercel.app/pv.html?track=103) | 花海咲季・葛城リーリヤ・花海佑芽 |
+| 104 | [世界一可愛い私](https://neweffects.vercel.app/pv.html?track=104) | 藤田ことね |
+| 105 | [Love & Joy](https://neweffects.vercel.app/pv.html?track=105) | 紫雲清夏 |
 
 ## 啟動
 

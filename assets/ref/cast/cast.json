@@ -3534,5 +3534,232 @@
    ],
    "portrait": 219
   }
+ ],
+ "hatsuboshi": [
+  {
+   "file": "hatsuboshi-0.png",
+   "sheet": "live/hatsuboshi-0.png",
+   "name": "花海咲季",
+   "intact": true,
+   "w": 1114,
+   "h": 1496,
+   "headX": 577,
+   "headY": 168,
+   "source": [
+    253,
+    172
+   ],
+   "portrait": 220
+  },
+  {
+   "file": "hatsuboshi-1.png",
+   "sheet": "live/hatsuboshi-1.png",
+   "name": "月村手毬",
+   "intact": true,
+   "w": 1090,
+   "h": 1516,
+   "headX": 384,
+   "headY": 170,
+   "source": [
+    416,
+    152
+   ],
+   "portrait": 221
+  },
+  {
+   "file": "hatsuboshi-2.png",
+   "sheet": "live/hatsuboshi-2.png",
+   "name": "藤田ことね",
+   "intact": true,
+   "w": 1186,
+   "h": 1482,
+   "headX": 675,
+   "headY": 167,
+   "source": [
+    128,
+    186
+   ],
+   "portrait": 222
+  },
+  {
+   "file": "hatsuboshi-3.png",
+   "sheet": "live/hatsuboshi-3.png",
+   "name": "有村麻央",
+   "intact": true,
+   "w": 1029,
+   "h": 1495,
+   "headX": 389,
+   "headY": 168,
+   "source": [
+    348,
+    173
+   ],
+   "portrait": 223
+  },
+  {
+   "file": "hatsuboshi-4.png",
+   "sheet": "live/hatsuboshi-4.png",
+   "name": "葛城リーリヤ",
+   "intact": true,
+   "w": 765,
+   "h": 1501,
+   "headX": 384,
+   "headY": 169,
+   "source": [
+    420,
+    167
+   ],
+   "portrait": 224
+  },
+  {
+   "file": "hatsuboshi-5.png",
+   "sheet": "live/hatsuboshi-5.png",
+   "name": "倉本千奈",
+   "intact": true,
+   "w": 1363,
+   "h": 1487,
+   "headX": 639,
+   "headY": 167,
+   "source": [
+    247,
+    181
+   ],
+   "portrait": 225
+  },
+  {
+   "file": "hatsuboshi-6.png",
+   "sheet": "live/hatsuboshi-6.png",
+   "name": "紫雲清夏",
+   "intact": true,
+   "w": 1373,
+   "h": 1513,
+   "headX": 704,
+   "headY": 170,
+   "source": [
+    65,
+    155
+   ],
+   "portrait": 226
+  },
+  {
+   "file": "hatsuboshi-7.png",
+   "sheet": "live/hatsuboshi-7.png",
+   "name": "篠澤広",
+   "intact": true,
+   "w": 1059,
+   "h": 1483,
+   "headX": 528,
+   "headY": 167,
+   "source": [
+    277,
+    185
+   ],
+   "portrait": 227
+  },
+  {
+   "file": "hatsuboshi-8.png",
+   "sheet": "live/hatsuboshi-8.png",
+   "name": "姫崎莉波",
+   "intact": true,
+   "w": 878,
+   "h": 1506,
+   "headX": 329,
+   "headY": 169,
+   "source": [
+    381,
+    162
+   ],
+   "portrait": 228
+  },
+  {
+   "file": "hatsuboshi-9.png",
+   "sheet": "live/hatsuboshi-9.png",
+   "name": "花海佑芽",
+   "intact": true,
+   "w": 996,
+   "h": 1548,
+   "headX": 642,
+   "headY": 174,
+   "source": [
+    121,
+    120
+   ],
+   "portrait": 229
+  },
+  {
+   "file": "hatsuboshi-10.png",
+   "sheet": "live/hatsuboshi-10.png",
+   "name": "秦谷美鈴",
+   "intact": true,
+   "w": 877,
+   "h": 1486,
+   "headX": 523,
+   "headY": 167,
+   "source": [
+    213,
+    182
+   ],
+   "portrait": 230
+  },
+  {
+   "file": "hatsuboshi-11.png",
+   "sheet": "live/hatsuboshi-11.png",
+   "name": "十王星南",
+   "intact": true,
+   "w": 1205,
+   "h": 1494,
+   "headX": 575,
+   "headY": 168,
+   "source": [
+    171,
+    174
+   ],
+   "portrait": 231
+  },
+  {
+   "file": "hatsuboshi-12.png",
+   "sheet": "live/hatsuboshi-12.png",
+   "name": "雨夜燕",
+   "intact": true,
+   "w": 1180,
+   "h": 1541,
+   "headX": 827,
+   "headY": 173,
+   "source": [
+    -14,
+    127
+   ],
+   "portrait": 232
+  },
+  {
+   "file": "hatsuboshi-13.png",
+   "sheet": "live/hatsuboshi-13.png",
+   "name": "氷渡香名江",
+   "intact": true,
+   "w": 868,
+   "h": 1517,
+   "headX": 396,
+   "headY": 170,
+   "source": [
+    368,
+    151
+   ],
+   "portrait": 233
+  },
+  {
+   "file": "hatsuboshi-14.png",
+   "sheet": "live/hatsuboshi-14.png",
+   "name": "根緒亜紗里",
+   "intact": true,
+   "w": 994,
+   "h": 1506,
+   "headX": 385,
+   "headY": 169,
+   "source": [
+    335,
+    162
+   ],
+   "portrait": 234
+  }
  ]
 }

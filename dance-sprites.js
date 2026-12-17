@@ -13,6 +13,7 @@
     kirare: {sheet:'kirare', idx:[0,1,2,3,4,5]},
     ortensia: {sheet:'ortensia', idx:[0,1,2,3,4]},
     vending: {sheet:'vending', idx:Array.from({length:15},(_,i)=>i)},
+    hatsuboshi: {sheet:'hatsuboshi', idx:Array.from({length:15},(_,i)=>i)},
     gnosina: {sheet:'gnosina', idx:[0,1,2,3,4,5]},
     unmei: {sheet:'unmei', idx:[0,1,2]},
     ace: {sheet:'ace', idx:[0,1,2,3,4]},
@@ -74,6 +75,10 @@
     const actor = actors[active][index];
     if(!api.ready || !actor) return false;
     const {img} = actor, iw = img.width, ih = img.height, w = iw*height/ih;
+    if(active==='hatsuboshi'){
+      ctx.drawImage(img,x-w/2,y-height,w,height);
+      return true;
+    }
     const wave = state.wave || 0, energy = state.energy || 0, squash = state.squash || 0;
     ctx.save();
     ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(x, y, w*.32, height*.022, 0, 0, Math.PI*2); ctx.fill();
