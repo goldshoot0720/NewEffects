@@ -663,7 +663,8 @@ const DEFAULT_SONGS = [
   {id:"ekZUC5KaJFw",title:"オリオンをなぞる [夢限大みゅーたいぷ]",audio:'orion-yumemita.mp3',subs:'orion-yumemita.srt',fill:'assets/ref/yumemita/orion-yumemita.json',cover:'assets/ref/cast/yumemita-0.png',lead:0,cast:'yumemita',category:{"kind":"artist","label":"夢限大みゅーたいぷ"}, originalArtist:"UNISON SQUARE GARDEN"},
   {id:"gi2V9GFC0ww",title:"シュガーソングとビターステップ [宇佐美リト・佐伯イッテツ・周央サンゴ・東堂コハク]",audio:'sugar-bitter.mp3',subs:'sugar-bitter.srt',fill:'assets/ref/sugar/sugar-bitter.json',cover:'assets/ref/cast/sugar-0.png',lead:0,cast:'sugar',category:{"kind":"artist","label":"にじさんじ"}, originalArtist:"UNISON SQUARE GARDEN"},
   {id:"ejzfqXA-bYY",title:"カオスが極まる [UNISON SQUARE GARDEN]",audio:'chaos-kiwamaru.mp3',subs:'chaos-kiwamaru.srt',fill:'assets/ref/bluelock/chaos-kiwamaru.json',cover:'assets/ref/cast/bluelock-0.png',lead:0,cast:'bluelock',category:{"kind":"anime","label":"ブルーロック"}},
-  {id:"ww6l18z-c5k",title:"Judgement [ASH DA HERO]",audio:'judgement.mp3',subs:'judgement.srt',fill:'assets/ref/bluelock/judgement.json',cover:'assets/ref/cast/bluelock-0.png',lead:0,cast:'bluelock',category:{"kind":"anime","label":"ブルーロック"}}
+  {id:"ww6l18z-c5k",title:"Judgement [ASH DA HERO]",audio:'judgement.mp3',subs:'judgement.srt',fill:'assets/ref/bluelock/judgement.json',cover:'assets/ref/cast/bluelock-0.png',lead:0,cast:'bluelock',category:{"kind":"anime","label":"ブルーロック"}},
+  {id:"5mSQlVEgK9c",title:"スタートダッシュ! [WEST.]",audio:'start-dash.mp3',subs:'start-dash.srt',fill:'assets/ref/tsubasa/start-dash.json',cover:'assets/ref/cast/tsubasa-0.png',lead:0,cast:'tsubasa',category:{"kind":"anime","label":"キャプテン翼"}}
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -859,6 +860,7 @@ const LEAD_NAMES = {
   hotel:['星生朗','灰咲沙羅','桐原シバ','ドクター','ロイ・マードック','泉子','シャオ','加瀬俊哉','ニナ','長谷川伊織','リンゴ・アデール','門脇善典','鈴村篤彦','ダニカ','チェタナ','与田昴','ヒューズ','岸','関谷','浅見','松来光留','松来満留','空島実歌'],
   taso:['塚原音子','阿鳥遥斗','大外聖生','支配人','ルリ','瑪瑙','切子'],
   konin:['司賀りこ','轟はじめ','渚トラウト','ロボ子さん','水宮枢','白髪・サングラス','赤髪・お団子'],
+  tsubasa:["大空翼","日向小次郎","石崎了","井沢守","来生哲兵","滝一","高杉真吾","森崎有三","新田瞬","早田誠","次藤洋","佐野満","三杉淳","立花政夫・和夫","松山光","若島津健","沢田タケシ","片桐宗正","北詰誠","若林源三","岬太郎","ロベルト本郷","中沢早苗","赤の8番"],
   bluelock:["潔世一","蜂楽廻","國神錬介","千切豹馬","久遠渉","雷市陣吾","今村遊大","我牙丸吟","成早朝日","伊右衛門送人","五十嵐栗夢","吉良涼介","絵心甚八","帝襟アンリ","馬狼照英","二子一揮","鰐間淳壱","鰐間計助","凪誠士郎","御影玲王","剣城斬鉄","糸師凛","蟻生十兵衛","時光青志","糸師冴","ミヒャエル・カイザー"],
   sugar:["宇佐美リト","佐伯イッテツ","周央サンゴ","東堂コハク"],
   yumemita:["仲町あられ","宮永ののか","峰月律","藤都子","千石ユノ","マネージャー","ビオラ","ベル","ポポ"],

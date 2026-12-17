@@ -7664,5 +7664,367 @@
    ],
    "portrait": 491
   }
+ ],
+ "tsubasa": [
+  {
+   "name": "大空翼",
+   "sheet": "live/tsubasa-39.png",
+   "file": "tsubasa-0.png",
+   "intact": true,
+   "w": 171,
+   "h": 361,
+   "headX": 76,
+   "headY": 38,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 492
+  },
+  {
+   "name": "日向小次郎",
+   "sheet": "live/tsubasa-40.png",
+   "file": "tsubasa-1.png",
+   "intact": true,
+   "w": 250,
+   "h": 371,
+   "headX": 158,
+   "headY": 38,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 493
+  },
+  {
+   "name": "石崎了",
+   "sheet": "live/tsubasa-41.png",
+   "file": "tsubasa-2.png",
+   "intact": true,
+   "w": 157,
+   "h": 354,
+   "headX": 79,
+   "headY": 34,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 494
+  },
+  {
+   "name": "井沢守",
+   "sheet": "live/tsubasa-42.png",
+   "file": "tsubasa-3.png",
+   "intact": true,
+   "w": 138,
+   "h": 351,
+   "headX": 60,
+   "headY": 37,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 495
+  },
+  {
+   "name": "来生哲兵",
+   "sheet": "live/tsubasa-43.png",
+   "file": "tsubasa-4.png",
+   "intact": true,
+   "w": 151,
+   "h": 364,
+   "headX": 72,
+   "headY": 38,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 496
+  },
+  {
+   "name": "滝一",
+   "sheet": "live/tsubasa-44.png",
+   "file": "tsubasa-5.png",
+   "intact": true,
+   "w": 154,
+   "h": 352,
+   "headX": 74,
+   "headY": 37,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 497
+  },
+  {
+   "name": "高杉真吾",
+   "sheet": "live/tsubasa-45.png",
+   "file": "tsubasa-6.png",
+   "intact": true,
+   "w": 170,
+   "h": 373,
+   "headX": 85,
+   "headY": 37,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 498
+  },
+  {
+   "name": "森崎有三",
+   "sheet": "live/tsubasa-46.png",
+   "file": "tsubasa-7.png",
+   "intact": true,
+   "w": 199,
+   "h": 379,
+   "headX": 108,
+   "headY": 37,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 499
+  },
+  {
+   "name": "新田瞬",
+   "sheet": "live/tsubasa-47.png",
+   "file": "tsubasa-8.png",
+   "intact": true,
+   "w": 236,
+   "h": 341,
+   "headX": 87,
+   "headY": 163,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 500
+  },
+  {
+   "name": "早田誠",
+   "sheet": "live/tsubasa-48.png",
+   "file": "tsubasa-9.png",
+   "intact": true,
+   "w": 282,
+   "h": 264,
+   "headX": 79,
+   "headY": 86,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 501
+  },
+  {
+   "name": "次藤洋",
+   "sheet": "live/tsubasa-49.png",
+   "file": "tsubasa-10.png",
+   "intact": true,
+   "w": 194,
+   "h": 442,
+   "headX": 57,
+   "headY": 157,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 502
+  },
+  {
+   "name": "佐野満",
+   "sheet": "live/tsubasa-50.png",
+   "file": "tsubasa-11.png",
+   "intact": true,
+   "w": 178,
+   "h": 295,
+   "headX": 92,
+   "headY": 49,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 503
+  },
+  {
+   "name": "三杉淳",
+   "sheet": "live/tsubasa-51.png",
+   "file": "tsubasa-12.png",
+   "intact": true,
+   "w": 184,
+   "h": 357,
+   "headX": 131,
+   "headY": 42,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 504
+  },
+  {
+   "name": "立花政夫・和夫",
+   "sheet": "live/tsubasa-52.png",
+   "file": "tsubasa-13.png",
+   "intact": true,
+   "w": 352,
+   "h": 336,
+   "headX": 195,
+   "headY": 102,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 505
+  },
+  {
+   "name": "松山光",
+   "sheet": "live/tsubasa-53.png",
+   "file": "tsubasa-14.png",
+   "intact": true,
+   "w": 164,
+   "h": 327,
+   "headX": 111,
+   "headY": 39,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 506
+  },
+  {
+   "name": "若島津健",
+   "sheet": "live/tsubasa-54.png",
+   "file": "tsubasa-15.png",
+   "intact": true,
+   "w": 240,
+   "h": 298,
+   "headX": 172,
+   "headY": 94,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 507
+  },
+  {
+   "name": "沢田タケシ",
+   "sheet": "live/tsubasa-55.png",
+   "file": "tsubasa-16.png",
+   "intact": true,
+   "w": 143,
+   "h": 362,
+   "headX": 68,
+   "headY": 38,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 508
+  },
+  {
+   "name": "片桐宗正",
+   "sheet": "live/tsubasa-56.png",
+   "file": "tsubasa-17.png",
+   "intact": true,
+   "w": 133,
+   "h": 367,
+   "headX": 83,
+   "headY": 40,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 509
+  },
+  {
+   "name": "北詰誠",
+   "sheet": "live/tsubasa-57.png",
+   "file": "tsubasa-18.png",
+   "intact": true,
+   "w": 139,
+   "h": 368,
+   "headX": 70,
+   "headY": 40,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 510
+  },
+  {
+   "name": "若林源三",
+   "sheet": "live/tsubasa-58.png",
+   "file": "tsubasa-19.png",
+   "intact": true,
+   "w": 324,
+   "h": 217,
+   "headX": 185,
+   "headY": 46,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 511
+  },
+  {
+   "name": "岬太郎",
+   "sheet": "live/tsubasa-59.png",
+   "file": "tsubasa-20.png",
+   "intact": true,
+   "w": 249,
+   "h": 302,
+   "headX": 73,
+   "headY": 57,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 512
+  },
+  {
+   "name": "ロベルト本郷",
+   "sheet": "live/tsubasa-60.png",
+   "file": "tsubasa-21.png",
+   "intact": true,
+   "w": 230,
+   "h": 351,
+   "headX": 124,
+   "headY": 40,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 513
+  },
+  {
+   "name": "中沢早苗",
+   "sheet": "live/tsubasa-61.png",
+   "file": "tsubasa-22.png",
+   "intact": true,
+   "w": 156,
+   "h": 337,
+   "headX": 60,
+   "headY": 43,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 514
+  },
+  {
+   "name": "赤の8番",
+   "sheet": "live/tsubasa-4.png",
+   "file": "tsubasa-23.png",
+   "intact": true,
+   "w": 576,
+   "h": 865,
+   "headX": 116,
+   "headY": 281,
+   "source": [
+    1075,
+    22
+   ],
+   "portrait": 515
+  }
  ]
 }

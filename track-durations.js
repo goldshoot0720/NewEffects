@@ -78,6 +78,7 @@ window.TrackSeconds = Object.freeze({
   "sky-full-of-magic.mp3": 278.733333,
   "space-mystery.mp3": 209.002667,
   "spirit.mp3": 220.438646,
+  "start-dash.mp3": 235.733333,
   "subarashii-hibi.mp3": 210.186667,
   "sugar-bitter.mp3": 254.560375,
   "suimin.mp3": 215.852708,
