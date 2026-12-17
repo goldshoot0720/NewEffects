@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 204 個不同曲名、231 個可播放版本，總時長 14:35:25。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 204 個不同曲名、232 個可播放版本，總時長 14:40:02。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -235,3 +235,4 @@
 | 229 | [To All Tha Dreamers](https://neweffects.vercel.app/pv.html?track=229) | SOUL'd OUT |
 | 230 | [ハミングバード](https://neweffects.vercel.app/pv.html?track=230) | little by little |
 | 231 | [Re:START](https://neweffects.vercel.app/pv.html?track=231) | surface |
+| 232 | [Merry Go Round](https://neweffects.vercel.app/pv.html?track=232) | 星村麻衣 |

@@ -80,6 +80,7 @@ window.TrackSeconds = Object.freeze({
   "love-kanon.mp3": 200.133333,
   "melt-puniru.mp3": 253.7875,
   "mental-chainsaw.mp3": 177.6,
+  "merry-go-round-mai.mp3": 276.546667,
   "merry-go-round.mp3": 214.552396,
   "mienai-chikara.mp3": 270.01325,
   "mikansei-koninron.mp3": 189.881188,
