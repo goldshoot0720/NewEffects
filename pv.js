@@ -145,6 +145,7 @@ const ARTS = {
   track215: {src:'assets/ref/cast/magnet-0.png', crop:[0,0,429,695], faces:[[217,177]]},
   track216: {src:'assets/ref/cast/kuranika-0.png', crop:[0,0,341,1044], faces:[[161,98]]},
   track217: {src:'assets/ref/cast/kuranika-1.png', crop:[0,0,284,1044], faces:[[113,98]]},
+  track218: {src:'assets/ref/cast/koresawa-0.png', crop:[0,0,238,361], faces:[[113,109]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -924,7 +925,10 @@ const SONGS = [
    category:{"kind":"anime","label":"クラスで２番目に可愛い女の子と友だちになった"}, cast:[["kuranika",0,"前原真樹","#4c60ae"],["kuranika",1,"朝凪海","#dd5375"],["kuranika",2,"天海夕","#307183"],["kuranika",3,"新田新奈","#b8822c"]]},
   {title:"ずっと1番にしてね", ver:"コレサワ", file:'zutto', subs:'zutto.srt', fill:'assets/ref/kuranika/zutto.json',
    theme:'summer', art:'track217', lead:1, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"クラスで２番目に可愛い女の子と友だちになった", kicker:"ED", tv:"クラスで２番目に可愛い女の子と友だちになった",
-   category:{"kind":"anime","label":"クラスで２番目に可愛い女の子と友だちになった"}, cast:[["kuranika",0,"前原真樹","#4c60ae"],["kuranika",1,"朝凪海","#dd5375"],["kuranika",2,"天海夕","#307183"],["kuranika",3,"新田新奈","#b8822c"]]}
+   category:{"kind":"anime","label":"クラスで２番目に可愛い女の子と友だちになった"}, cast:[["kuranika",0,"前原真樹","#4c60ae"],["kuranika",1,"朝凪海","#dd5375"],["kuranika",2,"天海夕","#307183"],["kuranika",3,"新田新奈","#b8822c"]]},
+  {title:"浮気したらあかんで", ver:"コレサワ", file:'uwaki', subs:'uwaki.srt', fill:'assets/ref/koresawa/uwaki.json',
+   theme:'summer', art:'track218', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"コレサワ", kicker:"コレサワ", compactIntro:true,
+   category:{"kind":"artist","label":"コレサワ"}, cast:[["koresawa",0,"れ子ちゃん","#4c60ae"],["koresawa",1,"猫の男の子","#dd5375"]]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風

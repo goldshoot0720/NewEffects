@@ -10614,5 +10614,37 @@
    ],
    "portrait": 685
   }
+ ],
+ "koresawa": [
+  {
+   "name": "れ子ちゃん",
+   "sheet": "live/koresawa-13.png",
+   "file": "koresawa-0.png",
+   "intact": true,
+   "w": 238,
+   "h": 361,
+   "headX": 113,
+   "headY": 109,
+   "source": [
+    71,
+    347
+   ],
+   "portrait": 686
+  },
+  {
+   "name": "猫の男の子",
+   "sheet": "live/koresawa-13.png",
+   "file": "koresawa-1.png",
+   "intact": true,
+   "w": 224,
+   "h": 379,
+   "headX": 113,
+   "headY": 124,
+   "source": [
+    421,
+    329
+   ],
+   "portrait": 687
+  }
  ]
 }
