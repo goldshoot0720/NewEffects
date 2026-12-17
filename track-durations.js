@@ -80,6 +80,7 @@ window.TrackSeconds = Object.freeze({
   "tasokare.mp3": 237.493708,
   "tatta-ichido-no-kiseki.mp3": 213.573333,
   "twilight-rib.mp3": 178.004188,
+  "uchu-fushigi.mp3": 139.726083,
   "unbelievable.mp3": 199.658667,
   "yes-we-are.mp3": 248.586667,
   "yurariyureru.mp3": 208,
