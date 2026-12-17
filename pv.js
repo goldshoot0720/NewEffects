@@ -119,6 +119,7 @@ const ARTS = {
   track192: {src:'assets/ref/cast/oraf-0.png', crop:[0,0,377,714], faces:[[146,73]]},
   track193: {src:'assets/ref/cast/kiseki-3.png', crop:[0,0,198,653], faces:[[95,71]]},
   track194: {src:'assets/ref/cast/umm-1.png', crop:[0,0,245,715], faces:[[107,81]]},
+  track195: {src:'assets/ref/cast/puniru-0.png', crop:[0,0,424,690], faces:[[235,203]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -829,7 +830,10 @@ const SONGS = [
    category:{"kind":"artist","label":"UMM.com × しるぐりしゃけんがん"}, cast:[["kiseki",0,"しゃけみー","#4c60ae"],["kiseki",1,"スタンガン","#dd5375"],["kiseki",2,"まるぐり","#307183"],["kiseki",3,"SILVANA","#b8822c"],["kiseki",4,"ゆとり","#775fa3"],["kiseki",5,"無音","#c84456"],["kiseki",6,"もるでお","#4c60ae"]]},
   {title:"ライラック", ver:"UMM.com", file:'lilac-umm', subs:'lilac-umm.srt', fill:'assets/ref/umm/lilac-umm.json',
    theme:'wind', art:'track194', lead:1, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"UMM.com", kicker:"COVER", originalArtist:"Mrs. GREEN APPLE",
-   category:{"kind":"artist","label":"UMM.com"}, cast:[["umm",0,"もるでお","#4c60ae"],["umm",1,"ゆとり","#dd5375"],["umm",2,"無音","#307183"]]}
+   category:{"kind":"artist","label":"UMM.com"}, cast:[["umm",0,"もるでお","#4c60ae"],["umm",1,"ゆとり","#dd5375"],["umm",2,"無音","#307183"]]},
+  {title:"ぎゅむ！", ver:"ぷにる（篠原侑）", file:'gyumu', subs:'gyumu.srt', fill:'assets/ref/puniru/gyumu.json',
+   theme:'summer', art:'track195', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"ぷにるはかわいいスライム", kicker:"OP", tv:"ぷにるはかわいいスライム", compactIntro:true,
+   category:{"kind":"anime","label":"ぷにるはかわいいスライム"}, cast:[["puniru",0,"ぷにる","#4c60ae"]]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風

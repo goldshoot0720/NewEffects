@@ -10120,5 +10120,22 @@
    ],
    "portrait": 653
   }
+ ],
+ "puniru": [
+  {
+   "name": "ぷにる",
+   "sheet": "live/puniru-11.png",
+   "file": "puniru-0.png",
+   "intact": true,
+   "w": 424,
+   "h": 690,
+   "headX": 235,
+   "headY": 203,
+   "source": [
+    16,
+    10
+   ],
+   "portrait": 654
+  }
  ]
 }
