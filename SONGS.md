@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 170 個不同曲名、197 個可播放版本，總時長 12:20:13。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 171 個不同曲名、198 個可播放版本，總時長 12:23:57。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -201,3 +201,4 @@
 | 195 | [ぎゅむ！](https://neweffects.vercel.app/pv.html?track=195) | ぷにる（篠原侑） |
 | 196 | [唱](https://neweffects.vercel.app/pv.html?track=196) | ぷにる（篠原侑） |
 | 197 | [青と夏](https://neweffects.vercel.app/pv.html?track=197) | ぷにる（篠原侑） |
+| 198 | [Brun-Brun](https://neweffects.vercel.app/pv.html?track=198) | ぷにる（篠原侑） |
