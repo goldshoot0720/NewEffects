@@ -39,7 +39,7 @@
 
 ## 歌曲清單
 
-**共 212 個可播放版本，涵蓋 185 個不同曲名，總時長 13:20:50。** 各版本按播放器的分類與曲目順序編為 01–212，點選歌名即可播放。
+**共 213 個可播放版本，涵蓋 186 個不同曲名，總時長 13:23:58。** 各版本按播放器的分類與曲目順序編為 01–213，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 
@@ -257,6 +257,7 @@
 | 210 | [あなたがくれたヒカリ](https://neweffects.vercel.app/pv.html?track=210) | angela |
 | 211 | [give me ♡ me](https://neweffects.vercel.app/pv.html?track=211) | 蒼井翔太 |
 | 212 | [Ray of Light](https://neweffects.vercel.app/pv.html?track=212) | 花たん |
+| 213 | [LOVE or HATE?](https://neweffects.vercel.app/pv.html?track=213) | 前島麻由 |
 
 ## 啟動
 
