@@ -7272,5 +7272,397 @@
    ],
    "portrait": 465
   }
+ ],
+ "bluelock": [
+  {
+   "name": "潔世一",
+   "sheet": "live/bluelock-14.png",
+   "file": "bluelock-0.png",
+   "intact": true,
+   "w": 518,
+   "h": 1044,
+   "headX": 230,
+   "headY": 161,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 466
+  },
+  {
+   "name": "蜂楽廻",
+   "sheet": "live/bluelock-15.png",
+   "file": "bluelock-1.png",
+   "intact": true,
+   "w": 708,
+   "h": 1044,
+   "headX": 422,
+   "headY": 161,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 467
+  },
+  {
+   "name": "國神錬介",
+   "sheet": "live/bluelock-16.png",
+   "file": "bluelock-2.png",
+   "intact": true,
+   "w": 526,
+   "h": 1044,
+   "headX": 239,
+   "headY": 156,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 468
+  },
+  {
+   "name": "千切豹馬",
+   "sheet": "live/bluelock-17.png",
+   "file": "bluelock-3.png",
+   "intact": true,
+   "w": 610,
+   "h": 1044,
+   "headX": 246,
+   "headY": 161,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 469
+  },
+  {
+   "name": "久遠渉",
+   "sheet": "live/bluelock-18.png",
+   "file": "bluelock-4.png",
+   "intact": true,
+   "w": 615,
+   "h": 1044,
+   "headX": 259,
+   "headY": 161,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 470
+  },
+  {
+   "name": "雷市陣吾",
+   "sheet": "live/bluelock-19.png",
+   "file": "bluelock-5.png",
+   "intact": true,
+   "w": 623,
+   "h": 1044,
+   "headX": 331,
+   "headY": 171,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 471
+  },
+  {
+   "name": "今村遊大",
+   "sheet": "live/bluelock-20.png",
+   "file": "bluelock-6.png",
+   "intact": true,
+   "w": 560,
+   "h": 1044,
+   "headX": 290,
+   "headY": 156,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 472
+  },
+  {
+   "name": "我牙丸吟",
+   "sheet": "live/bluelock-21.png",
+   "file": "bluelock-7.png",
+   "intact": true,
+   "w": 512,
+   "h": 1044,
+   "headX": 261,
+   "headY": 176,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 473
+  },
+  {
+   "name": "成早朝日",
+   "sheet": "live/bluelock-22.png",
+   "file": "bluelock-8.png",
+   "intact": true,
+   "w": 528,
+   "h": 1044,
+   "headX": 244,
+   "headY": 161,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 474
+  },
+  {
+   "name": "伊右衛門送人",
+   "sheet": "live/bluelock-23.png",
+   "file": "bluelock-9.png",
+   "intact": true,
+   "w": 672,
+   "h": 1044,
+   "headX": 297,
+   "headY": 161,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 475
+  },
+  {
+   "name": "五十嵐栗夢",
+   "sheet": "live/bluelock-24.png",
+   "file": "bluelock-10.png",
+   "intact": true,
+   "w": 563,
+   "h": 1044,
+   "headX": 277,
+   "headY": 147,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 476
+  },
+  {
+   "name": "吉良涼介",
+   "sheet": "live/bluelock-25.png",
+   "file": "bluelock-11.png",
+   "intact": true,
+   "w": 566,
+   "h": 1044,
+   "headX": 234,
+   "headY": 161,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 477
+  },
+  {
+   "name": "絵心甚八",
+   "sheet": "live/bluelock-26.png",
+   "file": "bluelock-12.png",
+   "intact": true,
+   "w": 555,
+   "h": 1044,
+   "headX": 321,
+   "headY": 156,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 478
+  },
+  {
+   "name": "帝襟アンリ",
+   "sheet": "live/bluelock-27.png",
+   "file": "bluelock-13.png",
+   "intact": true,
+   "w": 418,
+   "h": 1044,
+   "headX": 209,
+   "headY": 147,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 479
+  },
+  {
+   "name": "馬狼照英",
+   "sheet": "live/bluelock-28.png",
+   "file": "bluelock-14.png",
+   "intact": true,
+   "w": 654,
+   "h": 1044,
+   "headX": 288,
+   "headY": 181,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 480
+  },
+  {
+   "name": "二子一揮",
+   "sheet": "live/bluelock-29.png",
+   "file": "bluelock-15.png",
+   "intact": true,
+   "w": 571,
+   "h": 1044,
+   "headX": 271,
+   "headY": 151,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 481
+  },
+  {
+   "name": "鰐間淳壱",
+   "sheet": "live/bluelock-30.png",
+   "file": "bluelock-16.png",
+   "intact": true,
+   "w": 658,
+   "h": 1044,
+   "headX": 358,
+   "headY": 171,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 482
+  },
+  {
+   "name": "鰐間計助",
+   "sheet": "live/bluelock-31.png",
+   "file": "bluelock-17.png",
+   "intact": true,
+   "w": 639,
+   "h": 1044,
+   "headX": 359,
+   "headY": 161,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 483
+  },
+  {
+   "name": "凪誠士郎",
+   "sheet": "live/bluelock-32.png",
+   "file": "bluelock-18.png",
+   "intact": true,
+   "w": 609,
+   "h": 1044,
+   "headX": 246,
+   "headY": 171,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 484
+  },
+  {
+   "name": "御影玲王",
+   "sheet": "live/bluelock-33.png",
+   "file": "bluelock-19.png",
+   "intact": true,
+   "w": 635,
+   "h": 1044,
+   "headX": 308,
+   "headY": 171,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 485
+  },
+  {
+   "name": "剣城斬鉄",
+   "sheet": "live/bluelock-34.png",
+   "file": "bluelock-20.png",
+   "intact": true,
+   "w": 576,
+   "h": 1044,
+   "headX": 293,
+   "headY": 161,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 486
+  },
+  {
+   "name": "糸師凛",
+   "sheet": "live/bluelock-35.png",
+   "file": "bluelock-21.png",
+   "intact": true,
+   "w": 555,
+   "h": 1044,
+   "headX": 253,
+   "headY": 161,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 487
+  },
+  {
+   "name": "蟻生十兵衛",
+   "sheet": "live/bluelock-36.png",
+   "file": "bluelock-22.png",
+   "intact": true,
+   "w": 622,
+   "h": 1044,
+   "headX": 345,
+   "headY": 171,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 488
+  },
+  {
+   "name": "時光青志",
+   "sheet": "live/bluelock-37.png",
+   "file": "bluelock-23.png",
+   "intact": true,
+   "w": 652,
+   "h": 1044,
+   "headX": 306,
+   "headY": 161,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 489
+  },
+  {
+   "name": "糸師冴",
+   "sheet": "live/bluelock-38.png",
+   "file": "bluelock-24.png",
+   "intact": true,
+   "w": 544,
+   "h": 1044,
+   "headX": 296,
+   "headY": 181,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 490
+  },
+  {
+   "name": "ミヒャエル・カイザー",
+   "sheet": "live/bluelock-4.png",
+   "file": "bluelock-25.png",
+   "intact": true,
+   "w": 410,
+   "h": 888,
+   "headX": 195,
+   "headY": 87,
+   "source": [
+    196,
+    3
+   ],
+   "portrait": 491
+  }
  ]
 }

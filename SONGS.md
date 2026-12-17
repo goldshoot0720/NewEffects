@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 146 個不同曲名、173 個可播放版本，總時長 10:48:28。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 147 個不同曲名、174 個可播放版本，總時長 10:52:17。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -177,3 +177,4 @@
 | 171 | [超惑星Xへの旅](https://neweffects.vercel.app/pv.html?track=171) | 夢限大みゅーたいぷ |
 | 172 | [オリオンをなぞる](https://neweffects.vercel.app/pv.html?track=172) | 夢限大みゅーたいぷ |
 | 173 | [シュガーソングとビターステップ](https://neweffects.vercel.app/pv.html?track=173) | 宇佐美リト・佐伯イッテツ・周央サンゴ・東堂コハク |
+| 174 | [カオスが極まる](https://neweffects.vercel.app/pv.html?track=174) | UNISON SQUARE GARDEN |

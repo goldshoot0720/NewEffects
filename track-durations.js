@@ -28,6 +28,7 @@ window.TrackSeconds = Object.freeze({
   "baibai-fight.mp3": 257.172625,
   "bari-bari-no1.mp3": 316.608,
   "beat-the-odds.mp3": 177.48575,
+  "chaos-kiwamaru.mp3": 229.15775,
   "cherry.mp3": 260.411792,
   "chikyu-kokuhaku.mp3": 267.178667,
   "dancehall-only.mp3": 202.002,

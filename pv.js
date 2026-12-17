@@ -98,6 +98,7 @@ const ARTS = {
   track171: {src:'assets/ref/cast/yumemita-0.png', crop:[0,0,503,731], faces:[[265,95]]},
   track172: {src:'assets/ref/cast/yumemita-0.png', crop:[0,0,503,731], faces:[[265,95]]},
   track173: {src:'assets/ref/cast/sugar-0.png', crop:[0,0,420,836], faces:[[235,80]]},
+  track174: {src:'assets/ref/cast/bluelock-0.png', crop:[0,0,518,1044], faces:[[230,161]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -745,7 +746,10 @@ const SONGS = [
    category:{"kind":"artist","label":"夢限大みゅーたいぷ"}, cast:[["yumemita",0,"仲町あられ","#4c60ae"],["yumemita",1,"宮永ののか","#dd5375"],["yumemita",2,"峰月律","#307183"],["yumemita",3,"藤都子","#b8822c"],["yumemita",4,"千石ユノ","#775fa3"],["yumemita",5,"マネージャー","#c84456"],["yumemita",6,"ビオラ","#4c60ae"],["yumemita",7,"ベル","#dd5375"],["yumemita",8,"ポポ","#307183"]]},
   {title:"シュガーソングとビターステップ", ver:"宇佐美リト・佐伯イッテツ・周央サンゴ・東堂コハク", file:'sugar-bitter', subs:'sugar-bitter.srt', fill:'assets/ref/sugar/sugar-bitter.json',
    theme:'pit', art:'track173', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"にじさんじ", kicker:"COVER", originalArtist:"UNISON SQUARE GARDEN",
-   category:{"kind":"artist","label":"にじさんじ"}, cast:[["sugar",0,"宇佐美リト","#4c60ae"],["sugar",1,"佐伯イッテツ","#dd5375"],["sugar",2,"周央サンゴ","#307183"],["sugar",3,"東堂コハク","#b8822c"]]}
+   category:{"kind":"artist","label":"にじさんじ"}, cast:[["sugar",0,"宇佐美リト","#4c60ae"],["sugar",1,"佐伯イッテツ","#dd5375"],["sugar",2,"周央サンゴ","#307183"],["sugar",3,"東堂コハク","#b8822c"]]},
+  {title:"カオスが極まる", ver:"UNISON SQUARE GARDEN", file:'chaos-kiwamaru', subs:'chaos-kiwamaru.srt', fill:'assets/ref/bluelock/chaos-kiwamaru.json',
+   theme:'court', art:'track174', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"ブルーロック", kicker:"OP 1", tv:"ブルーロック",
+   category:{"kind":"anime","label":"ブルーロック"}, cast:[["bluelock",0,"潔世一","#4c60ae"],["bluelock",1,"蜂楽廻","#dd5375"],["bluelock",2,"國神錬介","#307183"],["bluelock",3,"千切豹馬","#b8822c"],["bluelock",4,"久遠渉","#775fa3"],["bluelock",5,"雷市陣吾","#c84456"],["bluelock",6,"今村遊大","#4c60ae"],["bluelock",7,"我牙丸吟","#dd5375"],["bluelock",8,"成早朝日","#307183"],["bluelock",9,"伊右衛門送人","#b8822c"],["bluelock",10,"五十嵐栗夢","#775fa3"],["bluelock",11,"吉良涼介","#c84456"],["bluelock",12,"絵心甚八","#4c60ae"],["bluelock",13,"帝襟アンリ","#dd5375"],["bluelock",14,"馬狼照英","#307183"],["bluelock",15,"二子一揮","#b8822c"],["bluelock",16,"鰐間淳壱","#775fa3"],["bluelock",17,"鰐間計助","#c84456"],["bluelock",18,"凪誠士郎","#4c60ae"],["bluelock",19,"御影玲王","#dd5375"],["bluelock",20,"剣城斬鉄","#307183"],["bluelock",21,"糸師凛","#b8822c"],["bluelock",22,"蟻生十兵衛","#775fa3"],["bluelock",23,"時光青志","#c84456"],["bluelock",24,"糸師冴","#4c60ae"],["bluelock",25,"ミヒャエル・カイザー","#dd5375"]]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
