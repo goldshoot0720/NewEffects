@@ -137,6 +137,7 @@ const ARTS = {
   track207: {src:'assets/ref/cast/hamehura-1.png', crop:[0,0,345,717], faces:[[116,66]]},
   track208: {src:'assets/ref/cast/hamehura-0.png', crop:[0,0,352,658], faces:[[164,65]]},
   track209: {src:'assets/ref/cast/hamehura-0.png', crop:[0,0,352,658], faces:[[164,65]]},
+  track210: {src:'assets/ref/cast/hamehura-0.png', crop:[0,0,352,658], faces:[[164,65]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -892,6 +893,9 @@ const SONGS = [
    category:{"kind":"anime","label":"乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった…"}, cast:[["hamehura",0,"カタリナ・クラエス","#4c60ae"],["hamehura",1,"ジオルド・スティアート","#dd5375"],["hamehura",2,"キース・クラエス","#307183"],["hamehura",3,"アラン・スティアート","#b8822c"],["hamehura",4,"ニコル・アスカルト","#775fa3"],["hamehura",5,"メアリ・ハント","#c84456"],["hamehura",6,"ソフィア・アスカルト","#4c60ae"],["hamehura",7,"マリア・キャンベル","#dd5375"],["hamehura",8,"シリウス・ディーク","#307183"],["hamehura",9,"アン・シェリー","#b8822c"]]},
   {title:"アンダンテに恋をして！", ver:"angela", file:'andante', subs:'andante.srt', fill:'assets/ref/hamehura/andante.json',
    theme:'wind', art:'track209', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった…", kicker:"X OP", tv:"乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった…",
+   category:{"kind":"anime","label":"乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった…"}, cast:[["hamehura",0,"カタリナ・クラエス","#4c60ae"],["hamehura",1,"ジオルド・スティアート","#dd5375"],["hamehura",2,"キース・クラエス","#307183"],["hamehura",3,"アラン・スティアート","#b8822c"],["hamehura",4,"ニコル・アスカルト","#775fa3"],["hamehura",5,"メアリ・ハント","#c84456"],["hamehura",6,"ソフィア・アスカルト","#4c60ae"],["hamehura",7,"マリア・キャンベル","#dd5375"],["hamehura",8,"シリウス・ディーク","#307183"],["hamehura",9,"アン・シェリー","#b8822c"]]},
+  {title:"あなたがくれたヒカリ", ver:"angela", file:'anata-hikari', subs:'anata-hikari.srt', fill:'assets/ref/hamehura/anata-hikari.json',
+   theme:'twilight', art:'track210', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった…", kicker:"angela", tv:"乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった…",
    category:{"kind":"anime","label":"乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった…"}, cast:[["hamehura",0,"カタリナ・クラエス","#4c60ae"],["hamehura",1,"ジオルド・スティアート","#dd5375"],["hamehura",2,"キース・クラエス","#307183"],["hamehura",3,"アラン・スティアート","#b8822c"],["hamehura",4,"ニコル・アスカルト","#775fa3"],["hamehura",5,"メアリ・ハント","#c84456"],["hamehura",6,"ソフィア・アスカルト","#4c60ae"],["hamehura",7,"マリア・キャンベル","#dd5375"],["hamehura",8,"シリウス・ディーク","#307183"],["hamehura",9,"アン・シェリー","#b8822c"]]}
 ];
 
