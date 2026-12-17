@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 180 個不同曲名、207 個可播放版本，總時長 12:59:40。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 181 個不同曲名、208 個可播放版本，總時長 13:04:45。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -211,3 +211,4 @@
 | 205 | [1, 2, 3 Day](https://neweffects.vercel.app/pv.html?track=205) | Little Non |
 | 206 | [乙女のルートはひとつじゃない！](https://neweffects.vercel.app/pv.html?track=206) | ななひら |
 | 207 | [BAD END](https://neweffects.vercel.app/pv.html?track=207) | 蒼井翔太 |
+| 208 | [君の影、オレンジの空](https://neweffects.vercel.app/pv.html?track=208) | angela |

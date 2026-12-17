@@ -82,6 +82,7 @@ window.TrackSeconds = Object.freeze({
   "oh-my-god.mp3": 277.072125,
   "ohime.mp3": 209.952,
   "one-two.mp3": 272.490667,
+  "orange-sky.mp3": 304.901229,
   "orion-yumemita.mp3": 258.13625,
   "otome-route.mp3": 238.570667,
   "otomechic.mp3": 243.114667,

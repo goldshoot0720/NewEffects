@@ -135,6 +135,7 @@ const ARTS = {
   track205: {src:'assets/ref/cast/jikan-0.png', crop:[0,0,512,719], faces:[[270,164]]},
   track206: {src:'assets/ref/cast/hamehura-0.png', crop:[0,0,352,658], faces:[[164,65]]},
   track207: {src:'assets/ref/cast/hamehura-1.png', crop:[0,0,345,717], faces:[[116,66]]},
+  track208: {src:'assets/ref/cast/hamehura-0.png', crop:[0,0,352,658], faces:[[164,65]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -884,6 +885,9 @@ const SONGS = [
    category:{"kind":"anime","label":"乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった…"}, cast:[["hamehura",0,"カタリナ・クラエス","#4c60ae"],["hamehura",1,"ジオルド・スティアート","#dd5375"],["hamehura",2,"キース・クラエス","#307183"],["hamehura",3,"アラン・スティアート","#b8822c"],["hamehura",4,"ニコル・アスカルト","#775fa3"],["hamehura",5,"メアリ・ハント","#c84456"],["hamehura",6,"ソフィア・アスカルト","#4c60ae"],["hamehura",7,"マリア・キャンベル","#dd5375"],["hamehura",8,"シリウス・ディーク","#307183"],["hamehura",9,"アン・シェリー","#b8822c"]]},
   {title:"BAD END", ver:"蒼井翔太", file:'bad-end', subs:'bad-end.srt', fill:'assets/ref/hamehura/bad-end.json',
    theme:'pit', art:'track207', lead:1, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった…", kicker:"ED", tv:"乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった…",
+   category:{"kind":"anime","label":"乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった…"}, cast:[["hamehura",0,"カタリナ・クラエス","#4c60ae"],["hamehura",1,"ジオルド・スティアート","#dd5375"],["hamehura",2,"キース・クラエス","#307183"],["hamehura",3,"アラン・スティアート","#b8822c"],["hamehura",4,"ニコル・アスカルト","#775fa3"],["hamehura",5,"メアリ・ハント","#c84456"],["hamehura",6,"ソフィア・アスカルト","#4c60ae"],["hamehura",7,"マリア・キャンベル","#dd5375"],["hamehura",8,"シリウス・ディーク","#307183"],["hamehura",9,"アン・シェリー","#b8822c"]]},
+  {title:"君の影、オレンジの空", ver:"angela", file:'orange-sky', subs:'orange-sky.srt', fill:'assets/ref/hamehura/orange-sky.json',
+   theme:'sunrise', art:'track208', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった…", kicker:"angela", tv:"乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった…",
    category:{"kind":"anime","label":"乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった…"}, cast:[["hamehura",0,"カタリナ・クラエス","#4c60ae"],["hamehura",1,"ジオルド・スティアート","#dd5375"],["hamehura",2,"キース・クラエス","#307183"],["hamehura",3,"アラン・スティアート","#b8822c"],["hamehura",4,"ニコル・アスカルト","#775fa3"],["hamehura",5,"メアリ・ハント","#c84456"],["hamehura",6,"ソフィア・アスカルト","#4c60ae"],["hamehura",7,"マリア・キャンベル","#dd5375"],["hamehura",8,"シリウス・ディーク","#307183"],["hamehura",9,"アン・シェリー","#b8822c"]]}
 ];
 
