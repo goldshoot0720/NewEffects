@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 150 個不同曲名、177 個可播放版本，總時長 11:05:01。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 151 個不同曲名、178 個可播放版本，總時長 11:08:18。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -181,3 +181,4 @@
 | 175 | [Judgement](https://neweffects.vercel.app/pv.html?track=175) | ASH DA HERO |
 | 176 | [スタートダッシュ!](https://neweffects.vercel.app/pv.html?track=176) | WEST. |
 | 177 | [傷だらけの愛](https://neweffects.vercel.app/pv.html?track=177) | WEST. |
+| 178 | [燃えてヒーロー](https://neweffects.vercel.app/pv.html?track=178) | はなまるレコード |
