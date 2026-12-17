@@ -39,7 +39,7 @@
 
 ## 歌曲清單
 
-**共 206 個可播放版本，涵蓋 179 個不同曲名，總時長 12:55:28。** 各版本按播放器的分類與曲目順序編為 01–206，點選歌名即可播放。
+**共 207 個可播放版本，涵蓋 180 個不同曲名，總時長 12:59:40。** 各版本按播放器的分類與曲目順序編為 01–207，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 
@@ -251,6 +251,7 @@
 | 204 | [Guilty Future](https://neweffects.vercel.app/pv.html?track=204) | 喜多村英梨 |
 | 205 | [1, 2, 3 Day](https://neweffects.vercel.app/pv.html?track=205) | Little Non |
 | 206 | [乙女のルートはひとつじゃない！](https://neweffects.vercel.app/pv.html?track=206) | ななひら |
+| 207 | [BAD END](https://neweffects.vercel.app/pv.html?track=207) | 蒼井翔太 |
 
 ## 啟動
 
