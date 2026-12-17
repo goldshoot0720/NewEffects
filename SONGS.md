@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 136 個不同曲名、163 個可播放版本，總時長 10:11:22。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 137 個不同曲名、164 個可播放版本，總時長 10:15:40。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -167,3 +167,4 @@
 | 161 | [Twilight](https://neweffects.vercel.app/pv.html?track=161) | りぶ |
 | 162 | [誰ソ彼パピヨン回廊](https://neweffects.vercel.app/pv.html?track=162) | ALI PROJECT |
 | 163 | [未完成婚姻論](https://neweffects.vercel.app/pv.html?track=163) | Dannie May |
+| 164 | [倍倍FIGHT!](https://neweffects.vercel.app/pv.html?track=164) | ふぃことりすた |

@@ -6827,5 +6827,97 @@
    ],
    "portrait": 436
   }
+ ],
+ "ficotorista": [
+  {
+   "name": "ソフィア・ヴァレンタイン",
+   "sheet": "live/ficotorista-b.png",
+   "file": "ficotorista-0.png",
+   "intact": true,
+   "w": 494,
+   "h": 962,
+   "headX": 247,
+   "headY": 98,
+   "source": [
+    501,
+    41
+   ],
+   "portrait": 437
+  },
+  {
+   "name": "立伝都々",
+   "sheet": "live/ficotorista-a.png",
+   "file": "ficotorista-1.png",
+   "intact": true,
+   "w": 580,
+   "h": 995,
+   "headX": 306,
+   "headY": 114,
+   "source": [
+    948,
+    20
+   ],
+   "portrait": 438
+  },
+  {
+   "name": "梢桃音",
+   "sheet": "live/ficotorista-b.png",
+   "file": "ficotorista-2.png",
+   "intact": true,
+   "w": 527,
+   "h": 1002,
+   "headX": 217,
+   "headY": 132,
+   "source": [
+    1001,
+    3
+   ],
+   "portrait": 439
+  },
+  {
+   "name": "七瀬すず菜",
+   "sheet": "live/ficotorista-b.png",
+   "file": "ficotorista-3.png",
+   "intact": true,
+   "w": 423,
+   "h": 975,
+   "headX": 230,
+   "headY": 103,
+   "source": [
+    47,
+    29
+   ],
+   "portrait": 440
+  },
+  {
+   "name": "雲母たまこ",
+   "sheet": "live/ficotorista-a.png",
+   "file": "ficotorista-4.png",
+   "intact": true,
+   "w": 505,
+   "h": 955,
+   "headX": 249,
+   "headY": 111,
+   "source": [
+    35,
+    53
+   ],
+   "portrait": 441
+  },
+  {
+   "name": "司賀りこ",
+   "sheet": "live/ficotorista-a.png",
+   "file": "ficotorista-5.png",
+   "intact": true,
+   "w": 450,
+   "h": 994,
+   "headX": 266,
+   "headY": 129,
+   "source": [
+    494,
+    17
+   ],
+   "portrait": 442
+  }
  ]
 }

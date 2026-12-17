@@ -88,6 +88,7 @@ const ARTS = {
   track161: {src:'assets/ref/cast/taso-1.png', crop:[0,0,467,1010], faces:[[151,83]]},
   track162: {src:'assets/ref/cast/taso-0.png', crop:[0,0,348,949], faces:[[186,97]]},
   track163: {src:'assets/ref/cast/konin-0.png', crop:[0,0,437,1007], faces:[[195,116]]},
+  track164: {src:'assets/ref/cast/ficotorista-0.png', crop:[0,0,494,962], faces:[[247,98]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -705,7 +706,10 @@ const SONGS = [
    cast:[['taso',0,'塚原音子','#4c60ae'],['taso',1,'阿鳥遥斗','#dd5375'],['taso',2,'大外聖生','#307183'],['taso',3,'支配人','#b8822c'],['taso',4,'ルリ','#4c60ae'],['taso',5,'瑪瑙','#dd5375'],['taso',6,'切子','#307183']]},
   {title:'未完成婚姻論', ver:'Dannie May', file:'mikansei-koninron', subs:'mikansei-koninron.srt', fill:'assets/ref/konin/mikansei-koninron.json',
    theme:'voice', art:'track163', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:'MERAKI', kicker:'未完成婚姻論', compactIntro:true,
-   cast:[['konin',0,'司賀りこ','#b57915'],['konin',1,'轟はじめ','#7d6db1'],['konin',2,'渚トラウト','#24748b'],['konin',3,'ロボ子さん','#c74369'],['konin',4,'水宮枢','#297dba'],['konin',5,'白髪・サングラス','#92364c'],['konin',6,'赤髪・お団子','#c32d50']]}
+   cast:[['konin',0,'司賀りこ','#b57915'],['konin',1,'轟はじめ','#7d6db1'],['konin',2,'渚トラウト','#24748b'],['konin',3,'ロボ子さん','#c74369'],['konin',4,'水宮枢','#297dba'],['konin',5,'白髪・サングラス','#92364c'],['konin',6,'赤髪・お団子','#c32d50']]},
+  {title:"倍倍FIGHT!", ver:"ふぃことりすた", file:'baibai-fight', subs:'baibai-fight.srt', fill:'assets/ref/ficotorista/baibai-fight.json',
+   theme:'summer', art:'track164', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"ふぃことりすた", kicker:"にじさんじ", compactIntro:true, originalArtist:"CANDY TUNE",
+   category:{"kind":"artist","label":"ふぃことりすた"}, cast:[["ficotorista",0,"ソフィア・ヴァレンタイン","#4c60ae"],["ficotorista",1,"立伝都々","#dd5375"],["ficotorista",2,"梢桃音","#307183"],["ficotorista",3,"七瀬すず菜","#b8822c"],["ficotorista",4,"雲母たまこ","#775fa3"],["ficotorista",5,"司賀りこ","#c84456"]]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -897,7 +901,7 @@ const CHARACTER_GROUPS = song.cast[0][0] === 'anaru'
   ? [{sheet:'aiura', title:'あいうら · 奏香・彩生・歩子', src:'assets/ref/aiura-group.png', colors:['#7fbfba','#ffe3b2'], count:3, solo:true}]
   : song.cast[0][0] === 'growup'
   ? [{sheet:'growup', title:'ひまわりサーカス · 十人', src:'assets/ref/growup/group.png', colors:['#e8a72f','#ffd968'], count:10, solo:true}]
-  : ['hatsuboshi','mil','riot','seika','mumu','nube','kami','trillion','liar','hotel'].includes(song.cast[0][0])
+  : song.category || ['hatsuboshi','mil','riot','seika','mumu','nube','kami','trillion','liar','hotel'].includes(song.cast[0][0])
   ? splitLineup()
   : ['major','since','ace','unmei','gnosina','gnosina1','gnosinaBeyond','shiunji','lemon','turkey','kirare','ortensia','lights','tenro','isesuma','puraore','kaidan','bit','pencils','taso','konin'].includes(song.cast[0][0])
   ? [{sheet:song.cast[0][0], title:song.series, src:ART.src, colors:[T.accent,T.cool], count:MEMBERS.length, indices:MEMBERS.map(m=>m.idx), solo:true, lineup:true}]

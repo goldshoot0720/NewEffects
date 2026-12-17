@@ -39,7 +39,7 @@
 
 ## 歌曲清單
 
-**共 163 個可播放版本，涵蓋 136 個不同曲名，總時長 10:11:22。** 各版本按播放器的分類與曲目順序編為 01–163，點選歌名即可播放。
+**共 164 個可播放版本，涵蓋 137 個不同曲名，總時長 10:15:40。** 各版本按播放器的分類與曲目順序編為 01–164，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 
@@ -208,6 +208,7 @@
 | 161 | [Twilight](https://neweffects.vercel.app/pv.html?track=161) | りぶ |
 | 162 | [誰ソ彼パピヨン回廊](https://neweffects.vercel.app/pv.html?track=162) | ALI PROJECT |
 | 163 | [未完成婚姻論](https://neweffects.vercel.app/pv.html?track=163) | Dannie May |
+| 164 | [倍倍FIGHT!](https://neweffects.vercel.app/pv.html?track=164) | ふぃことりすた |
 
 ## 啟動
 

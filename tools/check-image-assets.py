@@ -72,6 +72,7 @@ for group, members in cast.items():
             assert all(not (i and j) for i, j in zip(a.tobytes(), b.tobytes())), (file, filename)
         sheets[sheet].append((sx, sy, alpha, file.name))
 
-assert portraits == set(range(437)), 'Incomplete cast or portrait indices'
-assert sizes[str(CAST / 'portraits.webp')] == (16 * 96, 28 * 96)
+assert len(portraits) >= 437 and portraits == set(range(len(portraits))), 'Incomplete cast or portrait indices'
+atlas_width, atlas_height = sizes[str(CAST / 'portraits.webp')]
+assert atlas_width == 16 * 96 and atlas_height % 96 == 0 and atlas_height // 96 * 16 >= len(portraits)
 print(f'Checked {len(sizes)} raster images and {len(portraits)} cutouts from {len(sheets)} sheets.')

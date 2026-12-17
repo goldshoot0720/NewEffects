@@ -40,9 +40,10 @@
     const entries=items.map((song,index)=>{
       const {base,language}=describe(byId.get(song.id)?.title||song.title);
       note(base);
-      return {song,index,base,language};
+      return {song,index,base,language,category:(byId.get(song.id)||song).category};
     });
     return entries.sort((a,b)=>{
+      if(a.category || b.category) return Number(!!a.category)-Number(!!b.category) || a.index-b.index;
       const ma=meta.get(a.base),mb=meta.get(b.base);
       return appended.has(a.base)-appended.has(b.base)||(!appended.has(a.base) && ma.script-mb.script)||ma.first-mb.first||a.language-b.language||a.index-b.index;
     }).map(e=>e.song);
@@ -110,7 +111,8 @@
       const {base}=describe(song.title||song.file||song.audio?.replace(/\.mp3$/,''));
       const anime=animeByTitle.get(bareName(base));
       const work=worksByTitle.get(workKey(bareName(base)));
-      const kind=anime?'anime':work?.kind||'song',label=anime||work?.label||base,id=`${kind}:${label}`;
+      const kind=song.category?.kind || (anime?'anime':work?.kind||'song');
+      const label=song.category?.label || anime || work?.label || base,id=`${kind}:${label}`;
       if(!result.has(id))result.set(id,{id,label,kind,items:[]});
       result.get(id).items.push(item);
     }
