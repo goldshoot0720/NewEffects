@@ -93,6 +93,7 @@ window.TrackSeconds = Object.freeze({
   "uchu-fushigi.mp3": 139.726083,
   "unbelievable.mp3": 199.658667,
   "yes-we-are.mp3": 248.586667,
+  "yomosugara.mp3": 236.768,
   "yurariyureru.mp3": 208,
   "zzz.mp3": 250.79875,
   "いつものスープ.mp3": 211.764729,

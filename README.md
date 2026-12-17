@@ -39,7 +39,7 @@
 
 ## 歌曲清單
 
-**共 179 個可播放版本，涵蓋 152 個不同曲名，總時長 11:11:39。** 各版本按播放器的分類與曲目順序編為 01–179，點選歌名即可播放。
+**共 180 個可播放版本，涵蓋 153 個不同曲名，總時長 11:15:36。** 各版本按播放器的分類與曲目順序編為 01–180，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 
@@ -224,6 +224,7 @@
 | 177 | [傷だらけの愛](https://neweffects.vercel.app/pv.html?track=177) | WEST. |
 | 178 | [燃えてヒーロー](https://neweffects.vercel.app/pv.html?track=178) | はなまるレコード |
 | 179 | [AS ONE](https://neweffects.vercel.app/pv.html?track=179) | WEST. |
+| 180 | [夜もすがら君想ふ](https://neweffects.vercel.app/pv.html?track=180) | 仲町あられ |
 
 ## 啟動
 

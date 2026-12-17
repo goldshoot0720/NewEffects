@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 152 個不同曲名、179 個可播放版本，總時長 11:11:39。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 153 個不同曲名、180 個可播放版本，總時長 11:15:36。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -183,3 +183,4 @@
 | 177 | [傷だらけの愛](https://neweffects.vercel.app/pv.html?track=177) | WEST. |
 | 178 | [燃えてヒーロー](https://neweffects.vercel.app/pv.html?track=178) | はなまるレコード |
 | 179 | [AS ONE](https://neweffects.vercel.app/pv.html?track=179) | WEST. |
+| 180 | [夜もすがら君想ふ](https://neweffects.vercel.app/pv.html?track=180) | 仲町あられ |

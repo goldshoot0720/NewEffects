@@ -8026,5 +8026,52 @@
    ],
    "portrait": 515
   }
+ ],
+ "arale": [
+  {
+   "name": "仲町あられ",
+   "sheet": "live/arale-5.png",
+   "file": "arale-0.png",
+   "intact": true,
+   "w": 341,
+   "h": 727,
+   "headX": 181,
+   "headY": 96,
+   "source": [
+    65,
+    1
+   ],
+   "portrait": 516
+  },
+  {
+   "name": "仲町あられ",
+   "sheet": "live/arale-5.png",
+   "file": "arale-1.png",
+   "intact": true,
+   "w": 409,
+   "h": 732,
+   "headX": 189,
+   "headY": 107,
+   "source": [
+    449,
+    -4
+   ],
+   "portrait": 517
+  },
+  {
+   "name": "仲町あられ",
+   "sheet": "live/arale-5.png",
+   "file": "arale-2.png",
+   "intact": true,
+   "w": 409,
+   "h": 733,
+   "headX": 202,
+   "headY": 110,
+   "source": [
+    882,
+    -4
+   ],
+   "portrait": 518
+  }
  ]
 }

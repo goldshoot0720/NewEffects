@@ -128,7 +128,7 @@ for(const song of v2Playback.slice(112)){
   showCover(song.id);
   assert.ok(coverClasses.has('portrait'),song.title);
   const members=gallery[song.cast==='kaidanED' ? 'kaidan' : song.cast];
-  const roster=song.cast.startsWith('seika') ? seikaRoster(song.cast==='seikaChild') : song.cast==='kaidanED' ? members.slice(0,5) : members;
+  const roster=song.cast.startsWith('arale') ? [gallery.arale[Number(song.cast.slice(-1))]] : song.cast.startsWith('seika') ? seikaRoster(song.cast==='seikaChild') : song.cast==='kaidanED' ? members.slice(0,5) : members;
   const entry=playback.find(s=>s.subs===song.subs);
   assert.deepEqual(Array.from(entry.cast,m=>m[2]),roster.map(m=>m.name),song.title);
   assert.equal(song.lead,entry.lead);

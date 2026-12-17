@@ -104,6 +104,7 @@ const ARTS = {
   track177: {src:'assets/ref/cast/tsubasa-0.png', crop:[0,0,171,361], faces:[[76,38]]},
   track178: {src:'assets/ref/cast/tsubasa-23.png', crop:[0,0,576,865], faces:[[116,281]]},
   track179: {src:'assets/ref/cast/tsubasa-0.png', crop:[0,0,171,361], faces:[[76,38]]},
+  track180: {src:'assets/ref/cast/arale-0.png', crop:[0,0,341,727], faces:[[181,96]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -769,7 +770,10 @@ const SONGS = [
    category:{"kind":"anime","label":"キャプテン翼"}, cast:[["tsubasa",0,"大空翼","#4c60ae"],["tsubasa",1,"日向小次郎","#dd5375"],["tsubasa",2,"石崎了","#307183"],["tsubasa",3,"井沢守","#b8822c"],["tsubasa",4,"来生哲兵","#775fa3"],["tsubasa",5,"滝一","#c84456"],["tsubasa",6,"高杉真吾","#4c60ae"],["tsubasa",7,"森崎有三","#dd5375"],["tsubasa",8,"新田瞬","#307183"],["tsubasa",9,"早田誠","#b8822c"],["tsubasa",10,"次藤洋","#775fa3"],["tsubasa",11,"佐野満","#c84456"],["tsubasa",12,"三杉淳","#4c60ae"],["tsubasa",13,"立花政夫・和夫","#dd5375"],["tsubasa",14,"松山光","#307183"],["tsubasa",15,"若島津健","#b8822c"],["tsubasa",16,"沢田タケシ","#775fa3"],["tsubasa",17,"片桐宗正","#c84456"],["tsubasa",18,"北詰誠","#4c60ae"],["tsubasa",19,"若林源三","#dd5375"],["tsubasa",20,"岬太郎","#307183"],["tsubasa",21,"ロベルト本郷","#b8822c"],["tsubasa",22,"中沢早苗","#775fa3"],["tsubasa",23,"赤の8番","#c84456"]]},
   {title:"AS ONE", ver:"WEST.", file:'as-one', subs:'as-one.srt', fill:'assets/ref/tsubasa/as-one.json',
    theme:'court', art:'track179', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"キャプテン翼", kicker:"ジュニアユース編 OP", tv:"キャプテン翼", compactIntro:true,
-   category:{"kind":"anime","label":"キャプテン翼"}, cast:[["tsubasa",0,"大空翼","#4c60ae"],["tsubasa",1,"日向小次郎","#dd5375"],["tsubasa",2,"石崎了","#307183"],["tsubasa",3,"井沢守","#b8822c"],["tsubasa",4,"来生哲兵","#775fa3"],["tsubasa",5,"滝一","#c84456"],["tsubasa",6,"高杉真吾","#4c60ae"],["tsubasa",7,"森崎有三","#dd5375"],["tsubasa",8,"新田瞬","#307183"],["tsubasa",9,"早田誠","#b8822c"],["tsubasa",10,"次藤洋","#775fa3"],["tsubasa",11,"佐野満","#c84456"],["tsubasa",12,"三杉淳","#4c60ae"],["tsubasa",13,"立花政夫・和夫","#dd5375"],["tsubasa",14,"松山光","#307183"],["tsubasa",15,"若島津健","#b8822c"],["tsubasa",16,"沢田タケシ","#775fa3"],["tsubasa",17,"片桐宗正","#c84456"],["tsubasa",18,"北詰誠","#4c60ae"],["tsubasa",19,"若林源三","#dd5375"],["tsubasa",20,"岬太郎","#307183"],["tsubasa",21,"ロベルト本郷","#b8822c"],["tsubasa",22,"中沢早苗","#775fa3"],["tsubasa",23,"赤の8番","#c84456"]]}
+   category:{"kind":"anime","label":"キャプテン翼"}, cast:[["tsubasa",0,"大空翼","#4c60ae"],["tsubasa",1,"日向小次郎","#dd5375"],["tsubasa",2,"石崎了","#307183"],["tsubasa",3,"井沢守","#b8822c"],["tsubasa",4,"来生哲兵","#775fa3"],["tsubasa",5,"滝一","#c84456"],["tsubasa",6,"高杉真吾","#4c60ae"],["tsubasa",7,"森崎有三","#dd5375"],["tsubasa",8,"新田瞬","#307183"],["tsubasa",9,"早田誠","#b8822c"],["tsubasa",10,"次藤洋","#775fa3"],["tsubasa",11,"佐野満","#c84456"],["tsubasa",12,"三杉淳","#4c60ae"],["tsubasa",13,"立花政夫・和夫","#dd5375"],["tsubasa",14,"松山光","#307183"],["tsubasa",15,"若島津健","#b8822c"],["tsubasa",16,"沢田タケシ","#775fa3"],["tsubasa",17,"片桐宗正","#c84456"],["tsubasa",18,"北詰誠","#4c60ae"],["tsubasa",19,"若林源三","#dd5375"],["tsubasa",20,"岬太郎","#307183"],["tsubasa",21,"ロベルト本郷","#b8822c"],["tsubasa",22,"中沢早苗","#775fa3"],["tsubasa",23,"赤の8番","#c84456"]]},
+  {title:"夜もすがら君想ふ", ver:"仲町あられ", file:'yomosugara', subs:'yomosugara.srt', fill:'assets/ref/arale/yomosugara.json',
+   theme:'twilight', art:'track180', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"仲町あられ", kicker:"COVER", originalArtist:"TOKOTOKO（西沢さんP）",
+   category:{"kind":"artist","label":"仲町あられ"}, cast:[["arale",0,"仲町あられ","#4c60ae"]]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
