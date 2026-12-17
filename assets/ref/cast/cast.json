@@ -10800,5 +10800,172 @@
    ],
    "portrait": 697
   }
+ ],
+ "yakitate": [
+  {
+   "name": "東和馬",
+   "sheet": "live/yakitate-881550d4.png",
+   "file": "yakitate-0.png",
+   "intact": true,
+   "w": 363,
+   "h": 731,
+   "headX": 242,
+   "headY": 91,
+   "source": [
+    78,
+    1
+   ],
+   "portrait": 698
+  },
+  {
+   "name": "河内恭介",
+   "sheet": "live/yakitate-881550d4.png",
+   "file": "yakitate-1.png",
+   "intact": true,
+   "w": 276,
+   "h": 734,
+   "headX": 143,
+   "headY": 76,
+   "source": [
+    674,
+    -3
+   ],
+   "portrait": 699
+  },
+  {
+   "name": "梓川月乃",
+   "sheet": "live/yakitate-881550d4.png",
+   "file": "yakitate-2.png",
+   "intact": true,
+   "w": 303,
+   "h": 714,
+   "headX": 167,
+   "headY": 75,
+   "source": [
+    1183,
+    15
+   ],
+   "portrait": 700
+  },
+  {
+   "name": "諏訪原戒",
+   "sheet": "live/yakitate-881550d4.png",
+   "file": "yakitate-3.png",
+   "intact": true,
+   "w": 256,
+   "h": 736,
+   "headX": 141,
+   "headY": 75,
+   "source": [
+    1714,
+    -3
+   ],
+   "portrait": 701
+  },
+  {
+   "name": "黒柳亮",
+   "sheet": "live/yakitate-61306564.png",
+   "file": "yakitate-4.png",
+   "intact": true,
+   "w": 257,
+   "h": 723,
+   "headX": 101,
+   "headY": 61,
+   "source": [
+    233,
+    8
+   ],
+   "portrait": 702
+  },
+  {
+   "name": "松代健",
+   "sheet": "live/yakitate-61306564.png",
+   "file": "yakitate-5.png",
+   "intact": true,
+   "w": 354,
+   "h": 728,
+   "headX": 154,
+   "headY": 71,
+   "source": [
+    646,
+    -2
+   ],
+   "portrait": 703
+  },
+  {
+   "name": "木下陰人",
+   "sheet": "live/yakitate-61306564.png",
+   "file": "yakitate-6.png",
+   "intact": true,
+   "w": 250,
+   "h": 713,
+   "headX": 132,
+   "headY": 66,
+   "source": [
+    1204,
+    13
+   ],
+   "portrait": 704
+  },
+  {
+   "name": "冠茂",
+   "sheet": "live/yakitate-61306564.png",
+   "file": "yakitate-7.png",
+   "intact": true,
+   "w": 287,
+   "h": 696,
+   "headX": 135,
+   "headY": 73,
+   "source": [
+    1709,
+    31
+   ],
+   "portrait": 705
+  },
+  {
+   "name": "梓川水乃",
+   "sheet": "live/yakitate-53ef0e74.png",
+   "file": "yakitate-8.png",
+   "intact": true,
+   "w": 272,
+   "h": 706,
+   "headX": 150,
+   "headY": 80,
+   "source": [
+    264,
+    23
+   ],
+   "portrait": 706
+  },
+  {
+   "name": "梓川雪乃",
+   "sheet": "live/yakitate-53ef0e74.png",
+   "file": "yakitate-9.png",
+   "intact": true,
+   "w": 368,
+   "h": 723,
+   "headX": 166,
+   "headY": 71,
+   "source": [
+    897,
+    7
+   ],
+   "portrait": 707
+  },
+  {
+   "name": "マイスター霧崎",
+   "sheet": "live/yakitate-53ef0e74.png",
+   "file": "yakitate-10.png",
+   "intact": true,
+   "w": 456,
+   "h": 735,
+   "headX": 228,
+   "headY": 87,
+   "source": [
+    1513,
+    -6
+   ],
+   "portrait": 708
+  }
  ]
 }
