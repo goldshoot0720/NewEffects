@@ -83,6 +83,7 @@ window.TrackSeconds = Object.freeze({
   "mugen-moso.mp3": 215.678563,
   "nantonaku.mp3": 202.304,
   "natsu-surprise.mp3": 285.413333,
+  "nikkori.mp3": 205.67075,
   "oh-my-god.mp3": 277.072125,
   "ohime.mp3": 209.952,
   "one-two.mp3": 272.490667,

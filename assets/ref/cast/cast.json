@@ -10490,5 +10490,67 @@
    ],
    "portrait": 677
   }
+ ],
+ "magnet": [
+  {
+   "name": "宝鐘マリン",
+   "sheet": "live/magnet-11.png",
+   "file": "magnet-0.png",
+   "intact": true,
+   "w": 429,
+   "h": 695,
+   "headX": 217,
+   "headY": 177,
+   "source": [
+    464,
+    7
+   ],
+   "portrait": 678
+  },
+  {
+   "name": "火威青",
+   "sheet": "live/magnet-11.png",
+   "file": "magnet-1.png",
+   "intact": true,
+   "w": 383,
+   "h": 655,
+   "headX": 141,
+   "headY": 120,
+   "source": [
+    920,
+    47
+   ],
+   "portrait": 679
+  },
+  {
+   "name": "しぐれうい",
+   "sheet": "live/magnet-11.png",
+   "file": "magnet-2.png",
+   "intact": true,
+   "w": 353,
+   "h": 668,
+   "headX": 163,
+   "headY": 178,
+   "source": [
+    1333,
+    30
+   ],
+   "portrait": 680
+  },
+  {
+   "name": "ルンルン",
+   "sheet": "live/magnet-11.png",
+   "file": "magnet-3.png",
+   "intact": true,
+   "w": 426,
+   "h": 386,
+   "headX": 180,
+   "headY": 149,
+   "source": [
+    1738,
+    184
+   ],
+   "portrait": 681
+  }
  ]
 }
