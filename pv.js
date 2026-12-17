@@ -121,6 +121,7 @@ const ARTS = {
   track194: {src:'assets/ref/cast/umm-1.png', crop:[0,0,245,715], faces:[[107,81]]},
   track195: {src:'assets/ref/cast/puniru-0.png', crop:[0,0,424,690], faces:[[235,203]]},
   track196: {src:'assets/ref/cast/puniru-0.png', crop:[0,0,424,690], faces:[[235,203]]},
+  track197: {src:'assets/ref/cast/puniru-0.png', crop:[0,0,424,690], faces:[[235,203]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -837,6 +838,9 @@ const SONGS = [
    category:{"kind":"anime","label":"ぷにるはかわいいスライム"}, cast:[["puniru",0,"ぷにる","#4c60ae"]]},
   {title:"唱", ver:"ぷにる（篠原侑）", file:'show-puniru', subs:'show-puniru.srt', fill:'assets/ref/puniru/show-puniru.json',
    theme:'pit', art:'track196', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"ぷにるはかわいいスライム", kicker:"ED", tv:"ぷにるはかわいいスライム", compactIntro:true, originalArtist:"Ado",
+   category:{"kind":"anime","label":"ぷにるはかわいいスライム"}, cast:[["puniru",0,"ぷにる","#4c60ae"]]},
+  {title:"青と夏", ver:"ぷにる（篠原侑）", file:'ao-natsu', subs:'ao-natsu.srt', fill:'assets/ref/puniru/ao-natsu.json',
+   theme:'wind', art:'track197', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"ぷにるはかわいいスライム", kicker:"COVER", tv:"ぷにるはかわいいスライム", originalArtist:"Mrs. GREEN APPLE",
    category:{"kind":"anime","label":"ぷにるはかわいいスライム"}, cast:[["puniru",0,"ぷにる","#4c60ae"]]}
 ];
 
