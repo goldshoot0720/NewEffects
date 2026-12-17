@@ -96,6 +96,7 @@ const ARTS = {
   track169: {src:'assets/ref/cast/yumemita-0.png', crop:[0,0,503,731], faces:[[265,95]]},
   track170: {src:'assets/ref/cast/yumemita-0.png', crop:[0,0,503,731], faces:[[265,95]]},
   track171: {src:'assets/ref/cast/yumemita-0.png', crop:[0,0,503,731], faces:[[265,95]]},
+  track172: {src:'assets/ref/cast/yumemita-0.png', crop:[0,0,503,731], faces:[[265,95]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -737,6 +738,9 @@ const SONGS = [
    category:{"kind":"artist","label":"夢限大みゅーたいぷ"}, cast:[["yumemita",0,"仲町あられ","#4c60ae"],["yumemita",1,"宮永ののか","#dd5375"],["yumemita",2,"峰月律","#307183"],["yumemita",3,"藤都子","#b8822c"],["yumemita",4,"千石ユノ","#775fa3"],["yumemita",5,"マネージャー","#c84456"],["yumemita",6,"ビオラ","#4c60ae"],["yumemita",7,"ベル","#dd5375"],["yumemita",8,"ポポ","#307183"]]},
   {title:"超惑星Xへの旅", ver:"夢限大みゅーたいぷ", file:'planet-x', subs:'planet-x.srt', fill:'assets/ref/yumemita/planet-x.json',
    theme:'twilight', art:'track171', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"夢限大みゅーたいぷ", kicker:"夢限大みゅーたいぷ", compactIntro:true,
+   category:{"kind":"artist","label":"夢限大みゅーたいぷ"}, cast:[["yumemita",0,"仲町あられ","#4c60ae"],["yumemita",1,"宮永ののか","#dd5375"],["yumemita",2,"峰月律","#307183"],["yumemita",3,"藤都子","#b8822c"],["yumemita",4,"千石ユノ","#775fa3"],["yumemita",5,"マネージャー","#c84456"],["yumemita",6,"ビオラ","#4c60ae"],["yumemita",7,"ベル","#dd5375"],["yumemita",8,"ポポ","#307183"]]},
+  {title:"オリオンをなぞる", ver:"夢限大みゅーたいぷ", file:'orion-yumemita', subs:'orion-yumemita.srt', fill:'assets/ref/yumemita/orion-yumemita.json',
+   theme:'voice', art:'track172', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"夢限大みゅーたいぷ", kicker:"COVER", originalArtist:"UNISON SQUARE GARDEN",
    category:{"kind":"artist","label":"夢限大みゅーたいぷ"}, cast:[["yumemita",0,"仲町あられ","#4c60ae"],["yumemita",1,"宮永ののか","#dd5375"],["yumemita",2,"峰月律","#307183"],["yumemita",3,"藤都子","#b8822c"],["yumemita",4,"千石ユノ","#775fa3"],["yumemita",5,"マネージャー","#c84456"],["yumemita",6,"ビオラ","#4c60ae"],["yumemita",7,"ベル","#dd5375"],["yumemita",8,"ポポ","#307183"]]}
 ];
 
