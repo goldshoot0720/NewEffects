@@ -39,7 +39,7 @@
 
 ## 歌曲清單
 
-**共 208 個可播放版本，涵蓋 181 個不同曲名，總時長 13:04:45。** 各版本按播放器的分類與曲目順序編為 01–208，點選歌名即可播放。
+**共 209 個可播放版本，涵蓋 182 個不同曲名，總時長 13:08:38。** 各版本按播放器的分類與曲目順序編為 01–209，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 
@@ -253,6 +253,7 @@
 | 206 | [乙女のルートはひとつじゃない！](https://neweffects.vercel.app/pv.html?track=206) | ななひら |
 | 207 | [BAD END](https://neweffects.vercel.app/pv.html?track=207) | 蒼井翔太 |
 | 208 | [君の影、オレンジの空](https://neweffects.vercel.app/pv.html?track=208) | angela |
+| 209 | [アンダンテに恋をして！](https://neweffects.vercel.app/pv.html?track=209) | angela |
 
 ## 啟動
 

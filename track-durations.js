@@ -23,6 +23,7 @@ window.TrackSeconds = Object.freeze({
   "aijou.mp3": 229.568,
   "aimai-moko.mp3": 259.605333,
   "all-4-you.mp3": 250.213333,
+  "andante.mp3": 232.780063,
   "another-world.mp3": 239.893333,
   "ao-natsu.mp3": 272.432438,
   "as-one.mp3": 201.119646,
