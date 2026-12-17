@@ -2,7 +2,7 @@
 
 ## 音樂演出切圖
 
-圖庫共 53 組、448 張透明 PNG。前 205 張由內建 imagegen 參考專案角色重新繪製。前一批的 20 張與第二批的 140 張共用 53 張透明原圖。《gnosinA -ODYSSEY-》的六人各用一張透明原圖，依專輯封面由左至右、由上至下排列。《gnosinA》與《gnosinA -Beyond-》的 13 張立繪來自另外 5 張透明原圖。《紫雲寺家の子供たち》的卡片與飲料兩組造型、《Turkey!》的保齡球部及 KiRaRe 通學服合計 21 張立繪，來自 8 張透明原圖。〈Yes, We Are!!!〉的オルタンシア兩人與ステラマリス三人各用一張合圖，共五張獨立立繪。《自動販売機に生まれ変わった俺は迷宮を彷徨う》的 15 張立繪取自使用者提供的透明原圖，人物 PV 每組五位輪播，三張歌曲封面依ハッコン和ラッミス的原圖分別繪製。舊 mirai 合圖不列入圖庫。
+圖庫共 54 組、453 張透明 PNG。前 205 張由內建 imagegen 參考專案角色重新繪製。前一批的 20 張與第二批的 140 張共用 53 張透明原圖。《gnosinA -ODYSSEY-》的六人各用一張透明原圖，依專輯封面由左至右、由上至下排列。《gnosinA》與《gnosinA -Beyond-》的 13 張立繪來自另外 5 張透明原圖。《紫雲寺家の子供たち》的卡片與飲料兩組造型、《Turkey!》的保齡球部及 KiRaRe 通學服合計 21 張立繪，來自 8 張透明原圖。〈Yes, We Are!!!〉的オルタンシア兩人與ステラマリス三人各用一張合圖，共五張獨立立繪。《自動販売機に生まれ変わった俺は迷宮を彷徨う》的 15 張立繪取自使用者提供的透明原圖，人物 PV 每組五位輪播，三張歌曲封面依ハッコン和ラッミス的原圖分別繪製。舊 mirai 合圖不列入圖庫。
 
 《学園アイドルマスター》的 15 張半身立繪來自[官方角色頁](https://gakuen.idolmaster-official.jp/idol/)。曲目 101–105 的歌詞版顯示演唱者，人物版另列 15 位角色。兩版皆保留原圖的姿勢和比例。
 
@@ -88,3 +88,5 @@ Use case: background-extraction. Edit target: the six school-uniform anime chara
 ```text
 Use case: background-extraction. Edit target: nine anime idols in matching white-and-blue dresses at sunset. Remove ONLY all background (sunset sky, buildings, floor, reflections and shadows) to real alpha transparency. Preserve EXACTLY all nine original full-body characters including every shoe, raised hand, ribbons, flowing hair and detailed layered skirts. Match original linework, colors, faces, poses, positions and proportions. Keep original wide composition and 1774x887 canvas framing; no character clipped. No redraw, no new characters, no altered clothes, no text, no glow, no painted checkerboard. Make transparent all visible empty gaps between limbs and skirts. Output transparent PNG.
 ```
+
+- 第 166 首起使用《[ドズル社 · ミックスナッツ](https://www.dozle.jp/members/)》角色圖庫，共 5 張立繪。

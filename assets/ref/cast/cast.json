@@ -6996,5 +6996,82 @@
    ],
    "portrait": 447
   }
+ ],
+ "dozle": [
+  {
+   "name": "ドズル",
+   "sheet": "live/dozle-a.png",
+   "file": "dozle-0.png",
+   "intact": true,
+   "w": 442,
+   "h": 1027,
+   "headX": 215,
+   "headY": 120,
+   "source": [
+    130,
+    27
+   ],
+   "portrait": 448
+  },
+  {
+   "name": "ぼんじゅうる",
+   "sheet": "live/dozle-b.png",
+   "file": "dozle-1.png",
+   "intact": true,
+   "w": 529,
+   "h": 1028,
+   "headX": 245,
+   "headY": 108,
+   "source": [
+    112,
+    29
+   ],
+   "portrait": 449
+  },
+  {
+   "name": "おんりー",
+   "sheet": "live/dozle-c.png",
+   "file": "dozle-2.png",
+   "intact": true,
+   "w": 450,
+   "h": 1012,
+   "headX": 245,
+   "headY": 112,
+   "source": [
+    137,
+    65
+   ],
+   "portrait": 450
+  },
+  {
+   "name": "おらふくん",
+   "sheet": "live/dozle-d.png",
+   "file": "dozle-3.png",
+   "intact": true,
+   "w": 344,
+   "h": 1011,
+   "headX": 214,
+   "headY": 156,
+   "source": [
+    171,
+    44
+   ],
+   "portrait": 451
+  },
+  {
+   "name": "おおはらMEN",
+   "sheet": "live/dozle-e.png",
+   "file": "dozle-4.png",
+   "intact": true,
+   "w": 529,
+   "h": 978,
+   "headX": 294,
+   "headY": 93,
+   "source": [
+    76,
+    72
+   ],
+   "portrait": 452
+  }
  ]
 }

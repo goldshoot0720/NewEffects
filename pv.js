@@ -90,6 +90,7 @@ const ARTS = {
   track163: {src:'assets/ref/cast/konin-0.png', crop:[0,0,437,1007], faces:[[195,116]]},
   track164: {src:'assets/ref/cast/ficotorista-0.png', crop:[0,0,494,962], faces:[[247,98]]},
   track165: {src:'assets/ref/cast/dozleDance-2.png', crop:[0,0,286,911], faces:[[144,99]]},
+  track166: {src:'assets/ref/cast/dozle-2.png', crop:[0,0,450,1012], faces:[[245,112]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -713,7 +714,10 @@ const SONGS = [
    category:{"kind":"artist","label":"ふぃことりすた"}, cast:[["ficotorista",0,"ソフィア・ヴァレンタイン","#4c60ae"],["ficotorista",1,"立伝都々","#dd5375"],["ficotorista",2,"梢桃音","#307183"],["ficotorista",3,"七瀬すず菜","#b8822c"],["ficotorista",4,"雲母たまこ","#775fa3"],["ficotorista",5,"司賀りこ","#c84456"]]},
   {title:"ダンスホール", ver:"おんりー", file:'dancehall-only', subs:'dancehall-only.srt', fill:'assets/ref/dozleDance/dancehall-only.json',
    theme:'twilight', art:'track165', lead:2, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"ドズル社", kicker:"COVER", compactIntro:true, originalArtist:"Mrs. GREEN APPLE",
-   category:{"kind":"artist","label":"ドズル社"}, cast:[["dozleDance",0,"ドズル","#4c60ae"],["dozleDance",1,"ぼんじゅうる","#dd5375"],["dozleDance",2,"おんりー","#307183"],["dozleDance",3,"おらふくん","#b8822c"],["dozleDance",4,"おおはらMEN","#775fa3"]]}
+   category:{"kind":"artist","label":"ドズル社"}, cast:[["dozleDance",0,"ドズル","#4c60ae"],["dozleDance",1,"ぼんじゅうる","#dd5375"],["dozleDance",2,"おんりー","#307183"],["dozleDance",3,"おらふくん","#b8822c"],["dozleDance",4,"おおはらMEN","#775fa3"]]},
+  {title:"ミックスナッツ", ver:"おんりー", file:'mixed-nuts-only', subs:'mixed-nuts-only.srt', fill:'assets/ref/dozle/mixed-nuts-only.json',
+   theme:'sunrise', art:'track166', lead:2, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"ドズル社", kicker:"COVER", originalArtist:"Official髭男dism",
+   category:{"kind":"artist","label":"ドズル社"}, cast:[["dozle",0,"ドズル","#4c60ae"],["dozle",1,"ぼんじゅうる","#dd5375"],["dozle",2,"おんりー","#307183"],["dozle",3,"おらふくん","#b8822c"],["dozle",4,"おおはらMEN","#775fa3"]]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
