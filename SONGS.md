@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 161 個不同曲名、188 個可播放版本，總時長 11:44:06。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 162 個不同曲名、189 個可播放版本，總時長 11:47:13。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -192,3 +192,4 @@
 | 186 | [Shake & Shake](https://neweffects.vercel.app/pv.html?track=186) | 一二三剣司 |
 | 187 | [カタオモイ](https://neweffects.vercel.app/pv.html?track=187) | 菊花はる |
 | 188 | [watch me!](https://neweffects.vercel.app/pv.html?track=188) | 花芽なずな |
+| 189 | [シャッターチャンス](https://neweffects.vercel.app/pv.html?track=189) | めいちゃん |

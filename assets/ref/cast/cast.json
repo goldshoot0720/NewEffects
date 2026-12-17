@@ -8415,5 +8415,67 @@
    ],
    "portrait": 540
   }
+ ],
+ "ririsa": [
+  {
+   "name": "天乃リリサ",
+   "sheet": "live/ririsa-8.png",
+   "file": "ririsa-0.png",
+   "intact": true,
+   "w": 226,
+   "h": 708,
+   "headX": 115,
+   "headY": 85,
+   "source": [
+    131,
+    11
+   ],
+   "portrait": 541
+  },
+  {
+   "name": "橘美花莉",
+   "sheet": "live/ririsa-8.png",
+   "file": "ririsa-1.png",
+   "intact": true,
+   "w": 312,
+   "h": 709,
+   "headX": 169,
+   "headY": 91,
+   "source": [
+    488,
+    10
+   ],
+   "portrait": 542
+  },
+  {
+   "name": "喜咲アリア",
+   "sheet": "live/ririsa-8.png",
+   "file": "ririsa-2.png",
+   "intact": true,
+   "w": 290,
+   "h": 717,
+   "headX": 136,
+   "headY": 72,
+   "source": [
+    924,
+    3
+   ],
+   "portrait": 543
+  },
+  {
+   "name": "乃愛",
+   "sheet": "live/ririsa-8.png",
+   "file": "ririsa-3.png",
+   "intact": true,
+   "w": 208,
+   "h": 691,
+   "headX": 108,
+   "headY": 74,
+   "source": [
+    1369,
+    27
+   ],
+   "portrait": 544
+  }
  ]
 }
