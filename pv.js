@@ -144,6 +144,7 @@ const ARTS = {
   track214: {src:'assets/ref/cast/level99-6.png', crop:[0,0,638,1044], faces:[[309,112]]},
   track215: {src:'assets/ref/cast/magnet-0.png', crop:[0,0,429,695], faces:[[217,177]]},
   track216: {src:'assets/ref/cast/kuranika-0.png', crop:[0,0,341,1044], faces:[[161,98]]},
+  track217: {src:'assets/ref/cast/kuranika-1.png', crop:[0,0,284,1044], faces:[[113,98]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -920,6 +921,9 @@ const SONGS = [
    category:{"kind":"artist","label":"まぐねっと部"}, cast:[["magnet",0,"宝鐘マリン","#4c60ae"],["magnet",1,"火威青","#dd5375"],["magnet",2,"しぐれうい","#307183"],["magnet",3,"ルンルン","#b8822c"]]},
   {title:"サブマリンユース", ver:"reGretGirl", file:'submarine', subs:'submarine.srt', fill:'assets/ref/kuranika/submarine.json',
    theme:'wind', art:'track216', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"クラスで２番目に可愛い女の子と友だちになった", kicker:"OP", tv:"クラスで２番目に可愛い女の子と友だちになった",
+   category:{"kind":"anime","label":"クラスで２番目に可愛い女の子と友だちになった"}, cast:[["kuranika",0,"前原真樹","#4c60ae"],["kuranika",1,"朝凪海","#dd5375"],["kuranika",2,"天海夕","#307183"],["kuranika",3,"新田新奈","#b8822c"]]},
+  {title:"ずっと1番にしてね", ver:"コレサワ", file:'zutto', subs:'zutto.srt', fill:'assets/ref/kuranika/zutto.json',
+   theme:'summer', art:'track217', lead:1, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"クラスで２番目に可愛い女の子と友だちになった", kicker:"ED", tv:"クラスで２番目に可愛い女の子と友だちになった",
    category:{"kind":"anime","label":"クラスで２番目に可愛い女の子と友だちになった"}, cast:[["kuranika",0,"前原真樹","#4c60ae"],["kuranika",1,"朝凪海","#dd5375"],["kuranika",2,"天海夕","#307183"],["kuranika",3,"新田新奈","#b8822c"]]}
 ];
 
