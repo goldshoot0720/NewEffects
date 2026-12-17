@@ -89,6 +89,7 @@ const ARTS = {
   track162: {src:'assets/ref/cast/taso-0.png', crop:[0,0,348,949], faces:[[186,97]]},
   track163: {src:'assets/ref/cast/konin-0.png', crop:[0,0,437,1007], faces:[[195,116]]},
   track164: {src:'assets/ref/cast/ficotorista-0.png', crop:[0,0,494,962], faces:[[247,98]]},
+  track165: {src:'assets/ref/cast/dozleDance-2.png', crop:[0,0,286,911], faces:[[144,99]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -709,7 +710,10 @@ const SONGS = [
    cast:[['konin',0,'司賀りこ','#b57915'],['konin',1,'轟はじめ','#7d6db1'],['konin',2,'渚トラウト','#24748b'],['konin',3,'ロボ子さん','#c74369'],['konin',4,'水宮枢','#297dba'],['konin',5,'白髪・サングラス','#92364c'],['konin',6,'赤髪・お団子','#c32d50']]},
   {title:"倍倍FIGHT!", ver:"ふぃことりすた", file:'baibai-fight', subs:'baibai-fight.srt', fill:'assets/ref/ficotorista/baibai-fight.json',
    theme:'summer', art:'track164', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"ふぃことりすた", kicker:"にじさんじ", compactIntro:true, originalArtist:"CANDY TUNE",
-   category:{"kind":"artist","label":"ふぃことりすた"}, cast:[["ficotorista",0,"ソフィア・ヴァレンタイン","#4c60ae"],["ficotorista",1,"立伝都々","#dd5375"],["ficotorista",2,"梢桃音","#307183"],["ficotorista",3,"七瀬すず菜","#b8822c"],["ficotorista",4,"雲母たまこ","#775fa3"],["ficotorista",5,"司賀りこ","#c84456"]]}
+   category:{"kind":"artist","label":"ふぃことりすた"}, cast:[["ficotorista",0,"ソフィア・ヴァレンタイン","#4c60ae"],["ficotorista",1,"立伝都々","#dd5375"],["ficotorista",2,"梢桃音","#307183"],["ficotorista",3,"七瀬すず菜","#b8822c"],["ficotorista",4,"雲母たまこ","#775fa3"],["ficotorista",5,"司賀りこ","#c84456"]]},
+  {title:"ダンスホール", ver:"おんりー", file:'dancehall-only', subs:'dancehall-only.srt', fill:'assets/ref/dozleDance/dancehall-only.json',
+   theme:'twilight', art:'track165', lead:2, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"ドズル社", kicker:"COVER", compactIntro:true, originalArtist:"Mrs. GREEN APPLE",
+   category:{"kind":"artist","label":"ドズル社"}, cast:[["dozleDance",0,"ドズル","#4c60ae"],["dozleDance",1,"ぼんじゅうる","#dd5375"],["dozleDance",2,"おんりー","#307183"],["dozleDance",3,"おらふくん","#b8822c"],["dozleDance",4,"おおはらMEN","#775fa3"]]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風

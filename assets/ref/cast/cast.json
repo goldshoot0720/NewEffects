@@ -6919,5 +6919,82 @@
    ],
    "portrait": 442
   }
+ ],
+ "dozleDance": [
+  {
+   "name": "ドズル",
+   "sheet": "live/dozleDance-a.png",
+   "file": "dozleDance-0.png",
+   "intact": true,
+   "w": 414,
+   "h": 935,
+   "headX": 201,
+   "headY": 99,
+   "source": [
+    97,
+    0
+   ],
+   "portrait": 443
+  },
+  {
+   "name": "ぼんじゅうる",
+   "sheet": "live/dozleDance-a.png",
+   "file": "dozleDance-1.png",
+   "intact": true,
+   "w": 316,
+   "h": 927,
+   "headX": 138,
+   "headY": 89,
+   "source": [
+    1209,
+    6
+   ],
+   "portrait": 444
+  },
+  {
+   "name": "おんりー",
+   "sheet": "live/dozleDance-a.png",
+   "file": "dozleDance-2.png",
+   "intact": true,
+   "w": 286,
+   "h": 911,
+   "headX": 144,
+   "headY": 99,
+   "source": [
+    689,
+    23
+   ],
+   "portrait": 445
+  },
+  {
+   "name": "おらふくん",
+   "sheet": "live/dozleDance-b.png",
+   "file": "dozleDance-3.png",
+   "intact": true,
+   "w": 411,
+   "h": 1010,
+   "headX": 190,
+   "headY": 166,
+   "source": [
+    214,
+    4
+   ],
+   "portrait": 446
+  },
+  {
+   "name": "おおはらMEN",
+   "sheet": "live/dozleDance-b.png",
+   "file": "dozleDance-4.png",
+   "intact": true,
+   "w": 476,
+   "h": 981,
+   "headX": 243,
+   "headY": 136,
+   "source": [
+    857,
+    33
+   ],
+   "portrait": 447
+  }
  ]
 }

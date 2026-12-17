@@ -29,6 +29,7 @@ window.TrackSeconds = Object.freeze({
   "bari-bari-no1.mp3": 316.608,
   "beat-the-odds.mp3": 177.48575,
   "cherry.mp3": 260.411792,
+  "dancehall-only.mp3": 202.002,
   "dangerholic.mp3": 229.15775,
   "dont-think-smile.mp3": 284.893333,
   "egoist.mp3": 191.320833,
