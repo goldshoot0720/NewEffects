@@ -10231,5 +10231,157 @@
    ],
    "portrait": 660
   }
+ ],
+ "hamehura": [
+  {
+   "name": "カタリナ・クラエス",
+   "sheet": "live/hamehura-171.png",
+   "file": "hamehura-0.png",
+   "intact": true,
+   "w": 352,
+   "h": 658,
+   "headX": 164,
+   "headY": 65,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 661
+  },
+  {
+   "name": "ジオルド・スティアート",
+   "sheet": "live/hamehura-172.png",
+   "file": "hamehura-1.png",
+   "intact": true,
+   "w": 345,
+   "h": 717,
+   "headX": 116,
+   "headY": 66,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 662
+  },
+  {
+   "name": "キース・クラエス",
+   "sheet": "live/hamehura-173.png",
+   "file": "hamehura-2.png",
+   "intact": true,
+   "w": 222,
+   "h": 701,
+   "headX": 121,
+   "headY": 65,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 663
+  },
+  {
+   "name": "アラン・スティアート",
+   "sheet": "live/hamehura-174.png",
+   "file": "hamehura-3.png",
+   "intact": true,
+   "w": 260,
+   "h": 732,
+   "headX": 154,
+   "headY": 71,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 664
+  },
+  {
+   "name": "ニコル・アスカルト",
+   "sheet": "live/hamehura-175.png",
+   "file": "hamehura-4.png",
+   "intact": true,
+   "w": 236,
+   "h": 724,
+   "headX": 111,
+   "headY": 67,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 665
+  },
+  {
+   "name": "メアリ・ハント",
+   "sheet": "live/hamehura-176.png",
+   "file": "hamehura-5.png",
+   "intact": true,
+   "w": 397,
+   "h": 657,
+   "headX": 180,
+   "headY": 68,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 666
+  },
+  {
+   "name": "ソフィア・アスカルト",
+   "sheet": "live/hamehura-177.png",
+   "file": "hamehura-6.png",
+   "intact": true,
+   "w": 398,
+   "h": 649,
+   "headX": 202,
+   "headY": 64,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 667
+  },
+  {
+   "name": "マリア・キャンベル",
+   "sheet": "live/hamehura-178.png",
+   "file": "hamehura-7.png",
+   "intact": true,
+   "w": 316,
+   "h": 660,
+   "headX": 149,
+   "headY": 65,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 668
+  },
+  {
+   "name": "シリウス・ディーク",
+   "sheet": "live/hamehura-179.png",
+   "file": "hamehura-8.png",
+   "intact": true,
+   "w": 210,
+   "h": 689,
+   "headX": 105,
+   "headY": 67,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 669
+  },
+  {
+   "name": "アン・シェリー",
+   "sheet": "live/hamehura-180.png",
+   "file": "hamehura-9.png",
+   "intact": true,
+   "w": 364,
+   "h": 725,
+   "headX": 192,
+   "headY": 64,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 670
+  }
  ]
 }

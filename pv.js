@@ -133,6 +133,7 @@ const ARTS = {
   track203: {src:'assets/ref/cast/jikan-0.png', crop:[0,0,512,719], faces:[[270,164]]},
   track204: {src:'assets/ref/cast/jikan-0.png', crop:[0,0,512,719], faces:[[270,164]]},
   track205: {src:'assets/ref/cast/jikan-0.png', crop:[0,0,512,719], faces:[[270,164]]},
+  track206: {src:'assets/ref/cast/hamehura-0.png', crop:[0,0,352,658], faces:[[164,65]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -876,7 +877,10 @@ const SONGS = [
    category:{"kind":"anime","label":"こどものじかん"}, cast:[["jikan",0,"九重りん","#4c60ae"],["jikan",1,"鏡黒","#dd5375"],["jikan",2,"宇佐美々","#307183"]]},
   {title:"1, 2, 3 Day", ver:"Little Non", file:'one-two', subs:'one-two.srt', fill:'assets/ref/jikan/one-two.json',
    theme:'sunrise', art:'track205', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"こどものじかん", kicker:"Little Non", tv:"こどものじかん",
-   category:{"kind":"anime","label":"こどものじかん"}, cast:[["jikan",0,"九重りん","#4c60ae"],["jikan",1,"鏡黒","#dd5375"],["jikan",2,"宇佐美々","#307183"]]}
+   category:{"kind":"anime","label":"こどものじかん"}, cast:[["jikan",0,"九重りん","#4c60ae"],["jikan",1,"鏡黒","#dd5375"],["jikan",2,"宇佐美々","#307183"]]},
+  {title:"乙女のルートはひとつじゃない！", ver:"ななひら", file:'otome-route', subs:'otome-route.srt', fill:'assets/ref/hamehura/otome-route.json',
+   theme:'summer', art:'track206', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった…", kicker:"OP COVER", tv:"乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった…", originalArtist:"angela",
+   category:{"kind":"anime","label":"乙女ゲームの破滅フラグしかない悪役令嬢に転生してしまった…"}, cast:[["hamehura",0,"カタリナ・クラエス","#4c60ae"],["hamehura",1,"ジオルド・スティアート","#dd5375"],["hamehura",2,"キース・クラエス","#307183"],["hamehura",3,"アラン・スティアート","#b8822c"],["hamehura",4,"ニコル・アスカルト","#775fa3"],["hamehura",5,"メアリ・ハント","#c84456"],["hamehura",6,"ソフィア・アスカルト","#4c60ae"],["hamehura",7,"マリア・キャンベル","#dd5375"],["hamehura",8,"シリウス・ディーク","#307183"],["hamehura",9,"アン・シェリー","#b8822c"]]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
