@@ -19,7 +19,8 @@
     isesuma: {sheet:'isesuma', idx:[0,1,2,3,4,5,6]},
     mil: {sheet:'mil', idx:[0,1,2,3,4,5,6,7,8,9,10,11]},
     riot: {sheet:'riot', idx:[0,1,2,3,4,5,6,7,8,9,10]},
-    seika: {sheet:'seika', idx:[0,1,2,3,4,5,6,7,8,9]},
+    seika: {sheet:'seika', idx:[0,2,3,4,5,6,7,8]},
+    seikaChild: {sheet:'seika', idx:[1,2,3,4,5,6,7,8]},
     mumu: {sheet:'mumu', idx:[0,1,2,3,4,5,6,7,8,9]},
     puraore: {sheet:'puraore', idx:[0,1,2,3,4,5,6]},
     kaidan: {sheet:'kaidan', idx:[0,1,2,3,4,5]},
@@ -61,7 +62,21 @@
   const actors = Object.fromEntries(Object.keys(SETS).map(name=>[name,[]]));
   let active = 'best4u';
   const api = window.SpriteDancers = {ready: false, error: null, draw, use, count};
-  function use(name){ active = Object.hasOwn(SETS, name) ? name : 'best4u'; }
+  let catalog;
+  const pending = new Set();
+  function use(name){
+    active = Object.hasOwn(SETS, name) ? name : 'best4u';
+    api.ready = actors[active].length > 0;
+    if(!catalog || api.ready || pending.has(active)) return;
+    const key = active;
+    pending.add(key);
+    loadSet(catalog, SETS[key]).then(loaded=>{
+      actors[key] = loaded;
+      if(active!==key) return;
+      api.ready = true;
+      if(status) status.textContent = `${loaded.length} 位人物已就緒 · 按播放開始`;
+    }).catch(e=>fail('人物素材讀取失敗：'+e.message));
+  }
   // 只有目前這組已載入時才回報人數，讓呼叫端在素材還沒好之前沿用預設的六人
   function count(name){ return active === name ? actors[name].length : 0; }
   function fail(message){
@@ -81,29 +96,19 @@
   }
   fetch('assets/ref/cast/cast.json')
     .then(r => { if(!r.ok) throw new Error('找不到 assets/ref/cast/cast.json'); return r.json(); })
-    .then(cast => Promise.all(Object.keys(SETS).map(k =>
-      loadSet(cast, SETS[k]).catch(e => { console.warn(e); return []; }))))
-    .then(loaded => {
-      Object.keys(SETS).forEach((k, i) => actors[k].push(...loaded[i]));
-      api.ready = true;
-      if(status) status.textContent = `${actors.best4u.length} 位人物已就緒 · 按播放開始`;
-    })
+    .then(cast => { catalog = cast; use(active); })
     .catch(e => fail('人物素材讀取失敗：' + e.message));
 
   function draw(ctx, index, x, y, height, state){
     const actor = actors[active][index];
     if(!api.ready || !actor) return false;
     const {img} = actor, iw = img.width, ih = img.height, w = iw*height/ih;
-    if(active==='hatsuboshi' || actor.meta.still){
-      ctx.drawImage(img,x-w/2,y-height,w,height);
-      return true;
-    }
     const wave = state.wave || 0, energy = state.energy || 0, squash = state.squash || 0;
     ctx.save();
     ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(x, y, w*.32, height*.022, 0, 0, Math.PI*2); ctx.fill();
     ctx.restore();
     // 手臂／腿／身體分層的傀儡動畫，見 dance-rig.js
-    SpriteRig.draw(ctx, img, x, y, height, {
+    SpriteRig.draw(ctx, img, x + (actor.meta.intact ? wave*height*.018 : 0), y, height, {
       wave, energy, hop: state.hop || 0, tilt: state.tilt || 0, squash: squash*.45,
       armScale: actor.meta.armScale, legScale: actor.meta.legScale, intact: !!actor.meta?.intact,
       halo: actor.meta?.halo ?? .18

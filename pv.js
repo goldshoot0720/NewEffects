@@ -48,8 +48,8 @@ const ARTS = {
   kanade: {src:'assets/ref/cast/riot-3.png', crop:[0,0,972,2215], faces:[[418,288]]},
   aimai: {src:'assets/ref/cast/riot-3.png', crop:[0,0,972,2215], faces:[[418,288]]},
   ashita: {src:'assets/ref/cast/riot-3.png', crop:[0,0,972,2215], faces:[[418,288]]},
-  mystery: {src:'assets/ref/cast/seika-0.png', crop:[0,0,774,1298], faces:[[217,143]]},
-  nagi: {src:'assets/ref/cast/seika-2.png', crop:[0,0,1052,1282], faces:[[463,141]]},
+  mystery: {src:'assets/ref/cast/seika-0.png', crop:[0,0,348,887], faces:[[178,84]]},
+  nagi: {src:'assets/ref/cast/seika-2.png', crop:[0,0,538,890], faces:[[254,104]]},
   fushi: {src:'assets/ref/cast/mumu-1.png', crop:[0,0,1085,1942], faces:[[564,218]]},
   move: {src:'assets/ref/cast/mumu-0.png', crop:[0,0,823,1825], faces:[[391,205]]},
   fare: {src:'assets/ref/cast/mumu-0.png', crop:[0,0,823,1825], faces:[[391,205]]},
@@ -588,10 +588,10 @@ const SONGS = [
    cast:[['riot',0,'朝倉杏子','#4c60ae'],['riot',1,'皇美緒奈','#dd5375'],['riot',2,'伊月知世','#307183'],['riot',3,'白河しらせ','#b8822c'],['riot',4,'時庭らんぜ','#4c60ae'],['riot',5,'ミナミイズミ','#dd5375'],['riot',6,'朱名','#307183'],['riot',7,'メーメントヴァニタス','#b8822c'],['riot',8,'電信柱ちゃん','#4c60ae'],['riot',9,'宮島ルシェル','#dd5375'],['riot',10,'傘屋くぐる','#307183']]},
   {title:'宇宙的MYSTERY', ver:'最終未来少女', file:'space-mystery', subs:'space-mystery.srt', fill:'assets/ref/seika/mystery.json',
    theme:'kaguya', art:'mystery', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'俺は星間国家の悪徳領主！', series:'俺は星間国家の悪徳領主！', kicker:'OP',
-   cast:[['seika',0,'リアム・セラ・バンフィールド（青年期）','#4c60ae'],['seika',1,'リアム・セラ・バンフィールド（幼少期）','#dd5375'],['seika',2,'天城','#307183'],['seika',3,'ニアス・カーリン','#b8822c'],['seika',4,'クリスティアナ・レタ・ローズブレイア','#4c60ae'],['seika',5,'案内人','#dd5375'],['seika',6,'安士','#307183'],['seika',7,'ブライアン・ボーモント','#b8822c'],['seika',8,'ゴアズ','#4c60ae'],['seika',9,'前世の俺','#dd5375']]},
+   cast:[['seika',0,'リアム・セラ・バンフィールド（青年期）','#4c60ae'],['seika',2,'天城','#307183'],['seika',3,'ニアス・カーリン','#b8822c'],['seika',4,'クリスティアナ・レタ・ローズブレイア','#4c60ae'],['seika',5,'案内人','#dd5375'],['seika',6,'安士','#307183'],['seika',7,'ブライアン・ボーモント','#b8822c'],['seika',8,'ゴアズ','#4c60ae']]},
   {title:'なんとなく', ver:'藤咲凪', file:'nantonaku', subs:'nantonaku.srt', fill:'assets/ref/seika/nagi.json',
-   theme:'twilight', art:'nagi', lead:2, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'俺は星間国家の悪徳領主！', series:'俺は星間国家の悪徳領主！', kicker:'ED',
-   cast:[['seika',0,'リアム・セラ・バンフィールド（青年期）','#4c60ae'],['seika',1,'リアム・セラ・バンフィールド（幼少期）','#dd5375'],['seika',2,'天城','#307183'],['seika',3,'ニアス・カーリン','#b8822c'],['seika',4,'クリスティアナ・レタ・ローズブレイア','#4c60ae'],['seika',5,'案内人','#dd5375'],['seika',6,'安士','#307183'],['seika',7,'ブライアン・ボーモント','#b8822c'],['seika',8,'ゴアズ','#4c60ae'],['seika',9,'前世の俺','#dd5375']]},
+   theme:'twilight', art:'nagi', lead:1, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'俺は星間国家の悪徳領主！', series:'俺は星間国家の悪徳領主！', kicker:'ED',
+   cast:[['seika',1,'リアム・セラ・バンフィールド（幼少期）','#dd5375'],['seika',2,'天城','#307183'],['seika',3,'ニアス・カーリン','#b8822c'],['seika',4,'クリスティアナ・レタ・ローズブレイア','#4c60ae'],['seika',5,'案内人','#dd5375'],['seika',6,'安士','#307183'],['seika',7,'ブライアン・ボーモント','#b8822c'],['seika',8,'ゴアズ','#4c60ae']]},
   {title:'ふしぎなきみ', ver:'サバシスター', file:'fushigi-na-kimi', subs:'fushigi-na-kimi.srt', fill:'assets/ref/mumu/fushi.json',
    theme:'summer', art:'fushi', lead:1, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'宇宙人ムームー', series:'宇宙人ムームー', kicker:'OP 1',
    cast:[['mumu',0,'ムームー','#4c60ae'],['mumu',1,'梅屋敷桜子','#dd5375'],['mumu',2,'デシマル','#307183'],['mumu',3,'鶴見アキヒロ','#b8822c'],['mumu',4,'鮫洲美輪','#4c60ae'],['mumu',5,'天空橋わたる','#dd5375'],['mumu',6,'六郷保','#307183'],['mumu',7,'花月園子','#b8822c'],['mumu',8,'シベリア','#4c60ae'],['mumu',9,'穴守順一郎','#dd5375']]},
@@ -897,12 +897,10 @@ const CHARACTER_GROUPS = song.cast[0][0] === 'anaru'
   ? [{sheet:'aiura', title:'あいうら · 奏香・彩生・歩子', src:'assets/ref/aiura-group.png', colors:['#7fbfba','#ffe3b2'], count:3, solo:true}]
   : song.cast[0][0] === 'growup'
   ? [{sheet:'growup', title:'ひまわりサーカス · 十人', src:'assets/ref/growup/group.png', colors:['#e8a72f','#ffd968'], count:10, solo:true}]
-  : ['mil','riot','seika','mumu','nube','kami','trillion','liar','hotel'].includes(song.cast[0][0])
+  : ['hatsuboshi','mil','riot','seika','mumu','nube','kami','trillion','liar','hotel'].includes(song.cast[0][0])
   ? splitLineup()
   : ['major','since','ace','unmei','gnosina','gnosina1','gnosinaBeyond','shiunji','lemon','turkey','kirare','ortensia','lights','tenro','isesuma','puraore','kaidan','bit','pencils','taso','konin'].includes(song.cast[0][0])
   ? [{sheet:song.cast[0][0], title:song.series, src:ART.src, colors:[T.accent,T.cool], count:MEMBERS.length, indices:MEMBERS.map(m=>m.idx), solo:true, lineup:true}]
-  : song.cast[0][0] === 'hatsuboshi'
-  ? [{sheet:'hatsuboshi',title:song.kicker,src:ART.src,colors:[T.accent,T.cool],count:MEMBERS.length,solo:true}]
   : song.cast[0][0] === 'vending'
   // 15 位角色分三組輪替，保留全身與原圖比例。
   ? [[2,1,0,3,6],[7,4,5,8,9],[13,10,11,12,14]].map(indices=>({
@@ -1196,7 +1194,7 @@ function buildShots(){
         o.rotationOffset=k*2;
         o.pair = [k*2 % MEMBERS.length, (k*2+1) % MEMBERS.length];
       }
-      if(type === 'windows'){ o.rotationOffset=k*3; o.members=Array.from({length:3},(_,i)=>(k*3+i)%MEMBERS.length); o.layout = k % 2; }
+      if(type === 'windows'){ o.rotationOffset=k*3; o.members=Array.from({length:Math.min(3,MEMBERS.length)},(_,i)=>(k*3+i)%MEMBERS.length); o.layout = k % 2; }
       add(type, s, e, o);
     }
     if(next && next.start - c.end > 1 && c.end < outroStart){
@@ -1430,22 +1428,19 @@ function danceState(i, t, o = {}){
   // 前奏、間奏等安靜段落音量很低，這裡設下限，動作才不會縮到幾乎不動
   const b = beatPos(t), en = Math.max(energy(t), .62)*(o.e ?? 1);
   const move = (Math.floor(b/8) + (o.alt ? i % 2 : 0)) % 4;
-  const p = b - (move === 2 ? i*.25 : 0), fr = frac(p);
+  const p = b - i*(move === 2 ? .25 : .075), fr = frac(p);
   let wave, hop;
   if(move === 0){ wave = Math.sin(Math.PI*p); hop = Math.abs(Math.sin(Math.PI*p))*14; }
   else if(move === 1){ wave = Math.sin(Math.PI*p/2); hop = Math.abs(Math.sin(Math.PI*p))*8; }
   else if(move === 2){ wave = 1.15*Math.sin(Math.PI*p); hop = Math.abs(Math.sin(Math.PI*p))*24; }
   else { wave = (Math.floor(p) % 2 ? 1 : -1)*(.55 + .45*Math.cos(Math.PI*fr)); hop = Math.pow(1 - fr, 2)*18; }
-  return {wave, energy: en, hop: hop*en, squash: Math.max(0, 1 - fr*6)*.035*en, tilt: .05*Math.sin(Math.PI*p/2), mouth: o.mouth || 0, lead: !!o.lead};
+  return {wave, energy: en, hop: hop*en, squash: Math.max(0, 1 - fr*6)*.035*en, tilt: .075*Math.sin(Math.PI*p/2), mouth: o.mouth || 0, lead: !!o.lead};
 }
 // 去背角色的舞動：手臂／腿／身體分層的傀儡動畫（見 dance-rig.js），加上跳躍、壓縮與傾斜
 function drawDancer(i, x, y, h, st){
   const m = st.actor || MEMBERS[i]; if(!m?.img) return;
   const img = m.img, iw = img.width, ih = img.height, w = iw*h/ih;
-  if(m.meta?.still){
-    if(h>0) g.drawImage(img,x-w/2,y-h,w,h);
-    return;
-  }
+  if(m.meta?.intact) x += (st.wave || 0)*h*.018;
   const hop = st.hop*h/420;
   g.save();
   g.fillStyle = 'rgba(0,0,0,.28)'; g.beginPath(); g.ellipse(x, y, w*.32*(1 - Math.min(.35, hop/h*3)), h*.02, 0, 0, Math.PI*2); g.fill();
@@ -1876,8 +1871,10 @@ function shotWindows(t, sh, u){
     for(let k = 0; k < 4; k++){ const a0 = (k + 1)*Math.PI/2; g.quadraticCurveTo(0, 0, Math.sin(a0)*r, -Math.cos(a0)*r); }
     g.fill(); g.restore();
   }
-  WIN_LAYOUTS[sh.layout].forEach(([cx, cy, w, h, rot], i) => {
-    const m = members[i % members.length], mem = MEMBERS[m], ap = easeBack((t - sh.start - i*.12)/.45);
+  const windows = members.length === 1 ? [[960,420,660,600,.01]]
+    : members.length === 2 ? [[630,430,590,600,-.012],[1290,430,590,600,.012]] : WIN_LAYOUTS[sh.layout];
+  windows.forEach(([cx, cy, w, h, rot], i) => {
+    const m = members[i], mem = MEMBERS[m], ap = easeBack((t - sh.start - i*.12)/.45);
     if(ap <= 0) return;
     g.save(); g.translate(cx, cy + Math.sin(t*1.4 + i*2)*8); g.rotate(rot); g.scale(ap, ap);
     const x = -w/2, y = -h/2, bar = 54;
@@ -1946,6 +1943,12 @@ function duetWing(i,count){
   if(count===6) return [.07,.20,.32,.68,.80,.93][i];
   return i<left ? .36*(i+.5)/left : .64+.36*(i-left+.5)/(count-left);
 }
+// 主唱保留在前排。大型陣容每八拍輪換，無尾數不足時的重複站位。
+function supportingAt(t, limit){
+  if(SUPPORTING.length <= limit) return SUPPORTING.slice();
+  const start = Math.floor(Math.max(0,beatPos(t))/8)*limit;
+  return Array.from({length:limit},(_,i)=>SUPPORTING[(start+i)%SUPPORTING.length]);
+}
 function stageCam(variant, u){
   // 特寫若放到 1.5 倍，手會衝出左右、腳會掉出畫面。縮到人還站得進去的範圍，靠近的感覺靠把人排大。
   if(variant === 'close' || variant === 'close2') return {fx: variant === 'close2' ? 780 : 960, fy: 620, z: lerp(1.12, 1.22, u)};
@@ -1966,19 +1969,18 @@ function shotStage(t, sh, u){
   const sx = 410, sy = 60, sw = 1100, shh = 540;
   g.save(); g.shadowColor = T.accent2; g.shadowBlur = 40; roundRect(sx - 14, sy - 14, sw + 28, shh + 28, 16); g.fillStyle = '#0a0a16'; g.fill(); g.restore();
   g.save(); g.beginPath(); g.rect(sx, sy, sw, shh); g.clip();
-  // 螢幕裡放實際在跳舞的成員（輪替四位），但整排收在舞台眾人的頭以上。
-  // 同一個人若以半透明、差不多的大小疊在自己身後，手臂和頭會變成第二層殘影。
+  // LED 只顯示音樂頻譜，每位角色只在台上出現一次。
   const sg = g.createLinearGradient(0, sy, 0, sy + shh);
   sg.addColorStop(0, `rgba(${SCREEN[0]},.96)`); sg.addColorStop(1, `rgba(${SCREEN[1]},.96)`);
   g.fillStyle = sg; g.fillRect(sx, sy, sw, shh);
-  const nMem = MEMBERS.length, nShow = Math.min(4, nMem), base = (Math.floor(t/5)*nShow) % nMem;
-  // 特寫的縮放會把這排裁到只剩腳，那些腳掛在畫面上方又會像殘影，所以特寫不畫。
-  // 每一格都要比一個人的全身寬，手和鞋才不會被螢幕邊切掉；人收在螢幕上半，舞台上的頭才擋得到。
-  if(!close) for(let i = 0; i < nShow; i++){
-    const m = (base + i) % nMem;
-    const slot = {l: sx + sw*i/nShow + 12, t: sy + 46, r: sx + sw*(i + 1)/nShow - 12, b: sy + shh*.60};
-    const fit = fitDancer(MEMBERS[m].img, slot);
-    drawDancer(m, fit.x, fit.y, fit.h, danceState(m, t, {alt: true, e: .72}));
+  if(!close){
+    g.fillStyle = T.cool;
+    g.globalAlpha = .24;
+    for(let i=0;i<55;i++){
+      const h = 6 + 88*sample(A.mid,t-i*.018)*(.4+.6*hash(i));
+      g.fillRect(sx+i*20+4,sy+146-h/2,12,h);
+    }
+    g.globalAlpha = 1;
   }
   g.fillStyle = `rgba(${SCREEN[2]},.28)`; g.fillRect(sx, sy, sw, shh);      // 螢幕色調
   g.fillStyle = 'rgba(0,0,0,.2)';                                      // 掃描線
@@ -2026,51 +2028,19 @@ function shotStage(t, sh, u){
   }
   // 舞者：依卡司人數排成後排／中排／前排，中央是主唱。
   // nx、ny 是安全框裡的位置（ny 是把抬手和鞋底的餘裕算進去之後的腳底），nh 是希望的身高占比。
-  const O = OTHERS, duo = CENTERS.length===2, soloLucky = song.cast[0][0]==='lucky' && !duo;
-  // 雙主唱居中。兩側人數超過三位時，依實際人數分配站位。
-  const spots = duo
-    ? [...SUPPORTING.map((m,i)=>({nx:duetWing(i,SUPPORTING.length),ny:.72,nh:SUPPORTING.length>6?.30:.40,m})),
-       {nx:.42,ny:1,nh:.56,m:CENTERS[0]},{nx:.58,ny:1,nh:.56,m:CENTERS[1]}]
-    : soloLucky
-    ? [...O.slice(0,4).map((m,i)=>({nx:[.14,.38,.62,.86][i],ny:.64,nh:.34,m})),
-       ...O.slice(4).map((m,i)=>({nx:[.12,.29,.80][i],ny:.92,nh:.43,m})),{nx:.50,ny:1,nh:.64,m:LEAD}]
-    : O.length > 11
-    ? [...O.slice(0,6).map((m,i)=>({nx:(i+.5)/6,ny:.42,nh:.28,m})),
-       ...O.slice(6,12).map((m,i)=>({nx:(i+.5)/6,ny:.71,nh:.30,m})),
-       ...O.slice(12).map((m,i)=>({nx:[.12,.32,.68,.88][i],ny:1,nh:.34,m})),{nx:.5,ny:1,nh:.37,m:LEAD}]
-    : O.length >= 11
-    ? [...O.slice(0, 6).map((m, i) => ({nx:(i+.5)/6, ny:.60, nh:.28, m})),
-       ...O.slice(6, 11).map((m, i) => ({nx:(i+.5)/5, ny:.78, nh:.31, m})), {nx:.50, ny:1, nh:.50, m:LEAD}]
-    // 十一人（真夜中ハートチューン）：後六、中四都讓開正中，主唱前面才不會頂著別人的頭。
-    // 十人的配置只畫得到九位配角。
-    : O.length === 10
-    ? [...O.slice(0, 6).map((m, i) => ({nx:(i+.5)/6, ny:.58, nh:.26, m})),
-       ...O.slice(6, 10).map((m, i) => ({nx:(i+.5)/4, ny:.78, nh:.32, m})), {nx:.50, ny:1, nh:.50, m:LEAD}]
-    : O.length >= 9
-    ? [{nx:.08, ny:.65, nh:.34, m:O[0]}, {nx:.29, ny:.65, nh:.34, m:O[1]}, {nx:.50, ny:.65, nh:.34, m:O[2]}, {nx:.71, ny:.65, nh:.34, m:O[3]}, {nx:.92, ny:.65, nh:.34, m:O[4]},
-       {nx:.14, ny:.86, nh:.42, m:O[5]}, {nx:.37, ny:.86, nh:.42, m:O[6]}, {nx:.63, ny:.86, nh:.42, m:O[7]}, {nx:.86, ny:.86, nh:.42, m:O[8]}, {nx:.50, ny:1, nh:.58, m:LEAD}]
-    : O.length >= 7
-    ? [{nx:.07, ny:.74, nh:.42, m:O[0]}, {nx:.22, ny:.72, nh:.40, m:O[1]}, {nx:.50, ny:.70, nh:.40, m:O[2]}, {nx:.78, ny:.72, nh:.40, m:O[3]}, {nx:.93, ny:.74, nh:.42, m:O[4]},
-       {nx:.36, ny:.90, nh:.52, m:O[5]}, {nx:.64, ny:.90, nh:.52, m:O[6]}, {nx:.50, ny:1, nh:.64, m:LEAD}]
-    : O.length === 6
-    ? [{nx:.14, ny:.74, nh:.42, m:O[0]}, {nx:.34, ny:.72, nh:.40, m:O[1]}, {nx:.66, ny:.72, nh:.40, m:O[2]}, {nx:.86, ny:.74, nh:.42, m:O[3]},
-       {nx:.27, ny:.90, nh:.52, m:O[4]}, {nx:.73, ny:.90, nh:.52, m:O[5]}, {nx:.50, ny:1, nh:.64, m:LEAD}]
-    : O.length >= 5
-    ? [{nx:.28, ny:.74, nh:.46, m:O[0]}, {nx:.50, ny:.70, nh:.44, m:O[1]}, {nx:.72, ny:.74, nh:.46, m:O[2]},
-       {nx:.15, ny:.90, nh:.54, m:O[3]}, {nx:.85, ny:.90, nh:.54, m:O[4]}, {nx:.50, ny:1, nh:.64, m:LEAD}]
-    // 四人卡司（FX戦士くるみちゃん）：兩位配角站前排兩側，第三位站在主唱左後方；
-    // 後排正中央會被主唱整個擋住，腳也要落在舞台後緣，不能停在 LED 螢幕上
-    : O.length === 3
-    ? [{nx:.13, ny:.88, nh:.50, m:O[0]}, {nx:.87, ny:.88, nh:.50, m:O[1]},
-       {nx:.32, ny:.78, nh:.44, m:O[2]}, {nx:.53, ny:1, nh:.66, m:LEAD}]
-    : O.length >= 3
-    ? [{nx:.28, ny:.74, nh:.46, m:O[0]}, {nx:.72, ny:.74, nh:.46, m:O[1]},
-       {nx:.13, ny:.90, nh:.54, m:O[2]}, {nx:.87, ny:.90, nh:.54, m:O[3]}, {nx:.50, ny:1, nh:.64, m:LEAD}]
-    : [{nx:.27, ny:.80, nh:.50, m:O[0]}, {nx:.73, ny:.80, nh:.50, m:O[1]},
-       {nx:.50, ny:1, nh:.70, m:LEAD}];
-  // 後排正中央會被主唱擋住。手張得很開的立繪，冒出的頭和手臂會像主唱的殘影，每個景別都不畫；
-  // 較窄的立繪只在特寫拿掉，廣角仍留著當後排。
-  const centerBack = duo || soloLucky ? -1 : O.length === 6 ? -1 : O.length >= 9 ? -1 : O.length >= 7 ? 2 : O.length >= 5 ? 1 : -1;  const intro = sh.variant === 'intro' ? clamp((t - .5)/1.5) : 1;
+  const duo = CENTERS.length > 1;
+  const side = supportingAt(t,10);
+  const rear = side.length > 6 ? Math.ceil(side.length/2) : side.length;
+  const spots = side.map((m,i)=>{
+    const back = i < rear, count = back ? rear : side.length-rear, col = back ? i : i-rear;
+    const nx = count===1 ? .22 : duetWing(col,count);
+    if(side.length<=6) return {m,nx,ny: .80,nh: count>4 ? .40 : .48};
+    return {m,nx,ny:back ? .52 : .93,nh:back ? .31 : .35};
+  });
+  CENTERS.forEach((m,i)=>spots.push({
+    m,nx:.5+(i-(CENTERS.length-1)/2)*.17,ny:1,nh:duo ? .55 : side.length ? .63 : .78
+  }));
+  const intro = sh.variant === 'intro' ? clamp((t - .5)/1.5) : 1;
   const inv = (cam2, x, y) => [cam2.fx + (x - cam2.fx)/cam2.z, cam2.fy + (y - cam2.fy)/cam2.z];
   const corners = [[STAGE_SAFE.l, STAGE_SAFE.t], [STAGE_SAFE.r, STAGE_SAFE.t], [STAGE_SAFE.l, STAGE_SAFE.b], [STAGE_SAFE.r, STAGE_SAFE.b]].map(([x, y]) => inv(camFit, x, y));
   const box = {
@@ -2078,15 +2048,7 @@ function shotStage(t, sh, u){
     r: Math.max(...corners.map(p => p[0])), b: Math.max(...corners.map(p => p[1]))
   };
   const bw = box.r - box.l, bh = box.b - box.t;
-  const cast = [];
-  // 人數少於配置假設時（例如四人卡司），沒有對應成員的位置直接跳過，不要讓 undefined 進到畫布
-  spots.filter(s => s && MEMBERS[s.m]).forEach((s, k) => {
-    if(k === centerBack){
-      const img = MEMBERS[s.m]?.img, wide = img && img.width/img.height > .6;
-      if(wide || close) return;
-    }
-    cast.push(s);
-  });
+  const cast = spots;
   // 先照希望的身高排，有人的頭會超出安全框就全體縮小。左右超出的人往內拉，不把主唱一起縮小。
   let fitK = 1;
   for(const s of cast){
@@ -2378,9 +2340,8 @@ function shotBike(t, sh, u){
 // 拍立得裡的合照：全員用 SpriteRig 現場跳舞，而不是貼上靜態立繪的 T-pose。
 // 依人數排成一～三排、主唱放前排正中央；舞姿手腳都在動（手臂大擺、雙腿開合踏步）。
 function groupPhoto(t, lt, cw, ch){
-  const N = MEMBERS.length, rows = N <= 4 ? 1 : N > 12 ? 3 : 2, cols = Math.ceil(N/rows);
-  // 主唱在最前排，合唱時讓兩人相鄰。
-  const order = SUPPORTING.slice();
+  const order = supportingAt(t,12-CENTERS.length);
+  const N = order.length+CENTERS.length, rows = N <= 4 ? 1 : 2, cols = Math.ceil(N/rows);
   const front = (rows-1)*cols, count = N-front;
   const center = front + Math.floor((count-CENTERS.length+1)/2);
   order.splice(Math.min(center,order.length),0,...CENTERS);
@@ -2675,106 +2636,10 @@ function hud(t, sh){
   g.restore();
 }
 
-// 初星學園官網提供半身圖。用靜態唱片封套展示原構圖，歌曲進度與字幕另繪。
-function hatsuboshiSleeve(){
-  const canvas = mk(W,H), ctx = canvas.getContext('2d');
-  const [paper,ink,accent,light] = {
-    meta:   ['#faf3e6','#153e42','#287879','#b9e5d9'],
-    shuki:  ['#fff5eb','#50224c','#cf2867','#ffb6cf'],
-    agitato:['#f4f1ff','#231e49','#5045af','#b4abfe'],
-    kawaii: ['#fff6ed','#501734','#d63044','#ffcb81'],
-    love:   ['#e9fff2','#152b45','#136753','#77e9c5']
-  }[song.art];
-  const box=(color,x,y,w,h)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h);};
-  const type=(text,x,y,font,color,maxW)=>{
-    ctx.font=font;ctx.fillStyle=color;ctx.fillText(text,x,y,maxW);
-  };
-  const star=(x,y,r,color)=>{
-    ctx.save();ctx.translate(x,y);ctx.beginPath();ctx.moveTo(0,-r);
-    for(let i=0;i<4;i++){
-      ctx.quadraticCurveTo(r*.08,-r*.08,r,0);ctx.rotate(Math.PI/2);
-    }
-    ctx.fillStyle=color;ctx.fill();ctx.restore();
-  };
-  box(paper,0,0,W,H);
-  const edge=CHARACTER_PV?1030:940;
-  ctx.save();ctx.beginPath();ctx.rect(edge,0,W-edge,730);ctx.clip();
-  box(light,edge,0,W-edge,730);
-  const center=(W+edge)/2;
-  // 唱片溝紋
-  for(let i=0;i<33;i++){
-    ctx.beginPath();ctx.arc(center,413,135+14*i,0,Math.PI*2);
-    ctx.strokeStyle=i%6===0?paper:accent+'50';ctx.lineWidth=i%6===0?5:1.5;ctx.stroke();
-  }
-  if(CHARACTER_PV){
-    ctx.textAlign="center";
-    MEMBERS.forEach(({img,meta,name},i)=>{
-      if(!img) return;
-      const x=edge+30+(i%5)*168,y=28+Math.floor(i/5)*231;
-      const selected=CENTERS.includes(i),size=Math.min(meta.w,meta.h*.51);
-      box(selected?ink:paper,x,y,158,214);
-      ctx.drawImage(img,clamp(meta.headX-size/2,0,meta.w-size),0,size,size, x,y+5,158,158);
-      type(name,x+79,y+196,jpFont(22),selected?paper:ink,148);
-    });
-  }else{
-    const trio=CENTERS.length===3;
-    // 三人曲的主唱居中，兩側保留各自的原始比例。
-    const slots=trio?[[1,-293,565],[2,283,568],[0,0,688]]:[[0,0,707]];
-    for(const [j,dx,h] of slots){
-      const {img}=MEMBERS[CENTERS[j]];
-      if(img){
-        const w=img.width*h/img.height;
-        ctx.drawImage(img,center+dx-w/2,737-h,w,h);
-      }
-    }
-    star(edge+93,154,63,paper);star(W-100,550,49,paper);star(W-143,97,30,ink);
-  }
-  ctx.restore();
-  star(106,96,45,accent);star(145,57,13,ink);
-  type('初星学園',178,110,jpFont(44),ink,205);
-  type('H A T S U B O S H I   /   G A K U E N',410,105,'700 23px '+FONT.cond,accent,412);
-  box(ink,80,160,edge-160,3);
-  const title=song.art==='shuki'?['自己肯定感爆上げ↑↑','しゅきしゅきソング']:[song.title];
-  const latin=/^[A-Za-z]/.test(song.title);
-  const font=latin?'italic 800 163px '+FONT.logo:'800 '+(title.length>1?82:110)+'px '+FONT.jp;
-  title.forEach((line,i)=>type(line,75,title.length>1?310+i*106:374,font,ink,edge-150));
-  box(accent,80,487,54,8);
-  type(song.ver,161,511,jpFont(47),accent,edge-230);
-  box(ink,80,603,edge-160,2);
-  type('TRACK   '+(position+1),80,670,'bold 29px '+FONT.mono,ink,270);
-  type(song.series,edge-350,668,jpFont(24),ink,290);
-  box('#131627',0,730,W,H-730);
-  return canvas;
-}
-function renderHatsuboshi(t){
-  C.sleeve ??= hatsuboshiSleeve();
-  g.drawImage(C.sleeve,0,0);
-  const cue=activeCue(t),progress=clamp(t/A.dur);
-  for(let i=0;i<160;i++){
-    const v=sample(A.rms,t+(i-80)*.016),h=4+24*v;
-    g.fillStyle=i/160<=progress?T.accent:'#7981a3';
-    g.fillRect(80+i*11,753-h/2,7,h);
-  }
-  if(cue) karaoke(t,{cx:960,y:934,size:66,maxW:1740,zhSize:44});
-  else{
-    g.save();g.textAlign='center';
-    g.fillStyle=T.accent;
-    const label=t<cues[0].start?'INTRO':t>cues[cues.length-1].end?'OUTRO':'INTERLUDE';
-    g.font='700 30px '+FONT.mono;g.fillText(label,960,872);
-    for(let i=-22;i<=22;i++){
-      const h=6+116*sample(A.mid,t+i*.038)*(1-Math.abs(i)/28);
-      g.fillStyle=i%4===0?T.accent:T.cool;
-      g.fillRect(954+i*24,960-h/2,12,h);
-    }
-    g.restore();
-  }
-}
-
 function render(t){
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
   g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.letterSpacing = '0px'; g.shadowBlur = 0;
   T0 = t;
-  if(MEMBERS[0].sheet==='hatsuboshi') return renderHatsuboshi(t);
   const sh = shotAt(t), u = clamp((t - sh.start)/(sh.end - sh.start));
   const z = 1 + (sh.type === 'stage' ? .016 : .006)*pulse(t)*energy(t);
   g.save(); g.translate(W/2, H/2); g.scale(z, z); g.translate(-W/2, -H/2);

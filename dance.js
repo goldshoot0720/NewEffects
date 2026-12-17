@@ -277,16 +277,12 @@ function frame(dt, playing){
   const selected=prefs.danceLead==='auto' ? (song.centers || (set==='lucky' ? [2,3] : [lead])) : [lead];
   // 素材尚未載入時只有六位預設舞者，避免用完整卡司的編號取值。
   const centers=selected.every(i=>i<cnt) ? selected : [lead];
-  if(set==='hatsuboshi' && prefs.danceStyle==='anime' && window.SpriteDancers?.ready){
-    const h=Math.min(CH*.7,CW*.96/centers.length);
-    centers.forEach((index,i)=>SpriteDancers.draw(g,index,CW/2+(i-(centers.length-1)/2)*h*.84,CH*.76,h,{}));
-    const label=centers.length+' 位人物 · 初星學園';
-    if(label!==lastStatus){lastStatus=label;const el=document.getElementById('danceStatus');if(el)el.textContent=label;}
-    info={style:'anime',count:cnt,lead,centers,playing,singing,mouth:0,phase:0,mode:label};
-    return;
-  }
-  const order = Array.from({length: cnt - 1}, (_, k) => (lead + k + 1) % cnt).filter(i=>!centers.includes(i));
+  let order = Array.from({length: cnt - 1}, (_, k) => (lead + k + 1) % cnt).filter(i=>!centers.includes(i));
   const p = phase(), moveFn = MOVES[Math.floor(p/8) % MOVES.length];
+  if(order.length>10){
+    const start=Math.floor(Math.max(0,p)/8)*10 % order.length;
+    order=order.concat(order).slice(start,start+10);
+  }
   const strength=+prefs.danceEnergy || 1;
   const amp = playing ? (1.6 + 2.6*clamp(level, 0, 1))*strength : 0;
   const breath = Math.sin(performance.now()/600)*.3;
@@ -299,7 +295,7 @@ function frame(dt, playing){
     m.blinkT = Math.max(0, m.blinkT - dt);
   }
 
-  const wings = prefs.danceStyle==='anime' && cnt>=10 && ['mil','riot','seika','mumu','nube','kami','trillion','liar','hotel'].includes(set);
+  const wings = prefs.danceStyle==='anime' && cnt>=10;
   const slots = wings ? wingSlots(order.length,centers.length===2)
     : centers.length===2 && order.length<=6 ? [[.07,.60],[.20,.60],[.32,.60],[.68,.60],[.80,.60],[.93,.60]] : backSlots(order.length);
   order.forEach((mi, k) => {
