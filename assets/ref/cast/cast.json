@@ -2907,5 +2907,405 @@
    ],
    "portrait": 178
   }
+ ],
+ "shiunji": [
+  {
+   "file": "shiunji-0.png",
+   "sheet": "live/shiunji-0.png",
+   "name": "紫雲寺清葉",
+   "intact": true,
+   "w": 402,
+   "h": 1026,
+   "headX": 208,
+   "headY": 116,
+   "source": [
+    71,
+    -2
+   ],
+   "portrait": 179
+  },
+  {
+   "file": "shiunji-1.png",
+   "sheet": "live/shiunji-0.png",
+   "name": "紫雲寺ことの",
+   "intact": true,
+   "w": 262,
+   "h": 996,
+   "headX": 116,
+   "headY": 112,
+   "source": [
+    643,
+    27
+   ],
+   "portrait": 180
+  },
+  {
+   "file": "shiunji-2.png",
+   "sheet": "live/shiunji-0.png",
+   "name": "紫雲寺南",
+   "intact": true,
+   "w": 395,
+   "h": 1014,
+   "headX": 209,
+   "headY": 114,
+   "source": [
+    1031,
+    9
+   ],
+   "portrait": 181
+  },
+  {
+   "file": "shiunji-3.png",
+   "sheet": "live/shiunji-3.png",
+   "name": "紫雲寺謳華",
+   "intact": true,
+   "w": 590,
+   "h": 1243,
+   "headX": 305,
+   "headY": 139,
+   "source": [
+    47,
+    11
+   ],
+   "portrait": 182
+  },
+  {
+   "file": "shiunji-4.png",
+   "sheet": "live/shiunji-3.png",
+   "name": "紫雲寺万里",
+   "intact": true,
+   "w": 488,
+   "h": 1255,
+   "headX": 224,
+   "headY": 141,
+   "source": [
+    671,
+    -1
+   ],
+   "portrait": 183
+  }
+ ],
+ "lemon": [
+  {
+   "file": "lemon-0.png",
+   "sheet": "live/lemon-0.png",
+   "name": "紫雲寺清葉",
+   "intact": true,
+   "w": 421,
+   "h": 1030,
+   "headX": 221,
+   "headY": 116,
+   "source": [
+    90,
+    -4
+   ],
+   "portrait": 184
+  },
+  {
+   "file": "lemon-1.png",
+   "sheet": "live/lemon-0.png",
+   "name": "紫雲寺ことの",
+   "intact": true,
+   "w": 248,
+   "h": 1011,
+   "headX": 104,
+   "headY": 113,
+   "source": [
+    645,
+    13
+   ],
+   "portrait": 185
+  },
+  {
+   "file": "lemon-2.png",
+   "sheet": "live/lemon-0.png",
+   "name": "紫雲寺南",
+   "intact": true,
+   "w": 415,
+   "h": 989,
+   "headX": 133,
+   "headY": 111,
+   "source": [
+    1039,
+    25
+   ],
+   "portrait": 186
+  },
+  {
+   "file": "lemon-3.png",
+   "sheet": "live/lemon-3.png",
+   "name": "紫雲寺謳華",
+   "intact": true,
+   "w": 546,
+   "h": 1213,
+   "headX": 208,
+   "headY": 136,
+   "source": [
+    114,
+    32
+   ],
+   "portrait": 187
+  },
+  {
+   "file": "lemon-4.png",
+   "sheet": "live/lemon-3.png",
+   "name": "紫雲寺万里",
+   "intact": true,
+   "w": 576,
+   "h": 1247,
+   "headX": 308,
+   "headY": 140,
+   "source": [
+    614,
+    -4
+   ],
+   "portrait": 188
+  }
+ ],
+ "turkey": [
+  {
+   "file": "turkey-0.png",
+   "sheet": "live/turkey-0.png",
+   "name": "音無麻衣",
+   "intact": true,
+   "w": 465,
+   "h": 1018,
+   "headX": 181,
+   "headY": 114,
+   "source": [
+    76,
+    0
+   ],
+   "portrait": 189
+  },
+  {
+   "file": "turkey-1.png",
+   "sheet": "live/turkey-0.png",
+   "name": "五代利奈",
+   "intact": true,
+   "w": 395,
+   "h": 1007,
+   "headX": 186,
+   "headY": 113,
+   "source": [
+    561,
+    10
+   ],
+   "portrait": 190
+  },
+  {
+   "file": "turkey-2.png",
+   "sheet": "live/turkey-0.png",
+   "name": "一ノ瀬さゆり",
+   "intact": true,
+   "w": 390,
+   "h": 1000,
+   "headX": 147,
+   "headY": 112,
+   "source": [
+    1111,
+    18
+   ],
+   "portrait": 191
+  },
+  {
+   "file": "turkey-3.png",
+   "sheet": "live/turkey-3.png",
+   "name": "三鷹希",
+   "intact": true,
+   "w": 473,
+   "h": 1232,
+   "headX": 273,
+   "headY": 138,
+   "source": [
+    110,
+    7
+   ],
+   "portrait": 192
+  },
+  {
+   "file": "turkey-4.png",
+   "sheet": "live/turkey-3.png",
+   "name": "二階堂七瀬",
+   "intact": true,
+   "w": 498,
+   "h": 1233,
+   "headX": 304,
+   "headY": 138,
+   "source": [
+    639,
+    6
+   ],
+   "portrait": 193
+  }
+ ],
+ "kirare": [
+  {
+   "file": "kirare-0.png",
+   "sheet": "live/kirare-0.png",
+   "name": "式宮舞菜",
+   "intact": true,
+   "w": 357,
+   "h": 967,
+   "headX": 183,
+   "headY": 109,
+   "source": [
+    119,
+    45
+   ],
+   "portrait": 194
+  },
+  {
+   "file": "kirare-1.png",
+   "sheet": "live/kirare-0.png",
+   "name": "市杵島瑞葉",
+   "intact": true,
+   "w": 414,
+   "h": 940,
+   "headX": 209,
+   "headY": 106,
+   "source": [
+    552,
+    67
+   ],
+   "portrait": 195
+  },
+  {
+   "file": "kirare-2.png",
+   "sheet": "live/kirare-0.png",
+   "name": "長谷川みい",
+   "intact": true,
+   "w": 504,
+   "h": 1008,
+   "headX": 255,
+   "headY": 113,
+   "source": [
+    1023,
+    2
+   ],
+   "portrait": 196
+  },
+  {
+   "file": "kirare-3.png",
+   "sheet": "live/kirare-3.png",
+   "name": "柊かえ",
+   "intact": true,
+   "w": 267,
+   "h": 989,
+   "headX": 134,
+   "headY": 111,
+   "source": [
+    108,
+    24
+   ],
+   "portrait": 197
+  },
+  {
+   "file": "kirare-4.png",
+   "sheet": "live/kirare-3.png",
+   "name": "月坂紗由",
+   "intact": true,
+   "w": 506,
+   "h": 999,
+   "headX": 227,
+   "headY": 112,
+   "source": [
+    509,
+    14
+   ],
+   "portrait": 198
+  },
+  {
+   "file": "kirare-5.png",
+   "sheet": "live/kirare-3.png",
+   "name": "本城香澄",
+   "intact": true,
+   "w": 415,
+   "h": 1001,
+   "headX": 199,
+   "headY": 112,
+   "source": [
+    1069,
+    16
+   ],
+   "portrait": 199
+  }
+ ],
+ "ortensia": [
+  {
+   "file": "ortensia-0.png",
+   "sheet": "live/ortensia-0.png",
+   "name": "伊津村陽花",
+   "intact": true,
+   "w": 629,
+   "h": 1186,
+   "headX": 341,
+   "headY": 133,
+   "source": [
+    22,
+    3
+   ],
+   "portrait": 200
+  },
+  {
+   "file": "ortensia-1.png",
+   "sheet": "live/ortensia-0.png",
+   "name": "伊津村紫",
+   "intact": true,
+   "w": 590,
+   "h": 1186,
+   "headX": 286,
+   "headY": 133,
+   "source": [
+    656,
+    5
+   ],
+   "portrait": 201
+  },
+  {
+   "file": "ortensia-2.png",
+   "sheet": "live/ortensia-2.png",
+   "name": "一条瑠夏",
+   "intact": true,
+   "w": 468,
+   "h": 1029,
+   "headX": 213,
+   "headY": 116,
+   "source": [
+    43,
+    -4
+   ],
+   "portrait": 202
+  },
+  {
+   "file": "ortensia-3.png",
+   "sheet": "live/ortensia-2.png",
+   "name": "式宮碧音",
+   "intact": true,
+   "w": 479,
+   "h": 1026,
+   "headX": 241,
+   "headY": 116,
+   "source": [
+    511,
+    -1
+   ],
+   "portrait": 203
+  },
+  {
+   "file": "ortensia-4.png",
+   "sheet": "live/ortensia-2.png",
+   "name": "岬珊瑚",
+   "intact": true,
+   "w": 492,
+   "h": 993,
+   "headX": 247,
+   "headY": 111,
+   "source": [
+    1028,
+    34
+   ],
+   "portrait": 204
+  }
  ]
 }

@@ -3,7 +3,11 @@
   const rubyPattern=/([一-鿿々〆ヶ]+|[A-Za-z]+(?: +[A-Za-z]+)*)[(（]([ぁ-ゟ゠-ヿ]+)[)）]/gu;
   function clean(value){
     const ruby=[];
-    let text=String(value??'').replace(rubyPattern,(_,base,reading)=>{
+    // 百分比與顏文字中的符號有語意，與注音一起保留到清理完成。
+    let text=String(value??'').replace(/\d+(?:\.\d+)?[%％]|o\(＞＜ = ＞＜\)o|DRe:am START⇒/gu,match=>{
+      ruby.push(match);
+      return '\uE000'+(ruby.length-1)+'\uE001';
+    }).replace(rubyPattern,(_,base,reading)=>{
       ruby.push(`${base}(${reading})`);
       return `\uE000${ruby.length-1}\uE001`;
     });

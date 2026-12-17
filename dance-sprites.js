@@ -7,6 +7,11 @@
   const SETS = {
     gnosina1: {sheet:'gnosina1', idx:[0,1,2,3,4,5,6]},
     gnosinaBeyond: {sheet:'gnosinaBeyond', idx:[0,1,2,3,4,5]},
+    shiunji: {sheet:'shiunji', idx:[0,1,2,3,4]},
+    lemon: {sheet:'lemon', idx:[0,1,2,3,4]},
+    turkey: {sheet:'turkey', idx:[0,1,2,3,4]},
+    kirare: {sheet:'kirare', idx:[0,1,2,3,4,5]},
+    ortensia: {sheet:'ortensia', idx:[0,1,2,3,4]},
     gnosina: {sheet:'gnosina', idx:[0,1,2,3,4,5]},
     unmei: {sheet:'unmei', idx:[0,1,2]},
     ace: {sheet:'ace', idx:[0,1,2,3,4]},

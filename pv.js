@@ -17,6 +17,15 @@ const ARTS = {
   gnosina: {src:'assets/ref/gnosina/cover.webp', crop:[0,0,720,720], faces:[[159,230],[374,197],[567,222],[169,405],[365,427],[547,397]]},
   gnosina1: {src:'assets/ref/gnosina1/cover.webp', crop:[0,0,720,720], faces:[[108,135],[258,113],[369,103],[502,122],[642,182],[284,369],[482,407]]},
   gnosinaBeyond: {src:'assets/ref/gnosinaBeyond/cover.webp', crop:[0,0,720,720], faces:[[206,67],[340,98],[464,152],[157,209],[343,225],[467,281]]},
+  shiunji: {src:'assets/ref/shiunji/cover.webp', crop:[0,0,720,720], faces:[[382,125],[151,497],[548,283],[356,412],[195,139]]},
+  lemon: {src:'assets/ref/lemon/cover.webp', crop:[0,0,720,720], faces:[[85,288],[212,310],[295,329],[477,304],[634,240]]},
+  turkey: {src:'assets/ref/turkey/cover.webp', crop:[0,0,720,720], faces:[[99,82],[88,420],[419,552],[195,495],[586,482]]},
+  moshimo: {src:'assets/ref/turkey/moshimo.webp', crop:[0,0,636,720], faces:[[99,82],[88,420],[419,552],[195,495],[586,482]]},
+  kirare: {src:'assets/ref/kirare/cover.webp', crop:[0,0,730,720], faces:[[476,296],[351,384],[98,327],[412,306],[258,301],[550,277]]},
+  future: {src:'assets/ref/kirare/future.webp', crop:[0,0,710,418], faces:[[476,103],[351,191],[98,134],[412,113],[258,108],[550,84]]},
+  cry: {src:'assets/ref/kirare/cry.webp', crop:[0,0,727,720], faces:[[334,482],[567,224],[485,83],[159,386],[507,411],[90,204]]},
+  kira: {src:'assets/ref/kirare/kira.webp', crop:[0,0,727,720], faces:[[373,522],[595,491],[149,214],[170,470],[379,192],[576,259]]},
+  ortensia: {src:'assets/ref/ortensia/cover.webp', crop:[0,0,727,720], faces:[[289,186],[416,177]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -408,7 +417,34 @@ const SONGS = [
    cast:[['gnosinaBeyond',0,'久遠たま','#8557b9'],['gnosinaBeyond',1,'詩趣ミンゴス','#5769b2'],['gnosinaBeyond',2,'松永依織','#597446'],['gnosinaBeyond',3,'千代浦蝶美','#b06542'],['gnosinaBeyond',4,'よしか⁂','#bc457e'],['gnosinaBeyond',5,'天羽しろっぷ','#2a79a1']]},
   {title:'フィクション', ver:'天羽しろっぷ＆よしか⁂', file:'フィクション', subs:'フィクション.srt', fill:'assets/ref/gnosinaBeyond/fiction.json',
    theme:'wind', art:'gnosinaBeyond', photoAspect:1.36, featureVocals:true, outroMontage:true, lead:5, centers:[5,4], series:'gnosinA -Beyond-', tv:'ヲタクに恋は難しい', kicker:'OP カバー',
-   cast:[['gnosinaBeyond',0,'久遠たま','#8557b9'],['gnosinaBeyond',1,'詩趣ミンゴス','#5769b2'],['gnosinaBeyond',2,'松永依織','#597446'],['gnosinaBeyond',3,'千代浦蝶美','#b06542'],['gnosinaBeyond',4,'よしか⁂','#bc457e'],['gnosinaBeyond',5,'天羽しろっぷ','#2a79a1']]}
+   cast:[['gnosinaBeyond',0,'久遠たま','#8557b9'],['gnosinaBeyond',1,'詩趣ミンゴス','#5769b2'],['gnosinaBeyond',2,'松永依織','#597446'],['gnosinaBeyond',3,'千代浦蝶美','#b06542'],['gnosinaBeyond',4,'よしか⁂','#bc457e'],['gnosinaBeyond',5,'天羽しろっぷ','#2a79a1']]},
+  {title:'LIKE YOU o (ᐳᐸ = ᐳᐸ) o LOVE YOU?', ver:'紫雲寺家の子供たち', file:'like-you-love-you', subs:'like-you-love-you.srt', fill:'assets/ref/shiunji/like.json',
+   theme:'summer', art:'shiunji', photoAspect:1.36, featureVocals:true, outroMontage:true, lead:3, series:'紫雲寺家の子供たち', tv:'紫雲寺家の子供たち', kicker:'ED',
+   cast:[['shiunji',0,'紫雲寺清葉','#397daa'],['shiunji',1,'紫雲寺ことの','#9b7826'],['shiunji',2,'紫雲寺南','#19786c'],['shiunji',3,'紫雲寺謳華','#c34a77'],['shiunji',4,'紫雲寺万里','#bf6b3c']]},
+  {title:'ハニーレモン', ver:'NACHERRY', file:'ハニーレモン', subs:'ハニーレモン.srt', fill:'assets/ref/lemon/lemon.json',
+   theme:'sunrise', art:'lemon', photoAspect:1.36, featureVocals:true, outroMontage:true, lead:2, series:'紫雲寺家の子供たち', tv:'紫雲寺家の子供たち', kicker:'OP',
+   cast:[['lemon',0,'紫雲寺清葉','#397daa'],['lemon',1,'紫雲寺ことの','#9b7826'],['lemon',2,'紫雲寺南','#19786c'],['lemon',3,'紫雲寺謳華','#c34a77'],['lemon',4,'紫雲寺万里','#bf6b3c']]},
+  {title:'ヒャクニチソウ', ver:'長野県一刻館高校ボウリング部', file:'ヒャクニチソウ', subs:'ヒャクニチソウ.srt', fill:'assets/ref/turkey/hyaku.json',
+   theme:'wind', art:'turkey', photoAspect:1.36, featureVocals:true, outroMontage:true, lead:0, series:'Turkey!', tv:'Turkey!', kicker:'OP',
+   cast:[['turkey',0,'音無麻衣','#bc4976'],['turkey',1,'五代利奈','#2e6990'],['turkey',2,'一ノ瀬さゆり','#59704d'],['turkey',3,'三鷹希','#a96b1c'],['turkey',4,'二階堂七瀬','#725287']]},
+  {title:'もしも', ver:'太陽と踊れ月夜に唄え', file:'もしも', subs:'もしも.srt', fill:'assets/ref/turkey/moshi.json',
+   theme:'twilight', art:'moshimo', photoAspect:1.36, featureVocals:true, outroMontage:true, lead:1, series:'Turkey!', tv:'Turkey!', kicker:'ED',
+   cast:[['turkey',0,'音無麻衣','#bc4976'],['turkey',1,'五代利奈','#2e6990'],['turkey',2,'一ノ瀬さゆり','#59704d'],['turkey',3,'三鷹希','#a96b1c'],['turkey',4,'二階堂七瀬','#725287']]},
+  {title:'Don’t think, スマイル!!', ver:'KiRaRe', file:'dont-think-smile', subs:'dont-think-smile.srt', fill:'assets/ref/kirare/smile.json',
+   theme:'summer', art:'kirare', photoAspect:1.36, featureVocals:true, outroMontage:true, lead:0, series:'Re:ステージ! ドリームデイズ♪', tv:'Re:ステージ! ドリームデイズ♪', kicker:'OP',
+   cast:[['kirare',0,'式宮舞菜','#b75a20'],['kirare',1,'市杵島瑞葉','#784e96'],['kirare',2,'長谷川みい','#4d8b54'],['kirare',3,'柊かえ','#c95685'],['kirare',4,'月坂紗由','#ae4d95'],['kirare',5,'本城香澄','#486bb3']]},
+  {title:'憧れFuture Sign', ver:'KiRaRe', file:'憧れFuture Sign', subs:'憧れFuture Sign.srt', fill:'assets/ref/kirare/future.json',
+   theme:'wind', art:'future', photoAspect:1.36, featureVocals:true, outroMontage:true, lead:4, series:'Re:ステージ! ドリームデイズ♪', tv:'Re:ステージ! ドリームデイズ♪', kicker:'ED',
+   cast:[['kirare',0,'式宮舞菜','#b75a20'],['kirare',1,'市杵島瑞葉','#784e96'],['kirare',2,'長谷川みい','#4d8b54'],['kirare',3,'柊かえ','#c95685'],['kirare',4,'月坂紗由','#ae4d95'],['kirare',5,'本城香澄','#486bb3']]},
+  {title:'キライキライCЯY', ver:'市杵島瑞葉＆長谷川みい', file:'キライキライCЯY', subs:'キライキライCЯY.srt', fill:'assets/ref/kirare/cry.json',
+   theme:'twilight', art:'cry', photoAspect:1.36, featureVocals:true, outroMontage:true, lead:1, centers:[1,2], series:'Re:ステージ! ドリームデイズ♪', tv:'Re:ステージ! ドリームデイズ♪', kicker:'KiRaRe',
+   cast:[['kirare',0,'式宮舞菜','#b75a20'],['kirare',1,'市杵島瑞葉','#784e96'],['kirare',2,'長谷川みい','#4d8b54'],['kirare',3,'柊かえ','#c95685'],['kirare',4,'月坂紗由','#ae4d95'],['kirare',5,'本城香澄','#486bb3']]},
+  {title:'キラメキFuture', ver:'KiRaRe', file:'キラメキFuture', subs:'キラメキFuture.srt', fill:'assets/ref/kirare/kira.json',
+   theme:'sunrise', art:'kira', photoAspect:1.36, featureVocals:true, outroMontage:true, lead:0, series:'Re:ステージ! ドリームデイズ♪', tv:'Re:ステージ! ドリームデイズ♪', kicker:'KiRaRe',
+   cast:[['kirare',0,'式宮舞菜','#b75a20'],['kirare',1,'市杵島瑞葉','#784e96'],['kirare',2,'長谷川みい','#4d8b54'],['kirare',3,'柊かえ','#c95685'],['kirare',4,'月坂紗由','#ae4d95'],['kirare',5,'本城香澄','#486bb3']]},
+  {title:'Yes, We Are!!!', ver:'オルタンシア', file:'yes-we-are', subs:'yes-we-are.srt', fill:'assets/ref/ortensia/yes.json',
+   theme:'summer', art:'ortensia', photoAspect:1.36, featureVocals:true, outroMontage:true, lead:0, centers:[0,1], series:'Re:ステージ! ドリームデイズ♪', tv:'Re:ステージ! ドリームデイズ♪', kicker:'オルタンシア',
+   cast:[['ortensia',0,'伊津村陽花','#bd7432'],['ortensia',1,'伊津村紫','#7056b2'],['ortensia',2,'一条瑠夏','#2b81b2'],['ortensia',3,'式宮碧音','#b8476b'],['ortensia',4,'岬珊瑚','#4d8253']]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -586,7 +622,7 @@ const CHARACTER_GROUPS = song.cast[0][0] === 'anaru'
   ? [{sheet:'aiura', title:'あいうら · 奏香・彩生・歩子', src:'assets/ref/aiura-group.png', colors:['#7fbfba','#ffe3b2'], count:3, solo:true}]
   : song.cast[0][0] === 'growup'
   ? [{sheet:'growup', title:'ひまわりサーカス · 十人', src:'assets/ref/growup/group.png', colors:['#e8a72f','#ffd968'], count:10, solo:true}]
-  : ['major','since','ace','unmei','gnosina','gnosina1','gnosinaBeyond'].includes(song.cast[0][0])
+  : ['major','since','ace','unmei','gnosina','gnosina1','gnosinaBeyond','shiunji','lemon','turkey','kirare','ortensia'].includes(song.cast[0][0])
   ? [{sheet:song.cast[0][0], title:song.series, src:ART.src, colors:[T.accent,T.cool], count:MEMBERS.length, indices:MEMBERS.map(m=>m.idx), solo:true, lineup:true}]
   : song.cast[0][0] === 'vwest'
   ? [{sheet:'vwest',title:'V西2025 · 選手16人＋監督',src:'assets/ref/vwest/group.png',colors:['#ffcc43','#55cee4'],count:17,solo:true}]
@@ -720,6 +756,10 @@ function tokenize(text){
   for(const m of text.matchAll(re)){
     const c = m[0];
     if(m[1]){ out.push({t: m[1], ruby: m[2], bk, w: m[1].length + .3}); continue; }
+    if(c==='(' && text.startsWith('o(＞＜ = ＞＜)o',m.index-1) || c===')' && text.slice(0,m.index+2).endsWith('o(＞＜ = ＞＜)o')){
+      out.push({t:c,bk,w:.4});
+      continue;
+    }
     if('［《[(（'.includes(c)){ bk = true; continue; }
     if('］》])）'.includes(c)){ bk = false; continue; }
     if(/^\s$/u.test(c)) out.push({t: ' ', sp: true, bk, w: .5});

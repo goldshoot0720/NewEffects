@@ -22,7 +22,8 @@
     return scripts.en;
   };
   // 專輯新曲排在既有曲目後面，保留劇場與已分享的 01–77 曲號。
-  const appended=new Set(['葛飾ラプソディー','おはよう。','そばかす','ヒカリへ','青い栞','嘘の火花','平行線','君色シグナル','光るなら','七色シンフォニー','フィクション']);
+  const appended=new Set(['葛飾ラプソディー','おはよう。','そばかす','ヒカリへ','青い栞','嘘の火花','平行線','君色シグナル','光るなら','七色シンフォニー','フィクション',
+    'LIKE YOU o (ᐳᐸ = ᐳᐸ) o LOVE YOU?','ハニーレモン','ヒャクニチソウ','もしも','Don’t think, スマイル!!','憧れFuture Sign','キライキライCЯY','キラメキFuture','Yes, We Are!!!']);
   function group(items,reference=items){
     const byId=new Map(reference.filter(s=>s.id!=null).map(s=>[s.id,s]));
     const meta=new Map();   // 歌名（去掉語言標註）→ {語言, 首次出現順序}
@@ -35,7 +36,7 @@
     });
     return entries.sort((a,b)=>{
       const ma=meta.get(a.base),mb=meta.get(b.base);
-      return appended.has(a.base)-appended.has(b.base)||ma.script-mb.script||ma.first-mb.first||a.language-b.language||a.index-b.index;
+      return appended.has(a.base)-appended.has(b.base)||(!appended.has(a.base) && ma.script-mb.script)||ma.first-mb.first||a.language-b.language||a.index-b.index;
     }).map(e=>e.song);
   }
   const animeTitles={
@@ -48,6 +49,9 @@
     '冴えない彼女の育てかた':['君色シグナル'],
     '四月は君の嘘':['光るなら','七色シンフォニー'],
     'ヲタクに恋は難しい':['フィクション'],
+    '紫雲寺家の子供たち':['LIKE YOU o (ᐳᐸ = ᐳᐸ) o LOVE YOU?','ハニーレモン'],
+    'Turkey!':['ヒャクニチソウ','もしも'],
+    'Re:ステージ! ドリームデイズ♪':['Don’t think, スマイル!!','憧れFuture Sign','キライキライCЯY','キラメキFuture','Yes, We Are!!!'],
     '逆転裁判':['逆転Winner','人生は素晴らしい'],
     'Extreme Hearts':['大好きだよって叫ぶんだ','SUNRISE','HELLO HERO','明日へのBreakShoot'],
     '生徒会にも穴はある！':['風の中は走るっきゃないっ！','ぴ'],

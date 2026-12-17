@@ -571,7 +571,16 @@ const DEFAULT_SONGS = [
   {id:'x7VPmyS7BMg',title:'君色シグナル [久遠たま]',audio:'君色シグナル.mp3',subs:'君色シグナル.srt',fill:'assets/ref/gnosinaBeyond/kimiiro.json',cover:'assets/ref/gnosinaBeyond/cover.webp',lead:0,cast:'gnosinaBeyond'},
   {id:'7ygm9l74N2o',title:'光るなら [よしか⁂]',audio:'光るなら.mp3',subs:'光るなら.srt',fill:'assets/ref/gnosinaBeyond/hikaru.json',cover:'assets/ref/gnosinaBeyond/cover.webp',lead:4,cast:'gnosinaBeyond'},
   {id:'rpCKPDy9o0o',title:'七色シンフォニー [天羽しろっぷ]',audio:'七色シンフォニー.mp3',subs:'七色シンフォニー.srt',fill:'assets/ref/gnosinaBeyond/nanairo.json',cover:'assets/ref/gnosinaBeyond/cover.webp',lead:5,cast:'gnosinaBeyond'},
-  {id:'ND9p29QxRyQ',title:'フィクション [天羽しろっぷ＆よしか⁂]',audio:'フィクション.mp3',subs:'フィクション.srt',fill:'assets/ref/gnosinaBeyond/fiction.json',cover:'assets/ref/gnosinaBeyond/cover.webp',lead:5,cast:'gnosinaBeyond'}
+  {id:'ND9p29QxRyQ',title:'フィクション [天羽しろっぷ＆よしか⁂]',audio:'フィクション.mp3',subs:'フィクション.srt',fill:'assets/ref/gnosinaBeyond/fiction.json',cover:'assets/ref/gnosinaBeyond/cover.webp',lead:5,cast:'gnosinaBeyond'},
+  {id:'XhsVDlDkxBU',title:'LIKE YOU o (ᐳᐸ = ᐳᐸ) o LOVE YOU? [紫雲寺家の子供たち]',audio:'like-you-love-you.mp3',subs:'like-you-love-you.srt',fill:'assets/ref/shiunji/like.json',cover:'assets/ref/shiunji/cover.webp',lead:3,cast:'shiunji'},
+  {id:'8JNDtye2CB0',title:'ハニーレモン [NACHERRY]',audio:'ハニーレモン.mp3',subs:'ハニーレモン.srt',fill:'assets/ref/lemon/lemon.json',cover:'assets/ref/lemon/cover.webp',lead:2,cast:'lemon'},
+  {id:'tOQ6QTY-g6s',title:'ヒャクニチソウ [長野県一刻館高校ボウリング部]',audio:'ヒャクニチソウ.mp3',subs:'ヒャクニチソウ.srt',fill:'assets/ref/turkey/hyaku.json',cover:'assets/ref/turkey/cover.webp',lead:0,cast:'turkey'},
+  {id:'sBS3o0-zrRo',title:'もしも [太陽と踊れ月夜に唄え]',audio:'もしも.mp3',subs:'もしも.srt',fill:'assets/ref/turkey/moshi.json',cover:'assets/ref/turkey/moshimo.webp',lead:1,cast:'turkey'},
+  {id:'18rR-fR1IWo',title:'Don’t think, スマイル!! [KiRaRe]',audio:'dont-think-smile.mp3',subs:'dont-think-smile.srt',fill:'assets/ref/kirare/smile.json',cover:'assets/ref/kirare/cover.webp',lead:0,cast:'kirare'},
+  {id:'5-lDffHLfY4',title:'憧れFuture Sign [KiRaRe]',audio:'憧れFuture Sign.mp3',subs:'憧れFuture Sign.srt',fill:'assets/ref/kirare/future.json',cover:'assets/ref/kirare/future.webp',lead:4,cast:'kirare'},
+  {id:'3KWPFfZJxQI',title:'キライキライCЯY [市杵島瑞葉＆長谷川みい]',audio:'キライキライCЯY.mp3',subs:'キライキライCЯY.srt',fill:'assets/ref/kirare/cry.json',cover:'assets/ref/kirare/cry.webp',lead:1,cast:'kirare'},
+  {id:'PpHVMIRtP-g',title:'キラメキFuture [KiRaRe]',audio:'キラメキFuture.mp3',subs:'キラメキFuture.srt',fill:'assets/ref/kirare/kira.json',cover:'assets/ref/kirare/kira.webp',lead:0,cast:'kirare'},
+  {id:'29QVMXA0C-8',title:'Yes, We Are!!! [オルタンシア]',audio:'yes-we-are.mp3',subs:'yes-we-are.srt',fill:'assets/ref/ortensia/yes.json',cover:'assets/ref/ortensia/cover.webp',lead:0,cast:'ortensia'}
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -737,6 +746,11 @@ const LEAD_NAMES = {
   gnosina:['巫てんり','セレナーデ・オックスブラッド','音ノ乃のの','松永依織','涼海ネモ','千代浦蝶美'],
   gnosina1:['久遠たま','獅子神レオナ','YuNi','KMNZ LITA','KMNZ LIZ','朝ノ瑠璃','ChumuNote'],
   gnosinaBeyond:['久遠たま','詩趣ミンゴス','松永依織','千代浦蝶美','よしか⁂','天羽しろっぷ'],
+  shiunji:['紫雲寺清葉','紫雲寺ことの','紫雲寺南','紫雲寺謳華','紫雲寺万里'],
+  lemon:['紫雲寺清葉','紫雲寺ことの','紫雲寺南','紫雲寺謳華','紫雲寺万里'],
+  turkey:['音無麻衣','五代利奈','一ノ瀬さゆり','三鷹希','二階堂七瀬'],
+  kirare:['式宮舞菜','市杵島瑞葉','長谷川みい','柊かえ','月坂紗由','本城香澄'],
+  ortensia:['伊津村陽花','伊津村紫','一条瑠夏','式宮碧音','岬珊瑚'],
   unmei:['春日未来','最上静香','箱崎星梨花'],
   ace:['成歩堂龍一','綾里真宵','糸鋸圭介','矢張政志','綾里春美'],
   major:['茂野吾郎', 'ジェフ・キーン', '清水薫', '陣内アリス', 'サンダース', '佐藤寿也'],
@@ -1042,6 +1056,10 @@ function tokenize(text){
   const re = /([\u4e00-\u9fff々〆ヶ]+|[A-Za-z]+(?: +[A-Za-z]+)*)[(（]([\u3041-\u309f\u30a0-\u30ff]+)[)）]|./gsu;
   for(const m of text.matchAll(re)){
     const c = m[0];
+    if(c==='(' && text.startsWith('o(＞＜ = ＞＜)o',m.index-1) || c===')' && text.slice(0,m.index+2).endsWith('o(＞＜ = ＞＜)o')){
+      units.push({base:c,bk});
+      continue;
+    }
     if('［《[(（'.includes(c)){ bk = true; continue; }
     if('］》])）'.includes(c)){ bk = false; continue; }
     units.push(m[1] ? {base: m[1], ruby: m[2], bk} : {base: c, bk});
@@ -1051,11 +1069,12 @@ function tokenize(text){
 // 「頭領(かしら)」是一個 ruby，時間軸可能按整詞或按兩個漢字記錄。空白不佔時間。
 function unitTimes(units, ft){
   if(!ft) return null;
-  const perUnit = ft.length === units.filter(u => u.base.trim()).length;
+  const timed = u => /[^\s\p{P}\p{S}]/u.test(u.base);
+  const perUnit = ft.length === units.filter(timed).length;
   const times = [];
   let ti = 0;
   for(const u of units){
-    if(!u.base.trim()){ times.push(null); continue; }
+    if(!timed(u)){ times.push(null); continue; }
     const count = perUnit || !u.ruby ? 1 : [...u.base.replace(/\s/g,'')].length;
     if(ti + count > ft.length) return null;
     times.push(count === 1 ? ft[ti] : [ft[ti][0], ft[ti + count - 1][1]]);

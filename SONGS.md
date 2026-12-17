@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 61 個不同曲名、88 個可播放版本。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 70 個不同曲名、97 個可播放版本。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -92,3 +92,12 @@
 | 86 | [光るなら](https://neweffects.vercel.app/pv.html?track=86) | よしか⁂ |
 | 87 | [七色シンフォニー](https://neweffects.vercel.app/pv.html?track=87) | 天羽しろっぷ |
 | 88 | [フィクション](https://neweffects.vercel.app/pv.html?track=88) | 天羽しろっぷ＆よしか⁂ |
+| 89 | [LIKE YOU o (ᐳᐸ = ᐳᐸ) o LOVE YOU?](https://neweffects.vercel.app/pv.html?track=89) | 紫雲寺家の子供たち |
+| 90 | [ハニーレモン](https://neweffects.vercel.app/pv.html?track=90) | NACHERRY |
+| 91 | [ヒャクニチソウ](https://neweffects.vercel.app/pv.html?track=91) | 長野県一刻館高校ボウリング部 |
+| 92 | [もしも](https://neweffects.vercel.app/pv.html?track=92) | 太陽と踊れ月夜に唄え |
+| 93 | [Don’t think, スマイル!!](https://neweffects.vercel.app/pv.html?track=93) | KiRaRe |
+| 94 | [憧れFuture Sign](https://neweffects.vercel.app/pv.html?track=94) | KiRaRe |
+| 95 | [キライキライCЯY](https://neweffects.vercel.app/pv.html?track=95) | 市杵島瑞葉＆長谷川みい |
+| 96 | [キラメキFuture](https://neweffects.vercel.app/pv.html?track=96) | KiRaRe |
+| 97 | [Yes, We Are!!!](https://neweffects.vercel.app/pv.html?track=97) | オルタンシア |
