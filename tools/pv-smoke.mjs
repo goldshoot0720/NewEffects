@@ -16,7 +16,7 @@ const raw = fs.readFileSync(path.join(ROOT, 'pv.js'), 'utf8');
 // 把 init() 換成測試掛勾，其餘原封不動地載入
 const cut = raw.lastIndexOf('init().catch(');
 if(cut < 0) throw new Error('找不到 init()，pv.js 結構可能變了');
-const hook = `window.__t = {buildShots, SHOTS, MEMBERS, LEAD, OTHERS, parseSrt, SONGS, CHARACTER_GROUPS, characterLineup,
+const hook = `window.__t = {buildShots, SHOTS, MEMBERS, LEAD, OTHERS, parseSrt, SONGS, CHARACTER_GROUPS, characterLineup, duetWing,
   setA(a){ A = a; },
   setup(list, cast){
     for(const group of CHARACTER_GROUPS){
@@ -152,6 +152,18 @@ for(const [i,group] of T.CHARACTER_GROUPS.entries()){
     });
   }
   for(const t of [0,.3,1,7,14])T.SHOTS.characters(t,{group:i,start:0,end:15},t/15);
+}
+if(['mil','riot','seika','mumu'].includes(song.cast[0][0])){
+  const groups=T.CHARACTER_GROUPS;
+  assert.equal(groups.length,2);
+  assert.ok(groups.every(group=>group.lineup && group.count>=5 && group.count<=6));
+  const order=Array.from(groups).flatMap(group=>Array.from(group.indices));
+  assert.deepEqual(order.sort((a,b)=>a-b),Array.from(T.MEMBERS,m=>m.idx).sort((a,b)=>a-b));
+  for(const i of song.centers || [T.LEAD]) assert.ok(groups[0].indices.includes(T.MEMBERS[i].idx));
+  if(song.centers?.length===2){
+    const n=T.MEMBERS.length-2, wings=Array.from({length:n},(_,i)=>T.duetWing(i,n));
+    assert.ok(wings.every((x,i)=>x>0 && x<1 && (!i || x>wings[i-1])));
+  }
 }
 if(songIndex>=54 && songIndex<=69){
   const v2=fs.readFileSync(path.join(ROOT,'v2.html'),'utf8');

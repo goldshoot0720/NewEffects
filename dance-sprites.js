@@ -82,7 +82,7 @@
     const actor = actors[active][index];
     if(!api.ready || !actor) return false;
     const {img} = actor, iw = img.width, ih = img.height, w = iw*height/ih;
-    if(['hatsuboshi','mil','riot','seika','mumu'].includes(active)){
+    if(active==='hatsuboshi' || actor.meta.still){
       ctx.drawImage(img,x-w/2,y-height,w,height);
       return true;
     }

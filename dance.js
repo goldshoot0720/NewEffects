@@ -21,8 +21,8 @@ MEMBERS.forEach((m,index) => { m.index=index; m.blinkAt = 1 + Math.random()*3; m
 let dancers = MEMBERS;
 // 後排站位：預設五人沿用原本的左右分佈，其他人數以中央主唱為軸左右交錯
 const DEFAULT_SLOTS = [[.10, .66], [.27, .65], [.40, .63], [.74, .65], [.90, .66]];
-function backSlots(n){
-  if(n>11){
+function backSlots(n, crowded){
+  if(crowded){
     const rows=[Math.ceil(n/2),Math.floor(n/2)];
     return rows.flatMap((count,row)=>Array.from({length:count},(_,i)=>[(i+.5)/count,row===0?.39:.59]));
   }
@@ -112,7 +112,7 @@ function bow(x, y, sz, col, edge){
 function drawDancer(m, x, y, s, st){
   if(prefs.danceStyle === 'anime' && window.SpriteDancers?.ready){
     const fit=Math.min(1, CW/CH/2.05);
-    const crowded=dancers.length>12;
+    const crowded=st.crowded;
     const painted = SpriteDancers.draw(g,m.index,x,y,CH*(st.mic ? (crowded?.43:st.duet?.47:.53) : (crowded?.29:.43))*fit,{
       wave:st.armWave,energy:st.energy,hop:st.hopY*CH/155,
       tilt:st.tilt,squash:st.squash*.45,mouth:st.mouth,lead:st.mic
@@ -265,10 +265,10 @@ function frame(dt, playing){
   const selected=prefs.danceLead==='auto' ? (song.centers || (set==='lucky' ? [2,3] : [lead])) : [lead];
   // 素材尚未載入時只有六位預設舞者，避免用完整卡司的編號取值。
   const centers=selected.every(i=>i<cnt) ? selected : [lead];
-  if(['hatsuboshi','mil','riot','seika','mumu'].includes(set) && prefs.danceStyle==='anime' && window.SpriteDancers?.ready){
+  if(set==='hatsuboshi' && prefs.danceStyle==='anime' && window.SpriteDancers?.ready){
     const h=Math.min(CH*.7,CW*.96/centers.length);
     centers.forEach((index,i)=>SpriteDancers.draw(g,index,CW/2+(i-(centers.length-1)/2)*h*.84,CH*.76,h,{}));
-    const label=centers.length+' 位人物 · '+({hatsuboshi:'初星學園',mil:'ミリプロ',riot:'RIOT MUSIC',seika:'星間國家',mumu:'宇宙人ムームー',niji:'にじさんじ'})[set];
+    const label=centers.length+' 位人物 · 初星學園';
     if(label!==lastStatus){lastStatus=label;const el=document.getElementById('danceStatus');if(el)el.textContent=label;}
     info={style:'anime',count:cnt,lead,centers,playing,singing,mouth:0,phase:0,mode:label};
     return;
@@ -287,14 +287,15 @@ function frame(dt, playing){
     m.blinkT = Math.max(0, m.blinkT - dt);
   }
 
-  const slots = centers.length===2 ? [[.07,.60],[.20,.60],[.32,.60],[.68,.60],[.80,.60],[.93,.60]] : backSlots(order.length);
+  const crowded = cnt>12 || (cnt>=10 && ['mil','riot','seika','mumu'].includes(set));
+  const slots = centers.length===2 && order.length<=6 ? [[.07,.60],[.20,.60],[.32,.60],[.68,.60],[.80,.60],[.93,.60]] : backSlots(order.length,crowded);
   order.forEach((mi, k) => {
     const [fx, fy] = slots[k], left = fx < .5;
     const pk = p - k*.05;
     const mv = moveFn(pk);
     const hop = playing ? AS(pk)*amp*mv.hop : Math.max(0, breath);
     drawDancer(dancers[mi], CW*fx, CH*fy, unit*.3, {
-      la: left ? mv.ra : mv.la, ra: left ? mv.la : mv.ra, tilt: (left ? -1 : 1)*mv.tilt,
+      crowded, la: left ? mv.ra : mv.la, ra: left ? mv.la : mv.ra, tilt: (left ? -1 : 1)*mv.tilt,
       hopY: hop, squash: playing ? .05*Math.pow(1 - AS(pk), 6)*level : 0, flare: hop*.25,
       sway: S(pk/2), armWave:S(pk/2),energy:playing ? strength : 0,
       happy: playing && mv.happy && env > .3, blink: MEMBERS[mi % MEMBERS.length].blinkT > 0, mouth: 0
@@ -307,7 +308,7 @@ function frame(dt, playing){
   const hopL = playing ? AS(p)*amp*.55*mv.hop : Math.max(0, breath);
   const sx = CW*(centers.length===2?.42:.55), sy = CH*(centers.length===2?.76:.72), ss = unit*.38;
   centers.forEach((mi,i)=>drawDancer(dancers[mi],centers.length>1?CW*(.5+(i-(centers.length-1)/2)*.16):sx,sy,ss,{
-    la: singing ? mv.la : mv.la, ra: 2.72 + .08*S(p), tilt: mv.tilt*.5,
+    crowded, la: singing ? mv.la : mv.la, ra: 2.72 + .08*S(p), tilt: mv.tilt*.5,
     hopY: hopL, squash: playing ? .04*Math.pow(1 - AS(p), 6)*level : 0, flare: hopL*.25,
     sway: S(p/2),armWave:S(p/2),energy:playing ? strength : 0,
     happy: false, blink: MEMBERS[mi % MEMBERS.length].blinkT > 0 && !mouth, mouth:mi===lead?mouth:0, mic:true,duet:centers.length===2

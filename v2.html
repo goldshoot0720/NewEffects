@@ -766,7 +766,7 @@ function audioUrl(id){
 function showCover(id){
   const c = $('#cover');
   c.hidden = !id;
-  c.classList.toggle('still',!!id && ['hatsuboshi','mil','riot','seika','mumu'].includes(cfgOf(id).cast));
+  c.classList.toggle('still',!!id && cfgOf(id).cast==='hatsuboshi');
   const cover = cfgOf(id).cover || (/^[\w-]{11}$/.test(id) ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null);
   c.style.setProperty('--img', cover ? `url("${cover}")` : 'none');
 }

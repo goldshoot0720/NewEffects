@@ -4014,13 +4014,13 @@
    "sheet": "live/mil-0.png",
    "name": "甘狼このみ",
    "intact": true,
-   "w": 939,
-   "h": 1213,
-   "headX": 479,
-   "headY": 291,
+   "w": 675,
+   "h": 1110,
+   "headX": 371,
+   "headY": 189,
    "source": [
-    -8,
-    -5
+    126,
+    45
    ],
    "portrait": 251
   },
@@ -4029,13 +4029,13 @@
    "sheet": "live/mil-1.png",
    "name": "音ノ乃のの",
    "intact": true,
-   "w": 828,
-   "h": 1190,
-   "headX": 323,
-   "headY": 238,
+   "w": 513,
+   "h": 1108,
+   "headX": 246,
+   "headY": 177,
    "source": [
-    62,
-    18
+    207,
+    46
    ],
    "portrait": 252
   },
@@ -4044,13 +4044,13 @@
    "sheet": "live/mil-2.png",
    "name": "あくび・でもんすぺーど",
    "intact": true,
-   "w": 944,
-   "h": 1204,
-   "headX": 463,
-   "headY": 385,
+   "w": 706,
+   "h": 1214,
+   "headX": 346,
+   "headY": 267,
    "source": [
-    -8,
-    4
+    111,
+    -8
    ],
    "portrait": 253
   },
@@ -4059,13 +4059,13 @@
    "sheet": "live/mil-3.png",
    "name": "音ノ瀬らこ",
    "intact": true,
-   "w": 927,
-   "h": 1162,
-   "headX": 510,
-   "headY": 198,
+   "w": 704,
+   "h": 1046,
+   "headX": 387,
+   "headY": 173,
    "source": [
-    2,
-    46
+    47,
+    87
    ],
    "portrait": 254
   },
@@ -4074,13 +4074,13 @@
    "sheet": "live/mil-4.png",
    "name": "ゆらぎゆら",
    "intact": true,
-   "w": 955,
-   "h": 1149,
-   "headX": 506,
-   "headY": 207,
+   "w": 826,
+   "h": 1155,
+   "headX": 454,
+   "headY": 185,
    "source": [
-    -8,
-    59
+    -3,
+    44
    ],
    "portrait": 255
   },
@@ -4089,13 +4089,13 @@
    "sheet": "live/mil-5.png",
    "name": "小廻こま",
    "intact": true,
-   "w": 945,
-   "h": 1212,
-   "headX": 520,
-   "headY": 182,
+   "w": 674,
+   "h": 1000,
+   "headX": 391,
+   "headY": 150,
    "source": [
-    -2,
-    -4
+    43,
+    106
    ],
    "portrait": 256
   },
@@ -4104,13 +4104,13 @@
    "sheet": "live/mil-6.png",
    "name": "眠雲ツクリ",
    "intact": true,
-   "w": 949,
-   "h": 1209,
-   "headX": 560,
+   "w": 745,
+   "h": 1113,
+   "headX": 462,
    "headY": 145,
    "source": [
-    -3,
-    -1
+    18,
+    56
    ],
    "portrait": 257
   },
@@ -4119,13 +4119,13 @@
    "sheet": "live/mil-7.png",
    "name": "雨夜リズ",
    "intact": true,
-   "w": 953,
-   "h": 1209,
-   "headX": 457,
-   "headY": 169,
+   "w": 674,
+   "h": 1011,
+   "headX": 344,
+   "headY": 152,
    "source": [
-    -6,
-    -1
+    54,
+    137
    ],
    "portrait": 258
   },
@@ -4134,13 +4134,13 @@
    "sheet": "live/mil-8.png",
    "name": "虹深°ぬふ",
    "intact": true,
-   "w": 791,
-   "h": 1153,
-   "headX": 419,
-   "headY": 231,
+   "w": 778,
+   "h": 1740,
+   "headX": 490,
+   "headY": 261,
    "source": [
-    58,
-    55
+    71,
+    52
    ],
    "portrait": 259
   },
@@ -4149,13 +4149,13 @@
    "sheet": "live/mil-9.png",
    "name": "夕霧レイ",
    "intact": true,
-   "w": 727,
-   "h": 1156,
-   "headX": 436,
-   "headY": 220,
+   "w": 699,
+   "h": 1742,
+   "headX": 370,
+   "headY": 226,
    "source": [
-    90,
-    52
+    84,
+    47
    ],
    "portrait": 260
   },
@@ -4164,13 +4164,13 @@
    "sheet": "live/mil-10.png",
    "name": "鹿乃まほろ",
    "intact": true,
-   "w": 684,
-   "h": 1192,
-   "headX": 417,
-   "headY": 226,
+   "w": 542,
+   "h": 1154,
+   "headX": 266,
+   "headY": 185,
    "source": [
-    88,
-    16
+    99,
+    24
    ],
    "portrait": 261
   },
@@ -4179,13 +4179,13 @@
    "sheet": "live/mil-11.png",
    "name": "海琳あおい",
    "intact": true,
-   "w": 947,
-   "h": 1207,
-   "headX": 474,
-   "headY": 169,
+   "w": 827,
+   "h": 1068,
+   "headX": 405,
+   "headY": 150,
    "source": [
-    0,
-    1
+    109,
+    46
    ],
    "portrait": 262
   }
@@ -4204,7 +4204,8 @@
     483,
     40
    ],
-   "portrait": 263
+   "portrait": 263,
+   "still": true
   },
   {
    "file": "riot-1.png",
@@ -4219,7 +4220,8 @@
     144,
     15
    ],
-   "portrait": 264
+   "portrait": 264,
+   "still": true
   },
   {
    "file": "riot-2.png",
@@ -4234,7 +4236,8 @@
     603,
     34
    ],
-   "portrait": 265
+   "portrait": 265,
+   "still": true
   },
   {
    "file": "riot-3.png",
@@ -4249,7 +4252,8 @@
     625,
     8
    ],
-   "portrait": 266
+   "portrait": 266,
+   "still": true
   },
   {
    "file": "riot-4.png",
@@ -4264,7 +4268,8 @@
     391,
     -8
    ],
-   "portrait": 267
+   "portrait": 267,
+   "still": true
   },
   {
    "file": "riot-5.png",
@@ -4279,7 +4284,8 @@
     552,
     35
    ],
-   "portrait": 268
+   "portrait": 268,
+   "still": true
   },
   {
    "file": "riot-6.png",
@@ -4294,7 +4300,8 @@
     673,
     25
    ],
-   "portrait": 269
+   "portrait": 269,
+   "still": true
   },
   {
    "file": "riot-7.png",
@@ -4324,7 +4331,8 @@
     485,
     3
    ],
-   "portrait": 271
+   "portrait": 271,
+   "still": true
   },
   {
    "file": "riot-9.png",
@@ -4339,7 +4347,8 @@
     639,
     4
    ],
-   "portrait": 272
+   "portrait": 272,
+   "still": true
   },
   {
    "file": "riot-10.png",
@@ -4354,7 +4363,8 @@
     472,
     146
    ],
-   "portrait": 273
+   "portrait": 273,
+   "still": true
   }
  ],
  "seika": [
@@ -4386,7 +4396,8 @@
     178,
     154
    ],
-   "portrait": 275
+   "portrait": 275,
+   "still": true
   },
   {
    "file": "seika-2.png",
@@ -4401,7 +4412,8 @@
     -8,
     66
    ],
-   "portrait": 276
+   "portrait": 276,
+   "still": true
   },
   {
    "file": "seika-3.png",
@@ -4416,7 +4428,8 @@
     214,
     108
    ],
-   "portrait": 277
+   "portrait": 277,
+   "still": true
   },
   {
    "file": "seika-4.png",
@@ -4431,7 +4444,8 @@
     2,
     60
    ],
-   "portrait": 278
+   "portrait": 278,
+   "still": true
   },
   {
    "file": "seika-5.png",
@@ -4446,7 +4460,8 @@
     190,
     -6
    ],
-   "portrait": 279
+   "portrait": 279,
+   "still": true
   },
   {
    "file": "seika-6.png",
@@ -4461,7 +4476,8 @@
     114,
     -8
    ],
-   "portrait": 280
+   "portrait": 280,
+   "still": true
   },
   {
    "file": "seika-7.png",
@@ -4476,7 +4492,8 @@
     176,
     6
    ],
-   "portrait": 281
+   "portrait": 281,
+   "still": true
   },
   {
    "file": "seika-8.png",
@@ -4491,7 +4508,8 @@
     24,
     20
    ],
-   "portrait": 282
+   "portrait": 282,
+   "still": true
   },
   {
    "file": "seika-9.png",
@@ -4506,7 +4524,8 @@
     244,
     34
    ],
-   "portrait": 283
+   "portrait": 283,
+   "still": true
   }
  ],
  "mumu": [

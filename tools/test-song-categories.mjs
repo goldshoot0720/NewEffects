@@ -84,6 +84,9 @@ for(const [label,key,size,n] of [['Lapis Re:LiGHTs','lights',5,3],['ばっどが
   for(const song of group.items){
     const alt=DEFAULT_SONGS.find(s=>s.subs===song.subs);
     assert.equal(alt.cast,key);
+    assert.ok(song.featureVocals && song.outroMontage && song.noBike, song.title);
+    assert.equal(song.photoAspect, 1.36, song.title);
+    assert.ok(!song.roster, song.title);
     assert.equal(alt.lead,song.lead);
     assert.deepEqual(Array.from(song.cast,m=>m[2]),gallery[key].map(m=>m.name));
     if(group.kind==='artist') assert.equal(gallery[key][song.lead].name,song.ver);
