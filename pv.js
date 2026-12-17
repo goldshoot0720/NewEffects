@@ -160,6 +160,7 @@ const ARTS = {
   track230: {src:'assets/ref/cast/yakitate-8.png', crop:[0,0,272,706], faces:[[150,80]]},
   track231: {src:'assets/ref/cast/yakitate-3.png', crop:[0,0,256,736], faces:[[141,75]]},
   track232: {src:'assets/ref/cast/yakitate-2.png', crop:[0,0,303,714], faces:[[167,75]]},
+  track233: {src:'assets/ref/cast/yakitate-0.png', crop:[0,0,363,731], faces:[[242,91]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -984,6 +985,9 @@ const SONGS = [
    category:{"kind":"anime","label":"焼きたて!!ジャぱん"}, cast:[["yakitate",0,"東和馬","#4c60ae"],["yakitate",1,"河内恭介","#dd5375"],["yakitate",2,"梓川月乃","#307183"],["yakitate",3,"諏訪原戒","#b8822c"],["yakitate",4,"黒柳亮","#775fa3"],["yakitate",5,"松代健","#c84456"],["yakitate",6,"木下陰人","#4c60ae"],["yakitate",7,"冠茂","#dd5375"],["yakitate",8,"梓川水乃","#307183"],["yakitate",9,"梓川雪乃","#b8822c"],["yakitate",10,"マイスター霧崎","#775fa3"]]},
   {title:"Merry Go Round", ver:"星村麻衣", file:'merry-go-round-mai', subs:'merry-go-round-mai.srt', fill:'assets/ref/yakitate/merry-go-round-mai.json',
    theme:'twilight', art:'track232', lead:2, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"焼きたて!!ジャぱん", kicker:"ED", tv:"焼きたて!!ジャぱん",
+   category:{"kind":"anime","label":"焼きたて!!ジャぱん"}, cast:[["yakitate",0,"東和馬","#4c60ae"],["yakitate",1,"河内恭介","#dd5375"],["yakitate",2,"梓川月乃","#307183"],["yakitate",3,"諏訪原戒","#b8822c"],["yakitate",4,"黒柳亮","#775fa3"],["yakitate",5,"松代健","#c84456"],["yakitate",6,"木下陰人","#4c60ae"],["yakitate",7,"冠茂","#dd5375"],["yakitate",8,"梓川水乃","#307183"],["yakitate",9,"梓川雪乃","#b8822c"],["yakitate",10,"マイスター霧崎","#775fa3"]]},
+  {title:"ココロビーダマ", ver:"RYTHEM", file:'kokoro-bidama', subs:'kokoro-bidama.srt', fill:'assets/ref/yakitate/kokoro-bidama.json',
+   theme:'sunrise', art:'track233', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"焼きたて!!ジャぱん", kicker:"ED", tv:"焼きたて!!ジャぱん",
    category:{"kind":"anime","label":"焼きたて!!ジャぱん"}, cast:[["yakitate",0,"東和馬","#4c60ae"],["yakitate",1,"河内恭介","#dd5375"],["yakitate",2,"梓川月乃","#307183"],["yakitate",3,"諏訪原戒","#b8822c"],["yakitate",4,"黒柳亮","#775fa3"],["yakitate",5,"松代健","#c84456"],["yakitate",6,"木下陰人","#4c60ae"],["yakitate",7,"冠茂","#dd5375"],["yakitate",8,"梓川水乃","#307183"],["yakitate",9,"梓川雪乃","#b8822c"],["yakitate",10,"マイスター霧崎","#775fa3"]]}
 ];
 
