@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 159 個不同曲名、186 個可播放版本，總時長 11:37:33。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 160 個不同曲名、187 個可播放版本，總時長 11:40:57。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -190,3 +190,4 @@
 | 184 | [初恋サイダー](https://neweffects.vercel.app/pv.html?track=184) | YuNi × 巫てんり × 花鋏キョウ |
 | 185 | [ピョコピョコ ウルトラ](https://neweffects.vercel.app/pv.html?track=185) | モーニング娘。 |
 | 186 | [Shake & Shake](https://neweffects.vercel.app/pv.html?track=186) | 一二三剣司 |
+| 187 | [カタオモイ](https://neweffects.vercel.app/pv.html?track=187) | 菊花はる |

@@ -39,7 +39,7 @@
 
 ## 歌曲清單
 
-**共 186 個可播放版本，涵蓋 159 個不同曲名，總時長 11:37:33。** 各版本按播放器的分類與曲目順序編為 01–186，點選歌名即可播放。
+**共 187 個可播放版本，涵蓋 160 個不同曲名，總時長 11:40:57。** 各版本按播放器的分類與曲目順序編為 01–187，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 
@@ -231,6 +231,7 @@
 | 184 | [初恋サイダー](https://neweffects.vercel.app/pv.html?track=184) | YuNi × 巫てんり × 花鋏キョウ |
 | 185 | [ピョコピョコ ウルトラ](https://neweffects.vercel.app/pv.html?track=185) | モーニング娘。 |
 | 186 | [Shake & Shake](https://neweffects.vercel.app/pv.html?track=186) | 一二三剣司 |
+| 187 | [カタオモイ](https://neweffects.vercel.app/pv.html?track=187) | 菊花はる |
 
 ## 啟動
 
