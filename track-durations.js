@@ -108,6 +108,7 @@ window.TrackSeconds = Object.freeze({
   "seizon.mp3": 234.196479,
   "sexy-sexy.mp3": 243.986667,
   "shake-shake.mp3": 248.767,
+  "shitsumon.mp3": 183.669854,
   "show-puniru.mp3": 190.726667,
   "shutter-chance.mp3": 187.071583,
   "sky-full-of-magic.mp3": 278.733333,

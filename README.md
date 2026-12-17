@@ -39,7 +39,7 @@
 
 ## 歌曲清單
 
-**共 218 個可播放版本，涵蓋 191 個不同曲名，總時長 13:42:04。** 各版本按播放器的分類與曲目順序編為 01–218，點選歌名即可播放。
+**共 219 個可播放版本，涵蓋 192 個不同曲名，總時長 13:45:07。** 各版本按播放器的分類與曲目順序編為 01–219，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 
@@ -263,6 +263,7 @@
 | 216 | [サブマリンユース](https://neweffects.vercel.app/pv.html?track=216) | reGretGirl |
 | 217 | [ずっと1番にしてね](https://neweffects.vercel.app/pv.html?track=217) | コレサワ |
 | 218 | [浮気したらあかんで](https://neweffects.vercel.app/pv.html?track=218) | コレサワ |
+| 219 | [質問、恋って何でしょうか？](https://neweffects.vercel.app/pv.html?track=219) | HoneyWorks feat. ハコニワリリィ |
 
 ## 啟動
 

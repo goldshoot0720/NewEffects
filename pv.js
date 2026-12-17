@@ -146,6 +146,7 @@ const ARTS = {
   track216: {src:'assets/ref/cast/kuranika-0.png', crop:[0,0,341,1044], faces:[[161,98]]},
   track217: {src:'assets/ref/cast/kuranika-1.png', crop:[0,0,284,1044], faces:[[113,98]]},
   track218: {src:'assets/ref/cast/koresawa-0.png', crop:[0,0,238,361], faces:[[113,109]]},
+  track219: {src:'assets/ref/cast/danjoru-1.png', crop:[0,0,419,1044], faces:[[190,98]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -928,7 +929,10 @@ const SONGS = [
    category:{"kind":"anime","label":"クラスで２番目に可愛い女の子と友だちになった"}, cast:[["kuranika",0,"前原真樹","#4c60ae"],["kuranika",1,"朝凪海","#dd5375"],["kuranika",2,"天海夕","#307183"],["kuranika",3,"新田新奈","#b8822c"]]},
   {title:"浮気したらあかんで", ver:"コレサワ", file:'uwaki', subs:'uwaki.srt', fill:'assets/ref/koresawa/uwaki.json',
    theme:'summer', art:'track218', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"コレサワ", kicker:"コレサワ", compactIntro:true,
-   category:{"kind":"artist","label":"コレサワ"}, cast:[["koresawa",0,"れ子ちゃん","#4c60ae"],["koresawa",1,"猫の男の子","#dd5375"]]}
+   category:{"kind":"artist","label":"コレサワ"}, cast:[["koresawa",0,"れ子ちゃん","#4c60ae"],["koresawa",1,"猫の男の子","#dd5375"]]},
+  {title:"質問、恋って何でしょうか？", ver:"HoneyWorks feat. ハコニワリリィ", file:'shitsumon', subs:'shitsumon.srt', fill:'assets/ref/danjoru/shitsumon.json',
+   theme:'summer', art:'track219', lead:1, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"男女の友情は成立する？（いや、しないっ!!）", kicker:"OP", tv:"男女の友情は成立する？（いや、しないっ!!）",
+   category:{"kind":"anime","label":"男女の友情は成立する？（いや、しないっ!!）"}, cast:[["danjoru",0,"夏目悠宇","#4c60ae"],["danjoru",1,"犬塚日葵","#dd5375"],["danjoru",2,"榎本凛音","#307183"],["danjoru",3,"真木島慎司","#b8822c"],["danjoru",4,"犬塚雲雀","#775fa3"],["danjoru",5,"夏目咲良","#c84456"]]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風

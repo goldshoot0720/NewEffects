@@ -10646,5 +10646,97 @@
    ],
    "portrait": 687
   }
+ ],
+ "danjoru": [
+  {
+   "name": "夏目悠宇",
+   "sheet": "live/danjoru-192.png",
+   "file": "danjoru-0.png",
+   "intact": true,
+   "w": 378,
+   "h": 1044,
+   "headX": 135,
+   "headY": 103,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 688
+  },
+  {
+   "name": "犬塚日葵",
+   "sheet": "live/danjoru-193.png",
+   "file": "danjoru-1.png",
+   "intact": true,
+   "w": 419,
+   "h": 1044,
+   "headX": 190,
+   "headY": 98,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 689
+  },
+  {
+   "name": "榎本凛音",
+   "sheet": "live/danjoru-194.png",
+   "file": "danjoru-2.png",
+   "intact": true,
+   "w": 318,
+   "h": 1044,
+   "headX": 139,
+   "headY": 103,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 690
+  },
+  {
+   "name": "真木島慎司",
+   "sheet": "live/danjoru-195.png",
+   "file": "danjoru-3.png",
+   "intact": true,
+   "w": 399,
+   "h": 1044,
+   "headX": 131,
+   "headY": 98,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 691
+  },
+  {
+   "name": "犬塚雲雀",
+   "sheet": "live/danjoru-196.png",
+   "file": "danjoru-4.png",
+   "intact": true,
+   "w": 366,
+   "h": 1044,
+   "headX": 154,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 692
+  },
+  {
+   "name": "夏目咲良",
+   "sheet": "live/danjoru-197.png",
+   "file": "danjoru-5.png",
+   "intact": true,
+   "w": 367,
+   "h": 1044,
+   "headX": 164,
+   "headY": 103,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 693
+  }
  ]
 }
