@@ -34,6 +34,7 @@
     hotel: {sheet:'hotel', idx:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]},
     taso: {sheet:'taso', idx:[0,1,2,3,4,5,6]},
     konin: {sheet:'konin', idx:[0,1,2,3,4,5,6]},
+    kuranika: {sheet:'kuranika', idx:[0,1,2,3]},
     magnet: {sheet:'magnet', idx:[0,1,2,3]},
     level99: {sheet:'level99', idx:[0,1,2,3,4,5,6]},
     hamehura: {sheet:'hamehura', idx:[0,1,2,3,4,5,6,7,8,9]},

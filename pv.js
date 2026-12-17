@@ -143,6 +143,7 @@ const ARTS = {
   track213: {src:'assets/ref/cast/level99-0.png', crop:[0,0,579,1044], faces:[[299,108]]},
   track214: {src:'assets/ref/cast/level99-6.png', crop:[0,0,638,1044], faces:[[309,112]]},
   track215: {src:'assets/ref/cast/magnet-0.png', crop:[0,0,429,695], faces:[[217,177]]},
+  track216: {src:'assets/ref/cast/kuranika-0.png', crop:[0,0,341,1044], faces:[[161,98]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -916,7 +917,10 @@ const SONGS = [
    category:{"kind":"anime","label":"悪役令嬢レベル99 ～私は裏ボスですが魔王ではありません～"}, cast:[["level99",0,"ユミエラ・ドルクネス","#4c60ae"],["level99",1,"パトリック・アッシュバトン","#dd5375"],["level99",2,"アリシア・エンライト","#307183"],["level99",3,"エドウィン・バルシャイン","#b8822c"],["level99",4,"ウィリアム・アレス","#775fa3"],["level99",5,"オズワルド・グリムザード","#c84456"],["level99",6,"エレノーラ・ヒルローズ","#4c60ae"]]},
   {title:"にっこり^^調査隊のテーマ", ver:"まぐねっと部（宝鐘マリン・火威青・しぐれうい・ルンルン）", file:'nikkori', subs:'nikkori.srt', fill:'assets/ref/magnet/nikkori.json',
    theme:'summer', art:'track215', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"まぐねっと部", kicker:"COVER", compactIntro:true, originalArtist:"ワンダフル☆オポチュニティ！",
-   category:{"kind":"artist","label":"まぐねっと部"}, cast:[["magnet",0,"宝鐘マリン","#4c60ae"],["magnet",1,"火威青","#dd5375"],["magnet",2,"しぐれうい","#307183"],["magnet",3,"ルンルン","#b8822c"]]}
+   category:{"kind":"artist","label":"まぐねっと部"}, cast:[["magnet",0,"宝鐘マリン","#4c60ae"],["magnet",1,"火威青","#dd5375"],["magnet",2,"しぐれうい","#307183"],["magnet",3,"ルンルン","#b8822c"]]},
+  {title:"サブマリンユース", ver:"reGretGirl", file:'submarine', subs:'submarine.srt', fill:'assets/ref/kuranika/submarine.json',
+   theme:'wind', art:'track216', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"クラスで２番目に可愛い女の子と友だちになった", kicker:"OP", tv:"クラスで２番目に可愛い女の子と友だちになった",
+   category:{"kind":"anime","label":"クラスで２番目に可愛い女の子と友だちになった"}, cast:[["kuranika",0,"前原真樹","#4c60ae"],["kuranika",1,"朝凪海","#dd5375"],["kuranika",2,"天海夕","#307183"],["kuranika",3,"新田新奈","#b8822c"]]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風

@@ -10552,5 +10552,67 @@
    ],
    "portrait": 681
   }
+ ],
+ "kuranika": [
+  {
+   "name": "前原真樹",
+   "sheet": "live/kuranika-188.png",
+   "file": "kuranika-0.png",
+   "intact": true,
+   "w": 341,
+   "h": 1044,
+   "headX": 161,
+   "headY": 98,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 682
+  },
+  {
+   "name": "朝凪海",
+   "sheet": "live/kuranika-189.png",
+   "file": "kuranika-1.png",
+   "intact": true,
+   "w": 284,
+   "h": 1044,
+   "headX": 113,
+   "headY": 98,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 683
+  },
+  {
+   "name": "天海夕",
+   "sheet": "live/kuranika-190.png",
+   "file": "kuranika-2.png",
+   "intact": true,
+   "w": 469,
+   "h": 1044,
+   "headX": 225,
+   "headY": 122,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 684
+  },
+  {
+   "name": "新田新奈",
+   "sheet": "live/kuranika-191.png",
+   "file": "kuranika-3.png",
+   "intact": true,
+   "w": 368,
+   "h": 1044,
+   "headX": 189,
+   "headY": 112,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 685
+  }
  ]
 }
