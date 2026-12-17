@@ -77,6 +77,7 @@ window.TrackSeconds = Object.freeze({
   "space-mystery.mp3": 209.002667,
   "spirit.mp3": 220.438646,
   "subarashii-hibi.mp3": 210.186667,
+  "sugar-bitter.mp3": 254.560375,
   "suimin.mp3": 215.852708,
   "super-big-love.mp3": 249.710979,
   "tasogare-labyrinth.mp3": 189.653333,

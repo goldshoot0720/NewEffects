@@ -7210,5 +7210,67 @@
    ],
    "portrait": 461
   }
+ ],
+ "sugar": [
+  {
+   "name": "宇佐美リト",
+   "sheet": "live/sugar-3.png",
+   "file": "sugar-0.png",
+   "intact": true,
+   "w": 420,
+   "h": 836,
+   "headX": 235,
+   "headY": 80,
+   "source": [
+    23,
+    0
+   ],
+   "portrait": 462
+  },
+  {
+   "name": "佐伯イッテツ",
+   "sheet": "live/sugar-3.png",
+   "file": "sugar-1.png",
+   "intact": true,
+   "w": 368,
+   "h": 837,
+   "headX": 136,
+   "headY": 79,
+   "source": [
+    524,
+    0
+   ],
+   "portrait": 463
+  },
+  {
+   "name": "周央サンゴ",
+   "sheet": "live/sugar-3.png",
+   "file": "sugar-2.png",
+   "intact": true,
+   "w": 393,
+   "h": 808,
+   "headX": 211,
+   "headY": 119,
+   "source": [
+    927,
+    24
+   ],
+   "portrait": 464
+  },
+  {
+   "name": "東堂コハク",
+   "sheet": "live/sugar-3.png",
+   "file": "sugar-3.png",
+   "intact": true,
+   "w": 434,
+   "h": 820,
+   "headX": 239,
+   "headY": 101,
+   "source": [
+    1408,
+    11
+   ],
+   "portrait": 465
+  }
  ]
 }
