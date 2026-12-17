@@ -8105,5 +8105,52 @@
    ],
    "portrait": 520
   }
+ ],
+ "cider": [
+  {
+   "name": "YuNi",
+   "sheet": "live/cider-6.png",
+   "file": "cider-0.png",
+   "intact": true,
+   "w": 334,
+   "h": 708,
+   "headX": 172,
+   "headY": 71,
+   "source": [
+    723,
+    5
+   ],
+   "portrait": 521
+  },
+  {
+   "name": "巫てんり",
+   "sheet": "live/cider-6.png",
+   "file": "cider-1.png",
+   "intact": true,
+   "w": 368,
+   "h": 700,
+   "headX": 270,
+   "headY": 68,
+   "source": [
+    9,
+    13
+   ],
+   "portrait": 522
+  },
+  {
+   "name": "花鋏キョウ",
+   "sheet": "live/cider-6.png",
+   "file": "cider-2.png",
+   "intact": true,
+   "w": 338,
+   "h": 710,
+   "headX": 202,
+   "headY": 70,
+   "source": [
+    376,
+    4
+   ],
+   "portrait": 523
+  }
  ]
 }

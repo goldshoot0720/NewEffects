@@ -34,6 +34,7 @@
     hotel: {sheet:'hotel', idx:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]},
     taso: {sheet:'taso', idx:[0,1,2,3,4,5,6]},
     konin: {sheet:'konin', idx:[0,1,2,3,4,5,6]},
+    cider: {sheet:'cider', idx:[0,1,2]},
     howto: {sheet:'howto', idx:[0,1]},
     arale2: {sheet:'arale', idx:[2]},
     arale1: {sheet:'arale', idx:[1]},

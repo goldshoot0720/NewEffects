@@ -39,7 +39,7 @@
 
 ## 歌曲清單
 
-**共 183 個可播放版本，涵蓋 156 個不同曲名，總時長 11:24:48。** 各版本按播放器的分類與曲目順序編為 01–183，點選歌名即可播放。
+**共 184 個可播放版本，涵蓋 157 個不同曲名，總時長 11:28:20。** 各版本按播放器的分類與曲目順序編為 01–184，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 
@@ -228,6 +228,7 @@
 | 181 | [パラレルラルラ](https://neweffects.vercel.app/pv.html?track=181) | 仲町あられ |
 | 182 | [メンタルチェンソー](https://neweffects.vercel.app/pv.html?track=182) | 仲町あられ |
 | 183 | [ハウトゥー世界征服](https://neweffects.vercel.app/pv.html?track=183) | 棗いつき×仲町あられ |
+| 184 | [初恋サイダー](https://neweffects.vercel.app/pv.html?track=184) | YuNi × 巫てんり × 花鋏キョウ |
 
 ## 啟動
 

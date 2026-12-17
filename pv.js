@@ -108,6 +108,7 @@ const ARTS = {
   track181: {src:'assets/ref/cast/arale-1.png', crop:[0,0,409,732], faces:[[189,107]]},
   track182: {src:'assets/ref/cast/arale-2.png', crop:[0,0,409,733], faces:[[202,110]]},
   track183: {src:'assets/ref/cast/howto-0.png', crop:[0,0,275,724], faces:[[146,79]]},
+  track184: {src:'assets/ref/cast/cider-0.png', crop:[0,0,334,708], faces:[[172,71]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -785,7 +786,10 @@ const SONGS = [
    category:{"kind":"artist","label":"仲町あられ"}, cast:[["arale",2,"仲町あられ","#307183"]]},
   {title:"ハウトゥー世界征服", ver:"棗いつき×仲町あられ", file:'howto-sekai', subs:'howto-sekai.srt', fill:'assets/ref/howto/howto-sekai.json',
    theme:'voice', art:'track183', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"仲町あられ", kicker:"COVER", originalArtist:"Neru",
-   category:{"kind":"artist","label":"仲町あられ"}, cast:[["howto",0,"棗いつき","#4c60ae"],["howto",1,"仲町あられ","#dd5375"]]}
+   category:{"kind":"artist","label":"仲町あられ"}, cast:[["howto",0,"棗いつき","#4c60ae"],["howto",1,"仲町あられ","#dd5375"]]},
+  {title:"初恋サイダー", ver:"YuNi × 巫てんり × 花鋏キョウ", file:'hatsukoi-cider', subs:'hatsukoi-cider.srt', fill:'assets/ref/cider/hatsukoi-cider.json',
+   theme:'summer', art:'track184', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"YuNi × 巫てんり × 花鋏キョウ", kicker:"7周年コラボ", compactIntro:true, originalArtist:"Buono!",
+   category:{"kind":"artist","label":"YuNi × 巫てんり × 花鋏キョウ"}, cast:[["cider",0,"YuNi","#4c60ae"],["cider",1,"巫てんり","#dd5375"],["cider",2,"花鋏キョウ","#307183"]]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
