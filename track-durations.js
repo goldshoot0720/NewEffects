@@ -57,6 +57,7 @@ window.TrackSeconds = Object.freeze({
   "kizuna.mp3": 242.573333,
   "koi-no-shirushi.mp3": 259.76,
   "like-you-love-you.mp3": 232,
+  "lilac-umm.mp3": 287.786667,
   "link-past-and-future.mp3": 277.584979,
   "love-kanon.mp3": 200.133333,
   "mental-chainsaw.mp3": 177.6,

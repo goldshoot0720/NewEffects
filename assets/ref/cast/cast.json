@@ -10073,5 +10073,52 @@
    ],
    "portrait": 650
   }
+ ],
+ "umm": [
+  {
+   "name": "もるでお",
+   "sheet": "live/umm-10.png",
+   "file": "umm-0.png",
+   "intact": true,
+   "w": 275,
+   "h": 707,
+   "headX": 138,
+   "headY": 71,
+   "source": [
+    37,
+    15
+   ],
+   "portrait": 651
+  },
+  {
+   "name": "ゆとり",
+   "sheet": "live/umm-10.png",
+   "file": "umm-1.png",
+   "intact": true,
+   "w": 245,
+   "h": 715,
+   "headX": 107,
+   "headY": 81,
+   "source": [
+    418,
+    5
+   ],
+   "portrait": 652
+  },
+  {
+   "name": "無音",
+   "sheet": "live/umm-10.png",
+   "file": "umm-2.png",
+   "intact": true,
+   "w": 300,
+   "h": 711,
+   "headX": 126,
+   "headY": 80,
+   "source": [
+    741,
+    9
+   ],
+   "portrait": 653
+  }
  ]
 }

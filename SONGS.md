@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 166 個不同曲名、193 個可播放版本，總時長 12:04:16。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 167 個不同曲名、194 個可播放版本，總時長 12:09:04。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -197,3 +197,4 @@
 | 191 | [乱舞のメロディ](https://neweffects.vercel.app/pv.html?track=191) | シド |
 | 192 | [明日はきっといい日になる](https://neweffects.vercel.app/pv.html?track=192) | おらふくん |
 | 193 | [キセキ](https://neweffects.vercel.app/pv.html?track=193) | UMM.com × しるぐりしゃけんがん |
+| 194 | [ライラック](https://neweffects.vercel.app/pv.html?track=194) | UMM.com |
