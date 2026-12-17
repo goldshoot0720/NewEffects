@@ -149,6 +149,7 @@ const ARTS = {
   track219: {src:'assets/ref/cast/danjoru-1.png', crop:[0,0,419,1044], faces:[[190,98]]},
   track220: {src:'assets/ref/cast/danjoru-1.png', crop:[0,0,419,1044], faces:[[190,98]]},
   track221: {src:'assets/ref/cast/bakuman-1.png', crop:[0,0,219,706], faces:[[98,77]]},
+  track222: {src:'assets/ref/cast/bakuman-1.png', crop:[0,0,219,706], faces:[[98,77]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -940,6 +941,9 @@ const SONGS = [
    category:{"kind":"anime","label":"男女の友情は成立する？（いや、しないっ!!）"}, cast:[["danjoru",0,"夏目悠宇","#4c60ae"],["danjoru",1,"犬塚日葵","#dd5375"],["danjoru",2,"榎本凛音","#307183"],["danjoru",3,"真木島慎司","#b8822c"],["danjoru",4,"犬塚雲雀","#775fa3"],["danjoru",5,"夏目咲良","#c84456"]]},
   {title:"現実という名の怪物と戦う者たち", ver:"高橋優", file:'genjitsu', subs:'genjitsu.srt', fill:'assets/ref/bakuman/genjitsu.json',
    theme:'wind', art:'track221', lead:1, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"バクマン。", kicker:"ED", tv:"バクマン。",
+   category:{"kind":"anime","label":"バクマン。"}, cast:[["bakuman",0,"亜豆美保","#4c60ae"],["bakuman",1,"真城最高","#dd5375"],["bakuman",2,"高木秋人","#307183"],["bakuman",3,"見吉香耶","#b8822c"]]},
+  {title:"Blue Bird", ver:"コブクロ", file:'blue-bird', subs:'blue-bird.srt', fill:'assets/ref/bakuman/blue-bird.json',
+   theme:'wind', art:'track222', lead:1, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"バクマン。", kicker:"OP", tv:"バクマン。",
    category:{"kind":"anime","label":"バクマン。"}, cast:[["bakuman",0,"亜豆美保","#4c60ae"],["bakuman",1,"真城最高","#dd5375"],["bakuman",2,"高木秋人","#307183"],["bakuman",3,"見吉香耶","#b8822c"]]}
 ];
 
