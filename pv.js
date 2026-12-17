@@ -127,6 +127,7 @@ const ARTS = {
   track197: {src:'assets/ref/cast/puniru-0.png', crop:[0,0,424,690], faces:[[235,203]]},
   track198: {src:'assets/ref/cast/puniru-0.png', crop:[0,0,424,690], faces:[[235,203]]},
   track199: {src:'assets/ref/cast/puniru-0.png', crop:[0,0,424,690], faces:[[235,203]]},
+  track200: {src:'assets/ref/cast/hanamaru-0.png', crop:[0,0,296,681], faces:[[168,86]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -852,7 +853,10 @@ const SONGS = [
    category:{"kind":"anime","label":"ぷにるはかわいいスライム"}, cast:[["puniru",0,"ぷにる","#4c60ae"]]},
   {title:"メルト", ver:"ぷにる（篠原侑）", file:'melt-puniru', subs:'melt-puniru.srt', fill:'assets/ref/puniru/melt-puniru.json',
    theme:'twilight', art:'track199', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"ぷにるはかわいいスライム", kicker:"COVER", tv:"ぷにるはかわいいスライム", originalArtist:"ryo",
-   category:{"kind":"anime","label":"ぷにるはかわいいスライム"}, cast:[["puniru",0,"ぷにる","#4c60ae"]]}
+   category:{"kind":"anime","label":"ぷにるはかわいいスライム"}, cast:[["puniru",0,"ぷにる","#4c60ae"]]},
+  {title:"ハナマル☆センセイション", ver:"犬山たまき×稲荷いろは×レグルシュ・ライオンハート", file:'hanamaru', subs:'hanamaru.srt', fill:'assets/ref/hanamaru/hanamaru.json',
+   theme:'summer', art:'track200', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"こどものじかん", kicker:"ED COVER", tv:"こどものじかん", compactIntro:true, originalArtist:"Little Non",
+   category:{"kind":"anime","label":"こどものじかん"}, cast:[["hanamaru",0,"犬山たまき","#4c60ae"],["hanamaru",1,"稲荷いろは","#dd5375"],["hanamaru",2,"レグルシュ・ライオンハート","#307183"]]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風

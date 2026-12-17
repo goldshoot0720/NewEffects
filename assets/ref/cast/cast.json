@@ -10137,5 +10137,52 @@
    ],
    "portrait": 654
   }
+ ],
+ "hanamaru": [
+  {
+   "name": "犬山たまき",
+   "sheet": "live/hanamaru-10.png",
+   "file": "hanamaru-0.png",
+   "intact": true,
+   "w": 296,
+   "h": 681,
+   "headX": 168,
+   "headY": 86,
+   "source": [
+    1089,
+    39
+   ],
+   "portrait": 655
+  },
+  {
+   "name": "稲荷いろは",
+   "sheet": "live/hanamaru-10.png",
+   "file": "hanamaru-1.png",
+   "intact": true,
+   "w": 381,
+   "h": 720,
+   "headX": 169,
+   "headY": 119,
+   "source": [
+    1443,
+    0
+   ],
+   "portrait": 656
+  },
+  {
+   "name": "レグルシュ・ライオンハート",
+   "sheet": "live/hanamaru-10.png",
+   "file": "hanamaru-2.png",
+   "intact": true,
+   "w": 340,
+   "h": 691,
+   "headX": 176,
+   "headY": 92,
+   "source": [
+    1804,
+    29
+   ],
+   "portrait": 657
+  }
  ]
 }
