@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 195 個不同曲名、222 個可播放版本，總時長 13:57:35。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 196 個不同曲名、223 個可播放版本，總時長 14:01:29。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -226,3 +226,4 @@
 | 220 | [Dear my Soleil](https://neweffects.vercel.app/pv.html?track=220) | 立花日菜 |
 | 221 | [現実という名の怪物と戦う者たち](https://neweffects.vercel.app/pv.html?track=221) | 高橋優 |
 | 222 | [Blue Bird](https://neweffects.vercel.app/pv.html?track=222) | コブクロ |
+| 223 | [100V→V☆伝説](https://neweffects.vercel.app/pv.html?track=223) | 菊花はる |

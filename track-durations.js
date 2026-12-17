@@ -2,6 +2,7 @@
 window.TrackSeconds = Object.freeze({
   "$・¥・€.mp3": 218.674729,
   "1000のバイオリン.mp3": 272.68,
+  "100vv.mp3": 234.208083,
   "65535.mp3": 193.088,
   "Agitato.mp3": 201.967167,
   "Chase the Light!.mp3": 221.773792,

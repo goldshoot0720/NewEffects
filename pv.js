@@ -150,6 +150,7 @@ const ARTS = {
   track220: {src:'assets/ref/cast/danjoru-1.png', crop:[0,0,419,1044], faces:[[190,98]]},
   track221: {src:'assets/ref/cast/bakuman-1.png', crop:[0,0,219,706], faces:[[98,77]]},
   track222: {src:'assets/ref/cast/bakuman-1.png', crop:[0,0,219,706], faces:[[98,77]]},
+  track223: {src:'assets/ref/cast/haru-0.png', crop:[0,0,351,879], faces:[[179,102]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -944,7 +945,10 @@ const SONGS = [
    category:{"kind":"anime","label":"バクマン。"}, cast:[["bakuman",0,"亜豆美保","#4c60ae"],["bakuman",1,"真城最高","#dd5375"],["bakuman",2,"高木秋人","#307183"],["bakuman",3,"見吉香耶","#b8822c"]]},
   {title:"Blue Bird", ver:"コブクロ", file:'blue-bird', subs:'blue-bird.srt', fill:'assets/ref/bakuman/blue-bird.json',
    theme:'wind', art:'track222', lead:1, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"バクマン。", kicker:"OP", tv:"バクマン。",
-   category:{"kind":"anime","label":"バクマン。"}, cast:[["bakuman",0,"亜豆美保","#4c60ae"],["bakuman",1,"真城最高","#dd5375"],["bakuman",2,"高木秋人","#307183"],["bakuman",3,"見吉香耶","#b8822c"]]}
+   category:{"kind":"anime","label":"バクマン。"}, cast:[["bakuman",0,"亜豆美保","#4c60ae"],["bakuman",1,"真城最高","#dd5375"],["bakuman",2,"高木秋人","#307183"],["bakuman",3,"見吉香耶","#b8822c"]]},
+  {title:"100V→V☆伝説", ver:"菊花はる", file:'100vv', subs:'100vv.srt', fill:'assets/ref/haru/100vv.json',
+   theme:'sunrise', art:'track223', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"Moi Records", kicker:"Moi Records", compactIntro:true,
+   category:{"kind":"artist","label":"Moi Records"}, cast:[["haru",0,"菊花はる","#4c60ae"]]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風

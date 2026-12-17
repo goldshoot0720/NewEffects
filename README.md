@@ -39,7 +39,7 @@
 
 ## 歌曲清單
 
-**共 222 個可播放版本，涵蓋 195 個不同曲名，總時長 13:57:35。** 各版本按播放器的分類與曲目順序編為 01–222，點選歌名即可播放。
+**共 223 個可播放版本，涵蓋 196 個不同曲名，總時長 14:01:29。** 各版本按播放器的分類與曲目順序編為 01–223，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 
@@ -267,6 +267,7 @@
 | 220 | [Dear my Soleil](https://neweffects.vercel.app/pv.html?track=220) | 立花日菜 |
 | 221 | [現実という名の怪物と戦う者たち](https://neweffects.vercel.app/pv.html?track=221) | 高橋優 |
 | 222 | [Blue Bird](https://neweffects.vercel.app/pv.html?track=222) | コブクロ |
+| 223 | [100V→V☆伝説](https://neweffects.vercel.app/pv.html?track=223) | 菊花はる |
 
 ## 啟動
 
