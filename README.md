@@ -39,7 +39,7 @@
 
 ## 歌曲清單
 
-**總歌曲數：105 個可播放版本，涵蓋 78 個不同曲名。** 各版本按播放器的分類與曲目順序編為 01–105，點選歌名即可播放。
+**總歌曲數：117 個可播放版本，涵蓋 90 個不同曲名。** 各版本按播放器的分類與曲目順序編為 01–117，點選歌名即可播放。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -148,6 +148,18 @@
 | 103 | [Agitato](https://neweffects.vercel.app/pv.html?track=103) | 花海咲季・葛城リーリヤ・花海佑芽 |
 | 104 | [世界一可愛い私](https://neweffects.vercel.app/pv.html?track=104) | 藤田ことね |
 | 105 | [Love & Joy](https://neweffects.vercel.app/pv.html?track=105) | 紫雲清夏 |
+| 106 | [プラネタリウム](https://neweffects.vercel.app/pv.html?track=106) | LiGHTs |
+| 107 | [私たちのSTARTRAIL](https://neweffects.vercel.app/pv.html?track=107) | ラピスリライツ・スターズ |
+| 108 | [700,000,000,000,000,000,000,000の空で](https://neweffects.vercel.app/pv.html?track=108) | LiGHTs |
+| 109 | [BAD SURPRISE](https://neweffects.vercel.app/pv.html?track=109) | 天狼群 |
+| 110 | [すーぱーびっぐらぶ！](https://neweffects.vercel.app/pv.html?track=110) | 天狼群 |
+| 111 | [Another World](https://neweffects.vercel.app/pv.html?track=111) | A応P |
+| 112 | [純情エモーショナル](https://neweffects.vercel.app/pv.html?track=112) | 全員歌唱ver. |
+| 113 | [恥ずかしいか青春は](https://neweffects.vercel.app/pv.html?track=113) | 音ノ瀬らこ |
+| 114 | [キミに100パーセント](https://neweffects.vercel.app/pv.html?track=114) | 虹深°ぬふ |
+| 115 | [Zzz](https://neweffects.vercel.app/pv.html?track=115) | 虹深°ぬふ |
+| 116 | [ミカヅキ](https://neweffects.vercel.app/pv.html?track=116) | ゆらぎゆら |
+| 117 | [ロックンロールは鳴り止まないっ](https://neweffects.vercel.app/pv.html?track=117) | メーメントヴァニタス |
 
 ## 啟動
 

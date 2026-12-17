@@ -77,6 +77,18 @@ const growup=groups.find(g=>g.label==='グロウアップショウ ～ひまわ�
 assert.deepEqual(Array.from(growup.items,s=>s.index).sort((a,b)=>a-b),[8,52]);
 assert.ok(!groups.some(g=>g.id==='song:yurariyureru'),'romanized audio filenames must not create their own category');
 const memories=groups.find(g=>g.items.some(s=>s.index===46));
+for(const [label,key,size,n] of [['Lapis Re:LiGHTs','lights',5,3],['ばっどがーる','tenro',4,2],['異世界はスマートフォンとともに。','isesuma',7,2],['ミリプロ','mil',12,4],['RIOT MUSIC','riot',11,1]]){
+  const group=groups.find(g=>g.label===label);
+  assert.equal(group.items.length,n);
+  assert.equal(gallery[key].length,size);
+  for(const song of group.items){
+    const alt=DEFAULT_SONGS.find(s=>s.subs===song.subs);
+    assert.equal(alt.cast,key);
+    assert.equal(alt.lead,song.lead);
+    assert.deepEqual(Array.from(song.cast,m=>m[2]),gallery[key].map(m=>m.name));
+    if(group.kind==='artist') assert.equal(gallery[key][song.lead].name,song.ver);
+  }
+}
 const hatsuboshi=groups.find(g=>g.label==='学園アイドルマスター');
 assert.equal(hatsuboshi.kind,'game');
 assert.deepEqual(Array.from(hatsuboshi.items,s=>s.title),['メタモルフォーゼ','自己肯定感爆上げ↑↑しゅきしゅきソング','Agitato','世界一可愛い私','Love & Joy']);

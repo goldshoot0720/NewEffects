@@ -3761,5 +3761,600 @@
    ],
    "portrait": 234
   }
+ ],
+ "lights": [
+  {
+   "file": "lights-0.png",
+   "sheet": "live/lights-0.png",
+   "name": "ラヴィ",
+   "intact": true,
+   "w": 340,
+   "h": 726,
+   "headX": 204,
+   "headY": 82,
+   "source": [
+    344,
+    1
+   ],
+   "portrait": 235
+  },
+  {
+   "file": "lights-1.png",
+   "sheet": "live/lights-0.png",
+   "name": "ロゼッタ",
+   "intact": true,
+   "w": 295,
+   "h": 721,
+   "headX": 136,
+   "headY": 81,
+   "source": [
+    925,
+    4
+   ],
+   "portrait": 236
+  },
+  {
+   "file": "lights-2.png",
+   "sheet": "live/lights-0.png",
+   "name": "ティアラ",
+   "intact": true,
+   "w": 313,
+   "h": 720,
+   "headX": 154,
+   "headY": 81,
+   "source": [
+    1460,
+    7
+   ],
+   "portrait": 237
+  },
+  {
+   "file": "lights-3.png",
+   "sheet": "live/lights-3.png",
+   "name": "アシュレイ",
+   "intact": true,
+   "w": 370,
+   "h": 901,
+   "headX": 175,
+   "headY": 101,
+   "source": [
+    412,
+    -8
+   ],
+   "portrait": 238
+  },
+  {
+   "file": "lights-4.png",
+   "sheet": "live/lights-3.png",
+   "name": "リネット",
+   "intact": true,
+   "w": 301,
+   "h": 884,
+   "headX": 135,
+   "headY": 99,
+   "source": [
+    1038,
+    1
+   ],
+   "portrait": 239
+  }
+ ],
+ "tenro": [
+  {
+   "file": "tenro-0.png",
+   "sheet": "live/tenro-0.png",
+   "name": "水鳥亜鳥",
+   "intact": true,
+   "w": 346,
+   "h": 883,
+   "headX": 172,
+   "headY": 99,
+   "source": [
+    129,
+    3
+   ],
+   "portrait": 240
+  },
+  {
+   "file": "tenro-1.png",
+   "sheet": "live/tenro-0.png",
+   "name": "瑠璃葉るら",
+   "intact": true,
+   "w": 280,
+   "h": 885,
+   "headX": 146,
+   "headY": 99,
+   "source": [
+    532,
+    -1
+   ],
+   "portrait": 241
+  },
+  {
+   "file": "tenro-2.png",
+   "sheet": "live/tenro-0.png",
+   "name": "優谷優",
+   "intact": true,
+   "w": 301,
+   "h": 875,
+   "headX": 121,
+   "headY": 98,
+   "source": [
+    936,
+    9
+   ],
+   "portrait": 242
+  },
+  {
+   "file": "tenro-3.png",
+   "sheet": "live/tenro-0.png",
+   "name": "涼風涼",
+   "intact": true,
+   "w": 309,
+   "h": 884,
+   "headX": 132,
+   "headY": 99,
+   "source": [
+    1317,
+    0
+   ],
+   "portrait": 243
+  }
+ ],
+ "isesuma": [
+  {
+   "file": "isesuma-0.png",
+   "sheet": "live/isesuma-0.png",
+   "name": "望月冬夜",
+   "intact": true,
+   "w": 367,
+   "h": 894,
+   "headX": 163,
+   "headY": 100,
+   "source": [
+    193,
+    -1
+   ],
+   "portrait": 244
+  },
+  {
+   "file": "isesuma-1.png",
+   "sheet": "live/isesuma-0.png",
+   "name": "ユミナ・エルネア・ベルファスト",
+   "intact": true,
+   "w": 405,
+   "h": 876,
+   "headX": 197,
+   "headY": 98,
+   "source": [
+    682,
+    14
+   ],
+   "portrait": 245
+  },
+  {
+   "file": "isesuma-2.png",
+   "sheet": "live/isesuma-0.png",
+   "name": "スゥシィ・エルネア・オルトリンデ",
+   "intact": true,
+   "w": 394,
+   "h": 809,
+   "headX": 180,
+   "headY": 91,
+   "source": [
+    1191,
+    80
+   ],
+   "portrait": 246
+  },
+  {
+   "file": "isesuma-3.png",
+   "sheet": "live/isesuma-3.png",
+   "name": "エルゼ・シルエスカ",
+   "intact": true,
+   "w": 327,
+   "h": 782,
+   "headX": 163,
+   "headY": 88,
+   "source": [
+    120,
+    13
+   ],
+   "portrait": 247
+  },
+  {
+   "file": "isesuma-4.png",
+   "sheet": "live/isesuma-3.png",
+   "name": "リンゼ・シルエスカ",
+   "intact": true,
+   "w": 281,
+   "h": 777,
+   "headX": 141,
+   "headY": 87,
+   "source": [
+    577,
+    19
+   ],
+   "portrait": 248
+  },
+  {
+   "file": "isesuma-5.png",
+   "sheet": "live/isesuma-3.png",
+   "name": "九重八重",
+   "intact": true,
+   "w": 397,
+   "h": 807,
+   "headX": 226,
+   "headY": 91,
+   "source": [
+    963,
+    -8
+   ],
+   "portrait": 249
+  },
+  {
+   "file": "isesuma-6.png",
+   "sheet": "live/isesuma-3.png",
+   "name": "リーン",
+   "intact": true,
+   "w": 384,
+   "h": 791,
+   "headX": 192,
+   "headY": 89,
+   "source": [
+    1464,
+    3
+   ],
+   "portrait": 250
+  }
+ ],
+ "mil": [
+  {
+   "file": "mil-0.png",
+   "sheet": "live/mil-0.png",
+   "name": "甘狼このみ",
+   "intact": true,
+   "w": 939,
+   "h": 1213,
+   "headX": 479,
+   "headY": 291,
+   "source": [
+    -8,
+    -5
+   ],
+   "portrait": 251
+  },
+  {
+   "file": "mil-1.png",
+   "sheet": "live/mil-1.png",
+   "name": "音ノ乃のの",
+   "intact": true,
+   "w": 828,
+   "h": 1190,
+   "headX": 323,
+   "headY": 238,
+   "source": [
+    62,
+    18
+   ],
+   "portrait": 252
+  },
+  {
+   "file": "mil-2.png",
+   "sheet": "live/mil-2.png",
+   "name": "あくび・でもんすぺーど",
+   "intact": true,
+   "w": 944,
+   "h": 1204,
+   "headX": 463,
+   "headY": 385,
+   "source": [
+    -8,
+    4
+   ],
+   "portrait": 253
+  },
+  {
+   "file": "mil-3.png",
+   "sheet": "live/mil-3.png",
+   "name": "音ノ瀬らこ",
+   "intact": true,
+   "w": 927,
+   "h": 1162,
+   "headX": 510,
+   "headY": 198,
+   "source": [
+    2,
+    46
+   ],
+   "portrait": 254
+  },
+  {
+   "file": "mil-4.png",
+   "sheet": "live/mil-4.png",
+   "name": "ゆらぎゆら",
+   "intact": true,
+   "w": 955,
+   "h": 1149,
+   "headX": 506,
+   "headY": 207,
+   "source": [
+    -8,
+    59
+   ],
+   "portrait": 255
+  },
+  {
+   "file": "mil-5.png",
+   "sheet": "live/mil-5.png",
+   "name": "小廻こま",
+   "intact": true,
+   "w": 945,
+   "h": 1212,
+   "headX": 520,
+   "headY": 182,
+   "source": [
+    -2,
+    -4
+   ],
+   "portrait": 256
+  },
+  {
+   "file": "mil-6.png",
+   "sheet": "live/mil-6.png",
+   "name": "眠雲ツクリ",
+   "intact": true,
+   "w": 949,
+   "h": 1209,
+   "headX": 560,
+   "headY": 145,
+   "source": [
+    -3,
+    -1
+   ],
+   "portrait": 257
+  },
+  {
+   "file": "mil-7.png",
+   "sheet": "live/mil-7.png",
+   "name": "雨夜リズ",
+   "intact": true,
+   "w": 953,
+   "h": 1209,
+   "headX": 457,
+   "headY": 169,
+   "source": [
+    -6,
+    -1
+   ],
+   "portrait": 258
+  },
+  {
+   "file": "mil-8.png",
+   "sheet": "live/mil-8.png",
+   "name": "虹深°ぬふ",
+   "intact": true,
+   "w": 791,
+   "h": 1153,
+   "headX": 419,
+   "headY": 231,
+   "source": [
+    58,
+    55
+   ],
+   "portrait": 259
+  },
+  {
+   "file": "mil-9.png",
+   "sheet": "live/mil-9.png",
+   "name": "夕霧レイ",
+   "intact": true,
+   "w": 727,
+   "h": 1156,
+   "headX": 436,
+   "headY": 220,
+   "source": [
+    90,
+    52
+   ],
+   "portrait": 260
+  },
+  {
+   "file": "mil-10.png",
+   "sheet": "live/mil-10.png",
+   "name": "鹿乃まほろ",
+   "intact": true,
+   "w": 684,
+   "h": 1192,
+   "headX": 417,
+   "headY": 226,
+   "source": [
+    88,
+    16
+   ],
+   "portrait": 261
+  },
+  {
+   "file": "mil-11.png",
+   "sheet": "live/mil-11.png",
+   "name": "海琳あおい",
+   "intact": true,
+   "w": 947,
+   "h": 1207,
+   "headX": 474,
+   "headY": 169,
+   "source": [
+    0,
+    1
+   ],
+   "portrait": 262
+  }
+ ],
+ "riot": [
+  {
+   "file": "riot-0.png",
+   "sheet": "live/riot-0.png",
+   "name": "朝倉杏子",
+   "intact": true,
+   "w": 1306,
+   "h": 2152,
+   "headX": 575,
+   "headY": 258,
+   "source": [
+    483,
+    40
+   ],
+   "portrait": 263
+  },
+  {
+   "file": "riot-1.png",
+   "sheet": "live/riot-1.png",
+   "name": "皇美緒奈",
+   "intact": true,
+   "w": 1369,
+   "h": 2209,
+   "headX": 876,
+   "headY": 243,
+   "source": [
+    144,
+    15
+   ],
+   "portrait": 264
+  },
+  {
+   "file": "riot-2.png",
+   "sheet": "live/riot-2.png",
+   "name": "伊月知世",
+   "intact": true,
+   "w": 1097,
+   "h": 2159,
+   "headX": 351,
+   "headY": 216,
+   "source": [
+    603,
+    34
+   ],
+   "portrait": 265
+  },
+  {
+   "file": "riot-3.png",
+   "sheet": "live/riot-3.png",
+   "name": "白河しらせ",
+   "intact": true,
+   "w": 972,
+   "h": 2215,
+   "headX": 418,
+   "headY": 288,
+   "source": [
+    625,
+    8
+   ],
+   "portrait": 266
+  },
+  {
+   "file": "riot-4.png",
+   "sheet": "live/riot-4.png",
+   "name": "時庭らんぜ",
+   "intact": true,
+   "w": 1493,
+   "h": 2248,
+   "headX": 717,
+   "headY": 247,
+   "source": [
+    391,
+    -8
+   ],
+   "portrait": 267
+  },
+  {
+   "file": "riot-5.png",
+   "sheet": "live/riot-5.png",
+   "name": "ミナミイズミ",
+   "intact": true,
+   "w": 929,
+   "h": 2193,
+   "headX": 576,
+   "headY": 219,
+   "source": [
+    552,
+    35
+   ],
+   "portrait": 268
+  },
+  {
+   "file": "riot-6.png",
+   "sheet": "live/riot-6.png",
+   "name": "朱名",
+   "intact": true,
+   "w": 886,
+   "h": 2182,
+   "headX": 354,
+   "headY": 218,
+   "source": [
+    673,
+    25
+   ],
+   "portrait": 269
+  },
+  {
+   "file": "riot-7.png",
+   "sheet": "live/riot-7.png",
+   "name": "メーメントヴァニタス",
+   "intact": true,
+   "w": 1515,
+   "h": 2084,
+   "headX": 667,
+   "headY": 313,
+   "source": [
+    392,
+    74
+   ],
+   "portrait": 270
+  },
+  {
+   "file": "riot-8.png",
+   "sheet": "live/riot-8.png",
+   "name": "電信柱ちゃん",
+   "intact": true,
+   "w": 1115,
+   "h": 2213,
+   "headX": 613,
+   "headY": 288,
+   "source": [
+    485,
+    3
+   ],
+   "portrait": 271
+  },
+  {
+   "file": "riot-9.png",
+   "sheet": "live/riot-9.png",
+   "name": "宮島ルシェル",
+   "intact": true,
+   "w": 958,
+   "h": 2218,
+   "headX": 479,
+   "headY": 222,
+   "source": [
+    639,
+    4
+   ],
+   "portrait": 272
+  },
+  {
+   "file": "riot-10.png",
+   "sheet": "live/riot-10.png",
+   "name": "傘屋くぐる",
+   "intact": true,
+   "w": 999,
+   "h": 1926,
+   "headX": 669,
+   "headY": 308,
+   "source": [
+    472,
+    146
+   ],
+   "portrait": 273
+  }
  ]
 }

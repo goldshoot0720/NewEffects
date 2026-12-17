@@ -34,6 +34,14 @@ const ARTS = {
   agitato: {src:'assets/ref/cast/hatsuboshi-0.png', crop:[0,0,1114,1496], faces:[[577,168]]},
   kawaii: {src:'assets/ref/cast/hatsuboshi-2.png', crop:[0,0,1186,1482], faces:[[675,167]]},
   love: {src:'assets/ref/cast/hatsuboshi-6.png', crop:[0,0,1373,1513], faces:[[704,170]]},
+  lights: {src:'assets/ref/lights/cover.webp', crop:[0,0,568,568], faces:[[184,398],[271,358],[408,311],[118,334],[77,310]]},
+  tenro: {src:'assets/ref/tenro/cover.webp', crop:[0,0,568,568], faces:[[80,132],[220,250],[344,240],[486,201]]},
+  isesuma: {src:'assets/ref/isesuma/cover.webp', crop:[0,0,607,720], faces:[[365,330],[255,320],[226,451],[202,226],[145,332],[379,216],[300,136]]},
+  rako: {src:'assets/ref/cast/mil-3.png', crop:[0,0,927,1162], faces:[[510,198]]},
+  nufu: {src:'assets/ref/cast/mil-8.png', crop:[0,0,791,1153], faces:[[419,231]]},
+  zzz: {src:'assets/ref/cast/mil-8.png', crop:[0,0,791,1153], faces:[[419,231]]},
+  moon: {src:'assets/ref/cast/mil-4.png', crop:[0,0,955,1149], faces:[[506,207]]},
+  rock: {src:'assets/ref/cast/riot-7.png', crop:[0,0,1515,2084], faces:[[667,313]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -477,7 +485,43 @@ const SONGS = [
     {title:'Love & Joy', ver:'紫雲清夏', file:'Love & Joy', subs:'Love & Joy.srt', fill:'assets/ref/hatsuboshi/love.json',
      theme:'twilight', art:'love', lead:6, centers:[6]}
   ].map(track=>({...track, series:'学園アイドルマスター', kicker:'初星学園', noBike:true,
-    cast:[['hatsuboshi',0,'花海咲季','#d64c55'],['hatsuboshi',1,'月村手毬','#3177a9'],['hatsuboshi',2,'藤田ことね','#dc9334'],['hatsuboshi',3,'有村麻央','#9a6986'],['hatsuboshi',4,'葛城リーリヤ','#8d89cc'],['hatsuboshi',5,'倉本千奈','#ce7543'],['hatsuboshi',6,'紫雲清夏','#307d65'],['hatsuboshi',7,'篠澤広','#74898b'],['hatsuboshi',8,'姫崎莉波','#cc7d8b'],['hatsuboshi',9,'花海佑芽','#c75728'],['hatsuboshi',10,'秦谷美鈴','#524573'],['hatsuboshi',11,'十王星南','#b78c3b'],['hatsuboshi',12,'雨夜燕','#4b567a'],['hatsuboshi',13,'氷渡香名江','#2e7981'],['hatsuboshi',14,'根緒亜紗里','#88678a']]}))
+    cast:[['hatsuboshi',0,'花海咲季','#d64c55'],['hatsuboshi',1,'月村手毬','#3177a9'],['hatsuboshi',2,'藤田ことね','#dc9334'],['hatsuboshi',3,'有村麻央','#9a6986'],['hatsuboshi',4,'葛城リーリヤ','#8d89cc'],['hatsuboshi',5,'倉本千奈','#ce7543'],['hatsuboshi',6,'紫雲清夏','#307d65'],['hatsuboshi',7,'篠澤広','#74898b'],['hatsuboshi',8,'姫崎莉波','#cc7d8b'],['hatsuboshi',9,'花海佑芽','#c75728'],['hatsuboshi',10,'秦谷美鈴','#524573'],['hatsuboshi',11,'十王星南','#b78c3b'],['hatsuboshi',12,'雨夜燕','#4b567a'],['hatsuboshi',13,'氷渡香名江','#2e7981'],['hatsuboshi',14,'根緒亜紗里','#88678a']]})),
+  {title:'プラネタリウム', ver:'LiGHTs', file:'planetarium', subs:'planetarium.srt', fill:'assets/ref/lights/planet.json',
+   theme:'twilight', art:'lights', lead:2, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'Lapis Re:LiGHTs', series:'Lapis Re:LiGHTs', kicker:'ED',
+   cast:[['lights',0,'ラヴィ','#efaf19'],['lights',1,'ロゼッタ','#4154af'],['lights',2,'ティアラ','#e56456'],['lights',3,'アシュレイ','#a172b0'],['lights',4,'リネット','#57a665']]},
+  {title:'私たちのSTARTRAIL', ver:'ラピスリライツ・スターズ', file:'our-startrail', subs:'our-startrail.srt', fill:'assets/ref/lights/trail.json',
+   theme:'wind', art:'lights', lead:2, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'Lapis Re:LiGHTs', series:'Lapis Re:LiGHTs', kicker:'OP',
+   cast:[['lights',0,'ラヴィ','#efaf19'],['lights',1,'ロゼッタ','#4154af'],['lights',2,'ティアラ','#e56456'],['lights',3,'アシュレイ','#a172b0'],['lights',4,'リネット','#57a665']]},
+  {title:'700,000,000,000,000,000,000,000の空で', ver:'LiGHTs', file:'sky-full-of-magic', subs:'sky-full-of-magic.srt', fill:'assets/ref/lights/sky.json',
+   theme:'summer', art:'lights', lead:1, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'Lapis Re:LiGHTs', series:'Lapis Re:LiGHTs', kicker:'LiGHTs',
+   cast:[['lights',0,'ラヴィ','#efaf19'],['lights',1,'ロゼッタ','#4154af'],['lights',2,'ティアラ','#e56456'],['lights',3,'アシュレイ','#a172b0'],['lights',4,'リネット','#57a665']]},
+  {title:'BAD SURPRISE', ver:'天狼群', file:'bad-surprise', subs:'bad-surprise.srt', fill:'assets/ref/tenro/bad.json',
+   theme:'sunrise', art:'tenro', lead:2, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'ばっどがーる', series:'ばっどがーる', kicker:'ED',
+   cast:[['tenro',0,'水鳥亜鳥','#d84555'],['tenro',1,'瑠璃葉るら','#09745f'],['tenro',2,'優谷優','#773569'],['tenro',3,'涼風涼','#54abdc']]},
+  {title:'すーぱーびっぐらぶ！', ver:'天狼群', file:'super-big-love', subs:'super-big-love.srt', fill:'assets/ref/tenro/big.json',
+   theme:'summer', art:'tenro', lead:2, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'ばっどがーる', series:'ばっどがーる', kicker:'OP',
+   cast:[['tenro',0,'水鳥亜鳥','#d84555'],['tenro',1,'瑠璃葉るら','#09745f'],['tenro',2,'優谷優','#773569'],['tenro',3,'涼風涼','#54abdc']]},
+  {title:'Another World', ver:'A応P', file:'another-world', subs:'another-world.srt', fill:'assets/ref/isesuma/world.json',
+   theme:'wind', art:'isesuma', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'異世界はスマートフォンとともに。', series:'異世界はスマートフォンとともに。', kicker:'OP',
+   cast:[['isesuma',0,'望月冬夜','#324881'],['isesuma',1,'ユミナ・エルネア・ベルファスト','#d49529'],['isesuma',2,'スゥシィ・エルネア・オルトリンデ','#f4818a'],['isesuma',3,'エルゼ・シルエスカ','#997acd'],['isesuma',4,'リンゼ・シルエスカ','#629ed2'],['isesuma',5,'九重八重','#df4e65'],['isesuma',6,'リーン','#8495b1']]},
+  {title:'純情エモーショナル', ver:'全員歌唱ver.', file:'junjou-emotional', subs:'junjou-emotional.srt', fill:'assets/ref/isesuma/jun.json',
+   theme:'sunrise', art:'isesuma', lead:1, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, tv:'異世界はスマートフォンとともに。', series:'異世界はスマートフォンとともに。', kicker:'ED',
+   cast:[['isesuma',0,'望月冬夜','#324881'],['isesuma',1,'ユミナ・エルネア・ベルファスト','#d49529'],['isesuma',2,'スゥシィ・エルネア・オルトリンデ','#f4818a'],['isesuma',3,'エルゼ・シルエスカ','#997acd'],['isesuma',4,'リンゼ・シルエスカ','#629ed2'],['isesuma',5,'九重八重','#df4e65'],['isesuma',6,'リーン','#8495b1']]},
+  {title:'恥ずかしいか青春は', ver:'音ノ瀬らこ', file:'hazukashiika-seishunwa', subs:'hazukashiika-seishunwa.srt', fill:'assets/ref/mil/rako.json',
+   theme:'summer', art:'rako', lead:3, noBike:true, roster:true, series:'ミリプロ', kicker:'COVER',
+   cast:[['mil',0,'甘狼このみ','#4c60ae'],['mil',1,'音ノ乃のの','#dd5375'],['mil',2,'あくび・でもんすぺーど','#307183'],['mil',3,'音ノ瀬らこ','#b8822c'],['mil',4,'ゆらぎゆら','#4c60ae'],['mil',5,'小廻こま','#dd5375'],['mil',6,'眠雲ツクリ','#307183'],['mil',7,'雨夜リズ','#b8822c'],['mil',8,'虹深°ぬふ','#4c60ae'],['mil',9,'夕霧レイ','#dd5375'],['mil',10,'鹿乃まほろ','#307183'],['mil',11,'海琳あおい','#b8822c']]},
+  {title:'キミに100パーセント', ver:'虹深°ぬふ', file:'kimi-ni-100-percent', subs:'kimi-ni-100-percent.srt', fill:'assets/ref/mil/nufu.json',
+   theme:'sunrise', art:'nufu', lead:8, noBike:true, roster:true, series:'ミリプロ', kicker:'COVER',
+   cast:[['mil',0,'甘狼このみ','#4c60ae'],['mil',1,'音ノ乃のの','#dd5375'],['mil',2,'あくび・でもんすぺーど','#307183'],['mil',3,'音ノ瀬らこ','#b8822c'],['mil',4,'ゆらぎゆら','#4c60ae'],['mil',5,'小廻こま','#dd5375'],['mil',6,'眠雲ツクリ','#307183'],['mil',7,'雨夜リズ','#b8822c'],['mil',8,'虹深°ぬふ','#4c60ae'],['mil',9,'夕霧レイ','#dd5375'],['mil',10,'鹿乃まほろ','#307183'],['mil',11,'海琳あおい','#b8822c']]},
+  {title:'Zzz', ver:'虹深°ぬふ', file:'zzz', subs:'zzz.srt', fill:'assets/ref/mil/zzz.json',
+   theme:'twilight', art:'zzz', lead:8, noBike:true, roster:true, series:'ミリプロ', kicker:'COVER',
+   cast:[['mil',0,'甘狼このみ','#4c60ae'],['mil',1,'音ノ乃のの','#dd5375'],['mil',2,'あくび・でもんすぺーど','#307183'],['mil',3,'音ノ瀬らこ','#b8822c'],['mil',4,'ゆらぎゆら','#4c60ae'],['mil',5,'小廻こま','#dd5375'],['mil',6,'眠雲ツクリ','#307183'],['mil',7,'雨夜リズ','#b8822c'],['mil',8,'虹深°ぬふ','#4c60ae'],['mil',9,'夕霧レイ','#dd5375'],['mil',10,'鹿乃まほろ','#307183'],['mil',11,'海琳あおい','#b8822c']]},
+  {title:'ミカヅキ', ver:'ゆらぎゆら', file:'mikazuki', subs:'mikazuki.srt', fill:'assets/ref/mil/moon.json',
+   theme:'wind', art:'moon', lead:4, noBike:true, roster:true, series:'ミリプロ', kicker:'COVER',
+   cast:[['mil',0,'甘狼このみ','#4c60ae'],['mil',1,'音ノ乃のの','#dd5375'],['mil',2,'あくび・でもんすぺーど','#307183'],['mil',3,'音ノ瀬らこ','#b8822c'],['mil',4,'ゆらぎゆら','#4c60ae'],['mil',5,'小廻こま','#dd5375'],['mil',6,'眠雲ツクリ','#307183'],['mil',7,'雨夜リズ','#b8822c'],['mil',8,'虹深°ぬふ','#4c60ae'],['mil',9,'夕霧レイ','#dd5375'],['mil',10,'鹿乃まほろ','#307183'],['mil',11,'海琳あおい','#b8822c']]},
+  {title:'ロックンロールは鳴り止まないっ', ver:'メーメントヴァニタス', file:'rock-and-roll', subs:'rock-and-roll.srt', fill:'assets/ref/riot/rock.json',
+   theme:'twilight', art:'rock', lead:7, noBike:true, roster:true, series:'RIOT MUSIC', kicker:'COVER',
+   cast:[['riot',0,'朝倉杏子','#4c60ae'],['riot',1,'皇美緒奈','#dd5375'],['riot',2,'伊月知世','#307183'],['riot',3,'白河しらせ','#b8822c'],['riot',4,'時庭らんぜ','#4c60ae'],['riot',5,'ミナミイズミ','#dd5375'],['riot',6,'朱名','#307183'],['riot',7,'メーメントヴァニタス','#b8822c'],['riot',8,'電信柱ちゃん','#4c60ae'],['riot',9,'宮島ルシェル','#dd5375'],['riot',10,'傘屋くぐる','#307183']]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -655,7 +699,7 @@ const CHARACTER_GROUPS = song.cast[0][0] === 'anaru'
   ? [{sheet:'aiura', title:'あいうら · 奏香・彩生・歩子', src:'assets/ref/aiura-group.png', colors:['#7fbfba','#ffe3b2'], count:3, solo:true}]
   : song.cast[0][0] === 'growup'
   ? [{sheet:'growup', title:'ひまわりサーカス · 十人', src:'assets/ref/growup/group.png', colors:['#e8a72f','#ffd968'], count:10, solo:true}]
-  : ['major','since','ace','unmei','gnosina','gnosina1','gnosinaBeyond','shiunji','lemon','turkey','kirare','ortensia'].includes(song.cast[0][0])
+  : ['major','since','ace','unmei','gnosina','gnosina1','gnosinaBeyond','shiunji','lemon','turkey','kirare','ortensia','lights','tenro','isesuma','mil','riot'].includes(song.cast[0][0])
   ? [{sheet:song.cast[0][0], title:song.series, src:ART.src, colors:[T.accent,T.cool], count:MEMBERS.length, indices:MEMBERS.map(m=>m.idx), solo:true, lineup:true}]
   : song.cast[0][0] === 'hatsuboshi'
   ? [{sheet:'hatsuboshi',title:song.kicker,src:ART.src,colors:[T.accent,T.cool],count:MEMBERS.length,solo:true}]
@@ -2421,6 +2465,75 @@ function hud(t, sh){
 }
 
 // 初星學園官網提供半身圖。用靜態唱片封套展示原構圖，歌曲進度與字幕另繪。
+// 靜態藝人與作品名冊。主唱保持固定，整頁換版不受快轉或重播影響。
+function rosterSleeve(page,people){
+  const canvas=mk(W,H),ctx=canvas.getContext('2d');
+  const ink=T.deep, paper=T.pastel[0], accent=T.accent;
+  const rect=(color,x,y,w,h)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h);};
+  function text(value,x,y,size,color,max,align='left',family=FONT.jp){
+    ctx.fillStyle=color;ctx.textAlign=align;ctx.font='700 '+size+'px '+family;
+    ctx.fillText(value,x,y,max);
+  }
+  rect('#101526',0,0,W,H);
+  rect(ink,0,0,W,730);
+  rect(paper,0,0,914,730);
+  ctx.save();ctx.beginPath();ctx.rect(0,0,914,730);ctx.clip();
+  for(let r=262;r<630;r+=20){
+    ctx.beginPath();ctx.arc(648,590,r,0,2*Math.PI);ctx.strokeStyle=ink+'17';ctx.lineWidth=2;ctx.stroke();
+  }
+  rect(accent,0,0,22,730);
+  rect(ink,66,56,190,52);
+  text('TRACK '+(position+1),161,91,25,'#fff',165,'center',FONT.mono);
+  text(song.series,280,92,32,ink,572);
+  text(song.title,62,217,78,ink,790);
+  const duet=CENTERS.length>1;
+  const titles=song.voices||[song.ver];
+  if(!duet){
+    rect(ink,68,310,67,7);
+    text(song.kicker,68,373,26,ink,380,'left',FONT.mono);
+    titles.forEach((s,i)=>text(s,65,438+i*54,Math.min(49,212/titles.length),ink,396));
+    text(CHARACTER_PV?'CHARACTER PV':'LYRIC PV',68,680,22,ink,350,'left',FONT.mono);
+  }
+  CENTERS.forEach((index,i)=>{
+    const {img,name}=MEMBERS[index]; if(!img)return;
+    const step=duet?840/CENTERS.length:440,cx=duet?40+step*(i+.5):665;
+    const scale=Math.min((duet?397:479)/img.height,(step-10)/img.width);
+    const h=img.height*scale,w=img.width*scale;
+    ctx.drawImage(img,cx-w/2,(duet?658:728)-h,w,h);
+    if(duet)text(name,cx,698,27,ink,step-16,'center');
+  });
+  ctx.restore();
+  const cols=4,dx=225,dy=211;
+  const pages=Math.ceil(people.length/12),start=page*12;
+  const entries=people.slice(start,start+12);
+  text((song.tv?'CHARACTER':'ARTIST')+'  /  '+String(people.length).padStart(2,'0'),973,58,24,paper,580,'left',FONT.mono);
+  text(String(page+1).padStart(2,'0')+'   /   '+String(pages).padStart(2,'0'),1848,58,24,accent,190,'right',FONT.mono);
+  entries.forEach(({meta,img,name},i)=>{
+    const x=970+i%cols*dx,y=82+Math.floor(i/cols)*dy,center=x+103;
+    const current=CENTERS.some(j=>MEMBERS[j].name===name);
+    rect(current?accent:paper,x,y,206,194);
+    if(C.rosterAtlas){
+      const j=start+i;
+      ctx.drawImage(C.rosterAtlas,j%16*192,Math.floor(j/16)*192,192,192,center-76,y,152,152);
+    }else if(img){
+      const size=Math.min(meta.w,meta.h*(song.tv?.35:.31));
+      ctx.drawImage(img,clamp(meta.headX-size/2,0,meta.w-size),clamp(meta.headY-size*.42,0,meta.h-size),size,size,center-76,y,152,152);
+    }
+    rect(ink+'12',x,y+152,206,42);
+    text(name,center,y+181,22,ink,192,'center');
+  });
+  return canvas;
+}
+function renderRoster(t){
+  const people=C.rosterPeople||MEMBERS;
+  const pages=Math.ceil(people.length/12),page=clamp(Math.floor(t*pages/A.dur),0,pages-1);
+  if(page!==C.rosterPage){
+    C.sleeve=rosterSleeve(page,people);C.rosterPage=page;
+  }
+  renderHatsuboshi(t);
+}
+
+
 function hatsuboshiSleeve(){
   const canvas = mk(W,H), ctx = canvas.getContext('2d');
   const [paper,ink,accent,light] = {
@@ -2519,6 +2632,7 @@ function render(t){
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
   g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.letterSpacing = '0px'; g.shadowBlur = 0;
   T0 = t;
+  if(song.roster) return renderRoster(t);
   if(MEMBERS[0].sheet==='hatsuboshi') return renderHatsuboshi(t);
   const sh = shotAt(t), u = clamp((t - sh.start)/(sh.end - sh.start));
   const z = 1 + (sh.type === 'stage' ? .016 : .006)*pulse(t)*energy(t);
@@ -2672,6 +2786,10 @@ async function init(){
     if(m.meta?.file) m.img=await loadImg('assets/ref/cast/'+m.meta.file);
     else if(RENDER) throw new Error(`缺少人物切圖：${m.sheet} / ${m.idx}`);
   }));
+  if(song.rosterAtlas){
+    C.rosterPeople=castJson[MEMBERS[0].sheet];
+    C.rosterAtlas=await loadImg(song.rosterAtlas);
+  }
   if(CHARACTER_PV) await Promise.all(CHARACTER_GROUPS.map(async group=>{
     const entries=characterEntries(group,castJson);
     if(RENDER && entries.length!==group.count) throw new Error(`${group.title}切圖未齊全`);

@@ -25,7 +25,9 @@
   const appended=new Set(['葛飾ラプソディー','おはよう。','そばかす','ヒカリへ','青い栞','嘘の火花','平行線','君色シグナル','光るなら','七色シンフォニー','フィクション',
     'LIKE YOU o (ᐳᐸ = ᐳᐸ) o LOVE YOU?','ハニーレモン','ヒャクニチソウ','もしも','Don’t think, スマイル!!','憧れFuture Sign','キライキライCЯY','キラメキFuture','Yes, We Are!!!',
     'ファンファーレ','いつものスープ','未来サイダー',
-    'メタモルフォーゼ','自己肯定感爆上げ↑↑しゅきしゅきソング','Agitato','世界一可愛い私','Love & Joy']);
+    'メタモルフォーゼ','自己肯定感爆上げ↑↑しゅきしゅきソング','Agitato','世界一可愛い私','Love & Joy',
+    'プラネタリウム','私たちのSTARTRAIL','700,000,000,000,000,000,000,000の空で','BAD SURPRISE','すーぱーびっぐらぶ！','Another World','純情エモーショナル',
+    '恥ずかしいか青春は','キミに100パーセント','Zzz','ミカヅキ','ロックンロールは鳴り止まないっ']);
   function group(items,reference=items){
     const byId=new Map(reference.filter(s=>s.id!=null).map(s=>[s.id,s]));
     const meta=new Map();   // 歌名（去掉語言標註）→ {語言, 首次出現順序}
@@ -55,6 +57,9 @@
     'Turkey!':['ヒャクニチソウ','もしも'],
     'Re:ステージ! ドリームデイズ♪':['Don’t think, スマイル!!','憧れFuture Sign','キライキライCЯY','キラメキFuture','Yes, We Are!!!'],
     '自動販売機に生まれ変わった俺は迷宮を彷徨う':['ファンファーレ','いつものスープ','未来サイダー'],
+    'Lapis Re:LiGHTs':['プラネタリウム','私たちのSTARTRAIL','700,000,000,000,000,000,000,000の空で'],
+    'ばっどがーる':['BAD SURPRISE','すーぱーびっぐらぶ！'],
+    '異世界はスマートフォンとともに。':['Another World','純情エモーショナル'],
     '逆転裁判':['逆転Winner','人生は素晴らしい'],
     'Extreme Hearts':['大好きだよって叫ぶんだ','SUNRISE','HELLO HERO','明日へのBreakShoot'],
     '生徒会にも穴はある！':['風の中は走るっきゃないっ！','ぴ'],
@@ -73,6 +78,8 @@
   const animeByTitle=new Map(Object.entries(animeTitles).flatMap(([name,titles])=>titles.map(t=>[t,name])));
   const workKey=title=>title.normalize('NFKC').replace(/\s*&\s*/g,'&');
   const worksByTitle=new Map([
+    ...['恥ずかしいか青春は','キミに100パーセント','Zzz','ミカヅキ'].map(title=>[workKey(title),{kind:'artist',label:'ミリプロ'}]),
+    ...['ロックンロールは鳴り止まないっ'].map(title=>[workKey(title),{kind:'artist',label:'RIOT MUSIC'}]),
     ...['メタモルフォーゼ','自己肯定感爆上げ↑↑しゅきしゅきソング','Agitato','世界一可愛い私','Love & Joy'].map(title=>[workKey(title),{kind:'game',label:'学園アイドルマスター'}]),
     [workKey('光と影のラプラス'),{kind:'game',label:'Memories Offシリーズ'}],
     [workKey('Forever＆ever'),{kind:'game',label:'ゲーム「メモリーズオフ 双想 Break out of my shell」'}],

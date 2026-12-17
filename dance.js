@@ -265,10 +265,10 @@ function frame(dt, playing){
   const selected=prefs.danceLead==='auto' ? (song.centers || (set==='lucky' ? [2,3] : [lead])) : [lead];
   // 素材尚未載入時只有六位預設舞者，避免用完整卡司的編號取值。
   const centers=selected.every(i=>i<cnt) ? selected : [lead];
-  if(set==='hatsuboshi' && prefs.danceStyle==='anime' && window.SpriteDancers?.ready){
+  if(['hatsuboshi','mil','riot'].includes(set) && prefs.danceStyle==='anime' && window.SpriteDancers?.ready){
     const h=Math.min(CH*.7,CW*.96/centers.length);
     centers.forEach((index,i)=>SpriteDancers.draw(g,index,CW/2+(i-(centers.length-1)/2)*h*.84,CH*.76,h,{}));
-    const label=centers.length+' 位演唱者 · 初星學園立繪';
+    const label=centers.length+' 位人物 · '+({hatsuboshi:'初星學園',mil:'ミリプロ',riot:'RIOT MUSIC',seika:'星間國家',niji:'にじさんじ'})[set];
     if(label!==lastStatus){lastStatus=label;const el=document.getElementById('danceStatus');if(el)el.textContent=label;}
     info={style:'anime',count:cnt,lead,centers,playing,singing,mouth:0,phase:0,mode:label};
     return;

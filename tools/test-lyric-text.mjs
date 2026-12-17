@@ -14,6 +14,8 @@ assert.equal(LyricText.clean('祝(いわ)う！ [hey]'),'祝(いわ)う hey');
 assert.equal(LyricText.clean('全部(しゅきっ）肯定!(しゅきっ）'),'全部 しゅきっ肯定しゅきっ');
 assert.equal(LyricText.plain('祝(いわ)う！ [hey]'),'祝う hey');
 assert.equal(LyricText.clean('20,250,000'),'20250000');
+assert.equal(LyricText.clean('世界-ここ-には輝石-キセキ-を'),'世界(ここ)には輝石(キセキ)を');
+assert.equal(LyricText.clean('700,000,000,000,000,000,000,000(セブンハンドレッドセクスティリオン)の空で'),'セブンハンドレッドセクスティリオンの空で');
 assert.equal(LyricText.clean('0.7%　祈って'),'0.7%　祈って');
 assert.equal(LyricText.clean('LIKE YOU o(＞＜ = ＞＜)o LOVE YOU？'),'LIKE YOU o(＞＜ = ＞＜)o LOVE YOU');
 assert.equal(LyricText.clean('DRe:am START⇒'),'DRe:am START⇒');

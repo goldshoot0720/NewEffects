@@ -589,7 +589,19 @@ const DEFAULT_SONGS = [
   {id:'WCDLyXJgbIo',title:'自己肯定感爆上げ↑↑しゅきしゅきソング [藤田ことね]',audio:'自己肯定感爆上げ↑↑しゅきしゅきソング.mp3',subs:'自己肯定感爆上げ↑↑しゅきしゅきソング.srt',fill:'assets/ref/hatsuboshi/shuki.json',cover:'assets/ref/cast/hatsuboshi-2.png',lead:2,centers:[2],cast:'hatsuboshi'},
   {id:'hSg9Yb28vZA',title:'Agitato [花海咲季・葛城リーリヤ・花海佑芽]',audio:'Agitato.mp3',subs:'Agitato.srt',fill:'assets/ref/hatsuboshi/agitato.json',cover:'assets/ref/cast/hatsuboshi-0.png',lead:0,centers:[0, 4, 9],cast:'hatsuboshi'},
   {id:'cHaEJgn4HYc',title:'世界一可愛い私 [藤田ことね]',audio:'世界一可愛い私.mp3',subs:'世界一可愛い私.srt',fill:'assets/ref/hatsuboshi/kawaii.json',cover:'assets/ref/cast/hatsuboshi-2.png',lead:2,centers:[2],cast:'hatsuboshi'},
-  {id:'YzBr_c61TsU',title:'Love & Joy [紫雲清夏]',audio:'Love & Joy.mp3',subs:'Love & Joy.srt',fill:'assets/ref/hatsuboshi/love.json',cover:'assets/ref/cast/hatsuboshi-6.png',lead:6,centers:[6],cast:'hatsuboshi'}
+  {id:'YzBr_c61TsU',title:'Love & Joy [紫雲清夏]',audio:'Love & Joy.mp3',subs:'Love & Joy.srt',fill:'assets/ref/hatsuboshi/love.json',cover:'assets/ref/cast/hatsuboshi-6.png',lead:6,centers:[6],cast:'hatsuboshi'},
+  {id:'9UWPfsjiK6s',title:'プラネタリウム [LiGHTs]',audio:'planetarium.mp3',subs:'planetarium.srt',fill:'assets/ref/lights/planet.json',cover:'assets/ref/lights/cover.webp',lead:2,cast:'lights'},
+  {id:'7xGh8bmz0pI',title:'私たちのSTARTRAIL [ラピスリライツ・スターズ]',audio:'our-startrail.mp3',subs:'our-startrail.srt',fill:'assets/ref/lights/trail.json',cover:'assets/ref/lights/cover.webp',lead:2,cast:'lights'},
+  {id:'jXsoRxQy_eI',title:'700,000,000,000,000,000,000,000の空で [LiGHTs]',audio:'sky-full-of-magic.mp3',subs:'sky-full-of-magic.srt',fill:'assets/ref/lights/sky.json',cover:'assets/ref/lights/cover.webp',lead:1,cast:'lights'},
+  {id:'T_q7ulTOxFw',title:'BAD SURPRISE [天狼群]',audio:'bad-surprise.mp3',subs:'bad-surprise.srt',fill:'assets/ref/tenro/bad.json',cover:'assets/ref/tenro/cover.webp',lead:2,cast:'tenro'},
+  {id:'n9cTW8IKD0w',title:'すーぱーびっぐらぶ！ [天狼群]',audio:'super-big-love.mp3',subs:'super-big-love.srt',fill:'assets/ref/tenro/big.json',cover:'assets/ref/tenro/cover.webp',lead:2,cast:'tenro'},
+  {id:'3FlVlOyHIKM',title:'Another World [A応P]',audio:'another-world.mp3',subs:'another-world.srt',fill:'assets/ref/isesuma/world.json',cover:'assets/ref/isesuma/cover.webp',lead:0,cast:'isesuma'},
+  {id:'GkDPPc7n2og',title:'純情エモーショナル [全員歌唱ver.]',audio:'junjou-emotional.mp3',subs:'junjou-emotional.srt',fill:'assets/ref/isesuma/jun.json',cover:'assets/ref/isesuma/cover.webp',lead:1,cast:'isesuma'},
+  {id:'TPAiqUKKLdc',title:'恥ずかしいか青春は [音ノ瀬らこ]',audio:'hazukashiika-seishunwa.mp3',subs:'hazukashiika-seishunwa.srt',fill:'assets/ref/mil/rako.json',cover:'assets/ref/cast/mil-3.png',lead:3,cast:'mil'},
+  {id:'PQaZLjczEGQ',title:'キミに100パーセント [虹深°ぬふ]',audio:'kimi-ni-100-percent.mp3',subs:'kimi-ni-100-percent.srt',fill:'assets/ref/mil/nufu.json',cover:'assets/ref/cast/mil-8.png',lead:8,cast:'mil'},
+  {id:'JLTCG0i4zfs',title:'Zzz [虹深°ぬふ]',audio:'zzz.mp3',subs:'zzz.srt',fill:'assets/ref/mil/zzz.json',cover:'assets/ref/cast/mil-8.png',lead:8,cast:'mil'},
+  {id:'oHL-kU7tOwU',title:'ミカヅキ [ゆらぎゆら]',audio:'mikazuki.mp3',subs:'mikazuki.srt',fill:'assets/ref/mil/moon.json',cover:'assets/ref/cast/mil-4.png',lead:4,cast:'mil'},
+  {id:'znScklWjNc0',title:'ロックンロールは鳴り止まないっ [メーメントヴァニタス]',audio:'rock-and-roll.mp3',subs:'rock-and-roll.srt',fill:'assets/ref/riot/rock.json',cover:'assets/ref/cast/riot-7.png',lead:7,cast:'riot'}
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -742,7 +754,7 @@ function audioUrl(id){
 function showCover(id){
   const c = $('#cover');
   c.hidden = !id;
-  c.classList.toggle('still',!!id && cfgOf(id).cast==='hatsuboshi');
+  c.classList.toggle('still',!!id && ['hatsuboshi','mil','riot'].includes(cfgOf(id).cast));
   const cover = cfgOf(id).cover || (/^[\w-]{11}$/.test(id) ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null);
   c.style.setProperty('--img', cover ? `url("${cover}")` : 'none');
 }
@@ -763,6 +775,11 @@ const LEAD_NAMES = {
   ortensia:['伊津村陽花','伊津村紫','一条瑠夏','式宮碧音','岬珊瑚'],
   vending:['ハッコン','ラッミス','ヒュールミ','シュイ','ケリオイル','フィルミナ','熊会長','赤','白','ミシュエル','ヘブイ','キコユ','スルリィム','ピティー','灰'],
   hatsuboshi:['花海咲季','月村手毬','藤田ことね','有村麻央','葛城リーリヤ','倉本千奈','紫雲清夏','篠澤広','姫崎莉波','花海佑芽','秦谷美鈴','十王星南','雨夜燕','氷渡香名江','根緒亜紗里'],
+  lights:['ラヴィ','ロゼッタ','ティアラ','アシュレイ','リネット'],
+  tenro:['水鳥亜鳥','瑠璃葉るら','優谷優','涼風涼'],
+  isesuma:['望月冬夜','ユミナ・エルネア・ベルファスト','スゥシィ・エルネア・オルトリンデ','エルゼ・シルエスカ','リンゼ・シルエスカ','九重八重','リーン'],
+  mil:['甘狼このみ','音ノ乃のの','あくび・でもんすぺーど','音ノ瀬らこ','ゆらぎゆら','小廻こま','眠雲ツクリ','雨夜リズ','虹深°ぬふ','夕霧レイ','鹿乃まほろ','海琳あおい'],
+  riot:['朝倉杏子','皇美緒奈','伊月知世','白河しらせ','時庭らんぜ','ミナミイズミ','朱名','メーメントヴァニタス','電信柱ちゃん','宮島ルシェル','傘屋くぐる'],
   unmei:['春日未来','最上静香','箱崎星梨花'],
   ace:['成歩堂龍一','綾里真宵','糸鋸圭介','矢張政志','綾里春美'],
   major:['茂野吾郎', 'ジェフ・キーン', '清水薫', '陣内アリス', 'サンダース', '佐藤寿也'],

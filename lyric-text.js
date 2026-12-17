@@ -7,7 +7,9 @@
     let text=String(value??'').replace(/\d+(?:\.\d+)?[%％]|o\(＞＜ = ＞＜\)o|DRe:am START⇒/gu,match=>{
       ruby.push(match);
       return '\uE000'+(ruby.length-1)+'\uE001';
-    }).replace(rubyPattern,(_,base,reading)=>{
+    }).replace(/(世界|軌跡|奇跡|輝石)-(ここ|キセキ)-/gu,'$1($2)')
+      .replace(/700(?:,000){7}\((セブンハンドレッドセクスティリオン)\)/gu,'$1')
+      .replace(rubyPattern,(_,base,reading)=>{
       // 合唱回應與漢字讀音要分開，否則回應的音節會被併入前一個字。
       if(reading==='しゅきっ') return base+' '+reading;
       ruby.push(`${base}(${reading})`);
