@@ -7073,5 +7073,142 @@
    ],
    "portrait": 452
   }
+ ],
+ "yumemita": [
+  {
+   "name": "仲町あられ",
+   "sheet": "live/yumemita-0.png",
+   "file": "yumemita-0.png",
+   "intact": true,
+   "w": 503,
+   "h": 731,
+   "headX": 265,
+   "headY": 95,
+   "source": [
+    133,
+    0
+   ],
+   "portrait": 453
+  },
+  {
+   "name": "宮永ののか",
+   "sheet": "live/yumemita-0.png",
+   "file": "yumemita-1.png",
+   "intact": true,
+   "w": 404,
+   "h": 735,
+   "headX": 189,
+   "headY": 111,
+   "source": [
+    878,
+    -10
+   ],
+   "portrait": 454
+  },
+  {
+   "name": "峰月律",
+   "sheet": "live/yumemita-0.png",
+   "file": "yumemita-2.png",
+   "intact": true,
+   "w": 379,
+   "h": 728,
+   "headX": 225,
+   "headY": 95,
+   "source": [
+    1590,
+    -3
+   ],
+   "portrait": 455
+  },
+  {
+   "name": "藤都子",
+   "sheet": "live/yumemita-1.png",
+   "file": "yumemita-3.png",
+   "intact": true,
+   "w": 455,
+   "h": 725,
+   "headX": 246,
+   "headY": 90,
+   "source": [
+    170,
+    1
+   ],
+   "portrait": 456
+  },
+  {
+   "name": "千石ユノ",
+   "sheet": "live/yumemita-1.png",
+   "file": "yumemita-4.png",
+   "intact": true,
+   "w": 461,
+   "h": 725,
+   "headX": 243,
+   "headY": 97,
+   "source": [
+    876,
+    -1
+   ],
+   "portrait": 457
+  },
+  {
+   "name": "マネージャー",
+   "sheet": "live/yumemita-1.png",
+   "file": "yumemita-5.png",
+   "intact": true,
+   "w": 381,
+   "h": 589,
+   "headX": 184,
+   "headY": 262,
+   "source": [
+    1630,
+    103
+   ],
+   "portrait": 458
+  },
+  {
+   "name": "ビオラ",
+   "sheet": "live/yumemita-2.png",
+   "file": "yumemita-6.png",
+   "intact": true,
+   "w": 298,
+   "h": 729,
+   "headX": 135,
+   "headY": 73,
+   "source": [
+    259,
+    -1
+   ],
+   "portrait": 459
+  },
+  {
+   "name": "ベル",
+   "sheet": "live/yumemita-2.png",
+   "file": "yumemita-7.png",
+   "intact": true,
+   "w": 332,
+   "h": 736,
+   "headX": 176,
+   "headY": 102,
+   "source": [
+    930,
+    -8
+   ],
+   "portrait": 460
+  },
+  {
+   "name": "ポポ",
+   "sheet": "live/yumemita-2.png",
+   "file": "yumemita-8.png",
+   "intact": true,
+   "w": 264,
+   "h": 724,
+   "headX": 157,
+   "headY": 75,
+   "source": [
+    1599,
+    4
+   ],
+   "portrait": 461
+  }
  ]
 }

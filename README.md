@@ -39,7 +39,7 @@
 
 ## 歌曲清單
 
-**共 166 個可播放版本，涵蓋 139 個不同曲名，總時長 10:22:44。** 各版本按播放器的分類與曲目順序編為 01–166，點選歌名即可播放。
+**共 167 個可播放版本，涵蓋 140 個不同曲名，總時長 10:27:11。** 各版本按播放器的分類與曲目順序編為 01–167，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 
@@ -211,6 +211,7 @@
 | 164 | [倍倍FIGHT!](https://neweffects.vercel.app/pv.html?track=164) | ふぃことりすた |
 | 165 | [ダンスホール](https://neweffects.vercel.app/pv.html?track=165) | おんりー |
 | 166 | [ミックスナッツ](https://neweffects.vercel.app/pv.html?track=166) | おんりー |
+| 167 | [地球最後の告白を](https://neweffects.vercel.app/pv.html?track=167) | 仲町あられ |
 
 ## 啟動
 

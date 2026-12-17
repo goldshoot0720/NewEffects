@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 139 個不同曲名、166 個可播放版本，總時長 10:22:44。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 140 個不同曲名、167 個可播放版本，總時長 10:27:11。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -170,3 +170,4 @@
 | 164 | [倍倍FIGHT!](https://neweffects.vercel.app/pv.html?track=164) | ふぃことりすた |
 | 165 | [ダンスホール](https://neweffects.vercel.app/pv.html?track=165) | おんりー |
 | 166 | [ミックスナッツ](https://neweffects.vercel.app/pv.html?track=166) | おんりー |
+| 167 | [地球最後の告白を](https://neweffects.vercel.app/pv.html?track=167) | 仲町あられ |
