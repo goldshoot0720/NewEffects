@@ -77,6 +77,7 @@ window.TrackSeconds = Object.freeze({
   "planetarium.mp3": 261.4,
   "pop-star.mp3": 275.969167,
   "power-akuryo.mp3": 248.917917,
+  "pyoco-ultra.mp3": 303.647354,
   "quit-music.mp3": 243.205813,
   "rock-and-roll.mp3": 230.667042,
   "sayonara-jinrui.mp3": 324.293333,

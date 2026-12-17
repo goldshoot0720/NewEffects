@@ -8152,5 +8152,52 @@
    ],
    "portrait": 523
   }
+ ],
+ "pyoco": [
+  {
+   "name": "たまご",
+   "sheet": "live/pyoco-6.png",
+   "file": "pyoco-0.png",
+   "intact": true,
+   "w": 324,
+   "h": 407,
+   "headX": 169,
+   "headY": 157,
+   "source": [
+    1086,
+    189
+   ],
+   "portrait": 524
+  },
+  {
+   "name": "ヘッドホン",
+   "sheet": "live/pyoco-6.png",
+   "file": "pyoco-1.png",
+   "intact": true,
+   "w": 325,
+   "h": 388,
+   "headX": 146,
+   "headY": 135,
+   "source": [
+    1454,
+    209
+   ],
+   "portrait": 525
+  },
+  {
+   "name": "ベレー帽",
+   "sheet": "live/pyoco-6.png",
+   "file": "pyoco-2.png",
+   "intact": true,
+   "w": 340,
+   "h": 370,
+   "headX": 182,
+   "headY": 120,
+   "source": [
+    1810,
+    225
+   ],
+   "portrait": 526
+  }
  ]
 }
