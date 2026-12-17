@@ -77,7 +77,7 @@ const growup=groups.find(g=>g.label==='グロウアップショウ ～ひまわ�
 assert.deepEqual(Array.from(growup.items,s=>s.index).sort((a,b)=>a-b),[8,52]);
 assert.ok(!groups.some(g=>g.id==='song:yurariyureru'),'romanized audio filenames must not create their own category');
 const memories=groups.find(g=>g.items.some(s=>s.index===46));
-for(const [label,key,size,n] of [['Lapis Re:LiGHTs','lights',5,3],['ばっどがーる','tenro',4,2],['異世界はスマートフォンとともに。','isesuma',7,2],['ミリプロ','mil',12,4],['RIOT MUSIC','riot',11,1]]){
+for(const [label,key,size,n] of [['Lapis Re:LiGHTs','lights',5,3],['ばっどがーる','tenro',4,2],['異世界はスマートフォンとともに。','isesuma',7,2],['ミリプロ','mil',12,4],['RIOT MUSIC','riot',11,7],['俺は星間国家の悪徳領主！','seika',10,2],['宇宙人ムームー','mumu',10,4]]){
   const group=groups.find(g=>g.label===label);
   assert.equal(group.items.length,n);
   assert.equal(gallery[key].length,size);

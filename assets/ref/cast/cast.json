@@ -4356,5 +4356,309 @@
    ],
    "portrait": 273
   }
+ ],
+ "seika": [
+  {
+   "file": "seika-0.png",
+   "sheet": "live/seika-0.png",
+   "name": "リアム・セラ・バンフィールド（青年期）",
+   "intact": true,
+   "w": 774,
+   "h": 1298,
+   "headX": 217,
+   "headY": 143,
+   "source": [
+    154,
+    66
+   ],
+   "portrait": 274
+  },
+  {
+   "file": "seika-1.png",
+   "sheet": "live/seika-1.png",
+   "name": "リアム・セラ・バンフィールド（幼少期）",
+   "intact": true,
+   "w": 652,
+   "h": 1066,
+   "headX": 183,
+   "headY": 149,
+   "source": [
+    178,
+    154
+   ],
+   "portrait": 275
+  },
+  {
+   "file": "seika-2.png",
+   "sheet": "live/seika-2.png",
+   "name": "天城",
+   "intact": true,
+   "w": 1052,
+   "h": 1282,
+   "headX": 463,
+   "headY": 141,
+   "source": [
+    -8,
+    66
+   ],
+   "portrait": 276
+  },
+  {
+   "file": "seika-3.png",
+   "sheet": "live/seika-3.png",
+   "name": "ニアス・カーリン",
+   "intact": true,
+   "w": 664,
+   "h": 1236,
+   "headX": 199,
+   "headY": 136,
+   "source": [
+    214,
+    108
+   ],
+   "portrait": 277
+  },
+  {
+   "file": "seika-4.png",
+   "sheet": "live/seika-4.png",
+   "name": "クリスティアナ・レタ・ローズブレイア",
+   "intact": true,
+   "w": 1038,
+   "h": 1304,
+   "headX": 405,
+   "headY": 130,
+   "source": [
+    2,
+    60
+   ],
+   "portrait": 278
+  },
+  {
+   "file": "seika-5.png",
+   "sheet": "live/seika-5.png",
+   "name": "案内人",
+   "intact": true,
+   "w": 850,
+   "h": 1370,
+   "headX": 264,
+   "headY": 164,
+   "source": [
+    190,
+    -6
+   ],
+   "portrait": 279
+  },
+  {
+   "file": "seika-6.png",
+   "sheet": "live/seika-6.png",
+   "name": "安士",
+   "intact": true,
+   "w": 816,
+   "h": 1372,
+   "headX": 237,
+   "headY": 165,
+   "source": [
+    114,
+    -8
+   ],
+   "portrait": 280
+  },
+  {
+   "file": "seika-7.png",
+   "sheet": "live/seika-7.png",
+   "name": "ブライアン・ボーモント",
+   "intact": true,
+   "w": 700,
+   "h": 1336,
+   "headX": 224,
+   "headY": 134,
+   "source": [
+    176,
+    6
+   ],
+   "portrait": 281
+  },
+  {
+   "file": "seika-8.png",
+   "sheet": "live/seika-8.png",
+   "name": "ゴアズ",
+   "intact": true,
+   "w": 980,
+   "h": 1324,
+   "headX": 314,
+   "headY": 132,
+   "source": [
+    24,
+    20
+   ],
+   "portrait": 282
+  },
+  {
+   "file": "seika-9.png",
+   "sheet": "live/seika-9.png",
+   "name": "前世の俺",
+   "intact": true,
+   "w": 615,
+   "h": 1296,
+   "headX": 172,
+   "headY": 130,
+   "source": [
+    244,
+    34
+   ],
+   "portrait": 283
+  }
+ ],
+ "mumu": [
+  {
+   "name": "ムームー",
+   "sheet": "live/mumu-0.png",
+   "file": "mumu-0.png",
+   "intact": true,
+   "w": 823,
+   "h": 1825,
+   "headX": 391,
+   "headY": 205,
+   "source": [
+    219,
+    273
+   ],
+   "portrait": 284
+  },
+  {
+   "name": "梅屋敷桜子",
+   "sheet": "live/mumu-1.png",
+   "file": "mumu-1.png",
+   "intact": true,
+   "w": 1085,
+   "h": 1942,
+   "headX": 564,
+   "headY": 218,
+   "source": [
+    18,
+    170
+   ],
+   "portrait": 285
+  },
+  {
+   "name": "デシマル",
+   "sheet": "live/mumu-2.png",
+   "file": "mumu-2.png",
+   "intact": true,
+   "w": 1207,
+   "h": 1824,
+   "headX": 511,
+   "headY": 205,
+   "source": [
+    -2,
+    279
+   ],
+   "portrait": 286
+  },
+  {
+   "name": "鶴見アキヒロ",
+   "sheet": "live/mumu-3.png",
+   "file": "mumu-3.png",
+   "intact": true,
+   "w": 716,
+   "h": 1859,
+   "headX": 323,
+   "headY": 209,
+   "source": [
+    248,
+    153
+   ],
+   "portrait": 287
+  },
+  {
+   "name": "鮫洲美輪",
+   "sheet": "live/mumu-4.png",
+   "file": "mumu-4.png",
+   "intact": true,
+   "w": 996,
+   "h": 2003,
+   "headX": 416,
+   "headY": 225,
+   "source": [
+    146,
+    100
+   ],
+   "portrait": 288
+  },
+  {
+   "name": "天空橋わたる",
+   "sheet": "live/mumu-5.png",
+   "file": "mumu-5.png",
+   "intact": true,
+   "w": 1064,
+   "h": 2112,
+   "headX": 574,
+   "headY": 237,
+   "source": [
+    18,
+    -3
+   ],
+   "portrait": 289
+  },
+  {
+   "name": "六郷保",
+   "sheet": "live/mumu-6.png",
+   "file": "mumu-6.png",
+   "intact": true,
+   "w": 937,
+   "h": 2050,
+   "headX": 374,
+   "headY": 230,
+   "source": [
+    145,
+    60
+   ],
+   "portrait": 290
+  },
+  {
+   "name": "花月園子",
+   "sheet": "live/mumu-7.png",
+   "file": "mumu-7.png",
+   "intact": true,
+   "w": 902,
+   "h": 2084,
+   "headX": 473,
+   "headY": 234,
+   "source": [
+    215,
+    27
+   ],
+   "portrait": 291
+  },
+  {
+   "name": "シベリア",
+   "sheet": "live/mumu-8.png",
+   "file": "mumu-8.png",
+   "intact": true,
+   "w": 857,
+   "h": 1916,
+   "headX": 332,
+   "headY": 215,
+   "source": [
+    290,
+    191
+   ],
+   "portrait": 292
+  },
+  {
+   "name": "穴守順一郎",
+   "sheet": "live/mumu-9.png",
+   "file": "mumu-9.png",
+   "intact": true,
+   "w": 850,
+   "h": 2062,
+   "headX": 290,
+   "headY": 232,
+   "source": [
+    245,
+    48
+   ],
+   "portrait": 293
+  }
  ]
 }

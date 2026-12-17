@@ -14,6 +14,7 @@ assert.equal(LyricText.clean('祝(いわ)う！ [hey]'),'祝(いわ)う hey');
 assert.equal(LyricText.clean('全部(しゅきっ）肯定!(しゅきっ）'),'全部 しゅきっ肯定しゅきっ');
 assert.equal(LyricText.plain('祝(いわ)う！ [hey]'),'祝う hey');
 assert.equal(LyricText.clean('20,250,000'),'20250000');
+assert.equal(LyricText.clean('1/2の確率 8:07 50/50'),'1/2の確率 8:07 50/50');
 assert.equal(LyricText.clean('世界-ここ-には輝石-キセキ-を'),'世界(ここ)には輝石(キセキ)を');
 assert.equal(LyricText.clean('700,000,000,000,000,000,000,000(セブンハンドレッドセクスティリオン)の空で'),'セブンハンドレッドセクスティリオンの空で');
 assert.equal(LyricText.clean('0.7%　祈って'),'0.7%　祈って');
@@ -52,7 +53,7 @@ for(const name of fs.readdirSync(subtitleDir).filter(f=>f.endsWith('.srt'))){
     assert.equal(p[i].jp,q[i].text,name);
     assert.equal(p[i].zh,q[i].zh||'',name);
     assert.equal(p[i].end,Math.max(p[i].start + .5,q[i].end),name);
-    const visible=(LyricText.plain(p[i].jp)+p[i].zh).replace(/\d+(?:\.\d+)?[%％]|o\(＞＜ = ＞＜\)o|DRe:am START⇒/gu,'');
+    const visible=(LyricText.plain(p[i].jp)+p[i].zh).replace(/\d+(?:\.\d+)?[%％]|\d+[\/:]\d+|o\(＞＜ = ＞＜\)o|DRe:am START⇒/gu,'');
     assert.ok(!/[\p{P}\p{S}]/u.test(visible),name);
     count++;
   }

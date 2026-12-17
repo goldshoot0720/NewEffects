@@ -4,7 +4,7 @@
   function clean(value){
     const ruby=[];
     // 百分比與顏文字中的符號有語意，與注音一起保留到清理完成。
-    let text=String(value??'').replace(/\d+(?:\.\d+)?[%％]|o\(＞＜ = ＞＜\)o|DRe:am START⇒/gu,match=>{
+    let text=String(value??'').replace(/\d+(?:\.\d+)?[%％]|\d+[\/:]\d+|o\(＞＜ = ＞＜\)o|DRe:am START⇒/gu,match=>{
       ruby.push(match);
       return '\uE000'+(ruby.length-1)+'\uE001';
     }).replace(/(世界|軌跡|奇跡|輝石)-(ここ|キセキ)-/gu,'$1($2)')

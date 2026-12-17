@@ -27,7 +27,8 @@
     'ファンファーレ','いつものスープ','未来サイダー',
     'メタモルフォーゼ','自己肯定感爆上げ↑↑しゅきしゅきソング','Agitato','世界一可愛い私','Love & Joy',
     'プラネタリウム','私たちのSTARTRAIL','700,000,000,000,000,000,000,000の空で','BAD SURPRISE','すーぱーびっぐらぶ！','Another World','純情エモーショナル',
-    '恥ずかしいか青春は','キミに100パーセント','Zzz','ミカヅキ','ロックンロールは鳴り止まないっ']);
+    '恥ずかしいか青春は','キミに100パーセント','Zzz','ミカヅキ','ロックンロールは鳴り止まないっ',
+    'チェリー','だから僕は音楽を辞めた','POP STAR','奏','アイマイモコ','明日の私に幸あれ','宇宙的MYSTERY','なんとなく','ふしぎなきみ','MOVE MOVE','さよなら人類','すばらしい日々']);
   function group(items,reference=items){
     const byId=new Map(reference.filter(s=>s.id!=null).map(s=>[s.id,s]));
     const meta=new Map();   // 歌名（去掉語言標註）→ {語言, 首次出現順序}
@@ -60,6 +61,8 @@
     'Lapis Re:LiGHTs':['プラネタリウム','私たちのSTARTRAIL','700,000,000,000,000,000,000,000の空で'],
     'ばっどがーる':['BAD SURPRISE','すーぱーびっぐらぶ！'],
     '異世界はスマートフォンとともに。':['Another World','純情エモーショナル'],
+    '俺は星間国家の悪徳領主！':['宇宙的MYSTERY','なんとなく'],
+    '宇宙人ムームー':['ふしぎなきみ','MOVE MOVE','さよなら人類','すばらしい日々'],
     '逆転裁判':['逆転Winner','人生は素晴らしい'],
     'Extreme Hearts':['大好きだよって叫ぶんだ','SUNRISE','HELLO HERO','明日へのBreakShoot'],
     '生徒会にも穴はある！':['風の中は走るっきゃないっ！','ぴ'],
@@ -79,7 +82,7 @@
   const workKey=title=>title.normalize('NFKC').replace(/\s*&\s*/g,'&');
   const worksByTitle=new Map([
     ...['恥ずかしいか青春は','キミに100パーセント','Zzz','ミカヅキ'].map(title=>[workKey(title),{kind:'artist',label:'ミリプロ'}]),
-    ...['ロックンロールは鳴り止まないっ'].map(title=>[workKey(title),{kind:'artist',label:'RIOT MUSIC'}]),
+    ...['ロックンロールは鳴り止まないっ','チェリー','だから僕は音楽を辞めた','POP STAR','奏','アイマイモコ','明日の私に幸あれ'].map(title=>[workKey(title),{kind:'artist',label:'RIOT MUSIC'}]),
     ...['メタモルフォーゼ','自己肯定感爆上げ↑↑しゅきしゅきソング','Agitato','世界一可愛い私','Love & Joy'].map(title=>[workKey(title),{kind:'game',label:'学園アイドルマスター'}]),
     [workKey('光と影のラプラス'),{kind:'game',label:'Memories Offシリーズ'}],
     [workKey('Forever＆ever'),{kind:'game',label:'ゲーム「メモリーズオフ 双想 Break out of my shell」'}],

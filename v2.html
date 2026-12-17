@@ -601,7 +601,19 @@ const DEFAULT_SONGS = [
   {id:'PQaZLjczEGQ',title:'キミに100パーセント [虹深°ぬふ]',audio:'kimi-ni-100-percent.mp3',subs:'kimi-ni-100-percent.srt',fill:'assets/ref/mil/nufu.json',cover:'assets/ref/cast/mil-8.png',lead:8,cast:'mil'},
   {id:'JLTCG0i4zfs',title:'Zzz [虹深°ぬふ]',audio:'zzz.mp3',subs:'zzz.srt',fill:'assets/ref/mil/zzz.json',cover:'assets/ref/cast/mil-8.png',lead:8,cast:'mil'},
   {id:'oHL-kU7tOwU',title:'ミカヅキ [ゆらぎゆら]',audio:'mikazuki.mp3',subs:'mikazuki.srt',fill:'assets/ref/mil/moon.json',cover:'assets/ref/cast/mil-4.png',lead:4,cast:'mil'},
-  {id:'znScklWjNc0',title:'ロックンロールは鳴り止まないっ [メーメントヴァニタス]',audio:'rock-and-roll.mp3',subs:'rock-and-roll.srt',fill:'assets/ref/riot/rock.json',cover:'assets/ref/cast/riot-7.png',lead:7,cast:'riot'}
+  {id:'znScklWjNc0',title:'ロックンロールは鳴り止まないっ [メーメントヴァニタス]',audio:'rock-and-roll.mp3',subs:'rock-and-roll.srt',fill:'assets/ref/riot/rock.json',cover:'assets/ref/cast/riot-7.png',lead:7,cast:'riot'},
+  {id:'XxTcgiLGlDY',title:'チェリー [朱名]',audio:'cherry.mp3',subs:'cherry.srt',fill:'assets/ref/riot/cherry.json',cover:'assets/ref/cast/riot-6.png',lead:6,cast:'riot'},
+  {id:'2O5oReYXsN0',title:'だから僕は音楽を辞めた [朱名]',audio:'quit-music.mp3',subs:'quit-music.srt',fill:'assets/ref/riot/music.json',cover:'assets/ref/cast/riot-6.png',lead:6,cast:'riot'},
+  {id:'7Td2PVPQs38',title:'POP STAR [白河しらせ]',audio:'pop-star.mp3',subs:'pop-star.srt',fill:'assets/ref/riot/pop.json',cover:'assets/ref/cast/riot-3.png',lead:3,cast:'riot'},
+  {id:'tAoNSgfxDWA',title:'奏 [白河しらせ]',audio:'kanade.mp3',subs:'kanade.srt',fill:'assets/ref/riot/kanade.json',cover:'assets/ref/cast/riot-3.png',lead:3,cast:'riot'},
+  {id:'t28aYSiYf34',title:'アイマイモコ [白河しらせ]',audio:'aimai-moko.mp3',subs:'aimai-moko.srt',fill:'assets/ref/riot/aimai.json',cover:'assets/ref/cast/riot-3.png',lead:3,cast:'riot'},
+  {id:'E13typw6tEo',title:'明日の私に幸あれ [白河しらせ]',audio:'ashita-ni-sachiare.mp3',subs:'ashita-ni-sachiare.srt',fill:'assets/ref/riot/ashita.json',cover:'assets/ref/cast/riot-3.png',lead:3,cast:'riot'},
+  {id:'uuKBkpmti9M',title:'宇宙的MYSTERY [最終未来少女]',audio:'space-mystery.mp3',subs:'space-mystery.srt',fill:'assets/ref/seika/mystery.json',cover:'assets/ref/cast/seika-0.png',lead:0,cast:'seika'},
+  {id:'7jPFzlxj3qQ',title:'なんとなく [藤咲凪]',audio:'nantonaku.mp3',subs:'nantonaku.srt',fill:'assets/ref/seika/nagi.json',cover:'assets/ref/cast/seika-2.png',lead:2,cast:'seika'},
+  {id:'qH93FeygK5w',title:'ふしぎなきみ [サバシスター]',audio:'fushigi-na-kimi.mp3',subs:'fushigi-na-kimi.srt',fill:'assets/ref/mumu/fushi.json',cover:'assets/ref/cast/mumu-1.png',lead:1,cast:'mumu'},
+  {id:'BNYiiWdIIB0',title:'MOVE MOVE [a子]',audio:'move-move.mp3',subs:'move-move.srt',fill:'assets/ref/mumu/move.json',cover:'assets/ref/cast/mumu-0.png',lead:0,cast:'mumu'},
+  {id:'zfTpAeaGjnE',title:'さよなら人類 [さくらこ＆ムームー]',audio:'sayonara-jinrui.mp3',subs:'sayonara-jinrui.srt',fill:'assets/ref/mumu/fare.json',cover:'assets/ref/cast/mumu-0.png',lead:0,centers:[1,0], cast:'mumu'},
+  {id:'psM6yRotcSI',title:'すばらしい日々 [さくらこ＆ムームー]',audio:'subarashii-hibi.mp3',subs:'subarashii-hibi.srt',fill:'assets/ref/mumu/wonderful.json',cover:'assets/ref/cast/mumu-1.png',lead:1,centers:[1,0], cast:'mumu'}
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -754,7 +766,7 @@ function audioUrl(id){
 function showCover(id){
   const c = $('#cover');
   c.hidden = !id;
-  c.classList.toggle('still',!!id && ['hatsuboshi','mil','riot'].includes(cfgOf(id).cast));
+  c.classList.toggle('still',!!id && ['hatsuboshi','mil','riot','seika','mumu'].includes(cfgOf(id).cast));
   const cover = cfgOf(id).cover || (/^[\w-]{11}$/.test(id) ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null);
   c.style.setProperty('--img', cover ? `url("${cover}")` : 'none');
 }
@@ -780,6 +792,8 @@ const LEAD_NAMES = {
   isesuma:['望月冬夜','ユミナ・エルネア・ベルファスト','スゥシィ・エルネア・オルトリンデ','エルゼ・シルエスカ','リンゼ・シルエスカ','九重八重','リーン'],
   mil:['甘狼このみ','音ノ乃のの','あくび・でもんすぺーど','音ノ瀬らこ','ゆらぎゆら','小廻こま','眠雲ツクリ','雨夜リズ','虹深°ぬふ','夕霧レイ','鹿乃まほろ','海琳あおい'],
   riot:['朝倉杏子','皇美緒奈','伊月知世','白河しらせ','時庭らんぜ','ミナミイズミ','朱名','メーメントヴァニタス','電信柱ちゃん','宮島ルシェル','傘屋くぐる'],
+  seika:['リアム・セラ・バンフィールド（青年期）','リアム・セラ・バンフィールド（幼少期）','天城','ニアス・カーリン','クリスティアナ・レタ・ローズブレイア','案内人','安士','ブライアン・ボーモント','ゴアズ','前世の俺'],
+  mumu:['ムームー','梅屋敷桜子','デシマル','鶴見アキヒロ','鮫洲美輪','天空橋わたる','六郷保','花月園子','シベリア','穴守順一郎'],
   unmei:['春日未来','最上静香','箱崎星梨花'],
   ace:['成歩堂龍一','綾里真宵','糸鋸圭介','矢張政志','綾里春美'],
   major:['茂野吾郎', 'ジェフ・キーン', '清水薫', '陣内アリス', 'サンダース', '佐藤寿也'],

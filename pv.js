@@ -42,6 +42,18 @@ const ARTS = {
   zzz: {src:'assets/ref/cast/mil-8.png', crop:[0,0,791,1153], faces:[[419,231]]},
   moon: {src:'assets/ref/cast/mil-4.png', crop:[0,0,955,1149], faces:[[506,207]]},
   rock: {src:'assets/ref/cast/riot-7.png', crop:[0,0,1515,2084], faces:[[667,313]]},
+  cherry: {src:'assets/ref/cast/riot-6.png', crop:[0,0,886,2182], faces:[[354,218]]},
+  music: {src:'assets/ref/cast/riot-6.png', crop:[0,0,886,2182], faces:[[354,218]]},
+  pop: {src:'assets/ref/cast/riot-3.png', crop:[0,0,972,2215], faces:[[418,288]]},
+  kanade: {src:'assets/ref/cast/riot-3.png', crop:[0,0,972,2215], faces:[[418,288]]},
+  aimai: {src:'assets/ref/cast/riot-3.png', crop:[0,0,972,2215], faces:[[418,288]]},
+  ashita: {src:'assets/ref/cast/riot-3.png', crop:[0,0,972,2215], faces:[[418,288]]},
+  mystery: {src:'assets/ref/cast/seika-0.png', crop:[0,0,774,1298], faces:[[217,143]]},
+  nagi: {src:'assets/ref/cast/seika-2.png', crop:[0,0,1052,1282], faces:[[463,141]]},
+  fushi: {src:'assets/ref/cast/mumu-1.png', crop:[0,0,1085,1942], faces:[[564,218]]},
+  move: {src:'assets/ref/cast/mumu-0.png', crop:[0,0,823,1825], faces:[[391,205]]},
+  fare: {src:'assets/ref/cast/mumu-0.png', crop:[0,0,823,1825], faces:[[391,205]]},
+  wonderful: {src:'assets/ref/cast/mumu-1.png', crop:[0,0,1085,1942], faces:[[564,218]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -521,7 +533,43 @@ const SONGS = [
    cast:[['mil',0,'甘狼このみ','#4c60ae'],['mil',1,'音ノ乃のの','#dd5375'],['mil',2,'あくび・でもんすぺーど','#307183'],['mil',3,'音ノ瀬らこ','#b8822c'],['mil',4,'ゆらぎゆら','#4c60ae'],['mil',5,'小廻こま','#dd5375'],['mil',6,'眠雲ツクリ','#307183'],['mil',7,'雨夜リズ','#b8822c'],['mil',8,'虹深°ぬふ','#4c60ae'],['mil',9,'夕霧レイ','#dd5375'],['mil',10,'鹿乃まほろ','#307183'],['mil',11,'海琳あおい','#b8822c']]},
   {title:'ロックンロールは鳴り止まないっ', ver:'メーメントヴァニタス', file:'rock-and-roll', subs:'rock-and-roll.srt', fill:'assets/ref/riot/rock.json',
    theme:'twilight', art:'rock', lead:7, noBike:true, roster:true, series:'RIOT MUSIC', kicker:'COVER',
-   cast:[['riot',0,'朝倉杏子','#4c60ae'],['riot',1,'皇美緒奈','#dd5375'],['riot',2,'伊月知世','#307183'],['riot',3,'白河しらせ','#b8822c'],['riot',4,'時庭らんぜ','#4c60ae'],['riot',5,'ミナミイズミ','#dd5375'],['riot',6,'朱名','#307183'],['riot',7,'メーメントヴァニタス','#b8822c'],['riot',8,'電信柱ちゃん','#4c60ae'],['riot',9,'宮島ルシェル','#dd5375'],['riot',10,'傘屋くぐる','#307183']]}
+   cast:[['riot',0,'朝倉杏子','#4c60ae'],['riot',1,'皇美緒奈','#dd5375'],['riot',2,'伊月知世','#307183'],['riot',3,'白河しらせ','#b8822c'],['riot',4,'時庭らんぜ','#4c60ae'],['riot',5,'ミナミイズミ','#dd5375'],['riot',6,'朱名','#307183'],['riot',7,'メーメントヴァニタス','#b8822c'],['riot',8,'電信柱ちゃん','#4c60ae'],['riot',9,'宮島ルシェル','#dd5375'],['riot',10,'傘屋くぐる','#307183']]},
+  {title:'チェリー', ver:'朱名', file:'cherry', subs:'cherry.srt', fill:'assets/ref/riot/cherry.json',
+   theme:'summer', art:'cherry', lead:6, noBike:true, roster:true, series:'RIOT MUSIC', kicker:'COVER',
+   cast:[['riot',0,'朝倉杏子','#4c60ae'],['riot',1,'皇美緒奈','#dd5375'],['riot',2,'伊月知世','#307183'],['riot',3,'白河しらせ','#b8822c'],['riot',4,'時庭らんぜ','#4c60ae'],['riot',5,'ミナミイズミ','#dd5375'],['riot',6,'朱名','#307183'],['riot',7,'メーメントヴァニタス','#b8822c'],['riot',8,'電信柱ちゃん','#4c60ae'],['riot',9,'宮島ルシェル','#dd5375'],['riot',10,'傘屋くぐる','#307183']]},
+  {title:'だから僕は音楽を辞めた', ver:'朱名', file:'quit-music', subs:'quit-music.srt', fill:'assets/ref/riot/music.json',
+   theme:'wind', art:'music', lead:6, noBike:true, roster:true, series:'RIOT MUSIC', kicker:'COVER',
+   cast:[['riot',0,'朝倉杏子','#4c60ae'],['riot',1,'皇美緒奈','#dd5375'],['riot',2,'伊月知世','#307183'],['riot',3,'白河しらせ','#b8822c'],['riot',4,'時庭らんぜ','#4c60ae'],['riot',5,'ミナミイズミ','#dd5375'],['riot',6,'朱名','#307183'],['riot',7,'メーメントヴァニタス','#b8822c'],['riot',8,'電信柱ちゃん','#4c60ae'],['riot',9,'宮島ルシェル','#dd5375'],['riot',10,'傘屋くぐる','#307183']]},
+  {title:'POP STAR', ver:'白河しらせ', file:'pop-star', subs:'pop-star.srt', fill:'assets/ref/riot/pop.json',
+   theme:'sunrise', art:'pop', lead:3, noBike:true, roster:true, series:'RIOT MUSIC', kicker:'COVER',
+   cast:[['riot',0,'朝倉杏子','#4c60ae'],['riot',1,'皇美緒奈','#dd5375'],['riot',2,'伊月知世','#307183'],['riot',3,'白河しらせ','#b8822c'],['riot',4,'時庭らんぜ','#4c60ae'],['riot',5,'ミナミイズミ','#dd5375'],['riot',6,'朱名','#307183'],['riot',7,'メーメントヴァニタス','#b8822c'],['riot',8,'電信柱ちゃん','#4c60ae'],['riot',9,'宮島ルシェル','#dd5375'],['riot',10,'傘屋くぐる','#307183']]},
+  {title:'奏', ver:'白河しらせ', file:'kanade', subs:'kanade.srt', fill:'assets/ref/riot/kanade.json',
+   theme:'twilight', art:'kanade', lead:3, noBike:true, roster:true, series:'RIOT MUSIC', kicker:'COVER',
+   cast:[['riot',0,'朝倉杏子','#4c60ae'],['riot',1,'皇美緒奈','#dd5375'],['riot',2,'伊月知世','#307183'],['riot',3,'白河しらせ','#b8822c'],['riot',4,'時庭らんぜ','#4c60ae'],['riot',5,'ミナミイズミ','#dd5375'],['riot',6,'朱名','#307183'],['riot',7,'メーメントヴァニタス','#b8822c'],['riot',8,'電信柱ちゃん','#4c60ae'],['riot',9,'宮島ルシェル','#dd5375'],['riot',10,'傘屋くぐる','#307183']]},
+  {title:'アイマイモコ', ver:'白河しらせ', file:'aimai-moko', subs:'aimai-moko.srt', fill:'assets/ref/riot/aimai.json',
+   theme:'summer', art:'aimai', lead:3, noBike:true, roster:true, series:'RIOT MUSIC', kicker:'COVER',
+   cast:[['riot',0,'朝倉杏子','#4c60ae'],['riot',1,'皇美緒奈','#dd5375'],['riot',2,'伊月知世','#307183'],['riot',3,'白河しらせ','#b8822c'],['riot',4,'時庭らんぜ','#4c60ae'],['riot',5,'ミナミイズミ','#dd5375'],['riot',6,'朱名','#307183'],['riot',7,'メーメントヴァニタス','#b8822c'],['riot',8,'電信柱ちゃん','#4c60ae'],['riot',9,'宮島ルシェル','#dd5375'],['riot',10,'傘屋くぐる','#307183']]},
+  {title:'明日の私に幸あれ', ver:'白河しらせ', file:'ashita-ni-sachiare', subs:'ashita-ni-sachiare.srt', fill:'assets/ref/riot/ashita.json',
+   theme:'sunrise', art:'ashita', lead:3, noBike:true, roster:true, series:'RIOT MUSIC', kicker:'COVER',
+   cast:[['riot',0,'朝倉杏子','#4c60ae'],['riot',1,'皇美緒奈','#dd5375'],['riot',2,'伊月知世','#307183'],['riot',3,'白河しらせ','#b8822c'],['riot',4,'時庭らんぜ','#4c60ae'],['riot',5,'ミナミイズミ','#dd5375'],['riot',6,'朱名','#307183'],['riot',7,'メーメントヴァニタス','#b8822c'],['riot',8,'電信柱ちゃん','#4c60ae'],['riot',9,'宮島ルシェル','#dd5375'],['riot',10,'傘屋くぐる','#307183']]},
+  {title:'宇宙的MYSTERY', ver:'最終未来少女', file:'space-mystery', subs:'space-mystery.srt', fill:'assets/ref/seika/mystery.json',
+   theme:'kaguya', art:'mystery', lead:0, noBike:true, roster:true, tv:'俺は星間国家の悪徳領主！', series:'俺は星間国家の悪徳領主！', kicker:'OP',
+   cast:[['seika',0,'リアム・セラ・バンフィールド（青年期）','#4c60ae'],['seika',1,'リアム・セラ・バンフィールド（幼少期）','#dd5375'],['seika',2,'天城','#307183'],['seika',3,'ニアス・カーリン','#b8822c'],['seika',4,'クリスティアナ・レタ・ローズブレイア','#4c60ae'],['seika',5,'案内人','#dd5375'],['seika',6,'安士','#307183'],['seika',7,'ブライアン・ボーモント','#b8822c'],['seika',8,'ゴアズ','#4c60ae'],['seika',9,'前世の俺','#dd5375']]},
+  {title:'なんとなく', ver:'藤咲凪', file:'nantonaku', subs:'nantonaku.srt', fill:'assets/ref/seika/nagi.json',
+   theme:'twilight', art:'nagi', lead:2, noBike:true, roster:true, tv:'俺は星間国家の悪徳領主！', series:'俺は星間国家の悪徳領主！', kicker:'ED',
+   cast:[['seika',0,'リアム・セラ・バンフィールド（青年期）','#4c60ae'],['seika',1,'リアム・セラ・バンフィールド（幼少期）','#dd5375'],['seika',2,'天城','#307183'],['seika',3,'ニアス・カーリン','#b8822c'],['seika',4,'クリスティアナ・レタ・ローズブレイア','#4c60ae'],['seika',5,'案内人','#dd5375'],['seika',6,'安士','#307183'],['seika',7,'ブライアン・ボーモント','#b8822c'],['seika',8,'ゴアズ','#4c60ae'],['seika',9,'前世の俺','#dd5375']]},
+  {title:'ふしぎなきみ', ver:'サバシスター', file:'fushigi-na-kimi', subs:'fushigi-na-kimi.srt', fill:'assets/ref/mumu/fushi.json',
+   theme:'summer', art:'fushi', lead:1, noBike:true, roster:true, tv:'宇宙人ムームー', series:'宇宙人ムームー', kicker:'OP 1',
+   cast:[['mumu',0,'ムームー','#4c60ae'],['mumu',1,'梅屋敷桜子','#dd5375'],['mumu',2,'デシマル','#307183'],['mumu',3,'鶴見アキヒロ','#b8822c'],['mumu',4,'鮫洲美輪','#4c60ae'],['mumu',5,'天空橋わたる','#dd5375'],['mumu',6,'六郷保','#307183'],['mumu',7,'花月園子','#b8822c'],['mumu',8,'シベリア','#4c60ae'],['mumu',9,'穴守順一郎','#dd5375']]},
+  {title:'MOVE MOVE', ver:'a子', file:'move-move', subs:'move-move.srt', fill:'assets/ref/mumu/move.json',
+   theme:'kaguya', art:'move', lead:0, noBike:true, roster:true, tv:'宇宙人ムームー', series:'宇宙人ムームー', kicker:'OP 2',
+   cast:[['mumu',0,'ムームー','#4c60ae'],['mumu',1,'梅屋敷桜子','#dd5375'],['mumu',2,'デシマル','#307183'],['mumu',3,'鶴見アキヒロ','#b8822c'],['mumu',4,'鮫洲美輪','#4c60ae'],['mumu',5,'天空橋わたる','#dd5375'],['mumu',6,'六郷保','#307183'],['mumu',7,'花月園子','#b8822c'],['mumu',8,'シベリア','#4c60ae'],['mumu',9,'穴守順一郎','#dd5375']]},
+  {title:'さよなら人類', ver:'さくらこ＆ムームー', file:'sayonara-jinrui', subs:'sayonara-jinrui.srt', fill:'assets/ref/mumu/fare.json',
+   theme:'twilight', art:'fare', lead:0, centers:[1,0], noBike:true, roster:true, tv:'宇宙人ムームー', series:'宇宙人ムームー', kicker:'ED 1',
+   cast:[['mumu',0,'ムームー','#4c60ae'],['mumu',1,'梅屋敷桜子','#dd5375'],['mumu',2,'デシマル','#307183'],['mumu',3,'鶴見アキヒロ','#b8822c'],['mumu',4,'鮫洲美輪','#4c60ae'],['mumu',5,'天空橋わたる','#dd5375'],['mumu',6,'六郷保','#307183'],['mumu',7,'花月園子','#b8822c'],['mumu',8,'シベリア','#4c60ae'],['mumu',9,'穴守順一郎','#dd5375']]},
+  {title:'すばらしい日々', ver:'さくらこ＆ムームー', file:'subarashii-hibi', subs:'subarashii-hibi.srt', fill:'assets/ref/mumu/wonderful.json',
+   theme:'sunrise', art:'wonderful', lead:1, centers:[1,0], noBike:true, roster:true, tv:'宇宙人ムームー', series:'宇宙人ムームー', kicker:'ED 2',
+   cast:[['mumu',0,'ムームー','#4c60ae'],['mumu',1,'梅屋敷桜子','#dd5375'],['mumu',2,'デシマル','#307183'],['mumu',3,'鶴見アキヒロ','#b8822c'],['mumu',4,'鮫洲美輪','#4c60ae'],['mumu',5,'天空橋わたる','#dd5375'],['mumu',6,'六郷保','#307183'],['mumu',7,'花月園子','#b8822c'],['mumu',8,'シベリア','#4c60ae'],['mumu',9,'穴守順一郎','#dd5375']]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -699,7 +747,7 @@ const CHARACTER_GROUPS = song.cast[0][0] === 'anaru'
   ? [{sheet:'aiura', title:'あいうら · 奏香・彩生・歩子', src:'assets/ref/aiura-group.png', colors:['#7fbfba','#ffe3b2'], count:3, solo:true}]
   : song.cast[0][0] === 'growup'
   ? [{sheet:'growup', title:'ひまわりサーカス · 十人', src:'assets/ref/growup/group.png', colors:['#e8a72f','#ffd968'], count:10, solo:true}]
-  : ['major','since','ace','unmei','gnosina','gnosina1','gnosinaBeyond','shiunji','lemon','turkey','kirare','ortensia','lights','tenro','isesuma','mil','riot'].includes(song.cast[0][0])
+  : ['major','since','ace','unmei','gnosina','gnosina1','gnosinaBeyond','shiunji','lemon','turkey','kirare','ortensia','lights','tenro','isesuma','mil','riot','seika','mumu'].includes(song.cast[0][0])
   ? [{sheet:song.cast[0][0], title:song.series, src:ART.src, colors:[T.accent,T.cool], count:MEMBERS.length, indices:MEMBERS.map(m=>m.idx), solo:true, lineup:true}]
   : song.cast[0][0] === 'hatsuboshi'
   ? [{sheet:'hatsuboshi',title:song.kicker,src:ART.src,colors:[T.accent,T.cool],count:MEMBERS.length,solo:true}]

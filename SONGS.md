@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 90 個不同曲名、117 個可播放版本。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 102 個不同曲名、129 個可播放版本。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -121,3 +121,15 @@
 | 115 | [Zzz](https://neweffects.vercel.app/pv.html?track=115) | 虹深°ぬふ |
 | 116 | [ミカヅキ](https://neweffects.vercel.app/pv.html?track=116) | ゆらぎゆら |
 | 117 | [ロックンロールは鳴り止まないっ](https://neweffects.vercel.app/pv.html?track=117) | メーメントヴァニタス |
+| 118 | [チェリー](https://neweffects.vercel.app/pv.html?track=118) | 朱名 |
+| 119 | [だから僕は音楽を辞めた](https://neweffects.vercel.app/pv.html?track=119) | 朱名 |
+| 120 | [POP STAR](https://neweffects.vercel.app/pv.html?track=120) | 白河しらせ |
+| 121 | [奏](https://neweffects.vercel.app/pv.html?track=121) | 白河しらせ |
+| 122 | [アイマイモコ](https://neweffects.vercel.app/pv.html?track=122) | 白河しらせ |
+| 123 | [明日の私に幸あれ](https://neweffects.vercel.app/pv.html?track=123) | 白河しらせ |
+| 124 | [宇宙的MYSTERY](https://neweffects.vercel.app/pv.html?track=124) | 最終未来少女 |
+| 125 | [なんとなく](https://neweffects.vercel.app/pv.html?track=125) | 藤咲凪 |
+| 126 | [ふしぎなきみ](https://neweffects.vercel.app/pv.html?track=126) | サバシスター |
+| 127 | [MOVE MOVE](https://neweffects.vercel.app/pv.html?track=127) | a子 |
+| 128 | [さよなら人類](https://neweffects.vercel.app/pv.html?track=128) | さくらこ＆ムームー |
+| 129 | [すばらしい日々](https://neweffects.vercel.app/pv.html?track=129) | さくらこ＆ムームー |

@@ -19,6 +19,8 @@
     isesuma: {sheet:'isesuma', idx:[0,1,2,3,4,5,6]},
     mil: {sheet:'mil', idx:[0,1,2,3,4,5,6,7,8,9,10,11]},
     riot: {sheet:'riot', idx:[0,1,2,3,4,5,6,7,8,9,10]},
+    seika: {sheet:'seika', idx:[0,1,2,3,4,5,6,7,8,9]},
+    mumu: {sheet:'mumu', idx:[0,1,2,3,4,5,6,7,8,9]},
     gnosina: {sheet:'gnosina', idx:[0,1,2,3,4,5]},
     unmei: {sheet:'unmei', idx:[0,1,2]},
     ace: {sheet:'ace', idx:[0,1,2,3,4]},
@@ -80,7 +82,7 @@
     const actor = actors[active][index];
     if(!api.ready || !actor) return false;
     const {img} = actor, iw = img.width, ih = img.height, w = iw*height/ih;
-    if(['hatsuboshi','mil','riot'].includes(active)){
+    if(['hatsuboshi','mil','riot','seika','mumu'].includes(active)){
       ctx.drawImage(img,x-w/2,y-height,w,height);
       return true;
     }
