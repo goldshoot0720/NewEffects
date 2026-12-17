@@ -8477,5 +8477,1477 @@
    ],
    "portrait": 544
   }
+ ],
+ "bleach": [
+  {
+   "name": "黒崎一護",
+   "sheet": "live/bleach-73.png",
+   "file": "bleach-0.png",
+   "intact": true,
+   "w": 429,
+   "h": 1044,
+   "headX": 219,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 545
+  },
+  {
+   "name": "石田雨竜",
+   "sheet": "live/bleach-74.png",
+   "file": "bleach-1.png",
+   "intact": true,
+   "w": 418,
+   "h": 1044,
+   "headX": 278,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 546
+  },
+  {
+   "name": "井上織姫",
+   "sheet": "live/bleach-75.png",
+   "file": "bleach-2.png",
+   "intact": true,
+   "w": 428,
+   "h": 1044,
+   "headX": 219,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 547
+  },
+  {
+   "name": "茶渡泰虎",
+   "sheet": "live/bleach-76.png",
+   "file": "bleach-3.png",
+   "intact": true,
+   "w": 439,
+   "h": 1044,
+   "headX": 252,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 548
+  },
+  {
+   "name": "浦原喜助",
+   "sheet": "live/bleach-77.png",
+   "file": "bleach-4.png",
+   "intact": true,
+   "w": 482,
+   "h": 1044,
+   "headX": 236,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 549
+  },
+  {
+   "name": "四楓院夜一",
+   "sheet": "live/bleach-78.png",
+   "file": "bleach-5.png",
+   "intact": true,
+   "w": 532,
+   "h": 1044,
+   "headX": 179,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 550
+  },
+  {
+   "name": "黒崎一心",
+   "sheet": "live/bleach-79.png",
+   "file": "bleach-6.png",
+   "intact": true,
+   "w": 446,
+   "h": 1044,
+   "headX": 228,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 551
+  },
+  {
+   "name": "石田竜弦",
+   "sheet": "live/bleach-80.png",
+   "file": "bleach-7.png",
+   "intact": true,
+   "w": 322,
+   "h": 1044,
+   "headX": 156,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 552
+  },
+  {
+   "name": "黒崎真咲",
+   "sheet": "live/bleach-81.png",
+   "file": "bleach-8.png",
+   "intact": true,
+   "w": 359,
+   "h": 1044,
+   "headX": 129,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 553
+  },
+  {
+   "name": "片桐叶絵",
+   "sheet": "live/bleach-82.png",
+   "file": "bleach-9.png",
+   "intact": true,
+   "w": 266,
+   "h": 1044,
+   "headX": 138,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 554
+  },
+  {
+   "name": "黒崎一勇",
+   "sheet": "live/bleach-83.png",
+   "file": "bleach-10.png",
+   "intact": true,
+   "w": 381,
+   "h": 1044,
+   "headX": 223,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 555
+  },
+  {
+   "name": "京楽春水",
+   "sheet": "live/bleach-84.png",
+   "file": "bleach-11.png",
+   "intact": true,
+   "w": 727,
+   "h": 1044,
+   "headX": 285,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 556
+  },
+  {
+   "name": "伊勢七緒",
+   "sheet": "live/bleach-85.png",
+   "file": "bleach-12.png",
+   "intact": true,
+   "w": 331,
+   "h": 1044,
+   "headX": 161,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 557
+  },
+  {
+   "name": "砕蜂",
+   "sheet": "live/bleach-86.png",
+   "file": "bleach-13.png",
+   "intact": true,
+   "w": 390,
+   "h": 1044,
+   "headX": 154,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 558
+  },
+  {
+   "name": "大前田希千代",
+   "sheet": "live/bleach-87.png",
+   "file": "bleach-14.png",
+   "intact": true,
+   "w": 642,
+   "h": 1044,
+   "headX": 307,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 559
+  },
+  {
+   "name": "鳳橋楼十郎",
+   "sheet": "live/bleach-88.png",
+   "file": "bleach-15.png",
+   "intact": true,
+   "w": 708,
+   "h": 1044,
+   "headX": 294,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 560
+  },
+  {
+   "name": "吉良イヅル",
+   "sheet": "live/bleach-89.png",
+   "file": "bleach-16.png",
+   "intact": true,
+   "w": 472,
+   "h": 1044,
+   "headX": 167,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 561
+  },
+  {
+   "name": "虎徹勇音",
+   "sheet": "live/bleach-90.png",
+   "file": "bleach-17.png",
+   "intact": true,
+   "w": 354,
+   "h": 1044,
+   "headX": 154,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 562
+  },
+  {
+   "name": "平子真子",
+   "sheet": "live/bleach-91.png",
+   "file": "bleach-18.png",
+   "intact": true,
+   "w": 363,
+   "h": 1044,
+   "headX": 131,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 563
+  },
+  {
+   "name": "雛森桃",
+   "sheet": "live/bleach-92.png",
+   "file": "bleach-19.png",
+   "intact": true,
+   "w": 475,
+   "h": 1044,
+   "headX": 178,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 564
+  },
+  {
+   "name": "朽木白哉",
+   "sheet": "live/bleach-93.png",
+   "file": "bleach-20.png",
+   "intact": true,
+   "w": 567,
+   "h": 1044,
+   "headX": 270,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 565
+  },
+  {
+   "name": "阿散井恋次",
+   "sheet": "live/bleach-94.png",
+   "file": "bleach-21.png",
+   "intact": true,
+   "w": 461,
+   "h": 1044,
+   "headX": 235,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 566
+  },
+  {
+   "name": "狛村左陣",
+   "sheet": "live/bleach-95.png",
+   "file": "bleach-22.png",
+   "intact": true,
+   "w": 619,
+   "h": 1044,
+   "headX": 287,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 567
+  },
+  {
+   "name": "射場鉄左衛門",
+   "sheet": "live/bleach-96.png",
+   "file": "bleach-23.png",
+   "intact": true,
+   "w": 429,
+   "h": 1044,
+   "headX": 192,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 568
+  },
+  {
+   "name": "六車拳西",
+   "sheet": "live/bleach-97.png",
+   "file": "bleach-24.png",
+   "intact": true,
+   "w": 814,
+   "h": 1044,
+   "headX": 309,
+   "headY": 85,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 569
+  },
+  {
+   "name": "檜佐木修兵",
+   "sheet": "live/bleach-98.png",
+   "file": "bleach-25.png",
+   "intact": true,
+   "w": 400,
+   "h": 1044,
+   "headX": 159,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 570
+  },
+  {
+   "name": "久南白",
+   "sheet": "live/bleach-99.png",
+   "file": "bleach-26.png",
+   "intact": true,
+   "w": 405,
+   "h": 1044,
+   "headX": 216,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 571
+  },
+  {
+   "name": "日番谷冬獅郎",
+   "sheet": "live/bleach-100.png",
+   "file": "bleach-27.png",
+   "intact": true,
+   "w": 429,
+   "h": 1044,
+   "headX": 219,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 572
+  },
+  {
+   "name": "松本乱菊",
+   "sheet": "live/bleach-101.png",
+   "file": "bleach-28.png",
+   "intact": true,
+   "w": 437,
+   "h": 1044,
+   "headX": 196,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 573
+  },
+  {
+   "name": "更木剣八",
+   "sheet": "live/bleach-102.png",
+   "file": "bleach-29.png",
+   "intact": true,
+   "w": 774,
+   "h": 1044,
+   "headX": 355,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 574
+  },
+  {
+   "name": "草鹿やちる",
+   "sheet": "live/bleach-103.png",
+   "file": "bleach-30.png",
+   "intact": true,
+   "w": 596,
+   "h": 1044,
+   "headX": 211,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 575
+  },
+  {
+   "name": "斑目一角",
+   "sheet": "live/bleach-104.png",
+   "file": "bleach-31.png",
+   "intact": true,
+   "w": 508,
+   "h": 1044,
+   "headX": 295,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 576
+  },
+  {
+   "name": "綾瀬川弓親",
+   "sheet": "live/bleach-105.png",
+   "file": "bleach-32.png",
+   "intact": true,
+   "w": 461,
+   "h": 1044,
+   "headX": 198,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 577
+  },
+  {
+   "name": "涅マユリ",
+   "sheet": "live/bleach-106.png",
+   "file": "bleach-33.png",
+   "intact": true,
+   "w": 679,
+   "h": 1044,
+   "headX": 335,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 578
+  },
+  {
+   "name": "阿近",
+   "sheet": "live/bleach-107.png",
+   "file": "bleach-34.png",
+   "intact": true,
+   "w": 423,
+   "h": 1044,
+   "headX": 198,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 579
+  },
+  {
+   "name": "鵯州",
+   "sheet": "live/bleach-108.png",
+   "file": "bleach-35.png",
+   "intact": true,
+   "w": 802,
+   "h": 1044,
+   "headX": 396,
+   "headY": 180,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 580
+  },
+  {
+   "name": "朽木ルキア",
+   "sheet": "live/bleach-109.png",
+   "file": "bleach-36.png",
+   "intact": true,
+   "w": 443,
+   "h": 1044,
+   "headX": 199,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 581
+  },
+  {
+   "name": "行木竜ノ介",
+   "sheet": "live/bleach-110.png",
+   "file": "bleach-37.png",
+   "intact": true,
+   "w": 477,
+   "h": 1044,
+   "headX": 160,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 582
+  },
+  {
+   "name": "斑目志乃",
+   "sheet": "live/bleach-111.png",
+   "file": "bleach-38.png",
+   "intact": true,
+   "w": 366,
+   "h": 1044,
+   "headX": 178,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 583
+  },
+  {
+   "name": "志波岩鷲",
+   "sheet": "live/bleach-112.png",
+   "file": "bleach-39.png",
+   "intact": true,
+   "w": 415,
+   "h": 1044,
+   "headX": 203,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 584
+  },
+  {
+   "name": "四楓院夕四郎咲宗",
+   "sheet": "live/bleach-113.png",
+   "file": "bleach-40.png",
+   "intact": true,
+   "w": 319,
+   "h": 1044,
+   "headX": 155,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 585
+  },
+  {
+   "name": "阿散井苺花",
+   "sheet": "live/bleach-114.png",
+   "file": "bleach-41.png",
+   "intact": true,
+   "w": 374,
+   "h": 1044,
+   "headX": 210,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 586
+  },
+  {
+   "name": "藍染惣右介",
+   "sheet": "live/bleach-115.png",
+   "file": "bleach-42.png",
+   "intact": true,
+   "w": 327,
+   "h": 1044,
+   "headX": 150,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 587
+  },
+  {
+   "name": "山本元柳斎重國",
+   "sheet": "live/bleach-116.png",
+   "file": "bleach-43.png",
+   "intact": true,
+   "w": 516,
+   "h": 1044,
+   "headX": 189,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 588
+  },
+  {
+   "name": "雀部長次郎忠息",
+   "sheet": "live/bleach-117.png",
+   "file": "bleach-44.png",
+   "intact": true,
+   "w": 615,
+   "h": 1044,
+   "headX": 211,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 589
+  },
+  {
+   "name": "卯ノ花烈",
+   "sheet": "live/bleach-118.png",
+   "file": "bleach-45.png",
+   "intact": true,
+   "w": 603,
+   "h": 1044,
+   "headX": 178,
+   "headY": 181,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 590
+  },
+  {
+   "name": "涅ネム",
+   "sheet": "live/bleach-119.png",
+   "file": "bleach-46.png",
+   "intact": true,
+   "w": 473,
+   "h": 1044,
+   "headX": 278,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 591
+  },
+  {
+   "name": "浮竹十四郎",
+   "sheet": "live/bleach-120.png",
+   "file": "bleach-47.png",
+   "intact": true,
+   "w": 417,
+   "h": 1044,
+   "headX": 186,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 592
+  },
+  {
+   "name": "兵主部一兵衛",
+   "sheet": "live/bleach-121.png",
+   "file": "bleach-48.png",
+   "intact": true,
+   "w": 559,
+   "h": 1044,
+   "headX": 275,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 593
+  },
+  {
+   "name": "二枚屋王悦",
+   "sheet": "live/bleach-122.png",
+   "file": "bleach-49.png",
+   "intact": true,
+   "w": 400,
+   "h": 1044,
+   "headX": 232,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 594
+  },
+  {
+   "name": "麒麟寺天示郎",
+   "sheet": "live/bleach-123.png",
+   "file": "bleach-50.png",
+   "intact": true,
+   "w": 395,
+   "h": 1044,
+   "headX": 193,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 595
+  },
+  {
+   "name": "修多羅千手丸",
+   "sheet": "live/bleach-124.png",
+   "file": "bleach-51.png",
+   "intact": true,
+   "w": 636,
+   "h": 1044,
+   "headX": 341,
+   "headY": 181,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 596
+  },
+  {
+   "name": "曳舟桐生",
+   "sheet": "live/bleach-125.png",
+   "file": "bleach-52.png",
+   "intact": true,
+   "w": 700,
+   "h": 1044,
+   "headX": 300,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 597
+  },
+  {
+   "name": "ユーハバッハ",
+   "sheet": "live/bleach-126.png",
+   "file": "bleach-53.png",
+   "intact": true,
+   "w": 912,
+   "h": 1044,
+   "headX": 503,
+   "headY": 31,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 598
+  },
+  {
+   "name": "ユーグラム・ハッシュヴァルト",
+   "sheet": "live/bleach-127.png",
+   "file": "bleach-54.png",
+   "intact": true,
+   "w": 560,
+   "h": 1044,
+   "headX": 147,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 599
+  },
+  {
+   "name": "ペルニダ・パルンカジャス",
+   "sheet": "live/bleach-128.png",
+   "file": "bleach-55.png",
+   "intact": true,
+   "w": 760,
+   "h": 1044,
+   "headX": 366,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 600
+  },
+  {
+   "name": "アスキン・ナックルヴァール",
+   "sheet": "live/bleach-129.png",
+   "file": "bleach-56.png",
+   "intact": true,
+   "w": 330,
+   "h": 1044,
+   "headX": 160,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 601
+  },
+  {
+   "name": "ジェラルド・ヴァルキリー",
+   "sheet": "live/bleach-130.png",
+   "file": "bleach-57.png",
+   "intact": true,
+   "w": 767,
+   "h": 1044,
+   "headX": 406,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 602
+  },
+  {
+   "name": "リジェ・バロ",
+   "sheet": "live/bleach-131.png",
+   "file": "bleach-58.png",
+   "intact": true,
+   "w": 347,
+   "h": 1044,
+   "headX": 178,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 603
+  },
+  {
+   "name": "バンビエッタ・バスターバイン",
+   "sheet": "live/bleach-132.png",
+   "file": "bleach-59.png",
+   "intact": true,
+   "w": 469,
+   "h": 1044,
+   "headX": 212,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 604
+  },
+  {
+   "name": "エス・ノト",
+   "sheet": "live/bleach-133.png",
+   "file": "bleach-60.png",
+   "intact": true,
+   "w": 550,
+   "h": 1044,
+   "headX": 298,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 605
+  },
+  {
+   "name": "リルトット・ランパード",
+   "sheet": "live/bleach-134.png",
+   "file": "bleach-61.png",
+   "intact": true,
+   "w": 360,
+   "h": 1044,
+   "headX": 203,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 606
+  },
+  {
+   "name": "バズビー",
+   "sheet": "live/bleach-135.png",
+   "file": "bleach-62.png",
+   "intact": true,
+   "w": 337,
+   "h": 1044,
+   "headX": 182,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 607
+  },
+  {
+   "name": "蒼都",
+   "sheet": "live/bleach-136.png",
+   "file": "bleach-63.png",
+   "intact": true,
+   "w": 362,
+   "h": 1044,
+   "headX": 195,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 608
+  },
+  {
+   "name": "キルゲ・オピー",
+   "sheet": "live/bleach-137.png",
+   "file": "bleach-64.png",
+   "intact": true,
+   "w": 447,
+   "h": 1044,
+   "headX": 283,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 609
+  },
+  {
+   "name": "BG9",
+   "sheet": "live/bleach-138.png",
+   "file": "bleach-65.png",
+   "intact": true,
+   "w": 527,
+   "h": 1044,
+   "headX": 231,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 610
+  },
+  {
+   "name": "ペペ・ワキャブラーダ",
+   "sheet": "live/bleach-139.png",
+   "file": "bleach-66.png",
+   "intact": true,
+   "w": 878,
+   "h": 1044,
+   "headX": 353,
+   "headY": 50,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 611
+  },
+  {
+   "name": "ロバート・アキュトロン",
+   "sheet": "live/bleach-140.png",
+   "file": "bleach-67.png",
+   "intact": true,
+   "w": 552,
+   "h": 1044,
+   "headX": 143,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 612
+  },
+  {
+   "name": "ドリスコール・ベルチ",
+   "sheet": "live/bleach-141.png",
+   "file": "bleach-68.png",
+   "intact": true,
+   "w": 635,
+   "h": 1044,
+   "headX": 295,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 613
+  },
+  {
+   "name": "ミニーニャ・マカロン",
+   "sheet": "live/bleach-142.png",
+   "file": "bleach-69.png",
+   "intact": true,
+   "w": 369,
+   "h": 1044,
+   "headX": 189,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 614
+  },
+  {
+   "name": "ベレニケ・ガブリエリ",
+   "sheet": "live/bleach-143.png",
+   "file": "bleach-70.png",
+   "intact": true,
+   "w": 336,
+   "h": 1044,
+   "headX": 191,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 615
+  },
+  {
+   "name": "ジェローム・ギズバット",
+   "sheet": "live/bleach-144.png",
+   "file": "bleach-71.png",
+   "intact": true,
+   "w": 928,
+   "h": 1044,
+   "headX": 437,
+   "headY": 23,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 616
+  },
+  {
+   "name": "マスク・ド・マスキュリン",
+   "sheet": "live/bleach-145.png",
+   "file": "bleach-72.png",
+   "intact": true,
+   "w": 605,
+   "h": 1044,
+   "headX": 316,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 617
+  },
+  {
+   "name": "ジェイムズ",
+   "sheet": "live/bleach-146.png",
+   "file": "bleach-73.png",
+   "intact": true,
+   "w": 589,
+   "h": 768,
+   "headX": 271,
+   "headY": 135,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 618
+  },
+  {
+   "name": "キャンディス・キャットニップ",
+   "sheet": "live/bleach-147.png",
+   "file": "bleach-74.png",
+   "intact": true,
+   "w": 342,
+   "h": 1044,
+   "headX": 166,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 619
+  },
+  {
+   "name": "ナナナ・ナジャークープ",
+   "sheet": "live/bleach-148.png",
+   "file": "bleach-75.png",
+   "intact": true,
+   "w": 406,
+   "h": 1044,
+   "headX": 198,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 620
+  },
+  {
+   "name": "グレミィ・トゥミュー",
+   "sheet": "live/bleach-149.png",
+   "file": "bleach-76.png",
+   "intact": true,
+   "w": 354,
+   "h": 1044,
+   "headX": 182,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 621
+  },
+  {
+   "name": "グエナエル・リー",
+   "sheet": "live/bleach-150.png",
+   "file": "bleach-77.png",
+   "intact": true,
+   "w": 405,
+   "h": 1044,
+   "headX": 198,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 622
+  },
+  {
+   "name": "ニャンゾル・ワイゾル",
+   "sheet": "live/bleach-151.png",
+   "file": "bleach-78.png",
+   "intact": true,
+   "w": 319,
+   "h": 1044,
+   "headX": 146,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 623
+  },
+  {
+   "name": "ロイド・ロイド",
+   "sheet": "live/bleach-152.png",
+   "file": "bleach-79.png",
+   "intact": true,
+   "w": 663,
+   "h": 1044,
+   "headX": 382,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 624
+  },
+  {
+   "name": "ジゼル・ジュエル",
+   "sheet": "live/bleach-153.png",
+   "file": "bleach-80.png",
+   "intact": true,
+   "w": 347,
+   "h": 1044,
+   "headX": 169,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 625
+  },
+  {
+   "name": "アズギアロ・イーバーン",
+   "sheet": "live/bleach-154.png",
+   "file": "bleach-81.png",
+   "intact": true,
+   "w": 367,
+   "h": 1044,
+   "headX": 225,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 626
+  },
+  {
+   "name": "リューダース・フリーゲン",
+   "sheet": "live/bleach-155.png",
+   "file": "bleach-82.png",
+   "intact": true,
+   "w": 349,
+   "h": 1044,
+   "headX": 170,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 627
+  },
+  {
+   "name": "ネル・トゥ",
+   "sheet": "live/bleach-156.png",
+   "file": "bleach-83.png",
+   "intact": true,
+   "w": 370,
+   "h": 963,
+   "headX": 181,
+   "headY": 167,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 628
+  },
+  {
+   "name": "グリムジョー・ジャガージャック",
+   "sheet": "live/bleach-157.png",
+   "file": "bleach-84.png",
+   "intact": true,
+   "w": 449,
+   "h": 1044,
+   "headX": 137,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 629
+  },
+  {
+   "name": "ティア・ハリベル",
+   "sheet": "live/bleach-158.png",
+   "file": "bleach-85.png",
+   "intact": true,
+   "w": 480,
+   "h": 1044,
+   "headX": 144,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 630
+  },
+  {
+   "name": "ドルドーニ・アレッサンドロ・デル・ソカッチオ",
+   "sheet": "live/bleach-159.png",
+   "file": "bleach-86.png",
+   "intact": true,
+   "w": 453,
+   "h": 1044,
+   "headX": 213,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 631
+  },
+  {
+   "name": "チルッチ・サンダーウィッチ",
+   "sheet": "live/bleach-160.png",
+   "file": "bleach-87.png",
+   "intact": true,
+   "w": 383,
+   "h": 1044,
+   "headX": 205,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 632
+  },
+  {
+   "name": "シャルロッテ・クールホーン",
+   "sheet": "live/bleach-161.png",
+   "file": "bleach-88.png",
+   "intact": true,
+   "w": 436,
+   "h": 1044,
+   "headX": 213,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 633
+  },
+  {
+   "name": "ルピ・アンテノール",
+   "sheet": "live/bleach-162.png",
+   "file": "bleach-89.png",
+   "intact": true,
+   "w": 409,
+   "h": 1044,
+   "headX": 255,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 634
+  },
+  {
+   "name": "猿柿ひよ里",
+   "sheet": "live/bleach-163.png",
+   "file": "bleach-90.png",
+   "intact": true,
+   "w": 439,
+   "h": 1044,
+   "headX": 215,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 635
+  },
+  {
+   "name": "愛川羅武",
+   "sheet": "live/bleach-164.png",
+   "file": "bleach-91.png",
+   "intact": true,
+   "w": 355,
+   "h": 1044,
+   "headX": 145,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 636
+  },
+  {
+   "name": "矢胴丸リサ",
+   "sheet": "live/bleach-165.png",
+   "file": "bleach-92.png",
+   "intact": true,
+   "w": 331,
+   "h": 1044,
+   "headX": 133,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 637
+  },
+  {
+   "name": "有昭田鉢玄",
+   "sheet": "live/bleach-166.png",
+   "file": "bleach-93.png",
+   "intact": true,
+   "w": 625,
+   "h": 1044,
+   "headX": 317,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 638
+  },
+  {
+   "name": "銀城空吾",
+   "sheet": "live/bleach-167.png",
+   "file": "bleach-94.png",
+   "intact": true,
+   "w": 416,
+   "h": 1044,
+   "headX": 194,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 639
+  },
+  {
+   "name": "月島秀九郎",
+   "sheet": "live/bleach-168.png",
+   "file": "bleach-95.png",
+   "intact": true,
+   "w": 281,
+   "h": 1044,
+   "headX": 108,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 640
+  },
+  {
+   "name": "雪緒・ハンス・フォラルルベルナ",
+   "sheet": "live/bleach-169.png",
+   "file": "bleach-96.png",
+   "intact": true,
+   "w": 306,
+   "h": 1044,
+   "headX": 112,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 641
+  },
+  {
+   "name": "毒ヶ峰リルカ",
+   "sheet": "live/bleach-170.png",
+   "file": "bleach-97.png",
+   "intact": true,
+   "w": 460,
+   "h": 1044,
+   "headX": 170,
+   "headY": 93,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 642
+  }
  ]
 }
