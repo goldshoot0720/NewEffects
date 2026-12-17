@@ -43,6 +43,7 @@ window.TrackSeconds = Object.freeze({
   "happy-crescent.mp3": 220.626667,
   "hazukashiika-seishunwa.mp3": 268.051167,
   "himawari.mp3": 171.758021,
+  "howto-sekai.mp3": 216.618958,
   "judgement.mp3": 245.260792,
   "junjou-emotional.mp3": 244.778667,
   "kanade.mp3": 303.978667,

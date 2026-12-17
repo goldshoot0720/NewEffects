@@ -8073,5 +8073,37 @@
    ],
    "portrait": 518
   }
+ ],
+ "howto": [
+  {
+   "name": "棗いつき",
+   "sheet": "live/howto-5.png",
+   "file": "howto-0.png",
+   "intact": true,
+   "w": 275,
+   "h": 724,
+   "headX": 146,
+   "headY": 79,
+   "source": [
+    1349,
+    1
+   ],
+   "portrait": 519
+  },
+  {
+   "name": "仲町あられ",
+   "sheet": "live/howto-5.png",
+   "file": "howto-1.png",
+   "intact": true,
+   "w": 366,
+   "h": 720,
+   "headX": 200,
+   "headY": 78,
+   "source": [
+    1730,
+    7
+   ],
+   "portrait": 520
+  }
  ]
 }
