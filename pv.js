@@ -141,6 +141,7 @@ const ARTS = {
   track211: {src:'assets/ref/cast/hamehura-1.png', crop:[0,0,345,717], faces:[[116,66]]},
   track212: {src:'assets/ref/cast/level99-0.png', crop:[0,0,579,1044], faces:[[299,108]]},
   track213: {src:'assets/ref/cast/level99-0.png', crop:[0,0,579,1044], faces:[[299,108]]},
+  track214: {src:'assets/ref/cast/level99-6.png', crop:[0,0,638,1044], faces:[[309,112]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -908,6 +909,9 @@ const SONGS = [
    category:{"kind":"anime","label":"悪役令嬢レベル99 ～私は裏ボスですが魔王ではありません～"}, cast:[["level99",0,"ユミエラ・ドルクネス","#4c60ae"],["level99",1,"パトリック・アッシュバトン","#dd5375"],["level99",2,"アリシア・エンライト","#307183"],["level99",3,"エドウィン・バルシャイン","#b8822c"],["level99",4,"ウィリアム・アレス","#775fa3"],["level99",5,"オズワルド・グリムザード","#c84456"],["level99",6,"エレノーラ・ヒルローズ","#4c60ae"]]},
   {title:"LOVE or HATE?", ver:"前島麻由", file:'love-hate', subs:'love-hate.srt', fill:'assets/ref/level99/love-hate.json',
    theme:'pit', art:'track213', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"悪役令嬢レベル99 ～私は裏ボスですが魔王ではありません～", kicker:"OP", tv:"悪役令嬢レベル99 ～私は裏ボスですが魔王ではありません～",
+   category:{"kind":"anime","label":"悪役令嬢レベル99 ～私は裏ボスですが魔王ではありません～"}, cast:[["level99",0,"ユミエラ・ドルクネス","#4c60ae"],["level99",1,"パトリック・アッシュバトン","#dd5375"],["level99",2,"アリシア・エンライト","#307183"],["level99",3,"エドウィン・バルシャイン","#b8822c"],["level99",4,"ウィリアム・アレス","#775fa3"],["level99",5,"オズワルド・グリムザード","#c84456"],["level99",6,"エレノーラ・ヒルローズ","#4c60ae"]]},
+  {title:"好きがレベチ", ver:"エレノーラ・ヒルローズ（日高里菜）・ユミエラ・ドルクネス（ファイルーズあい）", file:'suki-level', subs:'suki-level.srt', fill:'assets/ref/level99/suki-level.json',
+   theme:'summer', art:'track214', lead:6, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"悪役令嬢レベル99 ～私は裏ボスですが魔王ではありません～", kicker:"ED", tv:"悪役令嬢レベル99 ～私は裏ボスですが魔王ではありません～",
    category:{"kind":"anime","label":"悪役令嬢レベル99 ～私は裏ボスですが魔王ではありません～"}, cast:[["level99",0,"ユミエラ・ドルクネス","#4c60ae"],["level99",1,"パトリック・アッシュバトン","#dd5375"],["level99",2,"アリシア・エンライト","#307183"],["level99",3,"エドウィン・バルシャイン","#b8822c"],["level99",4,"ウィリアム・アレス","#775fa3"],["level99",5,"オズワルド・グリムザード","#c84456"],["level99",6,"エレノーラ・ヒルローズ","#4c60ae"]]}
 ];
 

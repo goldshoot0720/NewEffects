@@ -116,6 +116,7 @@ window.TrackSeconds = Object.freeze({
   "subarashii-hibi.mp3": 210.186667,
   "sugar-bitter.mp3": 254.560375,
   "suimin.mp3": 215.852708,
+  "suki-level.mp3": 231,
   "super-big-love.mp3": 249.710979,
   "tasogare-labyrinth.mp3": 189.653333,
   "tasokare.mp3": 237.493708,

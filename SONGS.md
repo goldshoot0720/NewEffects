@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 186 個不同曲名、213 個可播放版本，總時長 13:23:58。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 187 個不同曲名、214 個可播放版本，總時長 13:27:49。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -217,3 +217,4 @@
 | 211 | [give me ♡ me](https://neweffects.vercel.app/pv.html?track=211) | 蒼井翔太 |
 | 212 | [Ray of Light](https://neweffects.vercel.app/pv.html?track=212) | 花たん |
 | 213 | [LOVE or HATE?](https://neweffects.vercel.app/pv.html?track=213) | 前島麻由 |
+| 214 | [好きがレベチ](https://neweffects.vercel.app/pv.html?track=214) | エレノーラ・ヒルローズ（日高里菜）・ユミエラ・ドルクネス（ファイルーズあい） |
