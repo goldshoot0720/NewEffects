@@ -114,6 +114,7 @@ const ARTS = {
   track187: {src:'assets/ref/cast/haru-0.png', crop:[0,0,351,879], faces:[[179,102]]},
   track188: {src:'assets/ref/cast/nazuna-0.png', crop:[0,0,360,883], faces:[[177,105]]},
   track189: {src:'assets/ref/cast/ririsa-0.png', crop:[0,0,226,708], faces:[[115,85]]},
+  track190: {src:'assets/ref/cast/ririsa-0.png', crop:[0,0,226,708], faces:[[115,85]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -809,6 +810,9 @@ const SONGS = [
    category:{"kind":"anime","label":"ウィッチウォッチ"}, cast:[["nazuna",0,"花芽なずな","#4c60ae"]]},
   {title:"シャッターチャンス", ver:"めいちゃん", file:'shutter-chance', subs:'shutter-chance.srt', fill:'assets/ref/ririsa/shutter-chance.json',
    theme:'pit', art:'track189', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"2.5次元の誘惑", kicker:"OP", tv:"2.5次元の誘惑",
+   category:{"kind":"anime","label":"2.5次元の誘惑"}, cast:[["ririsa",0,"天乃リリサ","#4c60ae"],["ririsa",1,"橘美花莉","#dd5375"],["ririsa",2,"喜咲アリア","#307183"],["ririsa",3,"乃愛","#b8822c"]]},
+  {title:"Watch Me", ver:"天乃リリサ（前田佳織里）・橘美花莉（鬼頭明里）", file:'watch-me-ririsa', subs:'watch-me-ririsa.srt', fill:'assets/ref/ririsa/watch-me-ririsa.json',
+   theme:'summer', art:'track190', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"2.5次元の誘惑", kicker:"ED", tv:"2.5次元の誘惑",
    category:{"kind":"anime","label":"2.5次元の誘惑"}, cast:[["ririsa",0,"天乃リリサ","#4c60ae"],["ririsa",1,"橘美花莉","#dd5375"],["ririsa",2,"喜咲アリア","#307183"],["ririsa",3,"乃愛","#b8822c"]]}
 ];
 

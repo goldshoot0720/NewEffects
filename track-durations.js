@@ -100,6 +100,7 @@ window.TrackSeconds = Object.freeze({
   "twilight-rib.mp3": 178.004188,
   "uchu-fushigi.mp3": 139.726083,
   "unbelievable.mp3": 199.658667,
+  "watch-me-ririsa.mp3": 207.813792,
   "watch-me.mp3": 189.381958,
   "yes-we-are.mp3": 248.586667,
   "yomosugara.mp3": 236.768,

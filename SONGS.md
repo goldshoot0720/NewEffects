@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 162 個不同曲名、189 個可播放版本，總時長 11:47:13。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 163 個不同曲名、190 個可播放版本，總時長 11:50:41。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -193,3 +193,4 @@
 | 187 | [カタオモイ](https://neweffects.vercel.app/pv.html?track=187) | 菊花はる |
 | 188 | [watch me!](https://neweffects.vercel.app/pv.html?track=188) | 花芽なずな |
 | 189 | [シャッターチャンス](https://neweffects.vercel.app/pv.html?track=189) | めいちゃん |
+| 190 | [Watch Me](https://neweffects.vercel.app/pv.html?track=190) | 天乃リリサ（前田佳織里）・橘美花莉（鬼頭明里） |
