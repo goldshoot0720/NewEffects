@@ -111,6 +111,7 @@ window.TrackSeconds = Object.freeze({
   "quit-music.mp3": 243.205813,
   "ranbu.mp3": 240.918646,
   "ray-light.mp3": 205.478438,
+  "restart.mp3": 218.626667,
   "rock-and-roll.mp3": 230.667042,
   "sayonara-jinrui.mp3": 324.293333,
   "seizon.mp3": 234.196479,
