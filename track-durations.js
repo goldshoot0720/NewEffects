@@ -40,6 +40,7 @@ window.TrackSeconds = Object.freeze({
   "brun-brun.mp3": 223.852708,
   "chaos-kiwamaru.mp3": 229.15775,
   "cherry.mp3": 260.411792,
+  "chiisana-uta.mp3": 241,
   "chikyu-kokuhaku.mp3": 267.178667,
   "dancehall-only.mp3": 202.002,
   "dangerholic.mp3": 229.15775,
