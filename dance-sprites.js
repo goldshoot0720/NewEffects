@@ -12,6 +12,7 @@
     turkey: {sheet:'turkey', idx:[0,1,2,3,4]},
     kirare: {sheet:'kirare', idx:[0,1,2,3,4,5]},
     ortensia: {sheet:'ortensia', idx:[0,1,2,3,4]},
+    vending: {sheet:'vending', idx:Array.from({length:15},(_,i)=>i)},
     gnosina: {sheet:'gnosina', idx:[0,1,2,3,4,5]},
     unmei: {sheet:'unmei', idx:[0,1,2]},
     ace: {sheet:'ace', idx:[0,1,2,3,4]},

@@ -23,7 +23,8 @@
   };
   // 專輯新曲排在既有曲目後面，保留劇場與已分享的 01–77 曲號。
   const appended=new Set(['葛飾ラプソディー','おはよう。','そばかす','ヒカリへ','青い栞','嘘の火花','平行線','君色シグナル','光るなら','七色シンフォニー','フィクション',
-    'LIKE YOU o (ᐳᐸ = ᐳᐸ) o LOVE YOU?','ハニーレモン','ヒャクニチソウ','もしも','Don’t think, スマイル!!','憧れFuture Sign','キライキライCЯY','キラメキFuture','Yes, We Are!!!']);
+    'LIKE YOU o (ᐳᐸ = ᐳᐸ) o LOVE YOU?','ハニーレモン','ヒャクニチソウ','もしも','Don’t think, スマイル!!','憧れFuture Sign','キライキライCЯY','キラメキFuture','Yes, We Are!!!',
+    'ファンファーレ','いつものスープ','未来サイダー']);
   function group(items,reference=items){
     const byId=new Map(reference.filter(s=>s.id!=null).map(s=>[s.id,s]));
     const meta=new Map();   // 歌名（去掉語言標註）→ {語言, 首次出現順序}
@@ -52,6 +53,7 @@
     '紫雲寺家の子供たち':['LIKE YOU o (ᐳᐸ = ᐳᐸ) o LOVE YOU?','ハニーレモン'],
     'Turkey!':['ヒャクニチソウ','もしも'],
     'Re:ステージ! ドリームデイズ♪':['Don’t think, スマイル!!','憧れFuture Sign','キライキライCЯY','キラメキFuture','Yes, We Are!!!'],
+    '自動販売機に生まれ変わった俺は迷宮を彷徨う':['ファンファーレ','いつものスープ','未来サイダー'],
     '逆転裁判':['逆転Winner','人生は素晴らしい'],
     'Extreme Hearts':['大好きだよって叫ぶんだ','SUNRISE','HELLO HERO','明日へのBreakShoot'],
     '生徒会にも穴はある！':['風の中は走るっきゃないっ！','ぴ'],

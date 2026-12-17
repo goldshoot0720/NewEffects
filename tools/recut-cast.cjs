@@ -22,6 +22,13 @@ const portraitCenters = {
   "stage-0.png": [0.55, 0.16],
   "stage-8.png": [0.44, 0.17],
   "vwest-3.png": [0.57, 0.21],
+  "vending-0.png": [0.64, 0.29],
+  "vending-1.png": [0.64, 0.14],
+  "vending-2.png": [0.44, 0.12],
+  "vending-4.png": [0.49, 0.13],
+  "vending-6.png": [0.51, 0.14],
+  "vending-11.png": [0.52, 0.17],
+  "vending-13.png": [0.45, 0.12],
 };
 const tile = 96,
   cols = 16;

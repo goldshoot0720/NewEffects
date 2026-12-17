@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 70 個不同曲名、97 個可播放版本。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 73 個不同曲名、100 個可播放版本。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -101,3 +101,6 @@
 | 95 | [キライキライCЯY](https://neweffects.vercel.app/pv.html?track=95) | 市杵島瑞葉＆長谷川みい |
 | 96 | [キラメキFuture](https://neweffects.vercel.app/pv.html?track=96) | KiRaRe |
 | 97 | [Yes, We Are!!!](https://neweffects.vercel.app/pv.html?track=97) | オルタンシア |
+| 98 | [ファンファーレ](https://neweffects.vercel.app/pv.html?track=98) | BRADIO |
+| 99 | [いつものスープ](https://neweffects.vercel.app/pv.html?track=99) | Peel the Apple |
+| 100 | [未来サイダー](https://neweffects.vercel.app/pv.html?track=100) | BRADIO |

@@ -3307,5 +3307,232 @@
    ],
    "portrait": 204
   }
+ ],
+ "vending": [
+  {
+   "file": "vending-0.png",
+   "sheet": "live/vending-0.png",
+   "name": "ハッコン",
+   "intact": true,
+   "w": 484,
+   "h": 712,
+   "headX": 310,
+   "headY": 206,
+   "source": [
+    55,
+    194
+   ],
+   "portrait": 205
+  },
+  {
+   "file": "vending-1.png",
+   "sheet": "live/vending-1.png",
+   "name": "ラッミス",
+   "intact": true,
+   "w": 376,
+   "h": 857,
+   "headX": 241,
+   "headY": 120,
+   "source": [
+    97,
+    151
+   ],
+   "portrait": 206
+  },
+  {
+   "file": "vending-2.png",
+   "sheet": "live/vending-2.png",
+   "name": "ヒュールミ",
+   "intact": true,
+   "w": 551,
+   "h": 869,
+   "headX": 242,
+   "headY": 104,
+   "source": [
+    60,
+    161
+   ],
+   "portrait": 207
+  },
+  {
+   "file": "vending-3.png",
+   "sheet": "live/vending-3.png",
+   "name": "シュイ",
+   "intact": true,
+   "w": 494,
+   "h": 769,
+   "headX": 256,
+   "headY": 86,
+   "source": [
+    88,
+    249
+   ],
+   "portrait": 208
+  },
+  {
+   "file": "vending-4.png",
+   "sheet": "live/vending-4.png",
+   "name": "ケリオイル",
+   "intact": true,
+   "w": 374,
+   "h": 956,
+   "headX": 183,
+   "headY": 124,
+   "source": [
+    148,
+    54
+   ],
+   "portrait": 209
+  },
+  {
+   "file": "vending-5.png",
+   "sheet": "live/vending-5.png",
+   "name": "フィルミナ",
+   "intact": true,
+   "w": 427,
+   "h": 844,
+   "headX": 264,
+   "headY": 95,
+   "source": [
+    65,
+    164
+   ],
+   "portrait": 210
+  },
+  {
+   "file": "vending-6.png",
+   "sheet": "live/vending-6.png",
+   "name": "熊会長",
+   "intact": true,
+   "w": 555,
+   "h": 967,
+   "headX": 283,
+   "headY": 135,
+   "source": [
+    58,
+    43
+   ],
+   "portrait": 211
+  },
+  {
+   "file": "vending-7.png",
+   "sheet": "live/vending-7.png",
+   "name": "赤",
+   "intact": true,
+   "w": 387,
+   "h": 916,
+   "headX": 194,
+   "headY": 103,
+   "source": [
+    140,
+    93
+   ],
+   "portrait": 212
+  },
+  {
+   "file": "vending-8.png",
+   "sheet": "live/vending-8.png",
+   "name": "白",
+   "intact": true,
+   "w": 404,
+   "h": 917,
+   "headX": 196,
+   "headY": 103,
+   "source": [
+    139,
+    92
+   ],
+   "portrait": 213
+  },
+  {
+   "file": "vending-9.png",
+   "sheet": "live/vending-9.png",
+   "name": "ミシュエル",
+   "intact": true,
+   "w": 460,
+   "h": 961,
+   "headX": 173,
+   "headY": 108,
+   "source": [
+    160,
+    49
+   ],
+   "portrait": 214
+  },
+  {
+   "file": "vending-10.png",
+   "sheet": "live/vending-10.png",
+   "name": "ヘブイ",
+   "intact": true,
+   "w": 381,
+   "h": 954,
+   "headX": 218,
+   "headY": 107,
+   "source": [
+    117,
+    59
+   ],
+   "portrait": 215
+  },
+  {
+   "file": "vending-11.png",
+   "sheet": "live/vending-11.png",
+   "name": "キコユ",
+   "intact": true,
+   "w": 402,
+   "h": 732,
+   "headX": 209,
+   "headY": 124,
+   "source": [
+    129,
+    275
+   ],
+   "portrait": 216
+  },
+  {
+   "file": "vending-12.png",
+   "sheet": "live/vending-12.png",
+   "name": "スルリィム",
+   "intact": true,
+   "w": 520,
+   "h": 960,
+   "headX": 231,
+   "headY": 108,
+   "source": [
+    102,
+    58
+   ],
+   "portrait": 217
+  },
+  {
+   "file": "vending-13.png",
+   "sheet": "live/vending-13.png",
+   "name": "ピティー",
+   "intact": true,
+   "w": 373,
+   "h": 824,
+   "headX": 168,
+   "headY": 99,
+   "source": [
+    170,
+    185
+   ],
+   "portrait": 218
+  },
+  {
+   "file": "vending-14.png",
+   "sheet": "live/vending-14.png",
+   "name": "灰",
+   "intact": true,
+   "w": 286,
+   "h": 717,
+   "headX": 163,
+   "headY": 81,
+   "source": [
+    169,
+    290
+   ],
+   "portrait": 219
+  }
  ]
 }

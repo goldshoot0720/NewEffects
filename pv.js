@@ -26,6 +26,9 @@ const ARTS = {
   cry: {src:'assets/ref/kirare/cry.webp', crop:[0,0,727,720], faces:[[334,482],[567,224],[485,83],[159,386],[507,411],[90,204]]},
   kira: {src:'assets/ref/kirare/kira.webp', crop:[0,0,727,720], faces:[[373,522],[595,491],[149,214],[170,470],[379,192],[576,259]]},
   ortensia: {src:'assets/ref/ortensia/cover.webp', crop:[0,0,727,720], faces:[[289,186],[416,177]]},
+  fanfare: {src:'assets/ref/vending/fanfare.webp', crop:[0,0,1000,1000], faces:[[290,513],[577,370]]},
+  soup: {src:'assets/ref/vending/soup.webp', crop:[0,0,1000,1000], faces:[[331,355],[685,449]]},
+  cider: {src:'assets/ref/vending/cider.webp', crop:[0,0,1000,1000], faces:[[284,366],[620,368]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -444,7 +447,19 @@ const SONGS = [
    cast:[['kirare',0,'式宮舞菜','#b75a20'],['kirare',1,'市杵島瑞葉','#784e96'],['kirare',2,'長谷川みい','#4d8b54'],['kirare',3,'柊かえ','#c95685'],['kirare',4,'月坂紗由','#ae4d95'],['kirare',5,'本城香澄','#486bb3']]},
   {title:'Yes, We Are!!!', ver:'オルタンシア', file:'yes-we-are', subs:'yes-we-are.srt', fill:'assets/ref/ortensia/yes.json',
    theme:'summer', art:'ortensia', photoAspect:1.36, featureVocals:true, outroMontage:true, lead:0, centers:[0,1], series:'Re:ステージ! ドリームデイズ♪', tv:'Re:ステージ! ドリームデイズ♪', kicker:'オルタンシア',
-   cast:[['ortensia',0,'伊津村陽花','#bd7432'],['ortensia',1,'伊津村紫','#7056b2'],['ortensia',2,'一条瑠夏','#2b81b2'],['ortensia',3,'式宮碧音','#b8476b'],['ortensia',4,'岬珊瑚','#4d8253']]}
+   cast:[['ortensia',0,'伊津村陽花','#bd7432'],['ortensia',1,'伊津村紫','#7056b2'],['ortensia',2,'一条瑠夏','#2b81b2'],['ortensia',3,'式宮碧音','#b8476b'],['ortensia',4,'岬珊瑚','#4d8253']]},
+  {title:'ファンファーレ', ver:'BRADIO', file:'ファンファーレ', subs:'ファンファーレ.srt', fill:'assets/ref/vending/fanfare.json',
+   theme:'sunrise', art:'fanfare', noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, compactIntro:true, lead:0, centers:[0,1],
+   series:'自動販売機に生まれ変わった俺は迷宮を彷徨う', tv:'自動販売機に生まれ変わった俺は迷宮を彷徨う', kicker:'第1期 OP',
+   cast:[['vending',0,'ハッコン','#e98731'],['vending',1,'ラッミス','#df903b'],['vending',2,'ヒュールミ','#a15787'],['vending',3,'シュイ','#508459'],['vending',4,'ケリオイル','#946147'],['vending',5,'フィルミナ','#416ba6'],['vending',6,'熊会長','#406451'],['vending',7,'赤','#bb4c55'],['vending',8,'白','#7984a6'],['vending',9,'ミシュエル','#ab801c'],['vending',10,'ヘブイ','#756491'],['vending',11,'キコユ','#5f9bc3'],['vending',12,'スルリィム','#8b76af'],['vending',13,'ピティー','#739445'],['vending',14,'灰','#527fa5']]},
+  {title:'いつものスープ', ver:'Peel the Apple', file:'いつものスープ', subs:'いつものスープ.srt', fill:'assets/ref/vending/soup.json',
+   theme:'twilight', art:'soup', noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, lead:1, centers:[1,0],
+   series:'自動販売機に生まれ変わった俺は迷宮を彷徨う', tv:'自動販売機に生まれ変わった俺は迷宮を彷徨う', kicker:'第1期 ED',
+   cast:[['vending',0,'ハッコン','#e98731'],['vending',1,'ラッミス','#df903b'],['vending',2,'ヒュールミ','#a15787'],['vending',3,'シュイ','#508459'],['vending',4,'ケリオイル','#946147'],['vending',5,'フィルミナ','#416ba6'],['vending',6,'熊会長','#406451'],['vending',7,'赤','#bb4c55'],['vending',8,'白','#7984a6'],['vending',9,'ミシュエル','#ab801c'],['vending',10,'ヘブイ','#756491'],['vending',11,'キコユ','#5f9bc3'],['vending',12,'スルリィム','#8b76af'],['vending',13,'ピティー','#739445'],['vending',14,'灰','#527fa5']]},
+  {title:'未来サイダー', ver:'BRADIO', file:'未来サイダー', subs:'未来サイダー.srt', fill:'assets/ref/vending/cider.json',
+   theme:'summer', art:'cider', noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, lead:0, centers:[0,1],
+   series:'自動販売機に生まれ変わった俺は迷宮を彷徨う', tv:'自動販売機に生まれ変わった俺は迷宮を彷徨う', kicker:'第2期 OP',
+   cast:[['vending',0,'ハッコン','#e98731'],['vending',1,'ラッミス','#df903b'],['vending',2,'ヒュールミ','#a15787'],['vending',3,'シュイ','#508459'],['vending',4,'ケリオイル','#946147'],['vending',5,'フィルミナ','#416ba6'],['vending',6,'熊会長','#406451'],['vending',7,'赤','#bb4c55'],['vending',8,'白','#7984a6'],['vending',9,'ミシュエル','#ab801c'],['vending',10,'ヘブイ','#756491'],['vending',11,'キコユ','#5f9bc3'],['vending',12,'スルリィム','#8b76af'],['vending',13,'ピティー','#739445'],['vending',14,'灰','#527fa5']]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -624,6 +639,12 @@ const CHARACTER_GROUPS = song.cast[0][0] === 'anaru'
   ? [{sheet:'growup', title:'ひまわりサーカス · 十人', src:'assets/ref/growup/group.png', colors:['#e8a72f','#ffd968'], count:10, solo:true}]
   : ['major','since','ace','unmei','gnosina','gnosina1','gnosinaBeyond','shiunji','lemon','turkey','kirare','ortensia'].includes(song.cast[0][0])
   ? [{sheet:song.cast[0][0], title:song.series, src:ART.src, colors:[T.accent,T.cool], count:MEMBERS.length, indices:MEMBERS.map(m=>m.idx), solo:true, lineup:true}]
+  : song.cast[0][0] === 'vending'
+  // 15 位角色分三組輪替，保留全身與原圖比例。
+  ? [[2,1,0,3,6],[7,4,5,8,9],[13,10,11,12,14]].map(indices=>({
+      sheet:'vending', title:song.title, src:ART.src, colors:[T.accent,T.cool],
+      count:indices.length, indices, solo:true, lineup:true
+    }))
   : song.cast[0][0] === 'vwest'
   ? [{sheet:'vwest',title:'V西2025 · 選手16人＋監督',src:'assets/ref/vwest/group.png',colors:['#ffcc43','#55cee4'],count:17,solo:true}]
   : song.cast[0][0] === 'forever'

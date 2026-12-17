@@ -39,7 +39,7 @@
 
 ## 歌曲清單
 
-**總歌曲數：97 個可播放版本，涵蓋 70 個不同曲名。** 各版本按播放器的分類與曲目順序編為 01–97，點選歌名即可播放。
+**總歌曲數：100 個可播放版本，涵蓋 73 個不同曲名。** 各版本按播放器的分類與曲目順序編為 01–100，點選歌名即可播放。
 
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
@@ -140,6 +140,9 @@
 | 95 | [キライキライCЯY](https://neweffects.vercel.app/pv.html?track=95) | 市杵島瑞葉＆長谷川みい |
 | 96 | [キラメキFuture](https://neweffects.vercel.app/pv.html?track=96) | KiRaRe |
 | 97 | [Yes, We Are!!!](https://neweffects.vercel.app/pv.html?track=97) | オルタンシア |
+| 98 | [ファンファーレ](https://neweffects.vercel.app/pv.html?track=98) | BRADIO |
+| 99 | [いつものスープ](https://neweffects.vercel.app/pv.html?track=99) | Peel the Apple |
+| 100 | [未来サイダー](https://neweffects.vercel.app/pv.html?track=100) | BRADIO |
 
 ## 啟動
 

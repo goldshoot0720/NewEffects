@@ -580,7 +580,10 @@ const DEFAULT_SONGS = [
   {id:'5-lDffHLfY4',title:'憧れFuture Sign [KiRaRe]',audio:'憧れFuture Sign.mp3',subs:'憧れFuture Sign.srt',fill:'assets/ref/kirare/future.json',cover:'assets/ref/kirare/future.webp',lead:4,cast:'kirare'},
   {id:'3KWPFfZJxQI',title:'キライキライCЯY [市杵島瑞葉＆長谷川みい]',audio:'キライキライCЯY.mp3',subs:'キライキライCЯY.srt',fill:'assets/ref/kirare/cry.json',cover:'assets/ref/kirare/cry.webp',lead:1,cast:'kirare'},
   {id:'PpHVMIRtP-g',title:'キラメキFuture [KiRaRe]',audio:'キラメキFuture.mp3',subs:'キラメキFuture.srt',fill:'assets/ref/kirare/kira.json',cover:'assets/ref/kirare/kira.webp',lead:0,cast:'kirare'},
-  {id:'29QVMXA0C-8',title:'Yes, We Are!!! [オルタンシア]',audio:'yes-we-are.mp3',subs:'yes-we-are.srt',fill:'assets/ref/ortensia/yes.json',cover:'assets/ref/ortensia/cover.webp',lead:0,cast:'ortensia'}
+  {id:'29QVMXA0C-8',title:'Yes, We Are!!! [オルタンシア]',audio:'yes-we-are.mp3',subs:'yes-we-are.srt',fill:'assets/ref/ortensia/yes.json',cover:'assets/ref/ortensia/cover.webp',lead:0,cast:'ortensia'},
+  {id:'kau-MRoDh1c',title:'ファンファーレ [BRADIO]',audio:'ファンファーレ.mp3',subs:'ファンファーレ.srt',fill:'assets/ref/vending/fanfare.json',cover:'assets/ref/vending/fanfare.webp',lead:0,cast:'vending'},
+  {id:'91TFFfdwTZs',title:'いつものスープ [Peel the Apple]',audio:'いつものスープ.mp3',subs:'いつものスープ.srt',fill:'assets/ref/vending/soup.json',cover:'assets/ref/vending/soup.webp',lead:1,cast:'vending'},
+  {id:'nYrbevdC-NQ',title:'未来サイダー [BRADIO]',audio:'未来サイダー.mp3',subs:'未来サイダー.srt',fill:'assets/ref/vending/cider.json',cover:'assets/ref/vending/cider.webp',lead:0,cast:'vending'}
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -751,6 +754,7 @@ const LEAD_NAMES = {
   turkey:['音無麻衣','五代利奈','一ノ瀬さゆり','三鷹希','二階堂七瀬'],
   kirare:['式宮舞菜','市杵島瑞葉','長谷川みい','柊かえ','月坂紗由','本城香澄'],
   ortensia:['伊津村陽花','伊津村紫','一条瑠夏','式宮碧音','岬珊瑚'],
+  vending:['ハッコン','ラッミス','ヒュールミ','シュイ','ケリオイル','フィルミナ','熊会長','赤','白','ミシュエル','ヘブイ','キコユ','スルリィム','ピティー','灰'],
   unmei:['春日未来','最上静香','箱崎星梨花'],
   ace:['成歩堂龍一','綾里真宵','糸鋸圭介','矢張政志','綾里春美'],
   major:['茂野吾郎', 'ジェフ・キーン', '清水薫', '陣内アリス', 'サンダース', '佐藤寿也'],
