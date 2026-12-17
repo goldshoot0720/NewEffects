@@ -92,6 +92,24 @@ for(const [label,key,size,n] of [['Lapis Re:LiGHTs','lights',5,3],['ばっどが
     if(group.kind==='artist') assert.equal(gallery[key][song.lead].name,song.ver);
   }
 }
+// Full-body covers must also fit with dancing turned off. Reserve the middle for the vocalist(s).
+const dance=fs.readFileSync(path.join(root,'dance.js'),'utf8');
+const wingSlots=vm.runInNewContext(dance.slice(dance.indexOf('function wingSlots('),dance.indexOf('function backSlots('))+';wingSlots');
+const coverClasses=new Set();
+const showCover=vm.runInNewContext(v2.slice(v2.indexOf('function showCover('),v2.indexOf("$('#srcSeg').addEventListener"))+';showCover',{
+  cfgOf:id=>DEFAULT_SONGS.find(s=>s.id===id)||{},
+  $:()=>({style:{setProperty(){}},classList:{toggle:(name,on)=>on?coverClasses.add(name):coverClasses.delete(name)}})
+});
+for(const song of v2Playback.slice(112,129)){
+  showCover(song.id);
+  assert.ok(coverClasses.has('portrait'),song.title);
+  const duet=song.centers?.length===2, n=gallery[song.cast].length-(duet?2:1);
+  const slots=wingSlots(n,duet);
+  assert.equal(new Set(slots.map(String)).size,n);
+  assert.ok(slots.every(([x,y])=>x>0 && x<1 && Math.abs(x-.5)>(duet ? .16 : .12) && y>0 && y<.56));
+}
+showCover(v2Playback[111].id);
+assert.ok(!coverClasses.has('portrait'));
 const hatsuboshi=groups.find(g=>g.label==='学園アイドルマスター');
 assert.equal(hatsuboshi.kind,'game');
 assert.deepEqual(Array.from(hatsuboshi.items,s=>s.title),['メタモルフォーゼ','自己肯定感爆上げ↑↑しゅきしゅきソング','Agitato','世界一可愛い私','Love & Joy']);

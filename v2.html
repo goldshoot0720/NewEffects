@@ -60,7 +60,8 @@ header .pv-link+.pv-link{margin-left:0}
 #dance[hidden]{display:none}
 #cover .bg,#cover .art{background-image:var(--img,none),linear-gradient(145deg,#342344,#171328 62%,#552d49)}
 #stage.dancing #cover .art{opacity:.12;filter:blur(3px);height:100%;top:50%}
-#cover.still .art{animation:none;transform:none!important;background-size:contain,cover;background-repeat:no-repeat}
+#cover.still .art,#cover.portrait .art{animation:none;transform:none!important;background-size:contain,cover;background-repeat:no-repeat}
+#stage:not(.dancing) #cover.portrait .art{top:29%;height:50%;max-width:94%;background-image:var(--img);box-shadow:none}
 #stage.dancing #cover .bg{filter:blur(38px) brightness(.25) saturate(1.2)}
 #stage.dancing #titlecard{justify-content:flex-start;padding-top:3%}
 #stage.dancing #titlecard .t1{font-size:3.5cqw}
@@ -768,6 +769,7 @@ function showCover(id){
   c.hidden = !id;
   c.classList.toggle('still',!!id && cfgOf(id).cast==='hatsuboshi');
   const cover = cfgOf(id).cover || (/^[\w-]{11}$/.test(id) ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null);
+  c.classList.toggle('portrait', !!cover?.startsWith('assets/ref/cast/') && cfgOf(id).cast!=='hatsuboshi');
   c.style.setProperty('--img', cover ? `url("${cover}")` : 'none');
 }
 $('#srcSeg').addEventListener('click', e => {
