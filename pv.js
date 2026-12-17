@@ -128,6 +128,7 @@ const ARTS = {
   track198: {src:'assets/ref/cast/puniru-0.png', crop:[0,0,424,690], faces:[[235,203]]},
   track199: {src:'assets/ref/cast/puniru-0.png', crop:[0,0,424,690], faces:[[235,203]]},
   track200: {src:'assets/ref/cast/hanamaru-0.png', crop:[0,0,296,681], faces:[[168,86]]},
+  track201: {src:'assets/ref/cast/jikan-0.png', crop:[0,0,512,719], faces:[[270,164]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -856,7 +857,10 @@ const SONGS = [
    category:{"kind":"anime","label":"ぷにるはかわいいスライム"}, cast:[["puniru",0,"ぷにる","#4c60ae"]]},
   {title:"ハナマル☆センセイション", ver:"犬山たまき×稲荷いろは×レグルシュ・ライオンハート", file:'hanamaru', subs:'hanamaru.srt', fill:'assets/ref/hanamaru/hanamaru.json',
    theme:'summer', art:'track200', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"こどものじかん", kicker:"ED COVER", tv:"こどものじかん", compactIntro:true, originalArtist:"Little Non",
-   category:{"kind":"anime","label":"こどものじかん"}, cast:[["hanamaru",0,"犬山たまき","#4c60ae"],["hanamaru",1,"稲荷いろは","#dd5375"],["hanamaru",2,"レグルシュ・ライオンハート","#307183"]]}
+   category:{"kind":"anime","label":"こどものじかん"}, cast:[["hanamaru",0,"犬山たまき","#4c60ae"],["hanamaru",1,"稲荷いろは","#dd5375"],["hanamaru",2,"レグルシュ・ライオンハート","#307183"]]},
+  {title:"オトメチック初心者でーす", ver:"九重りん・鏡黒・宇佐美々", file:'otomechic', subs:'otomechic.srt', fill:'assets/ref/jikan/otomechic.json',
+   theme:'wind', art:'track201', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"こどものじかん", kicker:"ED", tv:"こどものじかん", compactIntro:true,
+   category:{"kind":"anime","label":"こどものじかん"}, cast:[["jikan",0,"九重りん","#4c60ae"],["jikan",1,"鏡黒","#dd5375"],["jikan",2,"宇佐美々","#307183"]]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風

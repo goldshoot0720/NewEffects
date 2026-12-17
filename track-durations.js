@@ -78,6 +78,7 @@ window.TrackSeconds = Object.freeze({
   "natsu-surprise.mp3": 285.413333,
   "oh-my-god.mp3": 277.072125,
   "orion-yumemita.mp3": 258.13625,
+  "otomechic.mp3": 243.114667,
   "our-startrail.mp3": 250.733333,
   "over-the-top.mp3": 248.000729,
   "papillon.mp3": 249.32,
