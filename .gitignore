@@ -19,3 +19,6 @@ pv/
 # 舞台重製：帶簽名的 imagegen 請求檔只放本機
 assets/ref/stage-remade/imagegen-request.json
 assets/ref/dgc-remade/imagegen-request.json
+
+# 本機畫布擷取的預覽圖
+.mavis/canvas-assets/
