@@ -164,6 +164,7 @@ window.TrackSeconds = Object.freeze({
   "souvenir.mp3": 264.173438,
   "space-mystery.mp3": 209.002667,
   "spirit.mp3": 220.438646,
+  "star-divine-finale.mp3": 248.186667,
   "start-dash.mp3": 235.733333,
   "statice.mp3": 232.704,
   "subarashii-hibi.mp3": 210.186667,

@@ -25,7 +25,7 @@ const CHARS = [
   ['karen',    'karen',    '愛城華恋'],
   ['hikari',   'hikari',   '神楽ひかり'],
   ['mahiru',   'mahiru',   '露崎まひる'],
-  ['claudine', 'claudine', '西篠クロディーヌ'],
+  ['claudine', 'claudine', '西條クロディーヌ'],
   ['maya',     'maya',     '天堂真矢'],
   ['junna',    'junna',    '星見純那'],
   ['nana',     'nana',     '大場なな'],

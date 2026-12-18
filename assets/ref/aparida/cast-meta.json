@@ -1,0 +1,116 @@
+[
+ {
+  "slug": "yuke",
+  "name": "ユーク",
+  "cv": "峯田大夢",
+  "file": "yuke-full.png"
+ },
+ {
+  "slug": "marina",
+  "name": "マリナ",
+  "cv": "伊南羽桜",
+  "file": "marina-full.png"
+ },
+ {
+  "slug": "silk",
+  "name": "シルク",
+  "cv": "川井田 夏海",
+  "file": "silk-full.png"
+ },
+ {
+  "slug": "rain",
+  "name": "レイン",
+  "cv": "稗田寧々",
+  "file": "rain-full.png"
+ },
+ {
+  "slug": "nene",
+  "name": "ネネ",
+  "cv": "指出毬亜",
+  "file": "nene-full.png"
+ },
+ {
+  "slug": "jamie",
+  "name": "ジェミー",
+  "cv": "M・A・O",
+  "file": "jamie-full.png"
+ },
+ {
+  "slug": "simon",
+  "name": "サイモン",
+  "cv": "中島 ヨシキ",
+  "file": "simon-full.png"
+ },
+ {
+  "slug": "barry",
+  "name": "バリー",
+  "cv": "世界（EXILE/FANTASTICS）",
+  "file": "barry-full.png"
+ },
+ {
+  "slug": "camilla",
+  "name": "カミラ",
+  "cv": "南條愛乃",
+  "file": "camilla-full.png"
+ },
+ {
+  "slug": "benwood",
+  "name": "ベンウッド",
+  "cv": "小山剛志",
+  "file": "benwood-full.png"
+ },
+ {
+  "slug": "mamar",
+  "name": "ママル",
+  "cv": "金元寿子",
+  "file": "mamar-full.png"
+ },
+ {
+  "slug": "saga",
+  "name": "サーガ",
+  "cv": "日野 聡",
+  "file": "saga-full.png"
+ },
+ {
+  "slug": "camerat-kun",
+  "name": "キャメラット君",
+  "cv": "田村真佑（乃木坂46）",
+  "file": "camerat-kun-full.png"
+ },
+ {
+  "slug": "niberune",
+  "name": "ニーベルン",
+  "cv": "田中有紀",
+  "file": "niberune-full.png"
+ },
+ {
+  "slug": "loge",
+  "name": "ロゥゲ",
+  "cv": "井上和彦",
+  "file": "loge-full.png"
+ },
+ {
+  "slug": "maniella",
+  "name": "マニエラ",
+  "cv": "斉藤 貴美子",
+  "file": "maniella-full.png"
+ },
+ {
+  "slug": "mastoma",
+  "name": "マストマ",
+  "cv": "武内駿輔",
+  "file": "mastoma-full.png"
+ },
+ {
+  "slug": "selfy-chan",
+  "name": "セルフィーちゃん",
+  "cv": "川井田 夏海",
+  "file": "selfy-chan-full.png"
+ },
+ {
+  "slug": "persephone",
+  "name": "レディ・ペルセポネ",
+  "cv": "井上 喜久子／井上 ほの花",
+  "file": "persephone-full.png"
+ }
+]
