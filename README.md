@@ -43,7 +43,7 @@
 
 ## 歌曲清單
 
-**共 326 個可播放版本，涵蓋 325 個不同曲名，總時長 20:52:15。** 各版本按播放器的分類與曲目順序編為 01–326，點選歌名即可播放。
+**共 327 個可播放版本，涵蓋 326 個不同曲名，總時長 20:55:55。** 各版本按播放器的分類與曲目順序編為 01–327，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -366,14 +366,15 @@
 | 316 | [ぐろーりーぐろーいん☆DAYS](https://neweffects.vercel.app/pv.html?track=316) | ミルキィホームズ |
 | 317 | [ミルキィ A GO GO](https://neweffects.vercel.app/pv.html?track=317) | ミルキィホームズ |
 | 318 | [セイシュンビギナー！](https://neweffects.vercel.app/pv.html?track=318) | フェザーズ |
-| 319 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=319) | 千歳茉莉花（CV：内田真礼） |
-| 320 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=320) | Orange blossom（青柳柑奈・藁園文花） |
-| 321 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=321) | かぴ |
-| 322 | [ミギヒダリ](https://neweffects.vercel.app/pv.html?track=322) | 長瀬有花 |
-| 323 | [ぴてぃぱてぃサバイバード](https://neweffects.vercel.app/pv.html?track=323) | ゲスかわ☆ガールズ |
-| 324 | [添い遂げYO-YO!!](https://neweffects.vercel.app/pv.html?track=324) | 正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子） |
-| 325 | [トリセツ](https://neweffects.vercel.app/pv.html?track=325) | 桜沢花音 カバー |
-| 326 | [魚心くんソング](https://neweffects.vercel.app/pv.html?track=326) | ゆきのかばん |
+| 319 | [Whodunit night](https://neweffects.vercel.app/pv.html?track=319) | ミルキィホームズ |
+| 320 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=320) | 千歳茉莉花（CV：内田真礼） |
+| 321 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=321) | Orange blossom（青柳柑奈・藁園文花） |
+| 322 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=322) | かぴ |
+| 323 | [ミギヒダリ](https://neweffects.vercel.app/pv.html?track=323) | 長瀬有花 |
+| 324 | [ぴてぃぱてぃサバイバード](https://neweffects.vercel.app/pv.html?track=324) | ゲスかわ☆ガールズ |
+| 325 | [添い遂げYO-YO!!](https://neweffects.vercel.app/pv.html?track=325) | 正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子） |
+| 326 | [トリセツ](https://neweffects.vercel.app/pv.html?track=326) | 桜沢花音 カバー |
+| 327 | [魚心くんソング](https://neweffects.vercel.app/pv.html?track=327) | ゆきのかばん |
 
 ```bash
 ./serve.sh
@@ -385,11 +386,10 @@ macOS 也可雙擊 `啟動播放器.command`，會在終端機啟動伺服器並
 
 ## 尚未加入播放清單的歌曲
 
-還有 5 首錄音待加入兩個播放器。
+還有 4 首錄音待加入兩個播放器。
 
 | 曲名 | 演唱／版本 | 音檔 |
 | --- | --- | --- |
-| Whodunit night | ミルキィホームズ | `whodunit-night.mp3` |
 | まどろみの約束 | 凪砂＆魅音モモキュ カバー | `まどろみの約束 ⧸ 氷菓 cover by【凪砂 NAGISA、魅音モモキュ】.mp3` |
 | オー・シャンゼリゼ | 午前二時のねむ ver. | `オー・シャンゼリゼ covered by 午前二時のねむ.mp3` |
 | 始まりは君の空 | DOLLCHESTRA | `始まりは君の空.mp3` |

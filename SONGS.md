@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 325 個不同曲名、326 個可播放版本，總時長 20:52:15。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 326 個不同曲名、327 個可播放版本，總時長 20:55:55。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -321,11 +321,12 @@
 | 316 | [ぐろーりーぐろーいん☆DAYS](https://neweffects.vercel.app/pv.html?track=316) | ミルキィホームズ |
 | 317 | [ミルキィ A GO GO](https://neweffects.vercel.app/pv.html?track=317) | ミルキィホームズ |
 | 318 | [セイシュンビギナー！](https://neweffects.vercel.app/pv.html?track=318) | フェザーズ |
-| 319 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=319) | 千歳茉莉花（CV：内田真礼） |
-| 320 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=320) | Orange blossom（青柳柑奈・藁園文花） |
-| 321 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=321) | かぴ |
-| 322 | [ミギヒダリ](https://neweffects.vercel.app/pv.html?track=322) | 長瀬有花 |
-| 323 | [ぴてぃぱてぃサバイバード](https://neweffects.vercel.app/pv.html?track=323) | ゲスかわ☆ガールズ |
-| 324 | [添い遂げYO-YO!!](https://neweffects.vercel.app/pv.html?track=324) | 正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子） |
-| 325 | [トリセツ](https://neweffects.vercel.app/pv.html?track=325) | 桜沢花音 カバー |
-| 326 | [魚心くんソング](https://neweffects.vercel.app/pv.html?track=326) | ゆきのかばん |
+| 319 | [Whodunit night](https://neweffects.vercel.app/pv.html?track=319) | ミルキィホームズ |
+| 320 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=320) | 千歳茉莉花（CV：内田真礼） |
+| 321 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=321) | Orange blossom（青柳柑奈・藁園文花） |
+| 322 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=322) | かぴ |
+| 323 | [ミギヒダリ](https://neweffects.vercel.app/pv.html?track=323) | 長瀬有花 |
+| 324 | [ぴてぃぱてぃサバイバード](https://neweffects.vercel.app/pv.html?track=324) | ゲスかわ☆ガールズ |
+| 325 | [添い遂げYO-YO!!](https://neweffects.vercel.app/pv.html?track=325) | 正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子） |
+| 326 | [トリセツ](https://neweffects.vercel.app/pv.html?track=326) | 桜沢花音 カバー |
+| 327 | [魚心くんソング](https://neweffects.vercel.app/pv.html?track=327) | ゆきのかばん |
