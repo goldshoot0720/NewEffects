@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 332 個不同曲名、333 個可播放版本，總時長 21:16:34。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 333 個不同曲名、334 個可播放版本，總時長 21:21:00。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -336,3 +336,4 @@
 | 331 | [弾けろ！しーきゅーぶ！](https://neweffects.vercel.app/pv.html?track=331) | ステラ女学院高等科C3部 |
 | 332 | [全部ホントで全部ウソ](https://neweffects.vercel.app/pv.html?track=332) | シルフィー カバー |
 | 333 | [恋愛脳](https://neweffects.vercel.app/pv.html?track=333) | ナナヲアカリ |
+| 334 | [誰彼スクランブル](https://neweffects.vercel.app/pv.html?track=334) | halca |
