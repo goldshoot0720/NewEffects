@@ -43,7 +43,7 @@
 
 ## 歌曲清單
 
-**共 315 個可播放版本，涵蓋 314 個不同曲名，總時長 20:12:02。** 各版本按播放器的分類與曲目順序編為 01–315，點選歌名即可播放。
+**共 316 個可播放版本，涵蓋 315 個不同曲名，總時長 20:15:05。** 各版本按播放器的分類與曲目順序編為 01–316，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -363,6 +363,7 @@
 | 313 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=313) | 千歳茉莉花（CV：内田真礼） |
 | 314 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=314) | Orange blossom（青柳柑奈・藁園文花） |
 | 315 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=315) | かぴ |
+| 316 | [ミギヒダリ](https://neweffects.vercel.app/pv.html?track=316) | 長瀬有花 |
 
 ```bash
 ./serve.sh
@@ -374,11 +375,10 @@ macOS 也可雙擊 `啟動播放器.command`，會在終端機啟動伺服器並
 
 ## 尚未加入播放清單的歌曲
 
-還有 16 首錄音待加入兩個播放器。
+還有 15 首錄音待加入兩個播放器。
 
 | 曲名 | 演唱／版本 | 音檔 |
 | --- | --- | --- |
-| ミギヒダリ | 長瀬有花 | `migi-hidari.mp3` |
 | ミルキィ A GO GO | ミルキィホームズ | `milky-a-go-go.mp3` |
 | ミラクルショッピング ～ドン・キホーテのテーマ～ | みらくらぱーく！ | `miracle-shopping.mp3` |
 | ぴてぃぱてぃサバイバード | ゲスかわ☆ガールズ | `pitipati-survivor.mp3` |

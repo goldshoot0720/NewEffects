@@ -17,6 +17,7 @@ const $ = s => document.querySelector(s);
 
 // 主視覺：參考圖與臉部座標（Ken Burns 鏡頭的目標）；cast 第一位是主唱，sprite 由 tools/cutout.mjs 從參考圖去背
 const ARTS = {
+  nagase: {"src":"assets/ref/cast/nagase-0.png","crop":[0,0,208,604],"faces":[[100,63]]},
   pin4: {"src":"assets/ref/cast/songPins-4.png","crop":[0,0,363,398],"faces":[[182,199]]},
   pin3: {"src":"assets/ref/cast/songPins-3.png","crop":[0,0,393,369],"faces":[[197,185]]},
   koe: {"src":"assets/ref/cast/koe-0.png","crop":[0,0,117,346],"faces":[[73,40]]},
@@ -1220,6 +1221,7 @@ const SONGS = [
   {"title":"恋の魔法","originalArtist":"Orange blossom（青柳柑奈・藁園文花）","ver":"Orange blossom（青柳柑奈・藁園文花）","file":"koi-no-mahou","audio":"koi-no-mahou.mp3","subs":"koi-no-mahou.srt","fill":"assets/ref/koegoto/koi-no-mahou.json","theme":"romantic","art":"koe","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"こえでおしごと！","tv":"こえでおしごと！","kicker":"OP","category":{"kind":"anime","label":"こえでおしごと！"},"cast":[["koe",0,"青柳柑奈","#4c60ae"],["koe",1,"牧野小鳥","#dd5375"],["koe",2,"能家葉月","#307183"]]},
   {"title":"コンビニバイト feat.かぴ","originalArtist":"かぴ","ver":"かぴ","file":"konbini-baito","audio":"konbini-baito.mp3","subs":"konbini-baito.srt","fill":"assets/ref/konbini/konbini-baito.json","theme":"tsuki","art":"pin3","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"HoneyWorks","kicker":"HoneyWorks","category":{"kind":"artist","label":"HoneyWorks"},"cast":[["songPins",3,"コンビニ","#4c60ae"]]},
   {"title":"ミチノチモシーキミノキモチ","originalArtist":"チモシー（CV：森永千才）","ver":"チモシー（CV：森永千才）","file":"michi-no-timothy-kimino-kimochi","audio":"michi-no-timothy-kimino-kimochi.mp3","subs":"michi-no-timothy-kimino-kimochi.srt","fill":"assets/ref/timings/michi-no-timothy-kimino-kimochi.json","theme":"rpg","art":"pin4","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"あんハピ♪","tv":"あんハピ♪","kicker":"キャラクターソング","category":{"kind":"anime","label":"あんハピ♪"},"cast":[["songPins",4,"ロボットうさぎ","#4c60ae"]]},
+  {"title":"ミギヒダリ","originalArtist":"長瀬有花","ver":"長瀬有花","file":"migi-hidari","audio":"migi-hidari.mp3","subs":"migi-hidari.srt","fill":"assets/ref/timings/migi-hidari.json","theme":"shikisai","art":"nagase","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"長瀬有花","kicker":"長瀬有花","category":{"kind":"artist","label":"長瀬有花"},"cast":[["nagase",0,"長瀬有花","#4c60ae"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
