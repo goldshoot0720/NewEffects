@@ -268,7 +268,22 @@ const ARTS = {
     faces: [[156, 103], [497, 103], [790, 114]]},
   // 龍ヶ嬢七々々の埋蔵金：官方角色頁的十五張角色卡切出全身立繪，排成兩排合圖
   nanana: {src: 'assets/ref/nanana/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[123, 116], [361, 134], [595, 117], [842, 116], [1082, 116], [1323, 116], [1555, 116], [1783, 130], [151, 449], [431, 448], [648, 509], [939, 677], [1234, 448], [1509, 450], [1774, 448]]}
+    faces: [[123, 116], [361, 134], [595, 117], [842, 116], [1082, 116], [1323, 116], [1555, 116], [1783, 130], [151, 449], [431, 448], [648, 509], [939, 677], [1234, 448], [1509, 450], [1774, 448]]},
+  // 上を向いて歩こう：夜空與粉紅髮女孩（tools/build-nemu-group.mjs 合成）
+  nemu: {src: 'assets/ref/nemu-group.png', crop: [0, 0, 1920, 1080],
+    faces: [[868, 310]]},
+  // 恋愛フロップス：五位女主角的官方全身立繪，合成紫→粉→金的閃電背景（tools/cutout-loveflops.py）
+  loveflops: {src: 'assets/ref/loveflops/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[280, 301], [1058, 249], [1675, 311], [1335, 285], [641, 302]]},
+  // lost in the white／With You：同一組立繪的雪白版本
+  loveflopsWhite: {src: 'assets/ref/loveflops/group-white.png', crop: [0, 0, 1920, 1080],
+    faces: [[280, 301], [1058, 249], [1675, 311], [1335, 285], [641, 302]]},
+  // ガールフレンド（仮）：五位女主角的官方全身立繪，合成粉紅波點與貼紙背景（tools/cutout-girlfriend.py）
+  girlfriend: {src: 'assets/ref/girlfriend/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[285, 286], [672, 303], [993, 266], [1381, 281], [1666, 291]]},
+  // 進化系Girl：單曲封面（五位少女的樂團演出）
+  girlfriendShinka: {src: 'assets/ref/girlfriend/cover-shinka.jpg', crop: [0, 0, 750, 421],
+    faces: [[150, 192], [255, 182], [378, 160], [505, 162], [650, 182]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1169,6 +1184,10 @@ const SONGS = [
   {"title":"明日も","originalArtist":"SHISHAMO","ver":"小鞠知花（CV：寺澤百花）","file":"ashitamo","subs":"ashitamo.srt","fill":"assets/ref/makeine/ashitamo.json","theme":"makeine","art":"makeine","lead":2,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"負けヒロインが多すぎる！","tv":"負けヒロインが多すぎる！","kicker":"カバーソング","category":{"kind":"anime","label":"負けヒロインが多すぎる！"},"cast":[["makeine",0,"八奈見杏菜","#4c60ae"],["makeine",1,"焼塩檸檬","#dd5375"],["makeine",2,"小鞠知花","#307183"]]},
   {"title":"リルラ リルハ","originalArtist":"木村カエラ","ver":"八奈見杏菜（CV：遠野ひかる）","file":"rirura-riruha","subs":"rirura-riruha.srt","fill":"assets/ref/makeine/rirura-riruha.json","theme":"makeine","art":"makeine","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"負けヒロインが多すぎる！","tv":"負けヒロインが多すぎる！","kicker":"カバーソング","category":{"kind":"anime","label":"負けヒロインが多すぎる！"},"cast":[["makeine",0,"八奈見杏菜","#4c60ae"],["makeine",1,"焼塩檸檬","#dd5375"],["makeine",2,"小鞠知花","#307183"]]},
   {"title":"最上級にかわいいの！","originalArtist":"超ときめき♡宣伝部","ver":"八奈見杏菜・焼塩檸檬・小鞠知花","file":"saijoukyuuni-kawaiino","subs":"saijoukyuuni-kawaiino.srt","fill":"assets/ref/makeine/saijoukyuuni-kawaiino.json","theme":"makeine","art":"makeine","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"負けヒロインが多すぎる！","tv":"負けヒロインが多すぎる！","kicker":"カバーソング","category":{"kind":"anime","label":"負けヒロインが多すぎる！"},"cast":[["makeine",0,"八奈見杏菜","#4c60ae"],["makeine",1,"焼塩檸檬","#dd5375"],["makeine",2,"小鞠知花","#307183"]]},
+  {"title":"BREEEEZE GIRL","originalArtist":"Base Ball Bear","ver":"焼塩檸檬（CV：若山詩音）","file":"breeeeze-girl","subs":"breeeeze-girl.srt","fill":"assets/ref/makeine/breeeeze-girl.json","theme":"makeine","art":"makeine","lead":1,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"負けヒロインが多すぎる！","tv":"負けヒロインが多すぎる！","kicker":"カバーソング","category":{"kind":"anime","label":"負けヒロインが多すぎる！"},"cast":[["makeine",0,"八奈見杏菜","#4c60ae"],["makeine",1,"焼塩檸檬","#dd5375"],["makeine",2,"小鞠知花","#307183"]]},
+  // 上を向いて歩こう：坂本九 1961 年的原曲，午前二時のねむ 的 AI 伴奏封面。
+  // MV 的插畫是 MidJourney 畫的粉紅髮女孩，切圖後當成封面少女。
+
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1309,7 +1328,19 @@ const THEMES = {
   // 負けヒロインが多すぎる！：放學後操場的晴空往下轉成加油應援的青草，配專輯的青綠
   makeine:  {sky: ['#0c4a86', '#4fb2ea', '#f2fbe8'], pastel: ['#fbfff2', '#e6f6ff'], accent: '#9ed64a', accent2: '#ff7b54', cool: '#8fe4ff', deep: '#0a2c52', particle: 'spark'},
   // feel my soul：單曲封面的紅框與夕照的書庫，深紅往上翻成奶油色的光
-  makeineSoul: {sky: ['#2b0710', '#8f1f2c', '#ffe3c6'], pastel: ['#fff6ec', '#ffe0d4'], accent: '#ff7b54', accent2: '#ffc857', cool: '#9fd8ff', deep: '#190409', particle: 'petal'}
+  makeineSoul: {sky: ['#2b0710', '#8f1f2c', '#ffe3c6'], pastel: ['#fff6ec', '#ffe0d4'], accent: '#ff7b54', accent2: '#ffc857', cool: '#9fd8ff', deep: '#190409', particle: 'petal'},
+  // 上を向いて歩こう：MV 的白紙夜空。深藍往上翻成月色，配 MV 裡那顆黃色月牙
+  sukiyaki: {sky: ['#080c24', '#243063', '#6b6391'], pastel: ['#f4f7ff', '#ffeef2'], accent: '#ffd98a', accent2: '#ff9fb0', cool: '#9fd0ff', deep: '#070c22', particle: 'star'},
+  // 恋愛フロップス OP／ED：紫羅蘭往上翻成粉紅與金色的閃電
+  loveflops: {sky: ['#241046', '#7a3fb0', '#ffb86b'], pastel: ['#f7f0ff', '#ffe6ef'], accent: '#ffd166', accent2: '#ff5fa2', cool: '#b79bff', deep: '#1a0b33', particle: 'spark'},
+  // lost in the white／With You：雪白世界與冰藍天光
+  loveflopsWhite: {sky: ['#0b1a3a', '#6f8fc4', '#f4f8ff'], pastel: ['#f7fbff', '#e6f0ff'], accent: '#bfe0ff', accent2: '#ff9ec4', cool: '#d8ecff', deep: '#0a1730', particle: 'star'},
+  // ガールフレンド（仮）：粉紅波點與奶油黃，像貼滿貼紙的筆記本
+  girlfriend: {sky: ['#6a1f4a', '#ff7fb8', '#fff0c8'], pastel: ['#fff5fb', '#ffe9f2'], accent: '#ffd166', accent2: '#ff6fa8', cool: '#9fe0ff', deep: '#3d1229', particle: 'spark'},
+  // 進化系Girl：舞台的洋紅與鈷藍燈光
+  girlfriendShinka: {sky: ['#120a2e', '#7a2a8f', '#ff8fc0'], pastel: ['#fff3fb', '#e6f2ff'], accent: '#ffd166', accent2: '#4fd6ff', cool: '#9fe0ff', deep: '#0d0820', particle: 'star'},
+  // はれるかなぁ：晴天午後的粉藍與奶油黃
+  girlfriendHare: {sky: ['#3a6fb0', '#9fd8ff', '#fff4d6'], pastel: ['#f6fbff', '#fff1f6'], accent: '#ffd166', accent2: '#ff8fb8', cool: '#9fe0ff', deep: '#17335c', particle: 'petal'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];
@@ -1431,6 +1462,9 @@ const CHARACTER_GROUPS = song.cast[0][0] === 'anaru'
   ? [{sheet:'kaguya', title:'かぐや · 彩葉 · ツキ', src:'assets/ref/kaguya-group.png', colors:['#3a1d63','#ffb45e'], count:3, solo:true}]
   : song.cast[0][0] === 'aiura'
   ? [{sheet:'aiura', title:'あいうら · 奏香・彩生・歩子', src:'assets/ref/aiura-group.png', colors:['#7fbfba','#ffe3b2'], count:3, solo:true}]
+  : song.cast[0][0] === 'nemu'
+  // 上を向いて歩こう：MV 插畫的粉紅髮封面少女，只有她一位
+  ? [{sheet:'nemu', title:'上を向いて歩こう · 封面少女', src:'assets/ref/nemu-group.png', colors:['#ffd98a','#ff9fb0'], count:1, solo:true, lineup:true}]
   : song.cast[0][0] === 'growup'
   ? [{sheet:'growup', title:'ひまわりサーカス · 十人', src:'assets/ref/growup/group.png', colors:['#e8a72f','#ffd968'], count:10, solo:true}]
   : song.cast[0][0] === 'ansatsu'
@@ -1439,6 +1473,12 @@ const CHARACTER_GROUPS = song.cast[0][0] === 'anaru'
   : song.cast[0][0] === 'ansatsuOp'
   // 青春…サツバツ論！：五位演唱者加上殺せんせー，主視覺用黃黑群像
   ? [{sheet:'ansatsuOp', title:'暗殺教室 · 3年E組うた担 五人＋殺せんせー', src:'assets/ref/ansatsu/group-op.png', colors:['#ffd166','#ff5f3d'], count:6, indices:[0,1,2,3,4,5], solo:true, lineup:true}]
+  : song.cast[0][0] === 'loveflops'
+  // 恋愛フロップス：五位女主角的官方全身立繪
+  ? [{sheet:'loveflops', title:'恋愛フロップス · 五位女主角', src:'assets/ref/loveflops/group.png', colors:[T.accent,T.cool], count:5, indices:[0,1,2,3,4], solo:true, lineup:true}]
+  : song.cast[0][0] === 'girlfriend'
+  // ガールフレンド（仮）：五位女主角的官方全身立繪
+  ? [{sheet:'girlfriend', title:'ガールフレンド（仮） · 五位女主角', src:'assets/ref/girlfriend/group.png', colors:[T.accent,T.cool], count:5, indices:[0,1,2,3,4], solo:true, lineup:true}]
   : song.category || ['hatsuboshi','mil','riot','riotemotions','blitzwing','seika','mumu','nube','kami','trillion','liar','hotel'].includes(song.cast[0][0])
   ? splitLineup()
   : ['major','since','ace','unmei','gnosina','gnosina1','gnosinaBeyond','shiunji','lemon','turkey','kirare','ortensia','lights','tenro','isesuma','puraore','kaidan','bit','pencils','taso','konin'].includes(song.cast[0][0])

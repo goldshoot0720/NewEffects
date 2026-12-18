@@ -43,7 +43,7 @@
 
 ## 歌曲清單
 
-**共 294 個可播放版本，涵蓋 293 個不同曲名，總時長 18:49:08。** 各版本按播放器的分類與曲目順序編為 01–294，點選歌名即可播放。
+**共 295 個可播放版本，涵蓋 294 個不同曲名，總時長 18:53:02。** 各版本按播放器的分類與曲目順序編為 01–295，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -341,7 +341,8 @@
 | 291 | [明日も](https://neweffects.vercel.app/pv.html?track=291) | 小鞠知花（CV：寺澤百花） |
 | 292 | [リルラ リルハ](https://neweffects.vercel.app/pv.html?track=292) | 八奈見杏菜（CV：遠野ひかる） |
 | 293 | [最上級にかわいいの！](https://neweffects.vercel.app/pv.html?track=293) | 八奈見杏菜・焼塩檸檬・小鞠知花 |
-| 294 | [優しさの理由](https://neweffects.vercel.app/pv.html?track=294) | ChouCho |
+| 294 | [BREEEEZE GIRL](https://neweffects.vercel.app/pv.html?track=294) | 焼塩檸檬（CV：若山詩音） |
+| 295 | [優しさの理由](https://neweffects.vercel.app/pv.html?track=295) | ChouCho |
 
 ```bash
 ./serve.sh

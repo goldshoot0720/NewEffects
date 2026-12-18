@@ -125,7 +125,11 @@
     // ゾンビランドサガ：官方角色總覽上的十人全員
     zls: {sheet: 'zls', idx: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]},
     // 負けヒロインが多すぎる！：三位女主角（八奈見杏菜・焼塩檸檬・小鞠知花）
-    makeine: {sheet: 'makeine', idx: [0, 1, 2]}
+    makeine: {sheet: 'makeine', idx: [0, 1, 2]},
+    // 恋愛フロップス：五位女主角（和泉沢愛生・アメリア・アーヴィング・イリーナ・イリューヒナ・バイ・モンファ・カリン・イステル）
+    loveflops: {sheet: 'loveflops', idx: [0, 1, 2, 3, 4]},
+    // ガールフレンド（仮）：五位女主角（椎名心実・櫻井明音・村上文緒・クロエ・ルメール・望月エレナ）
+    girlfriend: {sheet: 'girlfriend', idx: [0, 1, 2, 3, 4]}
   };
   const actors = Object.fromEntries(Object.keys(SETS).map(name=>[name,[]]));
   let active = 'best4u';
