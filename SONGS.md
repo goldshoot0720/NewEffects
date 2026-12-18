@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 328 個不同曲名、329 個可播放版本，總時長 21:03:39。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 329 個不同曲名、330 個可播放版本，總時長 21:05:56。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -317,18 +317,19 @@
 | 312 | [ハッピーシンセサイザ](https://neweffects.vercel.app/pv.html?track=312) | スリーズブーケ |
 | 313 | [ミラクルショッピング ～ドン・キホーテのテーマ～](https://neweffects.vercel.app/pv.html?track=313) | みらくらぱーく！ |
 | 314 | [Snow halation](https://neweffects.vercel.app/pv.html?track=314) | 蓮ノ空女学院スクールアイドルクラブ |
-| 315 | [changes](https://neweffects.vercel.app/pv.html?track=315) | Base Ball Bear |
-| 316 | [ムリムリ進化論](https://neweffects.vercel.app/pv.html?track=316) | ナナヲアカリ |
-| 317 | [不完全燃焼](https://neweffects.vercel.app/pv.html?track=317) | 凪原涼菜 カバー |
-| 318 | [ぐろーりーぐろーいん☆DAYS](https://neweffects.vercel.app/pv.html?track=318) | ミルキィホームズ |
-| 319 | [ミルキィ A GO GO](https://neweffects.vercel.app/pv.html?track=319) | ミルキィホームズ |
-| 320 | [セイシュンビギナー！](https://neweffects.vercel.app/pv.html?track=320) | フェザーズ |
-| 321 | [Whodunit night](https://neweffects.vercel.app/pv.html?track=321) | ミルキィホームズ |
-| 322 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=322) | 千歳茉莉花（CV：内田真礼） |
-| 323 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=323) | Orange blossom（青柳柑奈・藁園文花） |
-| 324 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=324) | かぴ |
-| 325 | [ミギヒダリ](https://neweffects.vercel.app/pv.html?track=325) | 長瀬有花 |
-| 326 | [ぴてぃぱてぃサバイバード](https://neweffects.vercel.app/pv.html?track=326) | ゲスかわ☆ガールズ |
-| 327 | [添い遂げYO-YO!!](https://neweffects.vercel.app/pv.html?track=327) | 正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子） |
-| 328 | [トリセツ](https://neweffects.vercel.app/pv.html?track=328) | 桜沢花音 カバー |
-| 329 | [魚心くんソング](https://neweffects.vercel.app/pv.html?track=329) | ゆきのかばん |
+| 315 | [始まりは君の空](https://neweffects.vercel.app/pv.html?track=315) | DOLLCHESTRA |
+| 316 | [changes](https://neweffects.vercel.app/pv.html?track=316) | Base Ball Bear |
+| 317 | [ムリムリ進化論](https://neweffects.vercel.app/pv.html?track=317) | ナナヲアカリ |
+| 318 | [不完全燃焼](https://neweffects.vercel.app/pv.html?track=318) | 凪原涼菜 カバー |
+| 319 | [ぐろーりーぐろーいん☆DAYS](https://neweffects.vercel.app/pv.html?track=319) | ミルキィホームズ |
+| 320 | [ミルキィ A GO GO](https://neweffects.vercel.app/pv.html?track=320) | ミルキィホームズ |
+| 321 | [セイシュンビギナー！](https://neweffects.vercel.app/pv.html?track=321) | フェザーズ |
+| 322 | [Whodunit night](https://neweffects.vercel.app/pv.html?track=322) | ミルキィホームズ |
+| 323 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=323) | 千歳茉莉花（CV：内田真礼） |
+| 324 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=324) | Orange blossom（青柳柑奈・藁園文花） |
+| 325 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=325) | かぴ |
+| 326 | [ミギヒダリ](https://neweffects.vercel.app/pv.html?track=326) | 長瀬有花 |
+| 327 | [ぴてぃぱてぃサバイバード](https://neweffects.vercel.app/pv.html?track=327) | ゲスかわ☆ガールズ |
+| 328 | [添い遂げYO-YO!!](https://neweffects.vercel.app/pv.html?track=328) | 正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子） |
+| 329 | [トリセツ](https://neweffects.vercel.app/pv.html?track=329) | 桜沢花音 カバー |
+| 330 | [魚心くんソング](https://neweffects.vercel.app/pv.html?track=330) | ゆきのかばん |
