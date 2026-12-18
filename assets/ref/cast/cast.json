@@ -15873,5 +15873,112 @@
    "name": "安養寺姫芽",
    "portrait": 1016
   }
+ ],
+ "sylphy": [
+  {
+   "file": "sylphy-0.png",
+   "headX": 144,
+   "headY": 130,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/sylphy-0.png",
+   "intact": true,
+   "name": "シルフィー",
+   "w": 288,
+   "h": 668,
+   "portrait": 1017
+  },
+  {
+   "file": "sylphy-1.png",
+   "headX": 168,
+   "headY": 122,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/sylphy-1.png",
+   "intact": true,
+   "name": "ツインテール",
+   "w": 342,
+   "h": 670,
+   "portrait": 1018
+  },
+  {
+   "file": "sylphy-2.png",
+   "headX": 172,
+   "headY": 168,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/sylphy-2.png",
+   "intact": true,
+   "name": "ミントパーカー",
+   "w": 304,
+   "h": 700,
+   "portrait": 1019
+  },
+  {
+   "file": "sylphy-3.png",
+   "headX": 164,
+   "headY": 125,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/sylphy-3.png",
+   "intact": true,
+   "name": "お団子ヘア",
+   "w": 308,
+   "h": 672,
+   "portrait": 1020
+  },
+  {
+   "file": "sylphy-4.png",
+   "headX": 180,
+   "headY": 159,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/sylphy-4.png",
+   "intact": true,
+   "name": "ゴーグル犬",
+   "w": 361,
+   "h": 671,
+   "portrait": 1021
+  },
+  {
+   "file": "sylphy-5.png",
+   "headX": 170,
+   "headY": 155,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/sylphy-5.png",
+   "intact": true,
+   "name": "袴スタイル",
+   "w": 300,
+   "h": 693,
+   "portrait": 1022
+  },
+  {
+   "file": "sylphy-6.png",
+   "headX": 161,
+   "headY": 126,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/sylphy-6.png",
+   "intact": true,
+   "name": "リボン制服",
+   "w": 318,
+   "h": 668,
+   "portrait": 1023
+  }
  ]
 }

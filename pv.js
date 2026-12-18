@@ -17,6 +17,7 @@ const $ = s => document.querySelector(s);
 
 // 主視覺：參考圖與臉部座標（Ken Burns 鏡頭的目標）；cast 第一位是主唱，sprite 由 tools/cutout.mjs 從參考圖去背
 const ARTS = {
+  sylphy: {"src":"assets/ref/cast/sylphy-0.png","crop":[0,0,288,668],"faces":[[144,130]]},
   c3bu: {"src":"assets/ref/cast/c3bu-4.png","crop":[0,0,140,518],"faces":[[71,58]]},
   dollchestra: {"src":"assets/ref/cast/hasunosora-3.png","crop":[0,0,334,892],"faces":[[144,103]]},
   pin7: {"src":"assets/ref/cast/songPins-7.png","crop":[0,0,388,382],"faces":[[194,191]]},
@@ -1244,6 +1245,7 @@ const SONGS = [
   {"title":"オー・シャンゼリゼ","originalArtist":"ジョー・ダッサン","ver":"午前二時のねむ ver.","file":"champs-elysees","audio":"オー・シャンゼリゼ covered by 午前二時のねむ.mp3","subs":"champs-elysees.srt","fill":"assets/ref/timings/champs-elysees.json","theme":"sukiyaki","art":"nemu","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"午前二時のねむ","kicker":"カバー","category":{"kind":"artist","label":"午前二時のねむ"},"cast":[["nemu",0,"封面少女","#4c60ae"]]},
   {"title":"始まりは君の空","originalArtist":"Liella!","ver":"DOLLCHESTRA","file":"hajimari-kimi-no-sora","audio":"始まりは君の空.mp3","subs":"hajimari-kimi-no-sora.srt","fill":"assets/ref/timings/hajimari-kimi-no-sora.json","theme":"wind","art":"dollchestra","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"蓮ノ空女学院スクールアイドルクラブ","kicker":"カバー","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"cast":[["hasunosora",3,"村野さやか","#4c60ae"],["hasunosora",4,"夕霧綴理","#dd5375"],["hasunosora",5,"徒町小鈴","#307183"]]},
   {"title":"弾けろ！しーきゅーぶ！","originalArtist":"ステラ女学院高等科C3部","ver":"ステラ女学院高等科C3部","file":"hajikero-shikyubu","audio":"弾けろ!しーきゅーぶ!.mp3","subs":"hajikero-shikyubu.srt","fill":"assets/ref/timings/hajikero-shikyubu.json","theme":"summer","art":"c3bu","lead":4,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ステラ女学院高等科C3部","tv":"ステラ女学院高等科C3部","kicker":"ED","category":{"kind":"anime","label":"ステラ女学院高等科C3部"},"cast":[["c3bu",0,"初瀬カリラ","#4c60ae"],["c3bu",1,"陸奥ほのか","#dd5375"],["c3bu",2,"霧島れんと","#307183"],["c3bu",3,"鹿島そのら","#b8822c"],["c3bu",4,"大和ゆら","#9250b4"],["c3bu",5,"日向八千代","#47755d"]]},
+  {"title":"全部ホントで全部ウソ","originalArtist":"ナナヲアカリ","ver":"シルフィー カバー","file":"zenbu-honto-sylphy","audio":"zenbu-honto-sylphy.mp3","subs":"zenbu-honto-sylphy.srt","fill":"assets/ref/timings/zenbu-honto-sylphy.json","theme":"shikisai","art":"sylphy","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"シルフィー","kicker":"歌ってみた","category":{"kind":"artist","label":"シルフィー"},"cast":[["sylphy",0,"シルフィー","#4c60ae"],["sylphy",1,"ツインテール","#dd5375"],["sylphy",2,"ミントパーカー","#307183"],["sylphy",3,"お団子ヘア","#b8822c"],["sylphy",4,"ゴーグル犬","#9250b4"],["sylphy",5,"袴スタイル","#47755d"],["sylphy",6,"リボン制服","#4c60ae"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
