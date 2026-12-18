@@ -17,6 +17,7 @@ const $ = s => document.querySelector(s);
 
 // 主視覺：參考圖與臉部座標（Ken Burns 鏡頭的目標）；cast 第一位是主唱，sprite 由 tools/cutout.mjs 從參考圖去背
 const ARTS = {
+  c3bu: {"src":"assets/ref/cast/c3bu-4.png","crop":[0,0,140,518],"faces":[[71,58]]},
   dollchestra: {"src":"assets/ref/cast/hasunosora-3.png","crop":[0,0,334,892],"faces":[[144,103]]},
   pin7: {"src":"assets/ref/cast/songPins-7.png","crop":[0,0,388,382],"faces":[[194,191]]},
   pin6: {"src":"assets/ref/cast/songPins-6.png","crop":[0,0,364,394],"faces":[[182,197]]},
@@ -1242,6 +1243,7 @@ const SONGS = [
   {"title":"まどろみの約束","originalArtist":"千反田える・伊原摩耶花","ver":"凪砂＆魅音モモキュ カバー","file":"madoromi-no-yakusoku","audio":"まどろみの約束 ⧸ 氷菓 cover by【凪砂 NAGISA、魅音モモキュ】.mp3","subs":"madoromi-no-yakusoku.srt","fill":"assets/ref/timings/madoromi-no-yakusoku.json","theme":"tsuki","art":"kotenbu","lead":1,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"氷菓","tv":"氷菓","kicker":"ED カバー","category":{"kind":"anime","label":"氷菓"},"cast":[["kotenbu",0,"折木奉太郎","#4c60ae"],["kotenbu",1,"千反田える","#dd5375"],["kotenbu",2,"福部里志","#307183"],["kotenbu",3,"伊原摩耶花","#b8822c"]]},
   {"title":"オー・シャンゼリゼ","originalArtist":"ジョー・ダッサン","ver":"午前二時のねむ ver.","file":"champs-elysees","audio":"オー・シャンゼリゼ covered by 午前二時のねむ.mp3","subs":"champs-elysees.srt","fill":"assets/ref/timings/champs-elysees.json","theme":"sukiyaki","art":"nemu","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"午前二時のねむ","kicker":"カバー","category":{"kind":"artist","label":"午前二時のねむ"},"cast":[["nemu",0,"封面少女","#4c60ae"]]},
   {"title":"始まりは君の空","originalArtist":"Liella!","ver":"DOLLCHESTRA","file":"hajimari-kimi-no-sora","audio":"始まりは君の空.mp3","subs":"hajimari-kimi-no-sora.srt","fill":"assets/ref/timings/hajimari-kimi-no-sora.json","theme":"wind","art":"dollchestra","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"蓮ノ空女学院スクールアイドルクラブ","kicker":"カバー","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"cast":[["hasunosora",3,"村野さやか","#4c60ae"],["hasunosora",4,"夕霧綴理","#dd5375"],["hasunosora",5,"徒町小鈴","#307183"]]},
+  {"title":"弾けろ！しーきゅーぶ！","originalArtist":"ステラ女学院高等科C3部","ver":"ステラ女学院高等科C3部","file":"hajikero-shikyubu","audio":"弾けろ!しーきゅーぶ!.mp3","subs":"hajikero-shikyubu.srt","fill":"assets/ref/timings/hajikero-shikyubu.json","theme":"summer","art":"c3bu","lead":4,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ステラ女学院高等科C3部","tv":"ステラ女学院高等科C3部","kicker":"ED","category":{"kind":"anime","label":"ステラ女学院高等科C3部"},"cast":[["c3bu",0,"初瀬カリラ","#4c60ae"],["c3bu",1,"陸奥ほのか","#dd5375"],["c3bu",2,"霧島れんと","#307183"],["c3bu",3,"鹿島そのら","#b8822c"],["c3bu",4,"大和ゆら","#9250b4"],["c3bu",5,"日向八千代","#47755d"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風

@@ -827,6 +827,7 @@ const DEFAULT_SONGS = [
   {"id":"-jULKJfTHp8","title":"まどろみの約束 [凪砂＆魅音モモキュ カバー]","audio":"まどろみの約束 ⧸ 氷菓 cover by【凪砂 NAGISA、魅音モモキュ】.mp3","subs":"madoromi-no-yakusoku.srt","fill":"assets/ref/timings/madoromi-no-yakusoku.json","cover":"assets/ref/cast/kotenbu-1.png","lead":1,"cast":"kotenbu","category":{"kind":"anime","label":"氷菓"},"originalArtist":"千反田える・伊原摩耶花"},
   {"id":"uAqr9LRbvf8","title":"オー・シャンゼリゼ [午前二時のねむ ver.]","audio":"オー・シャンゼリゼ covered by 午前二時のねむ.mp3","subs":"champs-elysees.srt","fill":"assets/ref/timings/champs-elysees.json","cover":"assets/ref/cast/nemu-0.png","lead":0,"cast":"nemu","category":{"kind":"artist","label":"午前二時のねむ"},"originalArtist":"ジョー・ダッサン"},
   {"id":"zVBCveF77as","title":"始まりは君の空 [DOLLCHESTRA]","audio":"始まりは君の空.mp3","subs":"hajimari-kimi-no-sora.srt","fill":"assets/ref/timings/hajimari-kimi-no-sora.json","cover":"assets/ref/cast/hasunosora-3.png","lead":0,"cast":"dollchestra","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"originalArtist":"Liella!"},
+  {"id":"zf6uvngHrQg","title":"弾けろ！しーきゅーぶ！ [ステラ女学院高等科C3部]","audio":"弾けろ!しーきゅーぶ!.mp3","subs":"hajikero-shikyubu.srt","fill":"assets/ref/timings/hajikero-shikyubu.json","cover":"assets/ref/cast/c3bu-4.png","lead":4,"cast":"c3bu","category":{"kind":"anime","label":"ステラ女学院高等科C3部"},"originalArtist":"ステラ女学院高等科C3部"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -991,6 +992,7 @@ $('#srcSeg').addEventListener('click', e => {
   applySource(curSong, was, t);
 });
 const LEAD_NAMES = {
+  c3bu:["初瀬カリラ","陸奥ほのか","霧島れんと","鹿島そのら","大和ゆら","日向八千代"],
   dollchestra:["村野さやか","夕霧綴理","徒町小鈴"],
   nemu:["封面少女"],
   pin7:["お魚"],
