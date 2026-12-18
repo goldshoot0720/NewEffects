@@ -148,5 +148,55 @@
     filter.oninput = update;
     update();
   }
-  window.PVControls = { drawQueue, setPlaying, trackFill };
+  // Character sheets belong to the static reference section only.
+  const profiles = {
+    osalove: {
+      url: 'https://anime-osalove.com/character/',
+      credit: '©三簾真也・講談社／幼馴染とラブコメになりたい製作委員会',
+      cast: [
+        ['sakaiyonosuke', '界世之介'],
+        ['minamoshio', '水萌汐'],
+        ['hiodoshiakari', '火威灯'],
+        ['tsukimiruna', '月見るな'],
+        ['hinataharu', '日向春'],
+      ],
+    },
+    yumemiru: {
+      url: 'https://yumemirudanshi.com/character/#/',
+      credit: '©おけまる・ホビージャパン／『夢見る男子は現実主義者』製作委員会',
+      cast: [
+        ['wataru', '佐城渉'],
+        ['aika', '夏川愛華'],
+        ['kei', '芦田圭'],
+        ['kaede', '佐城楓'],
+        ['rin', '四ノ宮凛'],
+        ['mina', '一ノ瀬深那'],
+        ['fuka', '笹木風香'],
+      ],
+    },
+  };
+  function drawProfiles({ art, series }) {
+    const group = profiles[art];
+    if (!group) return;
+    const template = $('profileList');
+    const section = template.content.firstElementChild.cloneNode(true);
+    section.querySelector('b').textContent = series;
+    section.querySelector('p').textContent = group.credit;
+    const list = section.querySelector('div');
+    for (const [key, name] of group.cast) {
+      const link = document.createElement('a');
+      link.href = group.url + key + (art === 'osalove' ? '/' : '');
+      link.target = '_blank';
+      link.rel = 'noopener';
+      const image = document.createElement('img');
+      image.alt = '';
+      image.loading = 'lazy';
+      image.src = 'assets/ref/' + art + '/' + key + '.png';
+      link.append(image, name);
+      list.append(link);
+    }
+    template.after(section);
+    if (location.hash === '#profiles') section.scrollIntoView();
+  }
+  window.PVControls = { drawProfiles, drawQueue, setPlaying, trackFill };
 })();

@@ -13908,5 +13908,22 @@
    "name": "界世之介",
    "portrait": 894
   }
+ ],
+ "yumemiru": [
+  {
+   "file": "yumemiru-0-full.png",
+   "w": 559,
+   "h": 1672,
+   "headX": 292,
+   "headY": 185,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/yumemiru-0-full.png",
+   "intact": true,
+   "name": "佐城渉",
+   "portrait": 895
+  }
  ]
 }

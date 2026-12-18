@@ -17,6 +17,7 @@ const $ = s => document.querySelector(s);
 
 // 主視覺：參考圖與臉部座標（Ken Burns 鏡頭的目標）；cast 第一位是主唱，sprite 由 tools/cutout.mjs 從參考圖去背
 const ARTS = {
+  yumemiru: {"src":"assets/ref/cast/yumemiru-0-full.png","crop":[0,0,559,1672],"faces":[[292,185]]},
   osalove: {"src":"assets/ref/cast/osalove-0-full.png","crop":[0,0,498,1536],"faces":[[210,168]]},
   egatae: {"src":"assets/ref/cast/egatae-0.png","crop":[0,0,401,976],"faces":[[198,94]]},
   imouza: {"src":"assets/ref/cast/imouza-0.png","crop":[0,0,372,1462],"faces":[[213,99]]},
@@ -1125,6 +1126,7 @@ const SONGS = [
   {"title":"SOUVENIR","originalArtist":"BUMP OF CHICKEN","ver":"松永依織 カバー","file":"souvenir","subs":"souvenir.srt","fill":"assets/ref/timings/9PQOp_K30Ek.json","theme":"sunrise","art":"forger","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"SPY×FAMILY","tv":"SPY×FAMILY","kicker":"第2クール OP","category":{"kind":"anime","label":"SPY×FAMILY"},"cast":[["forger",0,"ロイド・フォージャー","#4c60ae"],["forger",1,"ヨル・フォージャー","#dd5375"],["forger",2,"アーニャ・フォージャー","#307183"],["forger",3,"ボンド・フォージャー","#b8822c"]]},
   {"title":"あいらびゅ♡","originalArtist":"HoneyWorks meets 水萌汐・火威灯・月見るな・日向春","ver":"水萌汐・火威灯・月見るな・日向春","file":"airabyu","subs":"airabyu.srt","fill":"assets/ref/osalove/airabyu.json","theme":"romantic","art":"osalove","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"幼馴染とはラブコメにならない","tv":"幼馴染とはラブコメにならない","kicker":"OP","category":{"kind":"anime","label":"幼馴染とはラブコメにならない"},"cast":[["osalove",0,"界世之介","#4c60ae"]]},
   {"title":"あまのじゃく","originalArtist":"小玉ひかり","ver":"小玉ひかり","file":"amanojaku","subs":"amanojaku.srt","fill":"assets/ref/osalove/amanojaku.json","theme":"wind","art":"osalove","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"幼馴染とはラブコメにならない","tv":"幼馴染とはラブコメにならない","kicker":"ED","category":{"kind":"anime","label":"幼馴染とはラブコメにならない"},"cast":[["osalove",0,"界世之介","#4c60ae"]]},
+  {"title":"Paraglider","originalArtist":"石原夏織","ver":"石原夏織","file":"paraglider","subs":"paraglider.srt","fill":"assets/ref/yumemiru/paraglider.json","theme":"wind","art":"yumemiru","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"夢見る男子は現実主義者","tv":"夢見る男子は現実主義者","kicker":"OP","category":{"kind":"anime","label":"夢見る男子は現実主義者"},"cast":[["yumemiru",0,"佐城渉","#4c60ae"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -3171,11 +3173,7 @@ async function init(){
   autoNextControl = window.PlayerLoop?.bindNext($('#autoNext')) || null;
   window.SpriteRig?.setCacheLimit?.(Math.max(MEMBERS.length,...(CHARACTER_PV?CHARACTER_GROUPS.map(g=>g.count):[])));
   if(RENDER) document.body.classList.add('render');
-  if(!RENDER && song.art==='osalove'){
-    const profiles = $('#osaloveProfiles');
-    profiles.after(profiles.content.cloneNode(true));
-    if(location.hash==='#profiles') $('#profiles').scrollIntoView();
-  }
+  if(!RENDER) PVControls.drawProfiles(song);
   const theaterLink = $('#musicTheater');
   if (theaterLink && [46,50,54,58,62,66,70,74].includes(position+1)) {
     theaterLink.href = 'theater.html?track=' + (position+1);
