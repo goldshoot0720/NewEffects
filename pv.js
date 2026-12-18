@@ -17,6 +17,7 @@ const $ = s => document.querySelector(s);
 
 // 主視覺：參考圖與臉部座標（Ken Burns 鏡頭的目標）；cast 第一位是主唱，sprite 由 tools/cutout.mjs 從參考圖去背
 const ARTS = {
+  pin7: {"src":"assets/ref/cast/songPins-7.png","crop":[0,0,388,382],"faces":[[194,191]]},
   pin6: {"src":"assets/ref/cast/songPins-6.png","crop":[0,0,364,394],"faces":[[182,197]]},
   pin5: {"src":"assets/ref/cast/songPins-5.png","crop":[0,0,407,375],"faces":[[204,188]]},
   sabagebu: {"src":"assets/ref/cast/sabagebu-0.png","crop":[0,0,125,448],"faces":[[61,51]]},
@@ -1235,6 +1236,7 @@ const SONGS = [
   {"title":"添い遂げYO-YO!!","originalArtist":"正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子）","ver":"正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子）","file":"soi-tosuge-yoyo","audio":"soi-tosuge-yoyo.mp3","subs":"soi-tosuge-yoyo.srt","fill":"assets/ref/timings/soi-tosuge-yoyo.json","theme":"sunrise","art":"pin5","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"じいさんばあさん若返る","tv":"じいさんばあさん若返る","kicker":"ED","category":{"kind":"anime","label":"じいさんばあさん若返る"},"cast":[["songPins",5,"りんご","#4c60ae"]]},
   {"title":"大河よ共に泣いてくれ","originalArtist":"フランシュシュ","ver":"Poppin'Party カバー","file":"taiga-tomo-ni-naite-kure","audio":"taiga-tomo-ni-naite-kure.mp3","subs":"taiga-tomo-ni-naite-kure.srt","fill":"assets/ref/timings/taiga-tomo-ni-naite-kure.json","theme":"saga","art":"zls","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ゾンビランドサガ リベンジ","tv":"ゾンビランドサガ リベンジ","kicker":"OP カバー","category":{"kind":"anime","label":"ゾンビランドサガ リベンジ"},"cast":[["zls",0,"源さくら","#4c60ae"],["zls",1,"巽幸太郎","#dd5375"],["zls",2,"水野愛","#307183"],["zls",3,"二階堂サキ","#b8822c"],["zls",4,"紺野純子","#9250b4"],["zls",5,"ゆうぎり","#47755d"],["zls",6,"星川リリィ","#4c60ae"]]},
   {"title":"トリセツ","originalArtist":"西野カナ","ver":"桜沢花音 カバー","file":"torisetsu","audio":"torisetsu.mp3","subs":"torisetsu.srt","fill":"assets/ref/torisetsu/torisetsu.json","theme":"romantic","art":"pin6","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"桜沢花音","kicker":"カバー","category":{"kind":"artist","label":"桜沢花音"},"cast":[["songPins",6,"取扱説明書","#4c60ae"]]},
+  {"title":"魚心くんソング","originalArtist":"ゆきのかばん","ver":"ゆきのかばん","file":"uogokoro-kun-song","audio":"uogokoro-kun-song.mp3","subs":"uogokoro-kun-song.srt","fill":"assets/ref/timings/uogokoro-kun-song.json","theme":"summer","art":"pin7","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"普通の女子校生が【ろこどる】やってみた。","tv":"普通の女子校生が【ろこどる】やってみた。","kicker":"挿入歌","category":{"kind":"anime","label":"普通の女子校生が【ろこどる】やってみた。"},"cast":[["songPins",7,"お魚","#4c60ae"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風

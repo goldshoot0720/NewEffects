@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 324 個不同曲名、325 個可播放版本，總時長 20:48:02。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 325 個不同曲名、326 個可播放版本，總時長 20:52:15。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -328,3 +328,4 @@
 | 323 | [ぴてぃぱてぃサバイバード](https://neweffects.vercel.app/pv.html?track=323) | ゲスかわ☆ガールズ |
 | 324 | [添い遂げYO-YO!!](https://neweffects.vercel.app/pv.html?track=324) | 正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子） |
 | 325 | [トリセツ](https://neweffects.vercel.app/pv.html?track=325) | 桜沢花音 カバー |
+| 326 | [魚心くんソング](https://neweffects.vercel.app/pv.html?track=326) | ゆきのかばん |
