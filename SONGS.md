@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 308 個不同曲名、309 個可播放版本，總時長 19:51:43。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 309 個不同曲名、310 個可播放版本，總時長 19:55:13。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -312,3 +312,4 @@
 | 307 | [changes](https://neweffects.vercel.app/pv.html?track=307) | Base Ball Bear |
 | 308 | [ムリムリ進化論](https://neweffects.vercel.app/pv.html?track=308) | ナナヲアカリ |
 | 309 | [不完全燃焼](https://neweffects.vercel.app/pv.html?track=309) | 凪原涼菜 カバー |
+| 310 | [ぐろーりーぐろーいん☆DAYS](https://neweffects.vercel.app/pv.html?track=310) | ミルキィホームズ |

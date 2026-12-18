@@ -806,6 +806,7 @@ const DEFAULT_SONGS = [
   {"id":"Jo0oTzmwQPU","title":"changes [Base Ball Bear]","audio":"changes.mp3","subs":"changes.srt","fill":"assets/ref/timings/changes.json","cover":"assets/ref/cast/toshokan-0.png","lead":0,"cast":"toshokan","category":{"kind":"anime","label":"図書館戦争"},"originalArtist":"Base Ball Bear"},
   {"id":"6To9uuClTuw","title":"ムリムリ進化論 [ナナヲアカリ]","audio":"flirtflirt.mp3","subs":"muri-muri-evolution.srt","fill":"assets/ref/timings/muri-muri-evolution.json","cover":"assets/ref/cast/watanare-0.png","lead":0,"cast":"watanare","category":{"kind":"anime","label":"わたしが恋人になれるわけないじゃん、ムリムリ！"},"originalArtist":"ナナヲアカリ"},
   {"id":"_SWO9ZSxThg","title":"不完全燃焼 [凪原涼菜 カバー]","audio":"fukanzen-nensho.mp3","subs":"fukanzen-nensho.srt","fill":"assets/ref/timings/fukanzen-nensho.json","cover":"assets/ref/cast/kamisama-1.png","lead":1,"cast":"kamisama","category":{"kind":"anime","label":"神様ドォルズ"},"originalArtist":"石川智晶"},
+  {"id":"Nj_ST_DHCYE","title":"ぐろーりーぐろーいん☆DAYS [ミルキィホームズ]","audio":"guroori-gurooin-days.mp3","subs":"guroori-gurooin-days.srt","fill":"assets/ref/milky/guroori-gurooin-days.json","cover":"assets/ref/cast/songPins-2.png","lead":0,"cast":"pin2","category":{"kind":"anime","label":"探偵オペラ ミルキィホームズ"},"originalArtist":"ミルキィホームズ"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -970,6 +971,7 @@ $('#srcSeg').addEventListener('click', e => {
   applySource(curSong, was, t);
 });
 const LEAD_NAMES = {
+  pin2:["探偵帽"],
   kamisama:["枸雅匡平","枸雅詩緒","史場日々乃","枸雅阿幾","日向勾司朗","桐生","空張久羽子","日向まひる"],
   watanare:["甘織れな子","王塚真唯","瀬名紫陽花","琴紗月","小柳香穂"],
   toshokan:["笠原郁","柴崎麻子","玄田竜助","小牧幹久","堂上篤","手塚光"],

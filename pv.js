@@ -17,6 +17,7 @@ const $ = s => document.querySelector(s);
 
 // 主視覺：參考圖與臉部座標（Ken Burns 鏡頭的目標）；cast 第一位是主唱，sprite 由 tools/cutout.mjs 從參考圖去背
 const ARTS = {
+  pin2: {"src":"assets/ref/cast/songPins-2.png","crop":[0,0,378,388],"faces":[[189,194]]},
   kamisama: {"src":"assets/ref/cast/kamisama-1.png","crop":[0,0,244,402],"faces":[[132,41]]},
   watanare: {"src":"assets/ref/cast/watanare-0.png","crop":[0,0,363,892],"faces":[[171,103]]},
   toshokan: {"src":"assets/ref/cast/toshokan-0.png","crop":[0,0,233,1087],"faces":[[82,6]]},
@@ -1208,6 +1209,7 @@ const SONGS = [
   {"title":"changes","originalArtist":"Base Ball Bear","ver":"Base Ball Bear","file":"changes","audio":"changes.mp3","subs":"changes.srt","fill":"assets/ref/timings/changes.json","theme":"wind","art":"toshokan","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"図書館戦争","tv":"図書館戦争","kicker":"ED","category":{"kind":"anime","label":"図書館戦争"},"cast":[["toshokan",0,"笠原郁","#4c60ae"],["toshokan",1,"柴崎麻子","#dd5375"],["toshokan",2,"玄田竜助","#307183"],["toshokan",3,"小牧幹久","#b8822c"],["toshokan",4,"堂上篤","#9250b4"],["toshokan",5,"手塚光","#47755d"]]},
   {"title":"ムリムリ進化論","originalArtist":"ナナヲアカリ","ver":"ナナヲアカリ","file":"muri-muri-evolution","audio":"flirtflirt.mp3","subs":"muri-muri-evolution.srt","fill":"assets/ref/timings/muri-muri-evolution.json","theme":"romantic","art":"watanare","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"わたしが恋人になれるわけないじゃん、ムリムリ！","tv":"わたしが恋人になれるわけないじゃん、ムリムリ！","kicker":"OP","category":{"kind":"anime","label":"わたしが恋人になれるわけないじゃん、ムリムリ！"},"cast":[["watanare",0,"甘織れな子","#4c60ae"],["watanare",1,"王塚真唯","#dd5375"],["watanare",2,"瀬名紫陽花","#307183"],["watanare",3,"琴紗月","#b8822c"],["watanare",4,"小柳香穂","#9250b4"]]},
   {"title":"不完全燃焼","originalArtist":"石川智晶","ver":"凪原涼菜 カバー","file":"fukanzen-nensho","audio":"fukanzen-nensho.mp3","subs":"fukanzen-nensho.srt","fill":"assets/ref/timings/fukanzen-nensho.json","theme":"twilight","art":"kamisama","lead":1,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"神様ドォルズ","tv":"神様ドォルズ","kicker":"OP カバー","category":{"kind":"anime","label":"神様ドォルズ"},"cast":[["kamisama",0,"枸雅匡平","#4c60ae"],["kamisama",1,"枸雅詩緒","#dd5375"],["kamisama",2,"史場日々乃","#307183"],["kamisama",3,"枸雅阿幾","#b8822c"],["kamisama",4,"日向勾司朗","#9250b4"],["kamisama",5,"桐生","#47755d"],["kamisama",6,"空張久羽子","#4c60ae"],["kamisama",7,"日向まひる","#dd5375"]]},
+  {"title":"ぐろーりーぐろーいん☆DAYS","originalArtist":"ミルキィホームズ","ver":"ミルキィホームズ","file":"guroori-gurooin-days","audio":"guroori-gurooin-days.mp3","subs":"guroori-gurooin-days.srt","fill":"assets/ref/milky/guroori-gurooin-days.json","theme":"sharara","art":"pin2","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"探偵オペラ ミルキィホームズ","tv":"探偵オペラ ミルキィホームズ","kicker":"ふたりはミルキィホームズ OP","category":{"kind":"anime","label":"探偵オペラ ミルキィホームズ"},"cast":[["songPins",2,"探偵帽","#4c60ae"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
