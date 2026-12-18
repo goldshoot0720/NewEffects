@@ -1,0 +1,335 @@
+[
+ {
+  "i": 0,
+  "jp": "光る風を追い越したら",
+  "start": 5.83,
+  "end": 9.58,
+  "sing": 6.08,
+  "singEnd": 9.58,
+  "final": true
+ },
+ {
+  "i": 1,
+  "jp": "君にきっと逢えるね",
+  "start": 9.63,
+  "end": 12.38,
+  "sing": 9.88,
+  "singEnd": 12.38,
+  "final": true
+ },
+ {
+  "i": 2,
+  "jp": "新しい輝き",
+  "start": 12.79,
+  "end": 14.92,
+  "sing": 13.04,
+  "singEnd": 14.92,
+  "final": true
+ },
+ {
+  "i": 3,
+  "jp": "HAPPY READY GO!!",
+  "start": 14.92,
+  "end": 17.42,
+  "sing": 14.92,
+  "singEnd": 17.42,
+  "final": true
+ },
+ {
+  "i": 4,
+  "jp": "目覚めたばかりの　ときめき弾けそう",
+  "start": 29.81,
+  "end": 36.02,
+  "sing": 30.06,
+  "singEnd": 36.02,
+  "final": true
+ },
+ {
+  "i": 5,
+  "jp": "胸ポケットに詰めて　空を見上げた",
+  "start": 36.02,
+  "end": 41.38,
+  "sing": 36.02,
+  "singEnd": 41.38,
+  "final": true
+ },
+ {
+  "i": 6,
+  "jp": "前髪の行方を　鏡とにらめっこ",
+  "start": 41.75,
+  "end": 47.9,
+  "sing": 42.0,
+  "singEnd": 47.9,
+  "final": true
+ },
+ {
+  "i": 7,
+  "jp": "オリジナル笑顔で　駆け抜けたいよ",
+  "start": 47.9,
+  "end": 53.08,
+  "sing": 47.9,
+  "singEnd": 53.08,
+  "final": true
+ },
+ {
+  "i": 8,
+  "jp": "一秒ごとドキドキ　色付くこの日々が",
+  "start": 53.08,
+  "end": 59.9,
+  "sing": 53.08,
+  "singEnd": 59.9,
+  "final": true
+ },
+ {
+  "i": 9,
+  "jp": "未来地図になる　高鳴る鼓動",
+  "start": 59.9,
+  "end": 65.66,
+  "sing": 59.9,
+  "singEnd": 65.66,
+  "final": true
+ },
+ {
+  "i": 10,
+  "jp": "光る風を追い越したら",
+  "start": 66.61,
+  "end": 70.0,
+  "sing": 66.86,
+  "singEnd": 70.0,
+  "final": true
+ },
+ {
+  "i": 11,
+  "jp": "何が待っているかな",
+  "start": 70.0,
+  "end": 72.74,
+  "sing": 70.0,
+  "singEnd": 72.74,
+  "final": true
+ },
+ {
+  "i": 12,
+  "jp": "雨降りでも平気　虹になるよ",
+  "start": 72.74,
+  "end": 78.36,
+  "sing": 72.74,
+  "singEnd": 78.36,
+  "final": true
+ },
+ {
+  "i": 13,
+  "jp": "カラフル☆ハッピー☆マテリアルGO!!",
+  "start": 78.36,
+  "end": 81.72,
+  "sing": 78.36,
+  "singEnd": 81.72,
+  "final": true
+ },
+ {
+  "i": 14,
+  "jp": "君にきっと逢えるね",
+  "start": 81.72,
+  "end": 84.58,
+  "sing": 81.72,
+  "singEnd": 84.58,
+  "final": true
+ },
+ {
+  "i": 15,
+  "jp": "小さな勇気を　咲かせよう",
+  "start": 84.58,
+  "end": 89.42,
+  "sing": 84.58,
+  "singEnd": 89.42,
+  "final": true
+ },
+ {
+  "i": 16,
+  "jp": "流行もStudyも　要点チェックでOK",
+  "start": 101.95,
+  "end": 108.26,
+  "sing": 102.2,
+  "singEnd": 108.26,
+  "final": true
+ },
+ {
+  "i": 17,
+  "jp": "標的を確認　スピード勝負",
+  "start": 108.26,
+  "end": 113.38,
+  "sing": 108.26,
+  "singEnd": 113.38,
+  "final": true
+ },
+ {
+  "i": 18,
+  "jp": "喉ごし爽やかな　特別な予感が",
+  "start": 113.38,
+  "end": 120.08,
+  "sing": 113.38,
+  "singEnd": 120.08,
+  "final": true
+ },
+ {
+  "i": 19,
+  "jp": "この胸溢れてく　加速してくよ",
+  "start": 120.08,
+  "end": 125.44,
+  "sing": 120.08,
+  "singEnd": 125.44,
+  "final": true
+ },
+ {
+  "i": 20,
+  "jp": "涙隠した笑顔　君は気づいてるね",
+  "start": 125.44,
+  "end": 131.72,
+  "sing": 125.44,
+  "singEnd": 131.72,
+  "final": true
+ },
+ {
+  "i": 21,
+  "jp": "恋しよう!　夢見よう!　わたしらしく!",
+  "start": 131.72,
+  "end": 137.34,
+  "sing": 131.72,
+  "singEnd": 137.34,
+  "final": true
+ },
+ {
+  "i": 22,
+  "jp": "願いの先へJumpしたら",
+  "start": 141.31,
+  "end": 145.04,
+  "sing": 141.56,
+  "singEnd": 145.04,
+  "final": true
+ },
+ {
+  "i": 23,
+  "jp": "受け止めてくれるかな？",
+  "start": 145.04,
+  "end": 147.86,
+  "sing": 145.04,
+  "singEnd": 147.86,
+  "final": true
+ },
+ {
+  "i": 24,
+  "jp": "悩む前にできる事をしよう！",
+  "start": 147.86,
+  "end": 152.72,
+  "sing": 147.86,
+  "singEnd": 152.72,
+  "final": true
+ },
+ {
+  "i": 25,
+  "jp": "カラフル☆ハッピー☆マテリアルGO!!",
+  "start": 152.72,
+  "end": 156.76,
+  "sing": 152.72,
+  "singEnd": 156.76,
+  "final": true
+ },
+ {
+  "i": 26,
+  "jp": "お揃いの煌めき",
+  "start": 156.76,
+  "end": 159.52,
+  "sing": 156.76,
+  "singEnd": 159.52,
+  "final": true
+ },
+ {
+  "i": 27,
+  "jp": "君に届けたい",
+  "start": 159.52,
+  "end": 162.02,
+  "sing": 159.52,
+  "singEnd": 162.02,
+  "final": true
+ },
+ {
+  "i": 28,
+  "jp": "HAPPY READY GO!",
+  "start": 162.02,
+  "end": 164.96,
+  "sing": 162.02,
+  "singEnd": 164.96,
+  "final": true
+ },
+ {
+  "i": 29,
+  "jp": "光る風を追い越したら",
+  "start": 179.41,
+  "end": 183.28,
+  "sing": 179.66,
+  "singEnd": 183.28,
+  "final": true
+ },
+ {
+  "i": 30,
+  "jp": "何が待っているかな",
+  "start": 183.28,
+  "end": 185.96,
+  "sing": 183.28,
+  "singEnd": 185.96,
+  "final": true
+ },
+ {
+  "i": 31,
+  "jp": "雨降りでも平気　虹になるよ",
+  "start": 185.96,
+  "end": 191.44,
+  "sing": 185.96,
+  "singEnd": 191.44,
+  "final": true
+ },
+ {
+  "i": 32,
+  "jp": "カラフル☆ハッピー☆マテリアルGO!!",
+  "start": 191.44,
+  "end": 195.18,
+  "sing": 191.44,
+  "singEnd": 195.18,
+  "final": true
+ },
+ {
+  "i": 33,
+  "jp": "君にきっと逢えるね",
+  "start": 195.18,
+  "end": 197.88,
+  "sing": 195.18,
+  "singEnd": 197.88,
+  "final": true
+ },
+ {
+  "i": 34,
+  "jp": "小さな勇気を　咲かせよう",
+  "start": 197.88,
+  "end": 202.76,
+  "sing": 197.88,
+  "singEnd": 202.76,
+  "final": true
+ },
+ {
+  "i": 35,
+  "jp": "君に届けたい",
+  "start": 203.45,
+  "end": 206.22,
+  "sing": 203.7,
+  "singEnd": 206.22,
+  "final": true
+ },
+ {
+  "i": 36,
+  "jp": "HAPPY READY GO!",
+  "start": 206.22,
+  "end": 209.2,
+  "sing": 206.22,
+  "singEnd": 209.2,
+  "final": true
+ }
+]

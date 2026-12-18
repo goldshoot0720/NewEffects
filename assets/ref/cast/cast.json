@@ -4355,6 +4355,36 @@
     146
    ],
    "portrait": 273
+  },
+  {
+   "file": "riot-11.png",
+   "sheet": "riot/suzuna",
+   "name": "凪原涼菜",
+   "intact": true,
+   "w": 765,
+   "h": 2204,
+   "headX": 409,
+   "headY": 220,
+   "source": [
+    705,
+    8
+   ],
+   "portrait": 709
+  },
+  {
+   "file": "riotem-0.png",
+   "sheet": "riot/riot-of-emotions/cocoa.png",
+   "name": "道明寺ここあ",
+   "intact": true,
+   "w": 1463,
+   "h": 2159,
+   "headX": 789,
+   "headY": 87,
+   "source": [
+    364,
+    34
+   ],
+   "portrait": 710
   }
  ],
  "seika": [
@@ -10966,6 +10996,445 @@
     -6
    ],
    "portrait": 708
+  }
+ ],
+ "blitzwing": [
+  {
+   "file": "blitzwing-0.png",
+   "sheet": "riot/blitzwing",
+   "name": "松永依織",
+   "intact": true,
+   "w": 714,
+   "h": 882,
+   "headX": 356,
+   "headY": 92,
+   "source": [
+    3,
+    3
+   ],
+   "portrait": 711
+  },
+  {
+   "file": "blitzwing-1.png",
+   "sheet": "riot/blitzwing",
+   "name": "蜜乃木ジル",
+   "intact": true,
+   "w": 610,
+   "h": 882,
+   "headX": 304,
+   "headY": 92,
+   "source": [
+    107,
+    3
+   ],
+   "portrait": 712
+  },
+  {
+   "file": "blitzwing-2.png",
+   "sheet": "riot/blitzwing",
+   "name": "道明寺ここあ",
+   "intact": true,
+   "w": 714,
+   "h": 873,
+   "headX": 356,
+   "headY": 92,
+   "source": [
+    3,
+    12
+   ],
+   "portrait": 713
+  },
+  {
+   "file": "blitzwing-3.png",
+   "sheet": "riot/blitzwing",
+   "name": "髑髏てにす",
+   "intact": true,
+   "w": 697,
+   "h": 882,
+   "headX": 348,
+   "headY": 92,
+   "source": [
+    3,
+    3
+   ],
+   "portrait": 714
+  },
+  {
+   "file": "blitzwing-4.png",
+   "sheet": "riot/blitzwing",
+   "name": "山ン本のぶり",
+   "intact": true,
+   "w": 711,
+   "h": 882,
+   "headX": 355,
+   "headY": 92,
+   "source": [
+    6,
+    3
+   ],
+   "portrait": 715
+  },
+  {
+   "file": "blitzwing-5.png",
+   "sheet": "riot/blitzwing",
+   "name": "玉藻なすこ",
+   "intact": true,
+   "w": 620,
+   "h": 877,
+   "headX": 309,
+   "headY": 92,
+   "source": [
+    85,
+    8
+   ],
+   "portrait": 716
+  }
+ ],
+ "riotemotions": [
+  {
+   "file": "riotem-0.png",
+   "sheet": "riot/riot-of-emotions/cocoa.png",
+   "name": "道明寺ここあ",
+   "intact": true,
+   "w": 1463,
+   "h": 2159,
+   "headX": 789,
+   "headY": 87,
+   "source": [
+    364,
+    34
+   ],
+   "portrait": 717
+  },
+  {
+   "file": "riotem-1.png",
+   "sheet": "riot/riot-of-emotions/saki.png",
+   "name": "芦澤サキ",
+   "intact": true,
+   "w": 668,
+   "h": 2173,
+   "headX": 415,
+   "headY": 145,
+   "source": [
+    715,
+    16
+   ],
+   "portrait": 718
+  },
+  {
+   "file": "riotem-2.png",
+   "sheet": "riot/riot-of-emotions/iori.png",
+   "name": "松永依織",
+   "intact": true,
+   "w": 1014,
+   "h": 2227,
+   "headX": 485,
+   "headY": 245,
+   "source": [
+    587,
+    3
+   ],
+   "portrait": 719
+  },
+  {
+   "file": "riotem-3.png",
+   "sheet": "riot/riot-of-emotions/yuka.png",
+   "name": "長瀬有花",
+   "intact": true,
+   "w": 963,
+   "h": 2058,
+   "headX": 526,
+   "headY": 113,
+   "source": [
+    570,
+    87
+   ],
+   "portrait": 720
+  },
+  {
+   "file": "riotem-4.png",
+   "sheet": "riot/riot-of-emotions/suzuna.png",
+   "name": "凪原涼菜",
+   "intact": true,
+   "w": 775,
+   "h": 2213,
+   "headX": 399,
+   "headY": 163,
+   "source": [
+    700,
+    4
+   ],
+   "portrait": 721
+  }
+ ],
+ "atashinchi": [
+  {
+   "file": "atashinchi-0.png",
+   "sheet": "atashinchi/kv.png",
+   "name": "母",
+   "intact": true,
+   "w": 399,
+   "h": 605,
+   "headX": 189,
+   "headY": 232,
+   "source": [
+    60,
+    240
+   ]
+  },
+  {
+   "file": "atashinchi-1.png",
+   "sheet": "atashinchi/kv.png",
+   "name": "みかん",
+   "intact": true,
+   "w": 310,
+   "h": 466,
+   "headX": 153,
+   "headY": 167,
+   "source": [
+    473,
+    374
+   ]
+  },
+  {
+   "file": "atashinchi-2.png",
+   "sheet": "atashinchi/kv.png",
+   "name": "ユズヒコ",
+   "intact": true,
+   "w": 324,
+   "h": 457,
+   "headX": 164,
+   "headY": 164,
+   "source": [
+    799,
+    386
+   ]
+  },
+  {
+   "file": "atashinchi-3.png",
+   "sheet": "atashinchi/kv.png",
+   "name": "父",
+   "intact": true,
+   "w": 293,
+   "h": 557,
+   "headX": 151,
+   "headY": 172,
+   "source": [
+    1147,
+    288
+   ]
+  }
+ ],
+ "baka": [
+  {
+   "name": "吉井明久",
+   "sheet": "baka/akihisa-prof.jpg",
+   "file": "baka-0.png",
+   "intact": true,
+   "w": 142,
+   "h": 372,
+   "headX": 69,
+   "headY": 23,
+   "source": [
+    15,
+    85
+   ],
+   "portrait": 726
+  },
+  {
+   "name": "姫路瑞希",
+   "sheet": "baka/mizuki-prof.jpg",
+   "file": "baka-1.png",
+   "intact": true,
+   "w": 146,
+   "h": 368,
+   "headX": 71,
+   "headY": 25,
+   "source": [
+    15,
+    85
+   ],
+   "portrait": 727
+  },
+  {
+   "name": "島田美波",
+   "sheet": "baka/minami-prof.jpg",
+   "file": "baka-2.png",
+   "intact": true,
+   "w": 116,
+   "h": 383,
+   "headX": 58,
+   "headY": 25,
+   "source": [
+    15,
+    85
+   ],
+   "portrait": 728
+  },
+  {
+   "name": "坂本雄二",
+   "sheet": "baka/yuji-prof.jpg",
+   "file": "baka-3.png",
+   "intact": true,
+   "w": 136,
+   "h": 388,
+   "headX": 58,
+   "headY": 20,
+   "source": [
+    15,
+    85
+   ],
+   "portrait": 729
+  },
+  {
+   "name": "木下秀吉",
+   "sheet": "baka/hideyoshi-prof.jpg",
+   "file": "baka-4.png",
+   "intact": true,
+   "w": 94,
+   "h": 377,
+   "headX": 46,
+   "headY": 23,
+   "source": [
+    15,
+    85
+   ],
+   "portrait": 730
+  },
+  {
+   "name": "土屋康太",
+   "sheet": "baka/kouta-prof.jpg",
+   "file": "baka-5.png",
+   "intact": true,
+   "w": 139,
+   "h": 390,
+   "headX": 64,
+   "headY": 22,
+   "source": [
+    15,
+    85
+   ],
+   "portrait": 731
+  },
+  {
+   "name": "霧島翔子",
+   "sheet": "baka/shoko-prof.jpg",
+   "file": "baka-6.png",
+   "intact": true,
+   "w": 148,
+   "h": 383,
+   "headX": 70,
+   "headY": 23,
+   "source": [
+    15,
+    85
+   ],
+   "portrait": 732
+  },
+  {
+   "name": "清水美春",
+   "sheet": "baka/miharu-prof.jpg",
+   "file": "baka-7.png",
+   "intact": true,
+   "w": 152,
+   "h": 377,
+   "headX": 55,
+   "headY": 23,
+   "source": [
+    15,
+    85
+   ],
+   "portrait": 733
+  },
+  {
+   "name": "木下優子",
+   "sheet": "baka/yuko-prof.jpg",
+   "file": "baka-8.png",
+   "intact": true,
+   "w": 110,
+   "h": 371,
+   "headX": 47,
+   "headY": 25,
+   "source": [
+    15,
+    85
+   ],
+   "portrait": 734
+  },
+  {
+   "name": "島田葉月",
+   "sheet": "baka/hazuki-prof.jpg",
+   "file": "baka-9.png",
+   "intact": true,
+   "w": 165,
+   "h": 348,
+   "headX": 82,
+   "headY": 25,
+   "source": [
+    15,
+    85
+   ],
+   "portrait": 735
+  }
+ ],
+ "nagase": [
+  {
+   "file": "nagase-0.png",
+   "sheet": "riot/nagase",
+   "name": "長瀬有花",
+   "intact": true,
+   "w": 208,
+   "h": 604,
+   "headX": 104,
+   "headY": 65,
+   "source": [
+    438,
+    286
+   ]
+  }
+ ],
+ "dgc": [
+  {
+   "file": "dgc-0.png",
+   "w": 651,
+   "h": 1100,
+   "headX": 327,
+   "headY": 110,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "dgc-remade",
+   "name": "でじこ",
+   "intact": true
+  },
+  {
+   "file": "dgc-1.png",
+   "w": 724,
+   "h": 1100,
+   "headX": 353,
+   "headY": 110,
+   "source": [
+    9,
+    0
+   ],
+   "sheet": "dgc-remade",
+   "name": "うさだ",
+   "intact": true
+  },
+  {
+   "file": "dgc-2.png",
+   "w": 846,
+   "h": 1100,
+   "headX": 416,
+   "headY": 110,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "dgc-remade",
+   "name": "ぷちこ",
+   "intact": true
   }
  ]
 }

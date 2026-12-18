@@ -21,16 +21,16 @@ assert.deepEqual(Array.from(v2Playback,s=>s.audio),Array.from(playback,s=>s.audi
 assert.deepEqual(Array.from(v2Playback,s=>s.subs),Array.from(playback,s=>s.subs));
 const durations=Array.from(playback,SongOrder.durationOf);
 assert.equal(SongOrder.formatDuration(durations[0]),'4:57');
-assert.equal(SongOrder.formatDuration(durations[112]),'4:28');
-assert.equal(SongOrder.formatDuration(durations.slice(0,129).reduce((a,b)=>a+b,0)),'8:01:06');
-assert.equal(SongOrder.formatDuration(durations.slice(0,162).reduce((a,b)=>a+b,0)),'10:08:12');
-assert.equal(playback[162].title,'未完成婚姻論');
-assert.equal(playback[162].ver,'Dannie May');
-assert.equal(groups.find(g=>g.items.includes(playback[162])).label,'Dannie May');
-assert.equal(playback[162].cast.length,7);
-assert.equal(playback[162].tv,undefined);
-assert.equal(SongOrder.formatDuration(durations[162]),'3:10');
-assert.equal(SongOrder.formatDuration(durations.slice(0,163).reduce((a,b)=>a+b,0)),'10:11:22');
+assert.equal(SongOrder.formatDuration(durations[112]),'4:05');
+assert.equal(SongOrder.formatDuration(durations.slice(0,129).reduce((a,b)=>a+b,0)),'8:01:47');
+assert.equal(SongOrder.formatDuration(durations.slice(0,162).reduce((a,b)=>a+b,0)),'10:10:14');
+assert.equal(playback[166].title,'未完成婚姻論');
+assert.equal(playback[166].ver,'Dannie May');
+assert.equal(groups.find(g=>g.items.includes(playback[166])).label,'Dannie May');
+assert.equal(playback[166].cast.length,7);
+assert.equal(playback[166].tv,undefined);
+assert.equal(SongOrder.formatDuration(durations[166]),'3:10');
+assert.equal(SongOrder.formatDuration(durations.slice(0,166).reduce((a,b)=>a+b,0)),'10:22:56');
 assert.deepEqual(Array.from(v2Playback,SongOrder.durationOf),durations);
 assert.equal(SongOrder.durationOf({id:'custom'}),undefined);
 assert.equal(SongOrder.formatDuration(undefined),'—');
@@ -98,7 +98,7 @@ const growup=groups.find(g=>g.label==='グロウアップショウ ～ひまわ�
 assert.deepEqual(Array.from(growup.items,s=>s.index).sort((a,b)=>a-b),[8,52]);
 assert.ok(!groups.some(g=>g.id==='song:yurariyureru'),'romanized audio filenames must not create their own category');
 const memories=groups.find(g=>g.items.some(s=>s.index===46));
-for(const [label,key,size,n] of [['Lapis Re:LiGHTs','lights',5,3],['ばっどがーる','tenro',4,2],['異世界はスマートフォンとともに。','isesuma',7,2],['ミリプロ','mil',12,4],['RIOT MUSIC','riot',11,7],['俺は星間国家の悪徳領主！','seika',10,2],['宇宙人ムームー','mumu',10,4],
+for(const [label,key,size,n] of [['Lapis Re:LiGHTs','lights',5,3],['ばっどがーる','tenro',4,2],['異世界はスマートフォンとともに。','isesuma',7,2],['ミリプロ','mil',12,4],['RIOT MUSIC','riot',13,10],['俺は星間国家の悪徳領主！','seika',10,2],['宇宙人ムームー','mumu',10,4],
   ['プラオレ！～PRIDE OF ORANGE～','puraore',7,1],['地獄先生ぬ〜べ〜','nube',15,5],
   ['16bitセンセーション ANOTHER LAYER','bit',7,2],['トリリオンゲーム','trillion',16,5],
   ['LIAR GAME','liar',34,1],['ホテル・インヒューマンズ','hotel',23,1],['誰ソ彼ホテル','taso',7,4]]){
