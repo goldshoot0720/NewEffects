@@ -17,6 +17,7 @@ const $ = s => document.querySelector(s);
 
 // 主視覺：參考圖與臉部座標（Ken Burns 鏡頭的目標）；cast 第一位是主唱，sprite 由 tools/cutout.mjs 從參考圖去背
 const ARTS = {
+  osalove: {"src":"assets/ref/cast/osalove-0-full.png","crop":[0,0,498,1536],"faces":[[210,168]]},
   egatae: {"src":"assets/ref/cast/egatae-0.png","crop":[0,0,401,976],"faces":[[198,94]]},
   imouza: {"src":"assets/ref/cast/imouza-0.png","crop":[0,0,372,1462],"faces":[[213,99]]},
   gnosina: {src:'assets/ref/gnosina/cover.webp', crop:[0,0,720,720], faces:[[159,230],[374,197],[567,222],[169,405],[365,427],[547,397]]},
@@ -1122,6 +1123,7 @@ const SONGS = [
   {"title":"青春ライン","originalArtist":"いきものがかり","ver":"八月のシンデレラナイン","file":"seishun-line","subs":"seishun-line.srt","fill":"assets/ref/hachinai/seishun/seishun-line.json","theme":"summer","art":"hachinai","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"八月のシンデレラナイン","kicker":"Summer record","category":{"kind":"game","label":"八月のシンデレラナイン"},"cast":[["hachinai",0,"有原翼","#4c60ae"],["hachinai",1,"東雲龍","#dd5375"],["hachinai",2,"野崎夕姫","#307183"],["hachinai",3,"河北智恵","#b8822c"]]},
   {"title":"Thankful","originalArtist":"Sizuk feat.やなぎなぎ","ver":"Sizuk feat.やなぎなぎ","file":"egatae","subs":"egatae.srt","fill":"assets/ref/timings/Mii4tXPTwlI.json","theme":"sunrise","art":"egatae","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"笑顔のたえない職場です。","tv":"笑顔のたえない職場です。","kicker":"ED","category":{"kind":"anime","label":"笑顔のたえない職場です。"},"cast":[["egatae",0,"双見奈々","#4c60ae"],["egatae",1,"佐藤楓","#dd5375"],["egatae",2,"間瑞希","#307183"],["egatae",3,"梨田ありさ","#b8822c"],["egatae",4,"角館塔子","#9250b4"],["egatae",5,"浅倉栞","#47755d"],["egatae",6,"ねこのて","#4c60ae"],["egatae",7,"滝沢蓮","#dd5375"],["egatae",8,"立浪和歌子","#307183"],["egatae",9,"間柚希","#b8822c"],["egatae",10,"早池峰和","#9250b4"]]},
   {"title":"SOUVENIR","originalArtist":"BUMP OF CHICKEN","ver":"松永依織 カバー","file":"souvenir","subs":"souvenir.srt","fill":"assets/ref/timings/9PQOp_K30Ek.json","theme":"sunrise","art":"forger","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"SPY×FAMILY","tv":"SPY×FAMILY","kicker":"第2クール OP","category":{"kind":"anime","label":"SPY×FAMILY"},"cast":[["forger",0,"ロイド・フォージャー","#4c60ae"],["forger",1,"ヨル・フォージャー","#dd5375"],["forger",2,"アーニャ・フォージャー","#307183"],["forger",3,"ボンド・フォージャー","#b8822c"]]},
+  {"title":"あいらびゅ♡","originalArtist":"HoneyWorks meets 水萌汐・火威灯・月見るな・日向春","ver":"水萌汐・火威灯・月見るな・日向春","file":"airabyu","subs":"airabyu.srt","fill":"assets/ref/osalove/airabyu.json","theme":"romantic","art":"osalove","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"幼馴染とはラブコメにならない","tv":"幼馴染とはラブコメにならない","kicker":"OP","category":{"kind":"anime","label":"幼馴染とはラブコメにならない"},"cast":[["osalove",0,"界世之介","#4c60ae"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -3168,6 +3170,11 @@ async function init(){
   autoNextControl = window.PlayerLoop?.bindNext($('#autoNext')) || null;
   window.SpriteRig?.setCacheLimit?.(Math.max(MEMBERS.length,...(CHARACTER_PV?CHARACTER_GROUPS.map(g=>g.count):[])));
   if(RENDER) document.body.classList.add('render');
+  if(!RENDER && song.art==='osalove'){
+    const profiles = $('#osaloveProfiles');
+    profiles.after(profiles.content.cloneNode(true));
+    if(location.hash==='#profiles') $('#profiles').scrollIntoView();
+  }
   const theaterLink = $('#musicTheater');
   if (theaterLink && [46,50,54,58,62,66,70,74].includes(position+1)) {
     theaterLink.href = 'theater.html?track=' + (position+1);

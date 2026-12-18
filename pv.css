@@ -213,14 +213,64 @@ svg {
   display: none;
   margin-left: auto;
 }
-.studio {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--side);
-  gap: var(--gap);
+.studio,
+.profiles {
   margin-block: var(--pad);
   max-width: calc(
     max(320px, 100dvh - var(--top) - 2 * var(--pad) - var(--dock) - 4px) * 16 / 9 + var(--side) + var(--gap)
   );
+}
+.studio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--side);
+  gap: var(--gap);
+}
+.profiles {
+  border-top: 1px solid var(--edge);
+  padding-block: 8px 16px;
+}
+.profiles h2 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 1.2rem;
+}
+.profiles span,
+.profiles p {
+  font-size: .88rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.profiles > div {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(10px, 1.3vw, 20px);
+}
+.profiles a {
+  text-align: center;
+  font-weight: 600;
+  line-height: 44px;
+  background: var(--panel);
+  border-radius: 12px;
+}
+.profiles a:is(:hover, :focus-visible) {
+  color: var(--accent);
+  outline: 2px solid var(--accent);
+}
+.profiles img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 7;
+  object-fit: contain;
+  background: white;
+  border-radius: 12px 12px 0 0;
+}
+@media (max-width: 680px) {
+  .profiles > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .deck,
 .queue {
@@ -775,9 +825,12 @@ input[type='range']:hover {
     --pad: 16px;
     --dock: unset;
   }
+  .studio,
+  .profiles {
+    max-width: 800px;
+  }
   .studio {
     grid-template-columns: minmax(0, 1fr);
-    max-width: 800px;
   }
   .queue {
     height: auto;

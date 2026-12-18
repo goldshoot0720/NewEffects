@@ -13891,5 +13891,22 @@
    "cv": "井上 喜久子／井上 ほの花",
    "portrait": 893
   }
+ ],
+ "osalove": [
+  {
+   "file": "osalove-0-full.png",
+   "w": 498,
+   "h": 1536,
+   "headX": 210,
+   "headY": 168,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/osalove-0-full.png",
+   "intact": true,
+   "name": "界世之介",
+   "portrait": 894
+  }
  ]
 }

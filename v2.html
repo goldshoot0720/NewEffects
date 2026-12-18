@@ -766,6 +766,7 @@ const DEFAULT_SONGS = [
   {"id":"zNobxQurRtg","title":"青春ライン [八月のシンデレラナイン]","audio":"seishun-line.mp3","subs":"seishun-line.srt","fill":"assets/ref/hachinai/seishun/seishun-line.json","cover":"assets/ref/cast/hachinai-0.png","lead":0,"cast":"hachinai","category":{"kind":"game","label":"八月のシンデレラナイン"},"originalArtist":"いきものがかり"},
   {"id":"Mii4tXPTwlI","title":"Thankful [Sizuk feat.やなぎなぎ]","audio":"egatae.mp3","subs":"egatae.srt","fill":"assets/ref/timings/Mii4tXPTwlI.json","cover":"assets/ref/cast/egatae-0.png","lead":0,"cast":"egatae","category":{"kind":"anime","label":"笑顔のたえない職場です。"},"originalArtist":"Sizuk feat.やなぎなぎ"},
   {"id":"9PQOp_K30Ek","title":"SOUVENIR [松永依織 カバー]","audio":"souvenir.mp3","subs":"souvenir.srt","fill":"assets/ref/timings/9PQOp_K30Ek.json","cover":"assets/ref/cast/forger-0.png","lead":0,"cast":"forger","category":{"kind":"anime","label":"SPY×FAMILY"},"originalArtist":"BUMP OF CHICKEN"},
+  {"id":"nVlygjur3Cg","title":"あいらびゅ♡ [水萌汐・火威灯・月見るな・日向春]","audio":"airabyu.mp3","subs":"airabyu.srt","fill":"assets/ref/osalove/airabyu.json","cover":"assets/ref/cast/osalove-0-full.png","lead":0,"cast":"osalove","category":{"kind":"anime","label":"幼馴染とはラブコメにならない"},"originalArtist":"HoneyWorks meets 水萌汐・火威灯・月見るな・日向春"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -930,6 +931,7 @@ $('#srcSeg').addEventListener('click', e => {
   applySource(curSong, was, t);
 });
 const LEAD_NAMES = {
+  osalove:["界世之介"],
   egatae:["双見奈々","佐藤楓","間瑞希","梨田ありさ","角館塔子","浅倉栞","ねこのて","滝沢蓮","立浪和歌子","間柚希","早池峰和"],
   imouza:["小日向彩羽","大星明照","月ノ森真白","小日向乙馬","影石菫"],
   osamakeTrio:["志田黒羽","可知白草","桃坂真理愛"],
