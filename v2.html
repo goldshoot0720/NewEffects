@@ -805,6 +805,7 @@ const DEFAULT_SONGS = [
   {"id":"xHlRTA0-f2g","title":"CHANGE!!!! [蓮ノ空女学院スクールアイドルクラブ]","audio":"change-hasunosora.mp3","subs":"change-hasunosora.srt","fill":"assets/ref/timings/change-hasunosora.json","cover":"assets/ref/cast/hasunosora-0.png","lead":0,"cast":"hasunosora","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"originalArtist":"765PRO ALLSTARS"},
   {"id":"Jo0oTzmwQPU","title":"changes [Base Ball Bear]","audio":"changes.mp3","subs":"changes.srt","fill":"assets/ref/timings/changes.json","cover":"assets/ref/cast/toshokan-0.png","lead":0,"cast":"toshokan","category":{"kind":"anime","label":"図書館戦争"},"originalArtist":"Base Ball Bear"},
   {"id":"6To9uuClTuw","title":"ムリムリ進化論 [ナナヲアカリ]","audio":"flirtflirt.mp3","subs":"muri-muri-evolution.srt","fill":"assets/ref/timings/muri-muri-evolution.json","cover":"assets/ref/cast/watanare-0.png","lead":0,"cast":"watanare","category":{"kind":"anime","label":"わたしが恋人になれるわけないじゃん、ムリムリ！"},"originalArtist":"ナナヲアカリ"},
+  {"id":"_SWO9ZSxThg","title":"不完全燃焼 [凪原涼菜 カバー]","audio":"fukanzen-nensho.mp3","subs":"fukanzen-nensho.srt","fill":"assets/ref/timings/fukanzen-nensho.json","cover":"assets/ref/cast/kamisama-1.png","lead":1,"cast":"kamisama","category":{"kind":"anime","label":"神様ドォルズ"},"originalArtist":"石川智晶"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -969,6 +970,7 @@ $('#srcSeg').addEventListener('click', e => {
   applySource(curSong, was, t);
 });
 const LEAD_NAMES = {
+  kamisama:["枸雅匡平","枸雅詩緒","史場日々乃","枸雅阿幾","日向勾司朗","桐生","空張久羽子","日向まひる"],
   watanare:["甘織れな子","王塚真唯","瀬名紫陽花","琴紗月","小柳香穂"],
   toshokan:["笠原郁","柴崎麻子","玄田竜助","小牧幹久","堂上篤","手塚光"],
   hasunosora:["日野下花帆","乙宗梢","百生吟子","村野さやか","夕霧綴理","徒町小鈴","大沢瑠璃乃","藤島慈","安養寺姫芽"],
