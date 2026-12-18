@@ -9,6 +9,7 @@ window.TrackSeconds = Object.freeze({
   "CからはじまるABC.mp3": 172.326896,
   "DAYS!.mp3": 231,
   "FX戦士くるみちゃん.mp3": 203.751458,
+  "Fly Me to the Star.mp3": 193.8,
   "Forever＆ever.mp3": 256.92,
   "HELLO HERO [御社 智ver.].mp3": 283.24,
   "INSIDE IDENTITY.mp3": 260.365354,

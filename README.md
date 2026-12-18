@@ -39,7 +39,7 @@
 
 ## 歌曲清單
 
-**共 257 個可播放版本，涵蓋 256 個不同曲名，總時長 17:44:46。** 各版本按播放器的分類與曲目順序編為 01–257，點選歌名即可播放。
+**共 258 個可播放版本，涵蓋 257 個不同曲名，總時長 17:47:00。** 各版本按播放器的分類與曲目順序編為 01–258，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -290,17 +290,18 @@
 | 244 | [世界でいちばん熱い夏](https://neweffects.vercel.app/pv.html?track=244) | 八月のシンデレラナイン |
 | 245 | [全力少年](https://neweffects.vercel.app/pv.html?track=245) | TwinCrew |
 | 246 | [星のダイアローグ](https://neweffects.vercel.app/pv.html?track=246) | スタァライト九九組 |
-| 247 | [Chance! & Revenge!](https://neweffects.vercel.app/pv.html?track=247) | 安月名莉子 |
-| 248 | [スプリングルズ・サワークリーム](https://neweffects.vercel.app/pv.html?track=248) | 伊東歌詞太郎 |
-| 249 | [戦略的で予測不能なラブコメディのエンディング曲](https://neweffects.vercel.app/pv.html?track=249) | 志田黒羽（水瀬いのり）・可知白草（佐倉綾音） |
-| 250 | [パラダイスSOS](https://neweffects.vercel.app/pv.html?track=250) | 志田黒羽（水瀬いのり）・可知白草（佐倉綾音）・桃坂真理愛（大西沙織） |
-| 251 | [selfish](https://neweffects.vercel.app/pv.html?track=251) | 安月名莉子 |
-| 252 | [喜劇](https://neweffects.vercel.app/pv.html?track=252) | 星野源 |
-| 253 | [色彩](https://neweffects.vercel.app/pv.html?track=253) | yama |
-| 254 | [ドラマチック](https://neweffects.vercel.app/pv.html?track=254) | 佐藤ミキ |
-| 255 | [なっちゃった！](https://neweffects.vercel.app/pv.html?track=255) | アーリオ・オーリオ・エ・ペペロンチーノ |
-| 256 | [soldier game](https://neweffects.vercel.app/pv.html?track=256) | rufome（にじさんじ） |
-| 257 | [雨上がりのミライ](https://neweffects.vercel.app/pv.html?track=257) | 百瑠璃せいらん＆夢羽ヒメ＆庭咲ぴよ＆千鳥ひな |
+| 247 | [Fly Me to the Star](https://neweffects.vercel.app/pv.html?track=247) | スタァライト九九組 |
+| 248 | [Chance! & Revenge!](https://neweffects.vercel.app/pv.html?track=248) | 安月名莉子 |
+| 249 | [スプリングルズ・サワークリーム](https://neweffects.vercel.app/pv.html?track=249) | 伊東歌詞太郎 |
+| 250 | [戦略的で予測不能なラブコメディのエンディング曲](https://neweffects.vercel.app/pv.html?track=250) | 志田黒羽（水瀬いのり）・可知白草（佐倉綾音） |
+| 251 | [パラダイスSOS](https://neweffects.vercel.app/pv.html?track=251) | 志田黒羽（水瀬いのり）・可知白草（佐倉綾音）・桃坂真理愛（大西沙織） |
+| 252 | [selfish](https://neweffects.vercel.app/pv.html?track=252) | 安月名莉子 |
+| 253 | [喜劇](https://neweffects.vercel.app/pv.html?track=253) | 星野源 |
+| 254 | [色彩](https://neweffects.vercel.app/pv.html?track=254) | yama |
+| 255 | [ドラマチック](https://neweffects.vercel.app/pv.html?track=255) | 佐藤ミキ |
+| 256 | [なっちゃった！](https://neweffects.vercel.app/pv.html?track=256) | アーリオ・オーリオ・エ・ペペロンチーノ |
+| 257 | [soldier game](https://neweffects.vercel.app/pv.html?track=257) | rufome（にじさんじ） |
+| 258 | [雨上がりのミライ](https://neweffects.vercel.app/pv.html?track=258) | 百瑠璃せいらん＆夢羽ヒメ＆庭咲ぴよ＆千鳥ひな |
 
 ```bash
 ./serve.sh
@@ -640,6 +641,16 @@ D-POP 版封面是 2022 年重新設計的造型，官方沒有公開可切圖�
 人物使用《[少女☆歌劇 レヴュースタァライト -Re LIVE-](https://revuestarlight.bushimo.jp/character/)》官方角色頁的全體角色，共 33 人：聖翔音楽学園九人（愛城華恋・神楽ひかり・露崎まひる・西篠クロディーヌ・天堂真矢・星見純那・大場なな・石動双葉・花柳香子）、凛明館女学校五人（巴珠緒・音無いちえ・夢大路文・秋風塁・田中ゆゆ子）、フロンティア芸術学校五人（大月あるる・叶美空・野々宮ララフィン・恵比寿つかさ・胡蝶静羽）、シークフェルト音楽学院十人（雪代晶・鳳ミチル・リュウ・メイファン・夢大路栞・鶴姫やちよ・高千穂ステラ・大賀美詩呂・小鳩良子・海辺みんく・森保クイナ）、青嵐総合芸術院三人（柳小春・南風涼・穂波氷雨），以及「オーディションに誘う少女」える。
 
 `node tools/fetch-revue.mjs` 從官方角色頁抓下每人的「レヴュー衣装」全身立繪（原圖自帶 alpha），存成 `assets/ref/revue/<slug>-full.png`，並從角色頁讀出官方聲優。`python3 tools/cutout-revue.py` 依 alpha 取最大連通塊、裁掉透明邊界，補上與 `tools/recut-cast.cjs` 相同的留白，輸出 `assets/ref/cast/revue-0.png`～`revue-32.png`，登錄 `cast.json` 的 `revue` 群（頭像編號 845–877），並把三十三人排成四排的舞台合照 `assets/ref/revue/cover.png`（1920×1080）當歌詞 PV 的主視覺。主唱預設為愛城華恋（索引 0），三十三個名牌都用官方日文寫法、姓名之間不空格，名牌底色依各校校色（聖翔紅、凛明館藍、フロンティア綠、シークフェルト紫金、青嵐青、える金）。
+
+### Fly Me to the Star：少女☆歌劇 レヴュースタァライト（ED）
+
+2018 年 TV 動畫《少女☆歌劇 レヴュースタァライト》的 ED 主題曲〈Fly Me to the Star〉，由劇中九人組成的「スタァライト九九組」演唱（作詞 中村彼方／作曲 尋木ヒロ／編曲 尋木ヒロ・小高光太郎），2018 年 8 月 1 日隨 ED 單曲《Fly Me to the Star》（PCCG-01703）發售，官方 MV 在 <https://www.youtube.com/watch?v=Y9ianmItPbA>。使用者提供的音檔長 193.80 秒，開頭有語音報幕（whisper 聽成「作詞・作曲・編曲　初音ミク」，約 0–6 秒），不是官方原曲錄音；第一句人聲 8.61 秒才進來，報幕不算歌詞。
+
+歌詞表 19 行，以官方歌詞表為準（副歌官方寫成小寫的「oh, fly me to the star」，本曲字幕沿用官方寫法），另做繁體中文對照，原文與翻譯保存在 `assets/ref/revue/fly-me-to-the-star-lyrics-ja.txt` 與 `fly-me-to-the-star-lyrics-zh.txt`。
+
+時間軸用 `whisper-cli`（large.v3-turbo，DTW token 時間戳）取得：`node tools/probe-fly.mjs` 整首帶歌詞提示詞跑一次，另外把 0–14、96–126、163–176 秒切窗、不帶歌詞提示詞再跑一次交叉核對。切窗結果確認 109–116 秒是器樂（那一段 whisper 只幻聽出報幕），所以第 10 句〈たまに　不安になる　だって〉是從 116.0 秒才開始。`python3 tools/patch-fly-asr.py` 修正 whisper 聽錯的地方：「いた→みた」「find→fly」（兩處副歌）「希望生きたい→気を惹きたい」「ふたり→二人」（官方歌詞表的讀法也是ふたり）「いない→以外」「散った→そっと」「こぼれ落ちて→零れ落ちて」，並把「たまに　不安になる　だって」被 DTW 壓在同一時間點的四個字依整句長度攤開。修好的 ASR 交給 `python3 tools/build-fill.py` 產生逐字填色時間 `assets/ref/revue/fly-me-to-the-star.json` 與日中雙語 `subtitles/Fly Me to the Star.srt`；歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。19 句全部逐字對得上，沒有需要平均分配的句子。
+
+人物沿用同一組 `revue` 群（官方角色頁 33 人全身立繪），主視覺與主題沿用 `assets/ref/revue/cover.png` 與 `revue` 配色，主唱預設為愛城華恋（索引 0），三十三個名牌都用官方日文寫法、姓名之間不空格。
 
 ### Chance! & Revenge!：幼なじみが絶対に負けないラブコメ（OP）
 
