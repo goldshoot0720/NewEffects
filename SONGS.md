@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 295 個不同曲名、296 個可播放版本，總時長 18:53:06。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 294 個不同曲名、295 個可播放版本，總時長 18:51:33。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -279,23 +279,22 @@
 | 274 | [バタフライエフェクト](https://neweffects.vercel.app/pv.html?track=274) | 私立恵比寿中学 |
 | 275 | [微かな密かな確かなミライ](https://neweffects.vercel.app/pv.html?track=275) | スフィア |
 | 276 | [夢を手に、戻れる場所もない日々を](https://neweffects.vercel.app/pv.html?track=276) | フランシュシュ |
-| 277 | [イカの魂無駄にはしない〜小島食品工場株式会社社歌〜](https://neweffects.vercel.app/pv.html?track=277) | 小島食品工場スタッフ |
-| 278 | [アツクナレ](https://neweffects.vercel.app/pv.html?track=278) | フランシュシュ |
-| 279 | [光へ](https://neweffects.vercel.app/pv.html?track=279) | フランシュシュ |
-| 280 | [目覚めRETURNER](https://neweffects.vercel.app/pv.html?track=280) | フランシュシュ |
-| 281 | [FANTASTIC LOVERS](https://neweffects.vercel.app/pv.html?track=281) | アイアンフリル |
-| 282 | [サガ・アーケードラップ](https://neweffects.vercel.app/pv.html?track=282) | サガ・アーケードラッパーズ |
-| 283 | [ゼリーフィッシュ](https://neweffects.vercel.app/pv.html?track=283) | アイアンフリル |
-| 284 | [DEAD or RAP！！！](https://neweffects.vercel.app/pv.html?track=284) | フランシュシュ |
-| 285 | [特攻DANCE ～DAWN OF THE BAD～](https://neweffects.vercel.app/pv.html?track=285) | フランシュシュ |
-| 286 | [すきっちゃん！からチュッ](https://neweffects.vercel.app/pv.html?track=286) | フランシュシュ（佐賀県唐津市コラボ） |
-| 287 | [FLAGをはためかせろ](https://neweffects.vercel.app/pv.html?track=287) | フランシュシュ |
-| 288 | [青春…サツバツ論！](https://neweffects.vercel.app/pv.html?track=288) | 3年E組うた担（渚&茅野&業&磯貝&前原） |
-| 289 | [バイバイYESTERDAY](https://neweffects.vercel.app/pv.html?track=289) | 3年E組うた担（渚&茅野&業&磯貝&前原） |
-| 290 | [LOVE 2000](https://neweffects.vercel.app/pv.html?track=290) | 八奈見杏菜（CV：遠野ひかる） |
-| 291 | [CRAZY FOR YOU](https://neweffects.vercel.app/pv.html?track=291) | 焼塩檸檬（CV：若山詩音） |
-| 292 | [feel my soul](https://neweffects.vercel.app/pv.html?track=292) | 小鞠知花（CV：寺澤百花） |
-| 293 | [明日も](https://neweffects.vercel.app/pv.html?track=293) | 小鞠知花（CV：寺澤百花） |
-| 294 | [リルラ リルハ](https://neweffects.vercel.app/pv.html?track=294) | 八奈見杏菜（CV：遠野ひかる） |
-| 295 | [最上級にかわいいの！](https://neweffects.vercel.app/pv.html?track=295) | 八奈見杏菜・焼塩檸檬・小鞠知花 |
-| 296 | [優しさの理由](https://neweffects.vercel.app/pv.html?track=296) | ChouCho |
+| 277 | [アツクナレ](https://neweffects.vercel.app/pv.html?track=277) | フランシュシュ |
+| 278 | [光へ](https://neweffects.vercel.app/pv.html?track=278) | フランシュシュ |
+| 279 | [目覚めRETURNER](https://neweffects.vercel.app/pv.html?track=279) | フランシュシュ |
+| 280 | [FANTASTIC LOVERS](https://neweffects.vercel.app/pv.html?track=280) | アイアンフリル |
+| 281 | [サガ・アーケードラップ](https://neweffects.vercel.app/pv.html?track=281) | サガ・アーケードラッパーズ |
+| 282 | [ゼリーフィッシュ](https://neweffects.vercel.app/pv.html?track=282) | アイアンフリル |
+| 283 | [DEAD or RAP！！！](https://neweffects.vercel.app/pv.html?track=283) | フランシュシュ |
+| 284 | [特攻DANCE ～DAWN OF THE BAD～](https://neweffects.vercel.app/pv.html?track=284) | フランシュシュ |
+| 285 | [すきっちゃん！からチュッ](https://neweffects.vercel.app/pv.html?track=285) | フランシュシュ（佐賀県唐津市コラボ） |
+| 286 | [FLAGをはためかせろ](https://neweffects.vercel.app/pv.html?track=286) | フランシュシュ |
+| 287 | [青春…サツバツ論！](https://neweffects.vercel.app/pv.html?track=287) | 3年E組うた担（渚&茅野&業&磯貝&前原） |
+| 288 | [バイバイYESTERDAY](https://neweffects.vercel.app/pv.html?track=288) | 3年E組うた担（渚&茅野&業&磯貝&前原） |
+| 289 | [LOVE 2000](https://neweffects.vercel.app/pv.html?track=289) | 八奈見杏菜（CV：遠野ひかる） |
+| 290 | [CRAZY FOR YOU](https://neweffects.vercel.app/pv.html?track=290) | 焼塩檸檬（CV：若山詩音） |
+| 291 | [feel my soul](https://neweffects.vercel.app/pv.html?track=291) | 小鞠知花（CV：寺澤百花） |
+| 292 | [明日も](https://neweffects.vercel.app/pv.html?track=292) | 小鞠知花（CV：寺澤百花） |
+| 293 | [リルラ リルハ](https://neweffects.vercel.app/pv.html?track=293) | 八奈見杏菜（CV：遠野ひかる） |
+| 294 | [最上級にかわいいの！](https://neweffects.vercel.app/pv.html?track=294) | 八奈見杏菜・焼塩檸檬・小鞠知花 |
+| 295 | [優しさの理由](https://neweffects.vercel.app/pv.html?track=295) | ChouCho |
