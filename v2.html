@@ -821,6 +821,7 @@ const DEFAULT_SONGS = [
   {"id":"EBol1Ywt1ws","title":"Snow halation [蓮ノ空女学院スクールアイドルクラブ]","audio":"snow-halation.mp3","subs":"snow-halation.srt","fill":"assets/ref/timings/snow-halation.json","cover":"assets/ref/cast/hasunosora-0.png","lead":0,"cast":"hasunosora","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"originalArtist":"μ's"},
   {"id":"k7U1N2s-ARA","title":"添い遂げYO-YO!! [正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子）]","audio":"soi-tosuge-yoyo.mp3","subs":"soi-tosuge-yoyo.srt","fill":"assets/ref/timings/soi-tosuge-yoyo.json","cover":"assets/ref/cast/songPins-5.png","lead":0,"cast":"pin5","category":{"kind":"anime","label":"じいさんばあさん若返る"},"originalArtist":"正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子）"},
   {"id":"1ZoP4xnF_J0","title":"大河よ共に泣いてくれ [Poppin'Party カバー]","audio":"taiga-tomo-ni-naite-kure.mp3","subs":"taiga-tomo-ni-naite-kure.srt","fill":"assets/ref/timings/taiga-tomo-ni-naite-kure.json","cover":"assets/ref/cast/zls-0.png","lead":0,"cast":"zls","category":{"kind":"anime","label":"ゾンビランドサガ リベンジ"},"originalArtist":"フランシュシュ"},
+  {"id":"9cCWSPeubXU","title":"トリセツ [桜沢花音 カバー]","audio":"torisetsu.mp3","subs":"torisetsu.srt","fill":"assets/ref/torisetsu/torisetsu.json","cover":"assets/ref/cast/songPins-6.png","lead":0,"cast":"pin6","category":{"kind":"artist","label":"桜沢花音"},"originalArtist":"西野カナ"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -985,6 +986,7 @@ $('#srcSeg').addEventListener('click', e => {
   applySource(curSong, was, t);
 });
 const LEAD_NAMES = {
+  pin6:["取扱説明書"],
   pin5:["りんご"],
   sabagebu:["園川モモカ","鳳美煌","春日野うらら","経堂麻耶","豪徳寺かよ","カモ","園川かず江","佐倉江那","羽黒露世理亜","石動やよい","からあげ☆レモン","ヤミー"],
   mirapa:["大沢瑠璃乃","藤島慈","安養寺姫芽"],
