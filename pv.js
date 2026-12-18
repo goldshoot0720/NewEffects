@@ -1187,6 +1187,7 @@ const SONGS = [
   {"title":"BREEEEZE GIRL","originalArtist":"Base Ball Bear","ver":"焼塩檸檬（CV：若山詩音）","file":"breeeeze-girl","subs":"breeeeze-girl.srt","fill":"assets/ref/makeine/breeeeze-girl.json","theme":"makeine","art":"makeine","lead":1,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"負けヒロインが多すぎる！","tv":"負けヒロインが多すぎる！","kicker":"カバーソング","category":{"kind":"anime","label":"負けヒロインが多すぎる！"},"cast":[["makeine",0,"八奈見杏菜","#4c60ae"],["makeine",1,"焼塩檸檬","#dd5375"],["makeine",2,"小鞠知花","#307183"]]},
   // 上を向いて歩こう：坂本九 1961 年的原曲，午前二時のねむ 的 AI 伴奏封面。
   // MV 的插畫是 MidJourney 畫的粉紅髮女孩，切圖後當成封面少女。
+  {"title":"上を向いて歩こう","originalArtist":"坂本九","ver":"午前二時のねむ ver.","file":"上を向いて歩こう","audio":"上を向いて歩こう covered by 午前二時のねむ.mp3","subs":"上を向いて歩こう covered by 午前二時のねむ.srt","fill":"assets/ref/timings/nemu-sukiyaki.json","theme":"sukiyaki","art":"nemu","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"午前二時のねむ","tv":"坂本九 原曲（1961）","kicker":"AI COVER · 昭和歌謡 名曲","category":{"kind":"artist","label":"午前二時のねむ"},"cast":[["nemu",0,"封面少女","#f2a3c0"]]},
 
 ];
 
