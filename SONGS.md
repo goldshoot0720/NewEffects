@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 267 個不同曲名、268 個可播放版本，總時長 17:03:30。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 268 個不同曲名、269 個可播放版本，總時長 17:07:54。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -261,13 +261,14 @@
 | 256 | [selfish](https://neweffects.vercel.app/pv.html?track=256) | 安月名莉子 |
 | 257 | [喜劇](https://neweffects.vercel.app/pv.html?track=257) | 星野源 |
 | 258 | [色彩](https://neweffects.vercel.app/pv.html?track=258) | yama |
-| 259 | [ドラマチック](https://neweffects.vercel.app/pv.html?track=259) | 佐藤ミキ |
-| 260 | [なっちゃった！](https://neweffects.vercel.app/pv.html?track=260) | アーリオ・オーリオ・エ・ペペロンチーノ |
-| 261 | [soldier game](https://neweffects.vercel.app/pv.html?track=261) | rufome（にじさんじ） |
-| 262 | [雨上がりのミライ](https://neweffects.vercel.app/pv.html?track=262) | 百瑠璃せいらん＆夢羽ヒメ＆庭咲ぴよ＆千鳥ひな |
-| 263 | [Enter](https://neweffects.vercel.app/pv.html?track=263) | 零 |
-| 264 | [Treasure Chest](https://neweffects.vercel.app/pv.html?track=264) | ニーベルン（田中有紀） |
-| 265 | [MIRROR](https://neweffects.vercel.app/pv.html?track=265) | ニーベルン（田中有紀） |
-| 266 | [Tapestry](https://neweffects.vercel.app/pv.html?track=266) | ニーベルン（田中有紀） |
-| 267 | [星の鼓動](https://neweffects.vercel.app/pv.html?track=267) | こはならむ |
-| 268 | [Thankful](https://neweffects.vercel.app/pv.html?track=268) | Sizuk feat.やなぎなぎ |
+| 259 | [SOUVENIR](https://neweffects.vercel.app/pv.html?track=259) | 松永依織 カバー |
+| 260 | [ドラマチック](https://neweffects.vercel.app/pv.html?track=260) | 佐藤ミキ |
+| 261 | [なっちゃった！](https://neweffects.vercel.app/pv.html?track=261) | アーリオ・オーリオ・エ・ペペロンチーノ |
+| 262 | [soldier game](https://neweffects.vercel.app/pv.html?track=262) | rufome（にじさんじ） |
+| 263 | [雨上がりのミライ](https://neweffects.vercel.app/pv.html?track=263) | 百瑠璃せいらん＆夢羽ヒメ＆庭咲ぴよ＆千鳥ひな |
+| 264 | [Enter](https://neweffects.vercel.app/pv.html?track=264) | 零 |
+| 265 | [Treasure Chest](https://neweffects.vercel.app/pv.html?track=265) | ニーベルン（田中有紀） |
+| 266 | [MIRROR](https://neweffects.vercel.app/pv.html?track=266) | ニーベルン（田中有紀） |
+| 267 | [Tapestry](https://neweffects.vercel.app/pv.html?track=267) | ニーベルン（田中有紀） |
+| 268 | [星の鼓動](https://neweffects.vercel.app/pv.html?track=268) | こはならむ |
+| 269 | [Thankful](https://neweffects.vercel.app/pv.html?track=269) | Sizuk feat.やなぎなぎ |
