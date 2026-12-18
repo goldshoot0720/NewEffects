@@ -356,7 +356,7 @@ macOS 也可雙擊 `啟動播放器.command`，會在終端機啟動伺服器並
 
 ## 尚未加入播放清單的歌曲
 
-下列 24 個音檔已放在 `audio/`，但還沒寫進播放器的播放清單（`pv.js` 的 `SONGS` 與 `v2.html` 的 `DEFAULT_SONGS`），所以網站上沒有曲號、也點不到。曲名與演唱者取自音檔本身的 ID3 標籤，時長由 ffprobe 量測；「素材」欄列出已經備妥、可以直接開工的部分，`.zwork/` 是本機暫存、不進版控。
+下列 22 個音檔已放在 `audio/`，但還沒寫進播放器的播放清單（`pv.js` 的 `SONGS` 與 `v2.html` 的 `DEFAULT_SONGS`），所以網站上沒有曲號、也點不到。曲名與演唱者取自音檔本身的 ID3 標籤，時長由 ffprobe 量測；「素材」欄列出已經備妥、可以直接開工的部分，`.zwork/` 是本機暫存、不進版控。
 
 | 曲名 | 演唱／版本 | 時長 | 音檔 | 素材 |
 | --- | --- | ---: | --- | --- |
@@ -392,7 +392,7 @@ macOS 也可雙擊 `啟動播放器.command`，會在終端機啟動伺服器並
 | `田中有紀「Treasure Chest」MUSIC VIDEO.mp3` | `Treasure Chest.mp3` |
 | `零 L.E.I ⧸ Enter（Animation Music Video）.mp3` | `Enter.mp3` |
 
-`flirtflirt.mp3` 與 `ムリムリ進化論.mp3` 位元完全相同（md5 一致），所以上面 24 個檔其實是 23 首不同錄音。
+`flirtflirt.mp3` 與 `ムリムリ進化論.mp3` 位元完全相同（md5 一致），所以上面 22 個檔其實是 21 首不同錄音。
 
 要讓一首出現在播放清單，需要同時補上 `pv.js` 的 `SONGS` 條目（`file`／`subs`／`fill`）、`v2.html` 的 `DEFAULT_SONGS`、`subtitles/<file>.srt` 與 `assets/ref/<work>/` 的角色與時間軸，再依序執行 `node tools/build-track-durations.mjs`、`node tools/build-song-tables.mjs`、`node tools/build-about-stats.mjs`。
 
@@ -970,7 +970,7 @@ D-POP 版封面是 2022 年重新設計的造型，官方沒有公開可切圖�
 
 ### 優しさの理由：氷菓（OP）
 
-〈優しさの理由〉是 2012 年 4 月開播的京都アニメーション作品《氷菓》（原作：米澤穂信）的片頭主題歌，收在 2012 年 5 月 2 日發售的同名單曲（初回限定盤 LACM-34919、通常盤 LACM-4919，另有〈木漏れ日色の記憶〉〈青空の鼓動〉）。作詞是こだまさおり，作曲與編曲是宮崎誠。本 PV 收的是官方影片的錄音，使用者提供的音檔長 260.39 秒。PV 收錄索引 295、播放器曲號 295。
+〈優しさの理由〉是 2012 年 4 月開播的京都アニメーション作品《氷菓》（原作：米澤穂信）的片頭主題歌，收在 2012 年 5 月 2 日發售的同名單曲（初回限定盤 LACM-34919、通常盤 LACM-4919，另有〈木漏れ日色の記憶〉〈青空の鼓動〉）。作詞是こだまさおり，作曲與編曲是宮崎誠。本 PV 收的是官方影片的錄音，使用者提供的音檔長 260.39 秒。PV 收錄索引 297、播放器曲號 297。
 
 歌詞沿用使用者貼的 31 行原文，另做繁體中文對照；雙語字幕在 `subtitles/yasashisa-no-riyuu.srt`，逐字填色時間軸在 `assets/ref/kotenbu/yasashisa.json`。
 
@@ -988,6 +988,17 @@ D-POP 版封面是 2022 年重新設計的造型，官方沒有公開可切圖�
 - 段落：0–28.5 秒是前奏（whisper 幻聽成「作詞 作曲 編曲」的旁白），236–253 秒是第二段副歌後的間奏，345 秒之後是專輯末尾的旁白（「チャンネル登録をお願いします ご視聴ありがとうございました」），都不算歌詞。
 - 人物沿用官方角色頁的三位女主角 `makeine` 群（八奈見杏菜・焼塩檸檬・小鞠知花，透明切圖 `assets/ref/cast/makeine-0..2.png`，`python3 tools/cutout-makeine.py`），主視覺是 `assets/ref/makeine/group.png`（三位主角站在青空下的加油應援草地），配色沿用 `makeine`（放學後操場的晴空往下轉成加油應援的青草），主唱預設為小鞠知花，名牌用官方日文寫法、姓名之間不空格。
 - 重跑流程：`node tools/probe-asr.mjs ashitamo` → `node tools/merge-asr.mjs ashitamo` → `python3 tools/build-fill.py assets/ref/makeine/ashitamo-lyrics-ja.txt assets/ref/makeine/ashitamo-lyrics-zh.txt .zwork/ashitamo/asr-merged.json assets/ref/makeine/ashitamo.json subtitles/ashitamo.srt "明日も"` → `node tools/probe-ashitamo-lines.mjs` → `python3 tools/patch-ashitamo-lines.py .zwork/ashitamo/fill-base.json .zwork/ashitamo/lines-multi.json assets/ref/makeine/ashitamo.json assets/ref/makeine/ashitamo-lyrics-zh.txt subtitles/ashitamo.srt`。
+
+### 最上級にかわいいの！：負けヒロインが多すぎる！（カバーソング）
+
+〈最上級にかわいいの！〉是超ときめき♡宣伝部的歌（作詞・作曲 コレサワ），收在 2024 年 1 月 24 日發售的專輯《ときめく恋と青春》，2024 年 5 月 29 日由 avex trax 單曲化（3 分 11 秒），TikTok 上以「君に振られて最上級に可愛いの」這句配上槙田紗子編的手勢舞走紅。2024 年 TV 動畫《負けヒロインが多すぎる！》的翻唱專輯「負けヒロインが多すぎる！」マケイン応援！カバーソングコレクション（2024 年 9 月 25 日，SVWC-70670~1，第 7 首）由三位女主角八奈見杏菜（CV 遠野ひかる）、焼塩檸檬（CV 若山詩音）、小鞠知花（CV 寺澤百花）合唱（編曲 村田裕一）。本 PV 收的是專輯裡的翻唱版，使用者提供的音檔長 194.05 秒。PV 收錄索引 296、播放器曲號 296。
+
+歌詞沿用使用者貼的 35 行原文，另做繁體中文對照；雙語字幕在 `subtitles/saijoukyuuni-kawaiino.srt`，逐字填色時間軸在 `assets/ref/makeine/saijoukyuuni-kawaiino.json`，歌詞原文與翻譯在 `assets/ref/makeine/saijoukyuuni-kawaiino-lyrics-ja.txt` 與 `saijoukyuuni-kawaiino-lyrics-zh.txt`。
+
+- 對時：`node tools/probe-saijoukyuuni-kawaiino.mjs plain` 每 15 秒開一個 30 秒視窗跑 whisper-cli（large-v3-turbo，DTW token 時間），`node tools/probe-saijoukyuuni-kawaiino.mjs merge plain` 合併視窗。whisper 的 DTW 遇到「唱完一句、隔一段間奏才開唱」的地方會把下一句的字往前攤：這首歌「これが乙女の逆襲だ！」之後有 11.5 秒的間奏，第一句主歌被攤成 15.4 秒就開唱；副歌之後到「さすがに失恋直後は」之間也有 6 秒間奏，那句被攤成 84.1 秒就開唱。`node tools/probe-saijoukyuuni-kawaiino.mjs spot` 針對這兩處各用一個前後都有內容的視窗重聽（20–42 秒、80–100 秒），`python3 tools/merge-saijoukyuuni-asr.py` 把複聽視窗的 token 換回這兩段；複聽視窗在間奏上會幻聽出「エンディング」這種音，用「一般視窗也聽到同一個字」的條件濾掉。實際開唱時間是 27.0 秒與 90.0 秒，PV 的段落切分也把這兩段標成 INTERLUDE。歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。
+- 段落：0–15.5 秒是前奏三句（最上級に可愛いの／君に振られて…／これが乙女の逆襲だ！），15.5–27.0 秒是間奏；84.0–90.0 秒是副歌後的間奏；180 秒之後是尾奏，錄音到 194.05 秒結束。
+- 人物沿用官方角色頁的三位女主角 `makeine` 群（八奈見杏菜・焼塩檸檬・小鞠知花，透明切圖 `assets/ref/cast/makeine-0..2.png`），主視覺是 `assets/ref/makeine/group.png`（三位主角站在青空下的加油應援草地），配色沿用 `makeine`（放學後操場的晴空往下轉成加油應援的青草），主唱預設為八奈見杏菜，名牌用官方日文寫法、姓名之間不空格。
+- 重跑流程：`node tools/probe-saijoukyuuni-kawaiino.mjs plain` → `node tools/probe-saijoukyuuni-kawaiino.mjs spot` → `python3 tools/merge-saijoukyuuni-asr.py` → `python3 tools/build-fill.py assets/ref/makeine/saijoukyuuni-kawaiino-lyrics-ja.txt assets/ref/makeine/saijoukyuuni-kawaiino-lyrics-zh.txt .zwork/saijoukyuuni-kawaiino/hybrid-asr.json assets/ref/makeine/saijoukyuuni-kawaiino.json subtitles/saijoukyuuni-kawaiino.srt "最上級にかわいいの！"`。
 
 ## 人物動畫 PV
 ![人物動畫 PV 預覽](assets/ref/character-pv-preview.png)
