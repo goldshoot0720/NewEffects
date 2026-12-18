@@ -43,7 +43,7 @@
 
 ## 歌曲清單
 
-**共 310 個可播放版本，涵蓋 309 個不同曲名，總時長 19:55:13。** 各版本按播放器的分類與曲目順序編為 01–310，點選歌名即可播放。
+**共 311 個可播放版本，涵蓋 310 個不同曲名，總時長 19:58:00。** 各版本按播放器的分類與曲目順序編為 01–311，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -358,6 +358,7 @@
 | 308 | [ムリムリ進化論](https://neweffects.vercel.app/pv.html?track=308) | ナナヲアカリ |
 | 309 | [不完全燃焼](https://neweffects.vercel.app/pv.html?track=309) | 凪原涼菜 カバー |
 | 310 | [ぐろーりーぐろーいん☆DAYS](https://neweffects.vercel.app/pv.html?track=310) | ミルキィホームズ |
+| 311 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=311) | 千歳茉莉花（CV：内田真礼） |
 
 ```bash
 ./serve.sh
@@ -369,11 +370,10 @@ macOS 也可雙擊 `啟動播放器.command`，會在終端機啟動伺服器並
 
 ## 尚未加入播放清單的歌曲
 
-還有 21 首錄音待加入兩個播放器。
+還有 20 首錄音待加入兩個播放器。
 
 | 曲名 | 演唱／版本 | 音檔 |
 | --- | --- | --- |
-| はかりたい好感度 | 千歳茉莉花（CV：内田真礼） | `hakari-tai-koufido.mp3` |
 | ハッピーシンセサイザ | スリーズブーケ | `happy-synthesizer.mp3` |
 | 恋の魔法 | Orange blossom（青柳柑奈・藁園文花） | `koi-no-mahou.mp3` |
 | コンビニバイト feat.かぴ | かぴ | `konbini-baito.mp3` |

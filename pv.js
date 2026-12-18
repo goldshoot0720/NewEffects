@@ -17,6 +17,7 @@ const $ = s => document.querySelector(s);
 
 // 主視覺：參考圖與臉部座標（Ken Burns 鏡頭的目標）；cast 第一位是主唱，sprite 由 tools/cutout.mjs 從參考圖去背
 const ARTS = {
+  marikowa: {"src":"assets/ref/cast/marikowa-1.png","crop":[0,0,287,892],"faces":[[141,103]]},
   pin2: {"src":"assets/ref/cast/songPins-2.png","crop":[0,0,378,388],"faces":[[189,194]]},
   kamisama: {"src":"assets/ref/cast/kamisama-1.png","crop":[0,0,244,402],"faces":[[132,41]]},
   watanare: {"src":"assets/ref/cast/watanare-0.png","crop":[0,0,363,892],"faces":[[171,103]]},
@@ -1210,6 +1211,7 @@ const SONGS = [
   {"title":"ムリムリ進化論","originalArtist":"ナナヲアカリ","ver":"ナナヲアカリ","file":"muri-muri-evolution","audio":"flirtflirt.mp3","subs":"muri-muri-evolution.srt","fill":"assets/ref/timings/muri-muri-evolution.json","theme":"romantic","art":"watanare","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"わたしが恋人になれるわけないじゃん、ムリムリ！","tv":"わたしが恋人になれるわけないじゃん、ムリムリ！","kicker":"OP","category":{"kind":"anime","label":"わたしが恋人になれるわけないじゃん、ムリムリ！"},"cast":[["watanare",0,"甘織れな子","#4c60ae"],["watanare",1,"王塚真唯","#dd5375"],["watanare",2,"瀬名紫陽花","#307183"],["watanare",3,"琴紗月","#b8822c"],["watanare",4,"小柳香穂","#9250b4"]]},
   {"title":"不完全燃焼","originalArtist":"石川智晶","ver":"凪原涼菜 カバー","file":"fukanzen-nensho","audio":"fukanzen-nensho.mp3","subs":"fukanzen-nensho.srt","fill":"assets/ref/timings/fukanzen-nensho.json","theme":"twilight","art":"kamisama","lead":1,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"神様ドォルズ","tv":"神様ドォルズ","kicker":"OP カバー","category":{"kind":"anime","label":"神様ドォルズ"},"cast":[["kamisama",0,"枸雅匡平","#4c60ae"],["kamisama",1,"枸雅詩緒","#dd5375"],["kamisama",2,"史場日々乃","#307183"],["kamisama",3,"枸雅阿幾","#b8822c"],["kamisama",4,"日向勾司朗","#9250b4"],["kamisama",5,"桐生","#47755d"],["kamisama",6,"空張久羽子","#4c60ae"],["kamisama",7,"日向まひる","#dd5375"]]},
   {"title":"ぐろーりーぐろーいん☆DAYS","originalArtist":"ミルキィホームズ","ver":"ミルキィホームズ","file":"guroori-gurooin-days","audio":"guroori-gurooin-days.mp3","subs":"guroori-gurooin-days.srt","fill":"assets/ref/milky/guroori-gurooin-days.json","theme":"sharara","art":"pin2","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"探偵オペラ ミルキィホームズ","tv":"探偵オペラ ミルキィホームズ","kicker":"ふたりはミルキィホームズ OP","category":{"kind":"anime","label":"探偵オペラ ミルキィホームズ"},"cast":[["songPins",2,"探偵帽","#4c60ae"]]},
+  {"title":"はかりたい好感度","originalArtist":"千歳茉莉花（CV：内田真礼）","ver":"千歳茉莉花（CV：内田真礼）","file":"hakari-tai-koufido","audio":"hakari-tai-koufido.mp3","subs":"hakari-tai-koufido.srt","fill":"assets/ref/timings/hakari-tai-koufido.json","theme":"romantic","art":"marikowa","lead":1,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"茉莉花ちゃんの好感度はぶっ壊れている","tv":"茉莉花ちゃんの好感度はぶっ壊れている","kicker":"主題歌","category":{"kind":"anime","label":"茉莉花ちゃんの好感度はぶっ壊れている"},"cast":[["marikowa",0,"北見彼方","#4c60ae"],["marikowa",1,"千歳茉莉花","#dd5375"],["marikowa",2,"豊富紗雪","#307183"],["marikowa",3,"三笠心菜","#b8822c"],["marikowa",4,"日高新乃","#9250b4"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
