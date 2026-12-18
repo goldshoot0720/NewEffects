@@ -90,7 +90,15 @@
     matryoshka: {sheet: 'matryoshka', idx: [0, 1, 2, 3, 4, 5, 6, 7, 8]},
     kaiji: {sheet: 'kaiji', idx: [0, 1, 2, 3, 4, 5, 6, 7]},
     inside: {sheet: 'inside', idx: [0, 1, 2, 3]},
-    hachinai: {sheet: 'hachinai', idx: [0, 1, 2, 3]}
+    hachinai: {sheet: 'hachinai', idx: [0, 1, 2, 3]},
+    revue: {sheet: 'revue', idx: Array.from({length: 33}, (_, i) => i)},
+    twincrew: {sheet: 'twincrew', idx: [0, 1]},
+    spyfamily: {sheet: 'spyfamily', idx: [0, 1, 2, 3]},
+    rufome: {sheet: 'rufome', idx: [0, 1, 2]},
+    forger: {sheet: 'forger', idx: [0, 1, 2, 3]},
+    osamake: {sheet: 'osamake', idx: [0, 1, 2, 3, 4]},
+    mobseka: {sheet: 'mobseka', idx: [0, 1, 2, 3, 4, 5, 6, 7, 8]},
+    goddess: {sheet: 'goddess', idx: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
   };
   const actors = Object.fromEntries(Object.keys(SETS).map(name=>[name,[]]));
   let active = 'best4u';

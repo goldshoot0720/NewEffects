@@ -165,6 +165,16 @@ const ARTS = {
   track233: {src:'assets/ref/cast/yakitate-0.png', crop:[0,0,363,731], faces:[[242,91]]},
   track234: {src:'assets/ref/atashinchi/kv.png', crop:[0,0,1500,906], faces:[[249,472],[626,541],[963,550],[1298,460]]},
   hachinai: {src:'assets/ref/hachinai/cover.png', crop:[0,0,720,720], faces:[[179,51],[532,51],[190,411],[553,411]]},
+  revue: {src:'assets/ref/revue/cover.png', crop:[0,0,1920,1080], faces:[[100,699],[330,674],[547,700],[728,565],[951,710],[1199,673],[1413,716],[1591,729],[1780,719],[107,407],[389,503],[559,453],[843,388],[1120,388],[1328,470],[1527,446],[1805,520],[130,312],[348,297],[597,311],[807,333],[1071,287],[1359,307],[1534,287],[1805,287],[132,196],[358,197],[610,196],[838,196],[1072,196],[1336,196],[1593,197],[1806,197]]},
+  ameagari: {src:'assets/ref/ameagari/kv.png', crop:[0,0,1280,720], faces:[[140,144],[480,227],[776,260],[1036,143]]},
+  forger: {src:'assets/ref/forger/cover.png', crop:[0,0,720,720], faces:[[163,38],[546,70],[189,425],[449,440]]},
+  spyfamily: {src:'assets/ref/spyfamily/cover.png', crop:[0,0,720,720], faces:[[171,51],[550,51],[194,411],[543,411]]},
+  mobseka: {src:'assets/ref/mobseka/cover.png', crop:[0,0,1080,1080], faces:[[191,49],[536,49],[908,49],[180,408],[529,409],[903,409],[190,769],[538,768],[898,769]]},
+  goddess: {src:'assets/ref/goddess-cafe/cover.png', crop:[0,0,1920,1080], faces:[[163,58],[476,58],[820,58],[1138,58],[1436,58],[1778,57],[174,598],[488,597],[818,598],[1127,597],[1445,597],[1777,597]]},
+  osamake: {src:'assets/ref/osamake/cover.png', crop:[0,0,1600,720], faces:[[163,95],[503,94],[806,94],[1124,94],[1455,94]]},
+  osamakeED: {src:'assets/ref/osamake/ed-cover.png', crop:[0,0,720,720], faces:[[192,49],[543,49],[182,408],[542,409]]},
+  osamakeSOS: {src:'assets/ref/osamake/paradise-sos-cover.png', crop:[0,0,960,720], faces:[[164,97],[486,98],[824,98]]},
+  twincrew: {src:'assets/ref/hachinai/twincrew-cover.png', crop:[0,0,720,720], faces:[[182,97],[553,97]]},
   blitzwing: {src:'assets/ref/blitzwing/group.png', crop:[0,0,1920,1080], faces:[[959,652],[319,652],[959,113],[1600,652],[320,112],[1600,113]]},
   baka: {src:'assets/ref/cast/baka-0.png', crop:[0,0,142,372], faces:[[69,23]]},
   keiken: {src:'assets/ref/cast/yumemita-3.png', crop:[0,0,455,725], faces:[[246,90]]},
@@ -230,7 +240,10 @@ const ARTS = {
     faces: [[300, 300], [530, 300], [740, 300], [960, 300], [1180, 300], [1390, 300], [1570, 300], [1740, 300]]},
   // INSIDE IDENTITY：使用者提供的封面（紅底撕紙邊），四人立繪由 tools/cutout-inside.py 從透明人物圖切出
   inside: {src: 'assets/ref/inside-identity/cover.jpg', crop: [0, 0, 1279, 720],
-    faces: [[293, 147], [521, 146], [758, 79], [1013, 130]]}
+    faces: [[293, 147], [521, 146], [758, 79], [1013, 130]]},
+  // soldier game：rufome（五十嵐梨花・倉持みると・ソフィア・ヴァレンタイン）三人官方立繪並排
+  rufome: {src: 'assets/ref/rufome/cover.png', crop: [0, 0, 960, 720],
+    faces: [[156, 103], [497, 103], [790, 114]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1032,7 +1045,54 @@ const SONGS = [
    category:{"kind":"artist","label":"RIOT MUSIC"}, cast:[["blitzwing",2,"道明寺ここあ","#307183"]]},
   {title:"世界でいちばん熱い夏", originalArtist:"PRINCESS PRINCESS", ver:"八月のシンデレラナイン", file:'sekai-de-ichiban-atsui-natsu', subs:'sekai-de-ichiban-atsui-natsu.srt', fill:'assets/ref/hachinai/sekai-de-ichiban-atsui-natsu.json',
    theme:'summer', art:'hachinai', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"八月のシンデレラナイン", tv:"八月のシンデレラナイン", kicker:"OP",
-   category:{"kind":"game","label":"八月のシンデレラナイン"}, cast:[["hachinai",0,"有原翼","#4c60ae"],["hachinai",1,"東雲龍","#dd5375"],["hachinai",2,"野崎夕姫","#307183"],["hachinai",3,"河北智恵","#b8822c"]]}
+   sectionFix:[{from:0,to:1,label:'CHORUS'},{from:22,to:23,label:'CHORUS'}],
+   category:{"kind":"game","label":"八月のシンデレラナイン"}, cast:[["hachinai",0,"有原翼","#4c60ae"],["hachinai",1,"東雲龍","#dd5375"],["hachinai",2,"野崎夕姫","#307183"],["hachinai",3,"河北智恵","#b8822c"]]},
+  {title:"星のダイアローグ", ver:"スタァライト九九組", file:'星のダイアローグ', subs:'星のダイアローグ.srt', fill:'assets/ref/revue/hoshi-no-dialogue.json',
+   theme:'revue', art:'revue', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"少女☆歌劇 レヴュースタァライト", tv:"少女☆歌劇 レヴュースタァライト", kicker:"OP",
+   category:{"kind":"anime","label":"少女☆歌劇 レヴュースタァライト"}, cast:[["revue",0,"愛城華恋","#c8202f"],["revue",1,"神楽ひかり","#e24a52"],["revue",2,"露崎まひる","#a31726"],["revue",3,"西篠クロディーヌ","#ef6f72"],["revue",4,"天堂真矢","#8d1220"],["revue",5,"星見純那","#c8202f"],["revue",6,"大場なな","#e24a52"],["revue",7,"石動双葉","#a31726"],["revue",8,"花柳香子","#ef6f72"],["revue",9,"巴珠緒","#2f5fa8"],["revue",10,"音無いちえ","#4b86d8"],["revue",11,"夢大路文","#1d3c70"],["revue",12,"秋風塁","#6fa3e0"],["revue",13,"田中ゆゆ子","#16305c"],["revue",14,"大月あるる","#3f9e6a"],["revue",15,"叶美空","#63c48c"],["revue",16,"野々宮ララフィン","#256a46"],["revue",17,"恵比寿つかさ","#7fd6a8"],["revue",18,"胡蝶静羽","#1c5237"],["revue",19,"雪代晶","#8a5cd6"],["revue",20,"鳳ミチル","#b48ae8"],["revue",21,"リュウ・メイファン","#5d3aa0"],["revue",22,"夢大路栞","#d4b24a"],["revue",23,"鶴姫やちよ","#6f45b8"],["revue",24,"高千穂ステラ","#e8b84a"],["revue",25,"大賀美詩呂","#2f9fa8"],["revue",26,"小鳩良子","#5fd0d8"],["revue",27,"海辺みんく","#1c6b72"],["revue",28,"森保クイナ","#f0d060"],["revue",29,"柳小春","#2f9fa8"],["revue",30,"南風涼","#5fd0d8"],["revue",31,"穂波氷雨","#1c6b72"],["revue",32,"える","#e8b84a"]]},
+  {title:"全力少年", originalArtist:"スキマスイッチ", ver:"TwinCrew", file:'全力少年', subs:'全力少年.srt', fill:'assets/ref/hachinai/zenryokushonen.json',
+   theme:'sunrise', art:'twincrew', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"八月のシンデレラナイン", tv:"八月のシンデレラナイン", kicker:"專輯「ground no koe」",
+   sectionFix:[{from:20,to:24,label:'CHORUS'}],
+   category:{"kind":"game","label":"八月のシンデレラナイン"}, cast:[["twincrew",0,"神宮寺小也香","#4c60ae"],["twincrew",1,"牧野花","#dd5375"]]},
+  {title:"Chance! & Revenge!", originalArtist:"安月名莉子", ver:"安月名莉子", file:'chance-revenge', subs:'chance-revenge.srt', fill:'assets/ref/osamake/chance-revenge.json',
+   theme:'osamake', art:'osamake', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"幼なじみが絶対に負けないラブコメ", tv:"幼なじみが絶対に負けないラブコメ", kicker:"OP",
+   sectionFix:[{from:54,to:60,label:'A-MELO'},{from:71,to:74,label:'CHORUS'}],
+   category:{"kind":"anime","label":"幼なじみが絶対に負けないラブコメ"}, cast:[["osamake",0,"丸末晴","#4c60ae"],["osamake",1,"志田黒羽","#dd5375"],["osamake",2,"可知白草","#307183"],["osamake",3,"桃坂真理愛","#b8822c"],["osamake",4,"甲斐哲彦","#775fa3"]]},
+  {title:"スプリングルズ・サワークリーム", originalArtist:"伊東歌詞太郎", ver:"伊東歌詞太郎", file:'スプリングルズ・サワークリーム', subs:'スプリングルズ・サワークリーム.srt', fill:'assets/ref/osamake/springrings.json',
+   theme:'osamake', art:'osamake', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"幼なじみが絶対に負けないラブコメ", tv:"幼なじみが絶対に負けないラブコメ", kicker:"挿入歌",
+   sectionFix:[{from:7,to:15,label:'CHORUS'}],
+   category:{"kind":"anime","label":"幼なじみが絶対に負けないラブコメ"}, cast:[["osamake",0,"丸末晴","#4c60ae"],["osamake",1,"志田黒羽","#dd5375"],["osamake",2,"可知白草","#307183"],["osamake",3,"桃坂真理愛","#b8822c"],["osamake",4,"甲斐哲彦","#775fa3"]]},
+  {title:"戦略的で予測不能なラブコメディのエンディング曲", ver:"志田黒羽（水瀬いのり）・可知白草（佐倉綾音）", file:'osamake-ed', subs:'osamake-ed.srt', fill:'assets/ref/osamake/osamake-ed.json',
+   theme:'osamakeED', art:'osamakeED', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"幼なじみが絶対に負けないラブコメ", tv:"幼なじみが絶対に負けないラブコメ", kicker:"ED",
+   category:{"kind":"anime","label":"幼なじみが絶対に負けないラブコメ"}, cast:[["osamake",1,"志田黒羽","#4c60ae"],["osamake",2,"可知白草","#dd5375"],["osamake",3,"桃坂真理愛","#307183"],["osamake",0,"丸末晴","#b8825c"]]},
+  {title:"パラダイスSOS", ver:"志田黒羽（水瀬いのり）・可知白草（佐倉綾音）・桃坂真理愛（大西沙織）", file:'パラダイスSOS', subs:'パラダイスSOS.srt', fill:'assets/ref/osamake/paradise-sos.json',
+   theme:'osamakeSOS', art:'osamakeSOS', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"幼なじみが絶対に負けないラブコメ", tv:"幼なじみが絶対に負けないラブコメ", kicker:"第9話挿入歌",
+   sectionFix:[{from:13,to:14,label:'CHORUS'}],
+   category:{"kind":"anime","label":"幼なじみが絶対に負けないラブコメ"}, cast:[["osamake",1,"志田黒羽","#4c60ae"],["osamake",2,"可知白草","#dd5375"],["osamake",3,"桃坂真理愛","#307183"]]},
+  {title:"selfish", originalArtist:"安月名莉子", ver:"安月名莉子", file:'selfish', subs:'selfish.srt', fill:'assets/ref/mobseka/selfish.json',
+   theme:'mobseka', art:'mobseka', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"乙女ゲー世界はモブに厳しい世界です", tv:"乙女ゲー世界はモブに厳しい世界です", kicker:"ED",
+   sectionFix:[{from:9,to:15,label:'CHORUS'},{from:31,to:31,label:'CHORUS'}],
+   category:{"kind":"anime","label":"乙女ゲー世界はモブに厳しい世界です"}, cast:[["mobseka",0,"リオン・フォウ・バルトファルト","#4c60ae"],["mobseka",1,"オリヴィア","#c9a26a"],["mobseka",2,"アンジェリカ・ラファ・レッドグレイブ","#d9b45a"],["mobseka",3,"マリエ・フォウ・ラーファン","#dd5375"],["mobseka",4,"ユリウス・ラファ・ホルファート","#6f8fd0"],["mobseka",5,"ジルク・フィア・マーモリア","#4e9a6a"],["mobseka",6,"ブラッド・フォウ・フィールド","#8a5aa8"],["mobseka",7,"ルクシオン","#9fb6c8"],["mobseka",8,"クリス・フィア・アークライト","#b8823c"]]},
+  {title:"喜劇", originalArtist:"星野源", ver:"星野源", file:'kigeki', subs:'kigeki.srt', fill:'assets/ref/forger/kigeki.json',
+   theme:'kigeki', art:'forger', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"SPY×FAMILY", tv:"SPY×FAMILY", kicker:"ED",
+   sectionFix:[{from:17,to:21,label:'CHORUS'},{from:61,to:61,label:'CHORUS'}],
+   category:{"kind":"anime","label":"SPY×FAMILY"}, cast:[["forger",0,"ロイド・フォージャー","#4c60ae"],["forger",1,"ヨル・フォージャー","#dd5375"],["forger",2,"アーニャ・フォージャー","#307183"],["forger",3,"ボンド・フォージャー","#b8822c"]]},
+  {title:"色彩", originalArtist:"yama", ver:"yama", file:'shikisai', subs:'shikisai.srt', fill:'assets/ref/spyfamily/shikisai.json',
+   theme:'shikisai', art:'spyfamily', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"SPY×FAMILY", tv:"SPY×FAMILY", kicker:"第2クール ED",
+   category:{"kind":"anime","label":"SPY×FAMILY"}, cast:[["spyfamily",0,"ロイド・フォージャー","#4c60ae"],["spyfamily",1,"アーニャ・フォージャー","#dd5375"],["spyfamily",2,"ヨル・フォージャー","#307183"],["spyfamily",3,"ユーリ・ブライア","#b8822c"]]},
+  {title:"ドラマチック", originalArtist:"佐藤ミキ", ver:"佐藤ミキ", file:'dramatic', subs:'dramatic.srt', fill:'assets/ref/goddess-cafe/dramatic.json',
+   theme:'goddess', art:'goddess', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"女神のカフェテラス", tv:"女神のカフェテラス", kicker:"ED",
+   category:{"kind":"anime","label":"女神のカフェテラス"}, cast:[["goddess",0,"粕壁隼","#4c60ae"],["goddess",1,"小野白菊","#dd5375"],["goddess",2,"月島流星","#307183"],["goddess",3,"鶴河秋水","#b8822c"],["goddess",4,"鳳凰寺紅葉","#775fa3"],["goddess",5,"幕澤桜花","#c84456"],["goddess",6,"粕壁幸子","#4c60ae"],["goddess",7,"高崎舞乙","#dd5375"],["goddess",8,"千代田莉々歌","#307183"],["goddess",9,"宗谷萌美","#b8822c"],["goddess",10,"吉野碧流","#775fa3"],["goddess",11,"ヴァレンティーナ吾妻","#c84456"]]},
+  {title:"なっちゃった！", originalArtist:"アーリオ・オーリオ・エ・ペペロンチーノ", ver:"アーリオ・オーリオ・エ・ペペロンチーノ", file:'natchatta', subs:'natchatta.srt', fill:'assets/ref/goddess-cafe/natchatta.json',
+   theme:'goddess', art:'goddess', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"女神のカフェテラス", tv:"女神のカフェテラス", kicker:"第2期 ED",
+   category:{"kind":"anime","label":"女神のカフェテラス"}, cast:[["goddess",0,"粕壁隼","#4c60ae"],["goddess",1,"小野白菊","#dd5375"],["goddess",2,"月島流星","#307183"],["goddess",3,"鶴河秋水","#b8822c"],["goddess",4,"鳳凰寺紅葉","#775fa3"],["goddess",5,"幕澤桜花","#c84456"],["goddess",6,"粕壁幸子","#4c60ae"],["goddess",7,"高崎舞乙","#dd5375"],["goddess",8,"千代田莉々歌","#307183"],["goddess",9,"宗谷萌美","#b8822c"],["goddess",10,"吉野碧流","#775fa3"],["goddess",11,"ヴァレンティーナ吾妻","#c84456"]]},
+  {title:"soldier game", originalArtist:"西木野真姫・園田海未・絢瀬絵里", ver:"rufome（にじさんじ）", file:'soldier-game', subs:'soldier-game.srt', fill:'assets/ref/rufome/soldier-game.json',
+   theme:'soldier', art:'rufome', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"ラブライブ！", kicker:"歌ってみた",
+   category:{"kind":"anime","label":"ラブライブ！"}, cast:[["rufome",0,"五十嵐梨花","#4c60ae"],["rufome",1,"倉持みると","#dd5375"],["rufome",2,"ソフィア・ヴァレンタイン","#307183"]]},
+  {title:"雨上がりのミライ", originalArtist:"百瑠璃せいらん＆夢羽ヒメ＆庭咲ぴよ＆千鳥ひな", ver:"百瑠璃せいらん＆夢羽ヒメ＆庭咲ぴよ＆千鳥ひな", file:'ameagari', subs:'ameagari.srt', fill:'assets/ref/ameagari/ameagari.json',
+   theme:'wind', art:'ameagari', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"百瑠璃せいらん＆夢羽ヒメ＆庭咲ぴよ＆千鳥ひな", kicker:"オリジナルMV",
+   sectionFix:[{from:0,to:3,label:'CHORUS'},{from:18,to:20,label:'CHORUS'}],
+   category:{"kind":"artist","label":"百瑠璃せいらん＆夢羽ヒメ＆庭咲ぴよ＆千鳥ひな"}, cast:[["ameagari",0,"百瑠璃せいらん","#4c60ae"],["ameagari",1,"千鳥ひな","#dd5375"],["ameagari",2,"庭咲ぴよ","#b8822c"],["ameagari",3,"夢羽ヒメ","#307183"]]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1104,7 +1164,32 @@ const THEMES = {
   // 世界に一つだけの花：花店的清晨青綠到淡粉，花瓣一路往下飄，每朵都不一樣
   hana:     {sky: ['#12362f', '#2f7f6b', '#ffd9e4'], pastel: ['#fffaf3', '#ffe9f0'], accent: '#ffd23f', accent2: '#ff7b9c', cool: '#a8e6cf', deep: '#0d2622', particle: 'petal'},
   // 浪漫飛行：JAL 旺季的青空到地平線的暖金，風從畫面兩側掠過
-  romantic: {sky: ['#0a3d78', '#38a9dd', '#ffe7b0'], pastel: ['#f2fbff', '#ffeccb'], accent: '#ffd24a', accent2: '#ff6b4a', cool: '#9fe8ff', deep: '#08284e', particle: 'wind'}
+  romantic: {sky: ['#0a3d78', '#38a9dd', '#ffe7b0'], pastel: ['#f2fbff', '#ffeccb'], accent: '#ffd24a', accent2: '#ff6b4a', cool: '#9fe8ff', deep: '#08284e', particle: 'wind'},
+  // 喜劇：SPY×FAMILY 的黃昏街燈，深紫夜色轉暖橘，字幕帶一點玫瑰色
+  kigeki:   {sky: ['#1b1030', '#7a3b5c', '#ffc48a'], pastel: ['#fff4e8', '#ffe0d2'], accent: '#ffc861', accent2: '#ff7a6b', cool: '#8fd3ff', deep: '#170c26', particle: 'petal'},
+  // 色彩：像插圖一樣的日常，晴空藍綠轉到暖砂金，感性是混在一起的顏料
+  shikisai: {sky: ['#0e2a4a', '#2f8f96', '#ffd9a8'], pastel: ['#fffdf2', '#e6f7ff'], accent: '#ffd23f', accent2: '#ff5f9e', cool: '#6fe0d0', deep: '#0a1e36', particle: 'petal'},
+  // 幼なじみが絶対に負けないラブコメ：復讐的深藍轉成幸運草的嫩綠，配橘色領帶與緞帶
+  osamake:  {sky: ['#14213d', '#2a6b7c', '#ffd6a5'], pastel: ['#fdf7ef', '#ffe8d2'], accent: '#ff8c42', accent2: '#2fb380', cool: '#7ad4e8', deep: '#0d1526', particle: 'spark'},
+  // ED〈戦略的で予測不能なラブコメディのエンディング曲〉：兩位主角的戀愛作戰，
+  // 從紫紅打到暖橘，粉紅與青綠是兩邊各自的代表色
+  osamakeED:{sky: ['#2b1055', '#7b2d8e', '#ffd6a5'], pastel: ['#fff3fb', '#ffe8f2'], accent: '#ff5f9e', accent2: '#2fc9b8', cool: '#8fd8ff', deep: '#1b0a33', particle: 'spark'},
+  // 第9話挿入歌〈パラダイスSOS〉：海邊真夏的亮藍到珊瑚橘，
+  // 三位少女的夏日約會，陽光粒一路往上跳
+  osamakeSOS:{sky: ['#0a4f7a', '#3fb8d8', '#ffd9a0'], pastel: ['#fff6ea', '#dff3ff'], accent: '#ffd23f', accent2: '#ff7a5c', cool: '#8fe8ff', deep: '#08303f', particle: 'spark'},
+  // 乙女ゲー世界はモブに厳しい世界です：官方版的紅與金，深夜的貴族學院藍當底
+  mobseka:  {sky: ['#0a1026', '#1d3f7a', '#f2d3a8'], pastel: ['#fff6ea', '#ffe3d4'], accent: '#e60716', accent2: '#c6b87c', cool: '#7fb2e8', deep: '#080c1a', particle: 'spark'},
+  // 女神のカフェテラス：海邊喫茶店「Familia」的奶油與琥珀，深棕的室內與海水的青綠
+  goddess:  {sky: ['#3a2418', '#8c5a34', '#ffd9a0'], pastel: ['#fff6e8', '#ffe9cf'], accent: '#ffc65c', accent2: '#e2725b', cool: '#7fd6d0', deep: '#241409', particle: 'spark',
+             film: ['30,20,12', '52,34,18', '22,14,8'], screen: ['34,22,12', '62,38,20', '44,26,12'],
+             floor: ['28,18,10', '14,9,5'], road: ['46,32,14', '22,15,7'],
+             ink: '34,22,12', shade: '22,14,6', starInk: '#ffe9b8', bkInk: '#ffe3a0', paperDots: '170,130,70',
+             charTint: '44,28,12', charFloor: '50,32,14',
+             pop: ['#ffc65c', '#e2725b', '#fff0c8', '#f0a93c', '#ffb703', '#f7d98a']},
+  // soldier game：軍裝與儀式的緞紅與金，配合單曲封面的紅色菱格底
+  soldier:  {sky: ['#1d0a2a', '#8f1338', '#ffd98a'], pastel: ['#fff2e6', '#ffe0e0'], accent: '#ffd23f', accent2: '#e8455f', cool: '#8fb8ff', deep: '#140620', particle: 'spark'},
+  // 星のダイアローグ：星夜 → 紅幕 → 舞台地板，星屑一路往上掉，整首帶劇場的重量
+  revue:    {sky: ['#120a2e', '#5c1233', '#d9a05a'], pastel: ['#fff7f0', '#ffe1e8'], accent: '#ffd166', accent2: '#ff4d6d', cool: '#9ad9ff', deep: '#070a1c', particle: 'star'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];
@@ -1446,7 +1531,7 @@ function buildSections(){
   if(song.file === 'Forever＆ever' && lab[0] === 'C') lab[0] = 'V';
   const blocks = [];
   lab.forEach((l, i) => { const b = blocks[blocks.length - 1]; if(b && b.l === l) b.cues.push(cues[i]); else blocks.push({l, cues: [cues[i]]}); });
-  const secs = [{start: 0, label: 'INTRO'}];
+  let secs = [{start: 0, label: 'INTRO'}];
   blocks.forEach((b, k) => {
     if(b.l === 'C'){ secs.push({start: b.cues[0].start, label: 'CHORUS', cues: b.cues}); return; }
     if(b.cues.length >= 4){
@@ -1455,6 +1540,18 @@ function buildSections(){
       secs.push({start: b.cues[h].start, label: 'B-MELO', cues: b.cues.slice(h)});
     } else secs.push({start: b.cues[0].start, label: blocks[k + 1]?.l === 'C' && k > 0 ? 'B-MELO' : 'A-MELO', cues: b.cues});
   });
+  // 個別歌曲的段落覆寫：只有列了 sectionFix 的歌會受影響，舊歌完全不變。
+  // from/to 是 0 起算的歌詞句索引（含两端），label 用 CHORUS / A-MELO / B-MELO。
+  if(song.sectionFix && song.sectionFix.length){
+    const fixed = new Set();
+    for(const f of song.sectionFix) for(let i = f.from; i <= f.to && i < cues.length; i++) fixed.add(i);
+    for(const s of secs) if(s.cues) s.cues = s.cues.filter(c => !fixed.has(c.i));
+    for(const f of song.sectionFix){
+      const cs = cues.slice(f.from, Math.min(f.to + 1, cues.length));
+      if(cs.length) secs.push({start: cs[0].start, label: f.label, cues: cs});
+    }
+    secs = secs.filter(s => !s.cues || s.cues.length);
+  }
   for(const s of secs) for(const c of s.cues || []) c.sec = s;
   // 長間奏另立段落
   for(let i = 1; i < cues.length; i++) if(cues[i].start - cues[i - 1].end > 3){

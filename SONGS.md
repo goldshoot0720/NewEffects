@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 243 個不同曲名、244 個可播放版本，總時長 16:19:34。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 256 個不同曲名、257 個可播放版本，總時長 17:44:46。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -247,3 +247,16 @@
 | 242 | [Perfect-area complete!](https://neweffects.vercel.app/pv.html?track=242) | 松永依織 |
 | 243 | [さらば](https://neweffects.vercel.app/pv.html?track=243) | 長瀬有花 カバー |
 | 244 | [世界でいちばん熱い夏](https://neweffects.vercel.app/pv.html?track=244) | 八月のシンデレラナイン |
+| 245 | [全力少年](https://neweffects.vercel.app/pv.html?track=245) | TwinCrew |
+| 246 | [星のダイアローグ](https://neweffects.vercel.app/pv.html?track=246) | スタァライト九九組 |
+| 247 | [Chance! & Revenge!](https://neweffects.vercel.app/pv.html?track=247) | 安月名莉子 |
+| 248 | [スプリングルズ・サワークリーム](https://neweffects.vercel.app/pv.html?track=248) | 伊東歌詞太郎 |
+| 249 | [戦略的で予測不能なラブコメディのエンディング曲](https://neweffects.vercel.app/pv.html?track=249) | 志田黒羽（水瀬いのり）・可知白草（佐倉綾音） |
+| 250 | [パラダイスSOS](https://neweffects.vercel.app/pv.html?track=250) | 志田黒羽（水瀬いのり）・可知白草（佐倉綾音）・桃坂真理愛（大西沙織） |
+| 251 | [selfish](https://neweffects.vercel.app/pv.html?track=251) | 安月名莉子 |
+| 252 | [喜劇](https://neweffects.vercel.app/pv.html?track=252) | 星野源 |
+| 253 | [色彩](https://neweffects.vercel.app/pv.html?track=253) | yama |
+| 254 | [ドラマチック](https://neweffects.vercel.app/pv.html?track=254) | 佐藤ミキ |
+| 255 | [なっちゃった！](https://neweffects.vercel.app/pv.html?track=255) | アーリオ・オーリオ・エ・ペペロンチーノ |
+| 256 | [soldier game](https://neweffects.vercel.app/pv.html?track=256) | rufome（にじさんじ） |
+| 257 | [雨上がりのミライ](https://neweffects.vercel.app/pv.html?track=257) | 百瑠璃せいらん＆夢羽ヒメ＆庭咲ぴよ＆千鳥ひな |

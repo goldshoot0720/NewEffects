@@ -223,25 +223,32 @@ function matchLine(chars, toks){
 }
 
 // 把逐字時間縮放回這句的時間窗（句首對到起唱、句尾對到收尾，中間的停頓保留相對位置）
+// 每個字佔到下一個字的起唱為止：填色不會重疊，也不會讓下一個字提前點亮。
 function fit(chars, start, end, line){
-  const step = (end - start) / Math.max(1, chars.length);
+  const n = chars.length;
+  const bounds = new Array(n + 1);
+  if(line){
+    const ls = line.s[0], le = line.e[line.e.length - 1];
+    const span = Math.max(1e-3, le - ls);
+    bounds[0] = 0;
+    for(let k = 1; k < n; k++) bounds[k] = Math.min(1, Math.max(0, (line.e[k - 1] - ls) / span));
+    bounds[n] = 1;
+  } else {
+    for(let k = 0; k <= n; k++) bounds[k] = k / n;
+  }
+  // 單調
+  for(let k = 1; k <= n; k++) if(bounds[k] < bounds[k - 1]) bounds[k] = bounds[k - 1];
+  const at = bounds.map(v => start + v * (end - start));
+  at[0] = start; at[n] = end;
+  // 每個字至少留 0.01 秒，句尾不超過時間窗
+  for(let k = 1; k <= n; k++) if(at[k] < at[k - 1] + 0.01) at[k] = at[k - 1] + 0.01;
+  if(at[n] > end){
+    const f = (end - start) / (at[n] - start);
+    for(let k = 0; k <= n; k++) at[k] = start + (at[k] - start) * f;
+  }
+  at[0] = start; at[n] = end;
   const out = [];
-  if(!line){
-    return chars.map((_, k) => [start + step*k, start + step*(k + 1)]);
-  }
-  const ls = line.s[0], le = line.e[line.e.length - 1];
-  const span = Math.max(1e-3, le - ls);
-  for(let k = 0; k < chars.length; k++){
-    const a = start + (line.s[k] - ls) / span * (end - start);
-    const b = start + (line.e[k] - ls) / span * (end - start);
-    out.push([a, Math.max(b, a + 0.05)]);
-  }
-  // 單調、不超出時間窗
-  for(let k = 1; k < out.length; k++) if(out[k][0] < out[k - 1][1]) out[k][0] = out[k - 1][1];
-  for(let k = 0; k < out.length; k++){
-    out[k][0] = Math.min(Math.max(out[k][0], start), end - 0.02);
-    out[k][1] = Math.min(Math.max(out[k][1], out[k][0] + 0.05), end);
-  }
+  for(let k = 0; k < n; k++) out.push([at[k], at[k + 1]]);
   return out;
 }
 

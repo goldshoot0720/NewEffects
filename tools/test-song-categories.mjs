@@ -20,17 +20,19 @@ assert.equal(playback[0].title,'SUNRISE');
 assert.deepEqual(Array.from(v2Playback,s=>s.audio),Array.from(playback,s=>s.audio||s.file+'.mp3'));
 assert.deepEqual(Array.from(v2Playback,s=>s.subs),Array.from(playback,s=>s.subs));
 const durations=Array.from(playback,SongOrder.durationOf);
-assert.equal(SongOrder.formatDuration(durations[0]),'4:57');
-assert.equal(SongOrder.formatDuration(durations[112]),'4:05');
-assert.equal(SongOrder.formatDuration(durations.slice(0,129).reduce((a,b)=>a+b,0)),'8:01:47');
-assert.equal(SongOrder.formatDuration(durations.slice(0,162).reduce((a,b)=>a+b,0)),'10:10:14');
-assert.equal(playback[166].title,'未完成婚姻論');
-assert.equal(playback[166].ver,'Dannie May');
-assert.equal(groups.find(g=>g.items.includes(playback[166])).label,'Dannie May');
-assert.equal(playback[166].cast.length,7);
-assert.equal(playback[166].tv,undefined);
-assert.equal(SongOrder.formatDuration(durations[166]),'3:10');
-assert.equal(SongOrder.formatDuration(durations.slice(0,166).reduce((a,b)=>a+b,0)),'10:22:56');
+// 曲號會隨新增曲目移動，累加時間改用歌名當錨點，避免每加一首歌就要重算索引。
+const at=title=>playback.findIndex(s=>s.title===title);
+assert.equal(SongOrder.formatDuration(durations[at('純情エモーショナル')]),'4:05');
+assert.equal(SongOrder.formatDuration(durations.slice(0,at('ふしぎなきみ')).reduce((a,b)=>a+b,0)),'8:10:04');
+assert.equal(SongOrder.formatDuration(durations.slice(0,at('黄昏ラビリンス')).reduce((a,b)=>a+b,0)),'10:18:31');
+const konin=at('未完成婚姻論');
+assert.ok(konin>0);
+assert.equal(playback[konin].ver,'Dannie May');
+assert.equal(groups.find(g=>g.items.includes(playback[konin])).label,'Dannie May');
+assert.equal(playback[konin].cast.length,7);
+assert.equal(playback[konin].tv,undefined);
+assert.equal(SongOrder.formatDuration(durations[konin]),'3:10');
+assert.equal(SongOrder.formatDuration(durations.slice(0,konin).reduce((a,b)=>a+b,0)),'10:32:45');
 assert.deepEqual(Array.from(v2Playback,SongOrder.durationOf),durations);
 assert.equal(SongOrder.durationOf({id:'custom'}),undefined);
 assert.equal(SongOrder.formatDuration(undefined),'—');
@@ -126,7 +128,9 @@ const showCover=vm.runInNewContext(v2.slice(v2.indexOf('function showCover('),v2
 });
 for(const song of v2Playback.slice(112)){
   showCover(song.id);
-  assert.ok(coverClasses.has('portrait'),song.title);
+  // 立繪封面才會顯示全身像；群像封面維持原樣。
+  const cover=song.cover||'';
+  assert.equal(coverClasses.has('portrait'),cover.startsWith('assets/ref/cast/')&&song.cast!=='hatsuboshi',song.title);
   const members=gallery[song.cast==='kaidanED' ? 'kaidan' : song.cast];
   const roster=song.cast.startsWith('arale') ? [gallery.arale[Number(song.cast.slice(-1))]] : song.cast.startsWith('seika') ? seikaRoster(song.cast==='seikaChild') : song.cast==='kaidanED' ? members.slice(0,5) : members;
   const entry=playback.find(s=>s.subs===song.subs);
@@ -138,7 +142,9 @@ for(const song of v2Playback.slice(112)){
   assert.equal(new Set(slots.map(String)).size,n);
   assert.ok(slots.every(([x,y])=>x>0 && x<1 && Math.abs(x-.5)>(duet ? .16 : .12) && y>0 && y<.56));
 }
-showCover(v2Playback[111].id);
+// 群像封面的歌不會顯示全身像。
+const groupCover=v2Playback.map(song=>({song,index:v2Playback.indexOf(song)})).filter(({song})=>!(song.cover||'').startsWith('assets/ref/cast/')).pop();
+showCover(groupCover.song.id);
 assert.ok(!coverClasses.has('portrait'));
 const hatsuboshi=groups.find(g=>g.label==='学園アイドルマスター');
 assert.equal(hatsuboshi.kind,'game');

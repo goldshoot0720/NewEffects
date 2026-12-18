@@ -22,6 +22,7 @@ import os
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
+from scipy import ndimage
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REF = os.path.join(ROOT, 'assets', 'ref')
@@ -39,6 +40,30 @@ CHARS = [
 
 MAX_H = 1100
 PAD = 8
+TILE = 96
+COLS = 16
+
+# 頭部在 96px 頭像格的位置（與 tools/recut-cast.cjs 的 portraitCenters 同一套慣例）：
+# でじこ 正常、うさだ 的兔耳在頭頂、ぷちこ 的虎斑貓耳帽很大，臉都在頭部中央偏下。
+FACE_CENTERS = {
+    'でじこ': (0.50, 0.12),
+    'うさだ': (0.50, 0.17),
+    'ぷちこ': (0.50, 0.33),
+}
+
+# 頭像格的取景高度比例：這三位是 Q 版的頭身比很大，頭像要留比較多才放得下整張臉。
+FACE_SPANS = {
+    'でじこ': 0.42,
+    'うさだ': 0.42,
+    'ぷちこ': 0.54,
+}
+
+# 每張立繪來自各自的來源圖，因此各用一個來源標記，避免重疊檢查把不同人物當成同一張圖。
+SHEETS = {
+    'でじこ': 'live/dgc-dejiko.png',
+    'うさだ': 'live/dgc-usada.png',
+    'ぷちこ': 'live/dgc-puchiko.png',
+}
 
 
 def cut_one(path, name, index):
@@ -47,29 +72,70 @@ def cut_one(path, name, index):
     alpha = a[:, :, 3].astype(np.float32) / 255.0
     alpha = np.clip((alpha - 0.06) / 0.94, 0, 1) ** 0.9
     a[:, :, 3] = (alpha * 255).astype(np.uint8)
-    ys, xs = np.where(a[:, :, 3] > 16)
+    # 照 recut-cast.cjs 的做法：只保留 alpha ≥ 10 的連通塊，邊緣殘留的極淡像素清成 0，
+    # 再以實體邊距裁切，否則頭像與圖集會因為 1 像素淡邊而看不到留白。
+    solid = a[:, :, 3] >= 10
+    labels, count = ndimage.label(solid, structure=np.ones((3, 3)))
+    if count:
+        sizes = np.bincount(labels.ravel())
+        sizes[0] = 0
+        keep = np.isin(labels, np.flatnonzero(sizes >= max(4, sizes.max() * 0.00002)))
+        a[:, :, 3] = np.where(keep, a[:, :, 3], 0).astype(np.uint8)
+    ys, xs = np.where(a[:, :, 3] > 0)
     if len(xs) < 3000:
         raise RuntimeError(f'{name}: 前景太小')
-    x0, y0 = max(0, int(xs.min()) - PAD), max(0, int(ys.min()) - PAD)
-    x1, y1 = min(im.width, int(xs.max()) + 1 + PAD), min(im.height, int(ys.max()) + 1 + PAD)
-    cut = Image.fromarray(a).crop((x0, y0, x1, y1))
+    x0, y0 = int(xs.min()), int(ys.min())
+    x1, y1 = int(xs.max()) + 1, int(ys.max()) + 1
+    # 原圖的人物常常貼到畫面邊緣，因此裁切後再貼到新的畫布，四邊固定留透明邊距
+    pad = max(PAD, int(np.ceil((y1 - y0) * 0.009)))
+    cut = Image.new('RGBA', (x1 - x0 + pad * 2, y1 - y0 + pad * 2), (0, 0, 0, 0))
+    cut.alpha_composite(Image.fromarray(a).crop((x0, y0, x1, y1)), (pad, pad))
     if cut.height > MAX_H:
         w = max(1, int(round(cut.width * MAX_H / cut.height)))
         cut = cut.resize((w, MAX_H), Image.LANCZOS)
     file = f'dgc-{index}.png'
     cut.save(os.path.join(OUT, file))
-    arr = np.array(cut)
-    top = arr[:max(1, int(cut.height * .14))]
-    ty, tx = np.where(top[:, :, 3] > 128)
-    head_x = int(tx.mean()) if len(tx) else cut.width // 2
-    head_y = int(cut.height * .1)
+    cx, cy = FACE_CENTERS[name]
     return {
         'file': file, 'w': cut.width, 'h': cut.height,
-        'headX': head_x, 'headY': head_y,
-        'source': [int(x0), int(y0)], 'sheet': 'dgc-remade', 'name': name,
+        'headX': int(round(cut.width * cx)), 'headY': int(round(cut.height * cy)),
+        'source': [int(x0), int(y0)], 'sheet': SHEETS[name], 'name': name,
         # 三張都是已經擺好姿勢的完整立繪，整張畫
         'intact': True,
     }, cut
+
+
+def portrait_tile(cut, meta, name):
+    """照 recut-cast.cjs 的規則裁 96px 頭像：臉部置中，上下留白。"""
+    span = FACE_SPANS[name]
+    size = min(meta['w'], int(round(meta['h'] * span)))
+    left = max(0, min(meta['w'] - size, int(round(meta['headX'] - size * 0.5))))
+    top = max(0, min(meta['h'] - size, int(round(meta['headY'] - size * 0.5))))
+    return cut.crop((left, top, left + size, top + size)).resize((TILE, TILE), Image.LANCZOS)
+
+
+def update_atlas(entries, cuts, base):
+    """把三張頭像寫進 portraits.webp（16 欄 × 96px）。"""
+    atlas_path = os.path.join(OUT, 'portraits.webp')
+    atlas = Image.open(atlas_path).convert('RGBA')
+    need = max(e['portrait'] for e in entries) + 1
+    rows = max(atlas.height // TILE, -(-need // COLS))
+    if rows * TILE != atlas.height:
+        grown = Image.new('RGBA', (atlas.width, rows * TILE), (0, 0, 0, 0))
+        grown.paste(atlas, (0, 0))
+        atlas = grown
+    # 清掉上一次執行留在本組尾端的格子，確保重跑結果一致
+    for slot in range(base, atlas.width // TILE * (atlas.height // TILE)):
+        x = (slot % COLS) * TILE
+        y = (slot // COLS) * TILE
+        atlas.paste((0, 0, 0, 0), (x, y, x + TILE, y + TILE))
+    for meta, cut in zip(entries, cuts):
+        tile = portrait_tile(cut, meta, meta['name'])
+        x = (meta['portrait'] % COLS) * TILE
+        y = (meta['portrait'] // COLS) * TILE
+        atlas.paste(tile, (x, y), tile)
+    atlas.save(atlas_path, 'WEBP', quality=88)
+    print(f'  -> assets/ref/cast/portraits.webp ({atlas.width}x{atlas.height})')
 
 
 def build_group(sprites):
@@ -151,18 +217,24 @@ def build_group(sprites):
 
 def main():
     manifest = json.load(open(MANIFEST))
+    # 本組的頭像編號接在其他群組之後，重跑時維持同一組編號
+    used = [m['portrait'] for key, ms in manifest.items() if key != GROUP
+            for m in ms if 'portrait' in m]
+    next_portrait = max(used) + 1 if used else 0
     entries, sprites = [], []
     for i, (fn, name) in enumerate(CHARS):
         path = os.path.join(SRC, fn)
         if not os.path.exists(path):
             raise SystemExit('缺少 ' + path)
         meta, cut = cut_one(path, name, i)
+        meta['portrait'] = next_portrait + i
         entries.append(meta)
         sprites.append(cut)
-        print(f'  {meta["file"]} {meta["w"]}x{meta["h"]}  {name}')
+        print(f'  {meta["file"]} {meta["w"]}x{meta["h"]}  {name}  portrait {meta["portrait"]}')
     manifest[GROUP] = entries
     json.dump(manifest, open(MANIFEST, 'w'), ensure_ascii=False, indent=1)
     print('cast.json: dgc ->', len(entries))
+    update_atlas(entries, sprites, next_portrait)
     build_group(sprites)
 
 

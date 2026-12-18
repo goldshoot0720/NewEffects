@@ -28,6 +28,10 @@
 
 曲目 244〈世界でいちばん熱い夏〉（《八月のシンデレラナイン／真夏のサイレン》）新增 `hachinai` 群四人：有原翼、東雲龍、野崎夕姫、河北智恵。四張全身制服立繪取自[官方角色頁](https://hachinai.com/character)（原圖已含 alpha，存於 `assets/ref/hachinai/*-full.png`），`python3 tools/cutout-hachinai.py` 依 alpha 取最大連通塊、裁掉透明邊界並補上與 `tools/recut-cast.cjs` 相同的留白，輸出 `assets/ref/cast/hachinai-0.png`～`hachinai-3.png`，登錄 `cast.json` 的 `hachinai` 群（頭像編號 743–746），並合成 2×2 合圖 `assets/ref/hachinai/cover.png` 當歌詞 PV 的主視覺。
 
+曲目 246〈Chance! & Revenge!〉（《幼なじみが絶対に負けないラブコメ》OP）新增 `osamake` 群五人：丸末晴、志田黒羽、可知白草、桃坂真理愛、甲斐哲彦。五張全身立繪取自[官方角色頁](https://osamake.com/character.html)（原圖已含 alpha，存於 `assets/ref/osamake/*-full.png`），`/usr/bin/python3 tools/cutout-osamake.py` 依 alpha 取最大連通塊、裁掉透明邊界並補上與 `tools/recut-cast.cjs` 相同的留白，輸出 `assets/ref/cast/osamake-0.png`～`osamake-4.png`，登錄 `cast.json` 的 `osamake` 群（頭像編號 747–751），並合成五人並排的 1600×720 合圖 `assets/ref/osamake/cover.png` 當歌詞 PV 的主視覺。曲目 248〈戦略的で予測不能なラブコメディのエンディング曲〉另用 `/usr/bin/python3 tools/build-osamake-ed-cover.py` 把黒羽、白草、真理愛、末晴排成 2×2 的 `assets/ref/osamake/ed-cover.png`，供該曲的封面使用。
+
+曲目 249〈selfish〉（《乙女ゲー世界はモブに厳しい世界です》ED）新增 `mobseka` 群九人：リオン・フォウ・バルトファルト、オリヴィア、アンジェリカ・ラファ・レッドグレイブ、マリエ・フォウ・ラーファン、ユリウス・ラファ・ホルファート、ジルク・フィア・マーモリア、ブラッド・フォウ・フィールド、ルクシオン、クリス・フィア・アークライト。九張全身立繪取自[官方角色頁](https://mobseka.com/1st/character.html)（原圖已含 alpha，存於 `assets/ref/mobseka/*-full.png`），`python3 tools/cutout-mobseka.py` 依 alpha 取最大連通塊、裁掉透明邊界並補上與 `tools/recut-cast.cjs` 相同的留白，輸出 `assets/ref/cast/mobseka-0.png`～`mobseka-8.png`，登錄 `cast.json` 的 `mobseka` 群（頭像編號 752–760），並合成 3×3 的 1080×1080 合圖 `assets/ref/mobseka/cover.png` 當歌詞 PV 的主視覺。
+
 播放清單的頭像來自同一批 PNG。歌詞 PV 依各曲的 cast 選角，人物 PV 另有屋頂、演出服和黃昏舞台三組造型。各組的「播放人物 PV」可直接進入對應分鏡。黃昏舞台使用九張獨立立繪。舞台、演出服、屋頂及學生會組依個別圖寬排列。
 
 ### 重建演出切圖
@@ -114,3 +118,11 @@ Use case: background-extraction. Edit target: nine anime idols in matching white
 - 第 219 首起使用《[男女の友情は成立する？（いや、しないっ!!）](https://danjoru.com/)》角色圖庫，共 6 張立繪。
 
 - 第 225 首起使用《[焼きたて!!ジャぱん](https://www.yakitate-japan.com/character/index.html)》角色圖庫，共 11 張立繪。
+
+- 第 250 首〈喜劇〉使用《[SPY×FAMILY](https://spy-family.net/tvseries/)》官方角色頁的四張全身立繪（ロイド・ヨル・アーニャ・ボンド），原圖已含 alpha。
+
+- 第 252 首〈色彩〉（《SPY×FAMILY》第2クール ED）另立 `spyfamily` 群四人：ロイド・フォージャー、アーニャ・フォージャー、ヨル・フォージャー、ユーリ・ブライア。四張全身立繪取自[官方角色頁](https://spy-family.net/tvseries/)（原圖已含 alpha，存於 `assets/ref/spyfamily/chara_*.png`），`/usr/bin/python3 tools/cutout-spyfamily.py` 依 alpha 取最大連通塊、裁掉透明邊界並補上與 `tools/recut-cast.cjs` 相同的留白，輸出 `assets/ref/cast/spyfamily-0.png`～`spyfamily-3.png`，登錄 `cast.json` 的 `spyfamily` 群（頭像編號 765–768），並合成 2×2 合圖 `assets/ref/spyfamily/cover.png` 當歌詞 PV 的主視覺。逐字時間軸由 `node tools/probe-shikisai.mjs`（每 5 秒開一個 30 秒視窗）與 `python3 tools/consensus-shikisai-asr.py`（逐字取各視窗的中位數）產生，再交給 `tools/build-fill.py` 排出中日雙語字幕。
+
+- 第 256 首〈雨上がりのミライ〉（百瑠璃せいらん＆夢羽ヒメ＆庭咲ぴよ＆千鳥ひな）另立 `ameagari` 群四人。素材是官方 MV 的縮圖（插畫：くりもり 様，https://www.youtube.com/watch?v=xQwI0anfPVY），四人橫排在藍天網格背景前，畫面下方壓著標題字，存於 `assets/ref/ameagari/kv.png`。`python3 tools/cutout-ameagari.py` 先用 `tools/vision-cutout.swift`（macOS Vision 前景遮罩）把每個人去背（切到標題字以上就不會帶到字），再取最大連通塊、裁掉透明邊界並補上與 `tools/recut-cast.cjs` 相同的留白，輸出 `assets/ref/cast/ameagari-0.png`～`ameagari-3.png`，登錄 `cast.json` 的 `ameagari` 群（百瑠璃せいらん／千鳥ひな／庭咲ぴよ／夢羽ヒメ，頭像編號 841–844）。逐字時間軸由 `node tools/probe-ameagari.mjs`（整首帶歌詞提示詞跑 whisper-cli）、`node tools/probe-ameagari-multi.mjs`（每 5 秒開一個 30 秒視窗）與 `python3 tools/patch-ameagari-asr.py`（修正聽錯的字、rap 段落改用單窗重跑結果）產生，再交給 `tools/build-fill.py` 排出中日雙語字幕。
+
+- 第 246 首〈星のダイアローグ〉（《少女☆歌劇 レヴュースタァライト -Re LIVE-》OP）使用[官方角色頁](https://revuestarlight.bushimo.jp/character/)的全體角色，共 33 張「レヴュー衣装」全身立繪，原圖自帶 alpha。`node tools/fetch-revue.mjs` 抓圖並讀出官方聲優，存於 `assets/ref/revue/<slug>-full.png`；`/usr/bin/python3 tools/cutout-revue.py` 依 alpha 取最大連通塊、裁掉透明邊界並補上與 `tools/recut-cast.cjs` 相同的留白，輸出 `assets/ref/cast/revue-0.png`～`revue-32.png`，登錄 `cast.json` 的 `revue` 群（頭像編號 845–877），並拼成四排的舞台合照 `assets/ref/revue/cover.png`（1920×1080）當歌詞 PV 的主視覺。

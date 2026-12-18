@@ -39,7 +39,7 @@
 
 ## 歌曲清單
 
-**共 244 個可播放版本，涵蓋 243 個不同曲名，總時長 16:19:34。** 各版本按播放器的分類與曲目順序編為 01–244，點選歌名即可播放。
+**共 257 個可播放版本，涵蓋 256 個不同曲名，總時長 17:44:46。** 各版本按播放器的分類與曲目順序編為 01–257，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -288,6 +288,19 @@
 | 242 | [Perfect-area complete!](https://neweffects.vercel.app/pv.html?track=242) | 松永依織 |
 | 243 | [さらば](https://neweffects.vercel.app/pv.html?track=243) | 長瀬有花 カバー |
 | 244 | [世界でいちばん熱い夏](https://neweffects.vercel.app/pv.html?track=244) | 八月のシンデレラナイン |
+| 245 | [全力少年](https://neweffects.vercel.app/pv.html?track=245) | TwinCrew |
+| 246 | [星のダイアローグ](https://neweffects.vercel.app/pv.html?track=246) | スタァライト九九組 |
+| 247 | [Chance! & Revenge!](https://neweffects.vercel.app/pv.html?track=247) | 安月名莉子 |
+| 248 | [スプリングルズ・サワークリーム](https://neweffects.vercel.app/pv.html?track=248) | 伊東歌詞太郎 |
+| 249 | [戦略的で予測不能なラブコメディのエンディング曲](https://neweffects.vercel.app/pv.html?track=249) | 志田黒羽（水瀬いのり）・可知白草（佐倉綾音） |
+| 250 | [パラダイスSOS](https://neweffects.vercel.app/pv.html?track=250) | 志田黒羽（水瀬いのり）・可知白草（佐倉綾音）・桃坂真理愛（大西沙織） |
+| 251 | [selfish](https://neweffects.vercel.app/pv.html?track=251) | 安月名莉子 |
+| 252 | [喜劇](https://neweffects.vercel.app/pv.html?track=252) | 星野源 |
+| 253 | [色彩](https://neweffects.vercel.app/pv.html?track=253) | yama |
+| 254 | [ドラマチック](https://neweffects.vercel.app/pv.html?track=254) | 佐藤ミキ |
+| 255 | [なっちゃった！](https://neweffects.vercel.app/pv.html?track=255) | アーリオ・オーリオ・エ・ペペロンチーノ |
+| 256 | [soldier game](https://neweffects.vercel.app/pv.html?track=256) | rufome（にじさんじ） |
+| 257 | [雨上がりのミライ](https://neweffects.vercel.app/pv.html?track=257) | 百瑠璃せいらん＆夢羽ヒメ＆庭咲ぴよ＆千鳥ひな |
 
 ```bash
 ./serve.sh
@@ -616,8 +629,102 @@ D-POP 版封面是 2022 年重新設計的造型，官方沒有公開可切圖�
 
 四位人物用官方角色頁的全身制服立繪（[ハチナイ キャラクター](https://hachinai.com/character)），原圖存在 `assets/ref/hachinai/arihara-full.png` 等四張。`python3 tools/cutout-hachinai.py` 依 alpha 取最大連通塊、裁掉透明邊界，補上與 `tools/recut-cast.cjs` 相同的留白，輸出 `assets/ref/cast/hachinai-0.png`～`hachinai-3.png`，登錄 `cast.json` 的 `hachinai` 群（頭像編號 743–746），並把四人排成 2×2 的合圖 `assets/ref/hachinai/cover.png` 當歌詞 PV 的主視覺。主唱預設為有原翼（索引 0），四位名牌都用官方日文寫法、姓名之間不空格。
 
-## 人物動畫 PV
+### 星のダイアローグ：少女☆歌劇 レヴュースタァライト（OP）
 
+使用者提供的音檔是 2018 年 TV 動畫《少女☆歌劇 レヴュースタァライト》的 OP 主題曲〈星のダイアローグ〉，由劇中九人組成的「スタァライト九九組」演唱（作詞 中村彼方／作曲 本多友紀），2018 年 7 月 18 日隨 OP 單曲《星のダイアローグ》發售。原始錄音長 283.96 秒。
+
+全曲 45 句，結構是主歌 → 副歌 → 主歌 → 副歌 → 尾聲副歌；副歌「いつか　いつか／空に届きますように」之後接一段長間奏，再進最後一遍副歌。歌詞以官方歌詞表為準，另做繁體中文對照。
+
+時間軸用 `whisper-cli`（large.v3-turbo，DTW token 時間戳）取得：`node tools/probe-hoshi.mjs` 整首帶歌詞提示詞跑一次。whisper 把幾處近音字聽錯了，`python3 tools/patch-hoshi-asr.py` 只改文字不改時間戳，修正「誰→だれ」「人→塔」「熱く→あつく」「君→キミ」（四處）「スターライト→star light」「花出し→眼差し」「色→昨日」「辿り→たどり」。修好的 ASR 交給 `python3 tools/build-fill.py` 產生逐字填色時間 `assets/ref/revue/hoshi-no-dialogue.json` 與日中雙語 `subtitles/星のダイアローグ.srt`；歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。45 句裡有 44 句逐字對得上，只剩〈なんでもない私だけど〉那一段的 whisper 輸出整段幻聽，交給平均分配。
+
+人物使用《[少女☆歌劇 レヴュースタァライト -Re LIVE-](https://revuestarlight.bushimo.jp/character/)》官方角色頁的全體角色，共 33 人：聖翔音楽学園九人（愛城華恋・神楽ひかり・露崎まひる・西篠クロディーヌ・天堂真矢・星見純那・大場なな・石動双葉・花柳香子）、凛明館女学校五人（巴珠緒・音無いちえ・夢大路文・秋風塁・田中ゆゆ子）、フロンティア芸術学校五人（大月あるる・叶美空・野々宮ララフィン・恵比寿つかさ・胡蝶静羽）、シークフェルト音楽学院十人（雪代晶・鳳ミチル・リュウ・メイファン・夢大路栞・鶴姫やちよ・高千穂ステラ・大賀美詩呂・小鳩良子・海辺みんく・森保クイナ）、青嵐総合芸術院三人（柳小春・南風涼・穂波氷雨），以及「オーディションに誘う少女」える。
+
+`node tools/fetch-revue.mjs` 從官方角色頁抓下每人的「レヴュー衣装」全身立繪（原圖自帶 alpha），存成 `assets/ref/revue/<slug>-full.png`，並從角色頁讀出官方聲優。`python3 tools/cutout-revue.py` 依 alpha 取最大連通塊、裁掉透明邊界，補上與 `tools/recut-cast.cjs` 相同的留白，輸出 `assets/ref/cast/revue-0.png`～`revue-32.png`，登錄 `cast.json` 的 `revue` 群（頭像編號 845–877），並把三十三人排成四排的舞台合照 `assets/ref/revue/cover.png`（1920×1080）當歌詞 PV 的主視覺。主唱預設為愛城華恋（索引 0），三十三個名牌都用官方日文寫法、姓名之間不空格，名牌底色依各校校色（聖翔紅、凛明館藍、フロンティア綠、シークフェルト紫金、青嵐青、える金）。
+
+### Chance! & Revenge!：幼なじみが絶対に負けないラブコメ（OP）
+
+2021 年 4 月 TV 動畫《幼なじみが絶対に負けないラブコメ》（二丸修一／KADOKAWA）的 OP 主題曲，安月名莉子演唱，2021 年 4 月 28 日發售（KMCZ-14783），官方 MV 在 <https://www.youtube.com/watch?v=pjBeYzARnX8>。原始錄音長 224.43 秒。
+
+歌詞表 78 行：英文副歌「Yes! I know yes!」與日文主歌交錯，主歌裡夾著一段把漢字唱成同音片假名的 rap（官方歌詞表的括號是演出指示，但括號裡的字其實也會唱，例如「イメージ通りアクティング　ラビリンス」）。副歌與主歌的中英夾雜讓對齊有兩個關卡：
+
+- 英文不分大小寫對齊（「Yes」對「yes」、「NoNoNo」對「no no no」），日文照 `tools/build-fill.py` 的規則正規化（片假名轉平假名）。
+- whisper 聽不出漢字，只會把「能ある鷹は爪を隠すの」聽成「ノーアルタカバツメゴコックスノーク」這種同音片假名。所以漢字對不上是常態，這種字算「有對位但不是同一個字」：句框用它的時間，填色則在旁邊對得上的字之間平均分配。
+
+時間軸用 `whisper-cli`（large.v3.turbo，DTW token 時間戳）取得：`node tools/probe-chance.mjs` 整首帶歌詞提示詞跑一次（日文、英文各一次）。另外把 30–52、140–147、158–170、195–203 秒切窗，用不帶歌詞提示詞的方式再跑一次交叉核對，確認官方歌詞表的句子與實際唱的一樣（例：198 秒附近的「もういいかい？」確實不是「もう一回」）。ASR 交給 `node tools/build-chance-revenge-fill.mjs` 產生逐字填色時間 `assets/ref/osamake/chance-revenge.json` 與中日雙語 `subtitles/chance-revenge.srt`；歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。「光る希望(ゆめ)」的括號會被播放器當成注音，顯示成「希望」帶小字「ゆめ」。
+
+五位人物全部使用官方角色頁（[幼なじみが絶対に負けないラブコメ キャラクター](https://osamake.com/character.html)）的全身立繪，原圖存在 `assets/ref/osamake/*-full.png`。`/usr/bin/python3 tools/cutout-osamake.py` 依 alpha 取最大連通塊、裁掉透明邊界，補上與 `tools/recut-cast.cjs` 相同的留白，輸出 `assets/ref/cast/osamake-0.png`～`osamake-4.png`，登錄 `cast.json` 的 `osamake` 群（頭像編號 747–751），並把五人排成一列的 1600×720 合圖 `assets/ref/osamake/cover.png` 當歌詞 PV 的主視覺。主唱預設為丸末晴（索引 0），五位名牌都用官方日文寫法、姓名之間不空格。
+
+### スプリングルズ・サワークリーム：幼なじみが絶対に負けないラブコメ（挿入歌）
+
+2021 年 4 月 TV 動畫《幼なじみが絶対に負けないラブコメ》（二丸修一／KADOKAWA）第 6 話的插入歌，伊東歌詞太郎演唱並作詞作曲，2021 年 5 月 21 日以配信限定單曲發售，官方 MV 在 <https://www.youtube.com/watch?v=NQEEnOFZxJE>。音檔就是官方 MV 音源，長 209.59 秒。
+
+歌詞表 36 行，和官方歌詞表一致。MV 前奏 0–17.86 秒是一段襯詞（ASR 聽成「刷卡刷卡 読み出せ？」反覆），不在歌詞表裡，所以第一句「バイバイ！ これはまさにトンネル抜ける瞬間だ！」之前沒有歌詞卡。
+
+時間軸用 `whisper-cli`（large.v3-turbo，DTW token 時間戳）取得：`node tools/probe-springrings.mjs` 整首帶歌詞提示詞跑一次。whisper 對唱歌的辨識零散，`/usr/bin/python3 tools/patch-springrings-asr.py` 以 token 索引為基準修正 14 處聽錯的字：「遠い国」→「飛び込み」、「想」→「持」、「秘密」→「機密」、「つ」→「付」、「抜け」→「投げ」、「生涯 太宰」→「障害 罪」、「APC」→「ABC」、「ヘタウマ」→「下手馬」，另外補回「を」等漏掉的字。最後一段「ダサくなんかなんないで生きろ 3.2.1 飛び出せ！」在實際演出裡 3.2.1 會重複唱三次（131.30–154.30 秒），修正後收合成一個 3.2.1，讓「飛び出せ」接得上，歌詞卡一直留到 155.30 秒。填色時間交給 `python3 tools/build-fill.py` 產生 `assets/ref/osamake/springrings.json` 與中日雙語 `subtitles/スプリングルズ・サワークリーム.srt`；歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。
+
+人物沿用同一組 `osamake` 群（丸末晴、志田黒羽、可知白草、桃坂真理愛、甲斐哲彦），主唱預設為丸末晴（索引 0），名牌用官方日文寫法、姓名之間不空格。
+
+同步可用 `/usr/bin/python3 tools/check-cue-sync.py "subtitles/スプリングルズ・サワークリーム.srt" .zwork/springrings/asr-fixed.json` 複核：逐句檢查時間窗內的 token 能不能依序組成歌詞的字，本曲 36 句全部在 70% 以上（多數 100%）。
+
+### selfish：乙女ゲー世界はモブに厳しい世界です（ED）
+
+2022 年 4 月 TV 動畫《乙女ゲー世界はモブに厳しい世界です》（三嶋与夢／マイクロマガジン社）的 ED 主題曲，安月名莉子演唱，作詞タナカ零、作曲白戸佑輔，2022 年 5 月 11 日發售。音檔是使用者提供的 MP3，長 232.996 秒。
+
+歌詞表 32 行，照實際唱法分句：官方歌詞表把「all day long ひと目ばっかり気にしたあいつはまた猫かぶり」與「ここで折れたらまた自分が変わっちゃう 違う誰かになってく 痛くなる」寫成整行，PV 依人聲把它們拆成兩張歌詞卡。
+
+時間軸用 faster-whisper large-v3-turbo（CPU int8）整首跑一次（`node tools/probe-selfish.mjs` 之外的流程寫在 `.zwork/selfish/asr-fw.py`）。整首 ASR 漏掉開頭第一句「最低な世界でたったひとつだけ」，另外用 5–35 秒與 24–33 秒兩個切窗帶歌詞提示詞重跑，兩次都落在 22.44–28.26 秒，就用切窗的逐字時間補回；「見つけた合言葉」的開頭也以切窗的 28.45 秒為準（「合言葉」三字兩個版本一致）。`python3 tools/patch-selfish-asr.py` 修掉 34 處聽錯的字：英文 selfish／all day long／I know／ride on／byroad 被聽成片假名，「口先だけ弱々ナルシストの根性なし」「なんでどうしてダメな子ばかりのマチガイサガシ」這類誤聽也換回官方歌詞，尾聲「ご視聴ありがとうございました」是幻聽，直接刪掉。填色時間交給 `python3 tools/build-fill.py` 產生 `assets/ref/mobseka/selfish.json` 與中日雙語 `subtitles/selfish.srt`；歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。前奏 0–22.4 秒是器樂，所以第一句之前沒有歌詞卡。
+
+九位人物全部使用官方角色頁（[乙女ゲー世界はモブに厳しい世界です キャラクター](https://mobseka.com/1st/character.html)）的全身立繪，原圖本來就帶 alpha，存在 `assets/ref/mobseka/*-full.png`。`python3 tools/cutout-mobseka.py` 依 alpha 取最大連通塊、裁掉透明邊界，補上與 `tools/recut-cast.cjs` 相同的留白，輸出 `assets/ref/cast/mobseka-0.png`～`mobseka-8.png`，登錄 `cast.json` 的 `mobseka` 群（頭像編號 752–760），並把九人排成 3×3 的合圖 `assets/ref/mobseka/cover.png`（1080×1080）當歌詞 PV 的主視覺。主唱預設為リオン（索引 0），九位名牌都用官方日文寫法、姓名之間不空格。
+
+### 喜劇：SPY×FAMILY（ED）
+
+2022 年 4 月 TV 動畫《SPY×FAMILY》（遠藤達哉／集英社）第一季的 ED 主題曲，星野源詞曲演唱，2022 年 4 月 8 日發售。音檔是使用者提供的 MP3，長 230.667 秒，結尾保留官方音源的「ご視聴ありがとうございました」。
+
+歌詞表 62 行，照實際唱法分句：主歌兩段 → 副歌 → 主歌 → 副歌 → 橋段 → 最後副歌。三次副歌的開頭（「手を繋ぎ帰ろうか」「顔上げて帰ろうか」「さあうちに帰ろうか」）與副歌尾（「ふざけた生活はつづくさ」／「ふざけた生活はつづく」）都按歌手的實際唱法各自成行，繁體中文逐行對照。
+
+時間軸用 `whisper-cli`（large.v3.turbo，DTW token 時間戳）整首帶歌詞提示詞跑一次（`node tools/probe-kigeki.mjs`）。整首那次有三處不可靠：「伝えられないままで」整句被壓在 144.02 秒、寬度為 0，導致後面的副歌尾巴與橋段整段往前移約 4 秒；最後一段副歌的重複句「君となら喜劇よ」被誤聽成「奇跡を」，「踊る軋むベッドで」「笑い転げたままで」整串對不回歌詞；結尾 198 秒之後整段慢 0.5–1.4 秒。改用 137–158、148–170、155–176、166–186、184–201、196–231 秒切窗重跑（帶、不帶歌詞提示詞各一次）交叉確認，逐字時間取自切窗、文字依歌詞修正，寫在 `python3 tools/patch-kigeki-asr.py` 的 SPANS 表。填色時間交給 `python3 tools/build-fill.py` 產生 `assets/ref/forger/kigeki.json` 與日中雙語 `subtitles/kigeki.srt`；歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。
+
+四位人物用 TV 官方網站角色頁（[SPY×FAMILY CHARACTER](https://spy-family.net/tvseries/)）的全身立繪，原圖本來就帶 alpha，存在 `assets/ref/forger/loid-full.png` 等四張。`python3 tools/cutout-forger.py` 依 alpha 取最大連通塊、裁掉透明邊界，補上與 `tools/recut-cast.cjs` 相同的留白，輸出 `assets/ref/cast/forger-0.png`～`forger-3.png`，登錄 `cast.json` 的 `forger` 群（頭像編號 761–764），並把四人排成 2×2 的合圖 `assets/ref/forger/cover.png`（720×720）當歌詞 PV 的主視覺。主唱預設為ロイド・フォージャー（索引 0），四位名牌都用官方日文寫法、姓名之間不空格。
+
+### パラダイスSOS：幼なじみが絶対に負けないラブコメ（第9話挿入歌）
+
+2021 年 4 月 TV 動畫《幼なじみが絶対に負けないラブコメ》（二丸修一／KADOKAWA，動画工房）的第 9 話插曲，也是第 9 話的 ED；三位少女合唱：志田黒羽（水瀬いのり）・可知白草（佐倉綾音）・桃坂真理愛（大西沙織），作詞・作曲 山本恭平（Arte Refact），編曲 河合泰志（Arte Refact）。音檔是使用者提供的 MP3，長 193.27 秒。
+
+歌詞表 35 行，照這支音檔的實際結構分句：主歌 → 副歌 → 主歌（整段重唱）→ 副歌 → 副歌，收在「真夏の……」。官方發行的完整版（BD&DVD 第 3 卷特典 CD）另有第二段主歌（「海で ふと目が合ったキミは…」）與橋段（「Stop! Stop! SOS! トキメキSummer!」），與這支音檔不同；判斷方式是 whisper-cli 帶／不帶歌詞提示詞各跑一次，再由音訊理解模型單獨複誦與逐句複誦，三方都聽到第二段主歌與第一段完全相同，所以字幕以手上的音檔為準。歌詞文字以動畫官方 PV 觀看映像的對齊歌詞（TypingTube）為底，補上完整版才有的段落則參考卡拉 OK 轉錄；副歌那句「どうしたい！？」以卡拉 OK 轉錄與 whisper 的逐音節判讀為準（TypingTube 記成「どうした！？」）。
+
+時間軸用 `whisper-cli`（large.v3-turbo，DTW token 時間戳）逐句開窗取得：每句的時間窗寫在 `assets/ref/osamake/paradise-sos/windows.json`，`python3 tools/probe-paradise-sos-lines.py` 帶該句歌詞提示詞重跑，`node tools/build-paradise-sos-fill.mjs` 把歌詞逐字對到 token 時間，產生 `assets/ref/osamake/paradise-sos.json` 與日中雙語 `subtitles/パラダイスSOS.srt`；歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。副歌的「S・O・S！」齊唱 whisper 聽不出字，三句的 S・O・S 由前後配對的字均分填色時間。
+
+三位主唱沿用《幼なじみ…》官方角色頁（[キャラクター](https://osamake.com/character.html)）的全身立繪（已在 `assets/ref/osamake/*-full.png`，切圖在 `assets/ref/cast/osamake-1.png`～`osamake-3.png` 與 `cast.json` 的 `osamake` 群），`/usr/bin/python3 tools/build-osamake-sos-cover.py` 把三人排成一列的 960×720 合圖 `assets/ref/osamake/paradise-sos-cover.png` 當歌詞 PV 的主視覺；三位名牌都用官方日文寫法、姓名之間不空格。
+
+### ドラマチック：女神のカフェテラス（ED）
+
+2023 年 4 月 TV 動畫《女神のカフェテラス》（瀬尾公治／講談社）的 ED 主題曲，佐藤ミキ演唱（作詞：上坂梨紗／作曲・編曲：塩野海，SACRA MUSIC），2023 年 4 月 15 日配信、5 月 31 日發售。使用者提供的音檔是官方 MV 音源，長 271.744 秒。
+
+歌詞表 44 行，照實際唱法分句：主歌 → 副歌 → 主歌 → 副歌 → 主歌 → 副歌。第 32 句「ごめん　まだまだ笑えない」到第 33 句「回るフィルムの音は途絶えて」之間（171.55–188.93 秒）是器樂間奏，切窗重跑也聽不到人聲，所以那一段沒有歌詞卡。
+
+時間軸用 `whisper-cli`（large.v3.turbo，DTW token 時間戳）取得：`node tools/probe-goddess.mjs` 整首帶歌詞提示詞跑一次，另外把 20–30、36–46、45.9–52、165–195 秒切窗再跑一次交叉核對。整首那次 DTW 把副歌開頭「きっとあなたのこと」五個 token 疊在 46.98 秒、把「真っ赤なリップ」五個 token 疊在 132.60 秒，一句話的前幾個字會同時亮起來，所以 `/usr/bin/python3 tools/patch-goddess-asr.py` 依人聲實際回來的位置（46.15 秒、132.35 秒）把這九個 token 重新攤開，並把聽錯的字換回官方歌詞：「じゃあね」聽成「チャーレ」、「すがるように」聽成「スケるように」、「ケンカ」聽成「喧嘩」、「ジョンロブ」聽成「ジョンボル」、「テネシーワルツ」聽成「悲しいワールズ」、「淡い」聽成「甘い」、「ムキになる」聽成「ムッキーになる」、「プライド」聽成「ブレイド」、「ふたり」「ひとり」聽成「二人」「一人」、「気なく」聽成「げなく」、「ワガママ」聽成「わがまま」、「かわる」聽成「変わる」、「つれて」聽成「連れて」，共 65 處；音檔長度之後幻聽出來的「ご視聴ありがとうございました」直接刪除。填色時間交給 `python3 tools/build-fill.py` 產生 `assets/ref/goddess-cafe/dramatic.json` 與中日雙語 `subtitles/dramatic.srt`；歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。
+
+十二位人物用官方角色頁（[CHARACTER](https://goddess-cafe.com/character)）的全身立繪，原圖存在 `assets/ref/goddess-cafe/01-full.png`～`12-full.png`（與官方網站的 `NN/main.webp` 逐檔相同），編號沿用官方順序：01–07 是喫茶店「Familia」的粕壁隼、小野白菊、月島流星、鶴河秋水、鳳凰寺紅葉、幕澤桜花、粕壁幸子，08–12 是咖啡餐廳「Family」的高崎舞乙、千代田莉々歌、宗谷萌美、吉野碧流、ヴァレンティーナ吾妻。`/usr/bin/python3 tools/cutout-goddess.py` 依 alpha 取最大連通塊、裁掉透明邊界，補上與 `tools/recut-cast.cjs` 相同的留白，輸出 `assets/ref/cast/goddess-0.png`～`goddess-11.png`，登錄 `cast.json` 的 `goddess` 群（頭像編號 781–792），並把十二人排成 1920×1080 的合圖 `assets/ref/goddess-cafe/cover.png` 當歌詞 PV 的主視覺。主唱預設為粕壁隼（索引 0），十二位名牌都用官方日文寫法、姓名之間不空格。
+
+### なっちゃった！：女神のカフェテラス 第2期（ED）
+
+2024 年 7 月 TV 動畫《女神のカフェテラス》第 2 期（瀬尾公治／講談社）的 ED 主題曲，VTuber 單位アーリオ・オーリオ・エ・ペペロンチーノ演唱（作詞・作曲・編曲：キノシタ）。演唱者不是動畫角色，而是虛擬 YouTuber「ぺぺち」，官方 MV 與動畫 ED 影像都由她與五位女神的 Q 版造型演出。使用者提供的音檔是官方 MV 的完整版音源，長 213.312 秒。
+
+歌詞表 74 行，照官方歌詞表逐句切開：主歌 → 副歌 → 主歌 → 副歌 → 主歌 → 副歌 → 尾聲。括號裡的 `(ふれっふれっ！ちゃちゃちゃ！おせおせ！ちゃちゃちゃ！)`、`(ふれっふれっ！いけいけ！Whoo！)` 與 `(ちゃちゃちゃ！)` 是合聲，播放器會以小字淺藍色顯示。
+
+時間軸用 `whisper-cli`（large.v3.turbo，DTW token 時間戳）取得：`node tools/probe-natchatta.mjs` 整首帶歌詞提示詞跑一次，再用 `node tools/probe-natchatta-windows.mjs` 把喊聲、英文 hook 與合聲的位置切窗重跑交叉核對。這首歌 whisper 的問題集中在五處，`/usr/bin/python3 tools/patch-natchatta-asr.py` 逐一修正：
+
+- 前奏第 1 段 15.7–23.8 秒其實是器樂，whisper 卻照著歌詞提示詞把「きっとね あの日のことだよ」填在 15.72–26.58。不帶提示詞的切窗只聽到「音」「楽」（沒有唱歌），而且第 2 段同一句在 95.3 秒、兩段之差剛好是 70.8 秒，證明第 1 段這句真正的位置是 23.8 秒起，因此整段換成實測的 23.82–28.19。
+- 「ズッキューン！」是喊聲，被聽成「夕方」「優化」「思」，兩段分別補回 34.30–34.90 秒與 105.15–105.45 秒。
+- 「急加速しちゃった」的「急加速」三個字整段漏掉，補回 34.88–35.19 秒。
+- `pa pa pa I love you...` ×3 是英文，日文模式下被聽成「き」「っと」「ね」，改用帶歌詞提示詞的切窗結果（86.2–94.9 秒）。
+- 五處合聲 whisper 整段漏掉，補回上一句結束到下一句開始之間的空檔。
+
+填色時間交給 `python3 tools/build-fill.py` 產生 `assets/ref/goddess-cafe/natchatta.json` 與日中雙語 `subtitles/natchatta.srt`；歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。原文與繁中翻譯保存在 `assets/ref/goddess-cafe/natchatta-lyrics-ja.txt` 與 `natchatta-lyrics-zh.txt`。
+
+十二位人物沿用同一組 `goddess` 群（粕壁隼、小野白菊、月島流星、鶴河秋水、鳳凰寺紅葉、幕澤桜花、粕壁幸子、高崎舞乙、千代田莉々歌、宗谷萌美、吉野碧流、ヴァレンティーナ吾妻），主視覺與主題沿用 `assets/ref/goddess-cafe/cover.png` 與 `goddess` 配色，主唱預設為粕壁隼（索引 0），十二位名牌都用官方日文寫法、姓名之間不空格。
+
+## 人物動畫 PV
 ![人物動畫 PV 預覽](assets/ref/character-pv-preview.png)
 
 - 開啟 `http://127.0.0.1:8765/pv.html?mode=characters` 或從歌詞 PV 按「人物 PV」。也可使用 `serve.sh` 的 8765 埠。

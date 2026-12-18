@@ -13,12 +13,16 @@ const sheets = process.argv[2];
 const portraitCenters = {
   "anaru-1.png": [0.72, 0.19],
   "anaru-2.png": [0.42, 0.22],
+  "dgc-0.png": [0.5, 0.12],
+  "dgc-1.png": [0.5, 0.17],
+  "dgc-2.png": [0.5, 0.33],
   "kaguya-1.png": [0.64, 0.13],
   "kaze-2.png": [0.51, 0.20],
   "lucky-0.png": [0.50, 0.21],
   "lucky-1.png": [0.50, 0.19],
   "major-3.png": [0.52, 0.19],
   "major-6.png": [0.47, 0.21],
+  "nagase-0.png": [0.48, 0.105],
   "stage-0.png": [0.55, 0.16],
   "stage-8.png": [0.44, 0.17],
   "vwest-3.png": [0.57, 0.21],
@@ -29,6 +33,12 @@ const portraitCenters = {
   "vending-6.png": [0.51, 0.14],
   "vending-11.png": [0.52, 0.17],
   "vending-13.png": [0.45, 0.12],
+};
+// Portrait window height as a share of the sprite height.
+const portraitSpans = {
+  "dgc-0.png": 0.42,
+  "dgc-1.png": 0.42,
+  "dgc-2.png": 0.54,
 };
 const tile = 96,
   cols = 16;
@@ -183,14 +193,16 @@ async function main() {
         m.headX = Math.round(m.w * center[0]);
         m.headY = Math.round(m.h * center[1]);
       }
-      const size = Math.min(m.w, Math.round(m.h * (key === "hatsuboshi" ? 0.48 : 0.3)));
+      // The D.U.P. trio are chibi, so their heads need a taller portrait window.
+      const span = portraitSpans[m.file] ?? (key === "hatsuboshi" ? 0.48 : 0.3);
+      const size = Math.min(m.w, Math.round(m.h * span));
       const left = Math.max(
         0,
         Math.min(m.w - size, Math.round(m.headX - size * 0.5)),
       );
       const top = Math.max(
         0,
-        Math.min(m.h - size, Math.round(m.headY - size * 0.4)),
+        Math.min(m.h - size, Math.round(m.headY - size * (span > 0.4 ? 0.5 : 0.4))),
       );
       const input = await sharp(source)
         .extract({ width: size, height: size, left, top })
