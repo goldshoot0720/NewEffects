@@ -3,7 +3,8 @@ const fs = require('node:fs')
 const vm = require('node:vm')
 const { execFileSync } = require('node:child_process')
 const [id, out] = process.argv.slice(2)
-const files = ['theater/catalog.js', 'theater/episodes.js', 'theater/storyboards.js', 'theater/details.js'].filter(
+const files = ['catalog', 'episodes', 'storyboards', 'details', 'lyric-story', 'tori', 'ika', 'rap', 'arcade']
+  .map(name => 'theater/' + name + '.js').filter(
   (file) => fs.existsSync(file),
 )
 const films = vm.runInNewContext(files.map((file) => fs.readFileSync(file, 'utf8')).join('\n') + '\ntheaterFilms')
@@ -17,6 +18,12 @@ if (process.env.EDITION === 'art') {
   film.pictureMovie = true
 }
 delete film.art
+if (film.songCaptions) {
+  // Preserve sub-frame timing of fast syllables in milliseconds.
+  film.songCaptions = film.songCaptions.map(([a, b, jp, zh, times]) =>
+    [a, b, jp, zh, times.map(t => Math.round(t * 1000))])
+  film.tint = parseInt(film.accent.slice(1), 16)
+}
 const pcm = execFileSync(
   'ffmpeg',
   [

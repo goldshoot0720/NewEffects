@@ -35,12 +35,23 @@ static Film readFilm(NSString *path) {
       c.who = str(l[4]);
     film.cues.push_back(c);
   }
+  if (d[@"songCaptions"]) {
+    film.endTitle = str(d[@"endTitle"]);
+    film.credit = str(d[@"credit"]);
+    film.tint = [d[@"tint"] unsignedIntValue];
+    for (NSArray *l in d[@"songCaptions"]) {
+      Cue c{[l[0] intValue], [l[1] intValue], str(l[2]), str(l[3])};
+      for (NSNumber *ms in l[4])
+        c.marks.push_back(ms.intValue);
+      film.backing.push_back(std::move(c));
+    }
+  }
   for (NSArray *ch in d[@"chapters"])
     film.chapters.emplace_back([ch[0] floatValue], str(ch[1]));
   if (d[@"panels"]) {
     if (![d[@"pictureMovie"] boolValue])
       for (NSArray *ch in d[@"chapters"])
-        film.scenes.push_back({str(ch[3]), str(ch[4]), str(ch[5]), str(ch[6])});
+        film.scenes.push_back({str(ch[3]), str(ch[4]), str(ch[5]), ch.count > 6 ? str(ch[6]) : str(ch[1])});
     for (NSNumber *frame in d[@"panels"])
       film.panels.push_back(frame.intValue);
     film.illustration = [d[@"illustration"] boolValue];

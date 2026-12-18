@@ -83,7 +83,7 @@ void sceneSet(Show &s, const Scene &p, float drift) {
         d.oval(0, 0, 5, 10, i % 2 ? 0xffbdc4 : White);
         d.pop();
       }
-    } else {
+    } else if (s.f.backing.empty()) {
       float x = night ? 987 : 219;
       d.seg({x, 36}, {x, 346}, 6, Aqua);
       for (int j = 0; j < 8; j++) {
@@ -182,7 +182,51 @@ void objectOfStory(Show &s, const Scene &p, float x, float y, float z, float tur
   d.push(x, y, z, turn);
   d.glow(0, 3, 247, 181, Gold, .42);
   d.oval(0, 123, 156, 14, Ink, 0, Ink, 0, .27);
-  if (o == "octopus") {
+  if (o == "skewers") {
+    d.oval(0, 92, 182, 29, White, 6);
+    for (int j = -1; j <= 1; j++) {
+      d.push(j * 80, 0, 1, j * .26 + .07 * sin(b));
+      d.box(0, -8, 14, 238, Gold, 7, 3);
+      for (int k = 0; k < 4; k++) {
+        float y = k * 42 - 95;
+        d.box(0, y, 72, 45, k == 1 ? 0xccf779 : 0xff9841, 13, 5, Ink, k == 1 ? 0x6aaa35 : 0xa42c24);
+        d.seg({-20, y - 6}, {0, y - 11}, 6, White);
+      }
+      d.pop();
+    }
+  } else if (o == "bike") {
+    for (int side : {-1, 1}) {
+      d.push(side * 98, 47, 1, t * 3.8);
+      d.disc(0, 0, 69, 0x4d497b, 13);
+      for (int i = 0; i < 12; i++) d.seg({0, 0}, polar(i * Pi / 6, 62), 3, White);
+      d.pop();
+    }
+    for (int pass : {0, 1}) {
+      auto edge = [&](P a, P b) { d.seg(a, b, pass ? 11 : 20, pass ? Rose : Ink); };
+      edge({-98, 47}, {-40, -37});
+      edge({-40, -37}, {67, -37});
+      edge({67, -37}, {0, 47});
+      edge({-98, 47}, {0, 47});
+      edge({0, 47}, {-53, -72});
+      edge({98, 47}, {51, -87});
+      edge({51, -87}, {91, -91});
+    }
+    d.seg({-78, -73}, {-33, -73}, 16, Ink);
+    d.disc(0, 47, 15, Gold, 5);
+  } else if (o == "rooster") {
+    for (int i = -1; i <= 1; i++) d.oval(i * 37, -92 + i * i * 12, 24, 41, Rose, 6);
+    d.disc(0, 0, 93, White, 6);
+    d.oval(0, 82, 23, 39, Rose, 5);
+    for (int x : {-37, 37}) d.disc(x, -8, 11, Ink);
+    d.poly({{-30, 23}, {0, 8}, {30, 23}, {0, 55 + 9 * sin(b)}}, Gold, 5);
+  } else if (o == "octopus" || o == "squid" || o == "pack") {
+    if (o == "pack") {
+      d.box(0, 0, 254, 281, Gold, 9, 6);
+      d.box(0, -32, 230, 193, White, 14, 4);
+      d.txt("魷 魚 絲", 0, 100, 46, Ink, 214, White);
+      d.push(0, -23, .6);
+    }
+    if (o != "octopus") d.poly({{-108, -54}, {0, -158}, {108, -54}}, 0xff885c, 6);
     for (int i = 0; i < 8; ++i) {
       float u = i - 3.5f;
       P start{u * 16, 15}, bend{u * 31, 134}, tip{u * 41, 99 - u * u * 5 + 16 * sin(b + i)};
@@ -200,6 +244,7 @@ void objectOfStory(Show &s, const Scene &p, float x, float y, float z, float tur
     d.oval(0, 18, 14, 4 + s.level * 14, Ink);
     d.oval(-42, -64, 20, 8, 0xffccc0);
     d.pop();
+    if (o == "pack") d.pop();
   } else if (o == "camera") {
     d.poly({{85, -32}, {155, -65}, {155, 73}, {85, 41}}, Aqua, 7);
     d.glow(163, 0, 90, 143, White, s.level * .8f);
@@ -457,6 +502,10 @@ void Show::episode() {
   float objectSize = n > 2 ? .66f : insert ? 1.37f : n == 2 && !portrait ? .91f : 1.1f;
   if (n == 1 && insert)
     objectX = left ? 785 : 495;
+  if (!f.backing.empty()) {
+    objectY = n > 2 ? 211 : 350;
+    if (n > 2) objectSize = .5f;
+  }
   for (int j = 0; j < n; j++) {
     if (portrait && j != speaking)
       continue;
@@ -473,6 +522,10 @@ void Show::episode() {
                   : angle == 2 ? 1.48f
                                : 1.17f;
     float y = n > 2 ? 366 : portrait ? 312 : insert ? 324 : angle == 2 ? 255 : 241;
+    if (!f.backing.empty()) {
+      scale = n > 2 ? .78f : portrait ? 1.15f : 1.05f;
+      y = 568 - scale * 268;
+    }
     if (insert)
       x += x < 640 ? -67 : 67;
     Act motion = solo ? Sing : Present;
@@ -488,6 +541,7 @@ void Show::episode() {
       motion = Point;
     else if (!solo && angle == 4)
       motion = Cheer;
+    if (!f.backing.empty() && n > 2) motion = solo ? Sing : Wave;
     if (member == Bubu && p.prop == "crown")
       motion = Wave;
     if (!singing() && t > f.length - 3)
@@ -497,6 +551,10 @@ void Show::episode() {
   objectOfStory(*this, p, objectX, objectY + 7 * sin(t * 2), objectSize, .039 * sin(t * 2.1));
   d.pop();
   d.pop();
+  if (!f.backing.empty()) {
+    if (p.setting == "stage") lights(28, Gold, true);
+    return;
+  }
   if (!title || lyric) {
     sign(X, 56, p.label, min(780.f, max(365.f, float(p.label.length()) * 13 + 75)),
          f.illustration ? Aqua : Gold, 32);

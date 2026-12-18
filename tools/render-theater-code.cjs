@@ -6,7 +6,8 @@ const { spawn, execFileSync } = require('node:child_process')
 const { once } = require('node:events')
 const { createCanvas } = require('@napi-rs/canvas')
 const root = path.resolve(__dirname, '..')
-const scripts = ['catalog', 'episodes', 'details', 'drama', 'stories', 'music', 'concert']
+const scripts = ['catalog', 'episodes', 'details', 'drama', 'stories', 'music', 'concert',
+  'lyric-story', 'tori', 'ika', 'rap', 'arcade']
 const source = scripts.map((name) => fs.readFileSync(path.join(root, 'theater', name + '.js'), 'utf8')).join('\n')
 const { films, createConcertScene, createMusicScene, createStoryScene, drawTheaterDetails } = Function(
   source + '\nreturn { films: theaterFilms, createConcertScene, createMusicScene, createStoryScene, drawTheaterDetails }',

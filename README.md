@@ -29,17 +29,31 @@
 
 程式碼版透過 [Canvas 輸出工具](tools/render-theater-code.cjs) 逐格繪製。備妥 Node.js、`@napi-rs/canvas`、FFmpeg、ffprobe 和中日文字型後，可執行 `node tools/render-theater-code.cjs all "$HOME/Movies/NewEffects-Code"`。把 `all` 換成 `exam` 或 `yearbook` 等劇場網址中的作品代號即可單獨輸出。
 
-劇場也收錄[請叫我的名字](https://neweffects.vercel.app/theater.html#duet)、[統一發票頭獎得主鋒兄・威力彩頭獎得主塗哥](https://neweffects.vercel.app/theater.html#lottery)、[台北有鋒兄真好](https://neweffects.vercel.app/theater.html#taipei)、[愛拼不會贏](https://neweffects.vercel.app/theater.html#penguin)、[三年的見異思遷](https://neweffects.vercel.app/theater.html#third-year)與[Gemini認為妳出現幻覺](https://neweffects.vercel.app/theater.html#gemini)。[鋒兄劇場](https://neweffects.vercel.app/theater.html#exam)播出《高考三級資訊處理榜首鋒兄小劇場》與[《ドライブイン鳥》](https://neweffects.vercel.app/theater.html#tori)。後者是フランシュシュ演唱的 25 秒日中雙語短片，跟著三位單車旅人走進佐賀路邊的烤雞小店。[《DEAD or RAP！！！》](https://neweffects.vercel.app/theater.html#rap)讓兩位爭奪麥克風的歌手和銀髮觀眾一起接唱。[《イカの魂無駄にはしない》](https://neweffects.vercel.app/theater.html#ika)從一口魷魚絲回到小魷魚告別家鄉的那一天。[《サガ・アーケードラップ》](https://neweffects.vercel.app/theater.html#arcade)用中文旁白講述深夜商店街的相遇，原曲輕聲伴奏。
+劇場也收錄[請叫我的名字](https://neweffects.vercel.app/theater.html#duet)、[統一發票頭獎得主鋒兄・威力彩頭獎得主塗哥](https://neweffects.vercel.app/theater.html#lottery)、[台北有鋒兄真好](https://neweffects.vercel.app/theater.html#taipei)、[愛拼不會贏](https://neweffects.vercel.app/theater.html#penguin)、[三年的見異思遷](https://neweffects.vercel.app/theater.html#third-year)與[Gemini認為妳出現幻覺](https://neweffects.vercel.app/theater.html#gemini)。
 
 《三年的見異思遷》由鋒兄（畫面左側）與芷萱（畫面右側）同台演出，保留かなえ先生與犬山たまき的日文對唱，可點選日文歌詞或繁中翻譯跳轉。《Gemini認為妳出現幻覺》由十位角色同台演出。GitHub Releases 提供[三年的見異思遷（鋒兄與芷萱版）](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-third-year-2026-12-14-v2)、[三年的見異思遷（初版）](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-third-year-2026-12-14)與[Gemini認為妳出現幻覺](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-gemini-2026-12-14)的圖片版及程式碼版 MP4。
 
 《愛拼不會贏》保留 4:3 畫面，可從 [GitHub Releases](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-penguin-2026-12-14) 下載原版、重新繪製版、程式碼版和 Metal 版 MP4。
 
+### 鋒兄劇場
+
+[鋒兄劇場](https://neweffects.vercel.app/theater.html#exam) 收錄五部短片。四部佐賀故事以中文旁白搭配原曲，畫面上方顯示日文歌詞與繁中翻譯，下方顯示旁白。點選「逐句台詞」可跳到對應段落。
+
+| 線上播放 | 故事 | MP4 下載 |
+| --- | --- | --- |
+| [高考三級資訊處理榜首鋒兄小劇場](https://neweffects.vercel.app/theater.html#exam) | 高考三級變成越野拉力賽，跟著名次和賽道看鋒兄如何超車。 | [程式碼](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-theater-code-2026-12-14)・[圖片與 Metal](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-theater-2026-12-14-v2) |
+| [ドライブイン鳥](https://neweffects.vercel.app/theater.html#tori) | 三位單車旅人循著炭火的香氣，走進佐賀路邊的烤雞小店。 | [三版本](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-drive-in-tori-story-zh) |
+| [イカの魂無駄にはしない](https://neweffects.vercel.app/theater.html#ika) | 老師傅咬下一口魷魚絲，想起小魷魚告別家鄉的那一天。 | [三版本](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-ika-no-tamashii-story-zh) |
+| [DEAD or RAP！！！](https://neweffects.vercel.app/theater.html#rap) | 兩位歌手爭奪麥克風，最後一排的銀髮觀眾也站起來接唱。 | [三版本](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-dead-or-rap-story-zh) |
+| [サガ・アーケードラップ](https://neweffects.vercel.app/theater.html#arcade) | 深夜的商店街，三個男孩和背吉他的女孩把試音變成街頭演唱會。 | [三版本](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-saga-arcade-rap-story-zh) |
+
+### 播放與切換版本
+
 在歌詞 PV 控制列選擇劇場，播放中可切換「程式碼影片」、「圖片影片」和「Metal」，接續目前進度。點選段落、歌詞或台詞即可跳轉。《請叫我的名字》保留日文歌曲，由不同的合成聲音為塗哥、鋒兄、芷萱配上中文人名與稱謂。
 
 [音樂劇場 Metal 版](https://neweffects.vercel.app/theater.html?version=metal#gemini)與[小劇場 Metal 版](https://neweffects.vercel.app/theater.html?version=metal#exam)播放由 [C++ 與 Metal](tools/metal-theater/README.md) 預先繪製的 MP4，字幕已嵌入畫面。程式碼影片與 Metal 版同步加入劇情道具。《我與國中畢業紀念冊的對話》隨歌詞顯示班號推算，高考小劇場以賽道路線和名次呈現鋒兄的超車過程。
 
-使用 `./serve.sh` 即可在本機觀看。三個版本共用 `theater/catalog.js` 和 `theater/episodes.js` 的章節與逐句時間。程式碼影片與圖片影片由瀏覽器即時繪製，可開關字幕。Metal 版需連線至 GitHub Releases 載入影片。
+使用 `./serve.sh` 即可在本機觀看。三個版本共用章節與逐句時間。四部佐賀故事的分鏡、旁白和配樂歌詞分別收錄在 `theater/tori.js`、`theater/ika.js`、`theater/rap.js` 和 `theater/arcade.js`。程式碼影片與圖片影片由瀏覽器即時繪製，可開關字幕。Metal 版需連線至 GitHub Releases 載入影片。
 
 ## 歌曲清單
 

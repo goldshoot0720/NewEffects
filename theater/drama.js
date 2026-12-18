@@ -135,7 +135,48 @@ function createDramaRenderer(data, getSheet, tools) {
   function prop(name, x, y, z, t, beat, frame) {
     push(x, y + 8 * sin(t * 2), z, 0.036 * sin(t * 2.4))
     glow(0, 0, 212, '#ffb68499')
-    if (name === 'octopus') {
+    if (name === 'skewers') {
+      oval(0, 92, 182, 29, paper, ink, 6)
+      for (let j = -1; j <= 1; j++) {
+        push(j * 80, 0, 1, j * .26 + .07 * sin(beat))
+        line([0, 108, 0, -125], ink, 15)
+        line([0, 108, 0, -125], yellow, 9)
+        for (let k = 0; k < 4; k++) {
+          const y = k * 42 - 115
+          panel(-36, y, 72, 45, 13, k === 1 ? '#99c346' : '#de663a', ink, 5)
+          line([-22, y + 15, -7, y + 10, 4, y + 10], '#ffe999', 6)
+        }
+        pop()
+      }
+    } else if (name === 'bike') {
+      for (const side of [-1, 1]) {
+        push(side * 98, 47, 1, t * 3.8)
+        dot(0, 0, 69, '#ffffff30', ink, 14)
+        for (let i = 0; i < 12; i++) line([0, 0, 62 * sin(i * PI / 6), 62 * cos(i * PI / 6)], paper, 3)
+        pop()
+      }
+      const bike = [-98, 47, -40, -37, 67, -37, 0, 47, -98, 47, 0, 47, -53, -72]
+      for (const [color, width] of [[ink, 20], [red, 11]]) {
+        line(bike, color, width)
+        line([98, 47, 51, -87, 91, -91], color, width)
+      }
+      line([-78, -73, -33, -73], ink, 16)
+      dot(0, 47, 15, yellow, ink, 5)
+    } else if (name === 'rooster') {
+      for (let i = -1; i <= 1; i++) oval(i * 37, -92 + i * i * 12, 24, 41, red, ink, 6)
+      dot(0, 0, 93, paper, ink, 6)
+      oval(0, 82, 23, 39, red, ink, 5)
+      for (const x of [-37, 37]) dot(x, -8, 11, ink)
+      path([-30, 23, 0, 8, 30, 23, 0, 55 + 9 * sin(beat), -30, 23], yellow, ink, 5)
+    } else if (name === 'octopus' || name === 'squid' || name === 'pack') {
+      if (name === 'pack') {
+        panel(-127, -143, 254, 281, 9, yellow, ink, 6)
+        panel(-115, -128, 230, 193, 14, paper, ink, 4)
+        label('魷 魚 絲', 0, 100, 46, ink)
+        c.translate(0, -23)
+        c.scale(.6, .6)
+      }
+      if (name !== 'octopus') path([-108, -54, 0, -158, 108, -54], '#ff885c', ink, 6)
       // Animate each arm in a different phase, with the head bobbing above them.
       const coral = '#ff605d'
       for (let i = 0; i < 8; i++) {
@@ -416,10 +457,10 @@ function createDramaRenderer(data, getSheet, tools) {
             : i === 0
               ? 272
               : 1008
-        const size = wide ? 0.94 : focus ? (shot % 2 ? 1.65 : 1.39) : 1.27
+        const size = data.songCaptions ? (wide ? .9 : focus ? 1.14 : 1.03) : wide ? 0.94 : focus ? (shot % 2 ? 1.65 : 1.39) : 1.27
         const pose =
           who === i
-            ? object === 'balls'
+            ? data.songCaptions && stage === 'studio' ? 'dance' : object === 'balls'
               ? 'jump'
               : stage === 'stage'
                 ? 'belt'
@@ -432,7 +473,7 @@ function createDramaRenderer(data, getSheet, tools) {
         actor(
           roles[cast[i]],
           x,
-          wide ? 582 : focus ? 665 : 565,
+          data.songCaptions ? 568 : wide ? 582 : focus ? 665 : 565,
           size,
           pose,
           i * 0.81,
@@ -443,12 +484,16 @@ function createDramaRenderer(data, getSheet, tools) {
       prop(
         object,
         focus ? (left ? 906 : 374) : 640,
-        wide ? 171 : 310,
+        wide ? (data.songCaptions ? 216 : 171) : data.songCaptions ? 350 : 310,
         wide ? 0.58 : focus ? 1.26 : 1,
         t,
         beat,
         frame,
       )
+      if (data.songCaptions) {
+        drawStoryText(c, data, t, cc)
+        return
+      }
       const width = min(970, max(460, detail.length * 32 + title.length * 27 + 130))
       panel(640 - width / 2, 22, width, 62, 31, ink, yellow, 3)
       label(title + '   /   ' + detail, 640, 53, 31, paper, null, 0, width - 48)

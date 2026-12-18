@@ -18,47 +18,36 @@
     [481, 510, 'コッコッ！', '咕咕！', [16.05, 16.3, 16.45, 16.72]],
     [510, 600, 'ドライブイン鳥', 'Drive-in 鳥', [17.02, 17.28, 17.57, 17.85, 18.13, 18.41, 18.69]],
   ]
-  theaterFilms.tori = {
+  theaterFilms.tori = narratedStory({
     title: 'ドライブイン鳥',
     subtitle: 'フランシュシュ　《佐賀偶像是傳奇》插曲',
     description: '傍晚，三位單車旅人循著炭火的香氣，來到一間亮著公雞招牌的小店。',
-    story: true, bilingual: true, illustratedOnly: true, release: 'pv-drive-in-tori',
+    story: true, release: 'pv-drive-in-tori-story-zh',
     audio: 'audio/drive-in-tori.mp3', seconds: 25.24, fps, cues,
+    narration: [
+      [6, 62, "雞肉串剛刷上醬，"],
+      [74, 145, "雞肉飯和沙拉也上桌了。"],
+      [154, 243, "叮鈴鈴！門外響起三聲車鈴。"],
+      [250, 329, "三個朋友，騎了一整天。"],
+      [339, 415, "他們舉杯約好，明年再來！"],
+      [481, 536, "咕咕！誰也想跟？"],
+      [561, 641, "原來是招牌上的那隻大公雞！"],
+    ],
     poster: ['friends', 1], panels: frames, art: { names: ['kitchen', 'friends'], frames, camera },
     chapters: [
-      [0, '炭火上的一二三', '雞肉串刷上最後一層醬，雞肉飯盛進藍碗，沙拉淋上醬汁。'],
-      [4.7, '今天的第一桌', '店員剛端起托盤，門外就響起三聲腳踏車鈴。'],
-      [184 / fps, '聞香而來', '騎了一整天的三個朋友把車停好，掀開布簾，剛好趕上開飯。'],
-      [9.4, '為今天乾杯', '三杯冰檸檬汽水碰在一起。明天還要騎多遠？先吃飽再說！'],
-      [481 / fps, '誰也想加入？', '窗邊傳來兩聲咕咕。三人一轉頭，原來是招牌上的那隻公雞。'],
-      [511 / fps, '路邊那盞燈', '天色暗了，屋頂的公雞亮了起來。下一次旅行，大家還約在這裡。'],
+      [0, '炭火上的一二三', '雞肉串刷上最後一層醬，雞肉飯盛進藍碗，沙拉淋上醬汁。', 'room', 'F', 'skewers'],
+      [4.7, '今天的第一桌', '店員剛端起托盤，門外就響起三聲腳踏車鈴。', 'room', 'FT', 'skewers'],
+      [184 / fps, '聞香而來', '騎了一整天的三個朋友把車停好，掀開布簾，剛好趕上開飯。', 'city', 'FTB', 'bike'],
+      [9.4, '為今天乾杯', '三杯冰檸檬汽水碰在一起。明天還要騎多遠？先吃飽再說！', 'room', 'FTB', 'drink'],
+      [481 / fps, '誰也想加入？', '窗邊傳來兩聲咕咕。三人一轉頭，原來是招牌上的那隻公雞。', 'room', 'TB', 'rooster'],
+      [511 / fps, '路邊那盞燈', '天色暗了，屋頂的公雞亮了起來。下一次旅行，大家還約在這裡。', 'night', 'FTB', 'rooster'],
     ],
+    endTitle: 'ドライブイン鳥', credit: 'フランシュシュ', accent: '#ffda65',
     createScene,
-  }
+  })
 
   function createScene(canvas, film, picture) {
     const c = canvas.getContext('2d')
-    const shade = c.createLinearGradient(0, 452, 0, 720)
-    shade.addColorStop(0, 'rgba(9,9,22,0)')
-    shade.addColorStop(1, 'rgba(9,9,22,.89)')
-    function label(text, y, size, color, ratio = 0) {
-      c.font = 'bold ' + size + 'px "Hiragino Sans", "PingFang TC", sans-serif'
-      const width = c.measureText(text).width
-      c.lineJoin = 'round'
-      c.lineWidth = 7
-      c.strokeStyle = 'rgba(24,13,19,.83)'
-      c.strokeText(text, 640, y)
-      c.fillStyle = color
-      c.fillText(text, 640, y)
-      if (!ratio) return
-      c.save()
-      c.beginPath()
-      c.rect(640 - width / 2 - 2, y - size, width * ratio + 4, size * 1.35)
-      c.clip()
-      c.fillStyle = '#ffda65'
-      c.fillText(text, 640, y)
-      c.restore()
-    }
     return (time, captions) => {
       c.save()
       c.scale(canvas.width / 1280, canvas.height / 720)
@@ -84,24 +73,7 @@
         }
         c.restore()
       }
-      const f = Math.floor(time * fps + .0001)
-      const line = cues.find(([a, b]) => a <= f && f < b)
-      if (line && captions) {
-        const [, end, ja, zh, starts] = line
-        const i = starts.findLastIndex(start => start <= time)
-        const step = (starts[i + 1] ?? end / fps) - starts[i]
-        const ratio = i < 0 ? 0 : (i + Math.min(1, (time - starts[i]) / step)) / starts.length
-        c.fillStyle = shade
-        c.fillRect(0, 452, 1280, 268)
-        label(ja, 604, 54, '#fffdf6', ratio)
-        label(zh, 670, 46, '#fff7e4')
-      } else if (time >= 20) {
-        c.globalAlpha = Math.min(1, (time - 20) * 2)
-        c.fillStyle = shade
-        c.fillRect(0, 452, 1280, 268)
-        label(film.title, 602, 64, '#ffda65')
-        label('フランシュシュ', 660, 32, '#fff7e4')
-      }
+      drawStoryText(c, film, time, captions)
       c.restore()
     }
   }

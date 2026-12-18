@@ -166,6 +166,32 @@ struct Show : Cast {
       d.txt(sub, 0, 71, 33, White, W - 130);
     d.pop();
   }
+  void storyCaptions() {
+    for (const auto &c : f.backing) {
+      if (frame < c.a || frame >= c.b) continue;
+      const float ms = 1000 * t;
+      auto it = std::upper_bound(c.marks.begin(), c.marks.end(), ms);
+      float fill = 0;
+      if (it != c.marks.begin()) {
+        float end = it == c.marks.end() ? c.b * 1000.f / f.fps : *it;
+        float begin = *(it - 1);
+        fill = (it - c.marks.begin() - 1 + sat((ms - begin) / (end - begin))) / c.marks.size();
+      }
+      d.push(X, 98, 1, Pi);
+      d.put(7, {0, 0}, X, 98, 0x100c26);
+      d.pop();
+      const float advance = d.font.layout(c.line, 48, true).advance;
+      const int size = min(48, int(48 * 1152 / advance));
+      d.txt(c.line, X, 56, size, White, W - 128, Ink, fill, f.tint, true);
+      d.txt(c.extra, X, 111, int(.88 * size), 0xfff4da, W - 128);
+      break;
+    }
+    const int credits = max(f.cues.back().b + 6, f.backing.back().b);
+    if (singing() || frame >= credits)
+      d.put(7, {X, 610}, X, 110, 0x100c26);
+    if (singing()) d.txt(lyric->line, X, 639, 51, White, W - 128);
+    if (frame >= credits) finale(f.endTitle, f.credit, 576, sat((frame - credits) / 15.f));
+  }
   void captions() {
     if (!lyric)
       return;
@@ -313,7 +339,8 @@ struct Show : Cast {
     details();
     auto &filter = d.put(6, {X, 360}, X, 360, 0);
     filter.u = t;
-    if (!f.illustration) captions();
+    if (!f.backing.empty()) storyCaptions();
+    else if (!f.illustration) captions();
     d.box(X, 360, W, 720, 0x090619, 0, 0, Ink, 0, 1 - smooth((f.length - t) / .68f));
   }
 };
