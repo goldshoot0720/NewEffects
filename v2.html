@@ -809,6 +809,7 @@ const DEFAULT_SONGS = [
   {"id":"Nj_ST_DHCYE","title":"ぐろーりーぐろーいん☆DAYS [ミルキィホームズ]","audio":"guroori-gurooin-days.mp3","subs":"guroori-gurooin-days.srt","fill":"assets/ref/milky/guroori-gurooin-days.json","cover":"assets/ref/cast/songPins-2.png","lead":0,"cast":"pin2","category":{"kind":"anime","label":"探偵オペラ ミルキィホームズ"},"originalArtist":"ミルキィホームズ"},
   {"id":"V1MHp0ravEs","title":"はかりたい好感度 [千歳茉莉花（CV：内田真礼）]","audio":"hakari-tai-koufido.mp3","subs":"hakari-tai-koufido.srt","fill":"assets/ref/timings/hakari-tai-koufido.json","cover":"assets/ref/cast/marikowa-1.png","lead":1,"cast":"marikowa","category":{"kind":"anime","label":"茉莉花ちゃんの好感度はぶっ壊れている"},"originalArtist":"千歳茉莉花（CV：内田真礼）"},
   {"id":"x33KpPtOAjI","title":"ハッピーシンセサイザ [スリーズブーケ]","audio":"happy-synthesizer.mp3","subs":"happy-synthesizer.srt","fill":"assets/ref/timings/happy-synthesizer.json","cover":"assets/ref/cast/hasunosora-0.png","lead":0,"cast":"bouquet","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"originalArtist":"EasyPop feat.巡音ルカ・GUMI"},
+  {"id":"vcwklk5pF3g","title":"恋の魔法 [Orange blossom（青柳柑奈・藁園文花）]","audio":"koi-no-mahou.mp3","subs":"koi-no-mahou.srt","fill":"assets/ref/koegoto/koi-no-mahou.json","cover":"assets/ref/cast/koe-0.png","lead":0,"cast":"koe","category":{"kind":"anime","label":"こえでおしごと！"},"originalArtist":"Orange blossom（青柳柑奈・藁園文花）"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -973,6 +974,7 @@ $('#srcSeg').addEventListener('click', e => {
   applySource(curSong, was, t);
 });
 const LEAD_NAMES = {
+  koe:["青柳柑奈","牧野小鳥","能家葉月"],
   bouquet:["日野下花帆","乙宗梢","百生吟子"],
   marikowa:["北見彼方","千歳茉莉花","豊富紗雪","三笠心菜","日高新乃"],
   pin2:["探偵帽"],

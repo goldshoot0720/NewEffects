@@ -17,6 +17,7 @@ const $ = s => document.querySelector(s);
 
 // 主視覺：參考圖與臉部座標（Ken Burns 鏡頭的目標）；cast 第一位是主唱，sprite 由 tools/cutout.mjs 從參考圖去背
 const ARTS = {
+  koe: {"src":"assets/ref/cast/koe-0.png","crop":[0,0,117,346],"faces":[[73,40]]},
   bouquet: {"src":"assets/ref/cast/hasunosora-0.png","crop":[0,0,511,892],"faces":[[327,103]]},
   marikowa: {"src":"assets/ref/cast/marikowa-1.png","crop":[0,0,287,892],"faces":[[141,103]]},
   pin2: {"src":"assets/ref/cast/songPins-2.png","crop":[0,0,378,388],"faces":[[189,194]]},
@@ -1214,6 +1215,7 @@ const SONGS = [
   {"title":"ぐろーりーぐろーいん☆DAYS","originalArtist":"ミルキィホームズ","ver":"ミルキィホームズ","file":"guroori-gurooin-days","audio":"guroori-gurooin-days.mp3","subs":"guroori-gurooin-days.srt","fill":"assets/ref/milky/guroori-gurooin-days.json","theme":"sharara","art":"pin2","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"探偵オペラ ミルキィホームズ","tv":"探偵オペラ ミルキィホームズ","kicker":"ふたりはミルキィホームズ OP","category":{"kind":"anime","label":"探偵オペラ ミルキィホームズ"},"cast":[["songPins",2,"探偵帽","#4c60ae"]]},
   {"title":"はかりたい好感度","originalArtist":"千歳茉莉花（CV：内田真礼）","ver":"千歳茉莉花（CV：内田真礼）","file":"hakari-tai-koufido","audio":"hakari-tai-koufido.mp3","subs":"hakari-tai-koufido.srt","fill":"assets/ref/timings/hakari-tai-koufido.json","theme":"romantic","art":"marikowa","lead":1,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"茉莉花ちゃんの好感度はぶっ壊れている","tv":"茉莉花ちゃんの好感度はぶっ壊れている","kicker":"主題歌","category":{"kind":"anime","label":"茉莉花ちゃんの好感度はぶっ壊れている"},"cast":[["marikowa",0,"北見彼方","#4c60ae"],["marikowa",1,"千歳茉莉花","#dd5375"],["marikowa",2,"豊富紗雪","#307183"],["marikowa",3,"三笠心菜","#b8822c"],["marikowa",4,"日高新乃","#9250b4"]]},
   {"title":"ハッピーシンセサイザ","originalArtist":"EasyPop feat.巡音ルカ・GUMI","ver":"スリーズブーケ","file":"happy-synthesizer","audio":"happy-synthesizer.mp3","subs":"happy-synthesizer.srt","fill":"assets/ref/timings/happy-synthesizer.json","theme":"sunrise","art":"bouquet","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"蓮ノ空女学院スクールアイドルクラブ","kicker":"カバー","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"cast":[["hasunosora",0,"日野下花帆","#4c60ae"],["hasunosora",1,"乙宗梢","#dd5375"],["hasunosora",2,"百生吟子","#307183"]]},
+  {"title":"恋の魔法","originalArtist":"Orange blossom（青柳柑奈・藁園文花）","ver":"Orange blossom（青柳柑奈・藁園文花）","file":"koi-no-mahou","audio":"koi-no-mahou.mp3","subs":"koi-no-mahou.srt","fill":"assets/ref/koegoto/koi-no-mahou.json","theme":"romantic","art":"koe","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"こえでおしごと！","tv":"こえでおしごと！","kicker":"OP","category":{"kind":"anime","label":"こえでおしごと！"},"cast":[["koe",0,"青柳柑奈","#4c60ae"],["koe",1,"牧野小鳥","#dd5375"],["koe",2,"能家葉月","#307183"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
