@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 315 個不同曲名、316 個可播放版本，總時長 20:15:05。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 316 個不同曲名、317 個可播放版本，總時長 20:19:18。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -315,7 +315,8 @@
 | 310 | [ムリムリ進化論](https://neweffects.vercel.app/pv.html?track=310) | ナナヲアカリ |
 | 311 | [不完全燃焼](https://neweffects.vercel.app/pv.html?track=311) | 凪原涼菜 カバー |
 | 312 | [ぐろーりーぐろーいん☆DAYS](https://neweffects.vercel.app/pv.html?track=312) | ミルキィホームズ |
-| 313 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=313) | 千歳茉莉花（CV：内田真礼） |
-| 314 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=314) | Orange blossom（青柳柑奈・藁園文花） |
-| 315 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=315) | かぴ |
-| 316 | [ミギヒダリ](https://neweffects.vercel.app/pv.html?track=316) | 長瀬有花 |
+| 313 | [ミルキィ A GO GO](https://neweffects.vercel.app/pv.html?track=313) | ミルキィホームズ |
+| 314 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=314) | 千歳茉莉花（CV：内田真礼） |
+| 315 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=315) | Orange blossom（青柳柑奈・藁園文花） |
+| 316 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=316) | かぴ |
+| 317 | [ミギヒダリ](https://neweffects.vercel.app/pv.html?track=317) | 長瀬有花 |
