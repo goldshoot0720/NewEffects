@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 269 個不同曲名、270 個可播放版本，總時長 17:11:19。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 270 個不同曲名、271 個可播放版本，總時長 17:15:37。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -273,3 +273,4 @@
 | 268 | [星の鼓動](https://neweffects.vercel.app/pv.html?track=268) | こはならむ |
 | 269 | [Thankful](https://neweffects.vercel.app/pv.html?track=269) | Sizuk feat.やなぎなぎ |
 | 270 | [あいらびゅ♡](https://neweffects.vercel.app/pv.html?track=270) | 水萌汐・火威灯・月見るな・日向春 |
+| 271 | [あまのじゃく](https://neweffects.vercel.app/pv.html?track=271) | 小玉ひかり |
