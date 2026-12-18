@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 310 個不同曲名、311 個可播放版本，總時長 19:58:00。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 311 個不同曲名、312 個可播放版本，總時長 20:00:52。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -309,8 +309,9 @@
 | 304 | [爆竜戦隊アバレンジャー](https://neweffects.vercel.app/pv.html?track=304) | 初瀬川岬×神代銀河 |
 | 305 | [明日でいいから](https://neweffects.vercel.app/pv.html?track=305) | Happy Clover |
 | 306 | [CHANGE!!!!](https://neweffects.vercel.app/pv.html?track=306) | 蓮ノ空女学院スクールアイドルクラブ |
-| 307 | [changes](https://neweffects.vercel.app/pv.html?track=307) | Base Ball Bear |
-| 308 | [ムリムリ進化論](https://neweffects.vercel.app/pv.html?track=308) | ナナヲアカリ |
-| 309 | [不完全燃焼](https://neweffects.vercel.app/pv.html?track=309) | 凪原涼菜 カバー |
-| 310 | [ぐろーりーぐろーいん☆DAYS](https://neweffects.vercel.app/pv.html?track=310) | ミルキィホームズ |
-| 311 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=311) | 千歳茉莉花（CV：内田真礼） |
+| 307 | [ハッピーシンセサイザ](https://neweffects.vercel.app/pv.html?track=307) | スリーズブーケ |
+| 308 | [changes](https://neweffects.vercel.app/pv.html?track=308) | Base Ball Bear |
+| 309 | [ムリムリ進化論](https://neweffects.vercel.app/pv.html?track=309) | ナナヲアカリ |
+| 310 | [不完全燃焼](https://neweffects.vercel.app/pv.html?track=310) | 凪原涼菜 カバー |
+| 311 | [ぐろーりーぐろーいん☆DAYS](https://neweffects.vercel.app/pv.html?track=311) | ミルキィホームズ |
+| 312 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=312) | 千歳茉莉花（CV：内田真礼） |
