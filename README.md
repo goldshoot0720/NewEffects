@@ -43,7 +43,7 @@
 
 ## 歌曲清單
 
-**共 322 個可播放版本，涵蓋 321 個不同曲名，總時長 20:36:32。** 各版本按播放器的分類與曲目順序編為 01–322，點選歌名即可播放。
+**共 323 個可播放版本，涵蓋 322 個不同曲名，總時長 20:40:19。** 各版本按播放器的分類與曲目順序編為 01–323，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -370,6 +370,7 @@
 | 320 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=320) | かぴ |
 | 321 | [ミギヒダリ](https://neweffects.vercel.app/pv.html?track=321) | 長瀬有花 |
 | 322 | [ぴてぃぱてぃサバイバード](https://neweffects.vercel.app/pv.html?track=322) | ゲスかわ☆ガールズ |
+| 323 | [添い遂げYO-YO!!](https://neweffects.vercel.app/pv.html?track=323) | 正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子） |
 
 ```bash
 ./serve.sh
@@ -381,11 +382,10 @@ macOS 也可雙擊 `啟動播放器.command`，會在終端機啟動伺服器並
 
 ## 尚未加入播放清單的歌曲
 
-還有 9 首錄音待加入兩個播放器。
+還有 8 首錄音待加入兩個播放器。
 
 | 曲名 | 演唱／版本 | 音檔 |
 | --- | --- | --- |
-| 添い遂げYO-YO!! | 正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子） | `soi-tosuge-yoyo.mp3` |
 | 大河よ共に泣いてくれ | Poppin'Party カバー | `taiga-tomo-ni-naite-kure.mp3` |
 | トリセツ | 桜沢花音 カバー | `torisetsu.mp3` |
 | 魚心くんソング | ゆきのかばん | `uogokoro-kun-song.mp3` |

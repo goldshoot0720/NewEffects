@@ -17,6 +17,7 @@ const $ = s => document.querySelector(s);
 
 // 主視覺：參考圖與臉部座標（Ken Burns 鏡頭的目標）；cast 第一位是主唱，sprite 由 tools/cutout.mjs 從參考圖去背
 const ARTS = {
+  pin5: {"src":"assets/ref/cast/songPins-5.png","crop":[0,0,407,375],"faces":[[204,188]]},
   sabagebu: {"src":"assets/ref/cast/sabagebu-0.png","crop":[0,0,125,448],"faces":[[61,51]]},
   mirapa: {"src":"assets/ref/cast/hasunosora-6.png","crop":[0,0,628,892],"faces":[[207,103]]},
   nagase: {"src":"assets/ref/cast/nagase-0.png","crop":[0,0,208,604],"faces":[[100,63]]},
@@ -1230,6 +1231,7 @@ const SONGS = [
   {"title":"PUNCH☆MIND☆HAPPINESS","originalArtist":"Happy Clover","ver":"Happy Clover","file":"punch-mind-happiness","audio":"punch-mind-happiness.mp3","subs":"punch-mind-happiness.srt","fill":"assets/ref/timings/punch-mind-happiness.json","theme":"summer","art":"pin1","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"あんハピ♪","tv":"あんハピ♪","kicker":"OP","category":{"kind":"anime","label":"あんハピ♪"},"cast":[["songPins",1,"四つ葉","#4c60ae"]]},
   {"title":"セイシュンビギナー！","originalArtist":"フェザーズ","ver":"フェザーズ","file":"seishun-beginner","audio":"seishun-beginner.mp3","subs":"seishun-beginner.srt","fill":"assets/ref/timings/seishun-beginner.json","theme":"wind","art":"pin2","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"探偵オペラ ミルキィホームズ","tv":"探偵オペラ ミルキィホームズ","kicker":"ふたりはミルキィホームズ ED","category":{"kind":"anime","label":"探偵オペラ ミルキィホームズ"},"cast":[["songPins",2,"探偵帽","#4c60ae"]]},
   {"title":"Snow halation","originalArtist":"μ's","ver":"蓮ノ空女学院スクールアイドルクラブ","file":"snow-halation","audio":"snow-halation.mp3","subs":"snow-halation.srt","fill":"assets/ref/timings/snow-halation.json","theme":"sukiyaki","art":"hasunosora","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"蓮ノ空女学院スクールアイドルクラブ","kicker":"カバー","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"cast":[["hasunosora",0,"日野下花帆","#4c60ae"],["hasunosora",1,"乙宗梢","#dd5375"],["hasunosora",2,"百生吟子","#307183"],["hasunosora",3,"村野さやか","#b8822c"],["hasunosora",4,"夕霧綴理","#9250b4"],["hasunosora",5,"徒町小鈴","#47755d"],["hasunosora",6,"大沢瑠璃乃","#4c60ae"],["hasunosora",7,"藤島慈","#dd5375"],["hasunosora",8,"安養寺姫芽","#307183"]]},
+  {"title":"添い遂げYO-YO!!","originalArtist":"正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子）","ver":"正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子）","file":"soi-tosuge-yoyo","audio":"soi-tosuge-yoyo.mp3","subs":"soi-tosuge-yoyo.srt","fill":"assets/ref/timings/soi-tosuge-yoyo.json","theme":"sunrise","art":"pin5","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"じいさんばあさん若返る","tv":"じいさんばあさん若返る","kicker":"ED","category":{"kind":"anime","label":"じいさんばあさん若返る"},"cast":[["songPins",5,"りんご","#4c60ae"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
