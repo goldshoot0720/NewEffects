@@ -43,7 +43,7 @@
 
 ## 歌曲清單
 
-**共 300 個可播放版本，涵蓋 299 個不同曲名，總時長 19:12:54。** 各版本按播放器的分類與曲目順序編為 01–300，點選歌名即可播放。
+**共 301 個可播放版本，涵蓋 300 個不同曲名，總時長 19:16:25。** 各版本按播放器的分類與曲目順序編為 01–301，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -348,6 +348,7 @@
 | 298 | [Flop Around](https://neweffects.vercel.app/pv.html?track=298) | 和泉沢愛生（CV：伊藤美来）・アメリア・アーヴィング（CV：竹達彩奈）・イリーナ・イリューヒナ（CV：高橋李依）・バイ・モンファ（CV：金元寿子）・カリン・イステル（CV：高野麻里佳） |
 | 299 | [lost in the white](https://neweffects.vercel.app/pv.html?track=299) | 井澤愛（CV：伊藤美来） |
 | 300 | [With You](https://neweffects.vercel.app/pv.html?track=300) | 井澤愛（CV：伊藤美来） |
+| 301 | [楽しきトキメキ](https://neweffects.vercel.app/pv.html?track=301) | にゅーろん★くりぃむそふと |
 
 ```bash
 ./serve.sh
