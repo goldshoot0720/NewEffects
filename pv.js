@@ -1189,6 +1189,7 @@ const SONGS = [
   // MV 的插畫是 MidJourney 畫的粉紅髮女孩，切圖後當成封面少女。
   {"title":"上を向いて歩こう","originalArtist":"坂本九","ver":"午前二時のねむ ver.","file":"上を向いて歩こう","audio":"上を向いて歩こう covered by 午前二時のねむ.mp3","subs":"上を向いて歩こう covered by 午前二時のねむ.srt","fill":"assets/ref/timings/nemu-sukiyaki.json","theme":"sukiyaki","art":"nemu","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"午前二時のねむ","tv":"坂本九 原曲（1961）","kicker":"AI COVER · 昭和歌謡 名曲","category":{"kind":"artist","label":"午前二時のねむ"},"cast":[["nemu",0,"封面少女","#f2a3c0"]]},
 
+  {"title":"Love? Reason why!!","originalArtist":"鈴木このみ","ver":"鈴木このみ","file":"love-reason-why","subs":"love-reason-why.srt","fill":"assets/ref/loveflops/love-reason-why.json","theme":"loveflops","art":"loveflops","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"恋愛フロップス","tv":"恋愛フロップス","kicker":"OP","category":{"kind":"anime","label":"恋愛フロップス"},"cast":[["loveflops",0,"和泉沢愛生","#7a5bb5"],["loveflops",1,"アメリア・アーヴィング","#e8457a"],["loveflops",2,"イリーナ・イリューヒナ","#b9b6dc"],["loveflops",3,"バイ・モンファ","#2f9e63"],["loveflops",4,"カリン・イステル","#e9a23b"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風

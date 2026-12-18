@@ -43,7 +43,7 @@
 
 ## 歌曲清單
 
-**共 296 個可播放版本，涵蓋 295 個不同曲名，總時長 18:55:52。** 各版本按播放器的分類與曲目順序編為 01–296，點選歌名即可播放。
+**共 297 個可播放版本，涵蓋 296 個不同曲名，總時長 18:59:49。** 各版本按播放器的分類與曲目順序編為 01–297，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -344,6 +344,7 @@
 | 294 | [BREEEEZE GIRL](https://neweffects.vercel.app/pv.html?track=294) | 焼塩檸檬（CV：若山詩音） |
 | 295 | [優しさの理由](https://neweffects.vercel.app/pv.html?track=295) | ChouCho |
 | 296 | [上を向いて歩こう](https://neweffects.vercel.app/pv.html?track=296) | 午前二時のねむ ver. |
+| 297 | [Love? Reason why!!](https://neweffects.vercel.app/pv.html?track=297) | 鈴木このみ |
 
 ```bash
 ./serve.sh

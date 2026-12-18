@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 295 個不同曲名、296 個可播放版本，總時長 18:55:52。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 296 個不同曲名、297 個可播放版本，總時長 18:59:49。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -299,3 +299,4 @@
 | 294 | [BREEEEZE GIRL](https://neweffects.vercel.app/pv.html?track=294) | 焼塩檸檬（CV：若山詩音） |
 | 295 | [優しさの理由](https://neweffects.vercel.app/pv.html?track=295) | ChouCho |
 | 296 | [上を向いて歩こう](https://neweffects.vercel.app/pv.html?track=296) | 午前二時のねむ ver. |
+| 297 | [Love? Reason why!!](https://neweffects.vercel.app/pv.html?track=297) | 鈴木このみ |
