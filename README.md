@@ -347,6 +347,49 @@ macOS 也可雙擊 `啟動播放器.command`，會在終端機啟動伺服器並
 
 可用 `./serve.sh 8766` 指定其他埠號（1–65535）。若同一埠號已有播放器，會直接開啟；若被其他程式占用，會提示改用其他埠號。指令檔可從任意工作目錄執行，檔案路徑也可包含空格。需要 Python 3 與 curl；YouTube 嵌入需要透過網址開啟，不能直接雙擊 HTML。
 
+## 尚未加入播放清單的歌曲
+
+下列 23 個音檔已放在 `audio/`，但還沒寫進播放器的播放清單（`pv.js` 的 `SONGS` 與 `v2.html` 的 `DEFAULT_SONGS`），所以網站上沒有曲號、也點不到。曲名與演唱者取自音檔本身的 ID3 標籤，時長由 ffprobe 量測；「素材」欄列出已經備妥、可以直接開工的部分，`.zwork/` 是本機暫存、不進版控。
+
+| 曲名 | 演唱／版本 | 時長 | 音檔 | 素材 |
+| --- | --- | ---: | --- | --- |
+| 爆竜戦隊アバレンジャー | 遠藤正明 // covered by 初瀬川岬×神代銀河 | 4:20 | `abaranger.mp3` | 字幕、填色時間軸、日中歌詞 |
+| 「CHANGE!!!!」 | アイドルマスター 765PRO ALLSTARS／蓮ノ空女学院スクールアイドルクラブ | 5:21 | `change-hasunosora.mp3` | `.zwork/change` |
+| ムリムリ進化論 | ナナヲアカリ × TVアニメ「わたしが恋人になれるわけないじゃん、ムリムリ!」 | 3:17 | `flirtflirt.mp3` | 角色立繪 26 張（`cast.json` 的 `flirtflirt` 群） |
+| 不完全燃焼 | 石川智晶 // covered by 凪原涼菜 | 4:05 | `fukanzen-nensho.mp3` | 日中歌詞、`.zwork/fukanzen-nensho` |
+| ぐろーりーぐろーいん☆DAYS | ミルキィホームズ | 3:30 | `guroori-gurooin-days.mp3` | 日中歌詞 |
+| はかりたい好感度 | marika thitose maayauthida | 3:47 | `hakari-tai-koufido.mp3` | 日中歌詞 |
+| 「ハッピーシンセサイザ」 | スリーズブーケが歌ってみた | 1:53 | `happy-synthesizer.mp3` | `.zwork/happy-synth` |
+| 恋の魔法 | Orange blossom、青柳柑奈(CV:MAKO)、藁園文花(CV:石川綾乃) | 4:35 | `koi-no-mahou.mp3` | 字幕、填色時間軸 |
+| コンビニバイト feat.かぴ | かぴ【HoneyWorks】 | 3:00 | `konbini-baito.mp3` | 字幕、填色時間軸 |
+| ミギヒダリ | 長瀬有花 | 3:03 | `migi-hidari.mp3` | 日中歌詞、`.zwork/migi-hidari` |
+| ミルキィ A GO GO | ミルキィホームズ | 4:13 | `milky-a-go-go.mp3` | `.zwork/milkyago`、`.zwork/milkyed` |
+| ミラクルショッピング ～ドン・キホーテのテーマ～ | 蓮ノ空女学院スクールアイドルクラブ | 3:58 | `miracle-shopping.mp3` | `.zwork/miracle-shopping` |
+| セイシュンビギナー! | フェザーズ | 3:27 | `seishun-beginner.mp3` | 日中歌詞、`.zwork/seishun` |
+| Snow halation | 蓮ノ空女学院スクールアイドルクラブが歌ってみた | 2:19 | `snow-halation.mp3` | ASR 稿、`.zwork/snowhalation` |
+| 添い遂げYO-YO!! | 正蔵(CV:三木眞一郎)＆イネ(CV:能登麻美子) | 3:48 | `soi-tosuge-yoyo.mp3` | — |
+| 大河よ共に泣いてくれ | Poppin'Party（Cover） | 3:28 | `taiga-tomo-ni-naite-kure.mp3` | `.zwork/taiga` |
+| トリセツ | 西野カナ // covered by 桜沢花音 | 4:15 | `torisetsu.mp3` | 字幕、填色時間軸、日中歌詞 |
+| 魚心くんソング | ゆきのかばん | 4:13 | `uogokoro-kun-song.mp3` | `.zwork/uogokoro` |
+| Whodunit night | Tantei Opera Milky Holmes Alternative ONE OP/ED | 3:40 | `whodunit-night.mp3` | 日中歌詞、`.zwork/whodunit` |
+| 優しさの理由 | ChouCho | 4:20 | `yasashisa-no-riyuu.mp3` | `.zwork/yasashisa` |
+| 始まりは君の空 | Liella! DOLLCHESTRAが歌ってみた | 2:17 | `始まりは君の空.mp3` | `.zwork/hajimari` |
+| ムリムリ進化論 | 同上 | 3:17 | `ムリムリ進化論.mp3` | 與 `flirtflirt.mp3` 位元相同 |
+| まどろみの約束 | 凪砂 NAGISA／魅音モモキュ（氷菓 cover） | 4:27 | `まどろみの約束 ⧸ 氷菓 cover by【凪砂 NAGISA、魅音モモキュ】.mp3` | — |
+
+另有 4 個音檔是播放清單裡同一首曲目的另一個檔名，播放器用的是右欄，可刪除：
+
+| 多餘檔名 | 播放清單實際使用 |
+| --- | --- |
+| `-Star Divine- フィナーレ.mp3` | `star-divine-finale.mp3` |
+| `thankful.mp3` | `egatae.mp3` |
+| `田中有紀「Treasure Chest」MUSIC VIDEO.mp3` | `Treasure Chest.mp3` |
+| `零 L.E.I ⧸ Enter（Animation Music Video）.mp3` | `Enter.mp3` |
+
+`flirtflirt.mp3` 與 `ムリムリ進化論.mp3` 位元完全相同（md5 一致），所以上面 23 個檔其實是 22 首不同錄音。
+
+要讓一首出現在播放清單，需要同時補上 `pv.js` 的 `SONGS` 條目（`file`／`subs`／`fill`）、`v2.html` 的 `DEFAULT_SONGS`、`subtitles/<file>.srt` 與 `assets/ref/<work>/` 的角色與時間軸，再依序執行 `node tools/build-track-durations.mjs`、`node tools/build-song-tables.mjs`、`node tools/build-about-stats.mjs`。
+
 ## 功能
 
 - 分類選單顯示曲號範圍，曲目選單顯示各版本的曲號。歌詞 PV 與人物 PV 都可用 `?track=1` 開啟第 01 首，既有的 `?song=` 書籤會開啟原先的歌曲。
