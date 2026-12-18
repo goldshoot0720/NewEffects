@@ -229,7 +229,7 @@ async function main() {
     }
   }
   const rows = Math.ceil(portraits.length / cols);
-  await sharp({
+  const atlas = await sharp({
     create: {
       width: cols * tile,
       height: rows * tile,
@@ -239,7 +239,11 @@ async function main() {
   })
     .composite(portraits)
     .webp({ quality: 88 })
-    .toFile(path.join(root, "portraits.webp"));
+    .toBuffer();
+  // Publish only after the encoder completes, even if a rebuild is interrupted.
+  const tmp = path.join(root, ".portraits-" + process.pid + ".webp");
+  fs.writeFileSync(tmp, atlas);
+  fs.renameSync(tmp, path.join(root, "portraits.webp"));
   fs.writeFileSync(manifest, JSON.stringify(cast, null, 1) + "\n");
   console.log("Cutouts:", portraits.length);
 }

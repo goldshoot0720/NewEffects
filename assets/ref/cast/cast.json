@@ -806,22 +806,6 @@
    "portrait": 51
   }
  ],
- "nemu": [
-  {
-   "file": "nemu-0.png",
-   "w": 209,
-   "h": 520,
-   "headX": 105,
-   "headY": 109,
-   "source": [
-    0,
-    0
-   ],
-   "sheet": "cast/nemu-0.png",
-   "intact": true,
-   "name": "封面少女"
-  }
- ],
  "growup": [
   {
    "file": "growup-0.png",
@@ -14559,7 +14543,7 @@
     156,
     0
    ],
-   "portrait": 927
+   "portrait": 933
   },
   {
    "name": "茅野カエデ",
@@ -14575,7 +14559,7 @@
     81,
     0
    ],
-   "portrait": 928
+   "portrait": 934
   },
   {
    "name": "赤羽業",
@@ -14591,7 +14575,7 @@
     65,
     0
    ],
-   "portrait": 929
+   "portrait": 935
   },
   {
    "name": "磯貝悠馬",
@@ -14607,7 +14591,7 @@
     132,
     0
    ],
-   "portrait": 930
+   "portrait": 936
   },
   {
    "name": "前原陽斗",
@@ -14623,7 +14607,7 @@
     0,
     0
    ],
-   "portrait": 931
+   "portrait": 937
   },
   {
    "name": "殺せんせー",
@@ -14639,7 +14623,7 @@
     0,
     2
    ],
-   "portrait": 932
+   "portrait": 938
   }
  ],
  "eromanga": [
@@ -14657,7 +14641,7 @@
     60,
     0
    ],
-   "portrait": 933
+   "portrait": 939
   },
   {
    "name": "和泉紗霧",
@@ -14673,7 +14657,7 @@
     62,
     90
    ],
-   "portrait": 934
+   "portrait": 940
   },
   {
    "name": "山田エルフ",
@@ -14689,7 +14673,7 @@
     23,
     18
    ],
-   "portrait": 935
+   "portrait": 941
   },
   {
    "name": "千寿ムラマサ",
@@ -14705,7 +14689,7 @@
     37,
     18
    ],
-   "portrait": 936
+   "portrait": 942
   },
   {
    "name": "神野めぐみ",
@@ -14721,7 +14705,7 @@
     59,
     16
    ],
-   "portrait": 937
+   "portrait": 943
   },
   {
    "name": "高砂智恵",
@@ -14737,7 +14721,7 @@
     60,
     0
    ],
-   "portrait": 938
+   "portrait": 944
   }
  ],
  "koe": [
@@ -14755,7 +14739,7 @@
     5
    ],
    "cv": "MAKO",
-   "portrait": 939
+   "portrait": 945
   },
   {
    "name": "牧野小鳥",
@@ -14771,7 +14755,7 @@
     28
    ],
    "cv": "島形麻衣奈",
-   "portrait": 940
+   "portrait": 946
   },
   {
    "name": "能家葉月",
@@ -14787,7 +14771,7 @@
     4
    ],
    "cv": "長妻樹里",
-   "portrait": 941
+   "portrait": 947
   }
  ],
  "makeine": [
@@ -14805,7 +14789,7 @@
     32,
     118
    ],
-   "portrait": 946
+   "portrait": 948
   },
   {
    "name": "焼塩檸檬",
@@ -14821,7 +14805,7 @@
     7,
     -11
    ],
-   "portrait": 947
+   "portrait": 949
   },
   {
    "name": "小鞠知花",
@@ -14837,7 +14821,7 @@
     56,
     199
    ],
-   "portrait": 948
+   "portrait": 950
   }
  ],
  "kotenbu": [
@@ -14855,7 +14839,7 @@
     24
    ],
    "cv": "中村悠一",
-   "portrait": 949
+   "portrait": 951
   },
   {
    "name": "千反田える",
@@ -14871,7 +14855,7 @@
     71
    ],
    "cv": "佐藤聡美",
-   "portrait": 950
+   "portrait": 952
   },
   {
    "name": "福部里志",
@@ -14887,7 +14871,7 @@
     52
    ],
    "cv": "阪口大助",
-   "portrait": 951
+   "portrait": 953
   },
   {
    "name": "伊原摩耶花",
@@ -14903,99 +14887,203 @@
     107
    ],
    "cv": "茅野愛衣",
-   "portrait": 952
+   "portrait": 954
   }
  ],
  "toshokan": [
   {
    "file": "toshokan-0.png",
-   "w": 144,
-   "h": 724,
-   "headX": 56,
-   "headY": 37,
+   "w": 233,
+   "h": 1087,
+   "headX": 82,
+   "headY": 6,
    "source": [
-    314,
-    57
+    153,
+    39
    ],
-   "sheet": "toshokan/keyvisual.png",
+   "sheet": "toshokan/lineup.png",
    "name": "笠原郁",
    "intact": true,
-   "cv": "井上麻里奈"
+   "cv": "井上麻里奈",
+   "portrait": 955
   },
   {
    "file": "toshokan-1.png",
-   "w": 113,
-   "h": 634,
-   "headX": 69,
-   "headY": 40,
+   "w": 253,
+   "h": 1034,
+   "headX": 93,
+   "headY": 7,
    "source": [
-    222,
-    88
+    99,
+    52
    ],
-   "sheet": "toshokan/keyvisual.png",
+   "sheet": "toshokan/lineup.png",
    "name": "柴崎麻子",
    "intact": true,
-   "cv": "沢城みゆき"
+   "cv": "沢城みゆき",
+   "portrait": 956
   },
   {
    "file": "toshokan-2.png",
-   "w": 98,
-   "h": 652,
-   "headX": 32,
-   "headY": 38,
+   "w": 378,
+   "h": 1112,
+   "headX": 172,
+   "headY": 13,
    "source": [
-    388,
-    52
+    0,
+    0
    ],
-   "sheet": "toshokan/keyvisual.png",
+   "sheet": "toshokan/lineup.png",
    "name": "玄田竜助",
    "intact": true,
-   "cv": "鈴森勘司"
+   "cv": "鈴森勘司",
+   "portrait": 957
   },
   {
    "file": "toshokan-3.png",
-   "w": 206,
-   "h": 585,
-   "headX": 128,
-   "headY": 34,
+   "w": 234,
+   "h": 1089,
+   "headX": 101,
+   "headY": 7,
    "source": [
-    36,
-    72
+    258,
+    32
    ],
-   "sheet": "toshokan/keyvisual.png",
+   "sheet": "toshokan/lineup.png",
    "name": "小牧幹久",
    "intact": true,
-   "cv": "石田彰"
+   "cv": "石田彰",
+   "portrait": 958
   },
   {
    "file": "toshokan-4.png",
-   "w": 117,
-   "h": 649,
-   "headX": 54,
-   "headY": 35,
+   "w": 232,
+   "h": 1049,
+   "headX": 91,
+   "headY": 7,
    "source": [
-    466,
-    76
+    206,
+    44
    ],
-   "sheet": "toshokan/keyvisual.png",
+   "sheet": "toshokan/lineup.png",
    "name": "堂上篤",
    "intact": true,
-   "cv": "前野智昭"
+   "cv": "前野智昭",
+   "portrait": 959
   },
   {
    "file": "toshokan-5.png",
-   "w": 214,
-   "h": 655,
-   "headX": 62,
-   "headY": 33,
+   "w": 251,
+   "h": 1112,
+   "headX": 113,
+   "headY": 6,
    "source": [
-    563,
-    68
+    311,
+    20
    ],
-   "sheet": "toshokan/keyvisual.png",
+   "sheet": "toshokan/lineup.png",
    "name": "手塚光",
    "intact": true,
-   "cv": "鈴木達央"
+   "cv": "鈴木達央",
+   "portrait": 960
+  }
+ ],
+ "c3bu": [
+  {
+   "name": "初瀬カリラ",
+   "cv": "茅野愛衣",
+   "sheet": "c3bu/karira.png",
+   "file": "c3bu-0.png",
+   "intact": true,
+   "w": 166,
+   "h": 532,
+   "headX": 66,
+   "headY": 60,
+   "source": [
+    -5,
+    -5
+   ],
+   "portrait": 961
+  },
+  {
+   "name": "陸奥ほのか",
+   "cv": "斎藤千和",
+   "sheet": "c3bu/honoka.png",
+   "file": "c3bu-1.png",
+   "intact": true,
+   "w": 158,
+   "h": 528,
+   "headX": 62,
+   "headY": 60,
+   "source": [
+    -5,
+    -5
+   ],
+   "portrait": 962
+  },
+  {
+   "name": "霧島れんと",
+   "cv": "西崎莉麻",
+   "sheet": "c3bu/rento.png",
+   "file": "c3bu-2.png",
+   "intact": true,
+   "w": 170,
+   "h": 541,
+   "headX": 77,
+   "headY": 61,
+   "source": [
+    -5,
+    -5
+   ],
+   "portrait": 963
+  },
+  {
+   "name": "鹿島そのら",
+   "cv": "沢城みゆき",
+   "sheet": "c3bu/sonora.png",
+   "file": "c3bu-3.png",
+   "intact": true,
+   "w": 262,
+   "h": 526,
+   "headX": 80,
+   "headY": 59,
+   "source": [
+    -5,
+    -5
+   ],
+   "portrait": 964
+  },
+  {
+   "name": "大和ゆら",
+   "cv": "牧野由依",
+   "sheet": "c3bu/yura.png",
+   "file": "c3bu-4.png",
+   "intact": true,
+   "w": 140,
+   "h": 518,
+   "headX": 71,
+   "headY": 58,
+   "source": [
+    -5,
+    -5
+   ],
+   "portrait": 965
+  },
+  {
+   "name": "日向八千代",
+   "cv": "米澤円",
+   "sheet": "c3bu/yachiyo.png",
+   "file": "c3bu-5.png",
+   "intact": true,
+   "w": 260,
+   "h": 564,
+   "headX": 135,
+   "headY": 64,
+   "source": [
+    -6,
+    -6
+   ],
+   "portrait": 966
   }
  ],
  "sabagebu": [
@@ -15007,13 +15095,13 @@
    "intact": true,
    "w": 125,
    "h": 448,
-   "headX": 94,
+   "headX": 61,
    "headY": 51,
    "source": [
     28,
     5
    ],
-   "portrait": 953
+   "portrait": 967
   },
   {
    "name": "鳳美煌",
@@ -15023,13 +15111,13 @@
    "intact": true,
    "w": 161,
    "h": 445,
-   "headX": 80,
+   "headX": 74,
    "headY": 51,
    "source": [
     1,
     8
    ],
-   "portrait": 954
+   "portrait": 968
   },
   {
    "name": "春日野うらら",
@@ -15039,13 +15127,13 @@
    "intact": true,
    "w": 118,
    "h": 410,
-   "headX": 95,
+   "headX": 62,
    "headY": 47,
    "source": [
     28,
     43
    ],
-   "portrait": 955
+   "portrait": 969
   },
   {
    "name": "経堂麻耶",
@@ -15055,13 +15143,13 @@
    "intact": true,
    "w": 173,
    "h": 458,
-   "headX": 131,
+   "headX": 128,
    "headY": 52,
    "source": [
     -2,
     -2
    ],
-   "portrait": 956
+   "portrait": 970
   },
   {
    "name": "豪徳寺かよ",
@@ -15071,13 +15159,13 @@
    "intact": true,
    "w": 108,
    "h": 381,
-   "headX": 91,
+   "headX": 52,
    "headY": 44,
    "source": [
     34,
     72
    ],
-   "portrait": 957
+   "portrait": 971
   },
   {
    "name": "カモ",
@@ -15087,13 +15175,13 @@
    "intact": true,
    "w": 237,
    "h": 270,
-   "headX": 143,
+   "headX": 117,
    "headY": 32,
    "source": [
     21,
     185
    ],
-   "portrait": 958
+   "portrait": 972
   },
   {
    "name": "園川かず江",
@@ -15103,13 +15191,13 @@
    "intact": true,
    "w": 131,
    "h": 454,
-   "headX": 147,
+   "headX": 75,
    "headY": 52,
    "source": [
     67,
     5
    ],
-   "portrait": 959
+   "portrait": 973
   },
   {
    "name": "佐倉江那",
@@ -15119,13 +15207,13 @@
    "intact": true,
    "w": 157,
    "h": 418,
-   "headX": 165,
+   "headX": 109,
    "headY": 48,
    "source": [
     51,
     41
    ],
-   "portrait": 960
+   "portrait": 974
   },
   {
    "name": "羽黒露世理亜",
@@ -15135,13 +15223,13 @@
    "intact": true,
    "w": 171,
    "h": 350,
-   "headX": 152,
+   "headX": 69,
    "headY": 41,
    "source": [
     78,
     109
    ],
-   "portrait": 961
+   "portrait": 975
   },
   {
    "name": "石動やよい",
@@ -15151,13 +15239,13 @@
    "intact": true,
    "w": 136,
    "h": 435,
-   "headX": 160,
+   "headX": 77,
    "headY": 50,
    "source": [
     78,
     24
    ],
-   "portrait": 962
+   "portrait": 976
   },
   {
    "name": "からあげ☆レモン",
@@ -15167,13 +15255,13 @@
    "intact": true,
    "w": 236,
    "h": 459,
-   "headX": 138,
+   "headX": 112,
    "headY": 52,
    "source": [
     21,
     0
    ],
-   "portrait": 963
+   "portrait": 977
   },
   {
    "name": "ヤミー",
@@ -15183,111 +15271,194 @@
    "intact": true,
    "w": 161,
    "h": 440,
-   "headX": 172,
+   "headX": 99,
    "headY": 50,
    "source": [
     68,
     19
    ],
-   "portrait": 964
+   "portrait": 978
   }
  ],
- "c3bu": [
+ "nemu": [
   {
-   "name": "初瀬カリラ",
-   "cv": "茅野愛衣",
-   "sheet": "c3bu/karira.png",
-   "file": "c3bu-0.png",
-   "intact": true,
-   "w": 164,
-   "h": 540,
-   "headX": 65,
-   "headY": 61,
+   "file": "nemu-0.png",
+   "w": 209,
+   "h": 520,
+   "headX": 105,
+   "headY": 109,
    "source": [
-    -5,
-    -5
+    0,
+    0
    ],
-   "portrait": 965
+   "sheet": "cast/nemu-0.png",
+   "intact": true,
+   "name": "封面少女",
+   "portrait": 979
+  }
+ ],
+ "loveflops": [
+  {
+   "name": "和泉沢愛生",
+   "cv": "伊藤美来",
+   "sheet": "loveflops/p_002.png",
+   "file": "loveflops-0.png",
+   "intact": true,
+   "w": 354,
+   "h": 918,
+   "headX": 205,
+   "headY": 103,
+   "source": [
+    -9,
+    -9
+   ],
+   "portrait": 980
   },
   {
-   "name": "陸奥ほのか",
-   "cv": "斎藤千和",
-   "sheet": "c3bu/honoka.png",
-   "file": "c3bu-1.png",
+   "name": "アメリア・アーヴィング",
+   "cv": "竹達彩奈",
+   "sheet": "loveflops/p_003.png",
+   "file": "loveflops-1.png",
    "intact": true,
-   "w": 166,
-   "h": 550,
-   "headX": 65,
-   "headY": 62,
+   "w": 451,
+   "h": 866,
+   "headX": 319,
+   "headY": 97,
    "source": [
-    -5,
-    -5
+    -8,
+    -8
    ],
-   "portrait": 966
+   "portrait": 981
   },
   {
-   "name": "霧島れんと",
-   "cv": "西崎莉麻",
-   "sheet": "c3bu/rento.png",
-   "file": "c3bu-2.png",
+   "name": "イリーナ・イリューヒナ",
+   "cv": "高橋李依",
+   "sheet": "loveflops/p_004.png",
+   "file": "loveflops-2.png",
    "intact": true,
-   "w": 152,
-   "h": 550,
-   "headX": 69,
-   "headY": 62,
+   "w": 221,
+   "h": 866,
+   "headX": 121,
+   "headY": 97,
    "source": [
-    -5,
-    -5
+    -8,
+    -8
    ],
-   "portrait": 967
+   "portrait": 982
   },
   {
-   "name": "鹿島そのら",
-   "cv": "沢城みゆき",
-   "sheet": "c3bu/sonora.png",
-   "file": "c3bu-3.png",
+   "name": "バイ・モンファ",
+   "cv": "金元寿子",
+   "sheet": "loveflops/p_005.png",
+   "file": "loveflops-3.png",
    "intact": true,
-   "w": 167,
-   "h": 540,
-   "headX": 51,
-   "headY": 61,
+   "w": 282,
+   "h": 866,
+   "headX": 142,
+   "headY": 97,
    "source": [
-    -5,
-    -5
+    -8,
+    -8
    ],
-   "portrait": 968
+   "portrait": 983
   },
   {
-   "name": "大和ゆら",
-   "cv": "牧野由依",
-   "sheet": "c3bu/yura.png",
-   "file": "c3bu-4.png",
+   "name": "カリン・イステル",
+   "cv": "高野麻里佳",
+   "sheet": "loveflops/p_006.png",
+   "file": "loveflops-4.png",
    "intact": true,
-   "w": 124,
-   "h": 537,
-   "headX": 63,
-   "headY": 60,
+   "w": 350,
+   "h": 866,
+   "headX": 233,
+   "headY": 97,
    "source": [
-    -5,
-    -5
+    -8,
+    -8
    ],
-   "portrait": 969
+   "portrait": 984
+  }
+ ],
+ "girlfriend": [
+  {
+   "name": "椎名心実",
+   "cv": "佐藤聡美",
+   "sheet": "girlfriend/p_002.png",
+   "file": "girlfriend-0.png",
+   "intact": true,
+   "w": 404,
+   "h": 1042,
+   "headX": 246,
+   "headY": 117,
+   "source": [
+    56,
+    -2
+   ],
+   "portrait": 985
   },
   {
-   "name": "日向八千代",
-   "cv": "米澤円",
-   "sheet": "c3bu/yachiyo.png",
-   "file": "c3bu-5.png",
+   "name": "櫻井明音",
+   "cv": "佐藤利奈",
+   "sheet": "girlfriend/p_003.png",
+   "file": "girlfriend-1.png",
    "intact": true,
-   "w": 264,
-   "h": 568,
-   "headX": 137,
-   "headY": 64,
+   "w": 437,
+   "h": 1077,
+   "headX": 311,
+   "headY": 121,
    "source": [
-    -6,
-    -6
+    -10,
+    -10
    ],
-   "portrait": 970
+   "portrait": 986
+  },
+  {
+   "name": "村上文緒",
+   "cv": "名塚佳織",
+   "sheet": "girlfriend/p_004.png",
+   "file": "girlfriend-2.png",
+   "intact": true,
+   "w": 397,
+   "h": 1035,
+   "headX": 238,
+   "headY": 117,
+   "source": [
+    61,
+    1
+   ],
+   "portrait": 987
+  },
+  {
+   "name": "クロエ・ルメール",
+   "cv": "丹下桜",
+   "sheet": "girlfriend/p_005.png",
+   "file": "girlfriend-3.png",
+   "intact": true,
+   "w": 441,
+   "h": 1075,
+   "headX": 285,
+   "headY": 121,
+   "source": [
+    11,
+    -4
+   ],
+   "portrait": 988
+  },
+  {
+   "name": "望月エレナ",
+   "cv": "原田ひとみ",
+   "sheet": "girlfriend/p_006.png",
+   "file": "girlfriend-4.png",
+   "intact": true,
+   "w": 364,
+   "h": 1066,
+   "headX": 165,
+   "headY": 120,
+   "source": [
+    128,
+    -3
+   ],
+   "portrait": 989
   }
  ]
 }
