@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 271 個不同曲名、272 個可播放版本，總時長 17:19:31。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 272 個不同曲名、273 個可播放版本，總時長 17:23:00。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -275,3 +275,4 @@
 | 270 | [あいらびゅ♡](https://neweffects.vercel.app/pv.html?track=270) | 水萌汐・火威灯・月見るな・日向春 |
 | 271 | [あまのじゃく](https://neweffects.vercel.app/pv.html?track=271) | 小玉ひかり |
 | 272 | [Paraglider](https://neweffects.vercel.app/pv.html?track=272) | 石原夏織 |
+| 273 | [#夢は短し恋せよ乙女](https://neweffects.vercel.app/pv.html?track=273) | 夏川愛華（CV：涼本あきほ） |

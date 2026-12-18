@@ -196,6 +196,7 @@ window.TrackSeconds = Object.freeze({
   "whodunit-night.mp3": 220.009083,
   "yes-we-are.mp3": 248.586667,
   "yomosugara.mp3": 236.768,
+  "yume-wa-mijikashi.mp3": 209.223417,
   "yurariyureru.mp3": 208,
   "zutto.mp3": 221.007542,
   "zzz.mp3": 250.79875,
