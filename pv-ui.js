@@ -188,6 +188,17 @@
         ['lily', '星川リリィ', '7.php'],
       ],
     },
+    hyouka: {
+      url: 'https://kotenbu.com/chara/',
+      credit: '©米澤穂信・角川書店／神山高校古典部OB会',
+      // 官方角色頁是一張三面設定圖，圖檔取自京都アニメーション的角色頁。
+      cast: [
+        ['hotaro', '折木奉太郎', 'hotaro.html'],
+        ['eru', '千反田える', 'eru.html'],
+        ['satoshi', '福部里志', 'satoshi.html'],
+        ['mayaka', '伊原摩耶花', 'mayaka.html'],
+      ],
+    },
   };
   function drawProfiles({ art, series }) {
     const group = profiles[art];

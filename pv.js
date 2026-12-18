@@ -17,6 +17,8 @@ const $ = s => document.querySelector(s);
 
 // 主視覺：參考圖與臉部座標（Ken Burns 鏡頭的目標）；cast 第一位是主唱，sprite 由 tools/cutout.mjs 從參考圖去背
 const ARTS = {
+  // 氷菓：官方角色立繪的四人合圖（雪白的天光往下轉成琥珀色）
+  hyouka: {"src":"assets/ref/hyouka/group.png","crop":[0,0,1920,1080],"faces":[[715,454],[1210,455],[243,268],[1716,270]]},
   zls: {"src":"assets/ref/zls/group7.png","crop":[0,0,1920,1080],"faces":[[695,454],[235,454],[1220,454],[315,268],[958,268],[1672,454],[1604,268]]},
   // 小島食品工場社歌：專輯《ゾンビランドサガ リベンジ フランシュシュ The Best Revenge》的官方封面
   zlsKv: {"src":"assets/ref/zls/best-revenge.jpg","crop":[0,0,720,720],"faces":[[82,315],[310,355],[215,377],[110,453],[440,305],[657,513],[570,120]]},
@@ -28,6 +30,10 @@ const ARTS = {
   ansatsu: {"src":"assets/ref/ansatsu/group.png","crop":[0,0,1920,1080],"faces":[[149,272],[520,271],[869,272],[1240,272],[1699,272]]},
   // 青春…サツバツ論！：殺せんせー站在正中間的五人＋老師群像（唱片封面的黃黑配色）
   ansatsuOp: {"src":"assets/ref/ansatsu/group-op.png","crop":[0,0,1920,1080],"faces":[[123,469],[375,482],[616,443],[1036,657],[1406,457],[1738,443]]},
+  // 負けヒロインが多すぎる！：三位女主角站在青空下的加油應援草地（焼塩檸檬站中間）
+  makeine: {"src":"assets/ref/makeine/group.png","crop":[0,0,1920,1080],"faces":[[475,318],[991,246],[1456,318]]},
+  // feel my soul：官方單曲封面（小鞠知花在圖書館裡，紅框），臉在中央偏右
+  makeineSoul: {"src":"assets/ref/makeine/feel-my-soul.jpg","crop":[0,0,720,720],"faces":[[390,310]]},
   egatae: {"src":"assets/ref/cast/egatae-0.png","crop":[0,0,401,976],"faces":[[198,94]]},
   imouza: {"src":"assets/ref/cast/imouza-0.png","crop":[0,0,372,1462],"faces":[[213,99]]},
   gnosina: {src:'assets/ref/gnosina/cover.webp', crop:[0,0,720,720], faces:[[159,230],[374,197],[567,222],[169,405],[365,427],[547,397]]},
@@ -1157,6 +1163,10 @@ const SONGS = [
   {"title":"イカの魂無駄にはしない〜小島食品工場株式会社社歌〜","originalArtist":"小島食品工場スタッフ","ver":"小島食品工場スタッフ","file":"ika-no-tamashii","subs":"ika-no-tamashii.srt","fill":"assets/ref/zls/ika-no-tamashii.json","theme":"sakana","art":"zlsKv","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ゾンビランドサガ リベンジ","tv":"ゾンビランドサガ リベンジ","kicker":"第1話 挿入歌","category":{"kind":"anime","label":"ゾンビランドサガ リベンジ"},"cast":[["zls",0,"源さくら","#e05a7d"],["zls",1,"巽幸太郎","#8f8fa6"],["zls",2,"水野愛","#3b6ea8"],["zls",3,"二階堂サキ","#e0a13c"],["zls",4,"紺野純子","#7fa8c9"],["zls",5,"ゆうぎり","#c76a52"],["zls",6,"星川リリィ","#7f6ad6"]]},
   {"title":"青春…サツバツ論！","originalArtist":"3年E組うた担","ver":"3年E組うた担（渚&茅野&業&磯貝&前原）","file":"satsubatsu-ron","subs":"satsubatsu-ron.srt","fill":"assets/ref/ansatsu/satsubatsu-ron.json","theme":"satsubatsu","art":"ansatsuOp","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"暗殺教室","tv":"暗殺教室 第1期","kicker":"OP","category":{"kind":"anime","label":"暗殺教室"},"cast":[["ansatsuOp",0,"潮田渚","#4c60ae"],["ansatsuOp",1,"茅野カエデ","#dd5375"],["ansatsuOp",2,"赤羽業","#307183"],["ansatsuOp",3,"磯貝悠馬","#b8822c"],["ansatsuOp",4,"前原陽斗","#9250b4"],["ansatsuOp",5,"殺せんせー","#f2c744"]]},
   {"title":"バイバイYESTERDAY","originalArtist":"3年E組うた担","ver":"3年E組うた担（渚&茅野&業&磯貝&前原）","file":"bye-bye-yesterday","subs":"bye-bye-yesterday.srt","fill":"assets/ref/ansatsu/bye-bye-yesterday.json","theme":"ansatsu","art":"ansatsu","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"暗殺教室","tv":"暗殺教室 第2期","kicker":"新OP","category":{"kind":"anime","label":"暗殺教室"},"cast":[["ansatsu",0,"潮田渚","#4c60ae"],["ansatsu",1,"茅野カエデ","#dd5375"],["ansatsu",2,"赤羽業","#307183"],["ansatsu",3,"磯貝悠馬","#b8822c"],["ansatsu",4,"前原陽斗","#9250b4"]]},
+  {"title":"CRAZY FOR YOU","originalArtist":"焼塩檸檬（CV：若山詩音）","ver":"焼塩檸檬（CV：若山詩音）","file":"crazy-for-you","subs":"crazy-for-you.srt","fill":"assets/ref/makeine/crazy-for-you.json","theme":"makeine","art":"makeine","lead":1,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"負けヒロインが多すぎる！","tv":"負けヒロインが多すぎる！","kicker":"ED2","category":{"kind":"anime","label":"負けヒロインが多すぎる！"},"cast":[["makeine",0,"八奈見杏菜","#4c60ae"],["makeine",1,"焼塩檸檬","#dd5375"],["makeine",2,"小鞠知花","#307183"]]},
+  {"title":"feel my soul","originalArtist":"YUI","ver":"小鞠知花（CV：寺澤百花）","file":"feel-my-soul","subs":"feel-my-soul.srt","fill":"assets/ref/makeine/feel-my-soul.json","theme":"makeineSoul","art":"makeineSoul","lead":2,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"負けヒロインが多すぎる！","tv":"負けヒロインが多すぎる！","kicker":"ED3","category":{"kind":"anime","label":"負けヒロインが多すぎる！"},"cast":[["makeine",0,"八奈見杏菜","#4c60ae"],["makeine",1,"焼塩檸檬","#dd5375"],["makeine",2,"小鞠知花","#307183"]]},
+  {"title":"優しさの理由","originalArtist":"ChouCho","ver":"ChouCho","file":"yasashisa-no-riyuu","subs":"yasashisa-no-riyuu.srt","fill":"assets/ref/hyouka/yasashisa.json","theme":"notenki","art":"hyouka","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"氷菓","tv":"氷菓","kicker":"OP","category":{"kind":"anime","label":"氷菓"},"cast":[["hyouka",0,"折木奉太郎","#4c60ae"],["hyouka",1,"千反田える","#dd5375"],["hyouka",2,"福部里志","#b8822c"],["hyouka",3,"伊原摩耶花","#307183"]]},
+  {"title":"明日も","originalArtist":"SHISHAMO","ver":"小鞠知花（CV：寺澤百花）","file":"ashitamo","subs":"ashitamo.srt","fill":"assets/ref/makeine/ashitamo.json","theme":"makeine","art":"makeine","lead":2,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"負けヒロインが多すぎる！","tv":"負けヒロインが多すぎる！","kicker":"カバーソング","category":{"kind":"anime","label":"負けヒロインが多すぎる！"},"cast":[["makeine",0,"八奈見杏菜","#4c60ae"],["makeine",1,"焼塩檸檬","#dd5375"],["makeine",2,"小鞠知花","#307183"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1293,7 +1303,11 @@ const THEMES = {
   ansatsu:  {sky: ['#3a1636', '#d9709a', '#ffd9e4'], pastel: ['#fff4f8', '#ffe0ec'], accent: '#ffd166', accent2: '#ff6f9c', cool: '#9fd8ff', deep: '#2a0f28', particle: 'petal'},
   // 青春…サツバツ論！：暗殺教室第一期 OP。唱片封面的黃黑配色，
   // 炭黑的底往上翻成夕陽黃，殺せんせー的亮黃配著攻擊的橘紅
-  satsubatsu:{sky: ['#1c1405', '#8a6410', '#ffd83d'], pastel: ['#fff8e2', '#ffeab4'], accent: '#ffd83d', accent2: '#ff5f3d', cool: '#7fd8ff', deep: '#120e05', particle: 'spark'}
+  satsubatsu:{sky: ['#1c1405', '#8a6410', '#ffd83d'], pastel: ['#fff8e2', '#ffeab4'], accent: '#ffd83d', accent2: '#ff5f3d', cool: '#7fd8ff', deep: '#120e05', particle: 'spark'},
+  // 負けヒロインが多すぎる！：放學後操場的晴空往下轉成加油應援的青草，配專輯的青綠
+  makeine:  {sky: ['#0c4a86', '#4fb2ea', '#f2fbe8'], pastel: ['#fbfff2', '#e6f6ff'], accent: '#9ed64a', accent2: '#ff7b54', cool: '#8fe4ff', deep: '#0a2c52', particle: 'spark'},
+  // feel my soul：單曲封面的紅框與夕照的書庫，深紅往上翻成奶油色的光
+  makeineSoul: {sky: ['#2b0710', '#8f1f2c', '#ffe3c6'], pastel: ['#fff6ec', '#ffe0d4'], accent: '#ff7b54', accent2: '#ffc857', cool: '#9fd8ff', deep: '#190409', particle: 'petal'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

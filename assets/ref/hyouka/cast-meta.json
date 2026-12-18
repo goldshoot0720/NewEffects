@@ -1,0 +1,30 @@
+[
+ {
+  "key": "hotaro",
+  "name": "折木奉太郎",
+  "cv": "中村悠一",
+  "page": "https://kotenbu.com/chara/hotaro.html",
+  "source": "/kotenbu/img/character/oreki/01.png"
+ },
+ {
+  "key": "eru",
+  "name": "千反田える",
+  "cv": "佐藤聡美",
+  "page": "https://kotenbu.com/chara/eru.html",
+  "source": "/kotenbu/img/character/chitanda/01.png"
+ },
+ {
+  "key": "satoshi",
+  "name": "福部里志",
+  "cv": "阪口大助",
+  "page": "https://kotenbu.com/chara/satoshi.html",
+  "source": "/kotenbu/img/character/fukube/01.png"
+ },
+ {
+  "key": "mayaka",
+  "name": "伊原摩耶花",
+  "cv": "茅野愛衣",
+  "page": "https://kotenbu.com/chara/mayaka.html",
+  "source": "/kotenbu/img/character/ibara/01.png"
+ }
+]

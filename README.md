@@ -43,7 +43,7 @@
 
 ## 歌曲清單
 
-**共 290 個可播放版本，涵蓋 289 個不同曲名，總時長 18:23:38。** 各版本按播放器的分類與曲目順序編為 01–290，點選歌名即可播放。
+**共 294 個可播放版本，涵蓋 293 個不同曲名，總時長 18:42:03。** 各版本按播放器的分類與曲目順序編為 01–294，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -338,6 +338,10 @@
 | 288 | [FLAGをはためかせろ](https://neweffects.vercel.app/pv.html?track=288) | フランシュシュ |
 | 289 | [青春…サツバツ論！](https://neweffects.vercel.app/pv.html?track=289) | 3年E組うた担（渚&茅野&業&磯貝&前原） |
 | 290 | [バイバイYESTERDAY](https://neweffects.vercel.app/pv.html?track=290) | 3年E組うた担（渚&茅野&業&磯貝&前原） |
+| 291 | [CRAZY FOR YOU](https://neweffects.vercel.app/pv.html?track=291) | 焼塩檸檬（CV：若山詩音） |
+| 292 | [feel my soul](https://neweffects.vercel.app/pv.html?track=292) | 小鞠知花（CV：寺澤百花） |
+| 293 | [明日も](https://neweffects.vercel.app/pv.html?track=293) | 小鞠知花（CV：寺澤百花） |
+| 294 | [優しさの理由](https://neweffects.vercel.app/pv.html?track=294) | ChouCho |
 
 ```bash
 ./serve.sh
@@ -349,7 +353,7 @@ macOS 也可雙擊 `啟動播放器.command`，會在終端機啟動伺服器並
 
 ## 尚未加入播放清單的歌曲
 
-下列 23 個音檔已放在 `audio/`，但還沒寫進播放器的播放清單（`pv.js` 的 `SONGS` 與 `v2.html` 的 `DEFAULT_SONGS`），所以網站上沒有曲號、也點不到。曲名與演唱者取自音檔本身的 ID3 標籤，時長由 ffprobe 量測；「素材」欄列出已經備妥、可以直接開工的部分，`.zwork/` 是本機暫存、不進版控。
+下列 24 個音檔已放在 `audio/`，但還沒寫進播放器的播放清單（`pv.js` 的 `SONGS` 與 `v2.html` 的 `DEFAULT_SONGS`），所以網站上沒有曲號、也點不到。曲名與演唱者取自音檔本身的 ID3 標籤，時長由 ffprobe 量測；「素材」欄列出已經備妥、可以直接開工的部分，`.zwork/` 是本機暫存、不進版控。
 
 | 曲名 | 演唱／版本 | 時長 | 音檔 | 素材 |
 | --- | --- | ---: | --- | --- |
@@ -365,6 +369,8 @@ macOS 也可雙擊 `啟動播放器.command`，會在終端機啟動伺服器並
 | ミギヒダリ | 長瀬有花 | 3:03 | `migi-hidari.mp3` | 日中歌詞、`.zwork/migi-hidari` |
 | ミルキィ A GO GO | ミルキィホームズ | 4:13 | `milky-a-go-go.mp3` | `.zwork/milkyago`、`.zwork/milkyed` |
 | ミラクルショッピング ～ドン・キホーテのテーマ～ | 蓮ノ空女学院スクールアイドルクラブ | 3:58 | `miracle-shopping.mp3` | `.zwork/miracle-shopping` |
+| リルラ リルハ | 八奈見杏菜 | 3:50 | `rirura-riruha.mp3` | — |
+| 最上級に可愛いの！ | 八奈見杏菜(CV:遠藤ひかる)、焼塩檸檬(CV:若山詩音)、小鞠知花(CV:寺澤百花) | 3:14 | `saijoukyuuni-kawaiino.mp3` | 日中歌詞 |
 | セイシュンビギナー! | フェザーズ | 3:27 | `seishun-beginner.mp3` | 日中歌詞、`.zwork/seishun` |
 | Snow halation | 蓮ノ空女学院スクールアイドルクラブが歌ってみた | 2:19 | `snow-halation.mp3` | ASR 稿、`.zwork/snowhalation` |
 | 添い遂げYO-YO!! | 正蔵(CV:三木眞一郎)＆イネ(CV:能登麻美子) | 3:48 | `soi-tosuge-yoyo.mp3` | — |
@@ -372,7 +378,6 @@ macOS 也可雙擊 `啟動播放器.command`，會在終端機啟動伺服器並
 | トリセツ | 西野カナ // covered by 桜沢花音 | 4:15 | `torisetsu.mp3` | 字幕、填色時間軸、日中歌詞 |
 | 魚心くんソング | ゆきのかばん | 4:13 | `uogokoro-kun-song.mp3` | `.zwork/uogokoro` |
 | Whodunit night | Tantei Opera Milky Holmes Alternative ONE OP/ED | 3:40 | `whodunit-night.mp3` | 日中歌詞、`.zwork/whodunit` |
-| 優しさの理由 | ChouCho | 4:20 | `yasashisa-no-riyuu.mp3` | `.zwork/yasashisa` |
 | 始まりは君の空 | Liella! DOLLCHESTRAが歌ってみた | 2:17 | `始まりは君の空.mp3` | `.zwork/hajimari` |
 | ムリムリ進化論 | 同上 | 3:17 | `ムリムリ進化論.mp3` | 與 `flirtflirt.mp3` 位元相同 |
 | まどろみの約束 | 凪砂 NAGISA／魅音モモキュ（氷菓 cover） | 4:27 | `まどろみの約束 ⧸ 氷菓 cover by【凪砂 NAGISA、魅音モモキュ】.mp3` | — |
@@ -386,7 +391,7 @@ macOS 也可雙擊 `啟動播放器.command`，會在終端機啟動伺服器並
 | `田中有紀「Treasure Chest」MUSIC VIDEO.mp3` | `Treasure Chest.mp3` |
 | `零 L.E.I ⧸ Enter（Animation Music Video）.mp3` | `Enter.mp3` |
 
-`flirtflirt.mp3` 與 `ムリムリ進化論.mp3` 位元完全相同（md5 一致），所以上面 23 個檔其實是 22 首不同錄音。
+`flirtflirt.mp3` 與 `ムリムリ進化論.mp3` 位元完全相同（md5 一致），所以上面 24 個檔其實是 23 首不同錄音。
 
 要讓一首出現在播放清單，需要同時補上 `pv.js` 的 `SONGS` 條目（`file`／`subs`／`fill`）、`v2.html` 的 `DEFAULT_SONGS`、`subtitles/<file>.srt` 與 `assets/ref/<work>/` 的角色與時間軸，再依序執行 `node tools/build-track-durations.mjs`、`node tools/build-song-tables.mjs`、`node tools/build-about-stats.mjs`。
 

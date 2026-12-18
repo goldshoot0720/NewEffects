@@ -5,6 +5,8 @@
   // best4u 依主唱選單：小日向理瀬、葉山陽和、前原純華、小鷹咲希、橘雪乃、御社智
   // anaru 是「生徒会にも穴はある！」六人，lucky 是招財喵布布八人，都只在該首歌使用
   const SETS = {
+    // 氷菓：古典部四人（折木奉太郎、千反田える、福部里志、伊原摩耶花）
+    hyouka: {"sheet":"hyouka","idx":[0,1,2,3]},
     zls: {"sheet":"zls","idx":[0,1,2,3,4,5,6]},
     yumemiru: {"sheet":"yumemiru","idx":[0]},
     osalove: {"sheet":"osalove","idx":[0]},
@@ -119,7 +121,9 @@
     mobseka: {sheet: 'mobseka', idx: [0, 1, 2, 3, 4, 5, 6, 7, 8]},
     goddess: {sheet: 'goddess', idx: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]},
     // ゾンビランドサガ：官方角色總覽上的十人全員
-    zls: {sheet: 'zls', idx: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}
+    zls: {sheet: 'zls', idx: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]},
+    // 負けヒロインが多すぎる！：三位女主角（八奈見杏菜・焼塩檸檬・小鞠知花）
+    makeine: {sheet: 'makeine', idx: [0, 1, 2]}
   };
   const actors = Object.fromEntries(Object.keys(SETS).map(name=>[name,[]]));
   let active = 'best4u';
