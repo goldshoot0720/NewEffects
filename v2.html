@@ -802,6 +802,7 @@ const DEFAULT_SONGS = [
   {"id":"HareruKanaaGirlfriend","title":"はれるかなぁ [椎名心実（CV：佐藤聡美）]","audio":"hareru-kanaa.mp3","subs":"hareru-kanaa.srt","fill":"assets/ref/girlfriend/hareru-kanaa.json","cover":"assets/ref/girlfriend/group.png","lead":0,"cast":"girlfriend","category":{"kind":"anime","label":"ガールフレンド（仮）"},"originalArtist":"椎名心実（CV：佐藤聡美）"},
   {"id":"obq8JXSvUrc","title":"爆竜戦隊アバレンジャー [初瀬川岬×神代銀河]","audio":"abaranger.mp3","subs":"abaranger.srt","fill":"assets/ref/abaranger/abaranger.json","cover":"assets/ref/cast/songPins-0.png","lead":0,"cast":"pin0","category":{"kind":"anime","label":"爆竜戦隊アバレンジャー"},"originalArtist":"遠藤正明"},
   {"id":"VJHKDliJqlQ","title":"明日でいいから [Happy Clover]","audio":"ashitadeiikara-happy-clover.mp3","subs":"ashitadeiikara-happy-clover.srt","fill":"assets/ref/timings/ashitadeiikara-happy-clover.json","cover":"assets/ref/cast/songPins-1.png","lead":0,"cast":"pin1","category":{"kind":"anime","label":"あんハピ♪"},"originalArtist":"Happy Clover"},
+  {"id":"xHlRTA0-f2g","title":"CHANGE!!!! [蓮ノ空女学院スクールアイドルクラブ]","audio":"change-hasunosora.mp3","subs":"change-hasunosora.srt","fill":"assets/ref/timings/change-hasunosora.json","cover":"assets/ref/cast/hasunosora-0.png","lead":0,"cast":"hasunosora","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"originalArtist":"765PRO ALLSTARS"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -966,6 +967,7 @@ $('#srcSeg').addEventListener('click', e => {
   applySource(curSong, was, t);
 });
 const LEAD_NAMES = {
+  hasunosora:["日野下花帆","乙宗梢","百生吟子","村野さやか","夕霧綴理","徒町小鈴","大沢瑠璃乃","藤島慈","安養寺姫芽"],
   pin1:["四つ葉"],
   pin0:["爆竜"],
   makeineAnna:["八奈見杏菜"],
