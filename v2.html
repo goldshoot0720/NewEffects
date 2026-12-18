@@ -829,6 +829,7 @@ const DEFAULT_SONGS = [
   {"id":"zVBCveF77as","title":"始まりは君の空 [DOLLCHESTRA]","audio":"始まりは君の空.mp3","subs":"hajimari-kimi-no-sora.srt","fill":"assets/ref/timings/hajimari-kimi-no-sora.json","cover":"assets/ref/cast/hasunosora-3.png","lead":0,"cast":"dollchestra","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"originalArtist":"Liella!"},
   {"id":"zf6uvngHrQg","title":"弾けろ！しーきゅーぶ！ [ステラ女学院高等科C3部]","audio":"弾けろ!しーきゅーぶ!.mp3","subs":"hajikero-shikyubu.srt","fill":"assets/ref/timings/hajikero-shikyubu.json","cover":"assets/ref/cast/c3bu-4.png","lead":4,"cast":"c3bu","category":{"kind":"anime","label":"ステラ女学院高等科C3部"},"originalArtist":"ステラ女学院高等科C3部"},
   {"id":"fYHvCryTS_U","title":"全部ホントで全部ウソ [シルフィー カバー]","audio":"zenbu-honto-sylphy.mp3","subs":"zenbu-honto-sylphy.srt","fill":"assets/ref/timings/zenbu-honto-sylphy.json","cover":"assets/ref/cast/sylphy-0.png","lead":0,"cast":"sylphy","category":{"kind":"artist","label":"シルフィー"},"originalArtist":"ナナヲアカリ"},
+  {"id":"IEEJA1ZeQaI","title":"恋愛脳 [ナナヲアカリ]","audio":"renai-nou.mp3","subs":"renai-nou.srt","fill":"assets/ref/timings/renai-nou.json","cover":"assets/ref/cast/engageKiss-0.png","lead":0,"cast":"engageKiss","category":{"kind":"anime","label":"Engage Kiss"},"originalArtist":"ナナヲアカリ"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -993,6 +994,7 @@ $('#srcSeg').addEventListener('click', e => {
   applySource(curSong, was, t);
 });
 const LEAD_NAMES = {
+  engageKiss:["キサラ","緒方シュウ","夕桐アヤノ","シャロン・ホーリーグレイル"],
   sylphy:["シルフィー","ツインテール","ミントパーカー","お団子ヘア","ゴーグル犬","袴スタイル","リボン制服"],
   c3bu:["初瀬カリラ","陸奥ほのか","霧島れんと","鹿島そのら","大和ゆら","日向八千代"],
   dollchestra:["村野さやか","夕霧綴理","徒町小鈴"],

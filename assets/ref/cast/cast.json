@@ -15980,5 +15980,67 @@
    "h": 668,
    "portrait": 1023
   }
+ ],
+ "engageKiss": [
+  {
+   "file": "engageKiss-0.png",
+   "headX": 209,
+   "headY": 82,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/engageKiss-0.png",
+   "intact": true,
+   "name": "キサラ",
+   "w": 355,
+   "h": 843,
+   "portrait": 1024
+  },
+  {
+   "file": "engageKiss-1.png",
+   "headX": 127,
+   "headY": 94,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/engageKiss-1.png",
+   "intact": true,
+   "name": "緒方シュウ",
+   "w": 292,
+   "h": 890,
+   "portrait": 1025
+  },
+  {
+   "file": "engageKiss-2.png",
+   "headX": 167,
+   "headY": 79,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/engageKiss-2.png",
+   "intact": true,
+   "name": "夕桐アヤノ",
+   "w": 313,
+   "h": 860,
+   "portrait": 1026
+  },
+  {
+   "file": "engageKiss-3.png",
+   "headX": 149,
+   "headY": 80,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/engageKiss-3.png",
+   "intact": true,
+   "name": "シャロン・ホーリーグレイル",
+   "w": 298,
+   "h": 855,
+   "portrait": 1027
+  }
  ]
 }

@@ -43,7 +43,7 @@
 
 ## 歌曲清單
 
-**共 332 個可播放版本，涵蓋 331 個不同曲名，總時長 21:13:22。** 各版本按播放器的分類與曲目順序編為 01–332，點選歌名即可播放。
+**共 333 個可播放版本，涵蓋 332 個不同曲名，總時長 21:16:34。** 各版本按播放器的分類與曲目順序編為 01–333，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -380,6 +380,7 @@
 | 330 | [魚心くんソング](https://neweffects.vercel.app/pv.html?track=330) | ゆきのかばん |
 | 331 | [弾けろ！しーきゅーぶ！](https://neweffects.vercel.app/pv.html?track=331) | ステラ女学院高等科C3部 |
 | 332 | [全部ホントで全部ウソ](https://neweffects.vercel.app/pv.html?track=332) | シルフィー カバー |
+| 333 | [恋愛脳](https://neweffects.vercel.app/pv.html?track=333) | ナナヲアカリ |
 
 ```bash
 ./serve.sh

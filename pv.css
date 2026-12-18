@@ -640,7 +640,7 @@ input[type='range']:hover {
   aspect-ratio: 1;
   flex: none;
   border-radius: 8px;
-  background: var(--tint, var(--toggle)) url('assets/ref/cast/portraits.webp?v=4') no-repeat;
+  background: var(--tint, var(--toggle)) url('assets/ref/cast/portraits.webp?v=5') no-repeat;
   background-size: 1600% auto;
   background-position: calc(var(--size) * var(--x)) calc(var(--size) * var(--y));
   overflow: hidden;
