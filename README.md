@@ -43,7 +43,7 @@
 
 ## 歌曲清單
 
-**共 306 個可播放版本，涵蓋 305 個不同曲名，總時長 19:39:14。** 各版本按播放器的分類與曲目順序編為 01–306，點選歌名即可播放。
+**共 307 個可播放版本，涵蓋 306 個不同曲名，總時長 19:44:22。** 各版本按播放器的分類與曲目順序編為 01–307，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -354,6 +354,7 @@
 | 304 | [爆竜戦隊アバレンジャー](https://neweffects.vercel.app/pv.html?track=304) | 初瀬川岬×神代銀河 |
 | 305 | [明日でいいから](https://neweffects.vercel.app/pv.html?track=305) | Happy Clover |
 | 306 | [CHANGE!!!!](https://neweffects.vercel.app/pv.html?track=306) | 蓮ノ空女学院スクールアイドルクラブ |
+| 307 | [changes](https://neweffects.vercel.app/pv.html?track=307) | Base Ball Bear |
 
 ```bash
 ./serve.sh
@@ -365,11 +366,10 @@ macOS 也可雙擊 `啟動播放器.command`，會在終端機啟動伺服器並
 
 ## 尚未加入播放清單的歌曲
 
-還有 25 首錄音待加入兩個播放器。
+還有 24 首錄音待加入兩個播放器。
 
 | 曲名 | 演唱／版本 | 音檔 |
 | --- | --- | --- |
-| changes | Base Ball Bear | `changes.mp3` |
 | ムリムリ進化論 | ナナヲアカリ | `flirtflirt.mp3` |
 | 不完全燃焼 | 凪原涼菜 カバー | `fukanzen-nensho.mp3` |
 | ぐろーりーぐろーいん☆DAYS | ミルキィホームズ | `guroori-gurooin-days.mp3` |

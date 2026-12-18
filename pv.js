@@ -17,6 +17,7 @@ const $ = s => document.querySelector(s);
 
 // 主視覺：參考圖與臉部座標（Ken Burns 鏡頭的目標）；cast 第一位是主唱，sprite 由 tools/cutout.mjs 從參考圖去背
 const ARTS = {
+  toshokan: {"src":"assets/ref/cast/toshokan-0.png","crop":[0,0,233,1087],"faces":[[82,6]]},
   hasunosora: {"src":"assets/ref/cast/hasunosora-0.png","crop":[0,0,511,892],"faces":[[327,103]]},
   pin1: {"src":"assets/ref/cast/songPins-1.png","crop":[0,0,374,364],"faces":[[187,182]]},
   pin0: {"src":"assets/ref/cast/songPins-0.png","crop":[0,0,389,382],"faces":[[195,191]]},
@@ -1202,6 +1203,7 @@ const SONGS = [
   {"title":"爆竜戦隊アバレンジャー","originalArtist":"遠藤正明","ver":"初瀬川岬×神代銀河","file":"abaranger","audio":"abaranger.mp3","subs":"abaranger.srt","fill":"assets/ref/abaranger/abaranger.json","theme":"rpg","art":"pin0","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"爆竜戦隊アバレンジャー","tv":"爆竜戦隊アバレンジャー","kicker":"OP カバー","category":{"kind":"anime","label":"爆竜戦隊アバレンジャー"},"cast":[["songPins",0,"爆竜","#4c60ae"]]},
   {"title":"明日でいいから","originalArtist":"Happy Clover","ver":"Happy Clover","file":"ashitadeiikara-happy-clover","audio":"ashitadeiikara-happy-clover.mp3","subs":"ashitadeiikara-happy-clover.srt","fill":"assets/ref/timings/ashitadeiikara-happy-clover.json","theme":"sunrise","art":"pin1","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"あんハピ♪","tv":"あんハピ♪","kicker":"ED","category":{"kind":"anime","label":"あんハピ♪"},"cast":[["songPins",1,"四つ葉","#4c60ae"]]},
   {"title":"CHANGE!!!!","originalArtist":"765PRO ALLSTARS","ver":"蓮ノ空女学院スクールアイドルクラブ","file":"change-hasunosora","audio":"change-hasunosora.mp3","subs":"change-hasunosora.srt","fill":"assets/ref/timings/change-hasunosora.json","theme":"summer","art":"hasunosora","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"蓮ノ空女学院スクールアイドルクラブ","kicker":"カバー","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"cast":[["hasunosora",0,"日野下花帆","#4c60ae"],["hasunosora",1,"乙宗梢","#dd5375"],["hasunosora",2,"百生吟子","#307183"],["hasunosora",3,"村野さやか","#b8822c"],["hasunosora",4,"夕霧綴理","#9250b4"],["hasunosora",5,"徒町小鈴","#47755d"],["hasunosora",6,"大沢瑠璃乃","#4c60ae"],["hasunosora",7,"藤島慈","#dd5375"],["hasunosora",8,"安養寺姫芽","#307183"]]},
+  {"title":"changes","originalArtist":"Base Ball Bear","ver":"Base Ball Bear","file":"changes","audio":"changes.mp3","subs":"changes.srt","fill":"assets/ref/timings/changes.json","theme":"wind","art":"toshokan","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"図書館戦争","tv":"図書館戦争","kicker":"ED","category":{"kind":"anime","label":"図書館戦争"},"cast":[["toshokan",0,"笠原郁","#4c60ae"],["toshokan",1,"柴崎麻子","#dd5375"],["toshokan",2,"玄田竜助","#307183"],["toshokan",3,"小牧幹久","#b8822c"],["toshokan",4,"堂上篤","#9250b4"],["toshokan",5,"手塚光","#47755d"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
