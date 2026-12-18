@@ -11390,7 +11390,8 @@
    "source": [
     438,
     286
-   ]
+   ],
+   "portrait": 739
   }
  ],
  "dgc": [
@@ -11398,43 +11399,875 @@
    "file": "dgc-0.png",
    "w": 651,
    "h": 1100,
-   "headX": 327,
-   "headY": 110,
+   "headX": 326,
+   "headY": 132,
    "source": [
     0,
     0
    ],
-   "sheet": "dgc-remade",
+   "sheet": "live/dgc-dejiko.png",
    "name": "でじこ",
-   "intact": true
+   "intact": true,
+   "portrait": 740
   },
   {
    "file": "dgc-1.png",
-   "w": 724,
+   "w": 729,
    "h": 1100,
-   "headX": 353,
-   "headY": 110,
+   "headX": 364,
+   "headY": 187,
    "source": [
-    9,
+    0,
     0
    ],
-   "sheet": "dgc-remade",
+   "sheet": "live/dgc-usada.png",
    "name": "うさだ",
-   "intact": true
+   "intact": true,
+   "portrait": 741
   },
   {
    "file": "dgc-2.png",
    "w": 846,
    "h": 1100,
-   "headX": 416,
-   "headY": 110,
+   "headX": 423,
+   "headY": 363,
    "source": [
     0,
     0
    ],
-   "sheet": "dgc-remade",
+   "sheet": "live/dgc-puchiko.png",
    "name": "ぷちこ",
-   "intact": true
+   "intact": true,
+   "portrait": 742
+  }
+ ],
+ "kamisama": [
+  {
+   "file": "kamisama-0.png",
+   "sheet": "kamisama",
+   "name": "枸雅匡平",
+   "intact": true,
+   "w": 158,
+   "h": 430,
+   "headX": 62,
+   "headY": 44,
+   "source": [
+    49,
+    39
+   ]
+  },
+  {
+   "file": "kamisama-1.png",
+   "sheet": "kamisama",
+   "name": "枸雅詩緒",
+   "intact": true,
+   "w": 244,
+   "h": 402,
+   "headX": 132,
+   "headY": 41,
+   "source": [
+    0,
+    25
+   ]
+  },
+  {
+   "file": "kamisama-2.png",
+   "sheet": "kamisama",
+   "name": "史場日々乃",
+   "intact": true,
+   "w": 194,
+   "h": 445,
+   "headX": 129,
+   "headY": 46,
+   "source": [
+    56,
+    25
+   ]
+  },
+  {
+   "file": "kamisama-3.png",
+   "sheet": "kamisama",
+   "name": "枸雅阿幾",
+   "intact": true,
+   "w": 171,
+   "h": 447,
+   "headX": 107,
+   "headY": 46,
+   "source": [
+    74,
+    27
+   ]
+  },
+  {
+   "file": "kamisama-4.png",
+   "sheet": "kamisama",
+   "name": "日向勾司朗",
+   "intact": true,
+   "w": 160,
+   "h": 442,
+   "headX": 88,
+   "headY": 46,
+   "source": [
+    21,
+    27
+   ]
+  },
+  {
+   "file": "kamisama-5.png",
+   "sheet": "kamisama",
+   "name": "桐生",
+   "intact": true,
+   "w": 194,
+   "h": 406,
+   "headX": 129,
+   "headY": 42,
+   "source": [
+    34,
+    46
+   ]
+  },
+  {
+   "file": "kamisama-6.png",
+   "sheet": "kamisama",
+   "name": "空張久羽子",
+   "intact": true,
+   "w": 183,
+   "h": 439,
+   "headX": 82,
+   "headY": 45,
+   "source": [
+    15,
+    29
+   ]
+  },
+  {
+   "file": "kamisama-7.png",
+   "sheet": "kamisama",
+   "name": "日向まひる",
+   "intact": true,
+   "w": 217,
+   "h": 418,
+   "headX": 136,
+   "headY": 43,
+   "source": [
+    0,
+    26
+   ]
+  }
+ ],
+ "flirtflirt": [
+  {
+   "file": "flirtflirt-0.png",
+   "sheet": "flirtflirt",
+   "name": "ルファス・マファール",
+   "intact": true,
+   "w": 440,
+   "h": 548,
+   "headX": 209,
+   "headY": 57,
+   "source": [
+    0,
+    2
+   ]
+  },
+  {
+   "file": "flirtflirt-1.png",
+   "sheet": "flirtflirt",
+   "name": "ディーナ",
+   "intact": true,
+   "w": 440,
+   "h": 550,
+   "headX": 178,
+   "headY": 58,
+   "source": [
+    0,
+    0
+   ]
+  },
+  {
+   "file": "flirtflirt-2.png",
+   "sheet": "flirtflirt",
+   "name": "アリエス",
+   "intact": true,
+   "w": 437,
+   "h": 527,
+   "headX": 286,
+   "headY": 55,
+   "source": [
+    0,
+    23
+   ]
+  },
+  {
+   "file": "flirtflirt-3.png",
+   "sheet": "flirtflirt",
+   "name": "リーブラ",
+   "intact": true,
+   "w": 440,
+   "h": 550,
+   "headX": 229,
+   "headY": 58,
+   "source": [
+    0,
+    0
+   ]
+  },
+  {
+   "file": "flirtflirt-4.png",
+   "sheet": "flirtflirt",
+   "name": "アイゴケロス",
+   "intact": true,
+   "w": 350,
+   "h": 550,
+   "headX": 199,
+   "headY": 53,
+   "source": [
+    51,
+    0
+   ]
+  },
+  {
+   "file": "flirtflirt-5.png",
+   "sheet": "flirtflirt",
+   "name": "パルテノス",
+   "intact": true,
+   "w": 440,
+   "h": 516,
+   "headX": 281,
+   "headY": 54,
+   "source": [
+    0,
+    34
+   ]
+  },
+  {
+   "file": "flirtflirt-6.png",
+   "sheet": "flirtflirt",
+   "name": "ウィルゴ",
+   "intact": true,
+   "w": 440,
+   "h": 550,
+   "headX": 125,
+   "headY": 57,
+   "source": [
+    0,
+    0
+   ]
+  },
+  {
+   "file": "flirtflirt-7.png",
+   "sheet": "flirtflirt",
+   "name": "カルキノス",
+   "intact": true,
+   "w": 440,
+   "h": 537,
+   "headX": 221,
+   "headY": 56,
+   "source": [
+    0,
+    13
+   ]
+  },
+  {
+   "file": "flirtflirt-8.png",
+   "sheet": "flirtflirt",
+   "name": "スコルピウス",
+   "intact": true,
+   "w": 440,
+   "h": 548,
+   "headX": 267,
+   "headY": 57,
+   "source": [
+    0,
+    2
+   ]
+  },
+  {
+   "file": "flirtflirt-9.png",
+   "sheet": "flirtflirt",
+   "name": "カストール",
+   "intact": true,
+   "w": 440,
+   "h": 550,
+   "headX": 227,
+   "headY": 57,
+   "source": [
+    0,
+    0
+   ]
+  },
+  {
+   "file": "flirtflirt-10.png",
+   "sheet": "flirtflirt",
+   "name": "サジタリウス",
+   "intact": true,
+   "w": 440,
+   "h": 550,
+   "headX": 224,
+   "headY": 58,
+   "source": [
+    0,
+    0
+   ]
+  },
+  {
+   "file": "flirtflirt-11.png",
+   "sheet": "flirtflirt",
+   "name": "レオン",
+   "intact": true,
+   "w": 440,
+   "h": 550,
+   "headX": 210,
+   "headY": 58,
+   "source": [
+    0,
+    0
+   ]
+  },
+  {
+   "file": "flirtflirt-12.png",
+   "sheet": "flirtflirt",
+   "name": "剣王・アリオト",
+   "intact": true,
+   "w": 440,
+   "h": 550,
+   "headX": 227,
+   "headY": 57,
+   "source": [
+    0,
+    0
+   ]
+  },
+  {
+   "file": "flirtflirt-13.png",
+   "sheet": "flirtflirt",
+   "name": "賢王・メグレズ",
+   "intact": true,
+   "w": 440,
+   "h": 550,
+   "headX": 220,
+   "headY": 58,
+   "source": [
+    0,
+    0
+   ]
+  },
+  {
+   "file": "flirtflirt-14.png",
+   "sheet": "flirtflirt",
+   "name": "天空王・メラク",
+   "intact": true,
+   "w": 440,
+   "h": 548,
+   "headX": 308,
+   "headY": 57,
+   "source": [
+    0,
+    2
+   ]
+  },
+  {
+   "file": "flirtflirt-15.png",
+   "sheet": "flirtflirt",
+   "name": "吸血姫・ベネトナシュ",
+   "intact": true,
+   "w": 440,
+   "h": 550,
+   "headX": 224,
+   "headY": 57,
+   "source": [
+    0,
+    0
+   ]
+  },
+  {
+   "file": "flirtflirt-16.png",
+   "sheet": "flirtflirt",
+   "name": "ミザール",
+   "intact": true,
+   "w": 440,
+   "h": 494,
+   "headX": 218,
+   "headY": 51,
+   "source": [
+    0,
+    56
+   ]
+  },
+  {
+   "file": "flirtflirt-17.png",
+   "sheet": "flirtflirt",
+   "name": "量産型リーブラ",
+   "intact": true,
+   "w": 435,
+   "h": 550,
+   "headX": 223,
+   "headY": 57,
+   "source": [
+    5,
+    0
+   ]
+  },
+  {
+   "file": "flirtflirt-18.png",
+   "sheet": "flirtflirt",
+   "name": "南十字瀬衣",
+   "intact": true,
+   "w": 401,
+   "h": 539,
+   "headX": 171,
+   "headY": 56,
+   "source": [
+    39,
+    11
+   ]
+  },
+  {
+   "file": "flirtflirt-19.png",
+   "sheet": "flirtflirt",
+   "name": "魔神王オルム",
+   "intact": true,
+   "w": 440,
+   "h": 550,
+   "headX": 217,
+   "headY": 57,
+   "source": [
+    0,
+    0
+   ]
+  },
+  {
+   "file": "flirtflirt-20.png",
+   "sheet": "flirtflirt",
+   "name": "マルス",
+   "intact": true,
+   "w": 340,
+   "h": 550,
+   "headX": 172,
+   "headY": 58,
+   "source": [
+    39,
+    0
+   ]
+  },
+  {
+   "file": "flirtflirt-21.png",
+   "sheet": "flirtflirt",
+   "name": "ユピテル",
+   "intact": true,
+   "w": 439,
+   "h": 550,
+   "headX": 197,
+   "headY": 57,
+   "source": [
+    1,
+    0
+   ]
+  },
+  {
+   "file": "flirtflirt-22.png",
+   "sheet": "flirtflirt",
+   "name": "テラ",
+   "intact": true,
+   "w": 440,
+   "h": 550,
+   "headX": 225,
+   "headY": 57,
+   "source": [
+    0,
+    0
+   ]
+  },
+  {
+   "file": "flirtflirt-23.png",
+   "sheet": "flirtflirt",
+   "name": "ルーナ",
+   "intact": true,
+   "w": 375,
+   "h": 543,
+   "headX": 214,
+   "headY": 57,
+   "source": [
+    0,
+    7
+   ]
+  },
+  {
+   "file": "flirtflirt-24.png",
+   "sheet": "flirtflirt",
+   "name": "メルクリウス",
+   "intact": true,
+   "w": 422,
+   "h": 545,
+   "headX": 195,
+   "headY": 57,
+   "source": [
+    18,
+    5
+   ]
+  }
+ ],
+ "bukiyou": [
+  {
+   "file": "bukiyou-0.png",
+   "sheet": "bukiyou/character",
+   "name": "鉄輪梓",
+   "intact": true,
+   "w": 321,
+   "h": 1095,
+   "headX": 133,
+   "headY": 103,
+   "source": [
+    105,
+    99
+   ]
+  },
+  {
+   "file": "bukiyou-1.png",
+   "sheet": "bukiyou/character",
+   "name": "亀川侑",
+   "intact": true,
+   "w": 425,
+   "h": 1164,
+   "headX": 159,
+   "headY": 109,
+   "source": [
+    97,
+    35
+   ]
+  },
+  {
+   "file": "bukiyou-2.png",
+   "sheet": "bukiyou/character",
+   "name": "堀田美緒",
+   "intact": true,
+   "w": 298,
+   "h": 1090,
+   "headX": 160,
+   "headY": 102,
+   "source": [
+    82,
+    97
+   ]
+  },
+  {
+   "file": "bukiyou-3.png",
+   "sheet": "bukiyou/character",
+   "name": "観海寺律",
+   "intact": true,
+   "w": 474,
+   "h": 1177,
+   "headX": 237,
+   "headY": 111,
+   "source": [
+    11,
+    16
+   ]
+  },
+  {
+   "file": "bukiyou-4.png",
+   "sheet": "bukiyou/character",
+   "name": "亀川有希",
+   "intact": true,
+   "w": 407,
+   "h": 1049,
+   "headX": 138,
+   "headY": 99,
+   "source": [
+    74,
+    123
+   ]
+  }
+ ],
+ "egatae": [
+  {
+   "file": "egatae-0.png",
+   "w": 401,
+   "h": 976,
+   "headX": 198,
+   "headY": 94,
+   "source": [
+    276,
+    27
+   ],
+   "sheet": "egatae/character01.png",
+   "name": "双見奈々",
+   "intact": true,
+   "cv": "夏吉ゆうこ"
+  },
+  {
+   "file": "egatae-1.png",
+   "w": 352,
+   "h": 976,
+   "headX": 146,
+   "headY": 94,
+   "source": [
+    313,
+    0
+   ],
+   "sheet": "egatae/character02.png",
+   "name": "佐藤楓",
+   "intact": true,
+   "cv": "雨宮天"
+  },
+  {
+   "file": "egatae-2.png",
+   "w": 416,
+   "h": 976,
+   "headX": 177,
+   "headY": 94,
+   "source": [
+    306,
+    27
+   ],
+   "sheet": "egatae/character03.png",
+   "name": "間瑞希",
+   "intact": true,
+   "cv": "伊藤美来"
+  },
+  {
+   "file": "egatae-3.png",
+   "w": 367,
+   "h": 976,
+   "headX": 169,
+   "headY": 94,
+   "source": [
+    325,
+    27
+   ],
+   "sheet": "egatae/character04.png",
+   "name": "梨田ありさ",
+   "intact": true,
+   "cv": "小林ゆう"
+  },
+  {
+   "file": "egatae-4.png",
+   "w": 511,
+   "h": 976,
+   "headX": 227,
+   "headY": 94,
+   "source": [
+    231,
+    27
+   ],
+   "sheet": "egatae/character05.png",
+   "name": "角館塔子",
+   "intact": true,
+   "cv": "松井恵理子"
+  },
+  {
+   "file": "egatae-5.png",
+   "w": 383,
+   "h": 976,
+   "headX": 201,
+   "headY": 94,
+   "source": [
+    269,
+    27
+   ],
+   "sheet": "egatae/character06.png",
+   "name": "浅倉栞",
+   "intact": true,
+   "cv": "佐伯伊織"
+  },
+  {
+   "file": "egatae-6.png",
+   "w": 478,
+   "h": 976,
+   "headX": 225,
+   "headY": 94,
+   "source": [
+    258,
+    128
+   ],
+   "sheet": "egatae/character07.png",
+   "name": "ねこのて",
+   "intact": true,
+   "cv": "花井美春"
+  },
+  {
+   "file": "egatae-7.png",
+   "w": 349,
+   "h": 976,
+   "headX": 197,
+   "headY": 94,
+   "source": [
+    268,
+    1
+   ],
+   "sheet": "egatae/character08.png",
+   "name": "滝沢蓮",
+   "intact": true,
+   "cv": "能登麻美子"
+  },
+  {
+   "file": "egatae-8.png",
+   "w": 320,
+   "h": 976,
+   "headX": 199,
+   "headY": 94,
+   "source": [
+    294,
+    0
+   ],
+   "sheet": "egatae/character09.png",
+   "name": "立浪和歌子",
+   "intact": true,
+   "cv": "井上喜久子"
+  },
+  {
+   "file": "egatae-9.png",
+   "w": 393,
+   "h": 976,
+   "headX": 191,
+   "headY": 94,
+   "source": [
+    250,
+    27
+   ],
+   "sheet": "egatae/character10.png",
+   "name": "間柚希",
+   "intact": true,
+   "cv": "早見沙織"
+  },
+  {
+   "file": "egatae-10.png",
+   "w": 364,
+   "h": 976,
+   "headX": 242,
+   "headY": 94,
+   "source": [
+    243,
+    0
+   ],
+   "sheet": "egatae/character11.png",
+   "name": "早池峰和",
+   "intact": true,
+   "cv": "上坂すみれ"
+  }
+ ],
+ "hachinai": [
+  {
+   "name": "有原翼",
+   "sheet": "hachinai/arihara-full.png",
+   "file": "hachinai-0.png",
+   "intact": true,
+   "w": 622,
+   "h": 1680,
+   "headX": 308,
+   "headY": 188,
+   "source": [
+    1,
+    123
+   ],
+   "cv": "西田望見",
+   "portrait": 743
+  },
+  {
+   "name": "東雲龍",
+   "sheet": "hachinai/shinonome-full.png",
+   "file": "hachinai-1.png",
+   "intact": true,
+   "w": 664,
+   "h": 1674,
+   "headX": 295,
+   "headY": 188,
+   "source": [
+    12,
+    129
+   ],
+   "cv": "近藤玲奈",
+   "portrait": 744
+  },
+  {
+   "name": "野崎夕姫",
+   "sheet": "hachinai/nozaki-full.png",
+   "file": "hachinai-2.png",
+   "intact": true,
+   "w": 487,
+   "h": 1532,
+   "headX": 293,
+   "headY": 172,
+   "source": [
+    277,
+    79
+   ],
+   "cv": "南早紀",
+   "portrait": 745
+  },
+  {
+   "name": "河北智恵",
+   "sheet": "hachinai/kawakita-full.png",
+   "file": "hachinai-3.png",
+   "intact": true,
+   "w": 526,
+   "h": 1532,
+   "headX": 326,
+   "headY": 172,
+   "source": [
+    238,
+    82
+   ],
+   "cv": "井上ほの花",
+   "portrait": 746
+  }
+ ],
+ "allout": [
+  {
+   "file": "allout-0.png",
+   "sheet": "allout/character",
+   "name": "祇園健次",
+   "intact": true,
+   "w": 448,
+   "h": 480,
+   "headX": 213,
+   "headY": 143,
+   "source": [
+    17,
+    0
+   ]
+  },
+  {
+   "file": "allout-1.png",
+   "sheet": "allout/character",
+   "name": "石清水澄明",
+   "intact": true,
+   "w": 450,
+   "h": 477,
+   "headX": 215,
+   "headY": 147,
+   "source": [
+    18,
+    3
+   ]
+  },
+  {
+   "file": "allout-2.png",
+   "sheet": "allout/character",
+   "name": "赤山濯也",
+   "intact": true,
+   "w": 480,
+   "h": 457,
+   "headX": 204,
+   "headY": 138,
+   "source": [
+    0,
+    17
+   ]
+  },
+  {
+   "file": "allout-3.png",
+   "sheet": "allout/character",
+   "name": "八王子睦",
+   "intact": true,
+   "w": 425,
+   "h": 480,
+   "headX": 223,
+   "headY": 143,
+   "source": [
+    19,
+    0
+   ]
   }
  ]
 }

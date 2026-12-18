@@ -164,11 +164,14 @@ const ARTS = {
   track232: {src:'assets/ref/cast/yakitate-2.png', crop:[0,0,303,714], faces:[[167,75]]},
   track233: {src:'assets/ref/cast/yakitate-0.png', crop:[0,0,363,731], faces:[[242,91]]},
   track234: {src:'assets/ref/atashinchi/kv.png', crop:[0,0,1500,906], faces:[[249,472],[626,541],[963,550],[1298,460]]},
+  hachinai: {src:'assets/ref/hachinai/cover.png', crop:[0,0,720,720], faces:[[179,51],[532,51],[190,411],[553,411]]},
   blitzwing: {src:'assets/ref/blitzwing/group.png', crop:[0,0,1920,1080], faces:[[959,652],[319,652],[959,113],[1600,652],[320,112],[1600,113]]},
   baka: {src:'assets/ref/cast/baka-0.png', crop:[0,0,142,372], faces:[[69,23]]},
   keiken: {src:'assets/ref/cast/yumemita-3.png', crop:[0,0,455,725], faces:[[246,90]]},
   mikansei: {src:'assets/ref/cast/riot-11.png', crop:[0,0,765,2204], faces:[[409,220]]},
   oneforeverything: {src:'assets/ref/cast/riotem-0.png', crop:[0,0,1463,2159], faces:[[789,87]]},
+  identity: {src:'assets/ref/cast/nagase-0.png', crop:[0,0,208,604], faces:[[104,65]]},
+  climaxjump: {src:'assets/ref/cast/blitzwing-2.png', crop:[0,0,714,873], faces:[[356,92]]},
   unmei: {src:'assets/ref/unmei/cover.webp', crop:[0,0,1600,900], faces:[[800,205],[425,203],[1175,270]]},
   ace: {src:'assets/ref/ace/cover.webp', crop:[0,0,1600,900], faces:[[800,166],[478,257],[190,172],[1405,191],[1110,397]]},
   kokoroe: {src:'assets/ref/kokoroe/cover.webp', crop:[0,0,1231,693], faces:[[828,251]]},
@@ -1020,7 +1023,16 @@ const SONGS = [
    category:{"kind":"artist","label":"RIOT MUSIC"}, cast:[["blitzwing",0,"松永依織","#4c60ae"],["blitzwing",1,"蜜乃木ジル","#dd5375"],["blitzwing",2,"道明寺ここあ","#307183"],["blitzwing",3,"髑髏てにす","#b8822c"],["blitzwing",4,"山ン本のぶり","#775fa3"],["blitzwing",5,"玉藻なすこ","#c84456"]]},
   {title:"さらば", originalArtist:"キンモクセイ", ver:"長瀬有花 カバー", file:'saraba', subs:'saraba.srt', fill:'assets/ref/atashinchi/saraba.json',
    theme:'summer', art:'track234', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"あたしンち", tv:"あたしンち", kicker:"OP COVER",
-   category:{"kind":"anime","label":"あたしンち"}, cast:[["atashinchi",0,"母","#4c60ae"],["atashinchi",1,"みかん","#dd5375"],["atashinchi",2,"ユズヒコ","#307183"],["atashinchi",3,"父","#b8822c"]]}
+   category:{"kind":"anime","label":"あたしンち"}, cast:[["atashinchi",0,"母","#4c60ae"],["atashinchi",1,"みかん","#dd5375"],["atashinchi",2,"ユズヒコ","#307183"],["atashinchi",3,"父","#b8822c"]]},
+  {title:"アイデンティティ", originalArtist:"サカナクション", ver:"長瀬有花 カバー", file:'identity', subs:'identity.srt', fill:'assets/ref/riot/identity.json',
+   theme:'twilight', art:'identity', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"RIOT MUSIC", kicker:"COVER",
+   category:{"kind":"artist","label":"RIOT MUSIC"}, cast:[["nagase",0,"長瀬有花","#b8822c"]]},
+  {title:"Climax Jump", originalArtist:"AAA DEN-O form", ver:"道明寺ここあ カバー", file:'climax-jump', subs:'climax-jump.srt', fill:'assets/ref/riot/climax-jump.json',
+   theme:'sunrise', art:'climaxjump', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"RIOT MUSIC", kicker:"COVER",
+   category:{"kind":"artist","label":"RIOT MUSIC"}, cast:[["blitzwing",2,"道明寺ここあ","#307183"]]},
+  {title:"世界でいちばん熱い夏", originalArtist:"PRINCESS PRINCESS", ver:"八月のシンデレラナイン", file:'sekai-de-ichiban-atsui-natsu', subs:'sekai-de-ichiban-atsui-natsu.srt', fill:'assets/ref/hachinai/sekai-de-ichiban-atsui-natsu.json',
+   theme:'summer', art:'hachinai', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"八月のシンデレラナイン", tv:"八月のシンデレラナイン", kicker:"OP",
+   category:{"kind":"game","label":"八月のシンデレラナイン"}, cast:[["hachinai",0,"有原翼","#4c60ae"],["hachinai",1,"東雲龍","#dd5375"],["hachinai",2,"野崎夕姫","#307183"],["hachinai",3,"河北智恵","#b8822c"]]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1090,7 +1102,9 @@ const THEMES = {
   // INSIDE IDENTITY：封面的紅底與黑色撕紙邊，舞台走暗紅到緋紅，配白色手寫字
   inside:   {sky: ['#1a0207', '#8c0f1c', '#ff5f74'], pastel: ['#fff0f2', '#ffd3da'], accent: '#ffd166', accent2: '#ff3f5f', cool: '#ff9fb0', deep: '#140208', particle: 'spark'},
   // 世界に一つだけの花：花店的清晨青綠到淡粉，花瓣一路往下飄，每朵都不一樣
-  hana:     {sky: ['#12362f', '#2f7f6b', '#ffd9e4'], pastel: ['#fffaf3', '#ffe9f0'], accent: '#ffd23f', accent2: '#ff7b9c', cool: '#a8e6cf', deep: '#0d2622', particle: 'petal'}
+  hana:     {sky: ['#12362f', '#2f7f6b', '#ffd9e4'], pastel: ['#fffaf3', '#ffe9f0'], accent: '#ffd23f', accent2: '#ff7b9c', cool: '#a8e6cf', deep: '#0d2622', particle: 'petal'},
+  // 浪漫飛行：JAL 旺季的青空到地平線的暖金，風從畫面兩側掠過
+  romantic: {sky: ['#0a3d78', '#38a9dd', '#ffe7b0'], pastel: ['#f2fbff', '#ffeccb'], accent: '#ffd24a', accent2: '#ff6b4a', cool: '#9fe8ff', deep: '#08284e', particle: 'wind'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

@@ -6,6 +6,8 @@
 
 《学園アイドルマスター》的 15 張半身立繪來自[官方角色頁](https://gakuen.idolmaster-official.jp/idol/)。曲目 101–105 的歌詞版顯示演唱者，人物版另列 15 位角色。兩版皆保留原圖的姿勢和比例。
 
+《令和のデ・ジ・キャラット》D.U.P. 三人組（〈PARTY☆NIGHT (D-POP version)〉）的 3 張立繪來自官方入口網站[でじこのへや](https://www.broccoli.co.jp/dejiko/chara.php)的全身立繪 GIF（でじこ／うさだ／ぷちこ）。原始 GIF 僅 170～232 像素寬，先 3 倍 Lanczos 放大再用內建 `enhance_image` 做 2× 超解析，最後以 `tools/key-white-bg.py` 從邊界連通填色去白底；`/usr/bin/python3 tools/build-dgc.py` 重建切圖、索引與派對霓虹群像 `assets/ref/dgc-group.png`。D-POP 版封面造型的重繪提示存於 `assets/ref/dgc-remade/prompts.json`，待帳號圖片生成餘額恢復後補做。
+
 曲目 106–112 依使用者提供的三張封面重繪 16 張立繪，包含 LiGHTs 五位成員、天狼群四位成員與《異世界はスマートフォンとともに。》七位角色。〈私たちのSTARTRAIL〉沿用原全員封面。
 
 曲目 113–117 的全身立繪來自[ミリプロ所屬成員](https://milpr.com/talents)（12 位）和[RIOT MUSIC 的 ALL 名單](https://riot-music.com/artist/)（11 位）。ミリプロ使用各成員個人頁的完整立繪，保留頭飾、配件和鞋子。
@@ -23,6 +25,8 @@
 - 159–162 的《誰ソ彼ホテル》七位角色依提供的塚原音子截圖與[遊戲角色頁](https://se-ec.co.jp/appgames/tasokarehotel-re/character/neko-tsukahara/)重繪。
 
 曲目 163〈未完成婚姻論〉使用 Dannie May 原唱音檔。七位人物中，五位依提供的截圖重繪，[ロボ子さん](https://hololive.hololivepro.com/talents/roboco-san/)與[水宮枢](https://hololive.hololivepro.com/talents/mizumiya-su/)使用 hololive 官方全身立繪。司賀りこ為封面人物。最後兩位暫按造型標示。
+
+曲目 244〈世界でいちばん熱い夏〉（《八月のシンデレラナイン／真夏のサイレン》）新增 `hachinai` 群四人：有原翼、東雲龍、野崎夕姫、河北智恵。四張全身制服立繪取自[官方角色頁](https://hachinai.com/character)（原圖已含 alpha，存於 `assets/ref/hachinai/*-full.png`），`python3 tools/cutout-hachinai.py` 依 alpha 取最大連通塊、裁掉透明邊界並補上與 `tools/recut-cast.cjs` 相同的留白，輸出 `assets/ref/cast/hachinai-0.png`～`hachinai-3.png`，登錄 `cast.json` 的 `hachinai` 群（頭像編號 743–746），並合成 2×2 合圖 `assets/ref/hachinai/cover.png` 當歌詞 PV 的主視覺。
 
 播放清單的頭像來自同一批 PNG。歌詞 PV 依各曲的 cast 選角，人物 PV 另有屋頂、演出服和黃昏舞台三組造型。各組的「播放人物 PV」可直接進入對應分鏡。黃昏舞台使用九張獨立立繪。舞台、演出服、屋頂及學生會組依個別圖寬排列。
 

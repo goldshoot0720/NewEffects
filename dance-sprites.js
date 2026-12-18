@@ -89,7 +89,8 @@
     mirai: {sheet: 'mirai', idx: [0]},
     matryoshka: {sheet: 'matryoshka', idx: [0, 1, 2, 3, 4, 5, 6, 7, 8]},
     kaiji: {sheet: 'kaiji', idx: [0, 1, 2, 3, 4, 5, 6, 7]},
-    inside: {sheet: 'inside', idx: [0, 1, 2, 3]}
+    inside: {sheet: 'inside', idx: [0, 1, 2, 3]},
+    hachinai: {sheet: 'hachinai', idx: [0, 1, 2, 3]}
   };
   const actors = Object.fromEntries(Object.keys(SETS).map(name=>[name,[]]));
   let active = 'best4u';
