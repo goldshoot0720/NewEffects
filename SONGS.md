@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 319 個不同曲名、320 個可播放版本，總時長 20:30:45。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 320 個不同曲名、321 個可播放版本，總時長 20:34:12。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -318,8 +318,9 @@
 | 313 | [不完全燃焼](https://neweffects.vercel.app/pv.html?track=313) | 凪原涼菜 カバー |
 | 314 | [ぐろーりーぐろーいん☆DAYS](https://neweffects.vercel.app/pv.html?track=314) | ミルキィホームズ |
 | 315 | [ミルキィ A GO GO](https://neweffects.vercel.app/pv.html?track=315) | ミルキィホームズ |
-| 316 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=316) | 千歳茉莉花（CV：内田真礼） |
-| 317 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=317) | Orange blossom（青柳柑奈・藁園文花） |
-| 318 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=318) | かぴ |
-| 319 | [ミギヒダリ](https://neweffects.vercel.app/pv.html?track=319) | 長瀬有花 |
-| 320 | [ぴてぃぱてぃサバイバード](https://neweffects.vercel.app/pv.html?track=320) | ゲスかわ☆ガールズ |
+| 316 | [セイシュンビギナー！](https://neweffects.vercel.app/pv.html?track=316) | フェザーズ |
+| 317 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=317) | 千歳茉莉花（CV：内田真礼） |
+| 318 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=318) | Orange blossom（青柳柑奈・藁園文花） |
+| 319 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=319) | かぴ |
+| 320 | [ミギヒダリ](https://neweffects.vercel.app/pv.html?track=320) | 長瀬有花 |
+| 321 | [ぴてぃぱてぃサバイバード](https://neweffects.vercel.app/pv.html?track=321) | ゲスかわ☆ガールズ |
