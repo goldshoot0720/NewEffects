@@ -771,7 +771,7 @@ const DEFAULT_SONGS = [
   {"id":"gmbfI64g6_U","title":"Paraglider [石原夏織]","audio":"paraglider.mp3","subs":"paraglider.srt","fill":"assets/ref/yumemiru/paraglider.json","cover":"assets/ref/cast/yumemiru-0-full.png","lead":0,"cast":"yumemiru","category":{"kind":"anime","label":"夢見る男子は現実主義者"},"originalArtist":"石原夏織"},
   {"id":"YsjJobSFRSs","title":"#夢は短し恋せよ乙女 [夏川愛華（CV：涼本あきほ）]","audio":"yume-wa-mijikashi.mp3","subs":"yume-wa-mijikashi.srt","fill":"assets/ref/yumemiru/yume-wa-mijikashi.json","cover":"assets/ref/cast/yumemiru-0-full.png","lead":0,"cast":"yumemiru","category":{"kind":"anime","label":"夢見る男子は現実主義者"},"originalArtist":"夏川愛華（CV：涼本あきほ）"},
   {"id":"ButterflyEffectEbisu","title":"バタフライエフェクト [私立恵比寿中学]","audio":"butterfly-effect.mp3","subs":"butterfly-effect.srt","fill":"assets/ref/nanana/butterfly-effect.json","cover":"assets/ref/nanana/group.png","lead":0,"cast":"nanana","category":{"kind":"anime","label":"龍ヶ嬢七々々の埋蔵金"},"originalArtist":"私立恵比寿中学"},
-  {"id":"KasukanaHisokanaTashikanaMirai","title":"微かな密かな確かなミライ [スフィア]","audio":"mokuka-michika-tashikana-mirai.mp3","subs":"mokuka-michika-tashikana-mirai.srt","fill":"assets/ref/nanana/mokuka-michika-tashikana-mirai.json","cover":"assets/ref/nanana/group.png","lead":0,"cast":"nanana","category":{"kind":"anime","label":"龍ヶ嬢七々々の埋蔵金"},"originalArtist":"スフィア"},
+  {"id":"KasukanaHisokanaTashikanaMirai","title":"微かな密かな確かなミライ [スフィア]","audio":"mokuka-michika-tashikana-mirai.mp3","subs":"mokuka-michika-tashikana-mirai.srt","fill":"assets/ref/nanana/mokuka-michika-tashikana-mirai.json","cover":"assets/ref/nanana/group.png","lead":0,"cast":"nananaED","category":{"kind":"anime","label":"龍ヶ嬢七々々の埋蔵金"},"originalArtist":"スフィア"},
   {"id":"Rp0BtnaMssQ","title":"夢を手に、戻れる場所もない日々を [フランシュシュ]","audio":"yume-o-te-ni.mp3","subs":"yume-o-te-ni.srt","fill":"assets/ref/zls/yume-o-te-ni.json","cover":"assets/ref/zls/group7.png","lead":0,"cast":"zls","category":{"kind":"anime","label":"ゾンビランドサガ リベンジ"},"originalArtist":"フランシュシュ"},
   {"id":"Qs7nAtSuku1","title":"アツクナレ [フランシュシュ]","audio":"atsuku-nare.mp3","subs":"atsuku-nare.srt","fill":"assets/ref/zls/atsuku-nare.json","cover":"assets/ref/zls/group7.png","lead":0,"cast":"zls","category":{"kind":"anime","label":"ゾンビランドサガ"},"originalArtist":"フランシュシュ"},
   {"id":"HikarieFranchouchou","title":"光へ [フランシュシュ]","audio":"hikarie.mp3","subs":"hikarie.srt","fill":"assets/ref/zls/hikarie.json","cover":"assets/ref/zls/group.png","lead":0,"cast":"zls","category":{"kind":"anime","label":"ゾンビランドサガ"},"originalArtist":"フランシュシュ"},
@@ -964,6 +964,8 @@ $('#srcSeg').addEventListener('click', e => {
   applySource(curSong, was, t);
 });
 const LEAD_NAMES = {
+  nananaED:["龍ヶ嬢七々々", "八真重護", "壱級天災", "星埜ダルク", "唯我一心", "不義雪姫"],
+  nanana:["龍ヶ嬢七々々", "八真重護", "壱級天災", "星埜ダルク", "唯我一心", "茨夕", "徒然影虎", "不義雪姫", "椴松鷲", "真幌肆季", "夢路百合香", "黒須参差", "辻深鉄之進", "吉野咲希", "戰場緋夜"],
   kotenbu:["折木奉太郎","千反田える","福部里志","伊原摩耶花"],
   zls:["源さくら","巽幸太郎","水野愛","二階堂サキ","紺野純子","ゆうぎり","星川リリィ"],
   yumemiru:["佐城渉"],
