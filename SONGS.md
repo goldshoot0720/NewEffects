@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 263 個不同曲名、264 個可播放版本，總時長 16:47:49。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 264 個不同曲名、265 個可播放版本，總時長 16:51:42。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -267,3 +267,4 @@
 | 262 | [Treasure Chest](https://neweffects.vercel.app/pv.html?track=262) | ニーベルン（田中有紀） |
 | 263 | [MIRROR](https://neweffects.vercel.app/pv.html?track=263) | ニーベルン（田中有紀） |
 | 264 | [Tapestry](https://neweffects.vercel.app/pv.html?track=264) | ニーベルン（田中有紀） |
+| 265 | [星の鼓動](https://neweffects.vercel.app/pv.html?track=265) | こはならむ |

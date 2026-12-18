@@ -761,6 +761,7 @@ const DEFAULT_SONGS = [
   {id:"TreasureChestNibel",title:"Treasure Chest [ニーベルン（田中有紀）]",audio:'Treasure Chest.mp3',subs:'Treasure Chest.srt',fill:'assets/ref/aparank/treasure-chest.json',cover:'assets/ref/aparank/cover.png',lead:6,cast:'aparank',category:{"kind":"anime","label":"Aランクパーティを離脱した俺は、元教え子たちと迷宮深部を目指す。"},originalArtist:"田中有紀"},
   {id:"MirrorNibel",title:"MIRROR [ニーベルン（田中有紀）]",audio:'MIRROR.mp3',subs:'MIRROR.srt',fill:'assets/ref/aparank/mirror.json',cover:'assets/ref/aparank/cover.png',lead:6,cast:'aparank',category:{"kind":"anime","label":"Aランクパーティを離脱した俺は、元教え子たちと迷宮深部を目指す。"},originalArtist:"田中有紀"},
   {id:"TapestryNibel",title:"Tapestry [ニーベルン（田中有紀）]",audio:'Tapestry.mp3',subs:'Tapestry.srt',fill:'assets/ref/aparank/tapestry.json',cover:'assets/ref/aparank/cover.png',lead:6,cast:'aparank',category:{"kind":"anime","label":"Aランクパーティを離脱した俺は、元教え子たちと迷宮深部を目指す。"},originalArtist:"田中有紀"},
+  {"id":"O7SCEwFYqPA","title":"星の鼓動 [こはならむ]","audio":"hoshi-no-kodo.mp3","subs":"hoshi-no-kodo.srt","fill":"assets/ref/imouza/hoshi-no-kodo.json","cover":"assets/ref/cast/imouza-0.png","lead":0,"cast":"imouza","category":{"kind":"anime","label":"友達の妹が俺にだけウザい"},"originalArtist":"こはならむ"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -925,6 +926,7 @@ $('#srcSeg').addEventListener('click', e => {
   applySource(curSong, was, t);
 });
 const LEAD_NAMES = {
+  imouza:["小日向彩羽","大星明照","月ノ森真白","小日向乙馬","影石菫"],
   osamakeTrio:["志田黒羽","可知白草","桃坂真理愛"],
   osamakeEd:["志田黒羽","可知白草","桃坂真理愛","丸末晴"],
   revueFinale:["愛城華恋","神楽ひかり","天堂真矢","西條クロディーヌ"],
