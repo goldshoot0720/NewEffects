@@ -29,7 +29,7 @@
 
 程式碼版透過 [Canvas 輸出工具](tools/render-theater-code.cjs) 逐格繪製。備妥 Node.js、`@napi-rs/canvas`、FFmpeg、ffprobe 和中日文字型後，可執行 `node tools/render-theater-code.cjs all "$HOME/Movies/NewEffects-Code"`。把 `all` 換成 `exam` 或 `yearbook` 等劇場網址中的作品代號即可單獨輸出。
 
-劇場也收錄[請叫我的名字](https://neweffects.vercel.app/theater.html#duet)、[統一發票頭獎得主鋒兄・威力彩頭獎得主塗哥](https://neweffects.vercel.app/theater.html#lottery)、[台北有鋒兄真好](https://neweffects.vercel.app/theater.html#taipei)、[愛拼不會贏](https://neweffects.vercel.app/theater.html#penguin)、[三年的見異思遷](https://neweffects.vercel.app/theater.html#third-year)與[Gemini認為妳出現幻覺](https://neweffects.vercel.app/theater.html#gemini)。[鋒兄劇場](https://neweffects.vercel.app/theater.html#exam)播出《高考三級資訊處理榜首鋒兄小劇場》與[《ドライブイン鳥》](https://neweffects.vercel.app/theater.html#tori)。後者是フランシュシュ演唱的 25 秒日中雙語短片，跟著三位單車旅人走進佐賀路邊的烤雞小店。[《イカの魂無駄にはしない》](https://neweffects.vercel.app/theater.html#ika)從一口魷魚絲回到小魷魚告別家鄉的那一天。
+劇場也收錄[請叫我的名字](https://neweffects.vercel.app/theater.html#duet)、[統一發票頭獎得主鋒兄・威力彩頭獎得主塗哥](https://neweffects.vercel.app/theater.html#lottery)、[台北有鋒兄真好](https://neweffects.vercel.app/theater.html#taipei)、[愛拼不會贏](https://neweffects.vercel.app/theater.html#penguin)、[三年的見異思遷](https://neweffects.vercel.app/theater.html#third-year)與[Gemini認為妳出現幻覺](https://neweffects.vercel.app/theater.html#gemini)。[鋒兄劇場](https://neweffects.vercel.app/theater.html#exam)播出《高考三級資訊處理榜首鋒兄小劇場》與[《ドライブイン鳥》](https://neweffects.vercel.app/theater.html#tori)。後者是フランシュシュ演唱的 25 秒日中雙語短片，跟著三位單車旅人走進佐賀路邊的烤雞小店。[《DEAD or RAP！！！》](https://neweffects.vercel.app/theater.html#rap)讓兩位爭奪麥克風的歌手和銀髮觀眾一起接唱。[《イカの魂無駄にはしない》](https://neweffects.vercel.app/theater.html#ika)從一口魷魚絲回到小魷魚告別家鄉的那一天。
 
 《三年的見異思遷》由鋒兄（畫面左側）與芷萱（畫面右側）同台演出，保留かなえ先生與犬山たまき的日文對唱，可點選日文歌詞或繁中翻譯跳轉。《Gemini認為妳出現幻覺》由十位角色同台演出。GitHub Releases 提供[三年的見異思遷（鋒兄與芷萱版）](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-third-year-2026-12-14-v2)、[三年的見異思遷（初版）](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-third-year-2026-12-14)與[Gemini認為妳出現幻覺](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-gemini-2026-12-14)的圖片版及程式碼版 MP4。
 
@@ -43,7 +43,7 @@
 
 ## 歌曲清單
 
-**共 295 個可播放版本，涵蓋 294 個不同曲名，總時長 18:51:33。** 各版本按播放器的分類與曲目順序編為 01–295，點選歌名即可播放。
+**共 294 個可播放版本，涵蓋 293 個不同曲名，總時長 18:49:08。** 各版本按播放器的分類與曲目順序編為 01–294，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -330,19 +330,18 @@
 | 280 | [FANTASTIC LOVERS](https://neweffects.vercel.app/pv.html?track=280) | アイアンフリル |
 | 281 | [サガ・アーケードラップ](https://neweffects.vercel.app/pv.html?track=281) | サガ・アーケードラッパーズ |
 | 282 | [ゼリーフィッシュ](https://neweffects.vercel.app/pv.html?track=282) | アイアンフリル |
-| 283 | [DEAD or RAP！！！](https://neweffects.vercel.app/pv.html?track=283) | フランシュシュ |
-| 284 | [特攻DANCE ～DAWN OF THE BAD～](https://neweffects.vercel.app/pv.html?track=284) | フランシュシュ |
-| 285 | [すきっちゃん！からチュッ](https://neweffects.vercel.app/pv.html?track=285) | フランシュシュ（佐賀県唐津市コラボ） |
-| 286 | [FLAGをはためかせろ](https://neweffects.vercel.app/pv.html?track=286) | フランシュシュ |
-| 287 | [青春…サツバツ論！](https://neweffects.vercel.app/pv.html?track=287) | 3年E組うた担（渚&茅野&業&磯貝&前原） |
-| 288 | [バイバイYESTERDAY](https://neweffects.vercel.app/pv.html?track=288) | 3年E組うた担（渚&茅野&業&磯貝&前原） |
-| 289 | [LOVE 2000](https://neweffects.vercel.app/pv.html?track=289) | 八奈見杏菜（CV：遠野ひかる） |
-| 290 | [CRAZY FOR YOU](https://neweffects.vercel.app/pv.html?track=290) | 焼塩檸檬（CV：若山詩音） |
-| 291 | [feel my soul](https://neweffects.vercel.app/pv.html?track=291) | 小鞠知花（CV：寺澤百花） |
-| 292 | [明日も](https://neweffects.vercel.app/pv.html?track=292) | 小鞠知花（CV：寺澤百花） |
-| 293 | [リルラ リルハ](https://neweffects.vercel.app/pv.html?track=293) | 八奈見杏菜（CV：遠野ひかる） |
-| 294 | [最上級にかわいいの！](https://neweffects.vercel.app/pv.html?track=294) | 八奈見杏菜・焼塩檸檬・小鞠知花 |
-| 295 | [優しさの理由](https://neweffects.vercel.app/pv.html?track=295) | ChouCho |
+| 283 | [特攻DANCE ～DAWN OF THE BAD～](https://neweffects.vercel.app/pv.html?track=283) | フランシュシュ |
+| 284 | [すきっちゃん！からチュッ](https://neweffects.vercel.app/pv.html?track=284) | フランシュシュ（佐賀県唐津市コラボ） |
+| 285 | [FLAGをはためかせろ](https://neweffects.vercel.app/pv.html?track=285) | フランシュシュ |
+| 286 | [青春…サツバツ論！](https://neweffects.vercel.app/pv.html?track=286) | 3年E組うた担（渚&茅野&業&磯貝&前原） |
+| 287 | [バイバイYESTERDAY](https://neweffects.vercel.app/pv.html?track=287) | 3年E組うた担（渚&茅野&業&磯貝&前原） |
+| 288 | [LOVE 2000](https://neweffects.vercel.app/pv.html?track=288) | 八奈見杏菜（CV：遠野ひかる） |
+| 289 | [CRAZY FOR YOU](https://neweffects.vercel.app/pv.html?track=289) | 焼塩檸檬（CV：若山詩音） |
+| 290 | [feel my soul](https://neweffects.vercel.app/pv.html?track=290) | 小鞠知花（CV：寺澤百花） |
+| 291 | [明日も](https://neweffects.vercel.app/pv.html?track=291) | 小鞠知花（CV：寺澤百花） |
+| 292 | [リルラ リルハ](https://neweffects.vercel.app/pv.html?track=292) | 八奈見杏菜（CV：遠野ひかる） |
+| 293 | [最上級にかわいいの！](https://neweffects.vercel.app/pv.html?track=293) | 八奈見杏菜・焼塩檸檬・小鞠知花 |
+| 294 | [優しさの理由](https://neweffects.vercel.app/pv.html?track=294) | ChouCho |
 
 ```bash
 ./serve.sh

@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 294 個不同曲名、295 個可播放版本，總時長 18:51:33。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 293 個不同曲名、294 個可播放版本，總時長 18:49:08。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -285,16 +285,15 @@
 | 280 | [FANTASTIC LOVERS](https://neweffects.vercel.app/pv.html?track=280) | アイアンフリル |
 | 281 | [サガ・アーケードラップ](https://neweffects.vercel.app/pv.html?track=281) | サガ・アーケードラッパーズ |
 | 282 | [ゼリーフィッシュ](https://neweffects.vercel.app/pv.html?track=282) | アイアンフリル |
-| 283 | [DEAD or RAP！！！](https://neweffects.vercel.app/pv.html?track=283) | フランシュシュ |
-| 284 | [特攻DANCE ～DAWN OF THE BAD～](https://neweffects.vercel.app/pv.html?track=284) | フランシュシュ |
-| 285 | [すきっちゃん！からチュッ](https://neweffects.vercel.app/pv.html?track=285) | フランシュシュ（佐賀県唐津市コラボ） |
-| 286 | [FLAGをはためかせろ](https://neweffects.vercel.app/pv.html?track=286) | フランシュシュ |
-| 287 | [青春…サツバツ論！](https://neweffects.vercel.app/pv.html?track=287) | 3年E組うた担（渚&茅野&業&磯貝&前原） |
-| 288 | [バイバイYESTERDAY](https://neweffects.vercel.app/pv.html?track=288) | 3年E組うた担（渚&茅野&業&磯貝&前原） |
-| 289 | [LOVE 2000](https://neweffects.vercel.app/pv.html?track=289) | 八奈見杏菜（CV：遠野ひかる） |
-| 290 | [CRAZY FOR YOU](https://neweffects.vercel.app/pv.html?track=290) | 焼塩檸檬（CV：若山詩音） |
-| 291 | [feel my soul](https://neweffects.vercel.app/pv.html?track=291) | 小鞠知花（CV：寺澤百花） |
-| 292 | [明日も](https://neweffects.vercel.app/pv.html?track=292) | 小鞠知花（CV：寺澤百花） |
-| 293 | [リルラ リルハ](https://neweffects.vercel.app/pv.html?track=293) | 八奈見杏菜（CV：遠野ひかる） |
-| 294 | [最上級にかわいいの！](https://neweffects.vercel.app/pv.html?track=294) | 八奈見杏菜・焼塩檸檬・小鞠知花 |
-| 295 | [優しさの理由](https://neweffects.vercel.app/pv.html?track=295) | ChouCho |
+| 283 | [特攻DANCE ～DAWN OF THE BAD～](https://neweffects.vercel.app/pv.html?track=283) | フランシュシュ |
+| 284 | [すきっちゃん！からチュッ](https://neweffects.vercel.app/pv.html?track=284) | フランシュシュ（佐賀県唐津市コラボ） |
+| 285 | [FLAGをはためかせろ](https://neweffects.vercel.app/pv.html?track=285) | フランシュシュ |
+| 286 | [青春…サツバツ論！](https://neweffects.vercel.app/pv.html?track=286) | 3年E組うた担（渚&茅野&業&磯貝&前原） |
+| 287 | [バイバイYESTERDAY](https://neweffects.vercel.app/pv.html?track=287) | 3年E組うた担（渚&茅野&業&磯貝&前原） |
+| 288 | [LOVE 2000](https://neweffects.vercel.app/pv.html?track=288) | 八奈見杏菜（CV：遠野ひかる） |
+| 289 | [CRAZY FOR YOU](https://neweffects.vercel.app/pv.html?track=289) | 焼塩檸檬（CV：若山詩音） |
+| 290 | [feel my soul](https://neweffects.vercel.app/pv.html?track=290) | 小鞠知花（CV：寺澤百花） |
+| 291 | [明日も](https://neweffects.vercel.app/pv.html?track=291) | 小鞠知花（CV：寺澤百花） |
+| 292 | [リルラ リルハ](https://neweffects.vercel.app/pv.html?track=292) | 八奈見杏菜（CV：遠野ひかる） |
+| 293 | [最上級にかわいいの！](https://neweffects.vercel.app/pv.html?track=293) | 八奈見杏菜・焼塩檸檬・小鞠知花 |
+| 294 | [優しさの理由](https://neweffects.vercel.app/pv.html?track=294) | ChouCho |
