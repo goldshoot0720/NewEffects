@@ -43,7 +43,7 @@
 
 ## 歌曲清單
 
-**共 297 個可播放版本，涵蓋 296 個不同曲名，總時長 18:53:31。** 各版本按播放器的分類與曲目順序編為 01–297，點選歌名即可播放。
+**共 306 個可播放版本，涵蓋 305 個不同曲名，總時長 19:29:06。** 各版本按播放器的分類與曲目順序編為 01–306，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -344,7 +344,16 @@
 | 294 | [明日も](https://neweffects.vercel.app/pv.html?track=294) | 小鞠知花（CV：寺澤百花） |
 | 295 | [リルラ リルハ](https://neweffects.vercel.app/pv.html?track=295) | 八奈見杏菜（CV：遠野ひかる） |
 | 296 | [最上級にかわいいの！](https://neweffects.vercel.app/pv.html?track=296) | 八奈見杏菜・焼塩檸檬・小鞠知花 |
-| 297 | [優しさの理由](https://neweffects.vercel.app/pv.html?track=297) | ChouCho |
+| 297 | [BREEEEZE GIRL](https://neweffects.vercel.app/pv.html?track=297) | 焼塩檸檬（CV：若山詩音） |
+| 298 | [優しさの理由](https://neweffects.vercel.app/pv.html?track=298) | ChouCho |
+| 299 | [上を向いて歩こう](https://neweffects.vercel.app/pv.html?track=299) | 午前二時のねむ ver. |
+| 300 | [Love? Reason why!!](https://neweffects.vercel.app/pv.html?track=300) | 鈴木このみ |
+| 301 | [Flop Around](https://neweffects.vercel.app/pv.html?track=301) | 和泉沢愛生（CV：伊藤美来）・アメリア・アーヴィング（CV：竹達彩奈）・イリーナ・イリューヒナ（CV：高橋李依）・バイ・モンファ（CV：金元寿子）・カリン・イステル（CV：高野麻里佳） |
+| 302 | [lost in the white](https://neweffects.vercel.app/pv.html?track=302) | 井澤愛（CV：伊藤美来） |
+| 303 | [With You](https://neweffects.vercel.app/pv.html?track=303) | 井澤愛（CV：伊藤美来） |
+| 304 | [楽しきトキメキ](https://neweffects.vercel.app/pv.html?track=304) | にゅーろん★くりぃむそふと |
+| 305 | [進化系Girl](https://neweffects.vercel.app/pv.html?track=305) | にゅーろん★くりぃむそふと |
+| 306 | [はれるかなぁ](https://neweffects.vercel.app/pv.html?track=306) | 椎名心実（CV：佐藤聡美） |
 
 ```bash
 ./serve.sh
@@ -356,7 +365,7 @@ macOS 也可雙擊 `啟動播放器.command`，會在終端機啟動伺服器並
 
 ## 尚未加入播放清單的歌曲
 
-下列 22 個音檔已放在 `audio/`，但還沒寫進播放器的播放清單（`pv.js` 的 `SONGS` 與 `v2.html` 的 `DEFAULT_SONGS`），所以網站上沒有曲號、也點不到。曲名與演唱者取自音檔本身的 ID3 標籤，時長由 ffprobe 量測；「素材」欄列出已經備妥、可以直接開工的部分，`.zwork/` 是本機暫存、不進版控。
+下列 25 個音檔已放在 `audio/`，但還沒寫進播放器的播放清單（`pv.js` 的 `SONGS` 與 `v2.html` 的 `DEFAULT_SONGS`），所以網站上沒有曲號、也點不到。曲名與演唱者取自音檔本身的 ID3 標籤，時長由 ffprobe 量測；「素材」欄列出已經備妥、可以直接開工的部分，`.zwork/` 是本機暫存、不進版控。
 
 | 曲名 | 演唱／版本 | 時長 | 音檔 | 素材 |
 | --- | --- | ---: | --- | --- |
@@ -380,19 +389,13 @@ macOS 也可雙擊 `啟動播放器.command`，會在終端機啟動伺服器並
 | 魚心くんソング | ゆきのかばん | 4:13 | `uogokoro-kun-song.mp3` | `.zwork/uogokoro` |
 | Whodunit night | Tantei Opera Milky Holmes Alternative ONE OP/ED | 3:40 | `whodunit-night.mp3` | 日中歌詞、`.zwork/whodunit` |
 | 始まりは君の空 | Liella! DOLLCHESTRAが歌ってみた | 2:17 | `始まりは君の空.mp3` | `.zwork/hajimari` |
-| ムリムリ進化論 | 同上 | 3:17 | `ムリムリ進化論.mp3` | 與 `flirtflirt.mp3` 位元相同 |
 | まどろみの約束 | 凪砂 NAGISA／魅音モモキュ（氷菓 cover） | 4:27 | `まどろみの約束 ⧸ 氷菓 cover by【凪砂 NAGISA、魅音モモキュ】.mp3` | — |
+| changes | Base Ball Bear | 5:07 | `changes.mp3` | — |
+| ぴてぃぱてぃサバイバード | ChieGuevara（さばげぶっ！） | 4:05 | `pitipati-survivor.mp3` | 日中歌詞 |
+| オー・シャンゼリゼ | 午前二時のねむ cover | 3:17 | `オー・シャンゼリゼ covered by 午前二時のねむ.mp3` | — |
+| 弾けろ!しーきゅーぶ! | ステラ女学院高等科C3部 | 3:53 | `弾けろ!しーきゅーぶ!.mp3` | 填色時間軸 |
 
-另有 4 個音檔是播放清單裡同一首曲目的另一個檔名，播放器用的是右欄，可刪除：
-
-| 多餘檔名 | 播放清單實際使用 |
-| --- | --- |
-| `-Star Divine- フィナーレ.mp3` | `star-divine-finale.mp3` |
-| `thankful.mp3` | `egatae.mp3` |
-| `田中有紀「Treasure Chest」MUSIC VIDEO.mp3` | `Treasure Chest.mp3` |
-| `零 L.E.I ⧸ Enter（Animation Music Video）.mp3` | `Enter.mp3` |
-
-`flirtflirt.mp3` 與 `ムリムリ進化論.mp3` 位元完全相同（md5 一致），所以上面 22 個檔其實是 21 首不同錄音。
+`audio/` 裡 5 個位元重複的檔名已移除（`-Star Divine- フィナーレ.mp3`、`thankful.mp3`、`田中有紀「Treasure Chest」MUSIC VIDEO.mp3`、`零 L.E.I ⧸ Enter（Animation Music Video）.mp3`、`ムリムリ進化論.mp3`），播放清單用的是 `star-divine-finale.mp3`、`egatae.mp3`、`Treasure Chest.mp3`、`Enter.mp3`、`flirtflirt.mp3`。
 
 要讓一首出現在播放清單，需要同時補上 `pv.js` 的 `SONGS` 條目（`file`／`subs`／`fill`）、`v2.html` 的 `DEFAULT_SONGS`、`subtitles/<file>.srt` 與 `assets/ref/<work>/` 的角色與時間軸，再依序執行 `node tools/build-track-durations.mjs`、`node tools/build-song-tables.mjs`、`node tools/build-about-stats.mjs`。
 
@@ -999,6 +1002,55 @@ D-POP 版封面是 2022 年重新設計的造型，官方沒有公開可切圖�
 - 段落：0–15.5 秒是前奏三句（最上級に可愛いの／君に振られて…／これが乙女の逆襲だ！），15.5–27.0 秒是間奏；84.0–90.0 秒是副歌後的間奏；180 秒之後是尾奏，錄音到 194.05 秒結束。
 - 人物沿用官方角色頁的三位女主角 `makeine` 群（八奈見杏菜・焼塩檸檬・小鞠知花，透明切圖 `assets/ref/cast/makeine-0..2.png`），主視覺是 `assets/ref/makeine/group.png`（三位主角站在青空下的加油應援草地），配色沿用 `makeine`（放學後操場的晴空往下轉成加油應援的青草），主唱預設為八奈見杏菜，名牌用官方日文寫法、姓名之間不空格。
 - 重跑流程：`node tools/probe-saijoukyuuni-kawaiino.mjs plain` → `node tools/probe-saijoukyuuni-kawaiino.mjs spot` → `python3 tools/merge-saijoukyuuni-asr.py` → `python3 tools/build-fill.py assets/ref/makeine/saijoukyuuni-kawaiino-lyrics-ja.txt assets/ref/makeine/saijoukyuuni-kawaiino-lyrics-zh.txt .zwork/saijoukyuuni-kawaiino/hybrid-asr.json assets/ref/makeine/saijoukyuuni-kawaiino.json subtitles/saijoukyuuni-kawaiino.srt "最上級にかわいいの！"`。
+
+### 上を向いて歩こう：坂本九 原曲（1961）· 午前二時のねむ ver.
+
+〈上を向いて歩こう〉是坂本九 1961 年 10 月 15 日發售的成名曲（作詞 永六輔、作曲・編曲 中村八大），在英語圈以〈SUKIYAKI〉之名流通，也是日美榜單上前所未見的日語冠軍。本 PV 收的是 [午前二時のねむ／Nemu at 2AM 的 AI 伴奏封面](https://www.youtube.com/watch?v=5ZrJcLh2ykM)（Vocal：午前二時のねむ、Arrangement：Secret P & AI-assisted、Illust：MidJourney），使用者提供的音檔長 169.91 秒。PV 收錄索引 299、播放器曲號 299。
+
+歌詞沿用使用者貼的 22 行原文，另做繁體中文對照；雙語字幕在 `subtitles/上を向いて歩こう covered by 午前二時のねむ.srt`，逐字填色時間軸在 `assets/ref/timings/nemu-sukiyaki.json`，歌詞原文與翻譯在 `assets/ref/nemu/lyrics-ja.txt` 與 `assets/ref/nemu/translations-zh.json`。
+
+- 對時：`node tools/asr-window.mjs "audio/上を向いて歩こう covered by 午前二時のねむ.mp3" 0 170 "" .zwork/nemu/asr.json` 先整首跑一次 whisper-cli（large.v3-turbo，DTW token 時間），再用同樣的切窗加歌詞提示詞重聽弱對齊的句子（`一人ぽっちの夜`、`にじんだ星をかぞえて`、`悲しみは星のかげに`、`悲しみは月のかげに`、`泣きながら歩く`），最後由 `node tools/build-sukiyaki-subtitles.mjs` 逐句對齊：句內每個字與 ASR 字做 Levenshtein 對齊，對上的字沿用 ASR 時間，沒對上的字在前後之間平均分配。歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。
+- 段落：整首 0.1 秒就開唱，沒有前奏；92.0–106.1 秒是第三段主歌前的間奏（PV 標成 INTERLUDE）；末句「一人ぽっちの夜」在 MV 與音檔都唱了兩次，字幕因此列成兩段（22、23 句）。原曲的歌詞共 22 行，末句重複是 MV 的排版也這樣顯示。
+- 人物：MV 的插畫是 MidJourney 畫的粉紅髮女孩，`node tools/cutout-nemu.mjs` 從 MV 第一秒的定格（沒有歌詞文字的那一格，`assets/ref/nemu/frame-01.jpg`）去背切出透明立繪 `assets/ref/cast/nemu-0.png`（白底插畫用「從邊界往內洪水填充」當背景，地面那條黑線靠「直線上方有沒有墨色」判斷，鞋子留著、線條刪掉），主視覺是 `node tools/build-nemu-group.mjs` 合成的 `assets/ref/nemu-group.png`（夜空、月牙與星星都取自 MV 原圖），配色是新增的 `sukiyaki`（深藍夜空配 MV 裡那顆黃色月牙），卡司只有封面少女一位，標為 `intact`。
+- 參考圖：`assets/ref/nemu/version-1-mv.jpg`（本 PV 使用的封面）、`version-2-desk.jpg`（另一支 AI MV 的桌面夜景）、`version-3-idolpop.jpg`（Idolpop Arrangement 版本）、`version-4-reisa.jpg`（《ブルーアーカイブ》宇沢レイサ的 AI COVER 版本），都留作同曲不同封面的對照。
+- 重跑流程：`node tools/asr-window.mjs "audio/上を向いて歩こう covered by 午前二時のねむ.mp3" 0 170 "" .zwork/nemu/asr.json`（其餘句子用同樣的切窗加提示詞）→ `node tools/build-sukiyaki-subtitles.mjs` → `node tools/cutout-nemu.mjs` → `node tools/build-nemu-group.mjs`。
+
+### Love? Reason why!!／Flop Around／lost in the white／With You：恋愛フロップス（OP／ED／ED2／第12話挿入歌）
+
+《恋愛フロップス》（Love Flops）是 Passione 製作的 2022 年原創電視動畫，全 12 話。這批一次補進四首同作品歌曲，都使用同一組五位女主角的官方立繪，PV 收錄索引 299–302、播放器曲號 300–303。
+
+| 曲名 | 定位 | 演唱 | 音源 | PV 索引／曲號 |
+| --- | --- | --- | ---: | --- |
+| Love? Reason why!! | OP 主題歌 | 鈴木このみ | 236.88 秒 | 299／300 |
+| Flop Around | ED 主題歌 | 和泉沢愛生（CV：伊藤美来）・アメリア・アーヴィング（CV：竹達彩奈）・イリーナ・イリューヒナ（CV：高橋李依）・バイ・モンファ（CV：金元寿子）・カリン・イステル（CV：高野麻里佳） | 236.04 秒 | 300／301 |
+| lost in the white | 第 8–11 話 ED（ED2） | 井澤愛（CV：伊藤美来） | 288.78 秒 | 301／302 |
+| With You | 第 12 話挿入歌 | 井澤愛（CV：伊藤美来） | 259.92 秒 | 302／303 |
+
+- 歌詞原文與繁體中文翻譯在 `assets/ref/loveflops/<file>-lyrics-ja.txt`／`-lyrics-zh.txt`，逐字填色時間軸在 `assets/ref/loveflops/<file>.json`，雙語字幕在 `subtitles/<file>.srt`（`love-reason-why`、`flop-around`、`lost-in-the-white`、`with-you`）。
+- 對時：先 `node tools/probe-asr.mjs <slug> audio/<file>.mp3` 每 15 秒開 30 秒窗跑 whisper-cli（large.v3-turbo，DTW token 時間）→ `node tools/merge-asr.mjs <slug>` → `python3 tools/build-fill.py <ja> <zh> .zwork/<slug>/asr-merged.json .zwork/<slug>/fill-base.json .zwork/<slug>/fill.srt "曲名"`。整首對齊後句框偶爾會把間奏攤進句子裡或前後重疊，弱對齊的句子再用 `node tools/asr-window.mjs audio/<file>.mp3 <起> <訖> "提示詞"` 窄窗複聽確認，修正值寫進 `tools/patch-loveflops-fill.py` 的 `OVERRIDES`（1 起算行號 → `[開始, 結束]`），執行 `python3 tools/patch-loveflops-fill.py [slug ...]` 重算逐字填色與 SRT，四首一次完成。歌詞卡比人聲早 0.2 秒上卡，句內每個字平均分配在修正後的句框裡。
+- 段落：四首都是完整版，前奏與間奏照 ASR 空白保留（例如 With You 的 99.4–111.4 秒、148.2–178.5 秒兩段間奏，lost in the white 的 201.1–223.0 秒與 265.3–273.0 秒），沒有硬把空白填成句子。
+- 人物：官方角色頁 chara002–006 的透明全身立繪 `assets/ref/loveflops/p_002..p_006.png`（和泉沢愛生・アメリア・アーヴィング・イリーナ・イリューヒナ・バイ・モンファ・カリン・イステル，頭到鞋完整、alpha 邊界就是整張圖）。`tools/cutout-loveflops.py` 裁掉透明留白、計算頭部錨點、輸出 `assets/ref/cast/loveflops-0..4.png`、合成 1920×1080 主視覺 `assets/ref/loveflops/group.png`（紫→粉→金漸層、放射光與閃電）和雪白版 `group-white.png`，並把 `loveflops` 群寫進 `assets/ref/cast/cast.json`（`sheet: "loveflops/p_00N.png"`、`intact: true`）。五張 96×96 頭像接在 `assets/ref/cast/portraits.webp` 末尾（索引 983–987），`cast.json` 的 `portrait` 已回填；本機沒有 `sharp`，所以沒有重跑 `tools/recut-cast.cjs`。
+- 主視覺與配色：OP 與 Flop Around 用 `loveflops`（紫羅蘭往上翻成粉紅與金色閃電，粒子 `spark`）；lost in the white 與 With You 用 `loveflopsWhite`（雪白世界與冰藍天光，粒子 `star`）。`pv.js` 的 `ARTS` 另有 `loveflops`／`loveflopsWhite` 兩張主視覺（臉部座標 `[[280,301],[1058,249],[1675,311],[1335,285],[641,302]]`），`CHARACTER_GROUPS` 走 `song.cast[0][0] === 'loveflops'` 分支（五位女主角、`solo: true`、`lineup: true`）。
+- 播放清單：`pv.js` 的 `SONGS` 四條與 `v2.html` 的 `DEFAULT_SONGS` 四條（id `LoveReasonWhyLoveflops`、`FlopAroundLoveflops`、`LostInTheWhiteLoveflops`、`WithYouLoveflops`）都歸在 `category: {kind:"anime", label:"恋愛フロップス"}`；`v2.html` 的 `LEAD_NAMES`、`cast.html` 的圖庫分組、`dance-sprites.js` 的 `loveflops` 精靈設定也一併補上。
+- 重跑流程：`python3 tools/cutout-loveflops.py` → `python3 tools/patch-loveflops-fill.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs`。
+
+### 楽しきトキメキ／進化系Girl／はれるかなぁ：ガールフレンド（仮）（OP／第9話ED／ED）
+
+《ガールフレンド（仮）》（Girlfriend Kari）是 2014 年改編自手機遊戲的電視動畫。這批補進三首同作品歌曲，人物一律使用官方角色頁 <https://girlfriend-kari-anime.jp/character> 的五位女主角；PV 收錄索引 303–305、播放器曲號 304–306。
+
+| 曲名 | 定位 | 演唱 | 音源 | PV 索引／曲號 |
+| --- | --- | --- | ---: | --- |
+| 楽しきトキメキ | OP 主題歌 | にゅーろん★くりぃむそふと | 211.12 秒 | 303／304 |
+| 進化系Girl | 第 9 話 ED | にゅーろん★くりぃむそふと | 237.99 秒 | 304／305 |
+| はれるかなぁ | ED 主題歌 | 椎名心実（CV：佐藤聡美） | 259.83 秒 | 305／306 |
+
+- 歌詞原文與繁體中文翻譯在 `assets/ref/girlfriend/<file>-lyrics-ja.txt`／`-lyrics-zh.txt`，逐字填色時間軸在 `assets/ref/girlfriend/<file>.json`，雙語字幕在 `subtitles/<file>.srt`（`tanoshiki-tokimeki`、`shinka-kei-girl`、`hareru-kanaa`）。
+- 對時：`node tools/probe-asr.mjs <slug> audio/<file>.mp3` → `node tools/merge-asr.mjs <slug>` → `python3 tools/build-fill.py <ja> <zh> .zwork/<slug>/asr-merged.json .zwork/<slug>/fill-base.json .zwork/<slug>/fill.srt "曲名"`，再用 `node tools/asr-window.mjs audio/<file>.mp3 <起> <訖>` 無提示詞複聽修正句框（有提示詞的切窗在這三首會提早約 2 秒，以無提示詞與整首分窗的結果為準），修正值寫在 `tools/patch-tanoshiki-fill.py`、`tools/patch-shinka-fill.py`、`tools/patch-hareru-fill.py` 的 `OVERRIDES`，逐首執行重算 json 與 SRT。歌詞卡比人聲早 0.2 秒上卡。
+- 段落：楽しきトキメキ 1.0 秒就開唱，15.7–23.8 秒與 86.6–94.0 秒是間奏／拍手段落（ASR 聽成「パパパン」）；進化系Girl 16.2–30.0 秒與 159.3–179.5 秒是間奏；はれるかなぁ 開頭 0–20 秒與 95.7–105.0、182.0–195.0 秒是間奏，歌詞卡照實際起唱點上卡。
+- 人物：官方角色頁 chara 的透明全身立繪 `assets/ref/girlfriend/p_002..p_006.png`（椎名心実・櫻井明音・村上文緒・クロエ・ルメール・望月エレナ，皆為頭到鞋的全身圖，聲優：佐藤聡美・佐藤利奈・名塚佳織・丹下桜・原田ひとみ）。`tools/cutout-girlfriend.py` 裁掉透明留白、計算頭部錨點、輸出 `assets/ref/cast/girlfriend-0..4.png`、合成 1920×1080 主視覺 `assets/ref/girlfriend/group.png`（粉紅波點與貼紙風），並把 `girlfriend` 群寫進 `assets/ref/cast/cast.json`（`intact: true`）。五張 96×96 頭像接在 `assets/ref/cast/portraits.webp` 末尾（索引 988–992，圖集高度擴到 63 列），本機沒有 `sharp` 所以直接以 PIL 追加。
+- 主視覺與配色：楽しきトキメキ與 はれるかなぁ 用 `girlfriend`（粉紅波點與奶油黃，粒子 `spark`）與 `girlfriendHare`（晴天午後的粉藍與奶油黃，粒子 `petal`），主視覺是 `group.png`；進化系Girl 用 `girlfriendShinka`（舞台洋紅與鈷藍燈光，粒子 `star`），主視覺改用官方單曲封面 `assets/ref/girlfriend/cover-shinka.jpg`（`ARTS.girlfriendShinka`，750×421）。`ARTS.girlfriend` 的臉部座標是 `[[285,286],[672,303],[993,266],[1381,281],[1666,291]]`，`CHARACTER_GROUPS` 走 `song.cast[0][0] === 'girlfriend'` 分支（五位女主角、`solo: true`、`lineup: true`）。
+- 播放清單：`pv.js` 的 `SONGS` 三條與 `v2.html` 的 `DEFAULT_SONGS` 三條（id `TanoshikiTokimekiGirlfriend`、`ShinkaKeiGirlGirlfriend`、`HareruKanaaGirlfriend`）都歸在 `category: {kind:"anime", label:"ガールフレンド（仮）"}`；`v2.html` 的 `LEAD_NAMES`、`cast.html` 的圖庫分組、`dance-sprites.js` 的 `girlfriend` 精靈設定也一併補上。
+- 重跑流程：`python3 tools/cutout-girlfriend.py` → 三個 `patch-*-fill.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs`。
 
 ## 人物動畫 PV
 ![人物動畫 PV 預覽](assets/ref/character-pv-preview.png)
