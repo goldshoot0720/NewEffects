@@ -801,6 +801,7 @@ const DEFAULT_SONGS = [
   {"id":"ShinkaKeiGirlGirlfriend","title":"進化系Girl [にゅーろん★くりぃむそふと]","audio":"shinka-kei-girl.mp3","subs":"shinka-kei-girl.srt","fill":"assets/ref/girlfriend/shinka-kei-girl.json","cover":"assets/ref/girlfriend/cover-shinka.jpg","lead":0,"cast":"girlfriend","category":{"kind":"anime","label":"ガールフレンド（仮）"},"originalArtist":"にゅーろん★くりぃむそふと"},
   {"id":"HareruKanaaGirlfriend","title":"はれるかなぁ [椎名心実（CV：佐藤聡美）]","audio":"hareru-kanaa.mp3","subs":"hareru-kanaa.srt","fill":"assets/ref/girlfriend/hareru-kanaa.json","cover":"assets/ref/girlfriend/group.png","lead":0,"cast":"girlfriend","category":{"kind":"anime","label":"ガールフレンド（仮）"},"originalArtist":"椎名心実（CV：佐藤聡美）"},
   {"id":"obq8JXSvUrc","title":"爆竜戦隊アバレンジャー [初瀬川岬×神代銀河]","audio":"abaranger.mp3","subs":"abaranger.srt","fill":"assets/ref/abaranger/abaranger.json","cover":"assets/ref/cast/songPins-0.png","lead":0,"cast":"pin0","category":{"kind":"anime","label":"爆竜戦隊アバレンジャー"},"originalArtist":"遠藤正明"},
+  {"id":"VJHKDliJqlQ","title":"明日でいいから [Happy Clover]","audio":"ashitadeiikara-happy-clover.mp3","subs":"ashitadeiikara-happy-clover.srt","fill":"assets/ref/timings/ashitadeiikara-happy-clover.json","cover":"assets/ref/cast/songPins-1.png","lead":0,"cast":"pin1","category":{"kind":"anime","label":"あんハピ♪"},"originalArtist":"Happy Clover"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -965,6 +966,7 @@ $('#srcSeg').addEventListener('click', e => {
   applySource(curSong, was, t);
 });
 const LEAD_NAMES = {
+  pin1:["四つ葉"],
   pin0:["爆竜"],
   makeineAnna:["八奈見杏菜"],
   zlsFlag:["源さくら","二階堂サキ","巽幸太郎","水野愛","紺野純子","ゆうぎり","星川リリィ"],

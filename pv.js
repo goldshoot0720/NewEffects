@@ -17,6 +17,7 @@ const $ = s => document.querySelector(s);
 
 // 主視覺：參考圖與臉部座標（Ken Burns 鏡頭的目標）；cast 第一位是主唱，sprite 由 tools/cutout.mjs 從參考圖去背
 const ARTS = {
+  pin1: {"src":"assets/ref/cast/songPins-1.png","crop":[0,0,374,364],"faces":[[187,182]]},
   pin0: {"src":"assets/ref/cast/songPins-0.png","crop":[0,0,389,382],"faces":[[195,191]]},
   // 氷菓：官方角色立繪的四人合圖（雪白的天光往下轉成琥珀色）
   kotenbu: {"src":"assets/ref/kotenbu/group.png","crop":[0,0,1920,1080],"faces":[[715,454],[1210,455],[243,268],[1716,270]]},
@@ -1198,6 +1199,7 @@ const SONGS = [
   {"title":"進化系Girl","originalArtist":"にゅーろん★くりぃむそふと","ver":"にゅーろん★くりぃむそふと","file":"shinka-kei-girl","subs":"shinka-kei-girl.srt","fill":"assets/ref/girlfriend/shinka-kei-girl.json","theme":"girlfriendShinka","art":"girlfriendShinka","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"ガールフレンド（仮）","tv":"ガールフレンド（仮）","kicker":"第9話ED","category":{"kind":"anime","label":"ガールフレンド（仮）"},"cast":[["girlfriend",0,"椎名心実","#b5623c"],["girlfriend",1,"櫻井明音","#e2732f"],["girlfriend",2,"村上文緒","#8f86c9"],["girlfriend",3,"クロエ・ルメール","#e8b23a"],["girlfriend",4,"望月エレナ","#e86a9a"]]},
   {"title":"はれるかなぁ","originalArtist":"椎名心実（CV：佐藤聡美）","ver":"椎名心実（CV：佐藤聡美）","file":"hareru-kanaa","subs":"hareru-kanaa.srt","fill":"assets/ref/girlfriend/hareru-kanaa.json","theme":"girlfriendHare","art":"girlfriend","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ガールフレンド（仮）","tv":"ガールフレンド（仮）","kicker":"ED","category":{"kind":"anime","label":"ガールフレンド（仮）"},"cast":[["girlfriend",0,"椎名心実","#b5623c"],["girlfriend",1,"櫻井明音","#e2732f"],["girlfriend",2,"村上文緒","#8f86c9"],["girlfriend",3,"クロエ・ルメール","#e8b23a"],["girlfriend",4,"望月エレナ","#e86a9a"]]},
   {"title":"爆竜戦隊アバレンジャー","originalArtist":"遠藤正明","ver":"初瀬川岬×神代銀河","file":"abaranger","audio":"abaranger.mp3","subs":"abaranger.srt","fill":"assets/ref/abaranger/abaranger.json","theme":"rpg","art":"pin0","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"爆竜戦隊アバレンジャー","tv":"爆竜戦隊アバレンジャー","kicker":"OP カバー","category":{"kind":"anime","label":"爆竜戦隊アバレンジャー"},"cast":[["songPins",0,"爆竜","#4c60ae"]]},
+  {"title":"明日でいいから","originalArtist":"Happy Clover","ver":"Happy Clover","file":"ashitadeiikara-happy-clover","audio":"ashitadeiikara-happy-clover.mp3","subs":"ashitadeiikara-happy-clover.srt","fill":"assets/ref/timings/ashitadeiikara-happy-clover.json","theme":"sunrise","art":"pin1","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"あんハピ♪","tv":"あんハピ♪","kicker":"ED","category":{"kind":"anime","label":"あんハピ♪"},"cast":[["songPins",1,"四つ葉","#4c60ae"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
