@@ -11,6 +11,11 @@ const sheets = process.argv[2];
 // For raised hands, hats and long ponytails the topmost pixels are off-centre.
 // Locate these faces in normalized sprite coordinates for playlist thumbnails.
 const portraitCenters = {
+  // 雨上がりのミライ：半身切圖，臉在整張圖中間偏上，頭像窗要對著臉而不是頭頂
+  "ameagari-0.png": [0.424, 0.298],
+  "ameagari-1.png": [0.419, 0.414],
+  "ameagari-2.png": [0.339, 0.433],
+  "ameagari-3.png": [0.264, 0.298],
   "anaru-1.png": [0.72, 0.19],
   "anaru-2.png": [0.42, 0.22],
   "dgc-0.png": [0.5, 0.12],
@@ -36,6 +41,11 @@ const portraitCenters = {
 };
 // Portrait window height as a share of the sprite height.
 const portraitSpans = {
+  // 半身切圖的頭像窗要比全身立繪大
+  "ameagari-0.png": 0.42,
+  "ameagari-1.png": 0.42,
+  "ameagari-2.png": 0.42,
+  "ameagari-3.png": 0.42,
   "dgc-0.png": 0.42,
   "dgc-1.png": 0.42,
   "dgc-2.png": 0.54,
