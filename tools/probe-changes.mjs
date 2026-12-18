@@ -53,14 +53,25 @@ function run(from, to, prompt, tag) {
 }
 
 const useWindows = process.argv.includes('--windows');
+const merge = process.argv.includes('--merge');
 let words = [];
 if (useWindows) {
   const spec = JSON.parse(fs.readFileSync(path.join(WORK, 'windows.json'), 'utf8'));
+  const fresh = [];
   for (const w of spec) {
     const r = run(w.from, w.to, w.prompt || '', 'w');
-    words.push(...r.words);
+    fresh.push(...r.words);
+    fs.writeFileSync(path.join(WORK, `cli-window-${w.from}.json`), JSON.stringify(r.raw, null, 1));
   }
-  words.sort((a, b) => a.s - b.s);
+  fresh.sort((a, b) => a.s - b.s);
+  if (merge) {
+    // 逐窗覆蓋：保留整首通採的結果，只把窗內的 token 換成帶提示詞的版本。
+    const base = JSON.parse(fs.readFileSync(path.join(REF, 'asr-ja.json'), 'utf8')).words;
+    const kept = base.filter(w => !spec.some(s => w.s >= s.from && w.s < s.to));
+    words = [...kept, ...fresh].sort((a, b) => a.s - b.s);
+  } else {
+    words = fresh;
+  }
 } else {
   const r = run(0, 307.3, '', 'whole');
   words = r.words;

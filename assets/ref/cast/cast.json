@@ -806,6 +806,22 @@
    "portrait": 51
   }
  ],
+ "nemu": [
+  {
+   "file": "nemu-0.png",
+   "w": 209,
+   "h": 520,
+   "headX": 105,
+   "headY": 109,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/nemu-0.png",
+   "intact": true,
+   "name": "封面少女"
+  }
+ ],
  "growup": [
   {
    "file": "growup-0.png",
@@ -14888,6 +14904,390 @@
    ],
    "cv": "茅野愛衣",
    "portrait": 952
+  }
+ ],
+ "toshokan": [
+  {
+   "file": "toshokan-0.png",
+   "w": 144,
+   "h": 724,
+   "headX": 56,
+   "headY": 37,
+   "source": [
+    314,
+    57
+   ],
+   "sheet": "toshokan/keyvisual.png",
+   "name": "笠原郁",
+   "intact": true,
+   "cv": "井上麻里奈"
+  },
+  {
+   "file": "toshokan-1.png",
+   "w": 113,
+   "h": 634,
+   "headX": 69,
+   "headY": 40,
+   "source": [
+    222,
+    88
+   ],
+   "sheet": "toshokan/keyvisual.png",
+   "name": "柴崎麻子",
+   "intact": true,
+   "cv": "沢城みゆき"
+  },
+  {
+   "file": "toshokan-2.png",
+   "w": 98,
+   "h": 652,
+   "headX": 32,
+   "headY": 38,
+   "source": [
+    388,
+    52
+   ],
+   "sheet": "toshokan/keyvisual.png",
+   "name": "玄田竜助",
+   "intact": true,
+   "cv": "鈴森勘司"
+  },
+  {
+   "file": "toshokan-3.png",
+   "w": 206,
+   "h": 585,
+   "headX": 128,
+   "headY": 34,
+   "source": [
+    36,
+    72
+   ],
+   "sheet": "toshokan/keyvisual.png",
+   "name": "小牧幹久",
+   "intact": true,
+   "cv": "石田彰"
+  },
+  {
+   "file": "toshokan-4.png",
+   "w": 117,
+   "h": 649,
+   "headX": 54,
+   "headY": 35,
+   "source": [
+    466,
+    76
+   ],
+   "sheet": "toshokan/keyvisual.png",
+   "name": "堂上篤",
+   "intact": true,
+   "cv": "前野智昭"
+  },
+  {
+   "file": "toshokan-5.png",
+   "w": 214,
+   "h": 655,
+   "headX": 62,
+   "headY": 33,
+   "source": [
+    563,
+    68
+   ],
+   "sheet": "toshokan/keyvisual.png",
+   "name": "手塚光",
+   "intact": true,
+   "cv": "鈴木達央"
+  }
+ ],
+ "sabagebu": [
+  {
+   "name": "園川モモカ",
+   "cv": "大橋彩香",
+   "sheet": "sabagebu/chara_01.png",
+   "file": "sabagebu-0.png",
+   "intact": true,
+   "w": 125,
+   "h": 448,
+   "headX": 94,
+   "headY": 51,
+   "source": [
+    28,
+    5
+   ],
+   "portrait": 953
+  },
+  {
+   "name": "鳳美煌",
+   "cv": "内山夕実",
+   "sheet": "sabagebu/chara_02.png",
+   "file": "sabagebu-1.png",
+   "intact": true,
+   "w": 161,
+   "h": 445,
+   "headX": 80,
+   "headY": 51,
+   "source": [
+    1,
+    8
+   ],
+   "portrait": 954
+  },
+  {
+   "name": "春日野うらら",
+   "cv": "大久保瑠美",
+   "sheet": "sabagebu/chara_03.png",
+   "file": "sabagebu-2.png",
+   "intact": true,
+   "w": 118,
+   "h": 410,
+   "headX": 95,
+   "headY": 47,
+   "source": [
+    28,
+    43
+   ],
+   "portrait": 955
+  },
+  {
+   "name": "経堂麻耶",
+   "cv": "Lynn",
+   "sheet": "sabagebu/chara_04.png",
+   "file": "sabagebu-3.png",
+   "intact": true,
+   "w": 173,
+   "h": 458,
+   "headX": 131,
+   "headY": 52,
+   "source": [
+    -2,
+    -2
+   ],
+   "portrait": 956
+  },
+  {
+   "name": "豪徳寺かよ",
+   "cv": "東山奈央",
+   "sheet": "sabagebu/chara_05.png",
+   "file": "sabagebu-4.png",
+   "intact": true,
+   "w": 108,
+   "h": 381,
+   "headX": 91,
+   "headY": 44,
+   "source": [
+    34,
+    72
+   ],
+   "portrait": 957
+  },
+  {
+   "name": "カモ",
+   "cv": "？？？",
+   "sheet": "sabagebu/chara_06.png",
+   "file": "sabagebu-5.png",
+   "intact": true,
+   "w": 237,
+   "h": 270,
+   "headX": 143,
+   "headY": 32,
+   "source": [
+    21,
+    185
+   ],
+   "portrait": 958
+  },
+  {
+   "name": "園川かず江",
+   "cv": "井上喜久子",
+   "sheet": "sabagebu/chara_07.png",
+   "file": "sabagebu-6.png",
+   "intact": true,
+   "w": 131,
+   "h": 454,
+   "headX": 147,
+   "headY": 52,
+   "source": [
+    67,
+    5
+   ],
+   "portrait": 959
+  },
+  {
+   "name": "佐倉江那",
+   "cv": "堀江由衣",
+   "sheet": "sabagebu/chara_08.png",
+   "file": "sabagebu-7.png",
+   "intact": true,
+   "w": 157,
+   "h": 418,
+   "headX": 165,
+   "headY": 48,
+   "source": [
+    51,
+    41
+   ],
+   "portrait": 960
+  },
+  {
+   "name": "羽黒露世理亜",
+   "cv": "かないみか",
+   "sheet": "sabagebu/chara_09.png",
+   "file": "sabagebu-8.png",
+   "intact": true,
+   "w": 171,
+   "h": 350,
+   "headX": 152,
+   "headY": 41,
+   "source": [
+    78,
+    109
+   ],
+   "portrait": 961
+  },
+  {
+   "name": "石動やよい",
+   "cv": "松井恵理子",
+   "sheet": "sabagebu/chara_10.png",
+   "file": "sabagebu-9.png",
+   "intact": true,
+   "w": 136,
+   "h": 435,
+   "headX": 160,
+   "headY": 50,
+   "source": [
+    78,
+    24
+   ],
+   "portrait": 962
+  },
+  {
+   "name": "からあげ☆レモン",
+   "cv": "荒井聡太",
+   "sheet": "sabagebu/chara_11.png",
+   "file": "sabagebu-10.png",
+   "intact": true,
+   "w": 236,
+   "h": 459,
+   "headX": 138,
+   "headY": 52,
+   "source": [
+    21,
+    0
+   ],
+   "portrait": 963
+  },
+  {
+   "name": "ヤミー",
+   "cv": "悠木碧",
+   "sheet": "sabagebu/chara_12.png",
+   "file": "sabagebu-11.png",
+   "intact": true,
+   "w": 161,
+   "h": 440,
+   "headX": 172,
+   "headY": 50,
+   "source": [
+    68,
+    19
+   ],
+   "portrait": 964
+  }
+ ],
+ "c3bu": [
+  {
+   "name": "初瀬カリラ",
+   "cv": "茅野愛衣",
+   "sheet": "c3bu/karira.png",
+   "file": "c3bu-0.png",
+   "intact": true,
+   "w": 164,
+   "h": 540,
+   "headX": 65,
+   "headY": 61,
+   "source": [
+    -5,
+    -5
+   ],
+   "portrait": 965
+  },
+  {
+   "name": "陸奥ほのか",
+   "cv": "斎藤千和",
+   "sheet": "c3bu/honoka.png",
+   "file": "c3bu-1.png",
+   "intact": true,
+   "w": 166,
+   "h": 550,
+   "headX": 65,
+   "headY": 62,
+   "source": [
+    -5,
+    -5
+   ],
+   "portrait": 966
+  },
+  {
+   "name": "霧島れんと",
+   "cv": "西崎莉麻",
+   "sheet": "c3bu/rento.png",
+   "file": "c3bu-2.png",
+   "intact": true,
+   "w": 152,
+   "h": 550,
+   "headX": 69,
+   "headY": 62,
+   "source": [
+    -5,
+    -5
+   ],
+   "portrait": 967
+  },
+  {
+   "name": "鹿島そのら",
+   "cv": "沢城みゆき",
+   "sheet": "c3bu/sonora.png",
+   "file": "c3bu-3.png",
+   "intact": true,
+   "w": 167,
+   "h": 540,
+   "headX": 51,
+   "headY": 61,
+   "source": [
+    -5,
+    -5
+   ],
+   "portrait": 968
+  },
+  {
+   "name": "大和ゆら",
+   "cv": "牧野由依",
+   "sheet": "c3bu/yura.png",
+   "file": "c3bu-4.png",
+   "intact": true,
+   "w": 124,
+   "h": 537,
+   "headX": 63,
+   "headY": 60,
+   "source": [
+    -5,
+    -5
+   ],
+   "portrait": 969
+  },
+  {
+   "name": "日向八千代",
+   "cv": "米澤円",
+   "sheet": "c3bu/yachiyo.png",
+   "file": "c3bu-5.png",
+   "intact": true,
+   "w": 264,
+   "h": 568,
+   "headX": 137,
+   "headY": 64,
+   "source": [
+    -6,
+    -6
+   ],
+   "portrait": 970
   }
  ]
 }

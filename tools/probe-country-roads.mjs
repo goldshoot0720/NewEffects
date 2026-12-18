@@ -6,9 +6,9 @@
 // 由 tools/consensus-country-roads.py 逐字取中位數。
 //
 // 入力： .zwork/country-roads/source.mp3
-// 出力： .zwork/country-roads/cli-full.json   whisper-cli 整首的原始輸出
-//        .zwork/country-roads/asr-full.json    faster-whisper 格式（整首）
-//        .zwork/country-roads/asr-multi.json   每個視窗各自的 token
+// 出力： .zwork/country-roads/cli-full[-np].json   whisper-cli 整首的原始輸出
+//        .zwork/country-roads/asr-full[-np].json    faster-whisper 格式（整首）
+//        .zwork/country-roads/asr-multi[-np].json   每個視窗各自的 token
 //
 // 用法：node tools/probe-country-roads.mjs
 import fs from 'node:fs';
@@ -26,6 +26,11 @@ const FFMPEG = '/opt/homebrew/bin/ffmpeg';
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'probe-country-roads-'));
 
+// --no-prompt：不帶歌詞提示詞。副歌那句「Country road」是英文唱法，帶提示詞時
+// whisper 會把主歌也聽成 Country road，所以主歌段要靠不帶提示詞的視窗來校。
+const NOPROMPT = process.argv.includes('--no-prompt');
+const SUFFIX = NOPROMPT ? '-np' : '';
+
 const TOTAL = +execFileSync('/opt/homebrew/bin/ffprobe', ['-v', 'error', '-show_entries',
   'format=duration', '-of', 'default=noprint_wrappers=1:nokey=1', AUDIO], {encoding: 'utf8'}).trim();
 const CHUNK = 30, STEP = 10, EDGE = 5;
@@ -40,9 +45,10 @@ function run(from, to) {
   execFileSync(FFMPEG, ['-v', 'error', '-y', '-ss', String(from), '-t', String(to - from),
                         '-i', AUDIO, '-ac', '1', '-ar', '16000', wav]);
   const out = path.join(tmp, `o${from}`);
-  execFileSync(WCLI, ['-m', MODEL, '-f', wav, '-l', 'ja', '-ojf', '-np', '-dtw',
-                      'large.v3.turbo', '-t', '8', '-of', out, '--prompt', PROMPT],
-               {stdio: ['ignore', 'ignore', 'pipe']});
+  const args = ['-m', MODEL, '-f', wav, '-l', 'ja', '-ojf', '-np', '-dtw',
+                'large.v3.turbo', '-t', '8', '-of', out];
+  if (!NOPROMPT) args.push('--prompt', PROMPT);
+  execFileSync(WCLI, args, {stdio: ['ignore', 'ignore', 'pipe']});
   const j = JSON.parse(fs.readFileSync(out + '.json', 'utf8'));
   const words = [];
   for (const seg of j.transcription || []) {
@@ -59,8 +65,8 @@ function run(from, to) {
 
 // 整首跑一次：句子層級的時間靠它。
 const full = run(0, TOTAL);
-fs.writeFileSync(path.join(WORK, 'cli-full.json'), JSON.stringify(full.raw, null, 1));
-fs.writeFileSync(path.join(WORK, 'asr-full.json'), JSON.stringify(full.words.map(w => ({
+fs.writeFileSync(path.join(WORK, `cli-full${SUFFIX}.json`), JSON.stringify(full.raw, null, 1));
+fs.writeFileSync(path.join(WORK, `asr-full${SUFFIX}.json`), JSON.stringify(full.words.map(w => ({
   start: w.s, end: w.e, text: w.w, words: [w],
 })), null, 1));
 console.log(`整首 → ${full.words.length} tokens`);
@@ -80,5 +86,5 @@ for (const win of windows) {
   console.log(`  ${win.from}-${win.to}s → ${got.length} tokens`);
 }
 fs.rmSync(tmp, {recursive: true, force: true});
-fs.writeFileSync(path.join(WORK, 'asr-multi.json'), JSON.stringify(all, null, 1));
-console.log(`→ .zwork/country-roads/asr-multi.json（${all.length} 個視窗）`);
+fs.writeFileSync(path.join(WORK, `asr-multi${SUFFIX}.json`), JSON.stringify(all, null, 1));
+console.log(`→ .zwork/country-roads/asr-multi${SUFFIX}.json（${all.length} 個視窗）`);

@@ -99,6 +99,8 @@
     lucky: {sheet: 'lucky', idx: [0, 1, 2, 3, 4, 5, 6, 7]},
     kaguya: {sheet: 'kaguya', idx: [0, 1, 2]},
     aiura: {sheet: 'aiura', idx: [0, 1, 2]},
+    // 上を向いて歩こう：MV 插畫的粉紅髮封面少女
+    nemu: {sheet: 'nemu', idx: [0]},
     growup: {sheet: 'growup', idx: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]},
     extreme: {sheet: 'casual', idx: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]},
     forever: {sheet: 'forever', idx: [0, 1, 2, 3, 4, 5]},
