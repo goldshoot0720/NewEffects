@@ -1239,6 +1239,7 @@ const SONGS = [
   {"title":"魚心くんソング","originalArtist":"ゆきのかばん","ver":"ゆきのかばん","file":"uogokoro-kun-song","audio":"uogokoro-kun-song.mp3","subs":"uogokoro-kun-song.srt","fill":"assets/ref/timings/uogokoro-kun-song.json","theme":"summer","art":"pin7","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"普通の女子校生が【ろこどる】やってみた。","tv":"普通の女子校生が【ろこどる】やってみた。","kicker":"挿入歌","category":{"kind":"anime","label":"普通の女子校生が【ろこどる】やってみた。"},"cast":[["songPins",7,"お魚","#4c60ae"]]},
   {"title":"Whodunit night","originalArtist":"ミルキィホームズ","ver":"ミルキィホームズ","file":"whodunit-night","audio":"whodunit-night.mp3","subs":"whodunit-night.srt","fill":"assets/ref/timings/whodunit-night.json","theme":"twilight","art":"pin2","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"探偵オペラ ミルキィホームズ","tv":"探偵オペラ ミルキィホームズ","kicker":"Alternative ONE","category":{"kind":"anime","label":"探偵オペラ ミルキィホームズ"},"cast":[["songPins",2,"探偵帽","#4c60ae"]]},
   {"title":"まどろみの約束","originalArtist":"千反田える・伊原摩耶花","ver":"凪砂＆魅音モモキュ カバー","file":"madoromi-no-yakusoku","audio":"まどろみの約束 ⧸ 氷菓 cover by【凪砂 NAGISA、魅音モモキュ】.mp3","subs":"madoromi-no-yakusoku.srt","fill":"assets/ref/timings/madoromi-no-yakusoku.json","theme":"tsuki","art":"kotenbu","lead":1,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"氷菓","tv":"氷菓","kicker":"ED カバー","category":{"kind":"anime","label":"氷菓"},"cast":[["kotenbu",0,"折木奉太郎","#4c60ae"],["kotenbu",1,"千反田える","#dd5375"],["kotenbu",2,"福部里志","#307183"],["kotenbu",3,"伊原摩耶花","#b8822c"]]},
+  {"title":"オー・シャンゼリゼ","originalArtist":"ジョー・ダッサン","ver":"午前二時のねむ ver.","file":"champs-elysees","audio":"オー・シャンゼリゼ covered by 午前二時のねむ.mp3","subs":"champs-elysees.srt","fill":"assets/ref/timings/champs-elysees.json","theme":"sukiyaki","art":"nemu","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"午前二時のねむ","kicker":"カバー","category":{"kind":"artist","label":"午前二時のねむ"},"cast":[["nemu",0,"封面少女","#4c60ae"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1513,7 +1514,7 @@ const CHARACTER_GROUPS = song.cast[0][0] === 'anaru'
   ? [{sheet:'kaguya', title:'かぐや · 彩葉 · ツキ', src:'assets/ref/kaguya-group.png', colors:['#3a1d63','#ffb45e'], count:3, solo:true}]
   : song.cast[0][0] === 'aiura'
   ? [{sheet:'aiura', title:'あいうら · 奏香・彩生・歩子', src:'assets/ref/aiura-group.png', colors:['#7fbfba','#ffe3b2'], count:3, solo:true}]
-  : song.cast[0][0] === 'nemu'
+  : song.file === '上を向いて歩こう'
   // 上を向いて歩こう：MV 插畫的粉紅髮封面少女，只有她一位
   ? [{sheet:'nemu', title:'上を向いて歩こう · 封面少女', src:'assets/ref/nemu-group.png', colors:['#ffd98a','#ff9fb0'], count:1, solo:true, lineup:true}]
   : song.cast[0][0] === 'growup'

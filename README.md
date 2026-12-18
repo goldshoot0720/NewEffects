@@ -43,7 +43,7 @@
 
 ## 歌曲清單
 
-**共 328 個可播放版本，涵蓋 327 個不同曲名，總時長 21:00:22。** 各版本按播放器的分類與曲目順序編為 01–328，點選歌名即可播放。
+**共 329 個可播放版本，涵蓋 328 個不同曲名，總時長 21:03:39。** 各版本按播放器的分類與曲目順序編為 01–329，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -346,36 +346,37 @@
 | 296 | [優しさの理由](https://neweffects.vercel.app/pv.html?track=296) | ChouCho |
 | 297 | [まどろみの約束](https://neweffects.vercel.app/pv.html?track=297) | 凪砂＆魅音モモキュ カバー |
 | 298 | [上を向いて歩こう](https://neweffects.vercel.app/pv.html?track=298) | 午前二時のねむ ver. |
-| 299 | [Love? Reason why!!](https://neweffects.vercel.app/pv.html?track=299) | 鈴木このみ |
-| 300 | [Flop Around](https://neweffects.vercel.app/pv.html?track=300) | 和泉沢愛生（CV：伊藤美来）・アメリア・アーヴィング（CV：竹達彩奈）・イリーナ・イリューヒナ（CV：高橋李依）・バイ・モンファ（CV：金元寿子）・カリン・イステル（CV：高野麻里佳） |
-| 301 | [lost in the white](https://neweffects.vercel.app/pv.html?track=301) | 井澤愛（CV：伊藤美来） |
-| 302 | [With You](https://neweffects.vercel.app/pv.html?track=302) | 井澤愛（CV：伊藤美来） |
-| 303 | [楽しきトキメキ](https://neweffects.vercel.app/pv.html?track=303) | にゅーろん★くりぃむそふと |
-| 304 | [進化系Girl](https://neweffects.vercel.app/pv.html?track=304) | にゅーろん★くりぃむそふと |
-| 305 | [はれるかなぁ](https://neweffects.vercel.app/pv.html?track=305) | 椎名心実（CV：佐藤聡美） |
-| 306 | [爆竜戦隊アバレンジャー](https://neweffects.vercel.app/pv.html?track=306) | 初瀬川岬×神代銀河 |
-| 307 | [明日でいいから](https://neweffects.vercel.app/pv.html?track=307) | Happy Clover |
-| 308 | [ミチノチモシーキミノキモチ](https://neweffects.vercel.app/pv.html?track=308) | チモシー（CV：森永千才） |
-| 309 | [PUNCH☆MIND☆HAPPINESS](https://neweffects.vercel.app/pv.html?track=309) | Happy Clover |
-| 310 | [CHANGE!!!!](https://neweffects.vercel.app/pv.html?track=310) | 蓮ノ空女学院スクールアイドルクラブ |
-| 311 | [ハッピーシンセサイザ](https://neweffects.vercel.app/pv.html?track=311) | スリーズブーケ |
-| 312 | [ミラクルショッピング ～ドン・キホーテのテーマ～](https://neweffects.vercel.app/pv.html?track=312) | みらくらぱーく！ |
-| 313 | [Snow halation](https://neweffects.vercel.app/pv.html?track=313) | 蓮ノ空女学院スクールアイドルクラブ |
-| 314 | [changes](https://neweffects.vercel.app/pv.html?track=314) | Base Ball Bear |
-| 315 | [ムリムリ進化論](https://neweffects.vercel.app/pv.html?track=315) | ナナヲアカリ |
-| 316 | [不完全燃焼](https://neweffects.vercel.app/pv.html?track=316) | 凪原涼菜 カバー |
-| 317 | [ぐろーりーぐろーいん☆DAYS](https://neweffects.vercel.app/pv.html?track=317) | ミルキィホームズ |
-| 318 | [ミルキィ A GO GO](https://neweffects.vercel.app/pv.html?track=318) | ミルキィホームズ |
-| 319 | [セイシュンビギナー！](https://neweffects.vercel.app/pv.html?track=319) | フェザーズ |
-| 320 | [Whodunit night](https://neweffects.vercel.app/pv.html?track=320) | ミルキィホームズ |
-| 321 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=321) | 千歳茉莉花（CV：内田真礼） |
-| 322 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=322) | Orange blossom（青柳柑奈・藁園文花） |
-| 323 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=323) | かぴ |
-| 324 | [ミギヒダリ](https://neweffects.vercel.app/pv.html?track=324) | 長瀬有花 |
-| 325 | [ぴてぃぱてぃサバイバード](https://neweffects.vercel.app/pv.html?track=325) | ゲスかわ☆ガールズ |
-| 326 | [添い遂げYO-YO!!](https://neweffects.vercel.app/pv.html?track=326) | 正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子） |
-| 327 | [トリセツ](https://neweffects.vercel.app/pv.html?track=327) | 桜沢花音 カバー |
-| 328 | [魚心くんソング](https://neweffects.vercel.app/pv.html?track=328) | ゆきのかばん |
+| 299 | [オー・シャンゼリゼ](https://neweffects.vercel.app/pv.html?track=299) | 午前二時のねむ ver. |
+| 300 | [Love? Reason why!!](https://neweffects.vercel.app/pv.html?track=300) | 鈴木このみ |
+| 301 | [Flop Around](https://neweffects.vercel.app/pv.html?track=301) | 和泉沢愛生（CV：伊藤美来）・アメリア・アーヴィング（CV：竹達彩奈）・イリーナ・イリューヒナ（CV：高橋李依）・バイ・モンファ（CV：金元寿子）・カリン・イステル（CV：高野麻里佳） |
+| 302 | [lost in the white](https://neweffects.vercel.app/pv.html?track=302) | 井澤愛（CV：伊藤美来） |
+| 303 | [With You](https://neweffects.vercel.app/pv.html?track=303) | 井澤愛（CV：伊藤美来） |
+| 304 | [楽しきトキメキ](https://neweffects.vercel.app/pv.html?track=304) | にゅーろん★くりぃむそふと |
+| 305 | [進化系Girl](https://neweffects.vercel.app/pv.html?track=305) | にゅーろん★くりぃむそふと |
+| 306 | [はれるかなぁ](https://neweffects.vercel.app/pv.html?track=306) | 椎名心実（CV：佐藤聡美） |
+| 307 | [爆竜戦隊アバレンジャー](https://neweffects.vercel.app/pv.html?track=307) | 初瀬川岬×神代銀河 |
+| 308 | [明日でいいから](https://neweffects.vercel.app/pv.html?track=308) | Happy Clover |
+| 309 | [ミチノチモシーキミノキモチ](https://neweffects.vercel.app/pv.html?track=309) | チモシー（CV：森永千才） |
+| 310 | [PUNCH☆MIND☆HAPPINESS](https://neweffects.vercel.app/pv.html?track=310) | Happy Clover |
+| 311 | [CHANGE!!!!](https://neweffects.vercel.app/pv.html?track=311) | 蓮ノ空女学院スクールアイドルクラブ |
+| 312 | [ハッピーシンセサイザ](https://neweffects.vercel.app/pv.html?track=312) | スリーズブーケ |
+| 313 | [ミラクルショッピング ～ドン・キホーテのテーマ～](https://neweffects.vercel.app/pv.html?track=313) | みらくらぱーく！ |
+| 314 | [Snow halation](https://neweffects.vercel.app/pv.html?track=314) | 蓮ノ空女学院スクールアイドルクラブ |
+| 315 | [changes](https://neweffects.vercel.app/pv.html?track=315) | Base Ball Bear |
+| 316 | [ムリムリ進化論](https://neweffects.vercel.app/pv.html?track=316) | ナナヲアカリ |
+| 317 | [不完全燃焼](https://neweffects.vercel.app/pv.html?track=317) | 凪原涼菜 カバー |
+| 318 | [ぐろーりーぐろーいん☆DAYS](https://neweffects.vercel.app/pv.html?track=318) | ミルキィホームズ |
+| 319 | [ミルキィ A GO GO](https://neweffects.vercel.app/pv.html?track=319) | ミルキィホームズ |
+| 320 | [セイシュンビギナー！](https://neweffects.vercel.app/pv.html?track=320) | フェザーズ |
+| 321 | [Whodunit night](https://neweffects.vercel.app/pv.html?track=321) | ミルキィホームズ |
+| 322 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=322) | 千歳茉莉花（CV：内田真礼） |
+| 323 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=323) | Orange blossom（青柳柑奈・藁園文花） |
+| 324 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=324) | かぴ |
+| 325 | [ミギヒダリ](https://neweffects.vercel.app/pv.html?track=325) | 長瀬有花 |
+| 326 | [ぴてぃぱてぃサバイバード](https://neweffects.vercel.app/pv.html?track=326) | ゲスかわ☆ガールズ |
+| 327 | [添い遂げYO-YO!!](https://neweffects.vercel.app/pv.html?track=327) | 正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子） |
+| 328 | [トリセツ](https://neweffects.vercel.app/pv.html?track=328) | 桜沢花音 カバー |
+| 329 | [魚心くんソング](https://neweffects.vercel.app/pv.html?track=329) | ゆきのかばん |
 
 ```bash
 ./serve.sh
@@ -387,11 +388,10 @@ macOS 也可雙擊 `啟動播放器.command`，會在終端機啟動伺服器並
 
 ## 尚未加入播放清單的歌曲
 
-還有 3 首錄音待加入兩個播放器。
+還有 2 首錄音待加入兩個播放器。
 
 | 曲名 | 演唱／版本 | 音檔 |
 | --- | --- | --- |
-| オー・シャンゼリゼ | 午前二時のねむ ver. | `オー・シャンゼリゼ covered by 午前二時のねむ.mp3` |
 | 始まりは君の空 | DOLLCHESTRA | `始まりは君の空.mp3` |
 | 弾けろ！しーきゅーぶ！ | ステラ女学院高等科C3部 | `弾けろ!しーきゅーぶ!.mp3` |
 
