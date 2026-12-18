@@ -17,6 +17,7 @@ const $ = s => document.querySelector(s);
 
 // 主視覺：參考圖與臉部座標（Ken Burns 鏡頭的目標）；cast 第一位是主唱，sprite 由 tools/cutout.mjs 從參考圖去背
 const ARTS = {
+  sabagebu: {"src":"assets/ref/cast/sabagebu-0.png","crop":[0,0,125,448],"faces":[[61,51]]},
   mirapa: {"src":"assets/ref/cast/hasunosora-6.png","crop":[0,0,628,892],"faces":[[207,103]]},
   nagase: {"src":"assets/ref/cast/nagase-0.png","crop":[0,0,208,604],"faces":[[100,63]]},
   pin4: {"src":"assets/ref/cast/songPins-4.png","crop":[0,0,363,398],"faces":[[182,199]]},
@@ -1225,6 +1226,7 @@ const SONGS = [
   {"title":"ミギヒダリ","originalArtist":"長瀬有花","ver":"長瀬有花","file":"migi-hidari","audio":"migi-hidari.mp3","subs":"migi-hidari.srt","fill":"assets/ref/timings/migi-hidari.json","theme":"shikisai","art":"nagase","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"長瀬有花","kicker":"長瀬有花","category":{"kind":"artist","label":"長瀬有花"},"cast":[["nagase",0,"長瀬有花","#4c60ae"]]},
   {"title":"ミルキィ A GO GO","originalArtist":"ミルキィホームズ","ver":"ミルキィホームズ","file":"milky-a-go-go","audio":"milky-a-go-go.mp3","subs":"milky-a-go-go.srt","fill":"assets/ref/timings/milky-a-go-go.json","theme":"romantic","art":"pin2","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"探偵オペラ ミルキィホームズ","tv":"探偵オペラ ミルキィホームズ","kicker":"探偵歌劇 ミルキィホームズ TD OP","category":{"kind":"anime","label":"探偵オペラ ミルキィホームズ"},"cast":[["songPins",2,"探偵帽","#4c60ae"]]},
   {"title":"ミラクルショッピング ～ドン・キホーテのテーマ～","originalArtist":"田中マイミ","ver":"みらくらぱーく！","file":"miracle-shopping","audio":"miracle-shopping.mp3","subs":"miracle-shopping.srt","fill":"assets/ref/timings/miracle-shopping.json","theme":"sharara","art":"mirapa","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"蓮ノ空女学院スクールアイドルクラブ","kicker":"カバー","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"cast":[["hasunosora",6,"大沢瑠璃乃","#4c60ae"],["hasunosora",7,"藤島慈","#dd5375"],["hasunosora",8,"安養寺姫芽","#307183"]]},
+  {"title":"ぴてぃぱてぃサバイバード","originalArtist":"ゲスかわ☆ガールズ","ver":"ゲスかわ☆ガールズ","file":"pitipati-survivor","audio":"pitipati-survivor.mp3","subs":"pitipati-survivor.srt","fill":"assets/ref/timings/pitipati-survivor.json","theme":"summer","art":"sabagebu","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"さばげぶっ！","tv":"さばげぶっ！","kicker":"ED","category":{"kind":"anime","label":"さばげぶっ！"},"cast":[["sabagebu",0,"園川モモカ","#4c60ae"],["sabagebu",1,"鳳美煌","#dd5375"],["sabagebu",2,"春日野うらら","#307183"],["sabagebu",3,"経堂麻耶","#b8822c"],["sabagebu",4,"豪徳寺かよ","#9250b4"],["sabagebu",5,"カモ","#47755d"],["sabagebu",6,"園川かず江","#4c60ae"],["sabagebu",7,"佐倉江那","#dd5375"],["sabagebu",8,"羽黒露世理亜","#307183"],["sabagebu",9,"石動やよい","#b8822c"],["sabagebu",10,"からあげ☆レモン","#9250b4"],["sabagebu",11,"ヤミー","#47755d"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風

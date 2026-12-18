@@ -815,6 +815,7 @@ const DEFAULT_SONGS = [
   {"id":"PD0ybCyc74o","title":"ミギヒダリ [長瀬有花]","audio":"migi-hidari.mp3","subs":"migi-hidari.srt","fill":"assets/ref/timings/migi-hidari.json","cover":"assets/ref/cast/nagase-0.png","lead":0,"cast":"nagase","category":{"kind":"artist","label":"長瀬有花"},"originalArtist":"長瀬有花"},
   {"id":"HiRYI1ERNKM","title":"ミルキィ A GO GO [ミルキィホームズ]","audio":"milky-a-go-go.mp3","subs":"milky-a-go-go.srt","fill":"assets/ref/timings/milky-a-go-go.json","cover":"assets/ref/cast/songPins-2.png","lead":0,"cast":"pin2","category":{"kind":"anime","label":"探偵オペラ ミルキィホームズ"},"originalArtist":"ミルキィホームズ"},
   {"id":"r4QZzPCKbJM","title":"ミラクルショッピング ～ドン・キホーテのテーマ～ [みらくらぱーく！]","audio":"miracle-shopping.mp3","subs":"miracle-shopping.srt","fill":"assets/ref/timings/miracle-shopping.json","cover":"assets/ref/cast/hasunosora-6.png","lead":0,"cast":"mirapa","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"originalArtist":"田中マイミ"},
+  {"id":"W955JzaQ1Iw","title":"ぴてぃぱてぃサバイバード [ゲスかわ☆ガールズ]","audio":"pitipati-survivor.mp3","subs":"pitipati-survivor.srt","fill":"assets/ref/timings/pitipati-survivor.json","cover":"assets/ref/cast/sabagebu-0.png","lead":0,"cast":"sabagebu","category":{"kind":"anime","label":"さばげぶっ！"},"originalArtist":"ゲスかわ☆ガールズ"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -979,6 +980,7 @@ $('#srcSeg').addEventListener('click', e => {
   applySource(curSong, was, t);
 });
 const LEAD_NAMES = {
+  sabagebu:["園川モモカ","鳳美煌","春日野うらら","経堂麻耶","豪徳寺かよ","カモ","園川かず江","佐倉江那","羽黒露世理亜","石動やよい","からあげ☆レモン","ヤミー"],
   mirapa:["大沢瑠璃乃","藤島慈","安養寺姫芽"],
   pin4:["ロボットうさぎ"],
   pin3:["コンビニ"],

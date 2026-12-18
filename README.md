@@ -43,7 +43,7 @@
 
 ## 歌曲清單
 
-**共 318 個可播放版本，涵蓋 317 個不同曲名，總時長 20:23:16。** 各版本按播放器的分類與曲目順序編為 01–318，點選歌名即可播放。
+**共 319 個可播放版本，涵蓋 318 個不同曲名，總時長 20:27:21。** 各版本按播放器的分類與曲目順序編為 01–319，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -366,6 +366,7 @@
 | 316 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=316) | Orange blossom（青柳柑奈・藁園文花） |
 | 317 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=317) | かぴ |
 | 318 | [ミギヒダリ](https://neweffects.vercel.app/pv.html?track=318) | 長瀬有花 |
+| 319 | [ぴてぃぱてぃサバイバード](https://neweffects.vercel.app/pv.html?track=319) | ゲスかわ☆ガールズ |
 
 ```bash
 ./serve.sh
@@ -377,11 +378,10 @@ macOS 也可雙擊 `啟動播放器.command`，會在終端機啟動伺服器並
 
 ## 尚未加入播放清單的歌曲
 
-還有 13 首錄音待加入兩個播放器。
+還有 12 首錄音待加入兩個播放器。
 
 | 曲名 | 演唱／版本 | 音檔 |
 | --- | --- | --- |
-| ぴてぃぱてぃサバイバード | ゲスかわ☆ガールズ | `pitipati-survivor.mp3` |
 | PUNCH☆MIND☆HAPPINESS | Happy Clover | `punch-mind-happiness.mp3` |
 | セイシュンビギナー！ | フェザーズ | `seishun-beginner.mp3` |
 | Snow halation | 蓮ノ空女学院スクールアイドルクラブ | `snow-halation.mp3` |
