@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 258 個不同曲名、259 個可播放版本，總時長 17:52:08。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 263 個不同曲名、264 個可播放版本，總時長 18:22:42。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -251,14 +251,19 @@
 | 246 | [星のダイアローグ](https://neweffects.vercel.app/pv.html?track=246) | スタァライト九九組 |
 | 247 | [Fly Me to the Star](https://neweffects.vercel.app/pv.html?track=247) | スタァライト九九組 |
 | 248 | [-Star Divine- フィナーレ](https://neweffects.vercel.app/pv.html?track=248) | 愛城華恋・神楽ひかり・天堂真矢・西條クロディーヌ |
-| 249 | [Chance! & Revenge!](https://neweffects.vercel.app/pv.html?track=249) | 安月名莉子 |
-| 250 | [スプリングルズ・サワークリーム](https://neweffects.vercel.app/pv.html?track=250) | 伊東歌詞太郎 |
-| 251 | [戦略的で予測不能なラブコメディのエンディング曲](https://neweffects.vercel.app/pv.html?track=251) | 志田黒羽（水瀬いのり）・可知白草（佐倉綾音） |
-| 252 | [パラダイスSOS](https://neweffects.vercel.app/pv.html?track=252) | 志田黒羽（水瀬いのり）・可知白草（佐倉綾音）・桃坂真理愛（大西沙織） |
-| 253 | [selfish](https://neweffects.vercel.app/pv.html?track=253) | 安月名莉子 |
-| 254 | [喜劇](https://neweffects.vercel.app/pv.html?track=254) | 星野源 |
-| 255 | [色彩](https://neweffects.vercel.app/pv.html?track=255) | yama |
-| 256 | [ドラマチック](https://neweffects.vercel.app/pv.html?track=256) | 佐藤ミキ |
-| 257 | [なっちゃった！](https://neweffects.vercel.app/pv.html?track=257) | アーリオ・オーリオ・エ・ペペロンチーノ |
-| 258 | [soldier game](https://neweffects.vercel.app/pv.html?track=258) | rufome（にじさんじ） |
-| 259 | [雨上がりのミライ](https://neweffects.vercel.app/pv.html?track=259) | 百瑠璃せいらん＆夢羽ヒメ＆庭咲ぴよ＆千鳥ひな |
+| 249 | [舞台少女心得](https://neweffects.vercel.app/pv.html?track=249) | スタァライト九九組 |
+| 250 | [Chance! & Revenge!](https://neweffects.vercel.app/pv.html?track=250) | 安月名莉子 |
+| 251 | [スプリングルズ・サワークリーム](https://neweffects.vercel.app/pv.html?track=251) | 伊東歌詞太郎 |
+| 252 | [戦略的で予測不能なラブコメディのエンディング曲](https://neweffects.vercel.app/pv.html?track=252) | 志田黒羽（水瀬いのり）・可知白草（佐倉綾音） |
+| 253 | [パラダイスSOS](https://neweffects.vercel.app/pv.html?track=253) | 志田黒羽（水瀬いのり）・可知白草（佐倉綾音）・桃坂真理愛（大西沙織） |
+| 254 | [selfish](https://neweffects.vercel.app/pv.html?track=254) | 安月名莉子 |
+| 255 | [喜劇](https://neweffects.vercel.app/pv.html?track=255) | 星野源 |
+| 256 | [色彩](https://neweffects.vercel.app/pv.html?track=256) | yama |
+| 257 | [ドラマチック](https://neweffects.vercel.app/pv.html?track=257) | 佐藤ミキ |
+| 258 | [なっちゃった！](https://neweffects.vercel.app/pv.html?track=258) | アーリオ・オーリオ・エ・ペペロンチーノ |
+| 259 | [soldier game](https://neweffects.vercel.app/pv.html?track=259) | rufome（にじさんじ） |
+| 260 | [雨上がりのミライ](https://neweffects.vercel.app/pv.html?track=260) | 百瑠璃せいらん＆夢羽ヒメ＆庭咲ぴよ＆千鳥ひな |
+| 261 | [Enter](https://neweffects.vercel.app/pv.html?track=261) | 零 |
+| 262 | [Treasure Chest](https://neweffects.vercel.app/pv.html?track=262) | ニーベルン（田中有紀） |
+| 263 | [MIRROR](https://neweffects.vercel.app/pv.html?track=263) | ニーベルン（田中有紀） |
+| 264 | [Tapestry](https://neweffects.vercel.app/pv.html?track=264) | ニーベルン（田中有紀） |

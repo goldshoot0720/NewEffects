@@ -48,7 +48,16 @@ function run(from, to, prompt) {
 }
 
 // 歌詞提示詞：讓 whisper 知道這首歌唱的是什麼，開頭與副歌不容易幻聽。
+//
+// 提示詞若從第一句開始，whisper 會在開場把第一句重唱一次（幻聽）。
+// 用 startLine 從第 N 句開始給提示詞，開場就不會被提示詞帶走；
+// 這首歌用 startLine=5（第二段開始）時整首都乾淨。
+const startLine = Number(process.argv[2] || 1);
+const outName = process.argv[3] || 'asr.json';
 const PROMPT = fs.readFileSync(path.join(WORK, 'lyrics-ja.txt'), 'utf8')
+  .split('\n')
+  .slice(startLine - 1)
+  .join(' ')
   .replace(/\n+/g, ' ')
   .replace(/[()（）]/g, ' ');
 
@@ -56,8 +65,8 @@ const {words, raw} = run(0, 225.6, PROMPT);
 fs.rmSync(tmp, {recursive: true, force: true});
 
 fs.writeFileSync(path.join(WORK, 'cli.json'), JSON.stringify(raw, null, 1));
-fs.writeFileSync(path.join(WORK, 'asr.json'), JSON.stringify(words.map(w => ({
+fs.writeFileSync(path.join(WORK, outName), JSON.stringify(words.map(w => ({
   start: w.s, end: w.e, text: w.w, words: [w],
 })), null, 1));
-console.log(`→ .zwork/mirror/asr.json（${words.length} tokens）`);
+console.log(`→ .zwork/mirror/${outName}（${words.length} tokens）`);
 console.log(words.map(w => `${w.s.toFixed(2)} ${w.w}`).join(' | '));

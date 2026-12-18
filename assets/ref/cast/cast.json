@@ -13569,5 +13569,327 @@
    "cv": "佐倉薫",
    "portrait": 877
   }
+ ],
+ "aparank": [
+  {
+   "name": "ユーク",
+   "sheet": "aparank/yuke-full.png",
+   "file": "aparank-0.png",
+   "intact": true,
+   "w": 358,
+   "h": 788,
+   "headX": 171,
+   "headY": 88,
+   "source": [
+    205,
+    338
+   ],
+   "cv": "峯田大夢",
+   "portrait": 878
+  },
+  {
+   "name": "マリナ",
+   "sheet": "aparank/marina-full.png",
+   "file": "aparank-1.png",
+   "intact": true,
+   "w": 354,
+   "h": 709,
+   "headX": 179,
+   "headY": 80,
+   "source": [
+    178,
+    409
+   ],
+   "cv": "伊南羽桜",
+   "portrait": 879
+  },
+  {
+   "name": "シルク",
+   "sheet": "aparank/silk-full.png",
+   "file": "aparank-2.png",
+   "intact": true,
+   "w": 251,
+   "h": 746,
+   "headX": 131,
+   "headY": 84,
+   "source": [
+    230,
+    381
+   ],
+   "cv": "川井田 夏海",
+   "portrait": 880
+  },
+  {
+   "name": "レイン",
+   "sheet": "aparank/rain-full.png",
+   "file": "aparank-3.png",
+   "intact": true,
+   "w": 350,
+   "h": 670,
+   "headX": 191,
+   "headY": 75,
+   "source": [
+    178,
+    452
+   ],
+   "cv": "稗田寧々",
+   "portrait": 881
+  },
+  {
+   "name": "ネネ",
+   "sheet": "aparank/nene-full.png",
+   "file": "aparank-4.png",
+   "intact": true,
+   "w": 311,
+   "h": 708,
+   "headX": 168,
+   "headY": 80,
+   "source": [
+    211,
+    412
+   ],
+   "cv": "指出毬亜",
+   "portrait": 882
+  },
+  {
+   "name": "ジェミー",
+   "sheet": "aparank/jamie-full.png",
+   "file": "aparank-5.png",
+   "intact": true,
+   "w": 292,
+   "h": 671,
+   "headX": 148,
+   "headY": 75,
+   "source": [
+    225,
+    452
+   ],
+   "cv": "M・A・O",
+   "portrait": 883
+  },
+  {
+   "name": "ニーベルン",
+   "sheet": "aparank/niberune-full.png",
+   "file": "aparank-6.png",
+   "intact": true,
+   "w": 297,
+   "h": 720,
+   "headX": 130,
+   "headY": 81,
+   "source": [
+    247,
+    399
+   ],
+   "cv": "田中有紀",
+   "portrait": 884
+  },
+  {
+   "name": "サイモン",
+   "sheet": "aparank/simon-full.png",
+   "file": "aparank-7.png",
+   "intact": true,
+   "w": 418,
+   "h": 812,
+   "headX": 219,
+   "headY": 92,
+   "source": [
+    156,
+    315
+   ],
+   "cv": "中島 ヨシキ",
+   "portrait": 885
+  },
+  {
+   "name": "バリー",
+   "sheet": "aparank/barry-full.png",
+   "file": "aparank-8.png",
+   "intact": true,
+   "w": 387,
+   "h": 891,
+   "headX": 194,
+   "headY": 100,
+   "source": [
+    197,
+    245
+   ],
+   "cv": "世界（EXILE/FANTASTICS）",
+   "portrait": 886
+  },
+  {
+   "name": "カミラ",
+   "sheet": "aparank/camilla-full.png",
+   "file": "aparank-9.png",
+   "intact": true,
+   "w": 308,
+   "h": 731,
+   "headX": 130,
+   "headY": 82,
+   "source": [
+    254,
+    396
+   ],
+   "cv": "南條愛乃",
+   "portrait": 887
+  },
+  {
+   "name": "ベンウッド",
+   "sheet": "aparank/benwood-full.png",
+   "file": "aparank-10.png",
+   "intact": true,
+   "w": 437,
+   "h": 874,
+   "headX": 217,
+   "headY": 98,
+   "source": [
+    161,
+    251
+   ],
+   "cv": "小山剛志",
+   "portrait": 888
+  },
+  {
+   "name": "ママル",
+   "sheet": "aparank/mamar-full.png",
+   "file": "aparank-11.png",
+   "intact": true,
+   "w": 214,
+   "h": 766,
+   "headX": 107,
+   "headY": 86,
+   "source": [
+    274,
+    369
+   ],
+   "cv": "金元寿子",
+   "portrait": 889
+  },
+  {
+   "name": "サーガ",
+   "sheet": "aparank/saga-full.png",
+   "file": "aparank-12.png",
+   "intact": true,
+   "w": 351,
+   "h": 820,
+   "headX": 161,
+   "headY": 92,
+   "source": [
+    222,
+    313
+   ],
+   "cv": "日野 聡",
+   "portrait": 890
+  },
+  {
+   "name": "ロゥゲ",
+   "sheet": "aparank/loge-full.png",
+   "file": "aparank-13.png",
+   "intact": true,
+   "w": 426,
+   "h": 663,
+   "headX": 195,
+   "headY": 74,
+   "source": [
+    156,
+    477
+   ],
+   "cv": "井上和彦",
+   "portrait": 891
+  },
+  {
+   "name": "マニエラ",
+   "sheet": "aparank/maniella-full.png",
+   "file": "aparank-14.png",
+   "intact": true,
+   "w": 375,
+   "h": 836,
+   "headX": 181,
+   "headY": 94,
+   "source": [
+    189,
+    303
+   ],
+   "cv": "斉藤 貴美子",
+   "portrait": 892
+  },
+  {
+   "name": "マストマ",
+   "sheet": "aparank/mastoma-full.png",
+   "file": "aparank-15.png",
+   "intact": true,
+   "w": 447,
+   "h": 842,
+   "headX": 262,
+   "headY": 95,
+   "source": [
+    133,
+    286
+   ],
+   "cv": "武内駿輔",
+   "portrait": 893
+  },
+  {
+   "name": "ビンセント五世",
+   "sheet": "aparank/vincent-v-full.png",
+   "file": "aparank-16.png",
+   "intact": true,
+   "w": 406,
+   "h": 857,
+   "headX": 171,
+   "headY": 96,
+   "source": [
+    205,
+    270
+   ],
+   "cv": "阪口周平",
+   "portrait": 894
+  },
+  {
+   "name": "キャメラット君",
+   "sheet": "aparank/camerat-kun-full.png",
+   "file": "aparank-17.png",
+   "intact": true,
+   "w": 365,
+   "h": 307,
+   "headX": 194,
+   "headY": 36,
+   "source": [
+    193,
+    465
+   ],
+   "cv": "田村真佑（乃木坂46）",
+   "portrait": 895
+  },
+  {
+   "name": "セルフィーちゃん",
+   "sheet": "aparank/selfy-chan-full.png",
+   "file": "aparank-18.png",
+   "intact": true,
+   "w": 346,
+   "h": 251,
+   "headX": 174,
+   "headY": 30,
+   "source": [
+    213,
+    508
+   ],
+   "cv": "川井田 夏海",
+   "portrait": 896
+  },
+  {
+   "name": "レディ・ペルセポネ",
+   "sheet": "aparank/persephone-full.png",
+   "file": "aparank-19.png",
+   "intact": true,
+   "w": 656,
+   "h": 853,
+   "headX": 327,
+   "headY": 96,
+   "source": [
+    46,
+    286
+   ],
+   "cv": "井上 喜久子／井上 ほの花",
+   "portrait": 897
+  }
  ]
 }

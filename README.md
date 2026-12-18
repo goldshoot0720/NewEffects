@@ -39,7 +39,7 @@
 
 ## 歌曲清單
 
-**共 259 個可播放版本，涵蓋 258 個不同曲名，總時長 17:52:08。** 各版本按播放器的分類與曲目順序編為 01–259，點選歌名即可播放。
+**共 264 個可播放版本，涵蓋 263 個不同曲名，總時長 18:22:42。** 各版本按播放器的分類與曲目順序編為 01–264，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -292,17 +292,22 @@
 | 246 | [星のダイアローグ](https://neweffects.vercel.app/pv.html?track=246) | スタァライト九九組 |
 | 247 | [Fly Me to the Star](https://neweffects.vercel.app/pv.html?track=247) | スタァライト九九組 |
 | 248 | [-Star Divine- フィナーレ](https://neweffects.vercel.app/pv.html?track=248) | 愛城華恋・神楽ひかり・天堂真矢・西條クロディーヌ |
-| 249 | [Chance! & Revenge!](https://neweffects.vercel.app/pv.html?track=249) | 安月名莉子 |
-| 250 | [スプリングルズ・サワークリーム](https://neweffects.vercel.app/pv.html?track=250) | 伊東歌詞太郎 |
-| 251 | [戦略的で予測不能なラブコメディのエンディング曲](https://neweffects.vercel.app/pv.html?track=251) | 志田黒羽（水瀬いのり）・可知白草（佐倉綾音） |
-| 252 | [パラダイスSOS](https://neweffects.vercel.app/pv.html?track=252) | 志田黒羽（水瀬いのり）・可知白草（佐倉綾音）・桃坂真理愛（大西沙織） |
-| 253 | [selfish](https://neweffects.vercel.app/pv.html?track=253) | 安月名莉子 |
-| 254 | [喜劇](https://neweffects.vercel.app/pv.html?track=254) | 星野源 |
-| 255 | [色彩](https://neweffects.vercel.app/pv.html?track=255) | yama |
-| 256 | [ドラマチック](https://neweffects.vercel.app/pv.html?track=256) | 佐藤ミキ |
-| 257 | [なっちゃった！](https://neweffects.vercel.app/pv.html?track=257) | アーリオ・オーリオ・エ・ペペロンチーノ |
-| 258 | [soldier game](https://neweffects.vercel.app/pv.html?track=258) | rufome（にじさんじ） |
-| 259 | [雨上がりのミライ](https://neweffects.vercel.app/pv.html?track=259) | 百瑠璃せいらん＆夢羽ヒメ＆庭咲ぴよ＆千鳥ひな |
+| 249 | [舞台少女心得](https://neweffects.vercel.app/pv.html?track=249) | スタァライト九九組 |
+| 250 | [Chance! & Revenge!](https://neweffects.vercel.app/pv.html?track=250) | 安月名莉子 |
+| 251 | [スプリングルズ・サワークリーム](https://neweffects.vercel.app/pv.html?track=251) | 伊東歌詞太郎 |
+| 252 | [戦略的で予測不能なラブコメディのエンディング曲](https://neweffects.vercel.app/pv.html?track=252) | 志田黒羽（水瀬いのり）・可知白草（佐倉綾音） |
+| 253 | [パラダイスSOS](https://neweffects.vercel.app/pv.html?track=253) | 志田黒羽（水瀬いのり）・可知白草（佐倉綾音）・桃坂真理愛（大西沙織） |
+| 254 | [selfish](https://neweffects.vercel.app/pv.html?track=254) | 安月名莉子 |
+| 255 | [喜劇](https://neweffects.vercel.app/pv.html?track=255) | 星野源 |
+| 256 | [色彩](https://neweffects.vercel.app/pv.html?track=256) | yama |
+| 257 | [ドラマチック](https://neweffects.vercel.app/pv.html?track=257) | 佐藤ミキ |
+| 258 | [なっちゃった！](https://neweffects.vercel.app/pv.html?track=258) | アーリオ・オーリオ・エ・ペペロンチーノ |
+| 259 | [soldier game](https://neweffects.vercel.app/pv.html?track=259) | rufome（にじさんじ） |
+| 260 | [雨上がりのミライ](https://neweffects.vercel.app/pv.html?track=260) | 百瑠璃せいらん＆夢羽ヒメ＆庭咲ぴよ＆千鳥ひな |
+| 261 | [Enter](https://neweffects.vercel.app/pv.html?track=261) | 零 |
+| 262 | [Treasure Chest](https://neweffects.vercel.app/pv.html?track=262) | ニーベルン（田中有紀） |
+| 263 | [MIRROR](https://neweffects.vercel.app/pv.html?track=263) | ニーベルン（田中有紀） |
+| 264 | [Tapestry](https://neweffects.vercel.app/pv.html?track=264) | ニーベルン（田中有紀） |
 
 ```bash
 ./serve.sh
@@ -735,6 +740,42 @@ D-POP 版封面是 2022 年重新設計的造型，官方沒有公開可切圖�
 填色時間交給 `python3 tools/build-fill.py` 產生 `assets/ref/goddess-cafe/natchatta.json` 與日中雙語 `subtitles/natchatta.srt`；歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。原文與繁中翻譯保存在 `assets/ref/goddess-cafe/natchatta-lyrics-ja.txt` 與 `natchatta-lyrics-zh.txt`。
 
 十二位人物沿用同一組 `goddess` 群（粕壁隼、小野白菊、月島流星、鶴河秋水、鳳凰寺紅葉、幕澤桜花、粕壁幸子、高崎舞乙、千代田莉々歌、宗谷萌美、吉野碧流、ヴァレンティーナ吾妻），主視覺與主題沿用 `assets/ref/goddess-cafe/cover.png` 與 `goddess` 配色，主唱預設為粕壁隼（索引 0），十二位名牌都用官方日文寫法、姓名之間不空格。
+
+### 舞台少女心得：少女☆歌劇 レヴュースタァライト（第11話幕間）
+
+〈舞台少女心得〉是《少女☆歌劇 レヴュースタァライト》的劇中歌（作詞 中村彼方／作曲 本多友紀／編曲 酒井拓也），收在 2017 年 9 月 20 日發售的專輯《Prologue -Star Divine-》。本 PV 收錄的是改編版〈舞台少女心得 幕間〉，在動畫第 11 話作為插曲使用，所以起唱被拉慢、編曲也換成器樂為主。使用者提供的音檔長 283.65 秒。
+
+歌詞表 45 行，以官方歌詞表為準（副歌的「私たちは舞台少女／未完成の舞台少女」是全曲的骨架），另做繁體中文對照，原文與翻譯保存在 `assets/ref/revue/shoujo-kokoroe-lyrics-ja.txt` 與 `shoujo-kokoroe-lyrics-zh.txt`。
+
+時間軸用 `whisper-cli`（large.v3-turbo，DTW token 時間戳）取得：`node tools/probe-shoujo.mjs` 整首帶歌詞提示詞跑一次，`node tools/probe-shoujo-windows.mjs` 再把可疑段落切窗重跑。整首那次有三處被器樂拉開：0–21 秒的前奏把第一句攤到 0.56 秒、91–104 秒的間奏、185–211 秒的吉他獨奏，`python3 tools/patch-shoujo-asr.py` 以切窗結果換掉這三段並修正聽錯的字（時間不變）。修好的 ASR 交給 `python3 tools/build-fill.py` 產生逐字填色時間 `assets/ref/revue/shoujo-kokoroe.json` 與日中雙語 `subtitles/舞台少女心得.srt`；歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。45 句逐句核對後每一句都對得上。
+
+人物沿用《[少女☆歌劇 レヴュースタァライト -Re LIVE-](https://revuestarlight.bushimo.jp/character/)》的三十三人 `revue` 群，主視覺是 `assets/ref/revue/cover.png`，配色沿用 `revue`；主唱預設為愛城華恋（索引 0），名牌都用官方日文寫法、姓名之間不空格。
+
+### Enter：Aランクパーティを離脱した俺は、元教え子たちと迷宮深部を目指す。（OP）
+
+2025 年 TV 動畫《Aランクパーティを離脱した俺は、元教え子たちと迷宮深部を目指す。》（原作 右薙光介／講談社「Kラノベブックス」，通称〈エパリダ〉，2025 年 1 月 11 日起全 24 話）的 OP 主題曲，由「零」演唱（零＝川村壱馬 THE RAMPAGE 的別名義，作詞 L.E.I.／作曲 Yung as kody・SKY BEATZ／編曲 Yung as kody，2025 年 1 月 29 日隨 1st Single《Enter / Delete》發售）。使用者提供的是官方〈Enter〉Animation Music Video 的音源，長 180.00 秒。
+
+歌詞表 52 行，日英混唱，以官方歌詞表為準：副歌〈I'd rather walk with you in dark, than alone in light〉唱四遍，中間夾兩段饒舌主歌與兩段橋段，尾聲是〈朽ちることなく輝け／偽りないありのままで／見失わない I'll go my way／導き出してきた答え〉。另做繁體中文對照，原文與翻譯保存在 `assets/ref/aparank/enter-lyrics-ja.txt` 與 `enter-lyrics-zh.txt`。
+
+這首是饒舌，整首跑一次時 whisper 有三個問題：副歌的 "with you" 整段漏掉、尾聲前的 139–151 秒陷入「It's not the limit」的迴圈幻聽、末尾還多出「ご視聴ありがとうございました」。因此改成分窗：`node tools/probe-enter-windows.mjs` 以每 20–30 秒一個視窗、各帶該段歌詞當提示詞重跑（語言用 auto），`node tools/build-enter-fill.mjs` 對每一句挑命中最高的窗再串成整首時間軸。52 句全部逐字對得上，幻聽區間則由 `python3 tools/patch-enter-asr.py` 用切窗結果取代。填色時間寫在 `assets/ref/aparank/enter.json`，日中雙語字幕在 `subtitles/Enter.srt`。
+
+### Treasure Chest／MIRROR／Tapestry：Aランクパーティを離脱した俺は、元教え子たちと迷宮深部を目指す。（三部 ED）
+
+同一部動畫的三首 ED 主題歌都由飾演女主角「ニーベルン」的田中有紀演唱，收在 2025 年 5 月 21 日發售的 1st Single《Treasure Chest》：〈Treasure Chest〉是第 1 部（第 1–9 話）ED（作詞 Mio Aoyama／作曲 ナカムラジュンキ／編曲 清水武仁，音源 239.50 秒），〈MIRROR〉是第 2 部（第 10–17 話）ED（作詞・作曲 Giz'Mo／編曲 ArmySlick，音源 225.57 秒），〈Tapestry〉是第 3 部（第 18–24 話）ED（作詞・作曲・編曲 園田健太郎，音源 237.99 秒）。三首都是慢板的抒情曲，與 OP 的饒舌風格相反。
+
+歌詞以官方歌詞表為準並另做繁體中文對照，原文與翻譯分別保存在 `assets/ref/aparank/treasure-chest-lyrics-ja.txt`、`mirror-lyrics-ja.txt`、`tapestry-lyrics-ja.txt` 與對應的 `-lyrics-zh.txt`。
+
+時間軸用 `whisper-cli`（large.v3-turbo，DTW token 時間戳）取得，整首各跑一次後，再用 `PROBE_AUDIO=.zwork/<歌>/source.mp3 node tools/probe-window.mjs <from> <to> "<該段歌詞>"` 切窗重跑可疑段落，最後由對應的 patch 腳本把幻聽或誤聽的段落換掉：
+
+- `python3 tools/patch-treasure-asr.py`：整首把兩遍副歌的「MOVE ON！」聽成「手を」「目を」，橋段開頭「水溜まりに 映り込んだ」聽成「まったまりに 移り込んだ」，最後一遍副歌的「宝物は 今 そばで笑うキミだ」聽成「宝物は 今 止まって笑う君だ」，「ピュアな本音(ひかり)」的「本音」聽成「光」；切窗後改回原字，「MOVE ON！」改用帶提示詞的切窗結果。
+- `python3 tools/patch-mirror-asr.py`：第 30 句「伸ばした手でそう手繰り寄せて」聽成「前に逃した手でそっと…」、第 31 句「無様な姿も」聽成「浮かばな姿も」、第 34 句「ないものねだりも」聽成「何もないので何もない」。
+- `python3 tools/patch-tapestry-asr.py`：0–18 秒的前奏被幻聽成「作詞・作曲・編曲　初音ミク」，把頭兩句整段蓋掉；切窗後真正起唱在 18.37 秒。另外官方歌詞是「その手の平」，工作檔第 38 句誤植成「手的平」，一併修回。
+
+修好的 ASR 交給 `python3 tools/build-fill.py` 產生逐字填色時間 `assets/ref/aparank/treasure-chest.json`、`mirror.json`、`tapestry.json` 與日中雙語 `subtitles/Treasure Chest.srt`、`MIRROR.srt`、`Tapestry.srt`；歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。
+
+### Aランクパーティ的人物素材
+
+四位主角與其他迷宮相關人物沿用 `aparank` 群共二十人（ユーク、マリナ、シルク、レイン、ネネ、ジェミー、ニーベルン、サイモン、バリー、カミラ、ベンウッド、ママル、サーガ、ロゥゲ、マニエラ、マストマ、ビンセント五世、キャメラット君、セルフィーちゃん、レディ・ペルセポネ），主視覺是二十人排成三排的迷宮合照 `assets/ref/aparank/cover.png`，主題配色為新增的 `aparank`（迷宮的石板藍轉到四葉草的綠）。OP《Enter》的主唱預設為ユーク（索引 0），三首 ED 因為是ニーベルン（田中有紀）演唱，主唱預設為ニーベルン（索引 6）；二十位名牌都用官方日文寫法、姓名之間不空格，名牌底色依每人的群色。
 
 ## 人物動畫 PV
 ![人物動畫 PV 預覽](assets/ref/character-pv-preview.png)

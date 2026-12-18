@@ -26,6 +26,9 @@ const WCLI = '/opt/homebrew/bin/whisper-cli';
 const FFMPEG = '/opt/homebrew/bin/ffmpeg';
 
 const TOTAL = 237.9;
+// 可用引數指定只跑某一段（秒），例如 node tools/probe-tapestry-multi.mjs 0 60
+const FROM = Number(process.argv[2] ?? 0);
+const TO = Number(process.argv[3] ?? TOTAL);
 const CHUNK = 30, STEP = 5, EDGE = 5;
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'probe-tapestry-'));
 
@@ -57,11 +60,13 @@ function run(from, to) {
 }
 
 const windows = [];
-for (let start = 0; start + CHUNK < TOTAL; start += STEP) {
+for (let start = FROM; start + CHUNK < TO; start += STEP) {
   const end = start + CHUNK;
   windows.push({from: start, to: end, lo: start + (start > 0 ? EDGE : 0), hi: end - EDGE});
 }
-windows.push({from: TOTAL - CHUNK, to: TOTAL, lo: TOTAL - CHUNK + EDGE, hi: TOTAL});
+if (TO - FROM >= CHUNK) {
+  windows.push({from: TO - CHUNK, to: TO, lo: TO - CHUNK + EDGE, hi: TO});
+}
 
 const all = [];
 for (const win of windows) {

@@ -42,6 +42,8 @@ assert.equal(a[0].jp,'Hello world');
 assert.equal(a[0].zh,'你好世界');
 assert.equal(a[0].start,1);assert.equal(a[0].end,2.5);assert.equal(b[0].end,2.5);
 assert.equal(a[1].jp,'雨(あめ)');
+const call='1\n00:00:01,000 --> 00:00:01,360\nHey!\n\n2\n00:00:01,380 --> 00:00:02,000\nGo!\n';
+assert.equal(Math.round(pv(call)[0].end*1000),1360);
 assert.equal(JSON.stringify(a.map(c=>[c.jp,c.zh])),JSON.stringify(b.map(c=>[c.text,c.zh])));
 const subtitleDir=path.join(root,'subtitles');
 let count=0;
@@ -52,7 +54,7 @@ for(const name of fs.readdirSync(subtitleDir).filter(f=>f.endsWith('.srt'))){
   for(let i=0;i<p.length;i++){
     assert.equal(p[i].jp,q[i].text,name);
     assert.equal(p[i].zh,q[i].zh||'',name);
-    assert.equal(p[i].end,Math.max(p[i].start + .5,q[i].end),name);
+    assert.equal(p[i].end,q[i].end,name);
     const visible=(LyricText.plain(p[i].jp)+p[i].zh).replace(/\d+(?:\.\d+)?[%％]|\d+[\/:]\d+|o\(＞＜ = ＞＜\)o|DRe:am START⇒/gu,'');
     assert.ok(!/[\p{P}\p{S}]/u.test(visible),name);
     count++;

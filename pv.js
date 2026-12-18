@@ -166,6 +166,7 @@ const ARTS = {
   track234: {src:'assets/ref/atashinchi/kv.png', crop:[0,0,1500,906], faces:[[249,472],[626,541],[963,550],[1298,460]]},
   hachinai: {src:'assets/ref/hachinai/cover.png', crop:[0,0,720,720], faces:[[179,51],[532,51],[190,411],[553,411]]},
   revue: {src:'assets/ref/revue/cover.png', crop:[0,0,1920,1080], faces:[[100,699],[330,674],[547,700],[728,565],[951,710],[1199,673],[1413,716],[1591,729],[1780,719],[107,407],[389,503],[559,453],[843,388],[1120,388],[1328,470],[1527,446],[1805,520],[130,312],[348,297],[597,311],[807,333],[1071,287],[1359,307],[1534,287],[1805,287],[132,196],[358,197],[610,196],[838,196],[1072,196],[1336,196],[1593,197],[1806,197]]},
+  aparank: {src:'assets/ref/aparank/cover.png', crop:[0,0,1920,1080], faces:[[156,218],[480,218],[802,218],[1129,218],[1447,218],[138,364],[1750,218],[416,365],[685,364],[944,364],[136,517],[410,517],[1774,365],[672,603],[954,517],[1261,517],[1485,517],[1244,541],[1509,576],[1782,677]]},
   ameagari: {src:'assets/ref/ameagari/kv.png', crop:[0,0,1280,720], faces:[[140,144],[480,227],[776,260],[1036,143]]},
   forger: {src:'assets/ref/forger/cover.png', crop:[0,0,720,720], faces:[[163,38],[546,70],[189,425],[449,440]]},
   spyfamily: {src:'assets/ref/spyfamily/cover.png', crop:[0,0,720,720], faces:[[171,51],[550,51],[194,411],[543,411]]},
@@ -1098,7 +1099,22 @@ const SONGS = [
   {title:"雨上がりのミライ", originalArtist:"百瑠璃せいらん＆夢羽ヒメ＆庭咲ぴよ＆千鳥ひな", ver:"百瑠璃せいらん＆夢羽ヒメ＆庭咲ぴよ＆千鳥ひな", file:'ameagari', subs:'ameagari.srt', fill:'assets/ref/ameagari/ameagari.json',
    theme:'wind', art:'ameagari', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"百瑠璃せいらん＆夢羽ヒメ＆庭咲ぴよ＆千鳥ひな", kicker:"オリジナルMV",
    sectionFix:[{from:0,to:3,label:'CHORUS'},{from:18,to:20,label:'CHORUS'}],
-   category:{"kind":"artist","label":"百瑠璃せいらん＆夢羽ヒメ＆庭咲ぴよ＆千鳥ひな"}, cast:[["ameagari",0,"百瑠璃せいらん","#4c60ae"],["ameagari",1,"千鳥ひな","#dd5375"],["ameagari",2,"庭咲ぴよ","#b8822c"],["ameagari",3,"夢羽ヒメ","#307183"]]}
+   category:{"kind":"artist","label":"百瑠璃せいらん＆夢羽ヒメ＆庭咲ぴよ＆千鳥ひな"}, cast:[["ameagari",0,"百瑠璃せいらん","#4c60ae"],["ameagari",1,"千鳥ひな","#dd5375"],["ameagari",2,"庭咲ぴよ","#b8822c"],["ameagari",3,"夢羽ヒメ","#307183"]]},
+  {title:"舞台少女心得", ver:"スタァライト九九組", file:'舞台少女心得', subs:'舞台少女心得.srt', fill:'assets/ref/revue/shoujo-kokoroe.json',
+   theme:'revue', art:'revue', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"少女☆歌劇 レヴュースタァライト", tv:"少女☆歌劇 レヴュースタァライト", kicker:"第11話幕間",
+   category:{"kind":"anime","label":"少女☆歌劇 レヴュースタァライト"}, cast:[["revue",0,"愛城華恋","#c8202f"],["revue",1,"神楽ひかり","#e24a52"],["revue",2,"露崎まひる","#a31726"],["revue",3,"西條クロディーヌ","#ef6f72"],["revue",4,"天堂真矢","#8d1220"],["revue",5,"星見純那","#c8202f"],["revue",6,"大場なな","#e24a52"],["revue",7,"石動双葉","#a31726"],["revue",8,"花柳香子","#ef6f72"],["revue",9,"巴珠緒","#2f5fa8"],["revue",10,"音無いちえ","#4b86d8"],["revue",11,"夢大路文","#1d3c70"],["revue",12,"秋風塁","#6fa3e0"],["revue",13,"田中ゆゆ子","#16305c"],["revue",14,"大月あるる","#3f9e6a"],["revue",15,"叶美空","#63c48c"],["revue",16,"野々宮ララフィン","#256a46"],["revue",17,"恵比寿つかさ","#7fd6a8"],["revue",18,"胡蝶静羽","#1c5237"],["revue",19,"雪代晶","#8a5cd6"],["revue",20,"鳳ミチル","#b48ae8"],["revue",21,"リュウ・メイファン","#5d3aa0"],["revue",22,"夢大路栞","#d4b24a"],["revue",23,"鶴姫やちよ","#6f45b8"],["revue",24,"高千穂ステラ","#e8b84a"],["revue",25,"大賀美詩呂","#2f9fa8"],["revue",26,"小鳩良子","#5fd0d8"],["revue",27,"海辺みんく","#1c6b72"],["revue",28,"森保クイナ","#f0d060"],["revue",29,"柳小春","#2f9fa8"],["revue",30,"南風涼","#5fd0d8"],["revue",31,"穂波氷雨","#1c6b72"],["revue",32,"える","#e8b84a"]]},
+  {title:"Enter", originalArtist:"零", ver:"零", file:'Enter', subs:'Enter.srt', fill:'assets/ref/aparank/enter.json',
+   theme:'aparank', art:'aparank', lead:0, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"Aランクパーティを離脱した俺は、元教え子たちと迷宮深部を目指す。", tv:"Aランクパーティを離脱した俺は、元教え子たちと迷宮深部を目指す。", kicker:"OP",
+   category:{"kind":"anime","label":"Aランクパーティを離脱した俺は、元教え子たちと迷宮深部を目指す。"}, cast:[["aparank",0,"ユーク","#3f9e6a"],["aparank",1,"マリナ","#63c48c"],["aparank",2,"シルク","#256a46"],["aparank",3,"レイン","#7fd6a8"],["aparank",4,"ネネ","#1c5237"],["aparank",5,"ジェミー","#c84456"],["aparank",6,"ニーベルン","#e8b84a"],["aparank",7,"サイモン","#4c6070"],["aparank",8,"バリー","#6f8598"],["aparank",9,"カミラ","#38434f"],["aparank",10,"ベンウッド","#7f5fa3"],["aparank",11,"ママル","#9d84bd"],["aparank",12,"サーガ","#8fa3b3"],["aparank",13,"ロゥゲ","#5d4276"],["aparank",14,"マニエラ","#b9a3d1"],["aparank",15,"マストマ","#c8963c"],["aparank",16,"ビンセント五世","#e0b45f"],["aparank",17,"キャメラット君","#e07fa8"],["aparank",18,"セルフィーちゃん","#f2a3c3"],["aparank",19,"レディ・ペルセポネ","#8b5fbf"]]},
+  {title:"Treasure Chest", originalArtist:"田中有紀", ver:"ニーベルン（田中有紀）", file:'Treasure Chest', subs:'Treasure Chest.srt', fill:'assets/ref/aparank/treasure-chest.json',
+   theme:'aparank', art:'aparank', lead:6, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"Aランクパーティを離脱した俺は、元教え子たちと迷宮深部を目指す。", tv:"Aランクパーティを離脱した俺は、元教え子たちと迷宮深部を目指す。", kicker:"第1部ED",
+   category:{"kind":"anime","label":"Aランクパーティを離脱した俺は、元教え子たちと迷宮深部を目指す。"}, cast:[["aparank",0,"ユーク","#3f9e6a"],["aparank",1,"マリナ","#63c48c"],["aparank",2,"シルク","#256a46"],["aparank",3,"レイン","#7fd6a8"],["aparank",4,"ネネ","#1c5237"],["aparank",5,"ジェミー","#c84456"],["aparank",6,"ニーベルン","#e8b84a"],["aparank",7,"サイモン","#4c6070"],["aparank",8,"バリー","#6f8598"],["aparank",9,"カミラ","#38434f"],["aparank",10,"ベンウッド","#7f5fa3"],["aparank",11,"ママル","#9d84bd"],["aparank",12,"サーガ","#8fa3b3"],["aparank",13,"ロゥゲ","#5d4276"],["aparank",14,"マニエラ","#b9a3d1"],["aparank",15,"マストマ","#c8963c"],["aparank",16,"ビンセント五世","#e0b45f"],["aparank",17,"キャメラット君","#e07fa8"],["aparank",18,"セルフィーちゃん","#f2a3c3"],["aparank",19,"レディ・ペルセポネ","#8b5fbf"]]},
+  {title:"MIRROR", originalArtist:"田中有紀", ver:"ニーベルン（田中有紀）", file:'MIRROR', subs:'MIRROR.srt', fill:'assets/ref/aparank/mirror.json',
+   theme:'aparank', art:'aparank', lead:6, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"Aランクパーティを離脱した俺は、元教え子たちと迷宮深部を目指す。", tv:"Aランクパーティを離脱した俺は、元教え子たちと迷宮深部を目指す。", kicker:"第2部ED",
+   category:{"kind":"anime","label":"Aランクパーティを離脱した俺は、元教え子たちと迷宮深部を目指す。"}, cast:[["aparank",0,"ユーク","#3f9e6a"],["aparank",1,"マリナ","#63c48c"],["aparank",2,"シルク","#256a46"],["aparank",3,"レイン","#7fd6a8"],["aparank",4,"ネネ","#1c5237"],["aparank",5,"ジェミー","#c84456"],["aparank",6,"ニーベルン","#e8b84a"],["aparank",7,"サイモン","#4c6070"],["aparank",8,"バリー","#6f8598"],["aparank",9,"カミラ","#38434f"],["aparank",10,"ベンウッド","#7f5fa3"],["aparank",11,"ママル","#9d84bd"],["aparank",12,"サーガ","#8fa3b3"],["aparank",13,"ロゥゲ","#5d4276"],["aparank",14,"マニエラ","#b9a3d1"],["aparank",15,"マストマ","#c8963c"],["aparank",16,"ビンセント五世","#e0b45f"],["aparank",17,"キャメラット君","#e07fa8"],["aparank",18,"セルフィーちゃん","#f2a3c3"],["aparank",19,"レディ・ペルセポネ","#8b5fbf"]]},
+  {title:"Tapestry", originalArtist:"田中有紀", ver:"ニーベルン（田中有紀）", file:'Tapestry', subs:'Tapestry.srt', fill:'assets/ref/aparank/tapestry.json',
+   theme:'aparank', art:'aparank', lead:6, noBike:true, photoAspect:1.36, featureVocals:true, outroMontage:true, series:"Aランクパーティを離脱した俺は、元教え子たちと迷宮深部を目指す。", tv:"Aランクパーティを離脱した俺は、元教え子たちと迷宮深部を目指す。", kicker:"第3部ED",
+   category:{"kind":"anime","label":"Aランクパーティを離脱した俺は、元教え子たちと迷宮深部を目指す。"}, cast:[["aparank",0,"ユーク","#3f9e6a"],["aparank",1,"マリナ","#63c48c"],["aparank",2,"シルク","#256a46"],["aparank",3,"レイン","#7fd6a8"],["aparank",4,"ネネ","#1c5237"],["aparank",5,"ジェミー","#c84456"],["aparank",6,"ニーベルン","#e8b84a"],["aparank",7,"サイモン","#4c6070"],["aparank",8,"バリー","#6f8598"],["aparank",9,"カミラ","#38434f"],["aparank",10,"ベンウッド","#7f5fa3"],["aparank",11,"ママル","#9d84bd"],["aparank",12,"サーガ","#8fa3b3"],["aparank",13,"ロゥゲ","#5d4276"],["aparank",14,"マニエラ","#b9a3d1"],["aparank",15,"マストマ","#c8963c"],["aparank",16,"ビンセント五世","#e0b45f"],["aparank",17,"キャメラット君","#e07fa8"],["aparank",18,"セルフィーちゃん","#f2a3c3"],["aparank",19,"レディ・ペルセポネ","#8b5fbf"]]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1195,7 +1211,9 @@ const THEMES = {
   // soldier game：軍裝與儀式的緞紅與金，配合單曲封面的紅色菱格底
   soldier:  {sky: ['#1d0a2a', '#8f1338', '#ffd98a'], pastel: ['#fff2e6', '#ffe0e0'], accent: '#ffd23f', accent2: '#e8455f', cool: '#8fb8ff', deep: '#140620', particle: 'spark'},
   // 星のダイアローグ：星夜 → 紅幕 → 舞台地板，星屑一路往上掉，整首帶劇場的重量
-  revue:    {sky: ['#120a2e', '#5c1233', '#d9a05a'], pastel: ['#fff7f0', '#ffe1e8'], accent: '#ffd166', accent2: '#ff4d6d', cool: '#9ad9ff', deep: '#070a1c', particle: 'star'}
+  revue:    {sky: ['#120a2e', '#5c1233', '#d9a05a'], pastel: ['#fff7f0', '#ffe1e8'], accent: '#ffd166', accent2: '#ff4d6d', cool: '#9ad9ff', deep: '#070a1c', particle: 'star'},
+  // Aランクパーティ：迷宮的石板藍轉到四葉草的綠，遠處王都的黃金光
+  aparank:   {sky: ['#07122a', '#1d4a58', '#e8b45a'], pastel: ['#f2fff4', '#ffeacb'], accent: '#ffd166', accent2: '#4fbf8f', cool: '#7fd6e8', deep: '#040a16', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];
@@ -1447,7 +1465,8 @@ function parseSrt(text){
     if(body.length > 1 && !/[ぁ-ゖゝ-ゟァ-ヺヽ-ヿー]/.test(body[body.length - 1])) zh = body.pop();
     const jp = LyricText.clean(body.join(' '));
     zh=LyricText.clean(zh);
-    if(jp) out.push({start, end: Math.max(end, start + .5), jp, zh});
+    // 短促的應答可能不到半秒，只有缺少有效結尾時才補長。
+    if(jp) out.push({start, end: end > start ? end : start + .5, jp, zh});
   }
   return out.sort((a, b) => a.start - b.start);
 }
@@ -1516,12 +1535,16 @@ function prog(c, t){
   return clamp(Math.min((1 - w)*lin + w*en, lin + .15));
 }
 function lastStarted(t){ let r = null; for(const c of cues){ if(c.start <= t) r = c; else break; } return r; }
+function cueEntrance(i){
+  const start = cues[i].start;
+  return Math.min(start, Math.max(cues[i-1]?.end ?? 0, start - .25));
+}
 function activeCue(t){
   const current = lastStarted(t);
   // 上一句還在唱時保留它。只有空檔才讓下一句提前進場。
   if(current && t < current.end) return current;
   const next = cues[current ? current.i + 1 : 0];
-  if(next && next.start <= t + .25) return next;
+  if(next && t >= cueEntrance(next.i)) return next;
   return current && t < current.end + .35 ? current : null;
 }
 
@@ -1548,22 +1571,17 @@ function buildSections(){
   });
   // 個別歌曲的段落覆寫：只有列了 sectionFix 的歌會受影響，舊歌完全不變。
   // from/to 是 0 起算的歌詞句索引（含两端），label 用 CHORUS / A-MELO / B-MELO。
-  if(song.sectionFix && song.sectionFix.length){
-    const fixed = new Set();
-    for(const f of song.sectionFix) for(let i = f.from; i <= f.to && i < cues.length; i++) fixed.add(i);
-    for(const s of secs) if(s.cues) s.cues = s.cues.filter(c => !fixed.has(c.i));
-    for(const f of song.sectionFix){
-      const cs = cues.slice(f.from, Math.min(f.to + 1, cues.length));
-      if(cs.length) secs.push({start: cs[0].start, label: f.label, cues: cs});
-    }
-    secs = secs.filter(s => !s.cues || s.cues.length);
-  }
-  for(const s of secs) for(const c of s.cues || []) c.sec = s;
-  // 長間奏另立段落
-  for(let i = 1; i < cues.length; i++) if(cues[i].start - cues[i - 1].end > 3){
-    secs.push({start: cues[i - 1].end, label: 'INTERLUDE'});
-    if(cues[i].sec.start < cues[i].start) secs.push({start: cues[i].start, label: cues[i].sec.label});
-  }
+  // 先套用人工指定的段落，再按實際順序分組。間奏與指定副歌都會切開原本的主歌。
+  const labels = secs.flatMap(s => (s.cues || []).map(() => s.label));
+  for(const f of song.sectionFix || []) labels.fill(f.label, f.from, f.to + 1);
+  secs = [secs[0]];
+  cues.forEach((c,i) => {
+    const prev = cues[i-1];
+    if(prev && c.start - prev.end > 3) secs.push({start: prev.end, label: 'INTERLUDE'});
+    if(secs.at(-1).label !== labels[i]) secs.push({start: c.start, label: labels[i], cues: []});
+    c.sec = secs.at(-1);
+    c.sec.cues.push(c);
+  });
   secs.push({start: cues[cues.length - 1].end, label: 'OUTRO'});
   secs.sort((a, b) => a.start - b.start).forEach((s, i) => s.no = i + 1);
   return secs;
@@ -1586,12 +1604,10 @@ function buildShots(){
   const add = (type, start, end, o = {}) => { if(end - start > .05) out.push({type, start, end, seed: out.length + 1, ...o}); };
   const n = {film: 0, typo: 0, stage: 0, windows: 0, verse: 0, bike: 0};
   const first = cues[0], last = cues[cues.length - 1];
-  const outroStart = Math.min(last.end, A.dur - 7);
-  // 字幕比句子的開始早 0.25 秒出現。畫面從這句字幕出現切進來，到下一句字幕出現切走。
-  // 分鏡數仍用句子本身的長度，避免提早開鏡把後面的舞台樣式整段錯開。
-  const showAt = t => Math.max(0, t - .25);
-  if(first.start > 1.2){
-    const introEnd = showAt(first.start);
+  // 尾奏太短就停在最後一個演唱鏡頭，避免合照蓋過末句。
+  const outroStart = A.dur - last.end >= 2.5 ? last.end : A.dur;
+  const introEnd = first.start > 1.2 ? cueEntrance(0) : 0;
+  if(introEnd > 0){
     if(introEnd > 20){
       // 四十幾秒的前奏不要同一個舞台撐到底，拆成舞台／膠卷輪替
       const chunks = Math.max(2, Math.ceil(introEnd / 10));
@@ -1604,10 +1620,12 @@ function buildShots(){
   }
   cues.forEach((c, i) => {
     const next = cues[i + 1];
-    const vis = showAt(c.start);
-    const nextVis = next ? showAt(next.start) : Infinity;
-    const cueEnd = Math.min(next ? Math.min(c.end, next.start) : c.end, outroStart);
-    const end = Math.min(next ? Math.min(c.end, nextVis) : c.end, outroStart);
+    const vis = i ? cueEntrance(i) : introEnd;
+    const nextVis = next ? cueEntrance(i+1) : outroStart;
+    const cueEnd = Math.min(c.end, nextVis);
+    // 短暫換氣時保留景別，長空檔才另排間奏。
+    const gap = next ? nextVis - cueEnd : 0;
+    const end = gap > 1.25 ? cueEnd : nextVis;
     if(end <= vis) return;
     const label = c.sec?.label || 'A-MELO';
     const v = n.verse++;
@@ -1622,7 +1640,7 @@ function buildShots(){
       const o = {cue: c};
       if(type === 'stage') o.variant = ['wide', 'close', 'screen', 'close2'][k % 4];
       if(type === 'typo'){
-        o.member = song.featureVocals ? CENTERS[k % CENTERS.length] : k % 2 ? OTHERS[(k >> 1) % OTHERS.length] : LEAD;
+        o.member = song.featureVocals ? CENTERS[k % CENTERS.length] : k % 2 && OTHERS.length ? OTHERS[(k >> 1) % OTHERS.length] : LEAD;
         o.side = k % 2;
       }
       if(type === 'film'){
@@ -1632,20 +1650,19 @@ function buildShots(){
       if(type === 'windows'){ o.rotationOffset=k*3; o.members=Array.from({length:Math.min(3,MEMBERS.length)},(_,i)=>(k*3+i)%MEMBERS.length); o.layout = k % 2; }
       add(type, s, e, o);
     }
-    if(next && next.start - c.end > 1 && c.end < outroStart){
-      const gapEnd = Math.min(nextVis, outroStart);
-      const gap = Math.min(next.start, outroStart) - c.end;
+    if(gap > 1.25){
+      const gapEnd = nextVis;
       const prevShot = out[out.length - 1];
       // 兩句 B-MELO 之間約 1.5–2.5 秒是節奏，人聲還沒進下一句。
       // 一秒出頭的空檔仍維持原來的舞台休息。沿用上一個字卡的人物，不插 DANCE BREAK，也不把上一句的填色拉長。
       // 空檔收到下一句字幕出現為止，字幕和畫面一起換。
-      if(gap > 1.5 && gap <= 2.5 && prevShot?.type === 'typo' && c.sec?.label === 'B-MELO' && next.sec?.label === 'B-MELO'){
+      if(gap <= 2.25 && prevShot?.type === 'typo' && next.sec?.label === 'B-MELO'){
         prevShot.end = gapEnd;
       } else if(gap > 20){
         // 長間奏不要同一個鏡頭撐 50 秒：拆成 10 秒左右的舞台／膠卷輪替
         const chunks = Math.max(2, Math.ceil(gap / 10));
         for(let k = 0; k < chunks; k++){
-          const s = c.end + gap*k/chunks, e = c.end + gap*(k + 1)/chunks;
+          const s = c.end + gap*k/chunks, e = k === chunks-1 ? gapEnd : c.end + gap*(k + 1)/chunks;
           if(k % 2 === 0) add('stage', s, e, {variant: ['wide', 'close', 'screen', 'close2'][k % 4]});
           else add('film', s, e, {rotationOffset: k*2});
         }
@@ -1654,7 +1671,7 @@ function buildShots(){
     }
   });
   // 長尾奏讓全員輪流登場，最後一段才收進合照。
-  if(song.outroMontage && A.dur - outroStart > 20){
+  if(A.dur - outroStart > 20){
     const photo = A.dur - 10, count = Math.ceil((photo - outroStart)/9);
     const step = (photo - outroStart)/count;
     for(let i = 0; i < count; i++){
@@ -2259,7 +2276,7 @@ function shotTypo(t, sh, u){
       chars.forEach((ch, ci) => {
         k++;
         const cw0 = un.cw + un.w*ci/chars.length, slice = un.w/chars.length;
-        const an = split ? clamp((sung - cw0)/Math.max(slice, .2)) : clamp((sung - cw0 + .35)/1.1);
+        const an = clamp((sung - cw0)/Math.max(slice, .2));
         const x = rx + it.x + it.w*(ci + .5)/chars.length;
         const fs = un.bk ? s*.72 : s;
         g.font = jpFont(fs); g.textAlign = 'center';
@@ -2350,7 +2367,12 @@ function shotWindows(t, sh, u){
   roundRect(bx + bw - 180, by + 20, 150, 64, 14); g.lineWidth = 4; g.strokeStyle = T.deep; g.stroke();
   g.font = `800 26px ${FONT.cond}`; g.fillStyle = T.deep; g.textBaseline = 'middle'; g.letterSpacing = '2px'; g.fillText('ENTER ↵', bx + bw - 160, by + 53); g.letterSpacing = '0px';
   if(c){
-    const sung = prog(c, t)*c.jW, text = c.ju.filter(un => un.cw < sung + .2).map(un => un.t).join('');
+    const sung = prog(c, t)*c.jW;
+    const text = c.ju.map(un => {
+      const letters = [...un.t];
+      const shown = Math.ceil(clamp((sung - un.cw)/un.w)*letters.length);
+      return letters.slice(0,shown).join('');
+    }).join('');
     const fs = fitFont(c.jp.replace(/[(（][^)）]*[)）]/g, ''), jpFont, 50, bw - 340);
     g.font = jpFont(fs); g.fillStyle = T.deep; g.fillText(text, bx + bh + 30, by + bh/2 + 2);
     const tw = g.measureText(text).width;
@@ -2988,7 +3010,8 @@ function titleCard(t){
     g.restore();
     return;
   }
-  let end = clamp(cues[0].start - .2, 4, 8);
+  if(!PREVIEW_IDLE && (cueEntrance(0) < 1.2 || t >= cueEntrance(0))) return;
+  let end = Math.min(8, cueEntrance(0) - .7);
   // 第一句人聲比鼓點晚。標題若跟著字幕走，節奏段仍會蓋著 Forever。
   if(song.file === 'Forever＆ever') end = Math.min(end, 4.4);
   if(t > end + .7) return;
@@ -3027,6 +3050,8 @@ function transition(t){
     if(!sh.start) continue;
     const d = t - sh.start; if(d < -.22 || d > .22) continue;
     const prev = shots[shots.indexOf(sh) - 1];
+    // 密接的兩句直接切換，彩帶和閃白只留在有空拍的地方。
+    if(sh.cue && prev?.cue && sh.cue.start - prev.cue.end < .7) return;
     if(prev && prev.type === sh.type && sh.type !== 'stage'){ if(d > 0){ g.fillStyle = `rgba(255,255,255,${.35*(1 - d/.22)})`; g.fillRect(0, 0, W, H); } return; }
     const u = (d + .22)/.44, cols = [LOGO[0][1], LOGO[2][1], LOGO[1][1], LOGO[6][1]];
     g.save();
@@ -3088,7 +3113,10 @@ function render(t){
   g.save(); g.globalAlpha = .045; g.translate(-Math.floor(hash(Math.floor(t*FPS))*256), -Math.floor(hash(Math.floor(t*FPS) + .5)*256));
   g.fillStyle = C.noise; g.fillRect(0, 0, W + 256, H + 256); g.restore();
   if(!CHARACTER_PV && !poster) hud(t, sh);
-  const fade = PREVIEW_IDLE ? 0 : Math.max(1 - clamp(t/.8), clamp((t - (A.dur - 2.5))/2.4));
+  const fadeIn = Math.min(.8, cueEntrance(0));
+  const fadeOut = Math.min(2.5, A.dur - cues.at(-1).end);
+  const fade = PREVIEW_IDLE ? 0 : Math.max(fadeIn > 0 ? 1 - clamp(t/fadeIn) : 0,
+    fadeOut > 0 ? clamp((t - (A.dur - fadeOut))/fadeOut) : 0);
   if(fade > 0){ g.fillStyle = `rgba(0,0,0,${fade})`; g.fillRect(0, 0, W, H); }
 }
 

@@ -22,6 +22,7 @@ import os
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
+from scipy import ndimage
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REF = os.path.join(ROOT, 'assets/ref/aparank')
@@ -39,7 +40,7 @@ ROWS = [
     [10, 11, 13, 14, 15, 16, 19],  # ベンウッド ママル ロゥゲ マニエラ マストマ ビンセント五世 レディ・ペルセポネ
 ]
 ROW_H = [380, 470, 600]            # 每排角色的最大高度，越前面越高
-ROW_BASE = [560, 790, COVER_H - 12]
+ROW_BASE = [556, 782, 1050]
 
 # 名牌色：依陣營配色（クローバー=四葉草的綠、雷霆之拳=灰藍、公會=紫、王族=金、妖精=粉）。
 FACTION_COLORS = {
@@ -65,26 +66,10 @@ FACTION[19] = 'other'
 
 
 def components(mask):
-    """8 連結的連通成分（numpy 實作）。"""
-    h, w = mask.shape
-    labels = np.zeros((h, w), dtype=np.int32)
-    current = 0
-    for y in range(h):
-        for x in range(w):
-            if not mask[y, x] or labels[y, x]:
-                continue
-            current += 1
-            stack = [(y, x)]
-            labels[y, x] = current
-            while stack:
-                cy, cx = stack.pop()
-                for dy in (-1, 0, 1):
-                    for dx in (-1, 0, 1):
-                        ny, nx = cy + dy, cx + dx
-                        if 0 <= ny < h and 0 <= nx < w and mask[ny, nx] and not labels[ny, nx]:
-                            labels[ny, nx] = current
-                            stack.append((ny, nx))
-    return labels, current
+    """8 連結的連通成分，回傳 (標記陣列, 成分數量)。"""
+    structure = np.ones((3, 3), dtype=bool)      # 8 連結
+    labels, count = ndimage.label(mask, structure=structure)
+    return labels, count
 
 
 def cut(path):
@@ -154,21 +139,41 @@ def build_cover(members, images, heads):
         dr.line([(0, y), (COVER_W, y)], fill=col)
     canvas.alpha_composite(bg)
 
-    # 中央魔法陣
+    # 中央魔法陣：先畫清楚的本體，再疊一層柔光，才不會被角色整片蓋掉。
+    circle = Image.new('RGBA', (COVER_W, COVER_H), (0, 0, 0, 0))
+    cd = ImageDraw.Draw(circle)
+    draw_magic_circle(cd, COVER_W / 2, 430, 560, (150, 240, 216), 4)
+    # 內圈的六芒星刻線
+    import math
+    for rot in (0, math.pi / 6):
+        pts = []
+        for i in range(6):
+            a = rot + i * math.pi / 3
+            pts.append((COVER_W / 2 + math.cos(a) * 300, 430 + math.sin(a) * 300))
+        cd.line(pts + [pts[0]], fill=(150, 240, 216, 90), width=3)
+    canvas.alpha_composite(circle)
     glow = Image.new('RGBA', (COVER_W, COVER_H), (0, 0, 0, 0))
     gd = ImageDraw.Draw(glow)
-    draw_magic_circle(gd, COVER_W / 2, 470, 430, (126, 226, 206), 3)
-    glow = glow.filter(ImageFilter.GaussianBlur(9))
+    draw_magic_circle(gd, COVER_W / 2, 430, 560, (126, 226, 206), 6)
+    glow = glow.filter(ImageFilter.GaussianBlur(26))
     canvas.alpha_composite(glow)
 
     # 紅色菱形：官方網站每個角色框都用的紋樣
     dia = Image.new('RGBA', (COVER_W, COVER_H), (0, 0, 0, 0))
     dd = ImageDraw.Draw(dia)
-    for cx, cy, s in ((150, 210, 92), (1780, 250, 76), (330, 880, 60), (1620, 840, 66)):
+    for cx, cy, s in ((150, 190, 96), (1780, 232, 80), (300, 900, 64), (1650, 870, 70)):
         dd.polygon([(cx, cy - s), (cx + s, cy), (cx, cy + s), (cx - s, cy)],
-                   outline=(200, 32, 47, 150), width=4)
-    dia = dia.filter(ImageFilter.GaussianBlur(2))
+                   outline=(214, 44, 58, 210), width=5)
+    dia = dia.filter(ImageFilter.GaussianBlur(1.5))
     canvas.alpha_composite(dia)
+
+    # 地板的微光，讓前排的腳不貼著畫面邊緣
+    floor = Image.new('RGBA', (COVER_W, COVER_H), (0, 0, 0, 0))
+    fd = ImageDraw.Draw(floor)
+    fd.ellipse([COVER_W * .08, COVER_H * .93, COVER_W * .92, COVER_H * 1.12],
+               fill=(120, 150, 190, 60))
+    floor = floor.filter(ImageFilter.GaussianBlur(70))
+    canvas.alpha_composite(floor)
 
     # 迷宮的浮塵
     dust = Image.new('RGBA', (COVER_W, COVER_H), (0, 0, 0, 0))
@@ -192,6 +197,8 @@ def build_cover(members, images, heads):
             resized = img.resize((w, h), Image.LANCZOS)
             x = int(pos * cell + (cell - w) / 2)
             y = int(base - h)
+            if y < 0 or y + h > COVER_H or x < 0 or x + w > COVER_W:
+                print(f'  ! {members[mi]["name"]} 超出畫面：x={x} y={y} w={w} h={h}')
             canvas.alpha_composite(resized, (x, y))
             hx, hy = heads[mi]
             faces[mi] = [x + int(hx * scale), y + int(hy * scale)]
