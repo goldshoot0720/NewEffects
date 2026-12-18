@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 297 個不同曲名、298 個可播放版本，總時長 19:03:45。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 298 個不同曲名、299 個可播放版本，總時長 19:08:34。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -301,3 +301,4 @@
 | 296 | [上を向いて歩こう](https://neweffects.vercel.app/pv.html?track=296) | 午前二時のねむ ver. |
 | 297 | [Love? Reason why!!](https://neweffects.vercel.app/pv.html?track=297) | 鈴木このみ |
 | 298 | [Flop Around](https://neweffects.vercel.app/pv.html?track=298) | 和泉沢愛生（CV：伊藤美来）・アメリア・アーヴィング（CV：竹達彩奈）・イリーナ・イリューヒナ（CV：高橋李依）・バイ・モンファ（CV：金元寿子）・カリン・イステル（CV：高野麻里佳） |
+| 299 | [lost in the white](https://neweffects.vercel.app/pv.html?track=299) | 井澤愛（CV：伊藤美来） |
