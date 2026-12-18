@@ -17,6 +17,7 @@ const $ = s => document.querySelector(s);
 
 // 主視覺：參考圖與臉部座標（Ken Burns 鏡頭的目標）；cast 第一位是主唱，sprite 由 tools/cutout.mjs 從參考圖去背
 const ARTS = {
+  egatae: {"src":"assets/ref/cast/egatae-0.png","crop":[0,0,401,976],"faces":[[198,94]]},
   imouza: {"src":"assets/ref/cast/imouza-0.png","crop":[0,0,372,1462],"faces":[[213,99]]},
   gnosina: {src:'assets/ref/gnosina/cover.webp', crop:[0,0,720,720], faces:[[159,230],[374,197],[567,222],[169,405],[365,427],[547,397]]},
   gnosina1: {src:'assets/ref/gnosina1/cover.webp', crop:[0,0,720,720], faces:[[108,135],[258,113],[369,103],[502,122],[642,182],[284,369],[482,407]]},
@@ -1119,6 +1120,7 @@ const SONGS = [
   {"title":"星の鼓動","originalArtist":"こはならむ","ver":"こはならむ","file":"hoshi-no-kodo","subs":"hoshi-no-kodo.srt","fill":"assets/ref/imouza/hoshi-no-kodo.json","theme":"wind","art":"imouza","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"友達の妹が俺にだけウザい","tv":"友達の妹が俺にだけウザい","kicker":"ED","category":{"kind":"anime","label":"友達の妹が俺にだけウザい"},"cast":[["imouza",0,"小日向彩羽","#4c60ae"],["imouza",1,"大星明照","#dd5375"],["imouza",2,"月ノ森真白","#307183"],["imouza",3,"小日向乙馬","#b8822c"],["imouza",4,"影石菫","#9250b4"]]},
   {"title":"浪漫飛行","originalArtist":"米米CLUB","ver":"八月のシンデレラナイン","file":"romantic-flight","subs":"romantic-flight.srt","fill":"assets/ref/romantic/romantic-flight.json","theme":"romantic","art":"hachinai","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"八月のシンデレラナイン","kicker":"Summer record","category":{"kind":"game","label":"八月のシンデレラナイン"},"cast":[["hachinai",0,"有原翼","#4c60ae"],["hachinai",1,"東雲龍","#dd5375"],["hachinai",2,"野崎夕姫","#307183"],["hachinai",3,"河北智恵","#b8822c"]]},
   {"title":"青春ライン","originalArtist":"いきものがかり","ver":"八月のシンデレラナイン","file":"seishun-line","subs":"seishun-line.srt","fill":"assets/ref/hachinai/seishun/seishun-line.json","theme":"summer","art":"hachinai","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"八月のシンデレラナイン","kicker":"Summer record","category":{"kind":"game","label":"八月のシンデレラナイン"},"cast":[["hachinai",0,"有原翼","#4c60ae"],["hachinai",1,"東雲龍","#dd5375"],["hachinai",2,"野崎夕姫","#307183"],["hachinai",3,"河北智恵","#b8822c"]]},
+  {"title":"Thankful","originalArtist":"Sizuk feat.やなぎなぎ","ver":"Sizuk feat.やなぎなぎ","file":"egatae","subs":"egatae.srt","fill":"assets/ref/timings/Mii4tXPTwlI.json","theme":"sunrise","art":"egatae","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"笑顔のたえない職場です。","tv":"笑顔のたえない職場です。","kicker":"ED","category":{"kind":"anime","label":"笑顔のたえない職場です。"},"cast":[["egatae",0,"双見奈々","#4c60ae"],["egatae",1,"佐藤楓","#dd5375"],["egatae",2,"間瑞希","#307183"],["egatae",3,"梨田ありさ","#b8822c"],["egatae",4,"角館塔子","#9250b4"],["egatae",5,"浅倉栞","#47755d"],["egatae",6,"ねこのて","#4c60ae"],["egatae",7,"滝沢蓮","#dd5375"],["egatae",8,"立浪和歌子","#307183"],["egatae",9,"間柚希","#b8822c"],["egatae",10,"早池峰和","#9250b4"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風

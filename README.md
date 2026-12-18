@@ -2,7 +2,7 @@
 
 [關於 NewEffects](https://neweffects.vercel.app/about.html) 收錄網頁、手機 App 和電腦 App 三支 60 秒宣傳影片。兩支 App 影片以網頁操作畫面預覽介面。更新程式碼或曲目後，安裝 cloc 並執行 `node tools/build-about-stats.mjs` 重新產生統計。統計包含網頁與工具的原始碼，排除空行、註解、字幕與資料檔。
 
-動態歌詞播放器可用 [第 261 首 Enter](https://neweffects.vercel.app/v2.html?track=261) 這類網址指定曲目。一般模式的舞台維持 16∶9。視窗較矮時，往下捲動可調整歌詞和舞蹈。
+動態歌詞播放器可用 [第 263 首 Enter](https://neweffects.vercel.app/v2.html?track=263) 這類網址指定曲目。一般模式的舞台維持 16∶9。視窗較矮時，往下捲動可調整歌詞和舞蹈。
 
 首頁會直接開啟歌詞 PV（`pv.html`）。角色圖鑑（`characters.html`）收錄十位角色的全身立繪與三視圖，可從 PV 的「角色圖鑑」連結進入，依分類瀏覽、切換圖片並下載。選擇「旋轉檢視」後，可左右拖曳或使用按鈕切換正面、側面與背面。第二版本 `v2.html` 是動態歌詞播放器：在 YouTube 影片或本機 MP3 上疊加動態歌詞特效，並提供參考人物與 Q 版偶像的「載歌載舞」舞台。
 
@@ -43,7 +43,7 @@
 
 ## 歌曲清單
 
-**共 267 個可播放版本，涵蓋 266 個不同曲名，總時長 16:59:30。** 各版本按播放器的分類與曲目順序編為 01–267，點選歌名即可播放。
+**共 268 個可播放版本，涵蓋 267 個不同曲名，總時長 17:03:30。** 各版本按播放器的分類與曲目順序編為 01–268，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -315,6 +315,7 @@
 | 265 | [MIRROR](https://neweffects.vercel.app/pv.html?track=265) | ニーベルン（田中有紀） |
 | 266 | [Tapestry](https://neweffects.vercel.app/pv.html?track=266) | ニーベルン（田中有紀） |
 | 267 | [星の鼓動](https://neweffects.vercel.app/pv.html?track=267) | こはならむ |
+| 268 | [Thankful](https://neweffects.vercel.app/pv.html?track=268) | Sizuk feat.やなぎなぎ |
 
 ```bash
 ./serve.sh

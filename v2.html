@@ -764,6 +764,7 @@ const DEFAULT_SONGS = [
   {"id":"O7SCEwFYqPA","title":"星の鼓動 [こはならむ]","audio":"hoshi-no-kodo.mp3","subs":"hoshi-no-kodo.srt","fill":"assets/ref/imouza/hoshi-no-kodo.json","cover":"assets/ref/cast/imouza-0.png","lead":0,"cast":"imouza","category":{"kind":"anime","label":"友達の妹が俺にだけウザい"},"originalArtist":"こはならむ"},
   {"id":"tJS0Yl6wnow","title":"浪漫飛行 [八月のシンデレラナイン]","audio":"romantic-flight.mp3","subs":"romantic-flight.srt","fill":"assets/ref/romantic/romantic-flight.json","cover":"assets/ref/cast/hachinai-0.png","lead":0,"cast":"hachinai","category":{"kind":"game","label":"八月のシンデレラナイン"},"originalArtist":"米米CLUB"},
   {"id":"zNobxQurRtg","title":"青春ライン [八月のシンデレラナイン]","audio":"seishun-line.mp3","subs":"seishun-line.srt","fill":"assets/ref/hachinai/seishun/seishun-line.json","cover":"assets/ref/cast/hachinai-0.png","lead":0,"cast":"hachinai","category":{"kind":"game","label":"八月のシンデレラナイン"},"originalArtist":"いきものがかり"},
+  {"id":"Mii4tXPTwlI","title":"Thankful [Sizuk feat.やなぎなぎ]","audio":"egatae.mp3","subs":"egatae.srt","fill":"assets/ref/timings/Mii4tXPTwlI.json","cover":"assets/ref/cast/egatae-0.png","lead":0,"cast":"egatae","category":{"kind":"anime","label":"笑顔のたえない職場です。"},"originalArtist":"Sizuk feat.やなぎなぎ"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -928,6 +929,7 @@ $('#srcSeg').addEventListener('click', e => {
   applySource(curSong, was, t);
 });
 const LEAD_NAMES = {
+  egatae:["双見奈々","佐藤楓","間瑞希","梨田ありさ","角館塔子","浅倉栞","ねこのて","滝沢蓮","立浪和歌子","間柚希","早池峰和"],
   imouza:["小日向彩羽","大星明照","月ノ森真白","小日向乙馬","影石菫"],
   osamakeTrio:["志田黒羽","可知白草","桃坂真理愛"],
   osamakeEd:["志田黒羽","可知白草","桃坂真理愛","丸末晴"],
