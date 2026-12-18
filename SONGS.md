@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 313 個不同曲名、314 個可播放版本，總時長 20:08:27。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 314 個不同曲名、315 個可播放版本，總時長 20:12:02。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -308,12 +308,13 @@
 | 303 | [はれるかなぁ](https://neweffects.vercel.app/pv.html?track=303) | 椎名心実（CV：佐藤聡美） |
 | 304 | [爆竜戦隊アバレンジャー](https://neweffects.vercel.app/pv.html?track=304) | 初瀬川岬×神代銀河 |
 | 305 | [明日でいいから](https://neweffects.vercel.app/pv.html?track=305) | Happy Clover |
-| 306 | [CHANGE!!!!](https://neweffects.vercel.app/pv.html?track=306) | 蓮ノ空女学院スクールアイドルクラブ |
-| 307 | [ハッピーシンセサイザ](https://neweffects.vercel.app/pv.html?track=307) | スリーズブーケ |
-| 308 | [changes](https://neweffects.vercel.app/pv.html?track=308) | Base Ball Bear |
-| 309 | [ムリムリ進化論](https://neweffects.vercel.app/pv.html?track=309) | ナナヲアカリ |
-| 310 | [不完全燃焼](https://neweffects.vercel.app/pv.html?track=310) | 凪原涼菜 カバー |
-| 311 | [ぐろーりーぐろーいん☆DAYS](https://neweffects.vercel.app/pv.html?track=311) | ミルキィホームズ |
-| 312 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=312) | 千歳茉莉花（CV：内田真礼） |
-| 313 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=313) | Orange blossom（青柳柑奈・藁園文花） |
-| 314 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=314) | かぴ |
+| 306 | [ミチノチモシーキミノキモチ](https://neweffects.vercel.app/pv.html?track=306) | チモシー（CV：森永千才） |
+| 307 | [CHANGE!!!!](https://neweffects.vercel.app/pv.html?track=307) | 蓮ノ空女学院スクールアイドルクラブ |
+| 308 | [ハッピーシンセサイザ](https://neweffects.vercel.app/pv.html?track=308) | スリーズブーケ |
+| 309 | [changes](https://neweffects.vercel.app/pv.html?track=309) | Base Ball Bear |
+| 310 | [ムリムリ進化論](https://neweffects.vercel.app/pv.html?track=310) | ナナヲアカリ |
+| 311 | [不完全燃焼](https://neweffects.vercel.app/pv.html?track=311) | 凪原涼菜 カバー |
+| 312 | [ぐろーりーぐろーいん☆DAYS](https://neweffects.vercel.app/pv.html?track=312) | ミルキィホームズ |
+| 313 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=313) | 千歳茉莉花（CV：内田真礼） |
+| 314 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=314) | Orange blossom（青柳柑奈・藁園文花） |
+| 315 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=315) | かぴ |
