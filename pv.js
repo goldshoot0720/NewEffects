@@ -17,6 +17,7 @@ const $ = s => document.querySelector(s);
 
 // 主視覺：參考圖與臉部座標（Ken Burns 鏡頭的目標）；cast 第一位是主唱，sprite 由 tools/cutout.mjs 從參考圖去背
 const ARTS = {
+  watanare: {"src":"assets/ref/cast/watanare-0.png","crop":[0,0,363,892],"faces":[[171,103]]},
   toshokan: {"src":"assets/ref/cast/toshokan-0.png","crop":[0,0,233,1087],"faces":[[82,6]]},
   hasunosora: {"src":"assets/ref/cast/hasunosora-0.png","crop":[0,0,511,892],"faces":[[327,103]]},
   pin1: {"src":"assets/ref/cast/songPins-1.png","crop":[0,0,374,364],"faces":[[187,182]]},
@@ -1204,6 +1205,7 @@ const SONGS = [
   {"title":"明日でいいから","originalArtist":"Happy Clover","ver":"Happy Clover","file":"ashitadeiikara-happy-clover","audio":"ashitadeiikara-happy-clover.mp3","subs":"ashitadeiikara-happy-clover.srt","fill":"assets/ref/timings/ashitadeiikara-happy-clover.json","theme":"sunrise","art":"pin1","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"あんハピ♪","tv":"あんハピ♪","kicker":"ED","category":{"kind":"anime","label":"あんハピ♪"},"cast":[["songPins",1,"四つ葉","#4c60ae"]]},
   {"title":"CHANGE!!!!","originalArtist":"765PRO ALLSTARS","ver":"蓮ノ空女学院スクールアイドルクラブ","file":"change-hasunosora","audio":"change-hasunosora.mp3","subs":"change-hasunosora.srt","fill":"assets/ref/timings/change-hasunosora.json","theme":"summer","art":"hasunosora","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"蓮ノ空女学院スクールアイドルクラブ","kicker":"カバー","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"cast":[["hasunosora",0,"日野下花帆","#4c60ae"],["hasunosora",1,"乙宗梢","#dd5375"],["hasunosora",2,"百生吟子","#307183"],["hasunosora",3,"村野さやか","#b8822c"],["hasunosora",4,"夕霧綴理","#9250b4"],["hasunosora",5,"徒町小鈴","#47755d"],["hasunosora",6,"大沢瑠璃乃","#4c60ae"],["hasunosora",7,"藤島慈","#dd5375"],["hasunosora",8,"安養寺姫芽","#307183"]]},
   {"title":"changes","originalArtist":"Base Ball Bear","ver":"Base Ball Bear","file":"changes","audio":"changes.mp3","subs":"changes.srt","fill":"assets/ref/timings/changes.json","theme":"wind","art":"toshokan","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"図書館戦争","tv":"図書館戦争","kicker":"ED","category":{"kind":"anime","label":"図書館戦争"},"cast":[["toshokan",0,"笠原郁","#4c60ae"],["toshokan",1,"柴崎麻子","#dd5375"],["toshokan",2,"玄田竜助","#307183"],["toshokan",3,"小牧幹久","#b8822c"],["toshokan",4,"堂上篤","#9250b4"],["toshokan",5,"手塚光","#47755d"]]},
+  {"title":"ムリムリ進化論","originalArtist":"ナナヲアカリ","ver":"ナナヲアカリ","file":"muri-muri-evolution","audio":"flirtflirt.mp3","subs":"muri-muri-evolution.srt","fill":"assets/ref/timings/muri-muri-evolution.json","theme":"romantic","art":"watanare","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"わたしが恋人になれるわけないじゃん、ムリムリ！","tv":"わたしが恋人になれるわけないじゃん、ムリムリ！","kicker":"OP","category":{"kind":"anime","label":"わたしが恋人になれるわけないじゃん、ムリムリ！"},"cast":[["watanare",0,"甘織れな子","#4c60ae"],["watanare",1,"王塚真唯","#dd5375"],["watanare",2,"瀬名紫陽花","#307183"],["watanare",3,"琴紗月","#b8822c"],["watanare",4,"小柳香穂","#9250b4"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
