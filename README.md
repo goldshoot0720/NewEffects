@@ -43,7 +43,7 @@
 
 ## 歌曲清單
 
-**共 321 個可播放版本，涵蓋 320 個不同曲名，總時長 20:34:12。** 各版本按播放器的分類與曲目順序編為 01–321，點選歌名即可播放。
+**共 322 個可播放版本，涵蓋 321 個不同曲名，總時長 20:36:32。** 各版本按播放器的分類與曲目順序編為 01–322，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -358,17 +358,18 @@
 | 308 | [CHANGE!!!!](https://neweffects.vercel.app/pv.html?track=308) | 蓮ノ空女学院スクールアイドルクラブ |
 | 309 | [ハッピーシンセサイザ](https://neweffects.vercel.app/pv.html?track=309) | スリーズブーケ |
 | 310 | [ミラクルショッピング ～ドン・キホーテのテーマ～](https://neweffects.vercel.app/pv.html?track=310) | みらくらぱーく！ |
-| 311 | [changes](https://neweffects.vercel.app/pv.html?track=311) | Base Ball Bear |
-| 312 | [ムリムリ進化論](https://neweffects.vercel.app/pv.html?track=312) | ナナヲアカリ |
-| 313 | [不完全燃焼](https://neweffects.vercel.app/pv.html?track=313) | 凪原涼菜 カバー |
-| 314 | [ぐろーりーぐろーいん☆DAYS](https://neweffects.vercel.app/pv.html?track=314) | ミルキィホームズ |
-| 315 | [ミルキィ A GO GO](https://neweffects.vercel.app/pv.html?track=315) | ミルキィホームズ |
-| 316 | [セイシュンビギナー！](https://neweffects.vercel.app/pv.html?track=316) | フェザーズ |
-| 317 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=317) | 千歳茉莉花（CV：内田真礼） |
-| 318 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=318) | Orange blossom（青柳柑奈・藁園文花） |
-| 319 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=319) | かぴ |
-| 320 | [ミギヒダリ](https://neweffects.vercel.app/pv.html?track=320) | 長瀬有花 |
-| 321 | [ぴてぃぱてぃサバイバード](https://neweffects.vercel.app/pv.html?track=321) | ゲスかわ☆ガールズ |
+| 311 | [Snow halation](https://neweffects.vercel.app/pv.html?track=311) | 蓮ノ空女学院スクールアイドルクラブ |
+| 312 | [changes](https://neweffects.vercel.app/pv.html?track=312) | Base Ball Bear |
+| 313 | [ムリムリ進化論](https://neweffects.vercel.app/pv.html?track=313) | ナナヲアカリ |
+| 314 | [不完全燃焼](https://neweffects.vercel.app/pv.html?track=314) | 凪原涼菜 カバー |
+| 315 | [ぐろーりーぐろーいん☆DAYS](https://neweffects.vercel.app/pv.html?track=315) | ミルキィホームズ |
+| 316 | [ミルキィ A GO GO](https://neweffects.vercel.app/pv.html?track=316) | ミルキィホームズ |
+| 317 | [セイシュンビギナー！](https://neweffects.vercel.app/pv.html?track=317) | フェザーズ |
+| 318 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=318) | 千歳茉莉花（CV：内田真礼） |
+| 319 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=319) | Orange blossom（青柳柑奈・藁園文花） |
+| 320 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=320) | かぴ |
+| 321 | [ミギヒダリ](https://neweffects.vercel.app/pv.html?track=321) | 長瀬有花 |
+| 322 | [ぴてぃぱてぃサバイバード](https://neweffects.vercel.app/pv.html?track=322) | ゲスかわ☆ガールズ |
 
 ```bash
 ./serve.sh
@@ -380,11 +381,10 @@ macOS 也可雙擊 `啟動播放器.command`，會在終端機啟動伺服器並
 
 ## 尚未加入播放清單的歌曲
 
-還有 10 首錄音待加入兩個播放器。
+還有 9 首錄音待加入兩個播放器。
 
 | 曲名 | 演唱／版本 | 音檔 |
 | --- | --- | --- |
-| Snow halation | 蓮ノ空女学院スクールアイドルクラブ | `snow-halation.mp3` |
 | 添い遂げYO-YO!! | 正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子） | `soi-tosuge-yoyo.mp3` |
 | 大河よ共に泣いてくれ | Poppin'Party カバー | `taiga-tomo-ni-naite-kure.mp3` |
 | トリセツ | 桜沢花音 カバー | `torisetsu.mp3` |
