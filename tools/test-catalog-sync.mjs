@@ -77,6 +77,7 @@ for(const song of tracks){
         check(activeCue(c.start-.2)===c && shotAt(c.start-.2).cue===c,'missed lyric pre-roll',i);
       if(!line || line.i!==i || !c.fill){check(false,'missing character timings',i);continue;}
       check(c.jp===LyricText.clean(line.jp) && unitTimes(c.jp,line.t),'unusable lyric mapping',i);
+      check([...line.t,...(line.z||[])].every(([a,b])=>a>=line.start-.0001 && b<=line.end+.0001),'character outside fill interval',i);
       check(line.t.every(([a,b],j)=>a>=Math.max(c.start,line.t[j-1]?.[1]??0)-.0001 && a<b && b<=c.end+.0001),'invalid character time',i);
       check(prog(c,c.start)===0 && prog(c,c.end)>.9999,'incorrect fill at boundary',i);
     }

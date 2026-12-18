@@ -4,7 +4,7 @@
 官方角色頁（https://bakatest.com/chara/index.html）的每張角色圖是一張 695×480 的
 profile 圖：左邊是全身立繪（白底），右邊是 SD 版召喚獣，中間是文字。
 做法是：
-  1. 只裁左邊的立繪區（x 15–240、y 85–475），把右邊的 SD 圖與文字切掉。
+  1. 只裁左邊的立繪區（x 15–240、y 63–475），把右邊的 SD 圖與文字切掉。
   2. 從四邊往內填白色（容差內才填），遇到角色就停下來，變成透明 alpha。
   3. 依 alpha 裁掉多餘的白邊，邊界做一點羽化，避免鋸齒。
 
@@ -36,7 +36,7 @@ CHARS = [
     ('hazuki', '島田葉月'),
 ]
 
-CROP = (15, 85, 220, 475)   # profile 圖裡立繪的範圍（x 230 之後是「声：…」的文字欄）
+CROP = (15, 63, 220, 475)   # profile 圖裡立繪的範圍（x 230 之後是「声：…」的文字欄）
 TOL = 26                    # 白底的容差（JPEG 壓縮會讓純白有點髒）
 
 
@@ -119,6 +119,10 @@ def main():
         print(f'baka-{idx}.png {out.width}×{out.height} {name}')
 
     manifest = json.load(open(MANIFEST, encoding='utf-8'))
+    for old, new in zip(manifest['baka'], entries):
+        new['portrait'] = old['portrait']
+        if old['file'].endswith('-full.png'):
+            new.update(old)
     manifest['baka'] = entries
     with open(MANIFEST, 'w', encoding='utf-8') as fh:
         json.dump(manifest, fh, ensure_ascii=False, indent=1)

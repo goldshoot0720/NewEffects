@@ -138,6 +138,9 @@ def main():
     os.makedirs(WORK, exist_ok=True)
     with open(MANIFEST, encoding='utf-8') as f:
         cast = json.load(f)
+    if any(m['file'].endswith('-full.png') for m in cast.get('ameagari', [])):
+        print('保留現有全身立繪與頭像，略過半身圖切割。')
+        return
     existing = [m['portrait'] for group in cast.values() if isinstance(group, list)
                 for m in group if 'portrait' in m]
     base = max(existing) + 1 if existing else 0

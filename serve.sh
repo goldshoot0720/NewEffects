@@ -24,7 +24,7 @@ if command -v lsof >/dev/null 2>&1 && lsof -nP -iTCP:"$TASK_PORT" -sTCP:LISTEN >
   echo "埠號 $TASK_PORT 已被其他程式使用，請執行 ./serve.sh 8766。" >&2
   exit 1
 fi
-python3 -m http.server "$TASK_PORT" --bind 127.0.0.1 --directory "$TASK_DIR" &
+python3 "$TASK_DIR/tools/serve-local.py" "$TASK_PORT" &
 TASK_PID=$!
 trap 'kill "$TASK_PID" 2>/dev/null || true' EXIT
 trap 'exit 0' INT TERM

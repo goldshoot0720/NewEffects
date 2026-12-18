@@ -121,7 +121,7 @@ function bow(x, y, sz, col, edge){
 
 function drawDancer(m, x, y, s, st){
   if(prefs.danceStyle === 'anime' && window.SpriteDancers?.ready){
-    const fit=Math.min(1, CW/CH/2.05);
+    const fit=Math.min(.88, CW/CH/2.05);
     const crowded=dancers.length>12;
     const height=st.wings ? (st.mic ? .48 : .25)
       : st.mic ? (crowded ? .43 : st.duet ? .47 : .53) : (crowded ? .29 : .43);
@@ -303,7 +303,9 @@ function frame(dt, playing){
     const pk = p - k*.05;
     const mv = moveFn(pk);
     const hop = playing ? AS(pk)*amp*mv.hop : Math.max(0, breath);
-    drawDancer(dancers[mi], CW*fx, CH*fy, unit*.3, {
+    // 小編制原先站在畫面下方，預留位置給雙語歌詞與下一句。
+    const baseline = wings ? fy : fy * .75;
+    drawDancer(dancers[mi], CW*fx, CH*baseline, unit*.3, {
       wings, la: left ? mv.ra : mv.la, ra: left ? mv.la : mv.ra, tilt: (left ? -1 : 1)*mv.tilt,
       hopY: hop, squash: playing ? .05*Math.pow(1 - AS(pk), 6)*level : 0, flare: hop*.25,
       sway: S(pk/2), armWave:S(pk/2),energy:playing ? strength : 0,
@@ -316,7 +318,7 @@ function frame(dt, playing){
   const mouth = singing && playing ? clamp((vocal - .1)*3.2, 0, 1) : 0;
   const hopL = playing ? AS(p)*amp*.55*mv.hop : Math.max(0, breath);
   const sx = CW*(centers.length===2 ? .42 : wings ? .50 : .55);
-  const sy = CH*(wings ? .535 : centers.length===2 ? .76 : .72), ss = unit*.38;
+  const sy = CH*.535, ss = unit*.38;
   centers.forEach((mi,i)=>drawDancer(dancers[mi],centers.length>1?CW*(.5+(i-(centers.length-1)/2)*.16):sx,sy,ss,{
     wings, la: singing ? mv.la : mv.la, ra: 2.72 + .08*S(p), tilt: mv.tilt*.5,
     hopY: hopL, squash: playing ? .04*Math.pow(1 - AS(p), 6)*level : 0, flare: hopL*.25,

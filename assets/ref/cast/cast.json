@@ -3538,227 +3538,227 @@
  ],
  "hatsuboshi": [
   {
-   "file": "hatsuboshi-0.png",
-   "sheet": "live/hatsuboshi-0.png",
+   "file": "hatsuboshi-0-full.png",
+   "sheet": "cast/hatsuboshi-0-full.png",
    "name": "花海咲季",
    "intact": true,
-   "w": 1114,
-   "h": 1496,
-   "headX": 577,
-   "headY": 168,
+   "w": 283,
+   "h": 747,
+   "headX": 147,
+   "headY": 88,
    "source": [
-    253,
-    172
+    0,
+    0
    ],
    "portrait": 220
   },
   {
-   "file": "hatsuboshi-1.png",
-   "sheet": "live/hatsuboshi-1.png",
+   "file": "hatsuboshi-1-full.png",
+   "sheet": "cast/hatsuboshi-1-full.png",
    "name": "月村手毬",
    "intact": true,
-   "w": 1090,
-   "h": 1516,
-   "headX": 384,
-   "headY": 170,
+   "w": 281,
+   "h": 757,
+   "headX": 118,
+   "headY": 89,
    "source": [
-    416,
-    152
+    0,
+    0
    ],
    "portrait": 221
   },
   {
-   "file": "hatsuboshi-2.png",
-   "sheet": "live/hatsuboshi-2.png",
+   "file": "hatsuboshi-2-full.png",
+   "sheet": "cast/hatsuboshi-2-full.png",
    "name": "藤田ことね",
    "intact": true,
-   "w": 1186,
-   "h": 1482,
-   "headX": 675,
-   "headY": 167,
+   "w": 278,
+   "h": 740,
+   "headX": 131,
+   "headY": 87,
    "source": [
-    128,
-    186
+    0,
+    0
    ],
    "portrait": 222
   },
   {
-   "file": "hatsuboshi-3.png",
-   "sheet": "live/hatsuboshi-3.png",
+   "file": "hatsuboshi-3-full.png",
+   "sheet": "cast/hatsuboshi-3-full.png",
    "name": "有村麻央",
    "intact": true,
-   "w": 1029,
-   "h": 1495,
-   "headX": 389,
-   "headY": 168,
+   "w": 246,
+   "h": 759,
+   "headX": 95,
+   "headY": 90,
    "source": [
-    348,
-    173
+    0,
+    0
    ],
    "portrait": 223
   },
   {
-   "file": "hatsuboshi-4.png",
-   "sheet": "live/hatsuboshi-4.png",
+   "file": "hatsuboshi-4-full.png",
+   "sheet": "cast/hatsuboshi-4-full.png",
    "name": "葛城リーリヤ",
    "intact": true,
-   "w": 765,
-   "h": 1501,
-   "headX": 384,
-   "headY": 169,
+   "w": 266,
+   "h": 759,
+   "headX": 135,
+   "headY": 90,
    "source": [
-    420,
-    167
+    0,
+    0
    ],
    "portrait": 224
   },
   {
-   "file": "hatsuboshi-5.png",
-   "sheet": "live/hatsuboshi-5.png",
+   "file": "hatsuboshi-5-full.png",
+   "sheet": "cast/hatsuboshi-5-full.png",
    "name": "倉本千奈",
    "intact": true,
-   "w": 1363,
-   "h": 1487,
-   "headX": 639,
-   "headY": 167,
+   "w": 316,
+   "h": 734,
+   "headX": 167,
+   "headY": 87,
    "source": [
-    247,
-    181
+    0,
+    0
    ],
    "portrait": 225
   },
   {
-   "file": "hatsuboshi-6.png",
-   "sheet": "live/hatsuboshi-6.png",
+   "file": "hatsuboshi-6-full.png",
+   "sheet": "cast/hatsuboshi-6-full.png",
    "name": "紫雲清夏",
    "intact": true,
-   "w": 1373,
-   "h": 1513,
-   "headX": 704,
-   "headY": 170,
+   "w": 292,
+   "h": 743,
+   "headX": 159,
+   "headY": 88,
    "source": [
-    65,
-    155
+    0,
+    0
    ],
    "portrait": 226
   },
   {
-   "file": "hatsuboshi-7.png",
-   "sheet": "live/hatsuboshi-7.png",
+   "file": "hatsuboshi-7-full.png",
+   "sheet": "cast/hatsuboshi-7-full.png",
    "name": "篠澤広",
    "intact": true,
-   "w": 1059,
-   "h": 1483,
-   "headX": 528,
-   "headY": 167,
+   "w": 258,
+   "h": 755,
+   "headX": 129,
+   "headY": 89,
    "source": [
-    277,
-    185
+    0,
+    0
    ],
    "portrait": 227
   },
   {
-   "file": "hatsuboshi-8.png",
-   "sheet": "live/hatsuboshi-8.png",
+   "file": "hatsuboshi-8-full.png",
+   "sheet": "cast/hatsuboshi-8-full.png",
    "name": "姫崎莉波",
    "intact": true,
-   "w": 878,
-   "h": 1506,
-   "headX": 329,
-   "headY": 169,
+   "w": 233,
+   "h": 770,
+   "headX": 93,
+   "headY": 91,
    "source": [
-    381,
-    162
+    0,
+    0
    ],
    "portrait": 228
   },
   {
-   "file": "hatsuboshi-9.png",
-   "sheet": "live/hatsuboshi-9.png",
+   "file": "hatsuboshi-9-full.png",
+   "sheet": "cast/hatsuboshi-9-full.png",
    "name": "花海佑芽",
    "intact": true,
-   "w": 996,
-   "h": 1548,
-   "headX": 642,
-   "headY": 174,
+   "w": 260,
+   "h": 756,
+   "headX": 167,
+   "headY": 89,
    "source": [
-    121,
-    120
+    0,
+    0
    ],
    "portrait": 229
   },
   {
-   "file": "hatsuboshi-10.png",
-   "sheet": "live/hatsuboshi-10.png",
+   "file": "hatsuboshi-10-full.png",
+   "sheet": "cast/hatsuboshi-10-full.png",
    "name": "秦谷美鈴",
    "intact": true,
-   "w": 877,
-   "h": 1486,
-   "headX": 523,
-   "headY": 167,
+   "w": 271,
+   "h": 752,
+   "headX": 138,
+   "headY": 89,
    "source": [
-    213,
-    182
+    0,
+    0
    ],
    "portrait": 230
   },
   {
-   "file": "hatsuboshi-11.png",
-   "sheet": "live/hatsuboshi-11.png",
+   "file": "hatsuboshi-11-full.png",
+   "sheet": "cast/hatsuboshi-11-full.png",
    "name": "十王星南",
    "intact": true,
-   "w": 1205,
-   "h": 1494,
-   "headX": 575,
-   "headY": 168,
+   "w": 272,
+   "h": 738,
+   "headX": 134,
+   "headY": 87,
    "source": [
-    171,
-    174
+    0,
+    0
    ],
    "portrait": 231
   },
   {
-   "file": "hatsuboshi-12.png",
-   "sheet": "live/hatsuboshi-12.png",
+   "file": "hatsuboshi-12-full.png",
+   "sheet": "cast/hatsuboshi-12-full.png",
    "name": "雨夜燕",
    "intact": true,
-   "w": 1180,
-   "h": 1541,
-   "headX": 827,
-   "headY": 173,
+   "w": 257,
+   "h": 748,
+   "headX": 160,
+   "headY": 88,
    "source": [
-    -14,
-    127
+    0,
+    0
    ],
    "portrait": 232
   },
   {
-   "file": "hatsuboshi-13.png",
-   "sheet": "live/hatsuboshi-13.png",
+   "file": "hatsuboshi-13-full.png",
+   "sheet": "cast/hatsuboshi-13-full.png",
    "name": "氷渡香名江",
    "intact": true,
-   "w": 868,
-   "h": 1517,
-   "headX": 396,
-   "headY": 170,
+   "w": 312,
+   "h": 761,
+   "headX": 154,
+   "headY": 90,
    "source": [
-    368,
-    151
+    0,
+    0
    ],
    "portrait": 233
   },
   {
-   "file": "hatsuboshi-14.png",
-   "sheet": "live/hatsuboshi-14.png",
+   "file": "hatsuboshi-14-full.png",
+   "sheet": "cast/hatsuboshi-14-full.png",
    "name": "根緒亜紗里",
    "intact": true,
-   "w": 994,
-   "h": 1506,
-   "headX": 385,
-   "headY": 169,
+   "w": 244,
+   "h": 750,
+   "headX": 94,
+   "headY": 89,
    "source": [
-    335,
-    162
+    0,
+    0
    ],
    "portrait": 234
   }
@@ -7307,13 +7307,13 @@
  "bluelock": [
   {
    "name": "潔世一",
-   "sheet": "live/bluelock-14.png",
-   "file": "bluelock-0.png",
+   "sheet": "cast/bluelock-0-full.png",
+   "file": "bluelock-0-full.png",
    "intact": true,
-   "w": 518,
-   "h": 1044,
-   "headX": 230,
-   "headY": 161,
+   "w": 240,
+   "h": 713,
+   "headX": 114,
+   "headY": 84,
    "source": [
     0,
     0
@@ -7322,13 +7322,13 @@
   },
   {
    "name": "蜂楽廻",
-   "sheet": "live/bluelock-15.png",
-   "file": "bluelock-1.png",
+   "sheet": "cast/bluelock-1-full.png",
+   "file": "bluelock-1-full.png",
    "intact": true,
-   "w": 708,
-   "h": 1044,
-   "headX": 422,
-   "headY": 161,
+   "w": 281,
+   "h": 674,
+   "headX": 161,
+   "headY": 80,
    "source": [
     0,
     0
@@ -7337,13 +7337,13 @@
   },
   {
    "name": "國神錬介",
-   "sheet": "live/bluelock-16.png",
-   "file": "bluelock-2.png",
+   "sheet": "cast/bluelock-2-full.png",
+   "file": "bluelock-2-full.png",
    "intact": true,
-   "w": 526,
-   "h": 1044,
-   "headX": 239,
-   "headY": 156,
+   "w": 245,
+   "h": 716,
+   "headX": 117,
+   "headY": 84,
    "source": [
     0,
     0
@@ -7352,13 +7352,13 @@
   },
   {
    "name": "千切豹馬",
-   "sheet": "live/bluelock-17.png",
-   "file": "bluelock-3.png",
+   "sheet": "cast/bluelock-3-full.png",
+   "file": "bluelock-3-full.png",
    "intact": true,
-   "w": 610,
-   "h": 1044,
-   "headX": 246,
-   "headY": 161,
+   "w": 268,
+   "h": 701,
+   "headX": 112,
+   "headY": 83,
    "source": [
     0,
     0
@@ -7367,13 +7367,13 @@
   },
   {
    "name": "久遠渉",
-   "sheet": "live/bluelock-18.png",
-   "file": "bluelock-4.png",
+   "sheet": "cast/bluelock-4-full.png",
+   "file": "bluelock-4-full.png",
    "intact": true,
-   "w": 615,
-   "h": 1044,
-   "headX": 259,
-   "headY": 161,
+   "w": 265,
+   "h": 703,
+   "headX": 116,
+   "headY": 83,
    "source": [
     0,
     0
@@ -7382,13 +7382,13 @@
   },
   {
    "name": "雷市陣吾",
-   "sheet": "live/bluelock-19.png",
-   "file": "bluelock-5.png",
+   "sheet": "cast/bluelock-5-full.png",
+   "file": "bluelock-5-full.png",
    "intact": true,
-   "w": 623,
-   "h": 1044,
-   "headX": 331,
-   "headY": 171,
+   "w": 272,
+   "h": 697,
+   "headX": 148,
+   "headY": 82,
    "source": [
     0,
     0
@@ -7397,13 +7397,13 @@
   },
   {
    "name": "今村遊大",
-   "sheet": "live/bluelock-20.png",
-   "file": "bluelock-6.png",
+   "sheet": "cast/bluelock-6-full.png",
+   "file": "bluelock-6-full.png",
    "intact": true,
-   "w": 560,
-   "h": 1044,
-   "headX": 290,
-   "headY": 156,
+   "w": 267,
+   "h": 716,
+   "headX": 139,
+   "headY": 84,
    "source": [
     0,
     0
@@ -7412,13 +7412,13 @@
   },
   {
    "name": "我牙丸吟",
-   "sheet": "live/bluelock-21.png",
-   "file": "bluelock-7.png",
+   "sheet": "cast/bluelock-7-full.png",
+   "file": "bluelock-7-full.png",
    "intact": true,
-   "w": 512,
-   "h": 1044,
-   "headX": 261,
-   "headY": 176,
+   "w": 244,
+   "h": 724,
+   "headX": 121,
+   "headY": 85,
    "source": [
     0,
     0
@@ -7427,13 +7427,13 @@
   },
   {
    "name": "成早朝日",
-   "sheet": "live/bluelock-22.png",
-   "file": "bluelock-8.png",
+   "sheet": "cast/bluelock-8-full.png",
+   "file": "bluelock-8-full.png",
    "intact": true,
-   "w": 528,
-   "h": 1044,
-   "headX": 244,
-   "headY": 161,
+   "w": 248,
+   "h": 719,
+   "headX": 121,
+   "headY": 85,
    "source": [
     0,
     0
@@ -7442,13 +7442,13 @@
   },
   {
    "name": "伊右衛門送人",
-   "sheet": "live/bluelock-23.png",
-   "file": "bluelock-9.png",
+   "sheet": "cast/bluelock-9-full.png",
+   "file": "bluelock-9-full.png",
    "intact": true,
-   "w": 672,
-   "h": 1044,
-   "headX": 297,
-   "headY": 161,
+   "w": 275,
+   "h": 699,
+   "headX": 127,
+   "headY": 82,
    "source": [
     0,
     0
@@ -7457,13 +7457,13 @@
   },
   {
    "name": "五十嵐栗夢",
-   "sheet": "live/bluelock-24.png",
-   "file": "bluelock-10.png",
+   "sheet": "cast/bluelock-10-full.png",
+   "file": "bluelock-10-full.png",
    "intact": true,
-   "w": 563,
-   "h": 1044,
-   "headX": 277,
-   "headY": 147,
+   "w": 259,
+   "h": 713,
+   "headX": 126,
+   "headY": 84,
    "source": [
     0,
     0
@@ -7472,13 +7472,13 @@
   },
   {
    "name": "吉良涼介",
-   "sheet": "live/bluelock-25.png",
-   "file": "bluelock-11.png",
+   "sheet": "cast/bluelock-11-full.png",
+   "file": "bluelock-11-full.png",
    "intact": true,
-   "w": 566,
-   "h": 1044,
-   "headX": 234,
-   "headY": 161,
+   "w": 272,
+   "h": 720,
+   "headX": 125,
+   "headY": 85,
    "source": [
     0,
     0
@@ -7487,13 +7487,13 @@
   },
   {
    "name": "絵心甚八",
-   "sheet": "live/bluelock-26.png",
-   "file": "bluelock-12.png",
+   "sheet": "cast/bluelock-12-full.png",
+   "file": "bluelock-12-full.png",
    "intact": true,
-   "w": 555,
-   "h": 1044,
-   "headX": 321,
-   "headY": 156,
+   "w": 257,
+   "h": 722,
+   "headX": 140,
+   "headY": 85,
    "source": [
     0,
     0
@@ -7502,13 +7502,13 @@
   },
   {
    "name": "帝襟アンリ",
-   "sheet": "live/bluelock-27.png",
-   "file": "bluelock-13.png",
+   "sheet": "cast/bluelock-13-full.png",
+   "file": "bluelock-13-full.png",
    "intact": true,
-   "w": 418,
-   "h": 1044,
-   "headX": 209,
-   "headY": 147,
+   "w": 209,
+   "h": 706,
+   "headX": 103,
+   "headY": 83,
    "source": [
     0,
     0
@@ -7517,13 +7517,13 @@
   },
   {
    "name": "馬狼照英",
-   "sheet": "live/bluelock-28.png",
-   "file": "bluelock-14.png",
+   "sheet": "cast/bluelock-14-full.png",
+   "file": "bluelock-14-full.png",
    "intact": true,
-   "w": 654,
-   "h": 1044,
-   "headX": 288,
-   "headY": 181,
+   "w": 256,
+   "h": 716,
+   "headX": 117,
+   "headY": 84,
    "source": [
     0,
     0
@@ -7532,13 +7532,13 @@
   },
   {
    "name": "二子一揮",
-   "sheet": "live/bluelock-29.png",
-   "file": "bluelock-15.png",
+   "sheet": "cast/bluelock-15-full.png",
+   "file": "bluelock-15-full.png",
    "intact": true,
-   "w": 571,
-   "h": 1044,
-   "headX": 271,
-   "headY": 151,
+   "w": 244,
+   "h": 716,
+   "headX": 120,
+   "headY": 84,
    "source": [
     0,
     0
@@ -7547,13 +7547,13 @@
   },
   {
    "name": "鰐間淳壱",
-   "sheet": "live/bluelock-30.png",
-   "file": "bluelock-16.png",
+   "sheet": "cast/bluelock-16-full.png",
+   "file": "bluelock-16-full.png",
    "intact": true,
-   "w": 658,
-   "h": 1044,
-   "headX": 358,
-   "headY": 171,
+   "w": 258,
+   "h": 694,
+   "headX": 138,
+   "headY": 82,
    "source": [
     0,
     0
@@ -7562,13 +7562,13 @@
   },
   {
    "name": "鰐間計助",
-   "sheet": "live/bluelock-31.png",
-   "file": "bluelock-17.png",
+   "sheet": "cast/bluelock-17-full.png",
+   "file": "bluelock-17-full.png",
    "intact": true,
-   "w": 639,
-   "h": 1044,
-   "headX": 359,
-   "headY": 161,
+   "w": 280,
+   "h": 700,
+   "headX": 143,
+   "headY": 83,
    "source": [
     0,
     0
@@ -7577,13 +7577,13 @@
   },
   {
    "name": "凪誠士郎",
-   "sheet": "live/bluelock-32.png",
-   "file": "bluelock-18.png",
+   "sheet": "cast/bluelock-18-full.png",
+   "file": "bluelock-18-full.png",
    "intact": true,
-   "w": 609,
-   "h": 1044,
-   "headX": 246,
-   "headY": 171,
+   "w": 265,
+   "h": 770,
+   "headX": 107,
+   "headY": 91,
    "source": [
     0,
     0
@@ -7592,13 +7592,13 @@
   },
   {
    "name": "御影玲王",
-   "sheet": "live/bluelock-33.png",
-   "file": "bluelock-19.png",
+   "sheet": "cast/bluelock-19-full.png",
+   "file": "bluelock-19-full.png",
    "intact": true,
-   "w": 635,
-   "h": 1044,
-   "headX": 308,
-   "headY": 171,
+   "w": 268,
+   "h": 763,
+   "headX": 127,
+   "headY": 90,
    "source": [
     0,
     0
@@ -7607,13 +7607,13 @@
   },
   {
    "name": "剣城斬鉄",
-   "sheet": "live/bluelock-34.png",
-   "file": "bluelock-20.png",
+   "sheet": "cast/bluelock-20-full.png",
+   "file": "bluelock-20-full.png",
    "intact": true,
-   "w": 576,
-   "h": 1044,
-   "headX": 293,
-   "headY": 161,
+   "w": 247,
+   "h": 776,
+   "headX": 124,
+   "headY": 92,
    "source": [
     0,
     0
@@ -7622,13 +7622,13 @@
   },
   {
    "name": "糸師凛",
-   "sheet": "live/bluelock-35.png",
-   "file": "bluelock-21.png",
+   "sheet": "cast/bluelock-21-full.png",
+   "file": "bluelock-21-full.png",
    "intact": true,
-   "w": 555,
-   "h": 1044,
-   "headX": 253,
-   "headY": 161,
+   "w": 242,
+   "h": 773,
+   "headX": 117,
+   "headY": 91,
    "source": [
     0,
     0
@@ -7637,13 +7637,13 @@
   },
   {
    "name": "蟻生十兵衛",
-   "sheet": "live/bluelock-36.png",
-   "file": "bluelock-22.png",
+   "sheet": "cast/bluelock-22-full.png",
+   "file": "bluelock-22-full.png",
    "intact": true,
-   "w": 622,
-   "h": 1044,
-   "headX": 345,
-   "headY": 171,
+   "w": 266,
+   "h": 768,
+   "headX": 146,
+   "headY": 91,
    "source": [
     0,
     0
@@ -7652,13 +7652,13 @@
   },
   {
    "name": "時光青志",
-   "sheet": "live/bluelock-37.png",
-   "file": "bluelock-23.png",
+   "sheet": "cast/bluelock-23-full.png",
+   "file": "bluelock-23-full.png",
    "intact": true,
-   "w": 652,
-   "h": 1044,
-   "headX": 306,
-   "headY": 161,
+   "w": 261,
+   "h": 757,
+   "headX": 128,
+   "headY": 89,
    "source": [
     0,
     0
@@ -7667,13 +7667,13 @@
   },
   {
    "name": "糸師冴",
-   "sheet": "live/bluelock-38.png",
-   "file": "bluelock-24.png",
+   "sheet": "cast/bluelock-24-full.png",
+   "file": "bluelock-24-full.png",
    "intact": true,
-   "w": 544,
-   "h": 1044,
-   "headX": 296,
-   "headY": 181,
+   "w": 250,
+   "h": 776,
+   "headX": 135,
+   "headY": 92,
    "source": [
     0,
     0
@@ -11001,92 +11001,92 @@
  ],
  "blitzwing": [
   {
-   "file": "blitzwing-0.png",
-   "sheet": "riot/blitzwing",
+   "file": "blitzwing-0-full.png",
+   "sheet": "cast/blitzwing-0-full.png",
    "name": "松永依織",
    "intact": true,
-   "w": 714,
-   "h": 882,
-   "headX": 356,
-   "headY": 92,
+   "w": 311,
+   "h": 718,
+   "headX": 146,
+   "headY": 85,
    "source": [
-    3,
-    3
+    0,
+    0
    ],
    "portrait": 711
   },
   {
-   "file": "blitzwing-1.png",
-   "sheet": "riot/blitzwing",
+   "file": "blitzwing-1-full.png",
+   "sheet": "cast/blitzwing-1-full.png",
    "name": "蜜乃木ジル",
    "intact": true,
-   "w": 610,
-   "h": 882,
-   "headX": 304,
-   "headY": 92,
+   "w": 314,
+   "h": 722,
+   "headX": 172,
+   "headY": 85,
    "source": [
-    107,
-    3
+    0,
+    0
    ],
    "portrait": 712
   },
   {
-   "file": "blitzwing-2.png",
-   "sheet": "riot/blitzwing",
+   "file": "blitzwing-2-full.png",
+   "sheet": "cast/blitzwing-2-full.png",
    "name": "道明寺ここあ",
    "intact": true,
-   "w": 714,
-   "h": 873,
-   "headX": 356,
-   "headY": 92,
+   "w": 326,
+   "h": 715,
+   "headX": 152,
+   "headY": 84,
    "source": [
-    3,
-    12
+    0,
+    0
    ],
    "portrait": 713
   },
   {
-   "file": "blitzwing-3.png",
-   "sheet": "riot/blitzwing",
+   "file": "blitzwing-3-full.png",
+   "sheet": "cast/blitzwing-3-full.png",
    "name": "髑髏てにす",
    "intact": true,
-   "w": 697,
-   "h": 882,
-   "headX": 348,
-   "headY": 92,
+   "w": 251,
+   "h": 724,
+   "headX": 132,
+   "headY": 85,
    "source": [
-    3,
-    3
+    0,
+    0
    ],
    "portrait": 714
   },
   {
-   "file": "blitzwing-4.png",
-   "sheet": "riot/blitzwing",
+   "file": "blitzwing-4-full.png",
+   "sheet": "cast/blitzwing-4-full.png",
    "name": "山ン本のぶり",
    "intact": true,
-   "w": 711,
-   "h": 882,
-   "headX": 355,
-   "headY": 92,
+   "w": 273,
+   "h": 716,
+   "headX": 132,
+   "headY": 84,
    "source": [
-    6,
-    3
+    0,
+    0
    ],
    "portrait": 715
   },
   {
-   "file": "blitzwing-5.png",
-   "sheet": "riot/blitzwing",
+   "file": "blitzwing-5-full.png",
+   "sheet": "cast/blitzwing-5-full.png",
    "name": "玉藻なすこ",
    "intact": true,
-   "w": 620,
-   "h": 877,
-   "headX": 309,
-   "headY": 92,
+   "w": 282,
+   "h": 722,
+   "headX": 132,
+   "headY": 85,
    "source": [
-    85,
-    8
+    0,
+    0
    ],
    "portrait": 716
   }
@@ -11279,75 +11279,75 @@
   {
    "name": "坂本雄二",
    "sheet": "baka/yuji-prof.jpg",
-   "file": "baka-3.png",
+   "file": "baka-3-full.png",
    "intact": true,
-   "w": 136,
-   "h": 388,
-   "headX": 58,
-   "headY": 20,
+   "w": 146,
+   "h": 421,
+   "headX": 73,
+   "headY": 40,
    "source": [
-    15,
-    85
+    40,
+    57
    ],
    "portrait": 729
   },
   {
    "name": "木下秀吉",
    "sheet": "baka/hideyoshi-prof.jpg",
-   "file": "baka-4.png",
+   "file": "baka-4-full.png",
    "intact": true,
-   "w": 94,
-   "h": 377,
-   "headX": 46,
-   "headY": 23,
+   "w": 104,
+   "h": 405,
+   "headX": 52,
+   "headY": 38,
    "source": [
-    15,
-    85
+    55,
+    62
    ],
    "portrait": 730
   },
   {
    "name": "土屋康太",
    "sheet": "baka/kouta-prof.jpg",
-   "file": "baka-5.png",
+   "file": "baka-5-full.png",
    "intact": true,
-   "w": 139,
-   "h": 390,
-   "headX": 64,
-   "headY": 22,
+   "w": 150,
+   "h": 411,
+   "headX": 75,
+   "headY": 39,
    "source": [
-    15,
-    85
+    42,
+    69
    ],
    "portrait": 731
   },
   {
    "name": "霧島翔子",
    "sheet": "baka/shoko-prof.jpg",
-   "file": "baka-6.png",
+   "file": "baka-6-full.png",
    "intact": true,
-   "w": 148,
-   "h": 383,
-   "headX": 70,
-   "headY": 23,
+   "w": 158,
+   "h": 406,
+   "headX": 79,
+   "headY": 38,
    "source": [
-    15,
-    85
+    43,
+    67
    ],
    "portrait": 732
   },
   {
    "name": "清水美春",
    "sheet": "baka/miharu-prof.jpg",
-   "file": "baka-7.png",
+   "file": "baka-7-full.png",
    "intact": true,
-   "w": 152,
-   "h": 377,
-   "headX": 55,
-   "headY": 23,
+   "w": 126,
+   "h": 397,
+   "headX": 63,
+   "headY": 37,
    "source": [
-    15,
-    85
+    52,
+    70
    ],
    "portrait": 733
   },
@@ -11390,8 +11390,8 @@
    "intact": true,
    "w": 208,
    "h": 604,
-   "headX": 104,
-   "headY": 65,
+   "headX": 100,
+   "headY": 63,
    "source": [
     438,
     286
@@ -11419,7 +11419,7 @@
    "file": "dgc-1.png",
    "w": 729,
    "h": 1100,
-   "headX": 364,
+   "headX": 365,
    "headY": 187,
    "source": [
     0,
@@ -12945,7 +12945,7 @@
     -11,
     -11
    ],
-   "portrait": 838
+   "portrait": 834
   },
   {
    "name": "倉持みると",
@@ -12960,7 +12960,7 @@
     -14,
     -14
    ],
-   "portrait": 839
+   "portrait": 835
   },
   {
    "name": "ソフィア・ヴァレンタイン",
@@ -12975,69 +12975,69 @@
     -10,
     -10
    ],
-   "portrait": 840
+   "portrait": 836
   }
  ],
  "ameagari": [
   {
    "name": "百瑠璃せいらん",
-   "sheet": "ameagari/kv.png",
-   "file": "ameagari-0.png",
+   "sheet": "cast/ameagari-0-full.png",
+   "file": "ameagari-0-full.png",
    "intact": true,
-   "w": 382,
-   "h": 510,
-   "headX": 216,
-   "headY": 57,
+   "w": 474,
+   "h": 897,
+   "headX": 228,
+   "headY": 188,
    "source": [
     0,
     0
    ],
-   "portrait": 841
+   "portrait": 837
   },
   {
    "name": "千鳥ひな",
-   "sheet": "ameagari/kv.png",
-   "file": "ameagari-1.png",
+   "sheet": "cast/ameagari-1-full.png",
+   "file": "ameagari-1-full.png",
    "intact": true,
-   "w": 310,
-   "h": 447,
-   "headX": 154,
-   "headY": 51,
+   "w": 399,
+   "h": 890,
+   "headX": 227,
+   "headY": 214,
    "source": [
-    362,
+    0,
     0
    ],
-   "portrait": 842
+   "portrait": 838
   },
   {
    "name": "庭咲ぴよ",
-   "sheet": "ameagari/kv.png",
-   "file": "ameagari-2.png",
+   "sheet": "cast/ameagari-2-full.png",
+   "file": "ameagari-2-full.png",
    "intact": true,
-   "w": 286,
-   "h": 411,
-   "headX": 151,
-   "headY": 47,
+   "w": 392,
+   "h": 865,
+   "headX": 180,
+   "headY": 208,
    "source": [
-    676,
+    0,
     0
    ],
-   "portrait": 843
+   "portrait": 839
   },
   {
    "name": "夢羽ヒメ",
-   "sheet": "ameagari/kv.png",
-   "file": "ameagari-3.png",
+   "sheet": "cast/ameagari-3-full.png",
+   "file": "ameagari-3-full.png",
    "intact": true,
-   "w": 284,
-   "h": 510,
-   "headX": 91,
-   "headY": 57,
+   "w": 466,
+   "h": 897,
+   "headX": 233,
+   "headY": 188,
    "source": [
-    1006,
+    0,
     0
    ],
-   "portrait": 844
+   "portrait": 840
   }
  ],
  "revue": [
@@ -13055,7 +13055,7 @@
     -11
    ],
    "cv": "小山 百代",
-   "portrait": 845
+   "portrait": 841
   },
   {
    "name": "神楽ひかり",
@@ -13071,7 +13071,7 @@
     -11
    ],
    "cv": "三森 すずこ",
-   "portrait": 846
+   "portrait": 842
   },
   {
    "name": "露崎まひる",
@@ -13087,7 +13087,7 @@
     -6
    ],
    "cv": "岩田 陽葵",
-   "portrait": 847
+   "portrait": 843
   },
   {
    "name": "西條クロディーヌ",
@@ -13103,7 +13103,7 @@
     -6
    ],
    "cv": "相羽 あいな",
-   "portrait": 848
+   "portrait": 844
   },
   {
    "name": "天堂真矢",
@@ -13119,7 +13119,7 @@
     -6
    ],
    "cv": "富田 麻帆",
-   "portrait": 849
+   "portrait": 845
   },
   {
    "name": "星見純那",
@@ -13135,7 +13135,7 @@
     -11
    ],
    "cv": "佐藤 日向",
-   "portrait": 850
+   "portrait": 846
   },
   {
    "name": "大場なな",
@@ -13151,7 +13151,7 @@
     -11
    ],
    "cv": "小泉 萌香",
-   "portrait": 851
+   "portrait": 847
   },
   {
    "name": "石動双葉",
@@ -13167,7 +13167,7 @@
     -10
    ],
    "cv": "生田 輝",
-   "portrait": 852
+   "portrait": 848
   },
   {
    "name": "花柳香子",
@@ -13183,7 +13183,7 @@
     -11
    ],
    "cv": "伊藤 彩沙",
-   "portrait": 853
+   "portrait": 849
   },
   {
    "name": "巴珠緒",
@@ -13199,7 +13199,7 @@
     -3
    ],
    "cv": "楠木 ともり",
-   "portrait": 854
+   "portrait": 850
   },
   {
    "name": "音無いちえ",
@@ -13215,7 +13215,7 @@
     -10
    ],
    "cv": "和氣 あず未",
-   "portrait": 855
+   "portrait": 851
   },
   {
    "name": "夢大路文",
@@ -13231,7 +13231,7 @@
     -10
    ],
    "cv": "倉知 玲鳳",
-   "portrait": 856
+   "portrait": 852
   },
   {
    "name": "秋風塁",
@@ -13247,7 +13247,7 @@
     -12
    ],
    "cv": "紡木 吏佐",
-   "portrait": 857
+   "portrait": 853
   },
   {
    "name": "田中ゆゆ子",
@@ -13263,7 +13263,7 @@
     -7
    ],
    "cv": "佐伯 伊織",
-   "portrait": 858
+   "portrait": 854
   },
   {
    "name": "大月あるる",
@@ -13279,7 +13279,7 @@
     -11
    ],
    "cv": "潘 めぐみ",
-   "portrait": 859
+   "portrait": 855
   },
   {
    "name": "叶美空",
@@ -13295,7 +13295,7 @@
     -11
    ],
    "cv": "竹達 彩奈",
-   "portrait": 860
+   "portrait": 856
   },
   {
    "name": "野々宮ララフィン",
@@ -13311,7 +13311,7 @@
     -9
    ],
    "cv": "富田 美憂",
-   "portrait": 861
+   "portrait": 857
   },
   {
    "name": "恵比寿つかさ",
@@ -13327,7 +13327,7 @@
     -10
    ],
    "cv": "加藤 英美里",
-   "portrait": 862
+   "portrait": 858
   },
   {
    "name": "胡蝶静羽",
@@ -13343,7 +13343,7 @@
     -12
    ],
    "cv": "佐々木 未来",
-   "portrait": 863
+   "portrait": 859
   },
   {
    "name": "雪代晶",
@@ -13359,7 +13359,7 @@
     -8
    ],
    "cv": "野本 ほたる",
-   "portrait": 864
+   "portrait": 860
   },
   {
    "name": "鳳ミチル",
@@ -13375,7 +13375,7 @@
     -10
    ],
    "cv": "尾崎 由香",
-   "portrait": 865
+   "portrait": 861
   },
   {
    "name": "リュウ・メイファン",
@@ -13391,7 +13391,7 @@
     -10
    ],
    "cv": "竹内 夢",
-   "portrait": 866
+   "portrait": 862
   },
   {
    "name": "夢大路栞",
@@ -13407,7 +13407,7 @@
     -10
    ],
    "cv": "遠野 ひかる",
-   "portrait": 867
+   "portrait": 863
   },
   {
    "name": "鶴姫やちよ",
@@ -13423,7 +13423,7 @@
     -10
    ],
    "cv": "工藤 晴香",
-   "portrait": 868
+   "portrait": 864
   },
   {
    "name": "高千穂ステラ",
@@ -13439,7 +13439,7 @@
     -11
    ],
    "cv": "青木 陽菜",
-   "portrait": 869
+   "portrait": 865
   },
   {
    "name": "大賀美詩呂",
@@ -13455,7 +13455,7 @@
     -11
    ],
    "cv": "松澤 可苑",
-   "portrait": 870
+   "portrait": 866
   },
   {
    "name": "小鳩良子",
@@ -13471,7 +13471,7 @@
     -11
    ],
    "cv": "深川 瑠華",
-   "portrait": 871
+   "portrait": 867
   },
   {
    "name": "海辺みんく",
@@ -13487,7 +13487,7 @@
     -11
    ],
    "cv": "久家 心",
-   "portrait": 872
+   "portrait": 868
   },
   {
    "name": "森保クイナ",
@@ -13503,7 +13503,7 @@
     -11
    ],
    "cv": "佐當 友莉亜",
-   "portrait": 873
+   "portrait": 869
   },
   {
    "name": "柳小春",
@@ -13519,7 +13519,7 @@
     -11
    ],
    "cv": "七木 奏音",
-   "portrait": 874
+   "portrait": 870
   },
   {
    "name": "南風涼",
@@ -13535,7 +13535,7 @@
     -11
    ],
    "cv": "佃井 皆美",
-   "portrait": 875
+   "portrait": 871
   },
   {
    "name": "穂波氷雨",
@@ -13551,7 +13551,7 @@
     -11
    ],
    "cv": "門山 葉子",
-   "portrait": 876
+   "portrait": 872
   },
   {
    "name": "える",
@@ -13567,7 +13567,7 @@
     -10
    ],
    "cv": "佐倉薫",
-   "portrait": 877
+   "portrait": 873
   }
  ],
  "aparank": [
@@ -13585,7 +13585,7 @@
     338
    ],
    "cv": "峯田大夢",
-   "portrait": 878
+   "portrait": 874
   },
   {
    "name": "マリナ",
@@ -13601,7 +13601,7 @@
     409
    ],
    "cv": "伊南羽桜",
-   "portrait": 879
+   "portrait": 875
   },
   {
    "name": "シルク",
@@ -13617,7 +13617,7 @@
     381
    ],
    "cv": "川井田 夏海",
-   "portrait": 880
+   "portrait": 876
   },
   {
    "name": "レイン",
@@ -13633,7 +13633,7 @@
     452
    ],
    "cv": "稗田寧々",
-   "portrait": 881
+   "portrait": 877
   },
   {
    "name": "ネネ",
@@ -13649,7 +13649,7 @@
     412
    ],
    "cv": "指出毬亜",
-   "portrait": 882
+   "portrait": 878
   },
   {
    "name": "ジェミー",
@@ -13665,7 +13665,7 @@
     452
    ],
    "cv": "M・A・O",
-   "portrait": 883
+   "portrait": 879
   },
   {
    "name": "ニーベルン",
@@ -13681,7 +13681,7 @@
     399
    ],
    "cv": "田中有紀",
-   "portrait": 884
+   "portrait": 880
   },
   {
    "name": "サイモン",
@@ -13697,7 +13697,7 @@
     315
    ],
    "cv": "中島 ヨシキ",
-   "portrait": 885
+   "portrait": 881
   },
   {
    "name": "バリー",
@@ -13713,7 +13713,7 @@
     245
    ],
    "cv": "世界（EXILE/FANTASTICS）",
-   "portrait": 886
+   "portrait": 882
   },
   {
    "name": "カミラ",
@@ -13729,7 +13729,7 @@
     396
    ],
    "cv": "南條愛乃",
-   "portrait": 887
+   "portrait": 883
   },
   {
    "name": "ベンウッド",
@@ -13745,7 +13745,7 @@
     251
    ],
    "cv": "小山剛志",
-   "portrait": 888
+   "portrait": 884
   },
   {
    "name": "ママル",
@@ -13761,7 +13761,7 @@
     369
    ],
    "cv": "金元寿子",
-   "portrait": 889
+   "portrait": 885
   },
   {
    "name": "サーガ",
@@ -13777,7 +13777,7 @@
     313
    ],
    "cv": "日野 聡",
-   "portrait": 890
+   "portrait": 886
   },
   {
    "name": "ロゥゲ",
@@ -13793,7 +13793,7 @@
     477
    ],
    "cv": "井上和彦",
-   "portrait": 891
+   "portrait": 887
   },
   {
    "name": "マニエラ",
@@ -13809,7 +13809,7 @@
     303
    ],
    "cv": "斉藤 貴美子",
-   "portrait": 892
+   "portrait": 888
   },
   {
    "name": "マストマ",
@@ -13825,7 +13825,7 @@
     286
    ],
    "cv": "武内駿輔",
-   "portrait": 893
+   "portrait": 889
   },
   {
    "name": "ビンセント五世",
@@ -13841,7 +13841,7 @@
     270
    ],
    "cv": "阪口周平",
-   "portrait": 894
+   "portrait": 890
   },
   {
    "name": "キャメラット君",
@@ -13857,7 +13857,7 @@
     465
    ],
    "cv": "田村真佑（乃木坂46）",
-   "portrait": 895
+   "portrait": 891
   },
   {
    "name": "セルフィーちゃん",
@@ -13873,7 +13873,7 @@
     508
    ],
    "cv": "川井田 夏海",
-   "portrait": 896
+   "portrait": 892
   },
   {
    "name": "レディ・ペルセポネ",
@@ -13889,7 +13889,7 @@
     286
    ],
    "cv": "井上 喜久子／井上 ほの花",
-   "portrait": 897
+   "portrait": 893
   }
  ]
 }

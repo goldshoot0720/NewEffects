@@ -147,8 +147,8 @@ if(song.title === 'SUNRISE'){
     delete ctx.strokeText;
     return drawn;
   }
-  assert.deepEqual(subtitlesAt(33), [cues[3].zh], 'previous line must be gone after the change');
-  assert.deepEqual(subtitlesAt(32.90), [cues[2].zh], 'keep the current line until 32.925s');
+  assert.deepEqual(subtitlesAt(cues[2].end - .025), [cues[2].zh], 'keep the current line until it ends');
+  assert.deepEqual(subtitlesAt(cues[3].start + .075), [cues[3].zh], 'previous line must be gone after the change');
 }
 // Previously the character shot was skipped entirely. Exercise every member
 // with real sprite dimensions, including entry animation and later beats.

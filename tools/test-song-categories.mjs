@@ -61,13 +61,22 @@ function openSong(query='',stored=null){
 }
 // Verify every gallery deep link against the same cast and song order as the player.
 const gallery=JSON.parse(fs.readFileSync(path.join(root,'assets/ref/cast/cast.json'),'utf8'));
+const galleryPage=fs.readFileSync(path.join(root,'cast.html'),'utf8');
+const galleryOnly=JSON.parse(galleryPage.match(/const galleryOnly = new Set\((\[.*?\])\)/)[1].replaceAll("'",'"'));
+const unused=Object.keys(gallery).filter(key=>!['rooftop','stage','mirai'].includes(key) &&
+  !SONGS.some(s=>s.cast.some(([sheet])=>sheet===key)));
+assert.deepEqual(galleryOnly.sort(),unused.sort(),'only unassigned gallery groups may lack PV links');
+assert.match(galleryPage,/if \(galleryOnly.has\(key\)\) pv.remove\(\)/);
+const sprites=fs.readFileSync(path.join(root,'dance-sprites.js'),'utf8');
+const sets=vm.runInNewContext(sprites.slice(sprites.indexOf('const SETS = '),sprites.indexOf('\n  };',sprites.indexOf('const SETS = '))+5)+';SETS');
+const dancers=key=>Array.from(sets[key].idx,i=>gallery[sets[key].sheet][i]);
 const seikaRoster=child=>gallery.seika.filter((_,i)=>i===(child?1:0)||(i>=2 && i<=8));
 const portraits=new Set();
 for(const [key,members] of Object.entries(gallery)){
   if(key==='mirai') continue;
   const entry=SONGS[openSong('?mode=characters&cast='+key).songIndex];
   if(key==='stage'||key==='rooftop')assert.equal(entry.art,'rooftop');
-  else assert.ok(entry.cast.some(([sheet])=>sheet===key),key);
+  else assert.equal(entry.cast.some(([sheet])=>sheet===key),!galleryOnly.includes(key),key);
   for(const member of members){
     assert.ok(Number.isInteger(member.portrait),member.file);
     assert.ok(!portraits.has(member.portrait),member.file);
@@ -100,7 +109,7 @@ const growup=groups.find(g=>g.label==='グロウアップショウ ～ひまわ�
 assert.deepEqual(Array.from(growup.items,s=>s.index).sort((a,b)=>a-b),[8,52]);
 assert.ok(!groups.some(g=>g.id==='song:yurariyureru'),'romanized audio filenames must not create their own category');
 const memories=groups.find(g=>g.items.some(s=>s.index===46));
-for(const [label,key,size,n] of [['Lapis Re:LiGHTs','lights',5,3],['ばっどがーる','tenro',4,2],['異世界はスマートフォンとともに。','isesuma',7,2],['ミリプロ','mil',12,4],['RIOT MUSIC','riot',13,10],['俺は星間国家の悪徳領主！','seika',10,2],['宇宙人ムームー','mumu',10,4],
+for(const [label,key,size,n] of [['Lapis Re:LiGHTs','lights',5,3],['ばっどがーる','tenro',4,2],['異世界はスマートフォンとともに。','isesuma',7,2],['ミリプロ','mil',12,4],['RIOT MUSIC','riot',13,13],['俺は星間国家の悪徳領主！','seika',10,2],['宇宙人ムームー','mumu',10,4],
   ['プラオレ！～PRIDE OF ORANGE～','puraore',7,1],['地獄先生ぬ〜べ〜','nube',15,5],
   ['16bitセンセーション ANOTHER LAYER','bit',7,2],['トリリオンゲーム','trillion',16,5],
   ['LIAR GAME','liar',34,1],['ホテル・インヒューマンズ','hotel',23,1],['誰ソ彼ホテル','taso',7,4]]){
@@ -109,13 +118,15 @@ for(const [label,key,size,n] of [['Lapis Re:LiGHTs','lights',5,3],['ばっどが
   assert.equal(gallery[key].length,size);
   for(const song of group.items){
     const alt=DEFAULT_SONGS.find(s=>s.subs===song.subs);
-    assert.equal(alt.cast,song.file==='nantonaku' ? 'seikaChild' : key);
+    const subgroups={'happy-material':'blitzwing','世界に一つだけの花':'blitzwing',identity:'nagase','climax-jump':'cocoa',nantonaku:'seikaChild'};
+    assert.equal(alt.cast,subgroups[song.file] || key);
     assert.ok(song.featureVocals && song.outroMontage && song.noBike, song.title);
     assert.equal(song.photoAspect, 1.36, song.title);
     assert.ok(!song.roster, song.title);
     assert.equal(alt.lead,song.lead);
-    assert.deepEqual(Array.from(song.cast,m=>m[2]),(key==='seika' ? seikaRoster(alt.cast==='seikaChild') : gallery[key]).map(m=>m.name));
-    if(group.kind==='artist') assert.equal(gallery[key][song.lead].name,song.ver);
+    const members=key==='seika' ? seikaRoster(alt.cast==='seikaChild') : dancers(alt.cast);
+    assert.deepEqual(Array.from(song.cast,m=>m[2]),members.map(m=>m.name));
+    if(group.kind==='artist') assert.equal(members[song.lead].name,song.ver.split('・')[0].replace(/ カバー$/,''));
   }
 }
 // Full-body covers must also fit with dancing turned off. Reserve the middle for the vocalist(s).
@@ -130,10 +141,10 @@ for(const song of v2Playback.slice(112)){
   showCover(song.id);
   // 立繪封面才會顯示全身像；群像封面維持原樣。
   const cover=song.cover||'';
-  assert.equal(coverClasses.has('portrait'),cover.startsWith('assets/ref/cast/')&&song.cast!=='hatsuboshi',song.title);
-  const members=gallery[song.cast==='kaidanED' ? 'kaidan' : song.cast];
-  const roster=song.cast.startsWith('arale') ? [gallery.arale[Number(song.cast.slice(-1))]] : song.cast.startsWith('seika') ? seikaRoster(song.cast==='seikaChild') : song.cast==='kaidanED' ? members.slice(0,5) : members;
+  assert.equal(coverClasses.has('portrait'),cover.startsWith('assets/ref/cast/'),song.title);
+  const roster=dancers(song.cast);
   const entry=playback.find(s=>s.subs===song.subs);
+  assert.deepEqual(Array.from(entry.cast,([sheet,index])=>gallery[sheet][index].file),roster.map(m=>m.file),song.title);
   assert.deepEqual(Array.from(entry.cast,m=>m[2]),roster.map(m=>m.name),song.title);
   assert.equal(song.lead,entry.lead);
   if(roster.length<10) continue;

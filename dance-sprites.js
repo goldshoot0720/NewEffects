@@ -5,6 +5,17 @@
   // best4u 依主唱選單：小日向理瀬、葉山陽和、前原純華、小鷹咲希、橘雪乃、御社智
   // anaru 是「生徒会にも穴はある！」六人，lucky 是招財喵布布八人，都只在該首歌使用
   const SETS = {
+    osamakeTrio: {sheet:'osamake', idx:[1,2,3]},
+    osamakeEd: {sheet:'osamake', idx:[1,2,3,0]},
+    revueFinale: {sheet:'revue', idx:[0,1,4,3]},
+    cocoa: {sheet:'blitzwing', idx:[2]},
+    blitzwing: {sheet:'blitzwing', idx:Array.from({length:6}, (_, i) => i)},
+    riotemotions: {sheet:'riotemotions', idx:Array.from({length:5}, (_, i) => i)},
+    baka: {sheet:'baka', idx:Array.from({length:10}, (_, i) => i)},
+    atashinchi: {sheet:'atashinchi', idx:Array.from({length:4}, (_, i) => i)},
+    nagase: {sheet:'nagase', idx:Array.from({length:1}, (_, i) => i)},
+    ameagari: {sheet:'ameagari', idx:Array.from({length:4}, (_, i) => i)},
+    aparank: {sheet:'aparank', idx:Array.from({length:20}, (_, i) => i)},
     gnosina1: {sheet:'gnosina1', idx:[0,1,2,3,4,5,6]},
     gnosinaBeyond: {sheet:'gnosinaBeyond', idx:[0,1,2,3,4,5]},
     shiunji: {sheet:'shiunji', idx:[0,1,2,3,4]},
@@ -18,7 +29,7 @@
     tenro: {sheet:'tenro', idx:[0,1,2,3]},
     isesuma: {sheet:'isesuma', idx:[0,1,2,3,4,5,6]},
     mil: {sheet:'mil', idx:[0,1,2,3,4,5,6,7,8,9,10,11]},
-    riot: {sheet:'riot', idx:[0,1,2,3,4,5,6,7,8,9,10]},
+    riot: {sheet:'riot', idx:Array.from({length:13}, (_, i) => i)},
     seika: {sheet:'seika', idx:[0,2,3,4,5,6,7,8]},
     seikaChild: {sheet:'seika', idx:[1,2,3,4,5,6,7,8]},
     mumu: {sheet:'mumu', idx:[0,1,2,3,4,5,6,7,8,9]},

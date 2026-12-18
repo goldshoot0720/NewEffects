@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath stroke='%23be9aff' stroke-width='5' stroke-linecap='round' d='M4 15v7m8-14v21m8-25v19M28 12v19m8-17v9'/%3E%3C/svg%3E"
+    />
+    <meta name="description" content="認識 NewEffects，觀看網頁、手機與電腦版宣傳影片，查看專案程式碼行數。" />
+    <title>關於 · NewEffects</title>
+    <link rel="stylesheet" href="pv.css" />
+    <link rel="stylesheet" href="about.css" />
+    <script src="pv-ui.js" defer></script>
+    <script src="about.js" defer></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="frame bar">
+        <a class="brand" href="pv.html" aria-label="NewEffects 音樂 PV">
+          <svg viewBox="0 0 40 36" aria-hidden="true">
+            <path stroke="#be9aff" d="M4 15v7m8-14v21m8-25v19" />
+            <path stroke="#ff91be" d="M28 12v19m8-17v9" />
+          </svg>
+          NewEffects
+        </a>
+        <nav class="sections" aria-label="影片模式">
+          <a href="pv.html">歌詞 PV</a>
+          <a id="modeLink" href="pv.html?mode=characters">人物 PV</a>
+        </nav>
+        <nav id="more" aria-label="更多頁面">
+          <a id="musicTheater" href="theater.html">鋒兄音樂劇場</a>
+          <a href="theater.html#exam">鋒兄劇場</a>
+          <a href="characters.html">角色圖鑑</a>
+          <a href="cast.html">人物切圖</a>
+          <a href="about.html" aria-current="page">關於</a>
+          <a href="v2.html"
+            >歌詞播放器 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </nav>
+        <button type="button" id="menu" aria-label="更多頁面" aria-controls="more" aria-expanded="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+        </button>
+      </div>
+    </header>
+    <main class="frame about">
+      <section class="feature" aria-labelledby="intro">
+        <div class="intro">
+          <h1 id="intro">關於 NewEffects</h1>
+          <p>跟著逐字亮起的雙語歌詞唱，或切換到人物 PV，看角色隨著歌曲輪番登台。</p>
+          <p class="catalog" id="catalog"></p>
+        </div>
+        <div class="reels" role="group" aria-label="選擇宣傳影片">
+          <button type="button" data-film="web" aria-pressed="true" aria-controls="film">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18Z"/></svg>
+            <span>網頁宣傳影片</span><time datetime="PT1M">1:00</time>
+          </button>
+          <button type="button" data-film="mobile" aria-pressed="false" aria-controls="film">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>
+            <span>手機 App 宣傳影片</span><time datetime="PT1M">1:00</time>
+          </button>
+          <button type="button" data-film="desktop" aria-pressed="false" aria-controls="film">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></svg>
+            <span>電腦 App 宣傳影片</span><time datetime="PT1M">1:00</time>
+          </button>
+        </div>
+        <figure>
+          <div class="player">
+            <video id="film" controls playsinline preload="none" poster="assets/promo/web.jpg"
+              src="assets/promo/web.webm" aria-label="網頁宣傳影片"></video>
+          </div>
+          <figcaption>
+            <span id="description" aria-live="polite">網頁實機畫面</span>
+            <a id="download" href="assets/promo/web.webm" download="NewEffects-web.webm">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下載影片
+            </a>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="stats" aria-labelledby="stats-title">
+        <div>
+          <h2 id="stats-title">程式碼行數</h2>
+          <p><strong id="total"></strong> 行</p>
+          <p id="scope"></p>
+        </div>
+        <div>
+          <div class="meter" aria-hidden="true"></div>
+          <ul id="languages" aria-label="各語言程式碼行數"></ul>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

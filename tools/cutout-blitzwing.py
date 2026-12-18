@@ -122,6 +122,9 @@ def cut(rgb):
 
 def main():
     manifest = json.load(open(MANIFEST, encoding='utf-8'))
+    if any(m['file'].endswith('-full.png') for m in manifest.get('blitzwing', [])):
+        print('保留現有全身立繪，略過半身圖切割。')
+        return
     group = []
     for index, (file, name) in enumerate(CHARS):
         im = Image.open(os.path.join(REF, file)).convert('RGB')

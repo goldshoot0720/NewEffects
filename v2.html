@@ -26,14 +26,9 @@ header .pv-link+.pv-link{margin-left:0}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;padding:16px;max-width:1680px;margin:0 auto}
 .layout>section{min-width:0}
 @media (min-width:1001px){
-  html,body{height:100%;overflow:hidden}
-  body{height:100dvh;display:flex;flex-direction:column}
-  header{flex:none}
-  .layout{flex:1;min-height:0;width:100%;grid-template-rows:minmax(0,1fr)}
-  .layout>section{display:flex;flex-direction:column;min-height:0}
-  .layout #stage{flex:1;min-height:0;aspect-ratio:auto}
-  .layout .bar,.layout .opts,.layout .dance-controls{flex:none}
-  .layout .panel{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+  /* 縮放後讓控制項隨頁面捲動，舞台不分攤控制列剩餘的高度。 */
+  .layout{align-items:start}
+  .layout .panel{position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow-y:auto;scrollbar-gutter:stable}
   .layout .panel>.card{flex:none}
 }
 @media (max-width:1000px){
@@ -44,7 +39,7 @@ header .pv-link+.pv-link{margin-left:0}
 }
 
 /* ---------- stage ---------- */
-#stage{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;container-type:inline-size;user-select:none;-webkit-user-select:none}
+#stage{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;container-type:inline-size;user-select:none;-webkit-user-select:none}
 #stage:fullscreen{border-radius:0;aspect-ratio:auto;width:100vw;height:100vh}
 #yt,#localVideo{position:absolute;inset:0;width:100%;height:100%;border:0}
 #stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -60,7 +55,7 @@ header .pv-link+.pv-link{margin-left:0}
 #dance[hidden]{display:none}
 #cover .bg,#cover .art{background-image:var(--img,none),linear-gradient(145deg,#342344,#171328 62%,#552d49)}
 #stage.dancing #cover .art{opacity:.12;filter:blur(3px);height:100%;top:50%}
-#cover.still .art,#cover.portrait .art{animation:none;transform:none!important;background-size:contain,cover;background-repeat:no-repeat}
+#cover.portrait .art{animation:none;transform:none!important;background-size:contain,cover;background-repeat:no-repeat}
 #stage:not(.dancing) #cover.portrait .art{top:29%;height:50%;max-width:94%;background-image:var(--img);box-shadow:none}
 #stage.dancing #cover .bg{filter:blur(38px) brightness(.25) saturate(1.2)}
 #stage.dancing #titlecard{justify-content:flex-start;padding-top:3%}
@@ -71,7 +66,9 @@ header .pv-link+.pv-link{margin-left:0}
 .dance-controls select{max-width:160px;padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--panel2)}
 #danceStatus{font-size:12px;color:var(--sky)}
 #catcher{position:absolute;inset:0;cursor:pointer}
-#lyrics{position:absolute;left:2%;right:2%;bottom:8%;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:1.1cqw}
+#lyrics{position:absolute;left:2%;right:2%;bottom:3.5%;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:.55cqw;transform-origin:center bottom}
+#stage.dancing #lyrics,#stage:has(#cover.portrait:not([hidden])) #lyrics{transform:scale(var(--stack-fit,1))}
+#lyrics .off{display:none}
 .slot{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;width:100%;justify-items:center;align-items:end}
 .slot>.linewrap{grid-area:1/1}
 .linewrap{display:flex;flex-direction:column;align-items:center;gap:.8cqw;min-width:0;width:100%;max-width:100%}
@@ -152,9 +149,6 @@ header .pv-link+.pv-link{margin-left:0}
   animation:zhIn .55s ease backwards;animation-delay:.12s}
 @keyframes zhIn{from{opacity:0;translate:0 .4em}}
 
-.linewrap.leave>*{animation:leave .3s ease forwards}
-@keyframes leave{to{opacity:0;transform:translateY(-1.5em) scale(.9);filter:blur(8px)}}
-
 /* ---------- controls ---------- */
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px}
 .icon{width:40px;height:40px;border-radius:50%;border:0;background:var(--pink);color:#2a0717;display:grid;place-items:center;cursor:pointer;flex:none}
@@ -232,13 +226,27 @@ kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2p
 #songs li:hover .del{opacity:1}
 #toast{position:fixed;left:50%;bottom:28px;translate:-50% 0;background:#2b2236;border:1px solid #4a3d5a;padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
 #toast.show{opacity:1}
+@media(min-width:1001px) and (max-height:720px){
+  header{padding:7px 16px}
+  .layout{padding-block:10px;max-width:clamp(1040px,calc((100dvh - 112px)*16/9 + 448px),1680px)}
+}
+@media(min-width:1001px) and (max-width:1500px), (min-width:1001px) and (max-height:720px){
+  .bar{gap:6px;margin-top:8px}
+  .bar .icon{height:34px;width:34px}
+  .bar .icon.wide{width:auto;padding-inline:8px}
+  #srcSeg button{padding:4px 7px}
+  #volume{width:62px}
+  #timeLbl{min-width:0;font-size:13px}
+}
 @media (max-width:1000px){#seek{flex:1 0 100%;order:1}}
+@media(max-width:720px){header{flex-wrap:wrap;gap:8px;padding:12px}header .song{flex:1 1 45%}header .pv-link{margin-left:0;padding:9px 10px}}
 </style>
 </head>
 <body>
 <header>
   <h1>動態歌詞<span>♡</span>播放器</h1>
   <div class="song" id="songLbl">大好きだよって叫ぶんだ [小日向理瀬ver.]</div>
+  <a class="pv-link" href="about.html">關於</a>
   <a class="pv-link" href="lrc-sync-doctor.html">🩺 歌詞同步診斷</a>
   <a class="pv-link" href="pv.html">🎬 回歌詞 PV</a>
 </header>
@@ -466,106 +474,106 @@ function showMsg(html){ const m = $('#msg'); m.innerHTML = html; m.classList.tog
 const DEFAULT_SONGS = [
   {id: 'C3G_fAPgQNk', title: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
    audio: '大好きだよって叫ぶんだ [小日向理瀬ver.].mp3',
-   subs: 'Subtitle_この想いは止められないよ いつだって眩...も_1790793102916.srt', lead: 0, cover: 'assets/best4u-cover.webp'},
+   subs: 'Subtitle_この想いは止められないよ いつだって眩...も_1790793102916.srt', fill:'assets/ref/timings/C3G_fAPgQNk.json', lead: 0, cover: 'assets/best4u-cover.webp'},
   {id: 'UkGtRu6X72E', title: 'SUNRISE [小日向理瀬ver.]',
    audio: 'SUNRISE [小日向理瀬ver.].mp3',
-   subs: 'Subtitle_《SUN RISE…》手をとっては競い...…_1790794218236.srt', lead: 0, cover: 'assets/ref/rooftop6.webp'},
+   subs: 'Subtitle_《SUN RISE…》手をとっては競い...…_1790794218236.srt', fill:'assets/ref/timings/UkGtRu6X72E.json', lead: 0, cover: 'assets/ref/rooftop6.webp'},
   {id: '1BV6fsfu7ZU', title: 'HELLO HERO [御社 智ver.]',
    audio: 'HELLO HERO [御社 智ver.].mp3',
-   subs: 'Subtitle_これまでもこれからも　変わらずいるよヨ...る_1790795207681.srt', lead: 5, cover: 'assets/ref/stage9.webp'},
+   subs: 'Subtitle_これまでもこれからも　変わらずいるよヨ...る_1790795207681.srt', fill:'assets/ref/timings/1BV6fsfu7ZU.json', lead: 5, cover: 'assets/ref/stage9.webp'},
   {id: 'rNbXIeLdU0M', title: '風の中は走るっきゃないっ！ [三月のパンタシア]',
    audio: '風の中は走るっきゃないっ！ [三月のパンタシア].mp3',
-   subs: '風の中は走るっきゃないっ！.srt', lead: 0, cast: 'kaze', cover: 'assets/ref/kaze-cover.jpg'},
+   subs: '風の中は走るっきゃないっ！.srt', fill:'assets/ref/timings/rNbXIeLdU0M.json', lead: 0, cast: 'kaze', cover: 'assets/ref/kaze-cover.jpg'},
   {id: 'BFSmN6fQ_04', title: 'ぴ [ナナヲアカリ]',
    audio: 'ぴ [ナナヲアカリ].mp3',
-   subs: 'ぴ.srt', lead: 0, cast: 'anaru', cover: 'assets/ref/anaru6.png'},
+   subs: 'ぴ.srt', fill:'assets/ref/timings/BFSmN6fQ_04.json', lead: 0, cast: 'anaru', cover: 'assets/ref/anaru6.png'},
   // Suno 生成曲，沒有 YouTube 影片，直接播本機 MP3
   {id: 'suno-e093a932', title: '統一發票頭獎得主鋒兄威力彩頭獎得主塗哥',
    audio: '統一發票頭獎得主鋒兄威力彩頭獎得主塗哥.mp3',
-   subs: '統一發票頭獎得主鋒兄威力彩頭獎得主塗哥.srt', lead: 2, cast: 'lucky', cover: 'assets/ref/lucky8.png'},
+   subs: '統一發票頭獎得主鋒兄威力彩頭獎得主塗哥.srt', fill:'assets/ref/timings/suno-e093a932.json', lead: 2, cast: 'lucky', cover: 'assets/ref/lucky8.png'},
   {id: 'hw-watashi', title: '私は、わたしの事が好き。 [かぐや(cv.夏吉ゆうこ)]',
    audio: '私は、わたしの事が好き。 [かぐや(cv.夏吉ゆうこ)].mp3',
-   subs: '私は、わたしの事が好き。.srt', lead: 0, cast: 'kaguya', cover: 'assets/ref/kaguya-group.png'},
+   subs: '私は、わたしの事が好き。.srt', fill:'assets/ref/timings/hw-watashi.json', lead: 0, cast: 'kaguya', cover: 'assets/ref/kaguya-group.png'},
   {id: 'lk7NsqwWiA0', title: 'カニ☆Do-Luck! [あいうらぶ]',
    audio: 'カニ☆Do-Luck!.mp3',
-   subs: 'カニ☆Do-Luck!.srt', lead: 0, cast: 'aiura', cover: 'assets/ref/aiura-cover.png'},
+   subs: 'カニ☆Do-Luck!.srt', fill:'assets/ref/timings/lk7NsqwWiA0.json', lead: 0, cast: 'aiura', cover: 'assets/ref/aiura-cover.png'},
   {id: '2SHNY5v6DnM', title: 'ユラリユレル [NOMELON NOLEMON]',
-   audio: 'yurariyureru.mp3', subs: 'yurariyureru.srt', lead: 0, cast: 'growup', cover: 'assets/ref/growup/group.png'},
+   audio: 'yurariyureru.mp3', subs: 'yurariyureru.srt', fill:'assets/ref/timings/2SHNY5v6DnM.json', lead: 0, cast: 'growup', cover: 'assets/ref/growup/group.png'},
   {id: 'ZrRHLwP2_fI', title: '明日へのBreakShoot [葉山陽和ver.]',
-   audio: '明日へのBreakShoot [葉山陽和ver.].mp3', subs: '明日へのBreakShoot.srt', lead: 1, cast: 'extreme', cover: 'assets/ref/breakshoot-cover.png'},
+   audio: '明日へのBreakShoot [葉山陽和ver.].mp3', subs: '明日へのBreakShoot.srt', fill:'assets/ref/timings/ZrRHLwP2_fI.json', lead: 1, cast: 'extreme', cover: 'assets/ref/breakshoot-cover.png'},
   {id: 'suno-96beab8e', title: '統一發票頭獎得主鋒兄威力彩頭獎得主塗哥(英文歌詞)',
    audio: '統一發票頭獎得主鋒兄威力彩頭獎得主塗哥(英文歌詞).mp3',
-   subs: '統一發票頭獎得主鋒兄威力彩頭獎得主塗哥(英文歌詞).srt', lead: 2, cast: 'lucky', cover: 'assets/ref/lucky8.png'},
+   subs: '統一發票頭獎得主鋒兄威力彩頭獎得主塗哥(英文歌詞).srt', fill:'assets/ref/timings/suno-96beab8e.json', lead: 2, cast: 'lucky', cover: 'assets/ref/lucky8.png'},
   {id: 'suno-3878c260', title: '統一發票頭獎得主鋒兄威力彩頭獎得主塗哥(日文歌詞)',
    audio: '統一發票頭獎得主鋒兄威力彩頭獎得主塗哥(日文歌詞).mp3',
-   subs: '統一發票頭獎得主鋒兄威力彩頭獎得主塗哥(日文歌詞).srt', lead: 2, cast: 'lucky', cover: 'assets/ref/lucky8.png'},
+   subs: '統一發票頭獎得主鋒兄威力彩頭獎得主塗哥(日文歌詞).srt', fill:'assets/ref/timings/suno-3878c260.json', lead: 2, cast: 'lucky', cover: 'assets/ref/lucky8.png'},
   {id: 'suno-497ce6b7', title: '統一發票頭獎得主鋒兄威力彩頭獎得主塗哥(粵文歌詞)',
    audio: '統一發票頭獎得主鋒兄威力彩頭獎得主塗哥(粵文歌詞).mp3',
-   subs: '統一發票頭獎得主鋒兄威力彩頭獎得主塗哥(粵文歌詞).srt', lead: 2, cast: 'lucky', cover: 'assets/ref/lucky8.png'},
-  {id:'GGWhqMmOC3E',title:'さらば碧き面影 [原唱：ロードオブメジャー／V西2025 カバー]',originalArtist:'ロードオブメジャー',audio:'後はやるだけ！.mp3',subs:'後はやるだけ！.srt',cover:'assets/ref/vwest/group.png',lead:0,cast:'vwest'},
-  {id:'suno-a5f4dd34',title:'最瞎結婚理由',audio:'最瞎結婚理由.mp3',subs:'最瞎結婚理由.srt',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
-  {id:'suno-c7446110',title:'最瞎結婚理由(英文歌詞)',audio:'最瞎結婚理由(英文歌詞).mp3',subs:'最瞎結婚理由(英文歌詞).srt',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
-  {id:'suno-06d8d042',title:'最瞎結婚理由(粵文歌詞)',audio:'最瞎結婚理由(粵文歌詞).mp3',subs:'最瞎結婚理由(粵文歌詞).srt',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
-  {id:'suno-1989dbe7',title:'最瞎結婚理由(日文歌詞)',audio:'最瞎結婚理由(日文歌詞).mp3',subs:'最瞎結婚理由(日文歌詞).srt',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
-  {id:'suno-7de58b39',title:'鋒兄進化 Show！🔥',audio:'鋒兄進化 Show！🔥.mp3',subs:'鋒兄進化 Show！🔥.srt',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
-  {id:'suno-a0ea92df',title:'鋒兄進化 Show！🔥(英文歌詞)',audio:'鋒兄進化 Show！🔥(英文歌詞).mp3',subs:'鋒兄進化 Show！🔥(英文歌詞).srt',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
-  {id:'suno-65f9a881',title:'鋒兄進化 Show！🔥(粵文歌詞)',audio:'鋒兄進化 Show！🔥(粵文歌詞).mp3',subs:'鋒兄進化 Show！🔥(粵文歌詞).srt',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
-  {id:'suno-a470ebe2',title:'鋒兄進化 Show！🔥(日文歌詞)',audio:'鋒兄進化 Show！🔥(日文歌詞).mp3',subs:'鋒兄進化 Show！🔥(日文歌詞).srt',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
-  {id:'suno-97dbe1cd',title:'喵布布本喵掉的毛',audio:'喵布布本喵掉的毛.mp3',subs:'喵布布本喵掉的毛.srt',cover:'assets/ref/lucky8.png',lead:4,centers:[4],cast:'lucky'},
-  {id:'suno-ed4509a7',title:'喵布布本喵掉的毛(英文歌詞)',audio:'喵布布本喵掉的毛(英文歌詞).mp3',subs:'喵布布本喵掉的毛(英文歌詞).srt',cover:'assets/ref/lucky8.png',lead:4,centers:[4],cast:'lucky'},
-  {id:'suno-76d45ad5',title:'喵布布本喵掉的毛(日文歌詞)',audio:'喵布布本喵掉的毛(日文歌詞).mp3',subs:'喵布布本喵掉的毛(日文歌詞).srt',cover:'assets/ref/lucky8.png',lead:4,centers:[4],cast:'lucky'},
-  {id:'suno-1d7ad0c1',title:'喵布布本喵掉的毛(粵文歌詞)',audio:'喵布布本喵掉的毛(粵文歌詞).mp3',subs:'喵布布本喵掉的毛(粵文歌詞).srt',cover:'assets/ref/lucky8.png',lead:4,centers:[4],cast:'lucky'},
-  {id:'suno-f6f5d51c',title:'水電進化 Show',audio:'水電進化 Show.mp3',subs:'水電進化 Show.srt',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
-  {id:'suno-3ff3b89a',title:'水電進化 Show(英文歌詞)',audio:'水電進化 Show(英文歌詞).mp3',subs:'水電進化 Show(英文歌詞).srt',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
-  {id:'suno-8fd67acc',title:'水電進化 Show(日文歌詞)',audio:'水電進化 Show(日文歌詞).mp3',subs:'水電進化 Show(日文歌詞).srt',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
-  {id:'suno-8d63d0a5',title:'水電進化 Show(粵文歌詞)',audio:'水電進化 Show(粵文歌詞).mp3',subs:'水電進化 Show(粵文歌詞).srt',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
-  {id:'suno-eba8ff1a',title:'鋒塗力百年夢',audio:'鋒塗力百年夢.mp3',subs:'鋒塗力百年夢.srt',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
-  {id:'suno-db86dddf',title:'鋒塗力百年夢(英文歌詞)',audio:'鋒塗力百年夢(英文歌詞).mp3',subs:'鋒塗力百年夢(英文歌詞).srt',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
-  {id:'suno-ba267a2c',title:'鋒塗力百年夢(日文歌詞)',audio:'鋒塗力百年夢(日文歌詞).mp3',subs:'鋒塗力百年夢(日文歌詞).srt',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
-  {id:'suno-2a090234',title:'鋒塗力百年夢(粵文歌詞)',audio:'鋒塗力百年夢(粵文歌詞).mp3',subs:'鋒塗力百年夢(粵文歌詞).srt',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
-  {id:'suno-790c9c71',title:'我與國中畢業紀念冊的對話',audio:'我與國中畢業紀念冊的對話.mp3',subs:'我與國中畢業紀念冊的對話.srt',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
-  {id:'suno-de68c226',title:'我與國中畢業紀念冊的對話(英文歌詞)',audio:'我與國中畢業紀念冊的對話(英文歌詞).mp3',subs:'我與國中畢業紀念冊的對話(英文歌詞).srt',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
-  {id:'suno-ca32a0f1',title:'我與國中畢業紀念冊的對話(日文歌詞)',audio:'我與國中畢業紀念冊的對話(日文歌詞).mp3',subs:'我與國中畢業紀念冊的對話(日文歌詞).srt',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
-  {id:'suno-9bd33601',title:'我與國中畢業紀念冊的對話(粵文歌詞)',audio:'我與國中畢業紀念冊的對話(粵文歌詞).mp3',subs:'我與國中畢業紀念冊的對話(粵文歌詞).srt',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
-  {id:'suno-0b6562bf',title:'塗哥水電王子爆紅',audio:'塗哥水電王子爆紅.mp3',subs:'塗哥水電王子爆紅.srt',cover:'assets/ref/lucky8.png',lead:3,cast:'lucky'},
-  {id:'suno-e9b18cf3',title:'塗哥水電王子爆紅(英文歌詞)',audio:'塗哥水電王子爆紅(英文歌詞).mp3',subs:'塗哥水電王子爆紅(英文歌詞).srt',cover:'assets/ref/lucky8.png',lead:3,cast:'lucky'},
-  {id:'suno-d1fe6b53',title:'塗哥水電王子爆紅(日文歌詞)',audio:'塗哥水電王子爆紅(日文歌詞).mp3',subs:'塗哥水電王子爆紅(日文歌詞).srt',cover:'assets/ref/lucky8.png',lead:3,cast:'lucky'},
-  {id:'suno-270af8c4',title:'塗哥水電王子爆紅(粵文歌詞)',audio:'塗哥水電王子爆紅(粵文歌詞).mp3',subs:'塗哥水電王子爆紅(粵文歌詞).srt',cover:'assets/ref/lucky8.png',lead:3,cast:'lucky'},
-  {id:'suno-f49e34e1',title:'鋒兄的傳奇人生',audio:'鋒兄的傳奇人生.mp3',subs:'鋒兄的傳奇人生.srt',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
-  {id:'suno-e60578c6',title:'鋒兄的傳奇人生(英文歌詞)',audio:'鋒兄的傳奇人生(英文歌詞).mp3',subs:'鋒兄的傳奇人生(英文歌詞).srt',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
-  {id:'suno-8e033846',title:'鋒兄的傳奇人生(日文歌詞)',audio:'鋒兄的傳奇人生(日文歌詞).mp3',subs:'鋒兄的傳奇人生(日文歌詞).srt',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
-  {id:'suno-34fc1d29',title:'鋒兄的傳奇人生(粵文歌詞)',audio:'鋒兄的傳奇人生(粵文歌詞).mp3',subs:'鋒兄的傳奇人生(粵文歌詞).srt',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
+   subs: '統一發票頭獎得主鋒兄威力彩頭獎得主塗哥(粵文歌詞).srt', fill:'assets/ref/timings/suno-497ce6b7.json', lead: 2, cast: 'lucky', cover: 'assets/ref/lucky8.png'},
+  {id:'GGWhqMmOC3E',title:'さらば碧き面影 [原唱：ロードオブメジャー／V西2025 カバー]',originalArtist:'ロードオブメジャー',audio:'後はやるだけ！.mp3',subs:'後はやるだけ！.srt', fill:'assets/ref/timings/GGWhqMmOC3E.json',cover:'assets/ref/vwest/group.png',lead:0,cast:'vwest'},
+  {id:'suno-a5f4dd34',title:'最瞎結婚理由',audio:'最瞎結婚理由.mp3',subs:'最瞎結婚理由.srt', fill:'assets/ref/timings/suno-a5f4dd34.json',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
+  {id:'suno-c7446110',title:'最瞎結婚理由(英文歌詞)',audio:'最瞎結婚理由(英文歌詞).mp3',subs:'最瞎結婚理由(英文歌詞).srt', fill:'assets/ref/timings/suno-c7446110.json',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
+  {id:'suno-06d8d042',title:'最瞎結婚理由(粵文歌詞)',audio:'最瞎結婚理由(粵文歌詞).mp3',subs:'最瞎結婚理由(粵文歌詞).srt', fill:'assets/ref/timings/suno-06d8d042.json',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
+  {id:'suno-1989dbe7',title:'最瞎結婚理由(日文歌詞)',audio:'最瞎結婚理由(日文歌詞).mp3',subs:'最瞎結婚理由(日文歌詞).srt', fill:'assets/ref/timings/suno-1989dbe7.json',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
+  {id:'suno-7de58b39',title:'鋒兄進化 Show！🔥',audio:'鋒兄進化 Show！🔥.mp3',subs:'鋒兄進化 Show！🔥.srt', fill:'assets/ref/timings/suno-7de58b39.json',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
+  {id:'suno-a0ea92df',title:'鋒兄進化 Show！🔥(英文歌詞)',audio:'鋒兄進化 Show！🔥(英文歌詞).mp3',subs:'鋒兄進化 Show！🔥(英文歌詞).srt', fill:'assets/ref/timings/suno-a0ea92df.json',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
+  {id:'suno-65f9a881',title:'鋒兄進化 Show！🔥(粵文歌詞)',audio:'鋒兄進化 Show！🔥(粵文歌詞).mp3',subs:'鋒兄進化 Show！🔥(粵文歌詞).srt', fill:'assets/ref/timings/suno-65f9a881.json',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
+  {id:'suno-a470ebe2',title:'鋒兄進化 Show！🔥(日文歌詞)',audio:'鋒兄進化 Show！🔥(日文歌詞).mp3',subs:'鋒兄進化 Show！🔥(日文歌詞).srt', fill:'assets/ref/timings/suno-a470ebe2.json',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
+  {id:'suno-97dbe1cd',title:'喵布布本喵掉的毛',audio:'喵布布本喵掉的毛.mp3',subs:'喵布布本喵掉的毛.srt', fill:'assets/ref/timings/suno-97dbe1cd.json',cover:'assets/ref/lucky8.png',lead:4,centers:[4],cast:'lucky'},
+  {id:'suno-ed4509a7',title:'喵布布本喵掉的毛(英文歌詞)',audio:'喵布布本喵掉的毛(英文歌詞).mp3',subs:'喵布布本喵掉的毛(英文歌詞).srt', fill:'assets/ref/timings/suno-ed4509a7.json',cover:'assets/ref/lucky8.png',lead:4,centers:[4],cast:'lucky'},
+  {id:'suno-76d45ad5',title:'喵布布本喵掉的毛(日文歌詞)',audio:'喵布布本喵掉的毛(日文歌詞).mp3',subs:'喵布布本喵掉的毛(日文歌詞).srt', fill:'assets/ref/timings/suno-76d45ad5.json',cover:'assets/ref/lucky8.png',lead:4,centers:[4],cast:'lucky'},
+  {id:'suno-1d7ad0c1',title:'喵布布本喵掉的毛(粵文歌詞)',audio:'喵布布本喵掉的毛(粵文歌詞).mp3',subs:'喵布布本喵掉的毛(粵文歌詞).srt', fill:'assets/ref/timings/suno-1d7ad0c1.json',cover:'assets/ref/lucky8.png',lead:4,centers:[4],cast:'lucky'},
+  {id:'suno-f6f5d51c',title:'水電進化 Show',audio:'水電進化 Show.mp3',subs:'水電進化 Show.srt', fill:'assets/ref/timings/suno-f6f5d51c.json',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
+  {id:'suno-3ff3b89a',title:'水電進化 Show(英文歌詞)',audio:'水電進化 Show(英文歌詞).mp3',subs:'水電進化 Show(英文歌詞).srt', fill:'assets/ref/timings/suno-3ff3b89a.json',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
+  {id:'suno-8fd67acc',title:'水電進化 Show(日文歌詞)',audio:'水電進化 Show(日文歌詞).mp3',subs:'水電進化 Show(日文歌詞).srt', fill:'assets/ref/timings/suno-8fd67acc.json',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
+  {id:'suno-8d63d0a5',title:'水電進化 Show(粵文歌詞)',audio:'水電進化 Show(粵文歌詞).mp3',subs:'水電進化 Show(粵文歌詞).srt', fill:'assets/ref/timings/suno-8d63d0a5.json',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
+  {id:'suno-eba8ff1a',title:'鋒塗力百年夢',audio:'鋒塗力百年夢.mp3',subs:'鋒塗力百年夢.srt', fill:'assets/ref/timings/suno-eba8ff1a.json',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
+  {id:'suno-db86dddf',title:'鋒塗力百年夢(英文歌詞)',audio:'鋒塗力百年夢(英文歌詞).mp3',subs:'鋒塗力百年夢(英文歌詞).srt', fill:'assets/ref/timings/suno-db86dddf.json',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
+  {id:'suno-ba267a2c',title:'鋒塗力百年夢(日文歌詞)',audio:'鋒塗力百年夢(日文歌詞).mp3',subs:'鋒塗力百年夢(日文歌詞).srt', fill:'assets/ref/timings/suno-ba267a2c.json',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
+  {id:'suno-2a090234',title:'鋒塗力百年夢(粵文歌詞)',audio:'鋒塗力百年夢(粵文歌詞).mp3',subs:'鋒塗力百年夢(粵文歌詞).srt', fill:'assets/ref/timings/suno-2a090234.json',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
+  {id:'suno-790c9c71',title:'我與國中畢業紀念冊的對話',audio:'我與國中畢業紀念冊的對話.mp3',subs:'我與國中畢業紀念冊的對話.srt', fill:'assets/ref/timings/suno-790c9c71.json',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
+  {id:'suno-de68c226',title:'我與國中畢業紀念冊的對話(英文歌詞)',audio:'我與國中畢業紀念冊的對話(英文歌詞).mp3',subs:'我與國中畢業紀念冊的對話(英文歌詞).srt', fill:'assets/ref/timings/suno-de68c226.json',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
+  {id:'suno-ca32a0f1',title:'我與國中畢業紀念冊的對話(日文歌詞)',audio:'我與國中畢業紀念冊的對話(日文歌詞).mp3',subs:'我與國中畢業紀念冊的對話(日文歌詞).srt', fill:'assets/ref/timings/suno-ca32a0f1.json',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
+  {id:'suno-9bd33601',title:'我與國中畢業紀念冊的對話(粵文歌詞)',audio:'我與國中畢業紀念冊的對話(粵文歌詞).mp3',subs:'我與國中畢業紀念冊的對話(粵文歌詞).srt', fill:'assets/ref/timings/suno-9bd33601.json',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
+  {id:'suno-0b6562bf',title:'塗哥水電王子爆紅',audio:'塗哥水電王子爆紅.mp3',subs:'塗哥水電王子爆紅.srt', fill:'assets/ref/timings/suno-0b6562bf.json',cover:'assets/ref/lucky8.png',lead:3,cast:'lucky'},
+  {id:'suno-e9b18cf3',title:'塗哥水電王子爆紅(英文歌詞)',audio:'塗哥水電王子爆紅(英文歌詞).mp3',subs:'塗哥水電王子爆紅(英文歌詞).srt', fill:'assets/ref/timings/suno-e9b18cf3.json',cover:'assets/ref/lucky8.png',lead:3,cast:'lucky'},
+  {id:'suno-d1fe6b53',title:'塗哥水電王子爆紅(日文歌詞)',audio:'塗哥水電王子爆紅(日文歌詞).mp3',subs:'塗哥水電王子爆紅(日文歌詞).srt', fill:'assets/ref/timings/suno-d1fe6b53.json',cover:'assets/ref/lucky8.png',lead:3,cast:'lucky'},
+  {id:'suno-270af8c4',title:'塗哥水電王子爆紅(粵文歌詞)',audio:'塗哥水電王子爆紅(粵文歌詞).mp3',subs:'塗哥水電王子爆紅(粵文歌詞).srt', fill:'assets/ref/timings/suno-270af8c4.json',cover:'assets/ref/lucky8.png',lead:3,cast:'lucky'},
+  {id:'suno-f49e34e1',title:'鋒兄的傳奇人生',audio:'鋒兄的傳奇人生.mp3',subs:'鋒兄的傳奇人生.srt', fill:'assets/ref/timings/suno-f49e34e1.json',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
+  {id:'suno-e60578c6',title:'鋒兄的傳奇人生(英文歌詞)',audio:'鋒兄的傳奇人生(英文歌詞).mp3',subs:'鋒兄的傳奇人生(英文歌詞).srt', fill:'assets/ref/timings/suno-e60578c6.json',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
+  {id:'suno-8e033846',title:'鋒兄的傳奇人生(日文歌詞)',audio:'鋒兄的傳奇人生(日文歌詞).mp3',subs:'鋒兄的傳奇人生(日文歌詞).srt', fill:'assets/ref/timings/suno-8e033846.json',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
+  {id:'suno-34fc1d29',title:'鋒兄的傳奇人生(粵文歌詞)',audio:'鋒兄的傳奇人生(粵文歌詞).mp3',subs:'鋒兄的傳奇人生(粵文歌詞).srt', fill:'assets/ref/timings/suno-34fc1d29.json',cover:'assets/ref/lucky8.png',lead:2,cast:'lucky'},
   {id:'31bvn6GUtaI',title:'Forever＆ever [彩音]',audio:'Forever＆ever.mp3',subs:'Forever＆ever.srt',fill:'assets/ref/forever/fill-ja.json',cover:'assets/ref/forever/cover.png',lead:3,cast:'forever'},
-  {id:'tsuki-sniper',title:'月に向かって撃て [星街すいせい]',audio:'月に向かって撃て [星街すいせい].mp3',subs:'月に向かって撃て.srt',cover:'assets/ref/tsuki-cover.jpg',lead:0,cast:'tsuki'},
-  {id:'soala-koe',title:'声の軌跡 [Soala]',audio:'声の軌跡 [Soala].mp3',subs:'声の軌跡.srt',cover:'assets/ref/tsuki-group.png',lead:0,cast:'tsuki'},
-  {id:'money-song',title:'$・¥・€ [マネーソング]',audio:'$・¥・€.mp3',subs:'$・¥・€.srt',cover:'assets/ref/fx-group.png',lead:0,cast:'fx'},
+  {id:'tsuki-sniper',title:'月に向かって撃て [星街すいせい]',audio:'月に向かって撃て [星街すいせい].mp3',subs:'月に向かって撃て.srt', fill:'assets/ref/timings/tsuki-sniper.json',cover:'assets/ref/tsuki-cover.jpg',lead:0,cast:'tsuki'},
+  {id:'soala-koe',title:'声の軌跡 [Soala]',audio:'声の軌跡 [Soala].mp3',subs:'声の軌跡.srt', fill:'assets/ref/timings/soala-koe.json',cover:'assets/ref/tsuki-group.png',lead:0,cast:'tsuki'},
+  {id:'money-song',title:'$・¥・€ [マネーソング]',audio:'$・¥・€.mp3',subs:'$・¥・€.srt', fill:'assets/ref/timings/money-song.json',cover:'assets/ref/fx-group.png',lead:0,cast:'fx'},
   {id:'mashima-kanpeki',title:'完璧じゃないわたし [前島亜美]',audio:'完璧じゃないわたし [前島亜美].mp3',subs:'完璧じゃないわたし.srt',fill:'assets/ref/perfect/fill-ja.json',cover:'assets/ref/osewa/group.png',lead:0,cast:'osewa'},
-  {id:'osewa-op',title:'最最最高級のお世話して [angela]',audio:'最最最高級のお世話して [angela].mp3',subs:'最最最高級のお世話して.srt',cover:'assets/ref/osewa/group.png',lead:0,cast:'osewa'},
-  {id:'aooo-days',title:'DAYS! [Aooo]',audio:'DAYS!.mp3',subs:'DAYS!.srt',cover:'assets/ref/growup/group.png',lead:0,cast:'growup'},
+  {id:'osewa-op',title:'最最最高級のお世話して [angela]',audio:'最最最高級のお世話して [angela].mp3',subs:'最最最高級のお世話して.srt', fill:'assets/ref/timings/osewa-op.json',cover:'assets/ref/osewa/group.png',lead:0,cast:'osewa'},
+  {id:'aooo-days',title:'DAYS! [Aooo]',audio:'DAYS!.mp3',subs:'DAYS!.srt', fill:'assets/ref/timings/aooo-days.json',cover:'assets/ref/growup/group.png',lead:0,cast:'growup'},
   {id:'fx-kurumi-op',title:'FX戦士くるみちゃん [福賀くるみ(CV.鈴木愛奈)]',audio:'FX戦士くるみちゃん.mp3',subs:'FX戦士くるみちゃん.srt',fill:'assets/ref/fx/fill-ja.json',cover:'assets/ref/fx-group.png',lead:0,cast:'fx'},
-  {id:'rolling-girls-friendly',title:'人にやさしく [THE ROLLING GIRLS]',audio:'人にやさしく.mp3',subs:'人にやさしく.srt',cover:'assets/ref/rolling-group.png',lead:0,cast:'rolling'},
-  {id:'mirai-bokura',title:'未来は僕等の手の中 [逆境無頼カイジ]',audio:'未来は僕等の手の中.mp3',subs:'未来は僕等の手の中.srt',cover:'assets/ref/kaiji-group.png',lead:4,cast:'kaiji'},
-  {id:'makeinu-requiem',title:'負け犬たちのレクイエム [逆境無頼カイジ]',audio:'負け犬たちのレクイエム.mp3',subs:'負け犬たちのレクイエム.srt',cover:'assets/ref/kaiji-group.png',lead:4,cast:'kaiji'},
-  {id:'chase-the-light',title:'Chase the Light! [Fear, and Loathing in Las Vegas]',audio:'Chase the Light!.mp3',subs:'Chase the Light!.srt',cover:'assets/ref/kaiji-group.png',lead:4,cast:'kaiji'},
-  {id:'c-kara-hajimaru-abc',title:'CからはじまるABC [忘れらんねえよ]',audio:'CからはじまるABC.mp3',subs:'CからはじまるABC.srt',cover:'assets/ref/kaiji-group.png',lead:4,cast:'kaiji'},
-  {id:'matryoshka',title:'マトリョーシカ [NICO Touches the Walls]',audio:'マトリョーシカ.mp3',subs:'マトリョーシカ.srt',cover:'assets/ref/matryoshka-group.png',lead:3,cast:'matryoshka'},
-  {id:'rpg-sfp',title:'RPG [School Food Punishment]',audio:'RPG.mp3',subs:'RPG.srt',cover:'assets/ref/matryoshka-group.png',lead:3,cast:'matryoshka'},
-  {id:'tsuki-bakugeki',title:'月の爆撃機 [THE ROLLING GIRLS]',audio:'月の爆撃機.mp3',subs:'月の爆撃機.srt',cover:'assets/ref/rolling-group.png',lead:0,cast:'rolling'},
-  {id:'eiyuu-akogare',title:'英雄にあこがれて [THE ROLLING GIRLS]',audio:'英雄にあこがれて.mp3',subs:'英雄にあこがれて.srt',cover:'assets/ref/rolling-group.png',lead:0,cast:'rolling'},
-  {id:'sen-no-violin',title:'1000のバイオリン [THE ROLLING GIRLS]',audio:'1000のバイオリン.mp3',subs:'1000のバイオリン.srt',cover:'assets/ref/rolling-group.png',lead:0,cast:'rolling'},
-  {id:'notenki',title:'脳天気 [THE ROLLING GIRLS]',audio:'脳天気.mp3',subs:'脳天気.srt',cover:'assets/ref/rolling-group.png',lead:0,cast:'rolling'},
-  {id:'train-train',title:'TRAIN-TRAIN [THE ROLLING GIRLS]',audio:'TRAIN-TRAIN.mp3',subs:'TRAIN-TRAIN.srt',cover:'assets/ref/rolling-group.png',lead:0,cast:'rolling'},
-  {id:'sharara',title:'シャララ [THE ROLLING GIRLS]',audio:'シャララ.mp3',subs:'シャララ.srt',cover:'assets/ref/rolling-group.png',lead:0,cast:'rolling'},
-  {id:'stones',title:'STONES [THE ROLLING GIRLS]',audio:'STONES.mp3',subs:'STONES.srt',cover:'assets/ref/rolling-group.png',lead:0,cast:'rolling'},
-  {id:'yuugure',title:'夕暮れ [THE ROLLING GIRLS]',audio:'夕暮れ.mp3',subs:'夕暮れ.srt',cover:'assets/ref/rolling-group.png',lead:0,cast:'rolling'},
-  {id:'owaranai-uta',title:'終わらない歌 [THE ROLLING GIRLS]',audio:'終わらない歌.mp3',subs:'終わらない歌.srt',cover:'assets/ref/rolling-group.png',lead:0,cast:'rolling'},
+  {id:'rolling-girls-friendly',title:'人にやさしく [THE ROLLING GIRLS]',audio:'人にやさしく.mp3',subs:'人にやさしく.srt', fill:'assets/ref/timings/rolling-girls-friendly.json',cover:'assets/ref/rolling-group.png',lead:0,cast:'rolling'},
+  {id:'mirai-bokura',title:'未来は僕等の手の中 [逆境無頼カイジ]',audio:'未来は僕等の手の中.mp3',subs:'未来は僕等の手の中.srt', fill:'assets/ref/timings/mirai-bokura.json',cover:'assets/ref/kaiji-group.png',lead:4,cast:'kaiji'},
+  {id:'makeinu-requiem',title:'負け犬たちのレクイエム [逆境無頼カイジ]',audio:'負け犬たちのレクイエム.mp3',subs:'負け犬たちのレクイエム.srt', fill:'assets/ref/timings/makeinu-requiem.json',cover:'assets/ref/kaiji-group.png',lead:4,cast:'kaiji'},
+  {id:'chase-the-light',title:'Chase the Light! [Fear, and Loathing in Las Vegas]',audio:'Chase the Light!.mp3',subs:'Chase the Light!.srt', fill:'assets/ref/timings/chase-the-light.json',cover:'assets/ref/kaiji-group.png',lead:4,cast:'kaiji'},
+  {id:'c-kara-hajimaru-abc',title:'CからはじまるABC [忘れらんねえよ]',audio:'CからはじまるABC.mp3',subs:'CからはじまるABC.srt', fill:'assets/ref/timings/c-kara-hajimaru-abc.json',cover:'assets/ref/kaiji-group.png',lead:4,cast:'kaiji'},
+  {id:'matryoshka',title:'マトリョーシカ [NICO Touches the Walls]',audio:'マトリョーシカ.mp3',subs:'マトリョーシカ.srt', fill:'assets/ref/timings/matryoshka.json',cover:'assets/ref/matryoshka-group.png',lead:3,cast:'matryoshka'},
+  {id:'rpg-sfp',title:'RPG [School Food Punishment]',audio:'RPG.mp3',subs:'RPG.srt', fill:'assets/ref/timings/rpg-sfp.json',cover:'assets/ref/matryoshka-group.png',lead:3,cast:'matryoshka'},
+  {id:'tsuki-bakugeki',title:'月の爆撃機 [THE ROLLING GIRLS]',audio:'月の爆撃機.mp3',subs:'月の爆撃機.srt', fill:'assets/ref/timings/tsuki-bakugeki.json',cover:'assets/ref/rolling-group.png',lead:0,cast:'rolling'},
+  {id:'eiyuu-akogare',title:'英雄にあこがれて [THE ROLLING GIRLS]',audio:'英雄にあこがれて.mp3',subs:'英雄にあこがれて.srt', fill:'assets/ref/timings/eiyuu-akogare.json',cover:'assets/ref/rolling-group.png',lead:0,cast:'rolling'},
+  {id:'sen-no-violin',title:'1000のバイオリン [THE ROLLING GIRLS]',audio:'1000のバイオリン.mp3',subs:'1000のバイオリン.srt', fill:'assets/ref/timings/sen-no-violin.json',cover:'assets/ref/rolling-group.png',lead:0,cast:'rolling'},
+  {id:'notenki',title:'脳天気 [THE ROLLING GIRLS]',audio:'脳天気.mp3',subs:'脳天気.srt', fill:'assets/ref/timings/notenki.json',cover:'assets/ref/rolling-group.png',lead:0,cast:'rolling'},
+  {id:'train-train',title:'TRAIN-TRAIN [THE ROLLING GIRLS]',audio:'TRAIN-TRAIN.mp3',subs:'TRAIN-TRAIN.srt', fill:'assets/ref/timings/train-train.json',cover:'assets/ref/rolling-group.png',lead:0,cast:'rolling'},
+  {id:'sharara',title:'シャララ [THE ROLLING GIRLS]',audio:'シャララ.mp3',subs:'シャララ.srt', fill:'assets/ref/timings/sharara.json',cover:'assets/ref/rolling-group.png',lead:0,cast:'rolling'},
+  {id:'stones',title:'STONES [THE ROLLING GIRLS]',audio:'STONES.mp3',subs:'STONES.srt', fill:'assets/ref/timings/stones.json',cover:'assets/ref/rolling-group.png',lead:0,cast:'rolling'},
+  {id:'yuugure',title:'夕暮れ [THE ROLLING GIRLS]',audio:'夕暮れ.mp3',subs:'夕暮れ.srt', fill:'assets/ref/timings/yuugure.json',cover:'assets/ref/rolling-group.png',lead:0,cast:'rolling'},
+  {id:'owaranai-uta',title:'終わらない歌 [THE ROLLING GIRLS]',audio:'終わらない歌.mp3',subs:'終わらない歌.srt', fill:'assets/ref/timings/owaranai-uta.json',cover:'assets/ref/rolling-group.png',lead:0,cast:'rolling'},
   {id:'inside-identity',title:'INSIDE IDENTITY [Black Raison d’être]',audio:'INSIDE IDENTITY.mp3',subs:'INSIDE IDENTITY.srt',fill:'assets/ref/inside-identity/fill-ja.json',cover:'assets/ref/inside-identity/cover.jpg',lead:0,cast:'inside'},
-  {id:'tw1ixVZD6lM',title:'心絵 [原唱：ロードオブメジャー／鳴海星來 カバー]',originalArtist:'ロードオブメジャー',audio:'心絵.mp3',subs:'心絵.srt',cover:'assets/ref/kokoroe/cover.webp',lead:6,cast:'kokoroe'},
-  {id:'g16paOtpuS4',title:'PLAY THE GAME [ロードオブメジャー]',audio:'PLAY THE GAME.mp3',subs:'PLAY THE GAME.srt',cover:'assets/ref/kokoroe/major.webp',lead:0,cast:'major'},
-  {id:'Q6C6n0fLkUA',title:'光と影のラプラス [亜咲花]',audio:'光と影のラプラス.mp3',subs:'光と影のラプラス.srt',cover:'assets/ref/since/cover.webp',lead:0,cast:'since'},
-  {id:'FG5AQv41Nss',title:'逆転Winner [WEST.]',audio:'逆転Winner.mp3',subs:'逆転Winner.srt',cover:'assets/ref/ace/cover.webp',lead:0,cast:'ace'},
-  {id:'Zn8ot7SSsjs',title:'人生は素晴らしい [WEST.]',audio:'人生は素晴らしい.mp3',subs:'人生は素晴らしい.srt',cover:'assets/ref/ace/cover.webp',lead:1,cast:'ace'},
-  {id:'NhLbMsll6Aw',title:'U・N・M・E・Iライブ [春日未来・最上静香・箱崎星梨花]',audio:'U・N・M・E・Iライブ.mp3',subs:'U・N・M・E・Iライブ.srt',cover:'assets/ref/unmei/cover.webp',lead:0,cast:'unmei'},
+  {id:'tw1ixVZD6lM',title:'心絵 [原唱：ロードオブメジャー／鳴海星來 カバー]',originalArtist:'ロードオブメジャー',audio:'心絵.mp3',subs:'心絵.srt', fill:'assets/ref/timings/tw1ixVZD6lM.json',cover:'assets/ref/kokoroe/cover.webp',lead:6,cast:'kokoroe'},
+  {id:'g16paOtpuS4',title:'PLAY THE GAME [ロードオブメジャー]',audio:'PLAY THE GAME.mp3',subs:'PLAY THE GAME.srt', fill:'assets/ref/timings/g16paOtpuS4.json',cover:'assets/ref/kokoroe/major.webp',lead:0,cast:'major'},
+  {id:'Q6C6n0fLkUA',title:'光と影のラプラス [亜咲花]',audio:'光と影のラプラス.mp3',subs:'光と影のラプラス.srt', fill:'assets/ref/timings/Q6C6n0fLkUA.json',cover:'assets/ref/since/cover.webp',lead:0,cast:'since'},
+  {id:'FG5AQv41Nss',title:'逆転Winner [WEST.]',audio:'逆転Winner.mp3',subs:'逆転Winner.srt', fill:'assets/ref/timings/FG5AQv41Nss.json',cover:'assets/ref/ace/cover.webp',lead:0,cast:'ace'},
+  {id:'Zn8ot7SSsjs',title:'人生は素晴らしい [WEST.]',audio:'人生は素晴らしい.mp3',subs:'人生は素晴らしい.srt', fill:'assets/ref/timings/Zn8ot7SSsjs.json',cover:'assets/ref/ace/cover.webp',lead:1,cast:'ace'},
+  {id:'NhLbMsll6Aw',title:'U・N・M・E・Iライブ [春日未来・最上静香・箱崎星梨花]',audio:'U・N・M・E・Iライブ.mp3',subs:'U・N・M・E・Iライブ.srt', fill:'assets/ref/timings/NhLbMsll6Aw.json',cover:'assets/ref/unmei/cover.webp',lead:0,cast:'unmei'},
   {id:'hvoHPKydQU8',title:'葛飾ラプソディー [音ノ乃のの＆セレナーデ・オックスブラッド]',audio:'葛飾ラプソディー.mp3',subs:'葛飾ラプソディー.srt',fill:'assets/ref/gnosina/katsushika.json',cover:'assets/ref/gnosina/cover.webp',lead:2,cast:'gnosina'},
   {id:'1VuE0I70lkY',title:'おはよう。 [千代浦蝶美]',audio:'おはよう。.mp3',subs:'おはよう。.srt',fill:'assets/ref/gnosina/ohayo.json',cover:'assets/ref/gnosina/cover.webp',lead:5,cast:'gnosina'},
   {id:'Tcg3GcOJU9s',title:'そばかす [セレナーデ・オックスブラッド]',audio:'そばかす.mp3',subs:'そばかす.srt',fill:'assets/ref/gnosina/sobakasu.json',cover:'assets/ref/gnosina/cover.webp',lead:1,cast:'gnosina'},
@@ -589,11 +597,11 @@ const DEFAULT_SONGS = [
   {id:'kau-MRoDh1c',title:'ファンファーレ [BRADIO]',audio:'ファンファーレ.mp3',subs:'ファンファーレ.srt',fill:'assets/ref/vending/fanfare.json',cover:'assets/ref/vending/fanfare.webp',lead:0,cast:'vending'},
   {id:'91TFFfdwTZs',title:'いつものスープ [Peel the Apple]',audio:'いつものスープ.mp3',subs:'いつものスープ.srt',fill:'assets/ref/vending/soup.json',cover:'assets/ref/vending/soup.webp',lead:1,cast:'vending'},
   {id:'nYrbevdC-NQ',title:'未来サイダー [BRADIO]',audio:'未来サイダー.mp3',subs:'未来サイダー.srt',fill:'assets/ref/vending/cider.json',cover:'assets/ref/vending/cider.webp',lead:0,cast:'vending'},
-  {id:'Y_I_NOHVwzI',title:'メタモルフォーゼ [氷渡香名江]',audio:'メタモルフォーゼ.mp3',subs:'メタモルフォーゼ.srt',fill:'assets/ref/hatsuboshi/meta.json',cover:'assets/ref/cast/hatsuboshi-13.png',lead:13,centers:[13],cast:'hatsuboshi'},
-  {id:'WCDLyXJgbIo',title:'自己肯定感爆上げ↑↑しゅきしゅきソング [藤田ことね]',audio:'自己肯定感爆上げ↑↑しゅきしゅきソング.mp3',subs:'自己肯定感爆上げ↑↑しゅきしゅきソング.srt',fill:'assets/ref/hatsuboshi/shuki.json',cover:'assets/ref/cast/hatsuboshi-2.png',lead:2,centers:[2],cast:'hatsuboshi'},
-  {id:'hSg9Yb28vZA',title:'Agitato [花海咲季・葛城リーリヤ・花海佑芽]',audio:'Agitato.mp3',subs:'Agitato.srt',fill:'assets/ref/hatsuboshi/agitato.json',cover:'assets/ref/cast/hatsuboshi-0.png',lead:0,centers:[0, 4, 9],cast:'hatsuboshi'},
-  {id:'cHaEJgn4HYc',title:'世界一可愛い私 [藤田ことね]',audio:'世界一可愛い私.mp3',subs:'世界一可愛い私.srt',fill:'assets/ref/hatsuboshi/kawaii.json',cover:'assets/ref/cast/hatsuboshi-2.png',lead:2,centers:[2],cast:'hatsuboshi'},
-  {id:'YzBr_c61TsU',title:'Love & Joy [紫雲清夏]',audio:'Love & Joy.mp3',subs:'Love & Joy.srt',fill:'assets/ref/hatsuboshi/love.json',cover:'assets/ref/cast/hatsuboshi-6.png',lead:6,centers:[6],cast:'hatsuboshi'},
+  {id:'Y_I_NOHVwzI',title:'メタモルフォーゼ [氷渡香名江]',audio:'メタモルフォーゼ.mp3',subs:'メタモルフォーゼ.srt',fill:'assets/ref/hatsuboshi/meta.json',cover:'assets/ref/cast/hatsuboshi-13-full.png',lead:13,centers:[13],cast:'hatsuboshi'},
+  {id:'WCDLyXJgbIo',title:'自己肯定感爆上げ↑↑しゅきしゅきソング [藤田ことね]',audio:'自己肯定感爆上げ↑↑しゅきしゅきソング.mp3',subs:'自己肯定感爆上げ↑↑しゅきしゅきソング.srt',fill:'assets/ref/hatsuboshi/shuki.json',cover:'assets/ref/cast/hatsuboshi-2-full.png',lead:2,centers:[2],cast:'hatsuboshi'},
+  {id:'hSg9Yb28vZA',title:'Agitato [花海咲季・葛城リーリヤ・花海佑芽]',audio:'Agitato.mp3',subs:'Agitato.srt',fill:'assets/ref/hatsuboshi/agitato.json',cover:'assets/ref/cast/hatsuboshi-0-full.png',lead:0,centers:[0, 4, 9],cast:'hatsuboshi'},
+  {id:'cHaEJgn4HYc',title:'世界一可愛い私 [藤田ことね]',audio:'世界一可愛い私.mp3',subs:'世界一可愛い私.srt',fill:'assets/ref/hatsuboshi/kawaii.json',cover:'assets/ref/cast/hatsuboshi-2-full.png',lead:2,centers:[2],cast:'hatsuboshi'},
+  {id:'YzBr_c61TsU',title:'Love & Joy [紫雲清夏]',audio:'Love & Joy.mp3',subs:'Love & Joy.srt',fill:'assets/ref/hatsuboshi/love.json',cover:'assets/ref/cast/hatsuboshi-6-full.png',lead:6,centers:[6],cast:'hatsuboshi'},
   {id:'9UWPfsjiK6s',title:'プラネタリウム [LiGHTs]',audio:'planetarium.mp3',subs:'planetarium.srt',fill:'assets/ref/lights/planet.json',cover:'assets/ref/lights/cover.webp',lead:2,cast:'lights'},
   {id:'7xGh8bmz0pI',title:'私たちのSTARTRAIL [ラピスリライツ・スターズ]',audio:'our-startrail.mp3',subs:'our-startrail.srt',fill:'assets/ref/lights/trail.json',cover:'assets/ref/lights/cover.webp',lead:2,cast:'lights'},
   {id:'jXsoRxQy_eI',title:'700,000,000,000,000,000,000,000の空で [LiGHTs]',audio:'sky-full-of-magic.mp3',subs:'sky-full-of-magic.srt',fill:'assets/ref/lights/sky.json',cover:'assets/ref/lights/cover.webp',lead:1,cast:'lights'},
@@ -612,7 +620,7 @@ const DEFAULT_SONGS = [
   {id:'tAoNSgfxDWA',title:'奏 [白河しらせ]',audio:'kanade.mp3',subs:'kanade.srt',fill:'assets/ref/riot/kanade.json',cover:'assets/ref/cast/riot-3.png',lead:3,cast:'riot'},
   {id:'t28aYSiYf34',title:'アイマイモコ [白河しらせ]',audio:'aimai-moko.mp3',subs:'aimai-moko.srt',fill:'assets/ref/riot/aimai.json',cover:'assets/ref/cast/riot-3.png',lead:3,cast:'riot'},
   {id:'E13typw6tEo',title:'明日の私に幸あれ [白河しらせ]',audio:'ashita-ni-sachiare.mp3',subs:'ashita-ni-sachiare.srt',fill:'assets/ref/riot/ashita.json',cover:'assets/ref/cast/riot-3.png',lead:3,cast:'riot'},
-  {id:'OEOdEaaeftw',title:'ハッピー☆マテリアル [松永依織・道明寺ここあ・芦澤サキ]',audio:'happy-material.mp3',subs:'happy-material.srt',fill:'assets/ref/riot/happy-material.json',cover:'assets/ref/cast/blitzwing-0.png',lead:0,cast:'blitzwing'},
+  {id:'OEOdEaaeftw',title:'ハッピー☆マテリアル [松永依織・道明寺ここあ・芦澤サキ]',audio:'happy-material.mp3',subs:'happy-material.srt',fill:'assets/ref/riot/happy-material.json',cover:'assets/ref/cast/blitzwing-0-full.png',lead:0,cast:'blitzwing'},
   {id:'uuKBkpmti9M',title:'宇宙的MYSTERY [最終未来少女]',audio:'space-mystery.mp3',subs:'space-mystery.srt',fill:'assets/ref/seika/mystery.json',cover:'assets/ref/cast/seika-0.png',lead:0,cast:'seika'},
   {id:'7jPFzlxj3qQ',title:'なんとなく [藤咲凪]',audio:'nantonaku.mp3',subs:'nantonaku.srt',fill:'assets/ref/seika/nagi.json',cover:'assets/ref/cast/seika-2.png',lead:1,cast:'seikaChild'},
   {id:'qH93FeygK5w',title:'ふしぎなきみ [サバシスター]',audio:'fushigi-na-kimi.mp3',subs:'fushigi-na-kimi.srt',fill:'assets/ref/mumu/fushi.json',cover:'assets/ref/cast/mumu-1.png',lead:1,cast:'mumu'},
@@ -663,8 +671,8 @@ const DEFAULT_SONGS = [
   {id:"WFOobNlAr3I",title:"超惑星Xへの旅 [夢限大みゅーたいぷ]",audio:'planet-x.mp3',subs:'planet-x.srt',fill:'assets/ref/yumemita/planet-x.json',cover:'assets/ref/cast/yumemita-0.png',lead:0,cast:'yumemita',category:{"kind":"artist","label":"夢限大みゅーたいぷ"}},
   {id:"ekZUC5KaJFw",title:"オリオンをなぞる [夢限大みゅーたいぷ]",audio:'orion-yumemita.mp3',subs:'orion-yumemita.srt',fill:'assets/ref/yumemita/orion-yumemita.json',cover:'assets/ref/cast/yumemita-0.png',lead:0,cast:'yumemita',category:{"kind":"artist","label":"夢限大みゅーたいぷ"}, originalArtist:"UNISON SQUARE GARDEN"},
   {id:"gi2V9GFC0ww",title:"シュガーソングとビターステップ [宇佐美リト・佐伯イッテツ・周央サンゴ・東堂コハク]",audio:'sugar-bitter.mp3',subs:'sugar-bitter.srt',fill:'assets/ref/sugar/sugar-bitter.json',cover:'assets/ref/cast/sugar-0.png',lead:0,cast:'sugar',category:{"kind":"artist","label":"にじさんじ"}, originalArtist:"UNISON SQUARE GARDEN"},
-  {id:"ejzfqXA-bYY",title:"カオスが極まる [UNISON SQUARE GARDEN]",audio:'chaos-kiwamaru.mp3',subs:'chaos-kiwamaru.srt',fill:'assets/ref/bluelock/chaos-kiwamaru.json',cover:'assets/ref/cast/bluelock-0.png',lead:0,cast:'bluelock',category:{"kind":"anime","label":"ブルーロック"}},
-  {id:"ww6l18z-c5k",title:"Judgement [ASH DA HERO]",audio:'judgement.mp3',subs:'judgement.srt',fill:'assets/ref/bluelock/judgement.json',cover:'assets/ref/cast/bluelock-0.png',lead:0,cast:'bluelock',category:{"kind":"anime","label":"ブルーロック"}},
+  {id:"ejzfqXA-bYY",title:"カオスが極まる [UNISON SQUARE GARDEN]",audio:'chaos-kiwamaru.mp3',subs:'chaos-kiwamaru.srt',fill:'assets/ref/bluelock/chaos-kiwamaru.json',cover:'assets/ref/cast/bluelock-0-full.png',lead:0,cast:'bluelock',category:{"kind":"anime","label":"ブルーロック"}},
+  {id:"ww6l18z-c5k",title:"Judgement [ASH DA HERO]",audio:'judgement.mp3',subs:'judgement.srt',fill:'assets/ref/bluelock/judgement.json',cover:'assets/ref/cast/bluelock-0-full.png',lead:0,cast:'bluelock',category:{"kind":"anime","label":"ブルーロック"}},
   {id:"5mSQlVEgK9c",title:"スタートダッシュ! [WEST.]",audio:'start-dash.mp3',subs:'start-dash.srt',fill:'assets/ref/tsubasa/start-dash.json',cover:'assets/ref/cast/tsubasa-0.png',lead:0,cast:'tsubasa',category:{"kind":"anime","label":"キャプテン翼"}},
   {id:"ZjpvbDesYgA",title:"傷だらけの愛 [WEST.]",audio:'kizudarake.mp3',subs:'kizudarake.srt',fill:'assets/ref/tsubasa/kizudarake.json',cover:'assets/ref/cast/tsubasa-0.png',lead:0,cast:'tsubasa',category:{"kind":"anime","label":"キャプテン翼"}},
   {id:"AtcFRt_ygDQ",title:"燃えてヒーロー [はなまるレコード]",audio:'moete-hero.mp3',subs:'moete-hero.srt',fill:'assets/ref/tsubasa/moete-hero.json',cover:'assets/ref/cast/tsubasa-23.png',lead:23,cast:'tsubasa',category:{"kind":"anime","label":"キャプテン翼"}, originalArtist:"沖田浩之"},
@@ -728,26 +736,26 @@ const DEFAULT_SONGS = [
   {id:"St4t1ceSun",title:"スターチス [道明寺ここあ]",audio:'statice.mp3',subs:'statice.srt',fill:'assets/ref/riot/statice.json',cover:'assets/ref/cast/riotem-0.png',lead:12,cast:'riot'},
   {id:"Ke1kenSh0j0",title:"経験値上昇中☆ [藤都子]",audio:'keiken-shojo.mp3',subs:'keiken-shojo.srt',fill:'assets/ref/yumemita/keiken-shojo.json',cover:'assets/ref/cast/yumemita-3.png',lead:3,cast:'yumemita',category:{"kind":"artist","label":"夢限大みゅーたいぷ"},originalArtist:"みなみけ3姉妹"},
   {id:"PerfAreaCmpl",title:"Perfect-area complete! [松永依織]",audio:'perfect-area-complete.mp3',subs:'perfect-area-complete.srt',fill:'assets/ref/baka/perfect-area-complete.json',cover:'assets/ref/cast/baka-0.png',lead:0,cast:'baka',category:{"kind":"anime","label":"バカとテストと召喚獣"},originalArtist:"麻生夏子"},
-  {id:"SekaiHanaOnly",title:"世界に一つだけの花 [松永依織 カバー]",audio:'世界に一つだけの花.mp3',subs:'世界に一つだけの花.srt',fill:'assets/ref/blitzwing/fill-ja.json',cover:'assets/ref/cast/blitzwing-0.png',lead:0,cast:'blitzwing',category:{"kind":"artist","label":"RIOT MUSIC"},originalArtist:"SMAP"},
+  {id:"SekaiHanaOnly",title:"世界に一つだけの花 [松永依織 カバー]",audio:'世界に一つだけの花.mp3',subs:'世界に一つだけの花.srt',fill:'assets/ref/blitzwing/fill-ja.json',cover:'assets/ref/cast/blitzwing-0-full.png',lead:0,cast:'blitzwing',category:{"kind":"artist","label":"RIOT MUSIC"},originalArtist:"SMAP"},
   {id:"SarabaKinmoku",title:"さらば [長瀬有花 カバー]",audio:'saraba.mp3',subs:'saraba.srt',fill:'assets/ref/atashinchi/saraba.json',cover:'assets/ref/atashinchi/kv.png',lead:0,cast:'atashinchi',category:{"kind":"anime","label":"あたしンち"},originalArtist:"キンモクセイ"},
   {id:"IdnttyNagase",title:"アイデンティティ [長瀬有花 カバー]",audio:'identity.mp3',subs:'identity.srt',fill:'assets/ref/riot/identity.json',cover:'assets/ref/cast/nagase-0.png',lead:0,cast:'nagase',category:{"kind":"artist","label":"RIOT MUSIC"},originalArtist:"サカナクション"},
-  {id:"ClimaxJump",title:"Climax Jump [道明寺ここあ カバー]",audio:'climax-jump.mp3',subs:'climax-jump.srt',fill:'assets/ref/riot/climax-jump.json',cover:'assets/ref/cast/blitzwing-2.png',lead:0,cast:'blitzwing',category:{"kind":"artist","label":"RIOT MUSIC"},originalArtist:"AAA DEN-O form"},
+  {id:"ClimaxJump",title:"Climax Jump [道明寺ここあ カバー]",audio:'climax-jump.mp3',subs:'climax-jump.srt',fill:'assets/ref/riot/climax-jump.json',cover:'assets/ref/cast/blitzwing-2-full.png',lead:0,cast:'cocoa',category:{"kind":"artist","label":"RIOT MUSIC"},originalArtist:"AAA DEN-O form"},
   {id:"ZQ6iiPxKq_o",title:"世界でいちばん熱い夏 [八月のシンデレラナイン]",audio:'sekai-de-ichiban-atsui-natsu.mp3',subs:'sekai-de-ichiban-atsui-natsu.srt',fill:'assets/ref/hachinai/sekai-de-ichiban-atsui-natsu.json',cover:'assets/ref/hachinai/cover.png',lead:0,cast:'hachinai',category:{"kind":"game","label":"八月のシンデレラナイン"},originalArtist:"PRINCESS PRINCESS"},
   {id:"eKpZGE9ESpg",title:"星のダイアローグ [スタァライト九九組]",audio:'星のダイアローグ.mp3',subs:'星のダイアローグ.srt',fill:'assets/ref/revue/hoshi-no-dialogue.json',cover:'assets/ref/revue/cover.png',lead:0,cast:'revue',category:{"kind":"anime","label":"少女☆歌劇 レヴュースタァライト"}},
   {id:"Y9ianmItPbA",title:"Fly Me to the Star [スタァライト九九組]",audio:'Fly Me to the Star.mp3',subs:'Fly Me to the Star.srt',fill:'assets/ref/revue/fly-me-to-the-star.json',cover:'assets/ref/revue/cover.png',lead:0,cast:'revue',category:{"kind":"anime","label":"少女☆歌劇 レヴュースタァライト"}},
-  {id:"StarDivineFinale",title:"-Star Divine- フィナーレ [愛城華恋・神楽ひかり・天堂真矢・西條クロディーヌ]",audio:'star-divine-finale.mp3',subs:'star-divine-finale.srt',fill:'assets/ref/revue/star-divine.json',cover:'assets/ref/revue/cover.png',lead:0,cast:'revue',category:{"kind":"anime","label":"少女☆歌劇 レヴュースタァライト"}},
+  {id:"StarDivineFinale",title:"-Star Divine- フィナーレ [愛城華恋・神楽ひかり・天堂真矢・西條クロディーヌ]",audio:'star-divine-finale.mp3',subs:'star-divine-finale.srt',fill:'assets/ref/revue/star-divine.json',cover:'assets/ref/revue/cover.png',lead:0,cast:'revueFinale',category:{"kind":"anime","label":"少女☆歌劇 レヴュースタァライト"}},
   {id:"ZenryokuShonenTwinCrew",title:"全力少年 [TwinCrew]",audio:'全力少年.mp3',subs:'全力少年.srt',fill:'assets/ref/hachinai/zenryokushonen.json',cover:'assets/ref/hachinai/twincrew-cover.png',lead:0,cast:'twincrew',category:{"kind":"game","label":"八月のシンデレラナイン"},originalArtist:"スキマスイッチ"},
   {id:"ChanceRevengeOsamake",title:"Chance! & Revenge! [安月名莉子]",audio:'chance-revenge.mp3',subs:'chance-revenge.srt',fill:'assets/ref/osamake/chance-revenge.json',cover:'assets/ref/osamake/cover.png',lead:0,cast:'osamake',category:{"kind":"anime","label":"幼なじみが絶対に負けないラブコメ"},originalArtist:"安月名莉子"},
   {id:"NQEEnOFZxJE",title:"スプリングルズ・サワークリーム [伊東歌詞太郎]",audio:'スプリングルズ・サワークリーム.mp3',subs:'スプリングルズ・サワークリーム.srt',fill:'assets/ref/osamake/springrings.json',cover:'assets/ref/osamake/cover.png',lead:0,cast:'osamake',category:{"kind":"anime","label":"幼なじみが絶対に負けないラブコメ"},originalArtist:"伊東歌詞太郎"},
-  {id:"SenryakuRabukomiOsamake",title:"戦略的で予測不能なラブコメディのエンディング曲 [志田黒羽・可知白草]",audio:'osamake-ed.mp3',subs:'osamake-ed.srt',fill:'assets/ref/osamake/osamake-ed.json',cover:'assets/ref/osamake/ed-cover.png',lead:0,cast:'osamake',category:{"kind":"anime","label":"幼なじみが絶対に負けないラブコメ"}},
-  {id:"ParadiseSOSOsamake",title:"パラダイスSOS [志田黒羽・可知白草・桃坂真理愛]",audio:'パラダイスSOS.mp3',subs:'パラダイスSOS.srt',fill:'assets/ref/osamake/paradise-sos.json',cover:'assets/ref/osamake/paradise-sos-cover.png',lead:0,cast:'osamake',category:{"kind":"anime","label":"幼なじみが絶対に負けないラブコメ"}},
+  {id:"SenryakuRabukomiOsamake",title:"戦略的で予測不能なラブコメディのエンディング曲 [志田黒羽・可知白草]",audio:'osamake-ed.mp3',subs:'osamake-ed.srt',fill:'assets/ref/osamake/osamake-ed.json',cover:'assets/ref/osamake/ed-cover.png',lead:0,cast:'osamakeEd',category:{"kind":"anime","label":"幼なじみが絶対に負けないラブコメ"}},
+  {id:"ParadiseSOSOsamake",title:"パラダイスSOS [志田黒羽・可知白草・桃坂真理愛]",audio:'パラダイスSOS.mp3',subs:'パラダイスSOS.srt',fill:'assets/ref/osamake/paradise-sos.json',cover:'assets/ref/osamake/paradise-sos-cover.png',lead:0,cast:'osamakeTrio',category:{"kind":"anime","label":"幼なじみが絶対に負けないラブコメ"}},
   {id:"S3lf1shMobSeka",title:"selfish [安月名莉子]",audio:'selfish.mp3',subs:'selfish.srt',fill:'assets/ref/mobseka/selfish.json',cover:'assets/ref/mobseka/cover.png',lead:0,cast:'mobseka',category:{"kind":"anime","label":"乙女ゲー世界はモブに厳しい世界です"},originalArtist:"安月名莉子"},
   {id:"KigekiHoshinoGen",title:"喜劇 [星野源]",audio:'kigeki.mp3',subs:'kigeki.srt',fill:'assets/ref/forger/kigeki.json',cover:'assets/ref/forger/cover.png',lead:0,cast:'forger',category:{"kind":"anime","label":"SPY×FAMILY"},originalArtist:"星野源"},
   {id:"ShikisaiYama",title:"色彩 [yama]",audio:'shikisai.mp3',subs:'shikisai.srt',fill:'assets/ref/spyfamily/shikisai.json',cover:'assets/ref/spyfamily/cover.png',lead:0,cast:'spyfamily',category:{"kind":"anime","label":"SPY×FAMILY"},originalArtist:"yama"},
   {id:"DramaticGoddessCafe",title:"ドラマチック [女神のカフェテラス]",audio:'dramatic.mp3',subs:'dramatic.srt',fill:'assets/ref/goddess-cafe/dramatic.json',cover:'assets/ref/goddess-cafe/cover.png',lead:0,cast:'goddess',category:{"kind":"anime","label":"女神のカフェテラス"},originalArtist:"佐藤ミキ"},
   {id:"NacchattaGoddessCafe",title:"なっちゃった！ [アーリオ・オーリオ・エ・ペペロンチーノ]",audio:'natchatta.mp3',subs:'natchatta.srt',fill:'assets/ref/goddess-cafe/natchatta.json',cover:'assets/ref/goddess-cafe/cover.png',lead:0,cast:'goddess',category:{"kind":"anime","label":"女神のカフェテラス"},originalArtist:"アーリオ・オーリオ・エ・ペペロンチーノ"},
   {id:"SoldierGameRufome",title:"soldier game [rufome]",audio:'soldier-game.mp3',subs:'soldier-game.srt',fill:'assets/ref/rufome/soldier-game.json',cover:'assets/ref/rufome/cover.png',lead:0,cast:'rufome',category:{"kind":"anime","label":"ラブライブ！"},originalArtist:"西木野真姫・園田海未・絢瀬絵里"},
-  {id:"AmeagariMirai",title:"雨上がりのミライ [百瑠璃せいらん＆夢羽ヒメ＆庭咲ぴよ＆千鳥ひな]",audio:'ameagari.mp3',subs:'ameagari.srt',fill:'assets/ref/ameagari/ameagari.json',cover:'assets/ref/ameagari/kv.png',lead:0,cast:'ameagari',category:{"kind":"artist","label":"百瑠璃せいらん＆夢羽ヒメ＆庭咲ぴよ＆千鳥ひな"},originalArtist:"百瑠璃せいらん＆夢羽ヒメ＆庭咲ぴよ＆千鳥ひな"},
+  {id:"AmeagariMirai",title:"雨上がりのミライ [百瑠璃せいらん＆夢羽ヒメ＆庭咲ぴよ＆千鳥ひな]",audio:'ameagari.mp3',subs:'ameagari.srt',fill:'assets/ref/ameagari/ameagari.json',cover:'assets/ref/cast/ameagari-0-full.png',lead:0,cast:'ameagari',category:{"kind":"artist","label":"百瑠璃せいらん＆夢羽ヒメ＆庭咲ぴよ＆千鳥ひな"},originalArtist:"百瑠璃せいらん＆夢羽ヒメ＆庭咲ぴよ＆千鳥ひな"},
   {id:"ButaiShoujoKokoroe",title:"舞台少女心得 [スタァライト九九組]",audio:'舞台少女心得.mp3',subs:'舞台少女心得.srt',fill:'assets/ref/revue/shoujo-kokoroe.json',cover:'assets/ref/revue/cover.png',lead:0,cast:'revue',category:{"kind":"anime","label":"少女☆歌劇 レヴュースタァライト"}},
   {id:"EnterLvlEiparlida",title:"Enter [零]",audio:'Enter.mp3',subs:'Enter.srt',fill:'assets/ref/aparank/enter.json',cover:'assets/ref/aparank/cover.png',lead:0,cast:'aparank',category:{"kind":"anime","label":"Aランクパーティを離脱した俺は、元教え子たちと迷宮深部を目指す。"},originalArtist:"零"},
   {id:"TreasureChestNibel",title:"Treasure Chest [ニーベルン（田中有紀）]",audio:'Treasure Chest.mp3',subs:'Treasure Chest.srt',fill:'assets/ref/aparank/treasure-chest.json',cover:'assets/ref/aparank/cover.png',lead:6,cast:'aparank',category:{"kind":"anime","label":"Aランクパーティを離脱した俺は、元教え子たちと迷宮深部を目指す。"},originalArtist:"田中有紀"},
@@ -906,9 +914,8 @@ function audioUrl(id){
 function showCover(id){
   const c = $('#cover');
   c.hidden = !id;
-  c.classList.toggle('still',!!id && cfgOf(id).cast==='hatsuboshi');
   const cover = cfgOf(id).cover || (/^[\w-]{11}$/.test(id) ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null);
-  c.classList.toggle('portrait', !!cover?.startsWith('assets/ref/cast/') && cfgOf(id).cast!=='hatsuboshi');
+  c.classList.toggle('portrait', !!cover?.startsWith('assets/ref/cast/'));
   c.style.setProperty('--img', cover ? `url("${cover}")` : 'none');
 }
 $('#srcSeg').addEventListener('click', e => {
@@ -918,6 +925,27 @@ $('#srcSeg').addEventListener('click', e => {
   applySource(curSong, was, t);
 });
 const LEAD_NAMES = {
+  osamakeTrio:["志田黒羽","可知白草","桃坂真理愛"],
+  osamakeEd:["志田黒羽","可知白草","桃坂真理愛","丸末晴"],
+  revueFinale:["愛城華恋","神楽ひかり","天堂真矢","西條クロディーヌ"],
+  cocoa:["道明寺ここあ"],
+  fx:["福賀くるみ","小金萌智子","山師芽吹","高根やす子"],
+  osewa:["友成伊月","此花雛子","天王寺美麗","都島成香","鶴見静音","大将勝也","朝日花蓮","此花華玄"],
+  inside:["白河しらせ","ももしき","綿宮あひる","すいみゃ"],
+  riotemotions:["道明寺ここあ","芦澤サキ","松永依織","長瀬有花","凪原涼菜"],
+  baka:["吉井明久","姫路瑞希","島田美波","坂本雄二","木下秀吉","土屋康太","霧島翔子","清水美春","木下優子","島田葉月"],
+  atashinchi:["母","みかん","ユズヒコ","父"],
+  nagase:["長瀬有花"],
+  hachinai:["有原翼","東雲龍","野崎夕姫","河北智恵"],
+  revue:["愛城華恋","神楽ひかり","露崎まひる","西條クロディーヌ","天堂真矢","星見純那","大場なな","石動双葉","花柳香子","巴珠緒","音無いちえ","夢大路文","秋風塁","田中ゆゆ子","大月あるる","叶美空","野々宮ララフィン","恵比寿つかさ","胡蝶静羽","雪代晶","鳳ミチル","リュウ・メイファン","夢大路栞","鶴姫やちよ","高千穂ステラ","大賀美詩呂","小鳩良子","海辺みんく","森保クイナ","柳小春","南風涼","穂波氷雨","える"],
+  twincrew:["神宮寺小也香","牧野花"],
+  osamake:["丸末晴","志田黒羽","可知白草","桃坂真理愛","甲斐哲彦"],
+  mobseka:["リオン・フォウ・バルトファルト","オリヴィア","アンジェリカ・ラファ・レッドグレイブ","マリエ・フォウ・ラーファン","ユリウス・ラファ・ホルファート","ジルク・フィア・マーモリア","ブラッド・フォウ・フィールド","ルクシオン","クリス・フィア・アークライト"],
+  forger:["ロイド・フォージャー","ヨル・フォージャー","アーニャ・フォージャー","ボンド・フォージャー"],
+  spyfamily:["ロイド・フォージャー","アーニャ・フォージャー","ヨル・フォージャー","ユーリ・ブライア"],
+  rufome:["五十嵐梨花","倉持みると","ソフィア・ヴァレンタイン"],
+  ameagari:["百瑠璃せいらん","千鳥ひな","庭咲ぴよ","夢羽ヒメ"],
+  aparank:["ユーク","マリナ","シルク","レイン","ネネ","ジェミー","ニーベルン","サイモン","バリー","カミラ","ベンウッド","ママル","サーガ","ロゥゲ","マニエラ","マストマ","ビンセント五世","キャメラット君","セルフィーちゃん","レディ・ペルセポネ"],
   gnosina:['巫てんり','セレナーデ・オックスブラッド','音ノ乃のの','松永依織','涼海ネモ','千代浦蝶美'],
   gnosina1:['久遠たま','獅子神レオナ','YuNi','KMNZ LITA','KMNZ LIZ','朝ノ瑠璃','ChumuNote'],
   gnosinaBeyond:['久遠たま','詩趣ミンゴス','松永依織','千代浦蝶美','よしか⁂','天羽しろっぷ'],
@@ -1370,7 +1398,7 @@ function fitLyricText(el, kind = ''){
   probe.remove();
   el.style.setProperty('--scale', prefs.scale);
   el.style.setProperty('--fit', Math.max(.2, fit));
-  const used = el.getBoundingClientRect().width;
+  const used = el.offsetWidth;
   if(used > availableWidth + 1){
     el.style.setProperty('--fit', Math.max(.2, fit * (availableWidth - 2) / used));
   }
@@ -1400,10 +1428,19 @@ function fitDisplayedLyrics(){
   fitLyricText(nextZhEl, 'zhpreview');
   capGloss(nextZhEl, nextEl);
 }
+// 舞者腳底在 54% 高度附近。將整組歌詞限制在下方 38%，含換行與下一句。
+// offsetHeight 量的是縮放前高度，避免重複調整時越縮越小。
+const lyricStack = $('#lyrics');
+const fitStack = new ResizeObserver(() => {
+  const fit = Math.min(1, stage.clientHeight * .38 / Math.max(1, lyricStack.offsetHeight));
+  lyricStack.style.setProperty('--stack-fit', fit);
+});
+fitStack.observe(stage);
+fitStack.observe(lyricStack);
 document.fonts?.ready.then(fitDisplayedLyrics);
 function showLine(L){
   curLine = L; redraw = false;
-  if(curWrap){ const old = curWrap; old.classList.add('leave'); setTimeout(() => old.remove(), 320); curWrap = null; curEl = null; curZh = null; }
+  if(curWrap){ curWrap.remove(); curWrap = null; curEl = null; curZh = null; }
   if(L && L.text){
     const k = timed.indexOf(L), hue = HUES[k % HUES.length];
     const wrap = document.createElement('div');
@@ -1452,7 +1489,7 @@ function setProgressTimes(el, now){
   const cs = el._chars, times = el._times, n = cs.length;
   for(let i = 0; i < n; i++){
     const tm = times[i];
-    const c = tm ? +clamp((now - tm[0])/Math.max(.04, tm[1] - tm[0]), 0, 1).toFixed(3) : 0;
+    const c = tm ? +clamp((now - tm[0])/Math.max(.001, tm[1] - tm[0]), 0, 1).toFixed(3) : 0;
     if(c !== cs[i]._c){ cs[i]._c = c; cs[i].style.setProperty('--c', c); }
   }
   if(curZh){
@@ -1461,7 +1498,7 @@ function setProgressTimes(el, now){
     for(let i = 0; i < all.length; i++){
       const tm = all[i];
       if(now < tm[0]) break;
-      if(now < tm[1]){ p = (i + (now - tm[0])/Math.max(.04, tm[1] - tm[0]))/all.length; break; }
+      if(now < tm[1]){ p = (i + (now - tm[0])/Math.max(.001, tm[1] - tm[0]))/all.length; break; }
       p = (i + 1)/all.length;
     }
     curZh.style.setProperty('--p', clamp(p, 0, 1).toFixed(3));
@@ -1709,7 +1746,10 @@ function toast(s){ const el = $('#toast'); el.textContent = s; el.classList.add(
 
 /* ---------------- boot ---------------- */
 syncOpts();
-const firstId = songs.some(s => s.id === prefs.lastSong) ? prefs.lastSong : (orderedSongs()[0] || DEFAULT_SONGS[0]).id;
+const trackNumber = Number(new URLSearchParams(location.search).get('track'));
+const linkedSong = SongOrder.categories(DEFAULT_SONGS).flatMap(group => group.items)[trackNumber - 1];
+const firstId = [linkedSong?.id, prefs.lastSong].find(id => songs.some(s => s.id === id)) ||
+  (orderedSongs()[0] || DEFAULT_SONGS[0]).id;
 mediaKey = 'yt:' + firstId;
 preloadFiles().then(() => playSong(firstId, false));
 if(location.protocol === 'file:') showMsg('YouTube 需要透過網址開啟本頁，請在這個資料夾執行：<br><code>python3 -m http.server 8765</code><br>再打開 http://localhost:8765');

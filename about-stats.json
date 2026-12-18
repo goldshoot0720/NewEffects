@@ -1,0 +1,44 @@
+{
+  "tracks": 264,
+  "duration": "16:47:49",
+  "files": 297,
+  "code": 44312,
+  "languages": [
+    {
+      "name": "JavaScript",
+      "lines": 28197
+    },
+    {
+      "name": "Python",
+      "lines": 7368
+    },
+    {
+      "name": "HTML",
+      "lines": 3643
+    },
+    {
+      "name": "C/C++ Header",
+      "lines": 2202
+    },
+    {
+      "name": "CSS",
+      "lines": 1888
+    },
+    {
+      "name": "C++",
+      "lines": 404
+    },
+    {
+      "name": "Objective-C++",
+      "lines": 280
+    },
+    {
+      "name": "Shell",
+      "lines": 173
+    },
+    {
+      "name": "Swift",
+      "lines": 157
+    }
+  ]
+}
