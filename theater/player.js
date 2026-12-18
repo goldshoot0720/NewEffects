@@ -138,6 +138,10 @@
           if (cache.get(index) !== image) return
           cache.delete(index)
           if (current === index && images === selectSheet && version === 'art') {
+            if (film.illustratedOnly) {
+              status.textContent = '分鏡未載入，請重新整理頁面。'
+              return
+            }
             images = null
             setVersion('code')
             status.textContent = '分鏡圖未載入，已切換至程式碼影片。'
@@ -178,6 +182,7 @@
   }
   // Canvas scenes use the original audio clock. Metal has its own synchronized audio and picture.
   function setVersion(next, newFilm = false) {
+    if (film.illustratedOnly) next = 'art'
     if (!newFilm && next === version) return
     const useVideo = next === 'metal'
     const target = useVideo ? video : audio
@@ -226,8 +231,9 @@
     if (useVideo) return
     if (version === 'art' && !images) images = storyboard(key)
     const picture = version === 'art' ? images : null
-    render =
-      film.shots || film.panels
+    render = film.createScene
+      ? film.createScene(frame, film, picture)
+      : film.shots || film.panels
         ? createConcertScene(frame, film, picture)
         : scene(frame, film.scene, film.cues, picture)
     paint(true)
@@ -238,7 +244,8 @@
       const id = link.hash.slice(1)
       const img = link.querySelector('img')
       const [sheet, panel] = theaterFilms[id].poster
-      const useVideo = version === 'metal' || (version === 'code' && !!theaterFilms[id].panels)
+      const useVideo = !theaterFilms[id].illustratedOnly &&
+        (version === 'metal' || (version === 'code' && !!theaterFilms[id].panels))
       const src = useVideo ? poster(id) : pathFor(id, sheet + '.webp')
       if (img.getAttribute('src') === src) continue
       img.classList.toggle('metalPoster', useVideo || !!theaterFilms[id].track)
@@ -266,13 +273,15 @@
   }
   function showProgram() {
     $('plot').hidden = !film.panels
-    if (film.panels) {
+    $('versions').hidden = !!film.illustratedOnly
+    $('sourcePV').hidden = !film.source && !film.track
+    if (film.panels && (film.source || film.track)) {
       $('sourcePV').href = film.source || 'pv.html?track=' + film.track
       $('sourcePV').textContent = film.source ? '原曲影片 ↗' : '原曲 PV ' + film.track + ' ↗'
     }
     screen.style.setProperty('--ratio', frame.width + ' / 1080')
     video.setAttribute('aria-label', film.description + '（含內嵌字幕）')
-    const story = key === 'exam'
+    const story = !!film.story
     $('programFilter').hidden = story
     const list = new URLSearchParams(location.search).get('list')
     $('programFilter').value = !story && list === 'episodes' ? 'episodes' : 'all'
@@ -281,13 +290,13 @@
     $('title').textContent = film.title
     $('byline').textContent = film.subtitle
     $('program').textContent = section
-    $('cueHeading').textContent = story ? '逐句台詞' : '逐句歌詞'
+    $('cueHeading').textContent = story && !film.bilingual ? '逐句台詞' : '逐句歌詞'
     $('cc').title = film.bilingual ? '顯示或關閉日文與繁體中文字幕' : '顯示或關閉繁體中文字幕'
     $(story ? 'storyLink' : 'musicLink').setAttribute('aria-current', 'page')
     $(story ? 'musicLink' : 'storyLink').removeAttribute('aria-current')
     const rows = []
     for (const [id, item] of Object.entries(theaterFilms)) {
-      if ((id === 'exam') !== story) continue
+      if (!!item.story !== story) continue
       const a = document.createElement('a'),
         picture = document.createElement('span'),
         img = new Image()

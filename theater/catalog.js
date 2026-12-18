@@ -1047,6 +1047,7 @@ const theaterFilms = {
     ],
   },
   exam: {
+    story: true,
     title: '高考三級資訊處理榜首鋒兄小劇場',
     subtitle: '高考三級越野拉力賽',
     scene: 'a',
