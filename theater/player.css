@@ -95,6 +95,8 @@ nav a[aria-current] {
   color: var(--accent);
 }
 .back {
+  display: flex;
+  gap: clamp(12px, 3vw, 24px);
   margin-left: auto;
   color: var(--muted);
 }
