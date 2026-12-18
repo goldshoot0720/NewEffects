@@ -43,7 +43,7 @@
 
 ## 歌曲清單
 
-**共 303 個可播放版本，涵蓋 302 個不同曲名，總時長 19:24:43。** 各版本按播放器的分類與曲目順序編為 01–303，點選歌名即可播放。
+**共 304 個可播放版本，涵蓋 303 個不同曲名，總時長 19:29:02。** 各版本按播放器的分類與曲目順序編為 01–304，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -351,6 +351,7 @@
 | 301 | [楽しきトキメキ](https://neweffects.vercel.app/pv.html?track=301) | にゅーろん★くりぃむそふと |
 | 302 | [進化系Girl](https://neweffects.vercel.app/pv.html?track=302) | にゅーろん★くりぃむそふと |
 | 303 | [はれるかなぁ](https://neweffects.vercel.app/pv.html?track=303) | 椎名心実（CV：佐藤聡美） |
+| 304 | [爆竜戦隊アバレンジャー](https://neweffects.vercel.app/pv.html?track=304) | 初瀬川岬×神代銀河 |
 
 ```bash
 ./serve.sh
@@ -362,35 +363,39 @@ macOS 也可雙擊 `啟動播放器.command`，會在終端機啟動伺服器並
 
 ## 尚未加入播放清單的歌曲
 
-下列 25 個音檔已放在 `audio/`，但還沒寫進播放器的播放清單（`pv.js` 的 `SONGS` 與 `v2.html` 的 `DEFAULT_SONGS`），所以網站上沒有曲號、也點不到。曲名與演唱者取自音檔本身的 ID3 標籤，時長由 ffprobe 量測；「素材」欄列出已經備妥、可以直接開工的部分，`.zwork/` 是本機暫存、不進版控。
+還有 27 首錄音待加入兩個播放器。
 
-| 曲名 | 演唱／版本 | 時長 | 音檔 | 素材 |
-| --- | --- | ---: | --- | --- |
-| 爆竜戦隊アバレンジャー | 遠藤正明 // covered by 初瀬川岬×神代銀河 | 4:20 | `abaranger.mp3` | 字幕、填色時間軸、日中歌詞 |
-| 「CHANGE!!!!」 | アイドルマスター 765PRO ALLSTARS／蓮ノ空女学院スクールアイドルクラブ | 5:21 | `change-hasunosora.mp3` | `.zwork/change` |
-| ムリムリ進化論 | ナナヲアカリ × TVアニメ「わたしが恋人になれるわけないじゃん、ムリムリ!」 | 3:17 | `flirtflirt.mp3` | 角色立繪 26 張（`cast.json` 的 `flirtflirt` 群） |
-| 不完全燃焼 | 石川智晶 // covered by 凪原涼菜 | 4:05 | `fukanzen-nensho.mp3` | 日中歌詞、`.zwork/fukanzen-nensho` |
-| ぐろーりーぐろーいん☆DAYS | ミルキィホームズ | 3:30 | `guroori-gurooin-days.mp3` | 日中歌詞 |
-| はかりたい好感度 | marika thitose maayauthida | 3:47 | `hakari-tai-koufido.mp3` | 日中歌詞 |
-| 「ハッピーシンセサイザ」 | スリーズブーケが歌ってみた | 1:53 | `happy-synthesizer.mp3` | `.zwork/happy-synth` |
-| 恋の魔法 | Orange blossom、青柳柑奈(CV:MAKO)、藁園文花(CV:石川綾乃) | 4:35 | `koi-no-mahou.mp3` | 字幕、填色時間軸 |
-| コンビニバイト feat.かぴ | かぴ【HoneyWorks】 | 3:00 | `konbini-baito.mp3` | 字幕、填色時間軸 |
-| ミギヒダリ | 長瀬有花 | 3:03 | `migi-hidari.mp3` | 日中歌詞、`.zwork/migi-hidari` |
-| ミルキィ A GO GO | ミルキィホームズ | 4:13 | `milky-a-go-go.mp3` | `.zwork/milkyago`、`.zwork/milkyed` |
-| ミラクルショッピング ～ドン・キホーテのテーマ～ | 蓮ノ空女学院スクールアイドルクラブ | 3:58 | `miracle-shopping.mp3` | `.zwork/miracle-shopping` |
-| セイシュンビギナー! | フェザーズ | 3:27 | `seishun-beginner.mp3` | 日中歌詞、`.zwork/seishun` |
-| Snow halation | 蓮ノ空女学院スクールアイドルクラブが歌ってみた | 2:19 | `snow-halation.mp3` | ASR 稿、`.zwork/snowhalation` |
-| 添い遂げYO-YO!! | 正蔵(CV:三木眞一郎)＆イネ(CV:能登麻美子) | 3:48 | `soi-tosuge-yoyo.mp3` | — |
-| 大河よ共に泣いてくれ | Poppin'Party（Cover） | 3:28 | `taiga-tomo-ni-naite-kure.mp3` | `.zwork/taiga` |
-| トリセツ | 西野カナ // covered by 桜沢花音 | 4:15 | `torisetsu.mp3` | 字幕、填色時間軸、日中歌詞 |
-| 魚心くんソング | ゆきのかばん | 4:13 | `uogokoro-kun-song.mp3` | `.zwork/uogokoro` |
-| Whodunit night | Tantei Opera Milky Holmes Alternative ONE OP/ED | 3:40 | `whodunit-night.mp3` | 日中歌詞、`.zwork/whodunit` |
-| 始まりは君の空 | Liella! DOLLCHESTRAが歌ってみた | 2:17 | `始まりは君の空.mp3` | `.zwork/hajimari` |
-| まどろみの約束 | 凪砂 NAGISA／魅音モモキュ（氷菓 cover） | 4:27 | `まどろみの約束 ⧸ 氷菓 cover by【凪砂 NAGISA、魅音モモキュ】.mp3` | — |
-| changes | Base Ball Bear | 5:07 | `changes.mp3` | — |
-| ぴてぃぱてぃサバイバード | ChieGuevara（さばげぶっ！） | 4:05 | `pitipati-survivor.mp3` | 日中歌詞 |
-| オー・シャンゼリゼ | 午前二時のねむ cover | 3:17 | `オー・シャンゼリゼ covered by 午前二時のねむ.mp3` | — |
-| 弾けろ!しーきゅーぶ! | ステラ女学院高等科C3部 | 3:53 | `弾けろ!しーきゅーぶ!.mp3` | 填色時間軸 |
+| 曲名 | 演唱／版本 | 音檔 |
+| --- | --- | --- |
+| 明日でいいから | Happy Clover | `ashitadeiikara-happy-clover.mp3` |
+| CHANGE!!!! | 蓮ノ空女学院スクールアイドルクラブ | `change-hasunosora.mp3` |
+| changes | Base Ball Bear | `changes.mp3` |
+| ムリムリ進化論 | ナナヲアカリ | `flirtflirt.mp3` |
+| 不完全燃焼 | 凪原涼菜 カバー | `fukanzen-nensho.mp3` |
+| ぐろーりーぐろーいん☆DAYS | ミルキィホームズ | `guroori-gurooin-days.mp3` |
+| はかりたい好感度 | 千歳茉莉花（CV：内田真礼） | `hakari-tai-koufido.mp3` |
+| ハッピーシンセサイザ | スリーズブーケ | `happy-synthesizer.mp3` |
+| 恋の魔法 | Orange blossom（青柳柑奈・藁園文花） | `koi-no-mahou.mp3` |
+| コンビニバイト feat.かぴ | かぴ | `konbini-baito.mp3` |
+| ミチノチモシーキミノキモチ | チモシー（CV：森永千才） | `michi-no-timothy-kimino-kimochi.mp3` |
+| ミギヒダリ | 長瀬有花 | `migi-hidari.mp3` |
+| ミルキィ A GO GO | ミルキィホームズ | `milky-a-go-go.mp3` |
+| ミラクルショッピング ～ドン・キホーテのテーマ～ | みらくらぱーく！ | `miracle-shopping.mp3` |
+| ぴてぃぱてぃサバイバード | ゲスかわ☆ガールズ | `pitipati-survivor.mp3` |
+| PUNCH☆MIND☆HAPPINESS | Happy Clover | `punch-mind-happiness.mp3` |
+| セイシュンビギナー！ | フェザーズ | `seishun-beginner.mp3` |
+| Snow halation | 蓮ノ空女学院スクールアイドルクラブ | `snow-halation.mp3` |
+| 添い遂げYO-YO!! | 正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子） | `soi-tosuge-yoyo.mp3` |
+| 大河よ共に泣いてくれ | Poppin'Party カバー | `taiga-tomo-ni-naite-kure.mp3` |
+| トリセツ | 桜沢花音 カバー | `torisetsu.mp3` |
+| 魚心くんソング | ゆきのかばん | `uogokoro-kun-song.mp3` |
+| Whodunit night | ミルキィホームズ | `whodunit-night.mp3` |
+| まどろみの約束 | 凪砂＆魅音モモキュ カバー | `まどろみの約束 ⧸ 氷菓 cover by【凪砂 NAGISA、魅音モモキュ】.mp3` |
+| オー・シャンゼリゼ | 午前二時のねむ ver. | `オー・シャンゼリゼ covered by 午前二時のねむ.mp3` |
+| 始まりは君の空 | DOLLCHESTRA | `始まりは君の空.mp3` |
+| 弾けろ！しーきゅーぶ！ | ステラ女学院高等科C3部 | `弾けろ!しーきゅーぶ!.mp3` |
+
+《ドライブイン鳥》、《イカの魂無駄にはしない》和《DEAD or RAP！！！》由[鋒兄劇場](https://neweffects.vercel.app/theater.html#exam)播放，保留在音檔目錄，不列入一般播放清單。
 
 `audio/` 裡 5 個位元重複的檔名已移除（`-Star Divine- フィナーレ.mp3`、`thankful.mp3`、`田中有紀「Treasure Chest」MUSIC VIDEO.mp3`、`零 L.E.I ⧸ Enter（Animation Music Video）.mp3`、`ムリムリ進化論.mp3`），播放清單用的是 `star-divine-finale.mp3`、`egatae.mp3`、`Treasure Chest.mp3`、`Enter.mp3`、`flirtflirt.mp3`。
 
