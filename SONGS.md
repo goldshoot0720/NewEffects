@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 312 個不同曲名、313 個可播放版本，總時長 20:05:27。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 313 個不同曲名、314 個可播放版本，總時長 20:08:27。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -316,3 +316,4 @@
 | 311 | [ぐろーりーぐろーいん☆DAYS](https://neweffects.vercel.app/pv.html?track=311) | ミルキィホームズ |
 | 312 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=312) | 千歳茉莉花（CV：内田真礼） |
 | 313 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=313) | Orange blossom（青柳柑奈・藁園文花） |
+| 314 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=314) | かぴ |
