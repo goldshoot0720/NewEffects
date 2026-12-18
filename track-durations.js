@@ -15,6 +15,7 @@ window.TrackSeconds = Object.freeze({
   "Forever＆ever.mp3": 256.92,
   "HELLO HERO [御社 智ver.].mp3": 283.24,
   "INSIDE IDENTITY.mp3": 260.365354,
+  "LOVE 2000.mp3": 263.546021,
   "Love & Joy.mp3": 232.199563,
   "MIRROR.mp3": 225.573333,
   "PLAY THE GAME.mp3": 248.893333,

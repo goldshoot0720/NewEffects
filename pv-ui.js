@@ -188,7 +188,7 @@
         ['lily', '星川リリィ', '7.php'],
       ],
     },
-    hyouka: {
+    kotenbu: {
       url: 'https://kotenbu.com/chara/',
       credit: '©米澤穂信・角川書店／神山高校古典部OB会',
       // 官方角色頁是一張三面設定圖，圖檔取自京都アニメーション的角色頁。

@@ -6,7 +6,7 @@
 // 開場與幾處和聲才轉得出原文。
 //
 // 輸入： .zwork/yasashisa/source.mp3
-//       assets/ref/hyouka/yasashisa-ja.txt（歌詞提示詞）
+//       assets/ref/kotenbu/yasashisa-ja.txt（歌詞提示詞）
 // 輸出： .zwork/yasashisa/prompt-multi.json   帶提示詞的視窗 token
 //
 // 用法：node tools/probe-yasashisa-prompt.mjs
@@ -23,7 +23,7 @@ const MODEL = path.join(os.homedir(), '.cache/whisper-models/ggml-large-v3-turbo
 const WCLI = '/opt/homebrew/bin/whisper-cli';
 const FFMPEG = '/opt/homebrew/bin/ffmpeg';
 
-const PROMPT = fs.readFileSync(path.join(root, 'assets/ref/hyouka/yasashisa-ja.txt'), 'utf8')
+const PROMPT = fs.readFileSync(path.join(root, 'assets/ref/kotenbu/yasashisa-ja.txt'), 'utf8')
   .replace(/\n+/g, ' ')
   .replace(/[?？]/g, ' ');
 

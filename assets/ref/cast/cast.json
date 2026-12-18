@@ -14774,72 +14774,6 @@
    "portrait": 941
   }
  ],
- "hyouka": [
-  {
-   "name": "折木奉太郎",
-   "sheet": "hyouka/hotaro.png",
-   "file": "hyouka-0.png",
-   "intact": true,
-   "w": 128,
-   "h": 460,
-   "headX": 61,
-   "headY": 52,
-   "source": [
-    56,
-    24
-   ],
-   "cv": "中村悠一",
-   "portrait": 942
-  },
-  {
-   "name": "千反田える",
-   "sheet": "hyouka/eru.png",
-   "file": "hyouka-1.png",
-   "intact": true,
-   "w": 167,
-   "h": 413,
-   "headX": 90,
-   "headY": 47,
-   "source": [
-    37,
-    71
-   ],
-   "cv": "佐藤聡美",
-   "portrait": 943
-  },
-  {
-   "name": "福部里志",
-   "sheet": "hyouka/satoshi.png",
-   "file": "hyouka-2.png",
-   "intact": true,
-   "w": 129,
-   "h": 432,
-   "headX": 68,
-   "headY": 49,
-   "source": [
-    56,
-    52
-   ],
-   "cv": "阪口大助",
-   "portrait": 944
-  },
-  {
-   "name": "伊原摩耶花",
-   "sheet": "hyouka/mayaka.png",
-   "file": "hyouka-3.png",
-   "intact": true,
-   "w": 170,
-   "h": 377,
-   "headX": 111,
-   "headY": 44,
-   "source": [
-    14,
-    107
-   ],
-   "cv": "茅野愛衣",
-   "portrait": 945
-  }
- ],
  "makeine": [
   {
    "name": "八奈見杏菜",
@@ -14888,6 +14822,72 @@
     199
    ],
    "portrait": 948
+  }
+ ],
+ "kotenbu": [
+  {
+   "name": "折木奉太郎",
+   "sheet": "kotenbu/hotaro.png",
+   "file": "kotenbu-0.png",
+   "intact": true,
+   "w": 128,
+   "h": 460,
+   "headX": 61,
+   "headY": 52,
+   "source": [
+    56,
+    24
+   ],
+   "cv": "中村悠一",
+   "portrait": 949
+  },
+  {
+   "name": "千反田える",
+   "sheet": "kotenbu/eru.png",
+   "file": "kotenbu-1.png",
+   "intact": true,
+   "w": 167,
+   "h": 413,
+   "headX": 90,
+   "headY": 47,
+   "source": [
+    37,
+    71
+   ],
+   "cv": "佐藤聡美",
+   "portrait": 950
+  },
+  {
+   "name": "福部里志",
+   "sheet": "kotenbu/satoshi.png",
+   "file": "kotenbu-2.png",
+   "intact": true,
+   "w": 129,
+   "h": 432,
+   "headX": 68,
+   "headY": 49,
+   "source": [
+    56,
+    52
+   ],
+   "cv": "阪口大助",
+   "portrait": 951
+  },
+  {
+   "name": "伊原摩耶花",
+   "sheet": "kotenbu/mayaka.png",
+   "file": "kotenbu-3.png",
+   "intact": true,
+   "w": 170,
+   "h": 377,
+   "headX": 111,
+   "headY": 44,
+   "source": [
+    14,
+    107
+   ],
+   "cv": "茅野愛衣",
+   "portrait": 952
   }
  ]
 }

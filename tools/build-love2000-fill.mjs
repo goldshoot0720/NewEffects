@@ -52,9 +52,12 @@ const FULL = {
   //    只有句尾的「どうでもいい話」有 whisper 的逐字時間。
   2: [
     [56.81, 57.21], [57.21, 57.58], [57.58, 57.95],   // 悲しい
-    [57.95, 58.15], [58.15, 58.35], [58.35, 58.55], [58.55, 58.75],  // ニュース
-    [58.75, 59.01],                                   // と
-    [59.01, 59.85], [59.85, 60.70], [60.70, 61.55], [61.55, 62.00],  // どうでもいい話
+    [57.95, 58.05], [58.05, 58.15], [58.15, 58.25], [58.25, 58.40],  // NEWS
+    [58.40, 59.01],                                   // と
+    [59.01, 59.43], [59.43, 59.85],                  // どう
+    [59.85, 60.28], [60.28, 60.70],                  // でも
+    [60.70, 61.13], [61.13, 61.55],                  // いい
+    [61.55, 62.00],                                  // 話
   ],
 };
 
@@ -192,17 +195,22 @@ for (const [ai, lj] of align(A, L)) anchors.set(lj, {s: A[ai].s, e: A[ai].e});
 const lines = [];
 for (let i = 0; i < ja.length; i++) {
   const start = mapped[i].time;
-  // 下一個事件（下一句或間奏標記）就是這句的收尾。
+  // 這一句唱到哪裡：往後掃到下一個事件為止。
+  // LRC 的空白行是間奏標記，標記前的歌聲到那裡就結束；
+  // 沒有間奏標記時，這一句唱到下一句 LRC 的起唱為止。
+  const limit = i + 1 < mapped.length ? mapped[i + 1].index : entries.length;
   let end = null;
-  for (let j = mapped[i].index + 1; j < entries.length; j++) {
-    end = entries[j].t;
-    break;
+  for (let j = mapped[i].index + 1; j < limit; j++) {
+    if (!entries[j].text) { end = entries[j].t; break; }   // 間奏標記
   }
   if (end === null) {
-    // 最後一句：以 whisper 認到的最後一個字為準（幻聽已排除）。
-    const idxs = L.map((x, k) => x.li === i ? k : -1).filter(k => k >= 0);
-    const last = idxs.filter(k => anchors.has(k)).pop();
-    end = last ? anchors.get(last).e : start + 4;
+    if (i + 1 < mapped.length) end = entries[limit].t;
+    else {
+      // 最後一句：以 whisper 認到的最後一個字為準（幻聽已排除）。
+      const idxs = L.map((x, k) => x.li === i ? k : -1).filter(k => k >= 0);
+      const last = idxs.filter(k => anchors.has(k)).pop();
+      end = last ? anchors.get(last).e : start + 4;
+    }
   }
   end = Math.max(start + 0.5, end - 0.05);
 
@@ -232,11 +240,10 @@ for (let i = 0; i < ja.length; i++) {
     const first = times[0][0];
     const shift = start - first;
     for (const p of times) { p[0] += shift; p[1] += shift; }
-    // 收尾對齊到 LRC 的下一個事件。
+    // 收尾對齊到 LRC 的下一個事件：整句縮放成[start, end]。
     const last = times[times.length - 1];
-    const tail = end - last[1];
-    if (tail > 0.02) {
-      const scale = (end - times[0][0]) / Math.max(0.01, last[1] - times[0][0]);
+    if (last[1] > times[0][0] + 0.01) {
+      const scale = (end - times[0][0]) / (last[1] - times[0][0]);
       for (const p of times) {
         p[0] = times[0][0] + (p[0] - times[0][0]) * scale;
         p[1] = times[0][0] + (p[1] - times[0][0]) * scale;

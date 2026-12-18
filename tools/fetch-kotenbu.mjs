@@ -16,16 +16,16 @@ const CHARS = [
   ['mayaka',  'ibara',     'mayaka',  '伊原摩耶花', '茅野愛衣'],
 ];
 
-// 輸出： assets/ref/hyouka/<key>-NN.png   官方三視圖（01 正面／02 側面／03 背面）
-//        assets/ref/hyouka/cast-meta.json  角色名、聲優、官方頁
+// 輸出： assets/ref/kotenbu/<key>-NN.png   官方三視圖（01 正面／02 側面／03 背面）
+//        assets/ref/kotenbu/cast-meta.json  角色名、聲優、官方頁
 //
-// 用法：node tools/fetch-hyouka.mjs
+// 用法：node tools/fetch-kotenbu.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = path.join(root, 'assets/ref/hyouka');
+const OUT = path.join(root, 'assets/ref/kotenbu');
 const BASE = 'https://www.kyotoanimation.co.jp/kotenbu/img/character';
 const PAGES = 'https://kotenbu.com/chara';
 
@@ -48,8 +48,8 @@ for (const [key, dir, page, name, cv] of CHARS) {
     page: `${PAGES}/${page}.html`,
     source: `/kotenbu/img/character/${dir}/01.png`,
   });
-  console.log(`→ assets/ref/hyouka/${key}-01..03.png  ${name}（${cv}）`);
+  console.log(`→ assets/ref/kotenbu/${key}-01..03.png  ${name}（${cv}）`);
 }
 
 fs.writeFileSync(path.join(OUT, 'cast-meta.json'), JSON.stringify(meta, null, 1) + '\n');
-console.log('→ assets/ref/hyouka/cast-meta.json');
+console.log('→ assets/ref/kotenbu/cast-meta.json');

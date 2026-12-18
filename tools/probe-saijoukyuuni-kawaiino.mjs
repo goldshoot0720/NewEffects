@@ -8,10 +8,18 @@
 //   prompt 每 25 秒開一個不重疊視窗，並把歌詞當成 whisper 的提示詞，
 //          讓它依歌詞轉出正確的字。
 //
-// 用法：node tools/probe-saijoukyuuni-kawaiino.mjs [plain|prompt]
+// 用法：node tools/probe-saijoukyuuni-kawaiino.mjs [plain|fine|prompt|spot|merge]
+//   plain  30 秒視窗、15 秒步進（重疊），靠 margin 去重。
+//   fine   12 秒不重疊視窗。重疊區兩個視窗會各聽一次、時間還會差幾秒，
+//          而 DTW 在快要唱完的視窗尾端會把整句攤開（這首歌的「もう気づいてる…」
+//          就被攤成 15.4→26.6 秒，實際上是 27 秒才開口），所以再跑一輪不重疊的。
+//   prompt 25 秒不重疊視窗，並把歌詞當提示詞，讓 whisper 依歌詞轉字。
+//          提示詞只幫忙認字，時間仍會被提示詞帶著走，不能當落點用。
+//   spot   針對懷疑的段落重聽，視窗範圍寫在 SPOTS 裡（該段落前後都有內容，
+//          DTW 不會把句子攤開）。
+//   merge  只把已存在的視窗檔合併，不重跑 whisper。
 // 輸入： .zwork/saijoukyuuni-kawaiino/source.mp3
-// 輸出： .zwork/saijoukyuuni-kawaiino/asr-multi.json      + asr-merged.json
-//        .zwork/saijoukyuuni-kawaiino/prompt-multi.json   + prompt-merged.json
+// 輸出： .zwork/saijoukyuuni-kawaiino/{asr,fine,prompt}-merged.json
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -31,8 +39,14 @@ const FFPROBE = '/opt/homebrew/bin/ffprobe';
 
 const TOTAL = Number(execFileSync(FFPROBE, ['-v', 'error', '-show_entries', 'format=duration',
                                             '-of', 'csv=p=0', AUDIO]).toString().trim());
-const CHUNK = MODE === 'prompt' ? 25 : 30;
-const STEP = MODE === 'prompt' ? 25 : 15;
+const WINDOWS = {plain: [30, 15], fine: [12, 12], prompt: [25, 25]};
+const [CHUNK, STEP] = WINDOWS[MODE] || WINDOWS.plain;
+const TAG_MAP = {plain: 'asr', fine: 'fine', prompt: 'prompt'};
+const TAG = TAG_MAP[MODE] || 'asr';
+
+// 段落 26–33 秒（主歌第一句）與 84–96 秒（主歌第二段第一句）兩處，
+// 一般視窗的 DTW 會把句子攤開或卡在視窗邊緣，這裡各補一個前後都有內容的視窗。
+const SPOTS = [[20, 22], [80, 20]];
 
 const PROMPT = MODE === 'prompt'
   ? fs.readFileSync(LYRICS, 'utf8').replace(/\n+/g, ' ').replace(/[()（）「」『』！？]/g, ' ')
@@ -64,16 +78,49 @@ function run(from, to) {
 }
 
 const windows = [];
-for (let start = 0; start < TOTAL; start += STEP) {
-  const to = Math.min(TOTAL, start + CHUNK);
-  const {words, raw} = run(start, to);
-  console.log(`  ${start}-${to.toFixed(1)}s → ${words.length} tokens`);
-  fs.writeFileSync(path.join(WORK, `cli-${MODE}-${start}.json`), JSON.stringify(raw, null, 1));
-  windows.push({from: start, to, words});
+if (MODE === 'spot') {
+  for (const [from, len] of SPOTS) {
+    const to = Math.min(TOTAL, from + len);
+    const {words, raw} = run(from, to);
+    console.log(`  spot ${from}-${to.toFixed(1)}s → ${words.length} tokens`);
+    fs.writeFileSync(path.join(WORK, `spot-${from}-${to}.json`), JSON.stringify(raw, null, 1));
+    windows.push({from, to, words});
+  }
+} else if (MODE === 'merge') {
+  // 只合併已存在的視窗檔（不重跑 whisper）
+  const tag = process.argv[3] || 'plain';
+  const files = fs.readdirSync(WORK).filter(f => f.startsWith(`cli-${tag}-`) && f.endsWith('.json'))
+    .sort((a, b) => parseInt(a.slice(`cli-${tag}-`.length)) - parseInt(b.slice(`cli-${tag}-`.length)));
+  for (const file of files) {
+    const from = parseInt(file.slice(`cli-${tag}-`.length));
+    const j = JSON.parse(fs.readFileSync(path.join(WORK, file), 'utf8'));
+    const words = [];
+    for (const seg of j.transcription || []) {
+      for (const t of seg.tokens || []) {
+        const w = (t.text || '').trim();
+        if (!w || w.startsWith('_') || w.startsWith('[')) continue;
+        const o = t.offsets || {};
+        if (o.from == null || o.to == null) continue;
+        words.push({w, s: +(from + o.from / 1000).toFixed(3), e: +(from + o.to / 1000).toFixed(3)});
+      }
+    }
+    windows.push({from, to: from + CHUNK, words});
+  }
+  console.log(`  合併 ${windows.length} 個既有視窗`);
+} else {
+  for (let start = 0; start < TOTAL; start += STEP) {
+    const to = Math.min(TOTAL, start + CHUNK);
+    const {words, raw} = run(start, to);
+    console.log(`  ${start}-${to.toFixed(1)}s → ${words.length} tokens`);
+    fs.writeFileSync(path.join(WORK, `cli-${MODE}-${start}.json`), JSON.stringify(raw, null, 1));
+    windows.push({from: start, to, words});
+  }
 }
 fs.rmSync(tmp, {recursive: true, force: true});
 
-const tag = MODE === 'prompt' ? 'prompt' : 'asr';
+const tag = MODE === 'spot' ? 'spot'
+  : MODE === 'merge' ? (TAG_MAP[process.argv[3] || 'plain'] || 'asr')
+  : TAG;
 fs.writeFileSync(path.join(WORK, `${tag}-multi.json`), JSON.stringify(windows, null, 1));
 
 // 合併：重疊區的字會被兩個視窗各講一次，時間還會差幾秒。

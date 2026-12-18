@@ -43,7 +43,7 @@
 
 ## 歌曲清單
 
-**共 294 個可播放版本，涵蓋 293 個不同曲名，總時長 18:42:03。** 各版本按播放器的分類與曲目順序編為 01–294，點選歌名即可播放。
+**共 297 個可播放版本，涵蓋 296 個不同曲名，總時長 18:53:31。** 各版本按播放器的分類與曲目順序編為 01–297，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -338,10 +338,13 @@
 | 288 | [FLAGをはためかせろ](https://neweffects.vercel.app/pv.html?track=288) | フランシュシュ |
 | 289 | [青春…サツバツ論！](https://neweffects.vercel.app/pv.html?track=289) | 3年E組うた担（渚&茅野&業&磯貝&前原） |
 | 290 | [バイバイYESTERDAY](https://neweffects.vercel.app/pv.html?track=290) | 3年E組うた担（渚&茅野&業&磯貝&前原） |
-| 291 | [CRAZY FOR YOU](https://neweffects.vercel.app/pv.html?track=291) | 焼塩檸檬（CV：若山詩音） |
-| 292 | [feel my soul](https://neweffects.vercel.app/pv.html?track=292) | 小鞠知花（CV：寺澤百花） |
-| 293 | [明日も](https://neweffects.vercel.app/pv.html?track=293) | 小鞠知花（CV：寺澤百花） |
-| 294 | [優しさの理由](https://neweffects.vercel.app/pv.html?track=294) | ChouCho |
+| 291 | [LOVE 2000](https://neweffects.vercel.app/pv.html?track=291) | 八奈見杏菜（CV：遠野ひかる） |
+| 292 | [CRAZY FOR YOU](https://neweffects.vercel.app/pv.html?track=292) | 焼塩檸檬（CV：若山詩音） |
+| 293 | [feel my soul](https://neweffects.vercel.app/pv.html?track=293) | 小鞠知花（CV：寺澤百花） |
+| 294 | [明日も](https://neweffects.vercel.app/pv.html?track=294) | 小鞠知花（CV：寺澤百花） |
+| 295 | [リルラ リルハ](https://neweffects.vercel.app/pv.html?track=295) | 八奈見杏菜（CV：遠野ひかる） |
+| 296 | [最上級にかわいいの！](https://neweffects.vercel.app/pv.html?track=296) | 八奈見杏菜・焼塩檸檬・小鞠知花 |
+| 297 | [優しさの理由](https://neweffects.vercel.app/pv.html?track=297) | ChouCho |
 
 ```bash
 ./serve.sh
@@ -369,8 +372,6 @@ macOS 也可雙擊 `啟動播放器.command`，會在終端機啟動伺服器並
 | ミギヒダリ | 長瀬有花 | 3:03 | `migi-hidari.mp3` | 日中歌詞、`.zwork/migi-hidari` |
 | ミルキィ A GO GO | ミルキィホームズ | 4:13 | `milky-a-go-go.mp3` | `.zwork/milkyago`、`.zwork/milkyed` |
 | ミラクルショッピング ～ドン・キホーテのテーマ～ | 蓮ノ空女学院スクールアイドルクラブ | 3:58 | `miracle-shopping.mp3` | `.zwork/miracle-shopping` |
-| リルラ リルハ | 八奈見杏菜 | 3:50 | `rirura-riruha.mp3` | — |
-| 最上級に可愛いの！ | 八奈見杏菜(CV:遠藤ひかる)、焼塩檸檬(CV:若山詩音)、小鞠知花(CV:寺澤百花) | 3:14 | `saijoukyuuni-kawaiino.mp3` | 日中歌詞 |
 | セイシュンビギナー! | フェザーズ | 3:27 | `seishun-beginner.mp3` | 日中歌詞、`.zwork/seishun` |
 | Snow halation | 蓮ノ空女学院スクールアイドルクラブが歌ってみた | 2:19 | `snow-halation.mp3` | ASR 稿、`.zwork/snowhalation` |
 | 添い遂げYO-YO!! | 正蔵(CV:三木眞一郎)＆イネ(CV:能登麻美子) | 3:48 | `soi-tosuge-yoyo.mp3` | — |
@@ -934,6 +935,59 @@ D-POP 版封面是 2022 年重新設計的造型，官方沒有公開可切圖�
 - 這首歌的英文要自己收拾：「バイバイYESTERDAY」的 YESTERDAY 唱的是英文，不帶提示詞時 whisper 聽成「エスタディ」，帶提示詞時轉成 YE／STE／R／DAY，字母正好對得上歌詞的九個字母。副歌的「バイバイバイ」唱的是 bye bye bye，Good／School／time 也是英文，whisper 在日文語言下會聽成「クー」「スクール」「タイム」，這些區間寫在 `tools/build-bye-bye-yesterday-fill.mjs` 的 `PATCH` 裡。「楽しい時間(とき)も　修了(終わる)」的「終わる」帶著漢字，pv.js 不會當成注音，整句十一格都要時間，寫在同一支腳本的 `FULL` 裡。歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。
 - 人物沿用官方角色頁的 3年E組うた担五人（`node tools/fetch-ansatsu.mjs` → `python3 tools/register-ansatsu-cast.py`）：潮田渚、茅野カエデ、赤羽業、磯貝悠馬、前原陽斗，名牌用官方日文寫法、姓名之間不空格，主唱預設為潮田渚。主視覺是 `assets/ref/ansatsu/group.png`（`node tools/build-ansatsu-group.mjs`），主題配色為新增的 `ansatsu`（粉紅教室轉到奶油白的光）。
 - 重跑流程：`node tools/probe-bye-bye-yesterday.mjs` → `node tools/probe-bye-bye-yesterday-prompt.mjs` → `node tools/merge-bye-bye-yesterday-asr.mjs` → `node tools/build-bye-bye-yesterday-fill.mjs`。來源與對照見 [assets/ref/ansatsu/README.md](assets/ref/ansatsu/README.md)。
+
+### LOVE 2000：負けヒロインが多すぎる！（ED1）
+
+〈LOVE 2000〉是 hitomi 為 2000 年的 NTV《劇空間プロ野球2000》寫的形象曲（作詞 hitomi／作曲 鎌田雅人），2024 年 TV 動畫《負けヒロインが多すぎる！》的翻唱專輯「負けヒロインが多すぎる！」マケイン応援！カバーソングコレクション（2024 年 9 月 25 日，SVWC-70670~1，第 1 首）由八奈見杏菜（CV 遠野ひかる）翻唱，也是本片的 ED1。PV 收的是專輯裡的翻唱版，使用者提供的音檔長 263.55 秒。PV 收錄索引 291、播放器曲號 291。
+
+歌詞沿用使用者貼的 27 行原文，另做繁體中文對照；雙語字幕在 `subtitles/LOVE 2000.srt`，逐字填色時間軸在 `assets/ref/makeine/love2000.json`。
+
+- 歌詞修正：使用者貼的副歌是「愛はどこからやってくるでしょう」，官方歌詞（歌ネット／KKBOX）與音檔本身唱的都是「愛はどこからやってくるんでしょう」，副歌四次出現都補回缺的那個「ん」。
+- 對時：這首歌的間奏很長，whisper 很容易把伴奏聽成前一首歌詞——前奏 0–22 秒聽成「作詞・作曲・編曲・初音ミク」，44 秒與 255 秒附近聽成「ご視聴ありがとうございました」，169–181 秒的間奏更被整句聽成「こんなハズじゃなかった」。這些區段的 token 一律不採用（`tools/build-love2000-fill.mjs` 的 `HALLUCINATION`），句子的起唱時間改以网易云這張專輯的逐句 LRC（`assets/ref/makeine/love2000-lrc.txt`）為準，句內的逐字時間才用 whisper-cli（large-v3-turbo，DTW token 時間）的結果，缺字在句中補齊。「悲しいNEWSとどうでもいい話」這句的句首落在間奏裡、只有句尾有逐字時間，這句另在 `FULL` 裡寫死。歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。
+- 逐句複核：`node tools/probe-love2000-narrow.mjs` 以 12 秒的小視窗重跑可疑段落，確認「悲しいNEWSとどうでもいい話」起唱在 56.81 秒、「こんなハズじゃなかった」起唱在 181.14 秒（與 LRC 相符），中間 45.27–56.81 與 169.43–181.14 是器樂間奏。
+- 人物沿用官方角色頁的三位女主角 `makeine` 群（八奈見杏菜・焼塩檸檬・小鞠知花，透明切圖 `assets/ref/cast/makeine-0..2.png`），主視覺用使用者提供的官方單曲封面 `assets/ref/makeine/cover.jpg`（八奈見杏菜在店裡指著甜點，©雨森たきび／小学館・A-1 Pictures），配色沿用 `makeine`（青空往下轉成加油應援的青草地），主唱預設為八奈見杏菜，名牌用官方日文寫法、姓名之間不空格。
+
+### CRAZY FOR YOU：負けヒロインが多すぎる！（ED2）
+
+〈CRAZY FOR YOU〉是 Kylee 的歌（作詞・作曲 磯貝サイモン／編曲 Yamachi・谷口尚久），2011 年 10 月 5 日發售的第 5 張單曲，收在同年的首張專輯《17》（2011 年 11 月 23 日），也是日テレ「ニッセン」2011 年秋季 TVCM 歌。2024 年 TV 動畫《負けヒロインが多すぎる！》的翻唱專輯「負けヒロインが多すぎる！」マケイン応援！カバーソングコレクション（2024 年 9 月 25 日，SVWC-70670~1，第 2 首）由焼塩檸檬（CV 若山詩音）翻唱，也是本片的 ED2。PV 收的是專輯裡的翻唱版，使用者提供的音檔長 243.44 秒。PV 收錄索引 292、播放器曲號 292。
+
+歌詞沿用使用者貼的 43 行原文（英文的「I'm just crazy for you」照原樣保留），另做繁體中文對照；雙語字幕在 `subtitles/crazy-for-you.srt`，逐字填色時間軸在 `assets/ref/makeine/crazy-for-you.json`。
+
+- 對時：這首歌 whisper 逐窗重跑反而更亂。15 秒步進的視窗彼此重疊 15 秒，同一段詞會被兩個視窗各聽一次，時間還能差到幾秒（最後一段「止まれ この不安よ」就出現過 143 秒與 152 秒兩個版本）；帶歌詞提示詞重跑則相反，whisper 會把提示詞裡的字提前唱出來（開頭的「届け」被拉到 0.27 秒，比人聲早了半秒）。最後改以無提示詞那輪的「段落」結構為底，各視窗互相對照後人工核對句框（`tools/build-crazy-for-you-fill.py` 的 `WINDOWS`），句內每個字仍用 whisper 的字級時間戳填，對不上的字平均分配。
+- 逐句複核：主歌第二段「止まれ この不安よ」附近改用 137–163 秒單一視窗的讀法（那一段正好在視窗中間，讀起來最連貫），另以語音的諧波強度判斷人聲的起落；「ご視聴ありがとうございました」（專輯末尾的旁白）無提示詞與帶提示詞兩輪都聽到，確認不是幻聽。最後四句無詞的「ラララ」依 214–243 秒視窗聽到的落點分成三組、每句三組，組內再分字。
+- 人物沿用官方角色頁的三位女主角 `makeine` 群（八奈見杏菜・焼塩檸檬・小鞠知花，透明切圖 `assets/ref/cast/makeine-0..2.png`，`python3 tools/cutout-makeine.py`），主視覺是 `assets/ref/makeine/group.png`（三位主角站在青空下的加油應援草地，焼塩檸檬站中間），配色為新增的 `makeine`（放學後操場的晴空往下轉成加油應援的青草），主唱預設為焼塩檸檬，名牌用官方日文寫法、姓名之間不空格。
+- 重跑流程：`node tools/probe-asr.mjs crazy-for-you .zwork/crazy-for-you/source.mp3` → `node tools/merge-asr.mjs crazy-for-you` → `python3 tools/build-crazy-for-you-fill.py`。
+
+### feel my soul：負けヒロインが多すぎる！（ED3）
+
+〈feel my soul〉是 YUI 的歌，收在 2005 年 2 月 23 日發售的專輯《From Me To You》。2024 年 TV 動畫《負けヒロインが多すぎる！》的翻唱專輯「負けヒロインが多すぎる！」マケイン応援！カバーソングコレクション（2024 年 9 月 25 日，SVWC-70670~1，第 3 首）由小鞠知花（CV 寺澤百花）翻唱，也是動畫第 8 話的插歌與 ED3。本 PV 收的是專輯裡的翻唱版，使用者提供的音檔長 232.67 秒。PV 收錄索引 292、播放器曲號 293。
+
+歌詞沿用使用者貼的 49 行原文（日文與英文交錯，英文照原樣保留），另做繁體中文對照；雙語字幕在 `subtitles/feel-my-soul.srt`，逐字填色時間軸在 `assets/ref/makeine/feel-my-soul.json`。
+
+- 對時：`node tools/probe-feel-my-soul.mjs` 先整首帶歌詞提示詞跑一次 whisper-cli（large.v3-turbo，DTW token 時間），再每 10 秒開一個 30 秒視窗重跑。`python3 tools/consensus-feel-my-soul.py` 以整首那次的時間為基準，逐字收各視窗的中位數；離基準超過 1 秒的觀測視為對到別處（副歌重複段）而丟棄。最後交給 `python3 tools/build-fill.py` 產生填色時間與雙語字幕，歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。
+- 逐句核對：`node tools/verify-feel-my-soul.mjs` 把每一句的音檔切出來單獨辨識，49 句的日文部分都對得上；英文句另跑 `--lang en` 再確認一次（whisper 對兩三秒的英文副歌容易聽成別的句子，時間仍以整首那次為準）。整首開頭 0–5 秒是器樂，whisper 會幻聽出「作詞・作曲・編曲」的旁白，歌詞從 5.18 秒起唱。
+- 人物沿用官方角色頁的三位女主角 `makeine` 群（八奈見杏菜・焼塩檸檬・小鞠知花，透明切圖 `assets/ref/cast/makeine-0..2.png`），主視覺改用官方單曲封面 `assets/ref/makeine/feel-my-soul.jpg`（紅框、小鞠知花在圖書館裡），配色是新增的 `makeineSoul`（深紅往上翻成奶油色的光），主唱預設為小鞠知花，名牌用官方日文寫法、姓名之間不空格。
+
+### 優しさの理由：氷菓（OP）
+
+〈優しさの理由〉是 2012 年 4 月開播的京都アニメーション作品《氷菓》（原作：米澤穂信）的片頭主題歌，收在 2012 年 5 月 2 日發售的同名單曲（初回限定盤 LACM-34919、通常盤 LACM-4919，另有〈木漏れ日色の記憶〉〈青空の鼓動〉）。作詞是こだまさおり，作曲與編曲是宮崎誠。本 PV 收的是官方影片的錄音，使用者提供的音檔長 260.39 秒。PV 收錄索引 295、播放器曲號 295。
+
+歌詞沿用使用者貼的 31 行原文，另做繁體中文對照；雙語字幕在 `subtitles/yasashisa-no-riyuu.srt`，逐字填色時間軸在 `assets/ref/kotenbu/yasashisa.json`。
+
+- 對時：`node tools/probe-asr.mjs yasashisa` 每 15 秒開一個 30 秒視窗跑 whisper-cli（large.v3-turbo，DTW token 時間），`node tools/probe-yasashisa-prompt.mjs` 再帶歌詞提示詞重跑開場與結尾。整首開頭 0–9.5 秒是器樂，whisper 會把前奏幻聽成「作詞・作曲・編曲 初音ミク」，第一句因此整句沒認出來，只有帶提示詞的視窗才轉得出來（第一句起唱在 10.01 秒）。`python3 tools/consensus-yasashisa-lines.py` 讓每個視窗只對自己時間範圍內的句子，逐字收各視窗的中位數；`node tools/build-yasashisa-fill.mjs` 產生填色時間與雙語字幕，歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。第二十三句「言葉のままじゃもどかしくて」是整首歌唯一的長音，約 25 秒。
+- 人物沿用京都アニメーション官方角色頁的立繪 `kotenbu` 群（`node tools/fetch-kotenbu.mjs` → `python3 tools/cutout-kotenbu.py`）：折木奉太郎（CV 中村悠一）、千反田える（CV 佐藤聡美）、福部里志（CV 阪口大助）、伊原摩耶花（CV 茅野愛衣）。官方原圖是 240×480 的透明 PNG 三視圖，正面像切成 `assets/ref/cast/kotenbu-0..3.png`，主視覺是四人合圖 `assets/ref/kotenbu/group.png`（雪白的天光往下轉成琥珀色），配色沿用 `notenki`，主唱預設為折木奉太郎，名牌用官方日文寫法、姓名之間不空格。
+
+### 明日も：負けヒロインが多すぎる！（カバーソング）
+
+〈明日も〉是 SHISHAMO 的歌（作詞・作曲 宮崎朝子），收在 2017 年 2 月 22 日發售的第 4 張專輯《SHISHAMO 4》（第 11 首），也是 NTT ドコモ「ドコモの学割」的 CM 曲，2017 年 12 月 NHK 紅白歌合戰首次登場。2024 年 TV 動畫《負けヒロインが多すぎる！》的翻唱專輯「負けヒロインが多すぎる！」マケイン応援！カバーソングコレクション（2024 年 9 月 25 日，SVWC-70670~1，第 6 首）由小鞠知花（CV 寺澤百花）翻唱。本 PV 收的是專輯裡的翻唱版，使用者提供的音檔長 368.69 秒。PV 收錄索引 294、播放器曲號 294。
+
+歌詞沿用使用者貼的 59 行原文（第一段主歌用「僕」、第二段主歌用「私」，與官方歌詞一致；副歌前的「おおお」是翻唱版的吆喝聲，原曲沒有），另做繁體中文對照；雙語字幕在 `subtitles/ashitamo.srt`，逐字填色時間軸在 `assets/ref/makeine/ashitamo.json`，歌詞原文與翻譯在 `assets/ref/makeine/ashitamo-lyrics-ja.txt` 與 `ashitamo-lyrics-zh.txt`。
+
+- 對時：`node tools/probe-asr.mjs ashitamo` 每 15 秒開一個 30 秒視窗跑 whisper-cli（large-v3-turbo，DTW token 時間），`node tools/merge-asr.mjs ashitamo` 合併視窗後交給 `python3 tools/build-fill.py` 產生填色時間與雙語字幕；歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。
+- 逐句複核：整首 59 句有 42 句一次就對得上，剩下 17 句被 whisper 聽錯或聽成別的字，最明顯的是「月火水木金 学校へ」這種連打——第二段被聽成「エススリ水ーも ギエンガー公園」，逐字時間會錯開 1.8 秒。`node tools/probe-ashitamo-lines.mjs` 把這些行各自切出窄窗、只用「那一行」的歌詞當提示詞重聽，`python3 tools/patch-ashitamo-lines.py` 再換掉該行的逐字時間，並把全曲的逐字時間整理成單調遞增。提示詞放整首歌詞反而會讓 whisper 把字提前塞在窗頭，所以改成一行一句；少數窗口 whisper 仍把整句疊在窗尾，這種就不採用、保留原本的時間。
+- 段落：0–28.5 秒是前奏（whisper 幻聽成「作詞 作曲 編曲」的旁白），236–253 秒是第二段副歌後的間奏，345 秒之後是專輯末尾的旁白（「チャンネル登録をお願いします ご視聴ありがとうございました」），都不算歌詞。
+- 人物沿用官方角色頁的三位女主角 `makeine` 群（八奈見杏菜・焼塩檸檬・小鞠知花，透明切圖 `assets/ref/cast/makeine-0..2.png`，`python3 tools/cutout-makeine.py`），主視覺是 `assets/ref/makeine/group.png`（三位主角站在青空下的加油應援草地），配色沿用 `makeine`（放學後操場的晴空往下轉成加油應援的青草），主唱預設為小鞠知花，名牌用官方日文寫法、姓名之間不空格。
+- 重跑流程：`node tools/probe-asr.mjs ashitamo` → `node tools/merge-asr.mjs ashitamo` → `python3 tools/build-fill.py assets/ref/makeine/ashitamo-lyrics-ja.txt assets/ref/makeine/ashitamo-lyrics-zh.txt .zwork/ashitamo/asr-merged.json assets/ref/makeine/ashitamo.json subtitles/ashitamo.srt "明日も"` → `node tools/probe-ashitamo-lines.mjs` → `python3 tools/patch-ashitamo-lines.py .zwork/ashitamo/fill-base.json .zwork/ashitamo/lines-multi.json assets/ref/makeine/ashitamo.json assets/ref/makeine/ashitamo-lyrics-zh.txt subtitles/ashitamo.srt`。
 
 ## 人物動畫 PV
 ![人物動畫 PV 預覽](assets/ref/character-pv-preview.png)

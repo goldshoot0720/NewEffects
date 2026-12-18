@@ -5,10 +5,10 @@
 // tools/probe-yasashisa-prompt.mjs（帶歌詞提示詞的視窗，開場前奏那一句靠它），
 // 兩者合併後由 tools/consensus-yasashisa-lines.py 逐字取中位數。
 //
-// 輸入： assets/ref/hyouka/yasashisa-ja.txt   日文原文（官方影片字幕）
-//        assets/ref/hyouka/yasashisa-zh.txt   繁中翻譯
+// 輸入： assets/ref/kotenbu/yasashisa-ja.txt   日文原文（官方影片字幕）
+//        assets/ref/kotenbu/yasashisa-zh.txt   繁中翻譯
 //        .zwork/yasashisa/lines-times.json    逐字共識時間
-// 輸出： assets/ref/hyouka/yasashisa.json     逐字填色時間軸
+// 輸出： assets/ref/kotenbu/yasashisa.json     逐字填色時間軸
 //        subtitles/yasashisa-no-riyuu.srt     日中雙語字幕
 //
 // 用法：node tools/build-yasashisa-fill.mjs
@@ -17,7 +17,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const REF = path.join(root, 'assets/ref/hyouka');
+const REF = path.join(root, 'assets/ref/kotenbu');
 const WORK = path.join(root, '.zwork/yasashisa');
 const FILL = path.join(REF, 'yasashisa.json');
 const SRT = path.join(root, 'subtitles/yasashisa-no-riyuu.srt');

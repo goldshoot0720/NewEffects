@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 293 個不同曲名、294 個可播放版本，總時長 18:42:03。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 296 個不同曲名、297 個可播放版本，總時長 18:53:31。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -293,7 +293,10 @@
 | 288 | [FLAGをはためかせろ](https://neweffects.vercel.app/pv.html?track=288) | フランシュシュ |
 | 289 | [青春…サツバツ論！](https://neweffects.vercel.app/pv.html?track=289) | 3年E組うた担（渚&茅野&業&磯貝&前原） |
 | 290 | [バイバイYESTERDAY](https://neweffects.vercel.app/pv.html?track=290) | 3年E組うた担（渚&茅野&業&磯貝&前原） |
-| 291 | [CRAZY FOR YOU](https://neweffects.vercel.app/pv.html?track=291) | 焼塩檸檬（CV：若山詩音） |
-| 292 | [feel my soul](https://neweffects.vercel.app/pv.html?track=292) | 小鞠知花（CV：寺澤百花） |
-| 293 | [明日も](https://neweffects.vercel.app/pv.html?track=293) | 小鞠知花（CV：寺澤百花） |
-| 294 | [優しさの理由](https://neweffects.vercel.app/pv.html?track=294) | ChouCho |
+| 291 | [LOVE 2000](https://neweffects.vercel.app/pv.html?track=291) | 八奈見杏菜（CV：遠野ひかる） |
+| 292 | [CRAZY FOR YOU](https://neweffects.vercel.app/pv.html?track=292) | 焼塩檸檬（CV：若山詩音） |
+| 293 | [feel my soul](https://neweffects.vercel.app/pv.html?track=293) | 小鞠知花（CV：寺澤百花） |
+| 294 | [明日も](https://neweffects.vercel.app/pv.html?track=294) | 小鞠知花（CV：寺澤百花） |
+| 295 | [リルラ リルハ](https://neweffects.vercel.app/pv.html?track=295) | 八奈見杏菜（CV：遠野ひかる） |
+| 296 | [最上級にかわいいの！](https://neweffects.vercel.app/pv.html?track=296) | 八奈見杏菜・焼塩檸檬・小鞠知花 |
+| 297 | [優しさの理由](https://neweffects.vercel.app/pv.html?track=297) | ChouCho |

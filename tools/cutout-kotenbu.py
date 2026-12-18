@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
 """TVアニメ『氷菓』官方立繪切成角色圖，並登錄 cast.json。
 
-素材：assets/ref/hyouka/<key>-01.png ～ <key>-03.png
+素材：assets/ref/kotenbu/<key>-01.png ～ <key>-03.png
   京都アニメーション官方角色頁（https://www.kyotoanimation.co.jp/kotenbu/character/）
   每個角色資料夾放的是同一個人的透明 PNG 三視圖：01 正面、02 側面、03 背面，
   每張 240×480，腳底在下緣。
 
 步驟：
   1. 正面圖依 alpha 裁掉透明邊界，補上與 tools/recut-cast.cjs 相同的留白，
-     輸出 assets/ref/cast/hyouka-0..3.png（整張畫，intact）。
+     輸出 assets/ref/cast/kotenbu-0..3.png（整張畫，intact）。
   2. headX／headY 用 recut-cast.cjs 的算法（髮區的平均 x、頭頂下 10.5%）。
-  3. 正面圖放大兩倍存成 assets/ref/hyouka/<key>.png（角色圖鑑用的立繪）。
-  4. 四人排成 1920×1080 的合圖 assets/ref/hyouka/group.png 當歌詞 PV 的主視覺。
+  3. 正面圖放大兩倍存成 assets/ref/kotenbu/<key>.png（角色圖鑑用的立繪）。
+  4. 四人排成 1920×1080 的合圖 assets/ref/kotenbu/group.png 當歌詞 PV 的主視覺。
   5. 把四人的頭部裁成 96×96 頭像，接到 cast/portraits.webp 圖集的最後面。
-  6. 在 assets/ref/cast/cast.json 登錄 hyouka 群。
+  6. 在 assets/ref/cast/cast.json 登錄 kotenbu 群。
 
-用法：/usr/bin/python3 tools/cutout-hyouka.py
+用法：/usr/bin/python3 tools/cutout-kotenbu.py
 """
 import json
 import os
@@ -24,7 +24,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REF = os.path.join(ROOT, 'assets/ref/hyouka')
+REF = os.path.join(ROOT, 'assets/ref/kotenbu')
 OUT = os.path.join(ROOT, 'assets/ref/cast')
 MANIFEST = os.path.join(OUT, 'cast.json')
 COVER = os.path.join(REF, 'group.png')
@@ -145,21 +145,21 @@ def main():
     existing = [m['portrait'] for group in cast.values() if isinstance(group, list)
                 for m in group if 'portrait' in m]
     base = max(existing) + 1 if existing else 0
-    old = {m['file']: m.get('portrait') for m in (cast.get('hyouka') or [])}
-    slots = [old.get(f'hyouka-{i}.png') for i in range(len(CHARS))]
+    old = {m['file']: m.get('portrait') for m in (cast.get('kotenbu') or [])}
+    slots = [old.get(f'kotenbu-{i}.png') for i in range(len(CHARS))]
     if any(s is None for s in slots):
         slots = [base + i for i in range(len(CHARS))]
 
     images, heads, members = [], [], []
     for i, (key, name, cv, _slot) in enumerate(CHARS):
         img, (left, top), (head_x, head_y) = cut(os.path.join(REF, f'{key}-01.png'))
-        dst = f'hyouka-{i}.png'
+        dst = f'kotenbu-{i}.png'
         img.save(os.path.join(OUT, dst))
         images.append(img)
         heads.append((head_x, head_y))
         members.append({
             'name': name,
-            'sheet': 'hyouka/' + key + '.png',
+            'sheet': 'kotenbu/' + key + '.png',
             'file': dst,
             'intact': True,
             'w': img.width,
@@ -180,13 +180,13 @@ def main():
         member['portrait'] = index
     print(f'→ portraits.webp：頭像 {portraits[0]}–{portraits[-1]}')
 
-    cast['hyouka'] = members
+    cast['kotenbu'] = members
     tmp_manifest = MANIFEST + '.tmp'
     with open(tmp_manifest, 'w', encoding='utf-8') as f:
         json.dump(cast, f, ensure_ascii=False, indent=1)
         f.write('\n')
     os.replace(tmp_manifest, MANIFEST)
-    print(f'→ cast.json：登錄 hyouka {len(members)} 人')
+    print(f'→ cast.json：登錄 kotenbu {len(members)} 人')
 
 
 if __name__ == '__main__':

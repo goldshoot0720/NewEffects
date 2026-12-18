@@ -6,7 +6,7 @@
   // anaru 是「生徒会にも穴はある！」六人，lucky 是招財喵布布八人，都只在該首歌使用
   const SETS = {
     // 氷菓：古典部四人（折木奉太郎、千反田える、福部里志、伊原摩耶花）
-    hyouka: {"sheet":"hyouka","idx":[0,1,2,3]},
+    kotenbu: {"sheet":"kotenbu","idx":[0,1,2,3]},
     zls: {"sheet":"zls","idx":[0,1,2,3,4,5,6]},
     yumemiru: {"sheet":"yumemiru","idx":[0]},
     osalove: {"sheet":"osalove","idx":[0]},

@@ -11,7 +11,7 @@ whisper.cpp 的 DTW 時間戳整首跑會整段幻聽，只有 30 秒視窗才�
 輸入：
   .zwork/yasashisa/asr-multi.json      一般視窗的 token
   .zwork/yasashisa/prompt-multi.json    帶歌詞提示詞的視窗（開場前奏那一句靠它）
-  assets/ref/hyouka/yasashisa-ja.txt    歌詞
+  assets/ref/kotenbu/yasashisa-ja.txt    歌詞
 輸出：
   .zwork/yasashisa/lines-times.json     每句的粗略時間窗與每字的中位數時間
 
@@ -32,7 +32,7 @@ build_fill = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build_fill)
 
 WORK = os.path.join(ROOT, '.zwork/yasashisa')
-REF = os.path.join(ROOT, 'assets/ref/hyouka')
+REF = os.path.join(ROOT, 'assets/ref/kotenbu')
 TOLERANCE = 4.0     # 觀測時間離自己那句的粗略時間窗多遠就算配錯了
 
 

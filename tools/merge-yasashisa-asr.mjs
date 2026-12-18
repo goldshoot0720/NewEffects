@@ -26,7 +26,7 @@ const JUNK = new Set(['ご', '視', '聴', 'ありがとうございました', 
 
 // 歌詞裡出現過的字：不在其中的 token 都是幻聽。
 const lyricChars = new Set(
-  fs.readFileSync(path.join(root, 'assets/ref/hyouka/yasashisa-ja.txt'), 'utf8')
+  fs.readFileSync(path.join(root, 'assets/ref/kotenbu/yasashisa-ja.txt'), 'utf8')
     .replace(/[\s、。,.!?！？「」『』（）()]/g, ''));
 
 const plain = JSON.parse(fs.readFileSync(path.join(WORK, 'asr-merged.json'), 'utf8'));
