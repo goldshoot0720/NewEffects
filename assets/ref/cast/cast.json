@@ -15460,5 +15460,418 @@
    ],
    "portrait": 989
   }
+ ],
+ "songPins": [
+  {
+   "file": "songPins-0.png",
+   "w": 389,
+   "h": 382,
+   "headX": 195,
+   "headY": 191,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/songPins-0.png",
+   "intact": true,
+   "name": "爆竜",
+   "portrait": 990
+  },
+  {
+   "file": "songPins-1.png",
+   "w": 374,
+   "h": 364,
+   "headX": 187,
+   "headY": 182,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/songPins-1.png",
+   "intact": true,
+   "name": "四つ葉",
+   "portrait": 991
+  },
+  {
+   "file": "songPins-2.png",
+   "w": 378,
+   "h": 388,
+   "headX": 189,
+   "headY": 194,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/songPins-2.png",
+   "intact": true,
+   "name": "探偵帽",
+   "portrait": 992
+  },
+  {
+   "file": "songPins-3.png",
+   "w": 393,
+   "h": 369,
+   "headX": 197,
+   "headY": 185,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/songPins-3.png",
+   "intact": true,
+   "name": "コンビニ",
+   "portrait": 993
+  },
+  {
+   "file": "songPins-4.png",
+   "w": 363,
+   "h": 398,
+   "headX": 182,
+   "headY": 199,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/songPins-4.png",
+   "intact": true,
+   "name": "ロボットうさぎ",
+   "portrait": 994
+  },
+  {
+   "file": "songPins-5.png",
+   "w": 407,
+   "h": 375,
+   "headX": 204,
+   "headY": 188,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/songPins-5.png",
+   "intact": true,
+   "name": "りんご",
+   "portrait": 995
+  },
+  {
+   "file": "songPins-6.png",
+   "w": 364,
+   "h": 394,
+   "headX": 182,
+   "headY": 197,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/songPins-6.png",
+   "intact": true,
+   "name": "取扱説明書",
+   "portrait": 996
+  },
+  {
+   "file": "songPins-7.png",
+   "w": 388,
+   "h": 382,
+   "headX": 194,
+   "headY": 191,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/songPins-7.png",
+   "intact": true,
+   "name": "お魚",
+   "portrait": 997
+  }
+ ],
+ "marikowa": [
+  {
+   "file": "marikowa-0.png",
+   "w": 287,
+   "h": 892,
+   "headX": 138,
+   "headY": 103,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/marikowa-0.png",
+   "intact": true,
+   "name": "北見彼方",
+   "portrait": 998
+  },
+  {
+   "file": "marikowa-1.png",
+   "w": 287,
+   "h": 892,
+   "headX": 141,
+   "headY": 103,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/marikowa-1.png",
+   "intact": true,
+   "name": "千歳茉莉花",
+   "portrait": 999
+  },
+  {
+   "file": "marikowa-2.png",
+   "w": 337,
+   "h": 892,
+   "headX": 162,
+   "headY": 103,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/marikowa-2.png",
+   "intact": true,
+   "name": "豊富紗雪",
+   "portrait": 1000
+  },
+  {
+   "file": "marikowa-3.png",
+   "w": 288,
+   "h": 892,
+   "headX": 130,
+   "headY": 103,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/marikowa-3.png",
+   "intact": true,
+   "name": "三笠心菜",
+   "portrait": 1001
+  },
+  {
+   "file": "marikowa-4.png",
+   "w": 315,
+   "h": 892,
+   "headX": 148,
+   "headY": 103,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/marikowa-4.png",
+   "intact": true,
+   "name": "日高新乃",
+   "portrait": 1002
+  }
+ ],
+ "watanare": [
+  {
+   "file": "watanare-0.png",
+   "w": 363,
+   "h": 892,
+   "headX": 171,
+   "headY": 103,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/watanare-0.png",
+   "intact": true,
+   "name": "甘織れな子",
+   "portrait": 1003
+  },
+  {
+   "file": "watanare-1.png",
+   "w": 393,
+   "h": 892,
+   "headX": 255,
+   "headY": 103,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/watanare-1.png",
+   "intact": true,
+   "name": "王塚真唯",
+   "portrait": 1004
+  },
+  {
+   "file": "watanare-2.png",
+   "w": 342,
+   "h": 892,
+   "headX": 195,
+   "headY": 103,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/watanare-2.png",
+   "intact": true,
+   "name": "瀬名紫陽花",
+   "portrait": 1005
+  },
+  {
+   "file": "watanare-3.png",
+   "w": 401,
+   "h": 892,
+   "headX": 152,
+   "headY": 103,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/watanare-3.png",
+   "intact": true,
+   "name": "琴紗月",
+   "portrait": 1006
+  },
+  {
+   "file": "watanare-4.png",
+   "w": 551,
+   "h": 892,
+   "headX": 303,
+   "headY": 103,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/watanare-4.png",
+   "intact": true,
+   "name": "小柳香穂",
+   "portrait": 1007
+  }
+ ],
+ "hasunosora": [
+  {
+   "file": "hasunosora-0.png",
+   "w": 511,
+   "h": 892,
+   "headX": 327,
+   "headY": 103,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/hasunosora-0.png",
+   "intact": true,
+   "name": "日野下花帆",
+   "portrait": 1008
+  },
+  {
+   "file": "hasunosora-1.png",
+   "w": 345,
+   "h": 892,
+   "headX": 193,
+   "headY": 103,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/hasunosora-1.png",
+   "intact": true,
+   "name": "乙宗梢",
+   "portrait": 1009
+  },
+  {
+   "file": "hasunosora-2.png",
+   "w": 408,
+   "h": 892,
+   "headX": 220,
+   "headY": 103,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/hasunosora-2.png",
+   "intact": true,
+   "name": "百生吟子",
+   "portrait": 1010
+  },
+  {
+   "file": "hasunosora-3.png",
+   "w": 334,
+   "h": 892,
+   "headX": 144,
+   "headY": 103,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/hasunosora-3.png",
+   "intact": true,
+   "name": "村野さやか",
+   "portrait": 1011
+  },
+  {
+   "file": "hasunosora-4.png",
+   "w": 333,
+   "h": 892,
+   "headX": 193,
+   "headY": 103,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/hasunosora-4.png",
+   "intact": true,
+   "name": "夕霧綴理",
+   "portrait": 1012
+  },
+  {
+   "file": "hasunosora-5.png",
+   "w": 371,
+   "h": 892,
+   "headX": 178,
+   "headY": 103,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/hasunosora-5.png",
+   "intact": true,
+   "name": "徒町小鈴",
+   "portrait": 1013
+  },
+  {
+   "file": "hasunosora-6.png",
+   "w": 628,
+   "h": 892,
+   "headX": 207,
+   "headY": 103,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/hasunosora-6.png",
+   "intact": true,
+   "name": "大沢瑠璃乃",
+   "portrait": 1014
+  },
+  {
+   "file": "hasunosora-7.png",
+   "w": 374,
+   "h": 892,
+   "headX": 221,
+   "headY": 103,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/hasunosora-7.png",
+   "intact": true,
+   "name": "藤島慈",
+   "portrait": 1015
+  },
+  {
+   "file": "hasunosora-8.png",
+   "w": 437,
+   "h": 892,
+   "headX": 175,
+   "headY": 103,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/hasunosora-8.png",
+   "intact": true,
+   "name": "安養寺姫芽",
+   "portrait": 1016
+  }
  ]
 }

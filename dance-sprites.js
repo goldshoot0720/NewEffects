@@ -5,6 +5,13 @@
   // best4u 依主唱選單：小日向理瀬、葉山陽和、前原純華、小鷹咲希、橘雪乃、御社智
   // anaru 是「生徒会にも穴はある！」六人，lucky 是招財喵布布八人，都只在該首歌使用
   const SETS = {
+    makeineAnna: {"sheet":"makeine","idx":[0]},
+    zlsFlag: {"sheet":"zls","idx":[0,3,1,2,4,5,6]},
+    zlsSaki: {"sheet":"zls","idx":[3,0,1,2,4,5,6]},
+    zlsJellyfish: {"sheet":"zls","idx":[2,0,1,3,4,5,6]},
+    zlsLight: {"sheet":"zls","idx":[0,3,2,4,5,6]},
+    zlsIdols: {"sheet":"zls","idx":[0,2,3,4,5,6]},
+    zlsAll: {"sheet":"zls","idx":[0,1,2,3,4,5,6,7,8,9]},
     nananaED: {sheet: 'nanana', idx: [1, 0, 2, 3, 4, 7]},
     nanana: {sheet: 'nanana', idx: [1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]},
     // 氷菓：古典部四人（折木奉太郎、千反田える、福部里志、伊原摩耶花）
@@ -125,7 +132,6 @@
     mobseka: {sheet: 'mobseka', idx: [0, 1, 2, 3, 4, 5, 6, 7, 8]},
     goddess: {sheet: 'goddess', idx: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]},
     // ゾンビランドサガ：官方角色總覽上的十人全員
-    zls: {sheet: 'zls', idx: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]},
     // 負けヒロインが多すぎる！：三位女主角（八奈見杏菜・焼塩檸檬・小鞠知花）
     makeine: {sheet: 'makeine', idx: [0, 1, 2]},
     // 恋愛フロップス：五位女主角（和泉沢愛生・アメリア・アーヴィング・イリーナ・イリューヒナ・バイ・モンファ・カリン・イステル）
