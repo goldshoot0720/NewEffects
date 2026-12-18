@@ -43,7 +43,7 @@
 
 ## 歌曲清單
 
-**共 265 個可播放版本，涵蓋 264 個不同曲名，總時長 16:51:42。** 各版本按播放器的分類與曲目順序編為 01–265，點選歌名即可播放。
+**共 266 個可播放版本，涵蓋 265 個不同曲名，總時長 16:55:35。** 各版本按播放器的分類與曲目順序編為 01–266，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -293,26 +293,27 @@
 | 243 | [さらば](https://neweffects.vercel.app/pv.html?track=243) | 長瀬有花 カバー |
 | 244 | [世界でいちばん熱い夏](https://neweffects.vercel.app/pv.html?track=244) | 八月のシンデレラナイン |
 | 245 | [全力少年](https://neweffects.vercel.app/pv.html?track=245) | TwinCrew |
-| 246 | [星のダイアローグ](https://neweffects.vercel.app/pv.html?track=246) | スタァライト九九組 |
-| 247 | [Fly Me to the Star](https://neweffects.vercel.app/pv.html?track=247) | スタァライト九九組 |
-| 248 | [-Star Divine- フィナーレ](https://neweffects.vercel.app/pv.html?track=248) | 愛城華恋・神楽ひかり・天堂真矢・西條クロディーヌ |
-| 249 | [舞台少女心得](https://neweffects.vercel.app/pv.html?track=249) | スタァライト九九組 |
-| 250 | [Chance! & Revenge!](https://neweffects.vercel.app/pv.html?track=250) | 安月名莉子 |
-| 251 | [スプリングルズ・サワークリーム](https://neweffects.vercel.app/pv.html?track=251) | 伊東歌詞太郎 |
-| 252 | [戦略的で予測不能なラブコメディのエンディング曲](https://neweffects.vercel.app/pv.html?track=252) | 志田黒羽（水瀬いのり）・可知白草（佐倉綾音） |
-| 253 | [パラダイスSOS](https://neweffects.vercel.app/pv.html?track=253) | 志田黒羽（水瀬いのり）・可知白草（佐倉綾音）・桃坂真理愛（大西沙織） |
-| 254 | [selfish](https://neweffects.vercel.app/pv.html?track=254) | 安月名莉子 |
-| 255 | [喜劇](https://neweffects.vercel.app/pv.html?track=255) | 星野源 |
-| 256 | [色彩](https://neweffects.vercel.app/pv.html?track=256) | yama |
-| 257 | [ドラマチック](https://neweffects.vercel.app/pv.html?track=257) | 佐藤ミキ |
-| 258 | [なっちゃった！](https://neweffects.vercel.app/pv.html?track=258) | アーリオ・オーリオ・エ・ペペロンチーノ |
-| 259 | [soldier game](https://neweffects.vercel.app/pv.html?track=259) | rufome（にじさんじ） |
-| 260 | [雨上がりのミライ](https://neweffects.vercel.app/pv.html?track=260) | 百瑠璃せいらん＆夢羽ヒメ＆庭咲ぴよ＆千鳥ひな |
-| 261 | [Enter](https://neweffects.vercel.app/pv.html?track=261) | 零 |
-| 262 | [Treasure Chest](https://neweffects.vercel.app/pv.html?track=262) | ニーベルン（田中有紀） |
-| 263 | [MIRROR](https://neweffects.vercel.app/pv.html?track=263) | ニーベルン（田中有紀） |
-| 264 | [Tapestry](https://neweffects.vercel.app/pv.html?track=264) | ニーベルン（田中有紀） |
-| 265 | [星の鼓動](https://neweffects.vercel.app/pv.html?track=265) | こはならむ |
+| 246 | [浪漫飛行](https://neweffects.vercel.app/pv.html?track=246) | 八月のシンデレラナイン |
+| 247 | [星のダイアローグ](https://neweffects.vercel.app/pv.html?track=247) | スタァライト九九組 |
+| 248 | [Fly Me to the Star](https://neweffects.vercel.app/pv.html?track=248) | スタァライト九九組 |
+| 249 | [-Star Divine- フィナーレ](https://neweffects.vercel.app/pv.html?track=249) | 愛城華恋・神楽ひかり・天堂真矢・西條クロディーヌ |
+| 250 | [舞台少女心得](https://neweffects.vercel.app/pv.html?track=250) | スタァライト九九組 |
+| 251 | [Chance! & Revenge!](https://neweffects.vercel.app/pv.html?track=251) | 安月名莉子 |
+| 252 | [スプリングルズ・サワークリーム](https://neweffects.vercel.app/pv.html?track=252) | 伊東歌詞太郎 |
+| 253 | [戦略的で予測不能なラブコメディのエンディング曲](https://neweffects.vercel.app/pv.html?track=253) | 志田黒羽（水瀬いのり）・可知白草（佐倉綾音） |
+| 254 | [パラダイスSOS](https://neweffects.vercel.app/pv.html?track=254) | 志田黒羽（水瀬いのり）・可知白草（佐倉綾音）・桃坂真理愛（大西沙織） |
+| 255 | [selfish](https://neweffects.vercel.app/pv.html?track=255) | 安月名莉子 |
+| 256 | [喜劇](https://neweffects.vercel.app/pv.html?track=256) | 星野源 |
+| 257 | [色彩](https://neweffects.vercel.app/pv.html?track=257) | yama |
+| 258 | [ドラマチック](https://neweffects.vercel.app/pv.html?track=258) | 佐藤ミキ |
+| 259 | [なっちゃった！](https://neweffects.vercel.app/pv.html?track=259) | アーリオ・オーリオ・エ・ペペロンチーノ |
+| 260 | [soldier game](https://neweffects.vercel.app/pv.html?track=260) | rufome（にじさんじ） |
+| 261 | [雨上がりのミライ](https://neweffects.vercel.app/pv.html?track=261) | 百瑠璃せいらん＆夢羽ヒメ＆庭咲ぴよ＆千鳥ひな |
+| 262 | [Enter](https://neweffects.vercel.app/pv.html?track=262) | 零 |
+| 263 | [Treasure Chest](https://neweffects.vercel.app/pv.html?track=263) | ニーベルン（田中有紀） |
+| 264 | [MIRROR](https://neweffects.vercel.app/pv.html?track=264) | ニーベルン（田中有紀） |
+| 265 | [Tapestry](https://neweffects.vercel.app/pv.html?track=265) | ニーベルン（田中有紀） |
+| 266 | [星の鼓動](https://neweffects.vercel.app/pv.html?track=266) | こはならむ |
 
 ```bash
 ./serve.sh
