@@ -72,10 +72,7 @@ vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'track-durations.js'), 'utf8'
 // 總時長要和播放器一致：pv-ui.js 是把「播放清單上顯示出來的每一首」的時長加總，
 // 不是把 audio/ 裡所有檔案加總（有些素材檔不在清單裡）。
 const seconds = playback.reduce((sum, item) => sum + (SongOrder.durationOf(songs[item.index]) || 0), 0);
-const hh = String(Math.floor(seconds / 3600)).padStart(2, '0');
-const mm = String(Math.floor(seconds / 60) % 60).padStart(2, '0');
-const ss = String(Math.round(seconds) % 60).padStart(2, '0');
-const total = `${hh}:${mm}:${ss}`;
+const total = SongOrder.formatDuration(seconds);
 
 const table = rows.join('\n');
 const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');

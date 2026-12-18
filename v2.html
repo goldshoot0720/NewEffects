@@ -777,7 +777,6 @@ const DEFAULT_SONGS = [
   {"id":"HikarieFranchouchou","title":"光へ [フランシュシュ]","audio":"hikarie.mp3","subs":"hikarie.srt","fill":"assets/ref/zls/hikarie.json","cover":"assets/ref/zls/group.png","lead":0,"cast":"zlsLight","category":{"kind":"anime","label":"ゾンビランドサガ"},"originalArtist":"フランシュシュ"},
   {"id":"MezameReturnerFranchouchou","title":"目覚めRETURNER [フランシュシュ]","audio":"mezame-returner.mp3","subs":"mezame-returner.srt","fill":"assets/ref/zls/mezame-returner.json","cover":"assets/ref/zls/group.png","lead":0,"cast":"zls","category":{"kind":"anime","label":"ゾンビランドサガ"},"originalArtist":"フランシュシュ"},
   {"id":"FantasticLoversIronFrill","title":"FANTASTIC LOVERS [アイアンフリル]","audio":"fantastic-lovers.mp3","subs":"fantastic-lovers.srt","fill":"assets/ref/zls/fantastic-lovers.json","cover":"assets/ref/zls/group7.png","lead":2,"cast":"zls","category":{"kind":"anime","label":"ゾンビランドサガ"},"originalArtist":"アイアンフリル"},
-  {"id":"SagaArcadeRappers","title":"サガ・アーケードラップ [サガ・アーケードラッパーズ]","audio":"saga-arcade-rap.mp3","subs":"saga-arcade-rap.srt","fill":"assets/ref/zls/saga-arcade-rap.json","cover":"assets/ref/zls/group7.png","lead":0,"cast":"zls","category":{"kind":"anime","label":"ゾンビランドサガ"},"originalArtist":"サガ・アーケードラッパーズ"},
   {"id":"JellyfishIronFrill","title":"ゼリーフィッシュ [アイアンフリル]","audio":"jellyfish.mp3","subs":"jellyfish.srt","fill":"assets/ref/zls/jellyfish.json","cover":"assets/ref/zls/group7.png","lead":2,"cast":"zlsJellyfish","category":{"kind":"anime","label":"ゾンビランドサガ"},"originalArtist":"アイアンフリル"},
   {"id":"TokkouDanceFranchouchou","title":"特攻DANCE ～DAWN OF THE BAD～ [フランシュシュ]","audio":"tokkou-dance.mp3","subs":"tokkou-dance.srt","fill":"assets/ref/zls/tokkou-dance.json","cover":"assets/ref/zls/group.png","lead":0,"cast":"zlsSaki","category":{"kind":"anime","label":"ゾンビランドサガ"},"originalArtist":"フランシュシュ"},
   {"id":"SukicchanKaratsuFranchouchou","title":"すきっちゃん！からチュッ [フランシュシュ]","audio":"sukitchan-karatsu.mp3","subs":"sukitchan-karatsu.srt","fill":"assets/ref/zls/sukitchan-karatsu.json","cover":"assets/ref/zls/group10.png","lead":0,"cast":"zlsAll","category":{"kind":"anime","label":"ゾンビランドサガ"},"originalArtist":"フランシュシュ"},
@@ -875,7 +874,11 @@ let removedSongs = store.get('lyricfx:removed') || [];
 const saveSongs = () => { store.set('lyricfx:songs', songs); store.set('lyricfx:removed', removedSongs); };
 // 預設清單新增的歌曲會自動補進已存的清單（使用者刪掉的不會再補回）；
 // 已存的預設歌曲也更新名稱、素材與主唱，讓舊瀏覽器清單套用陣容修正。
-let metaChanged = false;
+// 只清理已移到鋒兄劇場的舊預設 MP3，保留使用者自己加入的 YouTube 連結。
+const theaterIds = new Set(['DriveInToriFranchouchou','h6RL0kYScRg','DeadOrRapFranchouchou','SagaArcadeRappers']);
+const previousCount = songs.length;
+songs = songs.filter(s => !s.audio || !theaterIds.has(s.id) || cfgOf(s.id).audio);
+let metaChanged = songs.length !== previousCount;
 for(const d of DEFAULT_SONGS){
   const s = songs.find(x => x.id === d.id);
   if(!s){ if(!removedSongs.includes(d.id)){songs.push({...d});metaChanged=true;} continue; }

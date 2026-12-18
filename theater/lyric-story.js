@@ -1,3 +1,42 @@
+// The soundtrack already contains the narration and the ducked song. Both the
+// canvas and the downloadable edition use the same 30 fps narration cues.
+function narratedStory({narration, cues, audio, ...film}) {
+  return {
+    ...film, bilingual: false, cues: narration, lyrics: cues, music: audio,
+    subtitle: '中文旁白　配樂・' + film.subtitle,
+  }
+}
+
+function drawStoryText(c, film, time, captions) {
+  const frame = Math.floor(time * film.fps + .0001)
+  const line = film.cues.find(([start, end]) => start <= frame && frame < end)
+  const credits = Math.max(film.cues.at(-1)[1] + 6, film.lyrics.at(-1)[1])
+  if (frame < credits && (!line || !captions)) return
+  c.save()
+  if (frame >= credits) c.globalAlpha = Math.min(1, (frame - credits) / 15)
+  const shade = c.createLinearGradient(0, 448, 0, 720)
+  shade.addColorStop(0, 'transparent')
+  shade.addColorStop(1, 'rgba(12,9,25,.92)')
+  c.fillStyle = shade
+  c.fillRect(0, 448, 1280, 272)
+  c.textAlign = 'center'
+  c.lineJoin = 'round'
+  c.lineWidth = 7
+  c.strokeStyle = 'rgba(18,12,25,.9)'
+  function label(text, y, size, color, face) {
+    c.font = 'bold ' + size + 'px "' + face + '", sans-serif'
+    c.strokeText(text, 640, y, 1152)
+    c.fillStyle = color
+    c.fillText(text, 640, y, 1152)
+  }
+  if (line) label(line[2], 646, 51, '#fffdf8', 'PingFang TC')
+  else {
+    label(film.endTitle, 590, 62, film.accent, 'Hiragino Sans')
+    label(film.credit, 650, 35, '#fffdf8', 'Hiragino Sans')
+  }
+  c.restore()
+}
+
 // The theater player and MP4 exporter both seek by frame, without animation state.
 function lyricStory({cuts, chapters, ...film}) {
   const fps = 30
@@ -6,10 +45,10 @@ function lyricStory({cuts, chapters, ...film}) {
     Math.floor(cell / 4), x, y, from, to,
     cell % 2 * .5 + .006, (cell >> 1) % 2 * .5 + .008, .488, .484,
   ])
-  return {
+  const story = {
     ...film, story: true, bilingual: true, illustratedOnly: true, fps, panels: frames,
     chapters: chapters.map(([shot, title, body]) => [frames[shot] / fps, title, body]),
-    art: {names: ['opening', 'turn', 'finale'], frames, camera},
+    art: {names: ['opening', 'turn', 'finale'].slice(0, 1 + Math.max(...camera.map(r => r[0]))), frames, camera},
     createScene(canvas, film, picture) {
       const c = canvas.getContext('2d')
       const shade = c.createLinearGradient(0, 432, 0, 720)
@@ -74,6 +113,11 @@ function lyricStory({cuts, chapters, ...film}) {
           }
         }
         c.restore()
+        if (film.lyrics) {
+          drawStoryText(c, film, time, captions)
+          c.restore()
+          return
+        }
         const f = Math.floor(time * fps + .0001)
         const row = film.cues.find(([a, b]) => a <= f && f < b)
         if (row && captions) {
@@ -97,4 +141,5 @@ function lyricStory({cuts, chapters, ...film}) {
       }
     },
   }
+  return film.narration ? narratedStory(story) : story
 }

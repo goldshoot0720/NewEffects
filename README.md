@@ -29,7 +29,7 @@
 
 程式碼版透過 [Canvas 輸出工具](tools/render-theater-code.cjs) 逐格繪製。備妥 Node.js、`@napi-rs/canvas`、FFmpeg、ffprobe 和中日文字型後，可執行 `node tools/render-theater-code.cjs all "$HOME/Movies/NewEffects-Code"`。把 `all` 換成 `exam` 或 `yearbook` 等劇場網址中的作品代號即可單獨輸出。
 
-劇場也收錄[請叫我的名字](https://neweffects.vercel.app/theater.html#duet)、[統一發票頭獎得主鋒兄・威力彩頭獎得主塗哥](https://neweffects.vercel.app/theater.html#lottery)、[台北有鋒兄真好](https://neweffects.vercel.app/theater.html#taipei)、[愛拼不會贏](https://neweffects.vercel.app/theater.html#penguin)、[三年的見異思遷](https://neweffects.vercel.app/theater.html#third-year)與[Gemini認為妳出現幻覺](https://neweffects.vercel.app/theater.html#gemini)。[鋒兄劇場](https://neweffects.vercel.app/theater.html#exam)播出《高考三級資訊處理榜首鋒兄小劇場》與[《ドライブイン鳥》](https://neweffects.vercel.app/theater.html#tori)。後者是フランシュシュ演唱的 25 秒日中雙語短片，跟著三位單車旅人走進佐賀路邊的烤雞小店。[《DEAD or RAP！！！》](https://neweffects.vercel.app/theater.html#rap)讓兩位爭奪麥克風的歌手和銀髮觀眾一起接唱。[《イカの魂無駄にはしない》](https://neweffects.vercel.app/theater.html#ika)從一口魷魚絲回到小魷魚告別家鄉的那一天。
+劇場也收錄[請叫我的名字](https://neweffects.vercel.app/theater.html#duet)、[統一發票頭獎得主鋒兄・威力彩頭獎得主塗哥](https://neweffects.vercel.app/theater.html#lottery)、[台北有鋒兄真好](https://neweffects.vercel.app/theater.html#taipei)、[愛拼不會贏](https://neweffects.vercel.app/theater.html#penguin)、[三年的見異思遷](https://neweffects.vercel.app/theater.html#third-year)與[Gemini認為妳出現幻覺](https://neweffects.vercel.app/theater.html#gemini)。[鋒兄劇場](https://neweffects.vercel.app/theater.html#exam)播出《高考三級資訊處理榜首鋒兄小劇場》與[《ドライブイン鳥》](https://neweffects.vercel.app/theater.html#tori)。後者是フランシュシュ演唱的 25 秒日中雙語短片，跟著三位單車旅人走進佐賀路邊的烤雞小店。[《DEAD or RAP！！！》](https://neweffects.vercel.app/theater.html#rap)讓兩位爭奪麥克風的歌手和銀髮觀眾一起接唱。[《イカの魂無駄にはしない》](https://neweffects.vercel.app/theater.html#ika)從一口魷魚絲回到小魷魚告別家鄉的那一天。[《サガ・アーケードラップ》](https://neweffects.vercel.app/theater.html#arcade)用中文旁白講述深夜商店街的相遇，原曲輕聲伴奏。
 
 《三年的見異思遷》由鋒兄（畫面左側）與芷萱（畫面右側）同台演出，保留かなえ先生與犬山たまき的日文對唱，可點選日文歌詞或繁中翻譯跳轉。《Gemini認為妳出現幻覺》由十位角色同台演出。GitHub Releases 提供[三年的見異思遷（鋒兄與芷萱版）](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-third-year-2026-12-14-v2)、[三年的見異思遷（初版）](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-third-year-2026-12-14)與[Gemini認為妳出現幻覺](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-gemini-2026-12-14)的圖片版及程式碼版 MP4。
 
@@ -43,7 +43,7 @@
 
 ## 歌曲清單
 
-**共 334 個可播放版本，涵蓋 333 個不同曲名，總時長 21:21:00。** 各版本按播放器的分類與曲目順序編為 01–334，點選歌名即可播放。
+**共 333 個可播放版本，涵蓋 332 個不同曲名，總時長 21:20:00。** 各版本按播放器的分類與曲目順序編為 01–333，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -329,59 +329,58 @@
 | 279 | [光へ](https://neweffects.vercel.app/pv.html?track=279) | フランシュシュ |
 | 280 | [目覚めRETURNER](https://neweffects.vercel.app/pv.html?track=280) | フランシュシュ |
 | 281 | [FANTASTIC LOVERS](https://neweffects.vercel.app/pv.html?track=281) | アイアンフリル |
-| 282 | [サガ・アーケードラップ](https://neweffects.vercel.app/pv.html?track=282) | サガ・アーケードラッパーズ |
-| 283 | [ゼリーフィッシュ](https://neweffects.vercel.app/pv.html?track=283) | アイアンフリル |
-| 284 | [特攻DANCE ～DAWN OF THE BAD～](https://neweffects.vercel.app/pv.html?track=284) | フランシュシュ |
-| 285 | [すきっちゃん！からチュッ](https://neweffects.vercel.app/pv.html?track=285) | フランシュシュ（佐賀県唐津市コラボ） |
-| 286 | [FLAGをはためかせろ](https://neweffects.vercel.app/pv.html?track=286) | フランシュシュ |
-| 287 | [青春…サツバツ論！](https://neweffects.vercel.app/pv.html?track=287) | 3年E組うた担（渚&茅野&業&磯貝&前原） |
-| 288 | [バイバイYESTERDAY](https://neweffects.vercel.app/pv.html?track=288) | 3年E組うた担（渚&茅野&業&磯貝&前原） |
-| 289 | [LOVE 2000](https://neweffects.vercel.app/pv.html?track=289) | 八奈見杏菜（CV：遠野ひかる） |
-| 290 | [CRAZY FOR YOU](https://neweffects.vercel.app/pv.html?track=290) | 焼塩檸檬（CV：若山詩音） |
-| 291 | [feel my soul](https://neweffects.vercel.app/pv.html?track=291) | 小鞠知花（CV：寺澤百花） |
-| 292 | [明日も](https://neweffects.vercel.app/pv.html?track=292) | 小鞠知花（CV：寺澤百花） |
-| 293 | [リルラ リルハ](https://neweffects.vercel.app/pv.html?track=293) | 八奈見杏菜（CV：遠野ひかる） |
-| 294 | [最上級にかわいいの！](https://neweffects.vercel.app/pv.html?track=294) | 八奈見杏菜・焼塩檸檬・小鞠知花 |
-| 295 | [BREEEEZE GIRL](https://neweffects.vercel.app/pv.html?track=295) | 焼塩檸檬（CV：若山詩音） |
-| 296 | [優しさの理由](https://neweffects.vercel.app/pv.html?track=296) | ChouCho |
-| 297 | [まどろみの約束](https://neweffects.vercel.app/pv.html?track=297) | 凪砂＆魅音モモキュ カバー |
-| 298 | [上を向いて歩こう](https://neweffects.vercel.app/pv.html?track=298) | 午前二時のねむ ver. |
-| 299 | [オー・シャンゼリゼ](https://neweffects.vercel.app/pv.html?track=299) | 午前二時のねむ ver. |
-| 300 | [Love? Reason why!!](https://neweffects.vercel.app/pv.html?track=300) | 鈴木このみ |
-| 301 | [Flop Around](https://neweffects.vercel.app/pv.html?track=301) | 和泉沢愛生（CV：伊藤美来）・アメリア・アーヴィング（CV：竹達彩奈）・イリーナ・イリューヒナ（CV：高橋李依）・バイ・モンファ（CV：金元寿子）・カリン・イステル（CV：高野麻里佳） |
-| 302 | [lost in the white](https://neweffects.vercel.app/pv.html?track=302) | 井澤愛（CV：伊藤美来） |
-| 303 | [With You](https://neweffects.vercel.app/pv.html?track=303) | 井澤愛（CV：伊藤美来） |
-| 304 | [楽しきトキメキ](https://neweffects.vercel.app/pv.html?track=304) | にゅーろん★くりぃむそふと |
-| 305 | [進化系Girl](https://neweffects.vercel.app/pv.html?track=305) | にゅーろん★くりぃむそふと |
-| 306 | [はれるかなぁ](https://neweffects.vercel.app/pv.html?track=306) | 椎名心実（CV：佐藤聡美） |
-| 307 | [爆竜戦隊アバレンジャー](https://neweffects.vercel.app/pv.html?track=307) | 初瀬川岬×神代銀河 |
-| 308 | [明日でいいから](https://neweffects.vercel.app/pv.html?track=308) | Happy Clover |
-| 309 | [ミチノチモシーキミノキモチ](https://neweffects.vercel.app/pv.html?track=309) | チモシー（CV：森永千才） |
-| 310 | [PUNCH☆MIND☆HAPPINESS](https://neweffects.vercel.app/pv.html?track=310) | Happy Clover |
-| 311 | [CHANGE!!!!](https://neweffects.vercel.app/pv.html?track=311) | 蓮ノ空女学院スクールアイドルクラブ |
-| 312 | [ハッピーシンセサイザ](https://neweffects.vercel.app/pv.html?track=312) | スリーズブーケ |
-| 313 | [ミラクルショッピング ～ドン・キホーテのテーマ～](https://neweffects.vercel.app/pv.html?track=313) | みらくらぱーく！ |
-| 314 | [Snow halation](https://neweffects.vercel.app/pv.html?track=314) | 蓮ノ空女学院スクールアイドルクラブ |
-| 315 | [始まりは君の空](https://neweffects.vercel.app/pv.html?track=315) | DOLLCHESTRA |
-| 316 | [changes](https://neweffects.vercel.app/pv.html?track=316) | Base Ball Bear |
-| 317 | [ムリムリ進化論](https://neweffects.vercel.app/pv.html?track=317) | ナナヲアカリ |
-| 318 | [不完全燃焼](https://neweffects.vercel.app/pv.html?track=318) | 凪原涼菜 カバー |
-| 319 | [ぐろーりーぐろーいん☆DAYS](https://neweffects.vercel.app/pv.html?track=319) | ミルキィホームズ |
-| 320 | [ミルキィ A GO GO](https://neweffects.vercel.app/pv.html?track=320) | ミルキィホームズ |
-| 321 | [セイシュンビギナー！](https://neweffects.vercel.app/pv.html?track=321) | フェザーズ |
-| 322 | [Whodunit night](https://neweffects.vercel.app/pv.html?track=322) | ミルキィホームズ |
-| 323 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=323) | 千歳茉莉花（CV：内田真礼） |
-| 324 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=324) | Orange blossom（青柳柑奈・藁園文花） |
-| 325 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=325) | かぴ |
-| 326 | [ミギヒダリ](https://neweffects.vercel.app/pv.html?track=326) | 長瀬有花 |
-| 327 | [ぴてぃぱてぃサバイバード](https://neweffects.vercel.app/pv.html?track=327) | ゲスかわ☆ガールズ |
-| 328 | [添い遂げYO-YO!!](https://neweffects.vercel.app/pv.html?track=328) | 正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子） |
-| 329 | [トリセツ](https://neweffects.vercel.app/pv.html?track=329) | 桜沢花音 カバー |
-| 330 | [魚心くんソング](https://neweffects.vercel.app/pv.html?track=330) | ゆきのかばん |
-| 331 | [弾けろ！しーきゅーぶ！](https://neweffects.vercel.app/pv.html?track=331) | ステラ女学院高等科C3部 |
-| 332 | [全部ホントで全部ウソ](https://neweffects.vercel.app/pv.html?track=332) | シルフィー カバー |
-| 333 | [恋愛脳](https://neweffects.vercel.app/pv.html?track=333) | ナナヲアカリ |
-| 334 | [誰彼スクランブル](https://neweffects.vercel.app/pv.html?track=334) | halca |
+| 282 | [ゼリーフィッシュ](https://neweffects.vercel.app/pv.html?track=282) | アイアンフリル |
+| 283 | [特攻DANCE ～DAWN OF THE BAD～](https://neweffects.vercel.app/pv.html?track=283) | フランシュシュ |
+| 284 | [すきっちゃん！からチュッ](https://neweffects.vercel.app/pv.html?track=284) | フランシュシュ（佐賀県唐津市コラボ） |
+| 285 | [FLAGをはためかせろ](https://neweffects.vercel.app/pv.html?track=285) | フランシュシュ |
+| 286 | [青春…サツバツ論！](https://neweffects.vercel.app/pv.html?track=286) | 3年E組うた担（渚&茅野&業&磯貝&前原） |
+| 287 | [バイバイYESTERDAY](https://neweffects.vercel.app/pv.html?track=287) | 3年E組うた担（渚&茅野&業&磯貝&前原） |
+| 288 | [LOVE 2000](https://neweffects.vercel.app/pv.html?track=288) | 八奈見杏菜（CV：遠野ひかる） |
+| 289 | [CRAZY FOR YOU](https://neweffects.vercel.app/pv.html?track=289) | 焼塩檸檬（CV：若山詩音） |
+| 290 | [feel my soul](https://neweffects.vercel.app/pv.html?track=290) | 小鞠知花（CV：寺澤百花） |
+| 291 | [明日も](https://neweffects.vercel.app/pv.html?track=291) | 小鞠知花（CV：寺澤百花） |
+| 292 | [リルラ リルハ](https://neweffects.vercel.app/pv.html?track=292) | 八奈見杏菜（CV：遠野ひかる） |
+| 293 | [最上級にかわいいの！](https://neweffects.vercel.app/pv.html?track=293) | 八奈見杏菜・焼塩檸檬・小鞠知花 |
+| 294 | [BREEEEZE GIRL](https://neweffects.vercel.app/pv.html?track=294) | 焼塩檸檬（CV：若山詩音） |
+| 295 | [優しさの理由](https://neweffects.vercel.app/pv.html?track=295) | ChouCho |
+| 296 | [まどろみの約束](https://neweffects.vercel.app/pv.html?track=296) | 凪砂＆魅音モモキュ カバー |
+| 297 | [上を向いて歩こう](https://neweffects.vercel.app/pv.html?track=297) | 午前二時のねむ ver. |
+| 298 | [オー・シャンゼリゼ](https://neweffects.vercel.app/pv.html?track=298) | 午前二時のねむ ver. |
+| 299 | [Love? Reason why!!](https://neweffects.vercel.app/pv.html?track=299) | 鈴木このみ |
+| 300 | [Flop Around](https://neweffects.vercel.app/pv.html?track=300) | 和泉沢愛生（CV：伊藤美来）・アメリア・アーヴィング（CV：竹達彩奈）・イリーナ・イリューヒナ（CV：高橋李依）・バイ・モンファ（CV：金元寿子）・カリン・イステル（CV：高野麻里佳） |
+| 301 | [lost in the white](https://neweffects.vercel.app/pv.html?track=301) | 井澤愛（CV：伊藤美来） |
+| 302 | [With You](https://neweffects.vercel.app/pv.html?track=302) | 井澤愛（CV：伊藤美来） |
+| 303 | [楽しきトキメキ](https://neweffects.vercel.app/pv.html?track=303) | にゅーろん★くりぃむそふと |
+| 304 | [進化系Girl](https://neweffects.vercel.app/pv.html?track=304) | にゅーろん★くりぃむそふと |
+| 305 | [はれるかなぁ](https://neweffects.vercel.app/pv.html?track=305) | 椎名心実（CV：佐藤聡美） |
+| 306 | [爆竜戦隊アバレンジャー](https://neweffects.vercel.app/pv.html?track=306) | 初瀬川岬×神代銀河 |
+| 307 | [明日でいいから](https://neweffects.vercel.app/pv.html?track=307) | Happy Clover |
+| 308 | [ミチノチモシーキミノキモチ](https://neweffects.vercel.app/pv.html?track=308) | チモシー（CV：森永千才） |
+| 309 | [PUNCH☆MIND☆HAPPINESS](https://neweffects.vercel.app/pv.html?track=309) | Happy Clover |
+| 310 | [CHANGE!!!!](https://neweffects.vercel.app/pv.html?track=310) | 蓮ノ空女学院スクールアイドルクラブ |
+| 311 | [ハッピーシンセサイザ](https://neweffects.vercel.app/pv.html?track=311) | スリーズブーケ |
+| 312 | [ミラクルショッピング ～ドン・キホーテのテーマ～](https://neweffects.vercel.app/pv.html?track=312) | みらくらぱーく！ |
+| 313 | [Snow halation](https://neweffects.vercel.app/pv.html?track=313) | 蓮ノ空女学院スクールアイドルクラブ |
+| 314 | [始まりは君の空](https://neweffects.vercel.app/pv.html?track=314) | DOLLCHESTRA |
+| 315 | [changes](https://neweffects.vercel.app/pv.html?track=315) | Base Ball Bear |
+| 316 | [ムリムリ進化論](https://neweffects.vercel.app/pv.html?track=316) | ナナヲアカリ |
+| 317 | [不完全燃焼](https://neweffects.vercel.app/pv.html?track=317) | 凪原涼菜 カバー |
+| 318 | [ぐろーりーぐろーいん☆DAYS](https://neweffects.vercel.app/pv.html?track=318) | ミルキィホームズ |
+| 319 | [ミルキィ A GO GO](https://neweffects.vercel.app/pv.html?track=319) | ミルキィホームズ |
+| 320 | [セイシュンビギナー！](https://neweffects.vercel.app/pv.html?track=320) | フェザーズ |
+| 321 | [Whodunit night](https://neweffects.vercel.app/pv.html?track=321) | ミルキィホームズ |
+| 322 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=322) | 千歳茉莉花（CV：内田真礼） |
+| 323 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=323) | Orange blossom（青柳柑奈・藁園文花） |
+| 324 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=324) | かぴ |
+| 325 | [ミギヒダリ](https://neweffects.vercel.app/pv.html?track=325) | 長瀬有花 |
+| 326 | [ぴてぃぱてぃサバイバード](https://neweffects.vercel.app/pv.html?track=326) | ゲスかわ☆ガールズ |
+| 327 | [添い遂げYO-YO!!](https://neweffects.vercel.app/pv.html?track=327) | 正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子） |
+| 328 | [トリセツ](https://neweffects.vercel.app/pv.html?track=328) | 桜沢花音 カバー |
+| 329 | [魚心くんソング](https://neweffects.vercel.app/pv.html?track=329) | ゆきのかばん |
+| 330 | [弾けろ！しーきゅーぶ！](https://neweffects.vercel.app/pv.html?track=330) | ステラ女学院高等科C3部 |
+| 331 | [全部ホントで全部ウソ](https://neweffects.vercel.app/pv.html?track=331) | シルフィー カバー |
+| 332 | [恋愛脳](https://neweffects.vercel.app/pv.html?track=332) | ナナヲアカリ |
+| 333 | [誰彼スクランブル](https://neweffects.vercel.app/pv.html?track=333) | halca |
 
 ```bash
 ./serve.sh
@@ -393,7 +392,7 @@ macOS 也可雙擊 `啟動播放器.command`，會在終端機啟動伺服器並
 
 ## 音檔與播放清單
 
-《ドライブイン鳥》、《イカの魂無駄にはしない》和《DEAD or RAP！！！》由[鋒兄劇場](https://neweffects.vercel.app/theater.html#exam)播放，保留在音檔目錄，不列入一般播放清單。
+《ドライブイン鳥》、《イカの魂無駄にはしない》、《DEAD or RAP！！！》和《サガ・アーケードラップ》由[鋒兄劇場](https://neweffects.vercel.app/theater.html#exam)播放，保留在音檔目錄，不列入一般播放清單。
 
 `audio/` 裡 5 個位元重複的檔名已移除（`-Star Divine- フィナーレ.mp3`、`thankful.mp3`、`田中有紀「Treasure Chest」MUSIC VIDEO.mp3`、`零 L.E.I ⧸ Enter（Animation Music Video）.mp3`、`ムリムリ進化論.mp3`），播放清單用的是 `star-divine-finale.mp3`、`egatae.mp3`、`Treasure Chest.mp3`、`Enter.mp3`、`flirtflirt.mp3`。
 

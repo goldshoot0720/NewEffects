@@ -290,6 +290,17 @@
     $('title').textContent = film.title
     $('byline').textContent = film.subtitle
     $('program').textContent = section
+    const lyrics = $('songLyrics')
+    lyrics.hidden = !film.lyrics
+    lyrics.open = false
+    $('lyricPairs').replaceChildren(...(film.lyrics || []).map(([, , ja, zh]) => {
+      const pair = document.createElement('p')
+      const original = document.createElement('span')
+      original.lang = 'ja'
+      original.textContent = ja
+      pair.append(original, document.createElement('br'), zh)
+      return pair
+    }))
     $('cueHeading').textContent = story && !film.bilingual ? '逐句台詞' : '逐句歌詞'
     $('cc').title = film.bilingual ? '顯示或關閉日文與繁體中文字幕' : '顯示或關閉繁體中文字幕'
     $(story ? 'storyLink' : 'musicLink').setAttribute('aria-current', 'page')

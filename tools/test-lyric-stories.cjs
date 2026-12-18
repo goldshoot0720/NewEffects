@@ -3,14 +3,23 @@ const vm = require('node:vm')
 const assert = require('node:assert/strict')
 const read = name => fs.readFileSync(name, 'utf8')
 const page = read('theater.html')
-const films = vm.runInNewContext(['catalog', 'lyric-story', 'ika', 'rap']
+const films = vm.runInNewContext(['catalog', 'lyric-story', 'ika', 'rap', 'arcade']
   .filter(key => page.includes('theater/' + key + '.js'))
   .map(key => read('theater/' + key + '.js')).join('\n') + '\ntheaterFilms')
-assert.ok(films.exam && films.ika)
+assert.ok(films.exam && films.ika && films.rap && films.arcade)
 for (const [id, film] of Object.entries(films).filter(([, f]) => f.illustratedOnly)) {
-  const { audio, fps, seconds, art, chapters, cues } = film
+  const { fps, seconds, art, chapters } = film
+  const audio = film.music || film.audio
+  const cues = film.lyrics || film.cues
+  if (film.lyrics) {
+    assert.ok(!film.audio && !film.bilingual && film.cues.length)
+    assert.ok(fs.statSync('theater/' + id + '/sound.m4a').size > 0)
+    for (const [i, [a, b, text]] of film.cues.entries()) {
+      assert.ok(a >= (film.cues[i - 1]?.[1] || 0) && a < b && b <= fps * seconds && text)
+    }
+  }
   const slug = audio.slice(6, -4)
-  assert.ok(film.story && film.bilingual && fs.existsSync(audio))
+  assert.ok(film.story && (film.lyrics || film.bilingual) && fs.existsSync(audio))
   for (const list of ['pv.js', 'v2.html']) assert.ok(!read(list).includes(slug))
   const source = JSON.parse(read('assets/ref/zls/' + slug + '.json')).lines
   assert.equal(source.length, cues.length)

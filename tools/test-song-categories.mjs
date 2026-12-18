@@ -8,6 +8,22 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const pv=fs.readFileSync(path.join(root,'pv.js'),'utf8'),v2=fs.readFileSync(path.join(root,'v2.html'),'utf8');
 const registry=(s,key)=>{const a=s.indexOf(`const ${key} = [`),b=s.indexOf('\n];',a);return vm.runInNewContext(s.slice(a,b+3)+`;${key}`);};
 const SONGS=registry(pv,'SONGS'),DEFAULT_SONGS=registry(v2,'DEFAULT_SONGS');
+// 舊的 v2 瀏覽器只需清理一次。已刪除、自建及同 ID 的 YouTube 項目不受影響。
+{
+  const merge=v2.slice(v2.indexOf("let songs = store.get('lyricfx:songs')"),v2.indexOf('const orderedSongs='));
+  const defaults=[{id:'keep',audio:'keep.mp3'},{id:'removed',audio:'removed.mp3'}];
+  const retired=['DriveInToriFranchouchou','h6RL0kYScRg','DeadOrRapFranchouchou','SagaArcadeRappers'];
+  const keep=[defaults[0],{id:'custom'}];
+  const store=new Map([['lyricfx:songs',[...keep,...retired.map(id=>({id,audio:id+'.mp3'}))]],['lyricfx:removed',['removed']]]);
+  const load=()=>vm.runInNewContext(merge+';songs',{store,DEFAULT_SONGS:defaults,cfgOf:id=>defaults.find(d=>d.id===id)||{}});
+  assert.deepEqual(Array.from(load()),keep);
+  assert.deepEqual(Array.from(store.get('lyricfx:songs')),keep);
+  assert.deepEqual(store.get('lyricfx:removed'),['removed']);
+  const custom=[...keep,{id:'h6RL0kYScRg',title:'YouTube h6RL0kYScRg'}];
+  store.set('lyricfx:songs',custom);
+  assert.deepEqual(Array.from(load()),custom);
+  assert.equal(store.get('lyricfx:songs'),custom);
+}
 const box={window:{}};
 for(const script of ['track-durations.js','playlist-order.js'])vm.runInNewContext(fs.readFileSync(path.join(root,script),'utf8'),box);
 const {SongOrder}=box.window;
@@ -224,7 +240,7 @@ assert.equal(SongOrder.categories(DEFAULT_SONGS.filter(s=>s.id!=='rpg-sfp'),DEFA
   const stale={id:'mirai-bokura',title:'old',cast:'mirai',lead:0};
   const custom={id:'custom',title:'My song',cast:'custom-art'};
   let saves=0;
-  const a=v2.indexOf('let metaChanged = false;'),b=v2.indexOf('const orderedSongs=',a);
+  const a=v2.indexOf('const theaterIds = '),b=v2.indexOf('const orderedSongs=',a);
   const state={DEFAULT_SONGS,songs:[stale,custom],removedSongs:['rpg-sfp'],saveSongs:()=>saves++};
   vm.runInNewContext(v2.slice(a,b),state);
   assert.equal(stale.cast,'kaiji');assert.equal(stale.lead,4);assert.equal(saves,1);

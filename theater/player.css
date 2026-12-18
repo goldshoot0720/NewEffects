@@ -677,3 +677,22 @@ select:disabled {
     font-size: 15px;
   }
 }
+#songLyrics summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 650;
+  line-height: 44px;
+}
+#lyricPairs {
+  max-height: 16rem;
+  overflow: auto;
+  line-height: 1.65;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+#lyricPairs p {
+  margin-bottom: .8rem;
+}
+#lyricPairs [lang="ja"] {
+  color: var(--ink);
+}
