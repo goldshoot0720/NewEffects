@@ -17,8 +17,17 @@ const $ = s => document.querySelector(s);
 
 // 主視覺：參考圖與臉部座標（Ken Burns 鏡頭的目標）；cast 第一位是主唱，sprite 由 tools/cutout.mjs 從參考圖去背
 const ARTS = {
+  zls: {"src":"assets/ref/zls/group7.png","crop":[0,0,1920,1080],"faces":[[695,454],[235,454],[1220,454],[315,268],[958,268],[1672,454],[1604,268]]},
+  // 小島食品工場社歌：專輯《ゾンビランドサガ リベンジ フランシュシュ The Best Revenge》的官方封面
+  zlsKv: {"src":"assets/ref/zls/best-revenge.jpg","crop":[0,0,720,720],"faces":[[82,315],[310,355],[215,377],[110,453],[440,305],[657,513],[570,120]]},
+  // すきっちゃん！からチュッ：官方角色總覽上的十人全員（前排五人、後排五人，小吉祥物ロメロ站最前面）
+  zls10: {"src":"assets/ref/zls/group10.png","crop":[0,0,1920,1080],"faces":[[551,454],[187,454],[980,454],[1337,454],[574,268],[185,268],[964,268],[1351,268],[1745,268],[1749,744]]},
   yumemiru: {"src":"assets/ref/cast/yumemiru-0-full.png","crop":[0,0,559,1672],"faces":[[292,185]]},
   osalove: {"src":"assets/ref/cast/osalove-0-full.png","crop":[0,0,498,1536],"faces":[[210,168]]},
+  // 暗殺教室 3年E組うた担：官方角色頁的五人立繪群像
+  ansatsu: {"src":"assets/ref/ansatsu/group.png","crop":[0,0,1920,1080],"faces":[[149,272],[520,271],[869,272],[1240,272],[1699,272]]},
+  // 青春…サツバツ論！：殺せんせー站在正中間的五人＋老師群像（唱片封面的黃黑配色）
+  ansatsuOp: {"src":"assets/ref/ansatsu/group-op.png","crop":[0,0,1920,1080],"faces":[[123,469],[375,482],[616,443],[1036,657],[1406,457],[1738,443]]},
   egatae: {"src":"assets/ref/cast/egatae-0.png","crop":[0,0,401,976],"faces":[[198,94]]},
   imouza: {"src":"assets/ref/cast/imouza-0.png","crop":[0,0,372,1462],"faces":[[213,99]]},
   gnosina: {src:'assets/ref/gnosina/cover.webp', crop:[0,0,720,720], faces:[[159,230],[374,197],[567,222],[169,405],[365,427],[547,397]]},
@@ -248,7 +257,10 @@ const ARTS = {
     faces: [[293, 147], [521, 146], [758, 79], [1013, 130]]},
   // soldier game：rufome（五十嵐梨花・倉持みると・ソフィア・ヴァレンタイン）三人官方立繪並排
   rufome: {src: 'assets/ref/rufome/cover.png', crop: [0, 0, 960, 720],
-    faces: [[156, 103], [497, 103], [790, 114]]}
+    faces: [[156, 103], [497, 103], [790, 114]]},
+  // 龍ヶ嬢七々々の埋蔵金：官方角色頁的十五張角色卡切出全身立繪，排成兩排合圖
+  nanana: {src: 'assets/ref/nanana/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[123, 116], [361, 134], [595, 117], [842, 116], [1082, 116], [1323, 116], [1555, 116], [1783, 130], [151, 449], [431, 448], [648, 509], [939, 677], [1234, 448], [1509, 450], [1774, 448]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1128,6 +1140,23 @@ const SONGS = [
   {"title":"あまのじゃく","originalArtist":"小玉ひかり","ver":"小玉ひかり","file":"amanojaku","subs":"amanojaku.srt","fill":"assets/ref/osalove/amanojaku.json","theme":"wind","art":"osalove","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"幼馴染とはラブコメにならない","tv":"幼馴染とはラブコメにならない","kicker":"ED","category":{"kind":"anime","label":"幼馴染とはラブコメにならない"},"cast":[["osalove",0,"界世之介","#4c60ae"]]},
   {"title":"Paraglider","originalArtist":"石原夏織","ver":"石原夏織","file":"paraglider","subs":"paraglider.srt","fill":"assets/ref/yumemiru/paraglider.json","theme":"wind","art":"yumemiru","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"夢見る男子は現実主義者","tv":"夢見る男子は現実主義者","kicker":"OP","category":{"kind":"anime","label":"夢見る男子は現実主義者"},"cast":[["yumemiru",0,"佐城渉","#4c60ae"]]},
   {"title":"#夢は短し恋せよ乙女","originalArtist":"夏川愛華（CV：涼本あきほ）","ver":"夏川愛華（CV：涼本あきほ）","file":"yume-wa-mijikashi","subs":"yume-wa-mijikashi.srt","fill":"assets/ref/yumemiru/yume-wa-mijikashi.json","theme":"sunrise","art":"yumemiru","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"夢見る男子は現実主義者","tv":"夢見る男子は現実主義者","kicker":"ED","category":{"kind":"anime","label":"夢見る男子は現実主義者"},"cast":[["yumemiru",0,"佐城渉","#4c60ae"]]},
+  {"title":"バタフライエフェクト","originalArtist":"私立恵比寿中学","ver":"私立恵比寿中学","file":"butterfly-effect","subs":"butterfly-effect.srt","fill":"assets/ref/nanana/butterfly-effect.json","theme":"butterfly","art":"nanana","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"龍ヶ嬢七々々の埋蔵金","tv":"龍ヶ嬢七々々の埋蔵金","kicker":"OP","category":{"kind":"anime","label":"龍ヶ嬢七々々の埋蔵金"},"cast":[["nanana",1,"龍ヶ嬢七々々","#e04a6a"],["nanana",0,"八真重護","#4c60ae"],["nanana",2,"壱級天災","#dd5375"],["nanana",3,"星埜ダルク","#307183"],["nanana",4,"唯我一心","#b8822c"],["nanana",5,"茨夕","#9250b4"],["nanana",6,"徒然影虎","#47755d"],["nanana",7,"不義雪姫","#4c60ae"],["nanana",8,"椴松鷲","#dd5375"],["nanana",9,"真幌肆季","#307183"],["nanana",10,"夢路百合香","#b8822c"],["nanana",11,"黒須参差","#9250b4"],["nanana",12,"辻深鉄之進","#47755d"],["nanana",13,"吉野咲希","#4c60ae"],["nanana",14,"戰場緋夜","#dd5375"]]},
+  {"title":"微かな密かな確かなミライ","originalArtist":"スフィア","ver":"スフィア","file":"mokuka-michika-tashikana-mirai","subs":"mokuka-michika-tashikana-mirai.srt","fill":"assets/ref/nanana/mokuka-michika-tashikana-mirai.json","theme":"mirai","art":"nanana","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"龍ヶ嬢七々々の埋蔵金","tv":"龍ヶ嬢七々々の埋蔵金","kicker":"ED","category":{"kind":"anime","label":"龍ヶ嬢七々々の埋蔵金"},"cast":[["nanana",1,"龍ヶ嬢七々々","#e04a6a"],["nanana",0,"八真重護","#4c60ae"],["nanana",2,"壱級天災","#dd5375"],["nanana",3,"星埜ダルク","#307183"],["nanana",4,"唯我一心","#b8822c"],["nanana",7,"不義雪姫","#9250b4"]]},
+  {"title":"夢を手に、戻れる場所もない日々を","originalArtist":"フランシュシュ","ver":"フランシュシュ","file":"yume-o-te-ni","subs":"yume-o-te-ni.srt","fill":"assets/ref/zls/yume-o-te-ni.json","theme":"twilight","art":"zls","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ゾンビランドサガ リベンジ","tv":"ゾンビランドサガ リベンジ","kicker":"ED","category":{"kind":"anime","label":"ゾンビランドサガ リベンジ"},"cast":[["zls",0,"源さくら","#e05a7d"],["zls",1,"巽幸太郎","#8f8fa6"],["zls",2,"水野愛","#3b6ea8"],["zls",3,"二階堂サキ","#e0a13c"],["zls",4,"紺野純子","#7fa8c9"],["zls",5,"ゆうぎり","#c76a52"],["zls",6,"星川リリィ","#7f6ad6"]]},
+  {"title":"アツクナレ","originalArtist":"フランシュシュ","ver":"フランシュシュ","file":"atsuku-nare","subs":"atsuku-nare.srt","fill":"assets/ref/zls/atsuku-nare.json","theme":"twilight","art":"zls","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ゾンビランドサガ","tv":"ゾンビランドサガ","kicker":"挿入歌","category":{"kind":"anime","label":"ゾンビランドサガ"},"cast":[["zls",0,"源さくら","#e05a7d"],["zls",2,"水野愛","#3b6ea8"],["zls",3,"二階堂サキ","#e0a13c"],["zls",4,"紺野純子","#7fa8c9"],["zls",5,"ゆうぎり","#c76a52"],["zls",6,"星川リリィ","#7f6ad6"]]},
+  {"title":"光へ","originalArtist":"フランシュシュ","ver":"フランシュシュ","file":"hikarie","subs":"hikarie.srt","fill":"assets/ref/zls/hikarie.json","theme":"sunrise","art":"zls","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ゾンビランドサガ","tv":"ゾンビランドサガ","kicker":"ED","category":{"kind":"anime","label":"ゾンビランドサガ"},"cast":[["zls",0,"源さくら","#e05a7d"],["zls",3,"二階堂サキ","#e0a13c"],["zls",2,"水野愛","#3b6ea8"],["zls",4,"紺野純子","#7fa8c9"],["zls",5,"ゆうぎり","#c76a52"],["zls",6,"星川リリィ","#7f6ad6"]]},
+  {"title":"目覚めRETURNER","originalArtist":"フランシュシュ","ver":"フランシュシュ","file":"mezame-returner","subs":"mezame-returner.srt","fill":"assets/ref/zls/mezame-returner.json","theme":"awaken","art":"zls","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ゾンビランドサガ","tv":"ゾンビランドサガ","kicker":"第3話 挿入歌","category":{"kind":"anime","label":"ゾンビランドサガ"},"cast":[["zls",0,"源さくら","#e05a7d"],["zls",1,"巽幸太郎","#8f8fa6"],["zls",2,"水野愛","#3b6ea8"],["zls",3,"二階堂サキ","#e0a13c"],["zls",4,"紺野純子","#7fa8c9"],["zls",5,"ゆうぎり","#c76a52"],["zls",6,"星川リリィ","#7f6ad6"]]},
+  {"title":"FANTASTIC LOVERS","originalArtist":"アイアンフリル","ver":"アイアンフリル","file":"fantastic-lovers","subs":"fantastic-lovers.srt","fill":"assets/ref/zls/fantastic-lovers.json","theme":"sunrise","art":"zls","lead":2,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ゾンビランドサガ","tv":"ゾンビランドサガ","kicker":"第1話 挿入歌","category":{"kind":"anime","label":"ゾンビランドサガ"},"cast":[["zls",0,"源さくら","#e05a7d"],["zls",1,"巽幸太郎","#8f8fa6"],["zls",2,"水野愛","#3b6ea8"],["zls",3,"二階堂サキ","#e0a13c"],["zls",4,"紺野純子","#7fa8c9"],["zls",5,"ゆうぎり","#c76a52"],["zls",6,"星川リリィ","#7f6ad6"]]},
+  {"title":"サガ・アーケードラップ","originalArtist":"サガ・アーケードラッパーズ","ver":"サガ・アーケードラッパーズ","file":"saga-arcade-rap","subs":"saga-arcade-rap.srt","fill":"assets/ref/zls/saga-arcade-rap.json","theme":"arcade","art":"zls","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ゾンビランドサガ","tv":"ゾンビランドサガ","kicker":"第2話 挿入歌","category":{"kind":"anime","label":"ゾンビランドサガ"},"cast":[["zls",0,"源さくら","#e05a7d"],["zls",1,"巽幸太郎","#8f8fa6"],["zls",2,"水野愛","#3b6ea8"],["zls",3,"二階堂サキ","#e0a13c"],["zls",4,"紺野純子","#7fa8c9"],["zls",5,"ゆうぎり","#c76a52"],["zls",6,"星川リリィ","#7f6ad6"]]},
+  {"title":"ゼリーフィッシュ","originalArtist":"アイアンフリル","ver":"アイアンフリル","file":"jellyfish","subs":"jellyfish.srt","fill":"assets/ref/zls/jellyfish.json","theme":"jelly","art":"zls","lead":2,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ゾンビランドサガ","tv":"ゾンビランドサガ","kicker":"第7話 挿入歌","category":{"kind":"anime","label":"ゾンビランドサガ"},"cast":[["zls",2,"水野愛","#3b6ea8"],["zls",0,"源さくら","#e05a7d"],["zls",1,"巽幸太郎","#8f8fa6"],["zls",3,"二階堂サキ","#e0a13c"],["zls",4,"紺野純子","#7fa8c9"],["zls",5,"ゆうぎり","#c76a52"],["zls",6,"星川リリィ","#7f6ad6"]]},
+  {"title":"ドライブイン鳥","originalArtist":"フランシュシュ","ver":"フランシュシュ ver.","file":"drive-in-tori","subs":"drive-in-tori.srt","fill":"assets/ref/zls/drive-in-tori.json","theme":"saga","art":"zls","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ゾンビランドサガ","tv":"ゾンビランドサガ","kicker":"CM ソング","category":{"kind":"anime","label":"ゾンビランドサガ"},"cast":[["zls",0,"源さくら","#e05a7d"],["zls",1,"巽幸太郎","#8f8fa6"],["zls",2,"水野愛","#3b6ea8"],["zls",3,"二階堂サキ","#e0a13c"],["zls",4,"紺野純子","#7fa8c9"],["zls",5,"ゆうぎり","#c76a52"],["zls",6,"星川リリィ","#7f6ad6"]]},
+  {"title":"DEAD or RAP！！！","originalArtist":"フランシュシュ","ver":"フランシュシュ","file":"dead-or-rap","subs":"dead-or-rap.srt","fill":"assets/ref/zls/dead-or-rap.json","theme":"deadrap","art":"zls","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ゾンビランドサガ","tv":"ゾンビランドサガ","kicker":"第2話 挿入歌","category":{"kind":"anime","label":"ゾンビランドサガ"},"cast":[["zls",0,"源さくら","#e05a7d"],["zls",3,"二階堂サキ","#e0a13c"],["zls",1,"巽幸太郎","#8f8fa6"],["zls",2,"水野愛","#3b6ea8"],["zls",4,"紺野純子","#7fa8c9"],["zls",5,"ゆうぎり","#c76a52"],["zls",6,"星川リリィ","#7f6ad6"]]},
+  {"title":"特攻DANCE ～DAWN OF THE BAD～","originalArtist":"フランシュシュ","ver":"フランシュシュ","file":"tokkou-dance","subs":"tokkou-dance.srt","fill":"assets/ref/zls/tokkou-dance.json","theme":"tokkou","art":"zls","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ゾンビランドサガ","tv":"ゾンビランドサガ","kicker":"第9話 挿入歌","category":{"kind":"anime","label":"ゾンビランドサガ"},"cast":[["zls",3,"二階堂サキ","#e0a13c"],["zls",0,"源さくら","#e05a7d"],["zls",1,"巽幸太郎","#8f8fa6"],["zls",2,"水野愛","#3b6ea8"],["zls",4,"紺野純子","#7fa8c9"],["zls",5,"ゆうぎり","#c76a52"],["zls",6,"星川リリィ","#7f6ad6"]]},
+  {"title":"すきっちゃん！からチュッ","originalArtist":"フランシュシュ","ver":"フランシュシュ（佐賀県唐津市コラボ）","file":"sukitchan-karatsu","subs":"sukitchan-karatsu.srt","fill":"assets/ref/zls/sukitchan-karatsu.json","theme":"karatsu","art":"zls10","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ゾンビランドサガ","tv":"ゾンビランドサガ","kicker":"佐賀県唐津市 スペシャルコラボソング","category":{"kind":"anime","label":"ゾンビランドサガ"},"cast":[["zls",0,"源さくら","#e05a7d"],["zls",1,"巽幸太郎","#8f8fa6"],["zls",2,"水野愛","#3b6ea8"],["zls",3,"二階堂サキ","#e0a13c"],["zls",4,"紺野純子","#7fa8c9"],["zls",5,"ゆうぎり","#c76a52"],["zls",6,"星川リリィ","#7f6ad6"],["zls",7,"山田たえ","#9d6bc0"],["zls",8,"警察官A","#6b7a8f"],["zls",9,"ロメロ","#4fa3a8"]]},
+  {"title":"FLAGをはためかせろ","originalArtist":"フランシュシュ","ver":"フランシュシュ","file":"flag-wo-hatamekasero","subs":"flag-wo-hatamekasero.srt","fill":"assets/ref/zls/flag-wo-hatamekasero.json","theme":"flag","art":"zls","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ゾンビランドサガ","tv":"ゾンビランドサガ","kicker":"第12話 挿入歌","category":{"kind":"anime","label":"ゾンビランドサガ"},"cast":[["zls",0,"源さくら","#e05a7d"],["zls",3,"二階堂サキ","#e0a13c"],["zls",1,"巽幸太郎","#8f8fa6"],["zls",2,"水野愛","#3b6ea8"],["zls",4,"紺野純子","#7fa8c9"],["zls",5,"ゆうぎり","#c76a52"],["zls",6,"星川リリィ","#7f6ad6"]]},
+  {"title":"イカの魂無駄にはしない〜小島食品工場株式会社社歌〜","originalArtist":"小島食品工場スタッフ","ver":"小島食品工場スタッフ","file":"ika-no-tamashii","subs":"ika-no-tamashii.srt","fill":"assets/ref/zls/ika-no-tamashii.json","theme":"sakana","art":"zlsKv","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ゾンビランドサガ リベンジ","tv":"ゾンビランドサガ リベンジ","kicker":"第1話 挿入歌","category":{"kind":"anime","label":"ゾンビランドサガ リベンジ"},"cast":[["zls",0,"源さくら","#e05a7d"],["zls",1,"巽幸太郎","#8f8fa6"],["zls",2,"水野愛","#3b6ea8"],["zls",3,"二階堂サキ","#e0a13c"],["zls",4,"紺野純子","#7fa8c9"],["zls",5,"ゆうぎり","#c76a52"],["zls",6,"星川リリィ","#7f6ad6"]]},
+  {"title":"青春…サツバツ論！","originalArtist":"3年E組うた担","ver":"3年E組うた担（渚&茅野&業&磯貝&前原）","file":"satsubatsu-ron","subs":"satsubatsu-ron.srt","fill":"assets/ref/ansatsu/satsubatsu-ron.json","theme":"satsubatsu","art":"ansatsuOp","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"暗殺教室","tv":"暗殺教室 第1期","kicker":"OP","category":{"kind":"anime","label":"暗殺教室"},"cast":[["ansatsuOp",0,"潮田渚","#4c60ae"],["ansatsuOp",1,"茅野カエデ","#dd5375"],["ansatsuOp",2,"赤羽業","#307183"],["ansatsuOp",3,"磯貝悠馬","#b8822c"],["ansatsuOp",4,"前原陽斗","#9250b4"],["ansatsuOp",5,"殺せんせー","#f2c744"]]},
+  {"title":"バイバイYESTERDAY","originalArtist":"3年E組うた担","ver":"3年E組うた担（渚&茅野&業&磯貝&前原）","file":"bye-bye-yesterday","subs":"bye-bye-yesterday.srt","fill":"assets/ref/ansatsu/bye-bye-yesterday.json","theme":"ansatsu","art":"ansatsu","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"暗殺教室","tv":"暗殺教室 第2期","kicker":"新OP","category":{"kind":"anime","label":"暗殺教室"},"cast":[["ansatsu",0,"潮田渚","#4c60ae"],["ansatsu",1,"茅野カエデ","#dd5375"],["ansatsu",2,"赤羽業","#307183"],["ansatsu",3,"磯貝悠馬","#b8822c"],["ansatsu",4,"前原陽斗","#9250b4"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1226,7 +1255,45 @@ const THEMES = {
   // 星のダイアローグ：星夜 → 紅幕 → 舞台地板，星屑一路往上掉，整首帶劇場的重量
   revue:    {sky: ['#120a2e', '#5c1233', '#d9a05a'], pastel: ['#fff7f0', '#ffe1e8'], accent: '#ffd166', accent2: '#ff4d6d', cool: '#9ad9ff', deep: '#070a1c', particle: 'star'},
   // Aランクパーティ：迷宮的石板藍轉到四葉草的綠，遠處王都的黃金光
-  aparank:   {sky: ['#07122a', '#1d4a58', '#e8b45a'], pastel: ['#f2fff4', '#ffeacb'], accent: '#ffd166', accent2: '#4fbf8f', cool: '#7fd6e8', deep: '#040a16', particle: 'spark'}
+  aparank:   {sky: ['#07122a', '#1d4a58', '#e8b45a'], pastel: ['#f2fff4', '#ffeacb'], accent: '#ffd166', accent2: '#4fbf8f', cool: '#7fd6e8', deep: '#040a16', particle: 'spark'},
+  // バタフライエフェクト：龍ヶ嬢七々々の埋蔵金的夜與蝶。深藍夜色轉成紅蝶的翼色，
+  // 翅膀一樣的碎片一路往上飄
+  butterfly:{sky: ['#070a1c', '#2b2358', '#a8395e'], pastel: ['#f1effd', '#ffe1ea'], accent: '#ffc65c', accent2: '#e04a6a', cool: '#7fe3ff', deep: '#04050e', particle: 'petal'},
+  // 微かな密かな確かなミライ：最深夜色裡的一點光。深藍轉成暮色的玫瑰金，
+  // 星屑一路往上飄，像那首歌往前跑的衝動
+  mirai:    {sky: ['#080c22', '#252a5c', '#d39a86'], pastel: ['#f4f1ff', '#ffe9e2'], accent: '#ffd79a', accent2: '#c76fa8', cool: '#8fd4ff', deep: '#05071a', particle: 'star'},
+  // 目覚めRETURNER：夜が明け都不用，天亮要自己叫醒。深紫的皮肉底色翻上紅蓮的
+  // 舞台光，火星一路往上燒，像那句「目覚めていいんだ」
+  awaken:   {sky: ['#160a22', '#4d1140', '#cf4a6e'], pastel: ['#f8edff', '#ffe4ef'], accent: '#ffcf5c', accent2: '#ff5f7e', cool: '#7ce0ff', deep: '#0c0513', particle: 'spark'},
+  // ドライブイン鳥：佐賀縣公路旁的黃昏。深紫的夜色翻上烤雞攤的暖橘，
+  // 招牌的紅與霓虹的藍一起亮，紙屑般的火星一路往上飄
+  saga:     {sky: ['#1c1030', '#5a2a4e', '#d97a4e'], pastel: ['#fff6e8', '#ffe6cf'], accent: '#ffd166', accent2: '#ff6b4a', cool: '#7fd8ff', deep: '#120a20', particle: 'spark'},
+  // すきっちゃん！からチュッ：唐津的玄界灘藍轉成唐津くんち的祭典紅，
+  // 山車的金與唐津燒的藍一起亮，提燈一路往上飄
+  karatsu:  {sky: ['#061a3a', '#1f5f96', '#e8a14e'], pastel: ['#f4faff', '#ffe8d0'], accent: '#ffd166', accent2: '#ff5f6d', cool: '#6fd8ff', deep: '#04101f', particle: 'lantern'},
+  // DEAD or RAP！！！：第2話的 rap battle。深紫夜色翻上喪屍偶像的霓虹紅，
+  // 螢光一道一道閃過，像台上的兩個偶像互相嗆聲
+  deadrap:  {sky: ['#1a0b26', '#4a1540', '#e0436f'], pastel: ['#fff0f4', '#ffe2ea'], accent: '#ff7ba8', accent2: '#ffd166', cool: '#6fe6ff', deep: '#0d0514', particle: 'spark'},
+  // 特攻DANCE：夜露死苦的喊聲。深夜紫翻上血紅的破曉，
+  // 骨白的和聲與冷鐵藍一起亮，火星一路往上飄
+  tokkou:   {sky: ['#0b0512', '#4d0f22', '#b02a2a'], pastel: ['#f7efe8', '#ffe0cf'], accent: '#ff6b3d', accent2: '#ffd166', cool: '#8fb8ff', deep: '#07030b', particle: 'spark'},
+  // ゼリーフィッシュ：夏天的海。深海藍翻上透光的淺青，
+  // 水母的半透明粉橘與珊瑚礁的暖橘，水泡一路往上飄
+  jelly:    {sky: ['#05203a', '#0d6b8c', '#8fe6d6'], pastel: ['#f0fbff', '#ffe4ef'], accent: '#ffd166', accent2: '#ff7fae', cool: '#7fe3ff', deep: '#04141f', particle: 'dot'},
+  // FLAGをはためかせろ：第12話的應援歌。白天藍天翻上旗幟的金，
+  // サガ・アーケードラップ：第2話的開場 rap。深夜的藍翻上機台的霓虹洋紅，
+  // 電光藍與噴泉金的火花一路往上飄
+  arcade:   {sky: ['#0a0a24', '#2b2a72', '#e0407a'], pastel: ['#eef4ff', '#ffe0ef'], accent: '#ffd166', accent2: '#ff4d8d', cool: '#6fe6ff', deep: '#060616', particle: 'spark'},
+  // 風從畫面裡一路吹過，把「FLAGをはためかせろ」喊出來
+  flag:     {sky: ['#0b3a70', '#3f9ede', '#e6f6ff'], pastel: ['#f8fdff', '#fff3d6'], accent: '#ffd23f', accent2: '#ff5f6d', cool: '#bfe9ff', deep: '#06203f', particle: 'wind'},
+  // 小島食品工場社歌：曬魷魚的工場與夕陽。深紅轉成烤魷魚的金黃，
+  // 乾物的碎片隨節拍灑下來
+  sakana:   {sky: ['#2b0a18', '#8c1f3f', '#f0b45a'], pastel: ['#fff5e8', '#ffe4e2'], accent: '#ffd166', accent2: '#e04a6a', cool: '#8fd4ff', deep: '#1a0510', particle: 'spark'},
+  // 暗殺教室：粉紅教室與白色愛心，配制服的深藍與木頭桌的暖褐
+  ansatsu:  {sky: ['#3a1636', '#d9709a', '#ffd9e4'], pastel: ['#fff4f8', '#ffe0ec'], accent: '#ffd166', accent2: '#ff6f9c', cool: '#9fd8ff', deep: '#2a0f28', particle: 'petal'},
+  // 青春…サツバツ論！：暗殺教室第一期 OP。唱片封面的黃黑配色，
+  // 炭黑的底往上翻成夕陽黃，殺せんせー的亮黃配著攻擊的橘紅
+  satsubatsu:{sky: ['#1c1405', '#8a6410', '#ffd83d'], pastel: ['#fff8e2', '#ffeab4'], accent: '#ffd83d', accent2: '#ff5f3d', cool: '#7fd8ff', deep: '#120e05', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];
@@ -1350,6 +1417,12 @@ const CHARACTER_GROUPS = song.cast[0][0] === 'anaru'
   ? [{sheet:'aiura', title:'あいうら · 奏香・彩生・歩子', src:'assets/ref/aiura-group.png', colors:['#7fbfba','#ffe3b2'], count:3, solo:true}]
   : song.cast[0][0] === 'growup'
   ? [{sheet:'growup', title:'ひまわりサーカス · 十人', src:'assets/ref/growup/group.png', colors:['#e8a72f','#ffd968'], count:10, solo:true}]
+  : song.cast[0][0] === 'ansatsu'
+  // 暗殺教室：3年E組うた担五人的官方立繪
+  ? [{sheet:'ansatsu', title:'暗殺教室 · 3年E組うた担 五人', src:'assets/ref/ansatsu/group.png', colors:['#ff6f9c','#ffd166'], count:5, indices:[0,1,2,3,4], solo:true, lineup:true}]
+  : song.cast[0][0] === 'ansatsuOp'
+  // 青春…サツバツ論！：五位演唱者加上殺せんせー，主視覺用黃黑群像
+  ? [{sheet:'ansatsuOp', title:'暗殺教室 · 3年E組うた担 五人＋殺せんせー', src:'assets/ref/ansatsu/group-op.png', colors:['#ffd166','#ff5f3d'], count:6, indices:[0,1,2,3,4,5], solo:true, lineup:true}]
   : song.category || ['hatsuboshi','mil','riot','riotemotions','blitzwing','seika','mumu','nube','kami','trillion','liar','hotel'].includes(song.cast[0][0])
   ? splitLineup()
   : ['major','since','ace','unmei','gnosina','gnosina1','gnosinaBeyond','shiunji','lemon','turkey','kirare','ortensia','lights','tenro','isesuma','puraore','kaidan','bit','pencils','taso','konin'].includes(song.cast[0][0])

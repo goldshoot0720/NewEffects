@@ -28,7 +28,9 @@ if([from,to].some(v=>v!==null && (!Number.isFinite(+v)||+v<0)) || (from!==null &
 const outDir = path.resolve(ROOT, opt('out') || 'pv');
 const pvSrc = fs.readFileSync(path.join(ROOT, 'pv.js'), 'utf8');
 const songsBlock = pvSrc.match(/const SONGS = \[([\s\S]*?)\n\];/);
-const songCount = songsBlock ? (songsBlock[1].match(/\{title:/g) || []).length : 0;
+// 歌單裡的寫法有兩種：{title:…} 與 {"title":…}，兩種都要算進去，
+// 否則後來新增的 JSON 寫法會被算漏，編號上限比實際少。
+const songCount = songsBlock ? (songsBlock[1].match(/\{\s*"?title"?\s*:/g) || []).length : 0;
 const songs = args.length ? [...new Set(args.map(Number))] : [...Array(songCount).keys()];
 if(!songCount || songs.some(n => !Number.isInteger(n) || n < 0 || n >= songCount)){ console.error(`歌曲編號為 0–${Math.max(0, songCount - 1)}`); process.exit(1); }
 const CHROME = process.env.CHROME || ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium', '/usr/bin/google-chrome',

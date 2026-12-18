@@ -13925,5 +13925,853 @@
    "name": "佐城渉",
    "portrait": 895
   }
+ ],
+ "nanana": [
+  {
+   "name": "八真重護",
+   "sheet": "nanana/chara01.png",
+   "file": "nanana-0.png",
+   "intact": true,
+   "w": 194,
+   "h": 630,
+   "headX": 102,
+   "headY": 71,
+   "source": [
+    570,
+    62
+   ],
+   "cv": "小野友樹",
+   "portrait": 896
+  },
+  {
+   "name": "龍ヶ嬢七々々",
+   "sheet": "nanana/chara02.png",
+   "file": "nanana-1.png",
+   "intact": true,
+   "w": 288,
+   "h": 625,
+   "headX": 145,
+   "headY": 70,
+   "source": [
+    528,
+    65
+   ],
+   "cv": "田辺留依",
+   "portrait": 897
+  },
+  {
+   "name": "壱級天災",
+   "sheet": "nanana/chara03.png",
+   "file": "nanana-2.png",
+   "intact": true,
+   "w": 208,
+   "h": 608,
+   "headX": 99,
+   "headY": 69,
+   "source": [
+    573,
+    81
+   ],
+   "cv": "阿澄佳奈",
+   "portrait": 898
+  },
+  {
+   "name": "星埜ダルク",
+   "sheet": "nanana/chara04.png",
+   "file": "nanana-3.png",
+   "intact": true,
+   "w": 187,
+   "h": 631,
+   "headX": 97,
+   "headY": 71,
+   "source": [
+    574,
+    63
+   ],
+   "cv": "花澤香菜",
+   "portrait": 899
+  },
+  {
+   "name": "唯我一心",
+   "sheet": "nanana/chara05.png",
+   "file": "nanana-4.png",
+   "intact": true,
+   "w": 163,
+   "h": 629,
+   "headX": 85,
+   "headY": 71,
+   "source": [
+    588,
+    63
+   ],
+   "cv": "興津和幸",
+   "portrait": 900
+  },
+  {
+   "name": "茨夕",
+   "sheet": "nanana/chara06.png",
+   "file": "nanana-5.png",
+   "intact": true,
+   "w": 218,
+   "h": 641,
+   "headX": 113,
+   "headY": 72,
+   "source": [
+    561,
+    52
+   ],
+   "cv": "鈴木絵理",
+   "portrait": 901
+  },
+  {
+   "name": "徒然影虎",
+   "sheet": "nanana/chara07.png",
+   "file": "nanana-6.png",
+   "intact": true,
+   "w": 201,
+   "h": 636,
+   "headX": 95,
+   "headY": 72,
+   "source": [
+    577,
+    63
+   ],
+   "cv": "早志勇紀",
+   "portrait": 902
+  },
+  {
+   "name": "不義雪姫",
+   "sheet": "nanana/chara08.png",
+   "file": "nanana-7.png",
+   "intact": true,
+   "w": 286,
+   "h": 627,
+   "headX": 121,
+   "headY": 71,
+   "source": [
+    558,
+    65
+   ],
+   "cv": "能登麻美子",
+   "portrait": 903
+  },
+  {
+   "name": "椴松鷲",
+   "sheet": "nanana/chara09.png",
+   "file": "nanana-8.png",
+   "intact": true,
+   "w": 201,
+   "h": 627,
+   "headX": 114,
+   "headY": 71,
+   "source": [
+    555,
+    65
+   ],
+   "cv": "鳥海浩輔",
+   "portrait": 904
+  },
+  {
+   "name": "真幌肆季",
+   "sheet": "nanana/chara10.png",
+   "file": "nanana-9.png",
+   "intact": true,
+   "w": 230,
+   "h": 626,
+   "headX": 134,
+   "headY": 70,
+   "source": [
+    552,
+    66
+   ],
+   "cv": "内山夕実",
+   "portrait": 905
+  },
+  {
+   "name": "夢路百合香",
+   "sheet": "nanana/chara11.png",
+   "file": "nanana-10.png",
+   "intact": true,
+   "w": 261,
+   "h": 613,
+   "headX": 93,
+   "headY": 69,
+   "source": [
+    579,
+    74
+   ],
+   "cv": "伊藤かな恵",
+   "portrait": 906
+  },
+  {
+   "name": "黒須参差",
+   "sheet": "nanana/chara12.png",
+   "file": "nanana-11.png",
+   "intact": true,
+   "w": 395,
+   "h": 638,
+   "headX": 167,
+   "headY": 72,
+   "source": [
+    507,
+    61
+   ],
+   "cv": "櫻井浩美",
+   "portrait": 907
+  },
+  {
+   "name": "辻深鉄之進",
+   "sheet": "nanana/chara13.png",
+   "file": "nanana-12.png",
+   "intact": true,
+   "w": 167,
+   "h": 644,
+   "headX": 84,
+   "headY": 72,
+   "source": [
+    589,
+    61
+   ],
+   "cv": "細谷佳正",
+   "portrait": 908
+  },
+  {
+   "name": "吉野咲希",
+   "sheet": "nanana/chara14.png",
+   "file": "nanana-13.png",
+   "intact": true,
+   "w": 210,
+   "h": 623,
+   "headX": 106,
+   "headY": 70,
+   "source": [
+    564,
+    67
+   ],
+   "cv": "久野美咲",
+   "portrait": 909
+  },
+  {
+   "name": "戰場緋夜",
+   "sheet": "nanana/chara15.png",
+   "file": "nanana-14.png",
+   "intact": true,
+   "w": 225,
+   "h": 635,
+   "headX": 104,
+   "headY": 71,
+   "source": [
+    568,
+    57
+   ],
+   "cv": "杉田智和",
+   "portrait": 910
+  }
+ ],
+ "zls": [
+  {
+   "name": "源さくら",
+   "sheet": "zls/sakura.png",
+   "file": "zls-0.png",
+   "intact": true,
+   "w": 386,
+   "h": 800,
+   "headX": 163,
+   "headY": 90,
+   "source": [
+    -3,
+    -5
+   ],
+   "cv": "本渡楓",
+   "portrait": 911
+  },
+  {
+   "name": "巽幸太郎",
+   "sheet": "zls/tatsumi.png",
+   "file": "zls-1.png",
+   "intact": true,
+   "w": 279,
+   "h": 791,
+   "headX": 134,
+   "headY": 89,
+   "source": [
+    80,
+    -1
+   ],
+   "cv": "宮野真守",
+   "portrait": 912
+  },
+  {
+   "name": "水野愛",
+   "sheet": "zls/ai.png",
+   "file": "zls-2.png",
+   "intact": true,
+   "w": 374,
+   "h": 796,
+   "headX": 212,
+   "headY": 90,
+   "source": [
+    12,
+    -3
+   ],
+   "cv": "種田梨沙",
+   "portrait": 913
+  },
+  {
+   "name": "二階堂サキ",
+   "sheet": "zls/saki.png",
+   "file": "zls-3.png",
+   "intact": true,
+   "w": 321,
+   "h": 799,
+   "headX": 153,
+   "headY": 90,
+   "source": [
+    66,
+    -5
+   ],
+   "cv": "田野アサミ",
+   "portrait": 914
+  },
+  {
+   "name": "紺野純子",
+   "sheet": "zls/junko.png",
+   "file": "zls-4.png",
+   "intact": true,
+   "w": 264,
+   "h": 798,
+   "headX": 130,
+   "headY": 90,
+   "source": [
+    94,
+    -3
+   ],
+   "cv": "河瀬茉希",
+   "portrait": 915
+  },
+  {
+   "name": "ゆうぎり",
+   "sheet": "zls/yuugiri.png",
+   "file": "zls-5.png",
+   "intact": true,
+   "w": 254,
+   "h": 800,
+   "headX": 118,
+   "headY": 90,
+   "source": [
+    91,
+    -6
+   ],
+   "cv": "衣川里佳",
+   "portrait": 916
+  },
+  {
+   "name": "星川リリィ",
+   "sheet": "zls/lily.png",
+   "file": "zls-6.png",
+   "intact": true,
+   "w": 302,
+   "h": 665,
+   "headX": 157,
+   "headY": 75,
+   "source": [
+    62,
+    123
+   ],
+   "cv": "田中美海",
+   "portrait": 917
+  },
+  {
+   "name": "山田たえ",
+   "sheet": "zls/tae.png",
+   "file": "zls-7.png",
+   "intact": true,
+   "w": 263,
+   "h": 794,
+   "headX": 143,
+   "headY": 90,
+   "source": [
+    71,
+    -2
+   ],
+   "cv": "三石琴乃",
+   "portrait": 918
+  },
+  {
+   "name": "警察官A",
+   "sheet": "zls/keibin.png",
+   "file": "zls-8.png",
+   "intact": true,
+   "w": 346,
+   "h": 800,
+   "headX": 199,
+   "headY": 90,
+   "source": [
+    23,
+    -5
+   ],
+   "cv": "吉野裕行",
+   "portrait": 919
+  },
+  {
+   "name": "ロメロ",
+   "sheet": "zls/romero.png",
+   "file": "zls-9.png",
+   "intact": true,
+   "w": 267,
+   "h": 335,
+   "headX": 155,
+   "headY": 39,
+   "source": [
+    75,
+    201
+   ],
+   "cv": "高戸靖広",
+   "portrait": 920
+  }
+ ],
+ "anpk": [
+  {
+   "name": "潮田渚",
+   "sheet": "anpk/chara14_main.png",
+   "file": "anpk-0.png",
+   "intact": true,
+   "w": 800,
+   "h": 1409,
+   "headX": 312,
+   "headY": 158,
+   "source": [
+    213,
+    59
+   ],
+   "cv": "渕上舞",
+   "portrait": 921
+  },
+  {
+   "name": "茅野カエデ",
+   "sheet": "anpk/chara10_main.png",
+   "file": "anpk-1.png",
+   "intact": true,
+   "w": 509,
+   "h": 1413,
+   "headX": 267,
+   "headY": 159,
+   "source": [
+    243,
+    55
+   ],
+   "cv": "洲崎綾",
+   "portrait": 922
+  },
+  {
+   "name": "赤羽業",
+   "sheet": "anpk/chara4_main.png",
+   "file": "anpk-2.png",
+   "intact": true,
+   "w": 705,
+   "h": 1368,
+   "headX": 382,
+   "headY": 154,
+   "source": [
+    97,
+    100
+   ],
+   "cv": "岡本信彦",
+   "portrait": 923
+  },
+  {
+   "name": "磯貝悠馬",
+   "sheet": "anpk/chara25_main.png",
+   "file": "anpk-3.png",
+   "intact": true,
+   "w": 1025,
+   "h": 1374,
+   "headX": 632,
+   "headY": 155,
+   "source": [
+    -12,
+    94
+   ],
+   "cv": "逢坂良太",
+   "portrait": 924
+  },
+  {
+   "name": "前原陽斗",
+   "sheet": "anpk/chara5_main.png",
+   "file": "anpk-4.png",
+   "intact": true,
+   "w": 802,
+   "h": 1394,
+   "headX": 390,
+   "headY": 157,
+   "source": [
+    119,
+    74
+   ],
+   "cv": "浅沼晋太郎",
+   "portrait": 925
+  },
+  {
+   "name": "殺せんせー",
+   "sheet": "anpk/chara1_main.png",
+   "file": "anpk-5.png",
+   "intact": true,
+   "w": 997,
+   "h": 1130,
+   "headX": 515,
+   "headY": 285,
+   "source": [
+    5,
+    130
+   ],
+   "cv": "福山潤",
+   "portrait": 926
+  }
+ ],
+ "ansatsu": [
+  {
+   "name": "潮田渚",
+   "cv": "渕上舞",
+   "sheet": "ansatsu/nagisa.png",
+   "file": "ansatsu-0.png",
+   "intact": true,
+   "w": 223,
+   "h": 931,
+   "headX": 109,
+   "headY": 98,
+   "source": [
+    156,
+    0
+   ],
+   "portrait": 927
+  },
+  {
+   "name": "茅野カエデ",
+   "cv": "洲崎綾",
+   "sheet": "ansatsu/kaede.png",
+   "file": "ansatsu-1.png",
+   "intact": true,
+   "w": 341,
+   "h": 888,
+   "headX": 201,
+   "headY": 93,
+   "source": [
+    81,
+    0
+   ],
+   "portrait": 928
+  },
+  {
+   "name": "赤羽業",
+   "cv": "岡本信彦",
+   "sheet": "ansatsu/karuma.png",
+   "file": "ansatsu-2.png",
+   "intact": true,
+   "w": 404,
+   "h": 1047,
+   "headX": 176,
+   "headY": 110,
+   "source": [
+    65,
+    0
+   ],
+   "portrait": 929
+  },
+  {
+   "name": "磯貝悠馬",
+   "cv": "逢坂良太",
+   "sheet": "ansatsu/yuma.png",
+   "file": "ansatsu-3.png",
+   "intact": true,
+   "w": 270,
+   "h": 1073,
+   "headX": 140,
+   "headY": 113,
+   "source": [
+    132,
+    0
+   ],
+   "portrait": 930
+  },
+  {
+   "name": "前原陽斗",
+   "cv": "浅沼晋太郎",
+   "sheet": "ansatsu/haruto.png",
+   "file": "ansatsu-4.png",
+   "intact": true,
+   "w": 535,
+   "h": 1040,
+   "headX": 334,
+   "headY": 109,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 931
+  }
+ ],
+ "ansatsuKoro": [
+  {
+   "name": "殺せんせー",
+   "cv": "福山潤",
+   "sheet": "ansatsu/koro.png",
+   "file": "ansatsu-koro.png",
+   "intact": true,
+   "w": 775,
+   "h": 725,
+   "headX": 375,
+   "headY": 81,
+   "source": [
+    0,
+    2
+   ],
+   "portrait": 932
+  }
+ ],
+ "ansatsuOp": [
+  {
+   "name": "潮田渚",
+   "cv": "渕上舞",
+   "sheet": "ansatsu/nagisa.png",
+   "file": "ansatsu-0.png",
+   "intact": true,
+   "w": 223,
+   "h": 931,
+   "headX": 109,
+   "headY": 98,
+   "source": [
+    156,
+    0
+   ],
+   "portrait": 927
+  },
+  {
+   "name": "茅野カエデ",
+   "cv": "洲崎綾",
+   "sheet": "ansatsu/kaede.png",
+   "file": "ansatsu-1.png",
+   "intact": true,
+   "w": 341,
+   "h": 888,
+   "headX": 201,
+   "headY": 93,
+   "source": [
+    81,
+    0
+   ],
+   "portrait": 928
+  },
+  {
+   "name": "赤羽業",
+   "cv": "岡本信彦",
+   "sheet": "ansatsu/karuma.png",
+   "file": "ansatsu-2.png",
+   "intact": true,
+   "w": 404,
+   "h": 1047,
+   "headX": 176,
+   "headY": 110,
+   "source": [
+    65,
+    0
+   ],
+   "portrait": 929
+  },
+  {
+   "name": "磯貝悠馬",
+   "cv": "逢坂良太",
+   "sheet": "ansatsu/yuma.png",
+   "file": "ansatsu-3.png",
+   "intact": true,
+   "w": 270,
+   "h": 1073,
+   "headX": 140,
+   "headY": 113,
+   "source": [
+    132,
+    0
+   ],
+   "portrait": 930
+  },
+  {
+   "name": "前原陽斗",
+   "cv": "浅沼晋太郎",
+   "sheet": "ansatsu/haruto.png",
+   "file": "ansatsu-4.png",
+   "intact": true,
+   "w": 535,
+   "h": 1040,
+   "headX": 334,
+   "headY": 109,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 931
+  },
+  {
+   "name": "殺せんせー",
+   "cv": "福山潤",
+   "sheet": "ansatsu/koro.png",
+   "file": "ansatsu-koro.png",
+   "intact": true,
+   "w": 775,
+   "h": 725,
+   "headX": 375,
+   "headY": 81,
+   "source": [
+    0,
+    2
+   ],
+   "portrait": 932
+  }
+ ],
+ "eromanga": [
+  {
+   "name": "和泉正宗",
+   "cv": "松岡禎丞",
+   "sheet": "eromanga/chara_01.png",
+   "file": "eromanga-0.png",
+   "intact": true,
+   "w": 244,
+   "h": 917,
+   "headX": 122,
+   "headY": 97,
+   "source": [
+    60,
+    0
+   ],
+   "portrait": 933
+  },
+  {
+   "name": "和泉紗霧",
+   "cv": "藤田 茜",
+   "sheet": "eromanga/chara_02.png",
+   "file": "eromanga-1.png",
+   "intact": true,
+   "w": 276,
+   "h": 822,
+   "headX": 123,
+   "headY": 89,
+   "source": [
+    62,
+    90
+   ],
+   "portrait": 934
+  },
+  {
+   "name": "山田エルフ",
+   "cv": "高橋未奈美",
+   "sheet": "eromanga/chara_03.png",
+   "file": "eromanga-2.png",
+   "intact": true,
+   "w": 352,
+   "h": 899,
+   "headX": 180,
+   "headY": 98,
+   "source": [
+    23,
+    18
+   ],
+   "portrait": 935
+  },
+  {
+   "name": "千寿ムラマサ",
+   "cv": "大西沙織",
+   "sheet": "eromanga/chara_04.png",
+   "file": "eromanga-3.png",
+   "intact": true,
+   "w": 295,
+   "h": 899,
+   "headX": 149,
+   "headY": 98,
+   "source": [
+    37,
+    18
+   ],
+   "portrait": 936
+  },
+  {
+   "name": "神野めぐみ",
+   "cv": "木戸衣吹",
+   "sheet": "eromanga/chara_05.png",
+   "file": "eromanga-4.png",
+   "intact": true,
+   "w": 280,
+   "h": 901,
+   "headX": 138,
+   "headY": 98,
+   "source": [
+    59,
+    16
+   ],
+   "portrait": 937
+  },
+  {
+   "name": "高砂智恵",
+   "cv": "石川由依",
+   "sheet": "eromanga/chara_06.png",
+   "file": "eromanga-5.png",
+   "intact": true,
+   "w": 292,
+   "h": 917,
+   "headX": 125,
+   "headY": 97,
+   "source": [
+    60,
+    0
+   ],
+   "portrait": 938
+  }
+ ],
+ "koe": [
+  {
+   "name": "青柳柑奈",
+   "sheet": "koe/art/set-cut-1.png",
+   "file": "koe-0.png",
+   "intact": true,
+   "w": 117,
+   "h": 346,
+   "headX": 73,
+   "headY": 40,
+   "source": [
+    11,
+    5
+   ],
+   "cv": "MAKO",
+   "portrait": 939
+  },
+  {
+   "name": "牧野小鳥",
+   "sheet": "koe/art/set-cut-2.png",
+   "file": "koe-1.png",
+   "intact": true,
+   "w": 82,
+   "h": 323,
+   "headX": 46,
+   "headY": 38,
+   "source": [
+    169,
+    28
+   ],
+   "cv": "島形麻衣奈",
+   "portrait": 940
+  },
+  {
+   "name": "能家葉月",
+   "sheet": "koe/art/set-cut-0.png",
+   "file": "koe-2.png",
+   "intact": true,
+   "w": 94,
+   "h": 349,
+   "headX": 50,
+   "headY": 41,
+   "source": [
+    293,
+    4
+   ],
+   "cv": "長妻樹里",
+   "portrait": 941
+  }
  ]
 }

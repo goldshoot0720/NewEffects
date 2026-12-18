@@ -43,7 +43,7 @@
 
 ## 歌曲清單
 
-**共 273 個可播放版本，涵蓋 272 個不同曲名，總時長 17:23:00。** 各版本按播放器的分類與曲目順序編為 01–273，點選歌名即可播放。
+**共 290 個可播放版本，涵蓋 289 個不同曲名，總時長 18:23:38。** 各版本按播放器的分類與曲目順序編為 01–290，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -321,6 +321,23 @@
 | 271 | [あまのじゃく](https://neweffects.vercel.app/pv.html?track=271) | 小玉ひかり |
 | 272 | [Paraglider](https://neweffects.vercel.app/pv.html?track=272) | 石原夏織 |
 | 273 | [#夢は短し恋せよ乙女](https://neweffects.vercel.app/pv.html?track=273) | 夏川愛華（CV：涼本あきほ） |
+| 274 | [バタフライエフェクト](https://neweffects.vercel.app/pv.html?track=274) | 私立恵比寿中学 |
+| 275 | [微かな密かな確かなミライ](https://neweffects.vercel.app/pv.html?track=275) | スフィア |
+| 276 | [夢を手に、戻れる場所もない日々を](https://neweffects.vercel.app/pv.html?track=276) | フランシュシュ |
+| 277 | [イカの魂無駄にはしない〜小島食品工場株式会社社歌〜](https://neweffects.vercel.app/pv.html?track=277) | 小島食品工場スタッフ |
+| 278 | [アツクナレ](https://neweffects.vercel.app/pv.html?track=278) | フランシュシュ |
+| 279 | [光へ](https://neweffects.vercel.app/pv.html?track=279) | フランシュシュ |
+| 280 | [目覚めRETURNER](https://neweffects.vercel.app/pv.html?track=280) | フランシュシュ |
+| 281 | [FANTASTIC LOVERS](https://neweffects.vercel.app/pv.html?track=281) | アイアンフリル |
+| 282 | [サガ・アーケードラップ](https://neweffects.vercel.app/pv.html?track=282) | サガ・アーケードラッパーズ |
+| 283 | [ゼリーフィッシュ](https://neweffects.vercel.app/pv.html?track=283) | アイアンフリル |
+| 284 | [ドライブイン鳥](https://neweffects.vercel.app/pv.html?track=284) | フランシュシュ ver. |
+| 285 | [DEAD or RAP！！！](https://neweffects.vercel.app/pv.html?track=285) | フランシュシュ |
+| 286 | [特攻DANCE ～DAWN OF THE BAD～](https://neweffects.vercel.app/pv.html?track=286) | フランシュシュ |
+| 287 | [すきっちゃん！からチュッ](https://neweffects.vercel.app/pv.html?track=287) | フランシュシュ（佐賀県唐津市コラボ） |
+| 288 | [FLAGをはためかせろ](https://neweffects.vercel.app/pv.html?track=288) | フランシュシュ |
+| 289 | [青春…サツバツ論！](https://neweffects.vercel.app/pv.html?track=289) | 3年E組うた担（渚&茅野&業&磯貝&前原） |
+| 290 | [バイバイYESTERDAY](https://neweffects.vercel.app/pv.html?track=290) | 3年E組うた担（渚&茅野&業&磯貝&前原） |
 
 ```bash
 ./serve.sh
@@ -789,6 +806,86 @@ D-POP 版封面是 2022 年重新設計的造型，官方沒有公開可切圖�
 ### Aランクパーティ的人物素材
 
 四位主角與其他迷宮相關人物沿用 `aparank` 群共二十人（ユーク、マリナ、シルク、レイン、ネネ、ジェミー、ニーベルン、サイモン、バリー、カミラ、ベンウッド、ママル、サーガ、ロゥゲ、マニエラ、マストマ、ビンセント五世、キャメラット君、セルフィーちゃん、レディ・ペルセポネ），主視覺是二十人排成三排的迷宮合照 `assets/ref/aparank/cover.png`，主題配色為新增的 `aparank`（迷宮的石板藍轉到四葉草的綠）。OP《Enter》的主唱預設為ユーク（索引 0），三首 ED 因為是ニーベルン（田中有紀）演唱，主唱預設為ニーベルン（索引 6）；二十位名牌都用官方日文寫法、姓名之間不空格，名牌底色依每人的群色。
+
+### 微かな密かな確かなミライ：龍ヶ嬢七々々の埋蔵金（ED）
+
+已加入〈微かな密かな確かなミライ〉（スフィア／TVアニメ「龍ヶ嬢七々々の埋蔵金」エンディング・テーマ），PV 收錄索引 273、播放器曲號 275。音訊是使用者提供的 MP3（286.29 秒），歌詞沿用使用者貼的 33 行日文原文，另附繁體中文翻譯，逐字填色時間軸在 `assets/ref/nanana/mokuka-michika-tashikana-mirai.json`，雙語字幕在 `subtitles/mokuka-michika-tashikana-mirai.srt`。
+
+- 對時用兩個引擎各跑 30 秒視窗：`whisper.cpp` large-v3-turbo（`tools/probe-ryugajo.mjs`）與 `faster-whisper` large-v3-turbo。整首一次跑完時兩個引擎都會整段幻聽（「作詞・作曲・編曲」「ご視聴ありがとうございました」），只有 30 秒視窗才逐句轉得準；每個字再取所有視窗的中位數（`tools/consensus-ryugajo-asr.py`）。開頭 12.24 秒是靜音，人聲從那裡才進來；第 27 句〈果てしなくて 永遠じゃなくて 手に入れたい〉在 196–218 秒之間是器樂，這句自 218 秒起唱。
+- 人物沿用官方角色頁的十五人（`nanana` 群），主視覺是 `assets/ref/nanana/group.png`，名牌用官方日文寫法、姓名之間不空格。主唱預設為龍ヶ嬢七々々，其餘為八真重護、壱級天災、星埜ダルク、唯我一心、不義雪姫。主題配色為新增的 `mirai`（最深的夜色轉成暮色的玫瑰金）。
+- 重跑流程：`node tools/probe-ryugajo.mjs` → `node tools/probe-ryugajo-prompt.mjs` → `node tools/merge-ryugajo-asr.mjs both-multi.json` → `python3 tools/consensus-ryugajo-asr.py both-multi.json` → `python3 tools/build-fill.py`。來源與對照見 [assets/ref/nanana/README.md](assets/ref/nanana/README.md)。
+
+### バタフライエフェクト：龍ヶ嬢七々々の埋蔵金（OP）
+
+已加入〈バタフライエフェクト〉（私立恵比寿中学／TVアニメ「龍ヶ嬢七々々の埋蔵金」オープニング・テーマ，2014 年 6 月 4 日發行，作詞・作曲・編曲 U-re:x），PV 收錄索引 273、播放器曲號 274。音訊是使用者提供的 MV 音檔（277.99 秒），歌詞沿用使用者貼的 55 行官方日文原文，另附繁體中文翻譯，逐字填色時間軸在 `assets/ref/nanana/butterfly-effect.json`，雙語字幕在 `subtitles/butterfly-effect.srt`。
+
+- 對時改用切窗：整首一次跑 whisper-cli（large.v3-turbo，DTW token 時間）會整段幻聽，帶歌詞提示詞也一樣，只有切窗才轉得準。`node tools/probe-butterfly-windows.mjs` 每 38 秒切一窗、每窗 40 秒，只收每窗中央 38 秒的 token；幻聽最嚴重的三段另外複核（開頭 25–41 秒、最後一段副歌 176–212 秒帶提示詞、結尾 220–248 秒），再由 `python3 tools/patch-butterfly-asr.py` 合成可信的整首時間軸。`node tools/build-butterfly-subtitles.mjs` 產生逐字填色時間與雙語字幕；歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。
+- 這支 MV 的開頭與結尾唱的是英文：開頭第一句是「This morning 目覚めた瞬間」（人聲 27.4 秒才進來），結尾三句是「信じてよ / Beautiful dreamer / 「私」はここだよ / 信じたい / Beautiful dreamer」。官方歌詞表把這兩處寫成片假名（ディス モー二ング、ビューティフルドリーマー），字幕照歌詞表走。152–176 秒與 204–225 秒是器樂，不掛歌詞。
+- 人物使用官方角色頁（[龍ヶ嬢七々々の埋蔵金 CHARACTER](https://www.nanana.tv/character/)）的十五人，由 `python3 tools/cutout-nanana.py` 切出 `assets/ref/cast/nanana-0.png`～`nanana-14.png`（已擺好姿勢，標 `intact`），合圖是 `assets/ref/nanana/group.png`，主唱預設為龍ヶ嬢七々々。主題配色為新增的 `butterfly`（深藍夜色轉成紅蝶的翼色，翅膀一樣的碎片一路往上飄）。來源、角色索引與重建方式見 [assets/ref/nanana/README.md](assets/ref/nanana/README.md)。
+
+### 夢を手に、戻れる場所もない日々を：ゾンビランドサガ リベンジ（ED）
+
+已加入〈夢を手に、戻れる場所もない日々を〉（フランシュシュ／TVアニメ「ゾンビランドサガ リベンジ」エンディング・テーマ），PV 收錄索引 275、播放器曲號 276。音訊是使用者提供的 MP3（257.03 秒），歌詞沿用使用者貼的 26 行日文原文（保留「希望(あした)」的注音），另附繁體中文翻譯，逐字填色時間軸在 `assets/ref/zls/yume-o-te-ni.json`，雙語字幕在 `subtitles/yume-o-te-ni.srt`。
+
+- 對時：整首一次跑 whisper-cli 會整段幻聽，切成每 15 秒一窗、每窗 30 秒才逐句轉得準（`tools/probe-zls.mjs`），合併後用 `tools/build-fill.py` 整首歌做一次 Levenshtein 對齊。相鄰視窗有 15 秒重疊，同一句偶爾會被聽成兩次（時間差 1～3 秒），受影響的 12 句逐字時間在 `tools/build-zls-fill.mjs` 的 `PATCH` 裡依原始 token 寫死。
+- 人物：偶像團體「フランシュシュ」七人（源さくら、巽幸太郎、二階堂サキ、水野愛、紺野純子、ゆうぎり、星川リリィ），立繪取自官方角色頁的アイドルVer.（`tools/fetch-zls.mjs` → `tools/cutout-zls.py`），合圖 `assets/ref/zls/group7.png` 當主視覺。名牌用官方日文寫法、姓名之間不空格，主唱預設為源さくら。主題配色沿用 `twilight`（夜色轉成暮色的玫瑰金）。
+- 重跑流程：`node tools/probe-zls.mjs` → `node tools/merge-zls-asr.mjs` → `node tools/build-zls-fill.mjs`。來源、對時細節與人工修訂表見 [assets/ref/zls/README.md](assets/ref/zls/README.md)。
+
+### アツクナレ：ゾンビランドサガ（挿入歌）
+
+已加入〈アツクナレ〉（フランシュシュ／TVアニメ「ゾンビランドサガ」挿入歌，作詞 ma-saya／作曲・編曲 加藤裕介，收錄於 2019 年 11 月 27 日《ゾンビランドサガ フランシュシュ The Best》），PV 收錄索引 276、播放器曲號 277。音訊是使用者提供的 MP3（278.13 秒），歌詞是官方歌詞表的 40 行日文原文（保留「邪魔なプライドで(もつれて)心掻き乱れ(助けて)」「栄光(ひかり)」的注音），另附繁體中文翻譯，逐字填色時間軸在 `assets/ref/zls/atsuku-nare.json`，雙語字幕在 `subtitles/atsuku-nare.srt`。
+
+- 音檔與歌詞：使用者貼上的是同一專輯另一首〈ヨミガエレ〉的歌詞，MP3 檔名標示〈アツクナレ〉。整首逐句用 whisper-cli 核對後，錄音裡唱的确实是〈アツクナレ〉（「甘えないで アツクナレ！LIVE！」…），所以字幕照音檔對應的官方歌詞走；〈ヨミガエレ〉要等那首的錄音再收。
+- 對時：whisper-cli（large.v3-turbo，DTW token 時間）每 15 秒開一個 30 秒視窗跑整首（`tools/probe-atsuku.mjs`），再由 `tools/merge-atsuku-asr.mjs` 依時間去重合併。開頭 0–30 秒是前奏，whisper 在那裡幻聽出「作詞・作曲・編曲 初音ミク」並蓋掉第一句，另外用 22–34 秒的窄視窗重跑（`cli-head.json`）把第一句接回來；第一句的人聲在 25.0 秒。
+- 英文詞（Dance／LIVE／BURN／Bang／Fun／wow／We can do it）被 whisper 聽成片假名或大小寫不同的英文，對不到字整句會被平均分配，`tools/build-atsuku-fill.mjs` 的 `EN` 表指定這些詞的演唱區間、字母在區間內均分；「邪魔なプライドで(もつれて)心掻き乱れ(助けて)」整段誤聽，逐字時間在 `FULL` 表寫死。
+- 歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始；前奏與 264 秒之後的 outro 沒有歌詞，畫面停在角色表演。
+- 人物：偶像團體「フランシュシュ」六人（源さくら、水野愛、二階堂サキ、紺野純子、ゆうぎり、星川リリィ，這首的演唱者），立繪取自官方角色頁的アイドルVer.，合圖 `assets/ref/zls/group7.png` 當主視覺。名牌用官方日文寫法、姓名之間不空格，主唱預設為源さくら，主題配色沿用 `twilight`（夜色轉成暮色的玫瑰金）。
+- 重跑流程：`node tools/probe-atsuku.mjs` → `node tools/merge-atsuku-asr.mjs` → `node tools/build-atsuku-fill.mjs`。來源、對時細節與人工修訂表見 [assets/ref/zls/README.md](assets/ref/zls/README.md)。
+
+### FANTASTIC LOVERS：ゾンビランドサガ（第1話 挿入歌）
+
+已加入〈FANTASTIC LOVERS〉（アイアンフリル／TVアニメ「ゾンビランドサガ」第1話挿入歌，作詞・作曲・編曲 唐沢美帆／SHIBU・山田竜平，135 BPM），PV 收錄索引 278、播放器曲號 279。音訊是使用者提供的 MP3（247.63 秒），歌詞沿用使用者貼的 72 行官方日文原文（括號裡的和聲如 Oh Yeah、Ah-Ha、Du-wa Du-wa 一併保留，播放器會照規則去掉標點），另附繁體中文翻譯，逐字填色時間軸在 `assets/ref/zls/fantastic-lovers.json`，雙語字幕在 `subtitles/fantastic-lovers.srt`。
+
+- 對時：whisper-cli（large.v3-turbo，DTW token 時間）每 15 秒開一個 30 秒視窗跑整首（`tools/probe-fantastic.mjs`），再由 `tools/merge-fantastic-asr.mjs` 依時間去重合併。每句的起訖時間窗逐句對過音訊：主詞用 whisper 的詞級時間，和聲與喊聲另外用帶歌詞提示詞的局部重跑核對過——12.0–15.0 秒是「ラブ ラブ ラブ」（Love Love Love）、15.0–16.6 秒是「Fantastic！」的喊聲、41.3–45.0 秒是「Oh Yeah Oh Yeah／Wao Wao」、56.0–58.6 與 119.7–122.5 秒是「Du-wa Du-wa」、220.6–223.0 秒是收尾的「Fantastic！」。
+- 句內每個字與該時間窗內的 ASR 字做 Levenshtein 對齊（`tools/build-fantastic-lovers-subtitles.mjs`），對不上的字在前後對上的字之間平均分配；歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。
+- 人物沿用偶像團體「フランシュシュ」七人（官方角色頁的アイドルVer.），合圖 `assets/ref/zls/group7.png` 當主視覺，名牌用官方日文寫法、姓名之間不空格。主唱預設為水野愛（アイアンフリル的 Center），主題配色沿用 `sunrise`。
+- 重跑流程：`node tools/probe-fantastic.mjs` → `node tools/merge-fantastic-asr.mjs` → `node tools/build-fantastic-lovers-subtitles.mjs`。
+
+### 特攻DANCE ～DAWN OF THE BAD～：ゾンビランドサガ（第9話 挿入歌）
+
+已加入〈特攻DANCE ～DAWN OF THE BAD～〉（フランシュシュ／TVアニメ「ゾンビランドサガ」第9話挿入歌，作詞・作曲 磯崎健史／古屋真，2019 年 11 月 27 日收錄於「ゾンビランドサガ フランシュシュ The Best」），PV 收錄索引 284、播放器曲號 284。音訊是使用者提供的 MP3（253.33 秒），歌詞沿用使用者貼的 67 行日文原文（括號裡的「フッフー フッフー 夜露死苦」和聲一併保留），另附繁體中文翻譯，逐字填色時間軸在 `assets/ref/zls/tokkou-dance.json`，雙語字幕在 `subtitles/tokkou-dance.srt`。
+
+- 對時：whisper-cli（large.v3-turbo，DTW token 時間）每 15 秒開一個 30 秒視窗跑整首（`tools/probe-tokkou.mjs`），唱腔含糊的四段另外帶歌詞提示詞重跑（`tools/probe-tokkou-prompt.mjs`），兩種視窗一起由 `tools/consensus-tokkou-lines.py` 逐字取中位數，句內對不上的字在前後對上的字之間內插。
+- 這首歌 whisper 一定會錯的地方都寫死在 `tools/build-tokkou-fill.mjs` 的 `PATCH`：夜露死苦的「フッフー フッフー ヨロシク」和聲（whisper 只聽成「よろしく」）、兩次「特攻DANCE」的喊聲（第一次只聽成「どうせ」，第二次帶提示詞才聽出來）、歌詞寫成「エビバディ」的 Everybody（只有 body 那一段對得上），以及整首歌尾聲的「そこんとこ 夜露死苦！」。歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。
+- 人物沿用偶像團體「フランシュシュ」七人（官方角色頁的アイドルVer.），合圖 `assets/ref/zls/group.png` 當主視覺，名牌用官方日文寫法、姓名之間不空格。主唱預設為二階堂サキ（第9話的主唱）。主題配色為新增的 `tokkou`（深夜紫翻上血紅的破曉，骨白的和聲與冷鐵藍一起亮）。
+- 重跑流程：`node tools/probe-tokkou.mjs` → `node tools/probe-tokkou-prompt.mjs` → `python3 tools/consensus-tokkou-lines.py` → `node tools/build-tokkou-fill.mjs`。
+
+### 目覚めRETURNER：ゾンビランドサガ（第3話 挿入歌）
+
+已加入〈目覚めRETURNER〉（フランシュシュ／TVアニメ「ゾンビランドサガ」第3話挿入歌，作詞・作曲・編曲 木下智哉，2019 年 6 月 26 日收錄於「ゾンビランドサガ フランシュシュ The Best」），PV 收錄索引 278、播放器曲號 279。音訊是使用者提供的官方歌詞影片音檔（252.05 秒），歌詞沿用使用者貼的 60 行日文原文（保留「現実(リアル)」的注音），另附繁體中文翻譯，逐字填色時間軸在 `assets/ref/zls/mezame-returner.json`，雙語字幕在 `subtitles/mezame-returner.srt`。
+
+- 對時：whisper-cli（large.v3-turbo，DTW token 時間）每 15 秒開一個 30 秒視窗跑整首（`tools/probe-mezame.mjs`），再帶歌詞提示詞跑一輪（`tools/probe-mezame-prompt.mjs`），兩輪視窗的 token 一起逐字取中位數（`tools/consensus-mezame-asr.py`），再由 `tools/build-fill.py` 整首歌做一次 Levenshtein 對齊。
+- 這首歌光靠 ASR 對不準：英文詞（Succeed／Proceed／Dreaming／Changing／Dancing／Cut IN）會被聽成別的詞，唱聲「アー」會被幻聽成日文，166–191 秒更是長間奏（whisper 在那裡聽成「シャーシャー」）。因此句界另外用音訊理解模型切出 14 段 8–40 秒的片段逐段複核（`.zwork/mezame/cuts/`），複核後的每句起訖寫在 `tools/build-mezame-fill.mjs` 的 `WINDOWS`；句內每個字用 whisper 的對齊結果等比縮放到複核後的句界，保留字與字之間的疏密。歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。
+- 人物沿用偶像團體「フランシュシュ」七人（源さくら、巽幸太郎、二階堂サキ、水野愛、紺野純子、ゆうぎり、星川リリィ），立繪取自官方角色頁的アイドルVer.，合圖 `assets/ref/zls/group.png` 當主視覺，名牌用官方日文寫法、姓名之間不空格，主唱預設為源さくら。主題配色為新增的 `awaken`（深紫的皮肉底色翻上紅蓮的舞台光，火星一路往上燒）。
+- 重跑流程：`node tools/probe-mezame.mjs` → `node tools/probe-mezame-prompt.mjs` → `python3 tools/consensus-mezame-asr.py` → `node tools/build-mezame-fill.mjs`。
+
+### 青春…サツバツ論！：暗殺教室 第1期（OP）
+
+已加入〈青春…サツバツ論！〉（3年E組うた担（渚&茅野&業&磯貝&前原）／TVアニメ「暗殺教室 第1期」オープニング・テーマ，作詞 畑亜貴／作曲 田中公平／編曲 中村博），PV 收錄索引 288、播放器曲號 289。音訊是官方 avex 頻道收錄於「アニメ「暗殺教室」10th anniversary Music Collection」DISC1 第一首的 Full size 版完曲音源（223.93 秒），歌詞沿用使用者貼的日文原文（保留全形空格與括號內的和聲提示詞），另附繁體中文翻譯，逐字填色時間軸在 `assets/ref/ansatsu/satsubatsu-ron.json`，雙語字幕在 `subtitles/satsubatsu-ron.srt`。
+
+- 使用者貼的歌詞是同一首曲子重複三遍（專輯裡 Full size／修學旅行 4 班 ver.／SUPER OMOTENASHI BEATS ver. 各貼一次），官方 Full size 版整首只唱一遍，所以字幕取其中一個段落（`node tools/build-satsubatsu-lyrics.mjs`）。
+- 對時：whisper-cli（large.v3-turbo，DTW token 時間）每 15 秒開一個 30 秒視窗跑整首（`tools/probe-satsubatsu.mjs`），再帶歌詞提示詞跑一輪（同一支腳本的第二輪），由 `tools/merge-satsubatsu-asr.mjs` 合併視窗後交給 `tools/build-fill.py` 整首歌做一次 Levenshtein 對齊；兩輪 ASR 的句首平均只差 0.66 秒。開場 0.5–7 秒是標題呼喊，76.8–90 秒是長間奏（兩輪 ASR 都聽不到字）。歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。
+- 人物：3年E組うた担五人（潮田渚、茅野カエデ、赤羽業、磯貝悠馬、前原陽斗）沿用官方角色頁的全身立繪（`tools/fetch-ansatsu.mjs`），殺せんせー另外以 `tools/register-ansatsu-koro-cast.py` 登錄成 `ansatsuKoro` 群，六人合併成 `ansatsuOp` 群（`tools/register-ansatsu-op-cast.py`），名牌用官方日文寫法、姓名之間不空格，主唱預設為潮田渚。主視覺是 `assets/ref/ansatsu/group-op.png`（`node tools/build-ansatsu-op-group.mjs`，唱片封面的黃黑配色，殺せんせー站在正中間），主題配色為新增的 `satsubatsu`。
+- 重跑流程：`node tools/probe-satsubatsu.mjs` → `node tools/merge-satsubatsu-asr.mjs` → `python3 tools/build-fill.py assets/ref/ansatsu/satsubatsu-ron-lyrics-ja.txt assets/ref/ansatsu/satsubatsu-ron-lyrics-zh.txt .zwork/ansatsu/asr-prompt-merged.json assets/ref/ansatsu/satsubatsu-ron.json subtitles/satsubatsu-ron.srt "青春…サツバツ論！"`。
+
+### バイバイYESTERDAY：暗殺教室 第2期（新OP）
+
+已加入〈バイバイYESTERDAY〉（3年E組うた担（渚&茅野&業&磯貝&前原）／TVアニメ「暗殺教室 第2期」新オープニング・テーマ，作詞 藤林聖子／作曲 三原康司（フレデリック）／編曲 フレデリック・本間昭光，2016 年 5 月 25 日單曲發行），PV 收錄索引 289、播放器曲號 290。音訊是使用者提供的 MP3（248.80 秒），歌詞沿用使用者貼的 63 行日文原文（保留「楽しい時間(とき)も　修了(終わる)」的注音），另附繁體中文翻譯，逐字填色時間軸在 `assets/ref/ansatsu/bye-bye-yesterday.json`，雙語字幕在 `subtitles/bye-bye-yesterday.srt`。
+
+- 對時：whisper-cli（large.v3-turbo，DTW token 時間）每 15 秒開一個 30 秒視窗跑整首（`tools/probe-bye-bye-yesterday.mjs`），英文段落另外帶歌詞提示詞重跑（`tools/probe-bye-bye-yesterday-prompt.mjs`），再由 `tools/build-fill.py` 整首歌做一次 Levenshtein 對齊。
+- 這首歌的英文要自己收拾：「バイバイYESTERDAY」的 YESTERDAY 唱的是英文，不帶提示詞時 whisper 聽成「エスタディ」，帶提示詞時轉成 YE／STE／R／DAY，字母正好對得上歌詞的九個字母。副歌的「バイバイバイ」唱的是 bye bye bye，Good／School／time 也是英文，whisper 在日文語言下會聽成「クー」「スクール」「タイム」，這些區間寫在 `tools/build-bye-bye-yesterday-fill.mjs` 的 `PATCH` 裡。「楽しい時間(とき)も　修了(終わる)」的「終わる」帶著漢字，pv.js 不會當成注音，整句十一格都要時間，寫在同一支腳本的 `FULL` 裡。歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。
+- 人物沿用官方角色頁的 3年E組うた担五人（`node tools/fetch-ansatsu.mjs` → `python3 tools/register-ansatsu-cast.py`）：潮田渚、茅野カエデ、赤羽業、磯貝悠馬、前原陽斗，名牌用官方日文寫法、姓名之間不空格，主唱預設為潮田渚。主視覺是 `assets/ref/ansatsu/group.png`（`node tools/build-ansatsu-group.mjs`），主題配色為新增的 `ansatsu`（粉紅教室轉到奶油白的光）。
+- 重跑流程：`node tools/probe-bye-bye-yesterday.mjs` → `node tools/probe-bye-bye-yesterday-prompt.mjs` → `node tools/merge-bye-bye-yesterday-asr.mjs` → `node tools/build-bye-bye-yesterday-fill.mjs`。來源與對照見 [assets/ref/ansatsu/README.md](assets/ref/ansatsu/README.md)。
 
 ## 人物動畫 PV
 ![人物動畫 PV 預覽](assets/ref/character-pv-preview.png)

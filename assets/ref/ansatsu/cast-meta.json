@@ -1,0 +1,52 @@
+[
+ {
+  "key": "nagisa",
+  "id": 11,
+  "seat": "E-11",
+  "name": "潮田渚",
+  "cv": "渕上舞",
+  "file": "nagisa.png",
+  "source": "https://www.ansatsu-anime.com/2014-2016/character/chara/img/chara_e11.png",
+  "page": "https://www.ansatsu-anime.com/2014-2016/character/chara/chara_e11.php"
+ },
+ {
+  "key": "kaede",
+  "id": 7,
+  "seat": "E-7",
+  "name": "茅野カエデ",
+  "cv": "洲崎綾",
+  "file": "kaede.png",
+  "source": "https://www.ansatsu-anime.com/2014-2016/character/chara/img/chara_e7.png",
+  "page": "https://www.ansatsu-anime.com/2014-2016/character/chara/chara_e7.php"
+ },
+ {
+  "key": "karuma",
+  "id": 1,
+  "seat": "E-1",
+  "name": "赤羽業",
+  "cv": "岡本信彦",
+  "file": "karuma.png",
+  "source": "https://www.ansatsu-anime.com/2014-2016/character/chara/img/chara_e1.png",
+  "page": "https://www.ansatsu-anime.com/2014-2016/character/chara/chara_e1.php"
+ },
+ {
+  "key": "yuma",
+  "id": 2,
+  "seat": "E-2",
+  "name": "磯貝悠馬",
+  "cv": "逢坂良太",
+  "file": "yuma.png",
+  "source": "https://www.ansatsu-anime.com/2014-2016/character/chara/img/chara_e2.png",
+  "page": "https://www.ansatsu-anime.com/2014-2016/character/chara/chara_e2.php"
+ },
+ {
+  "key": "haruto",
+  "id": 22,
+  "seat": "E-22",
+  "name": "前原陽斗",
+  "cv": "浅沼晋太郎",
+  "file": "haruto.png",
+  "source": "https://www.ansatsu-anime.com/2014-2016/character/chara/img/chara_e22.png",
+  "page": "https://www.ansatsu-anime.com/2014-2016/character/chara/chara_e22.php"
+ }
+]

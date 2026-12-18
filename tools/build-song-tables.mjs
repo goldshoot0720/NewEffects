@@ -21,6 +21,8 @@ const songs = vm.runInNewContext(`(${src.slice(start + 'const SONGS = '.length, 
 
 const box = {window: {}};
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'playlist-order.js'), 'utf8'), box);
+// durationOf() 讀 window.TrackSeconds，時長表要放進同一個 window 才算得到。
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'track-durations.js'), 'utf8'), box);
 const SongOrder = box.window.SongOrder;
 
 const groups = SongOrder.categories(songs.map((s, index) => ({...s, index})));
@@ -67,7 +69,9 @@ const bases = new Set(playback.map(item => songs[item.index].title));
 
 const durations = {window: {}};
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'track-durations.js'), 'utf8'), durations);
-const seconds = Object.values(durations.window.TrackSeconds).reduce((a, b) => a + b, 0);
+// 總時長要和播放器一致：pv-ui.js 是把「播放清單上顯示出來的每一首」的時長加總，
+// 不是把 audio/ 裡所有檔案加總（有些素材檔不在清單裡）。
+const seconds = playback.reduce((sum, item) => sum + (SongOrder.durationOf(songs[item.index]) || 0), 0);
 const hh = String(Math.floor(seconds / 3600)).padStart(2, '0');
 const mm = String(Math.floor(seconds / 60) % 60).padStart(2, '0');
 const ss = String(Math.round(seconds) % 60).padStart(2, '0');

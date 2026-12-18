@@ -174,6 +174,20 @@
         ['fuka', '笹木風香'],
       ],
     },
+    zls: {
+      url: 'https://zombielandsaga.com/character/',
+      credit: '©MAPPA・Cygames・エイベックス・ピクチャーズ／ゾンビランドサガ リベンジ製作委員会',
+      // 官方角色頁是編號頁，第三欄是頁面檔名。
+      cast: [
+        ['sakura', '源さくら', '2.php'],
+        ['tatsumi', '巽幸太郎', '1.php'],
+        ['saki', '二階堂サキ', '3.php'],
+        ['ai', '水野愛', '4.php'],
+        ['junko', '紺野純子', '5.php'],
+        ['yuugiri', 'ゆうぎり', '6.php'],
+        ['lily', '星川リリィ', '7.php'],
+      ],
+    },
   };
   function drawProfiles({ art, series }) {
     const group = profiles[art];
@@ -183,9 +197,9 @@
     section.querySelector('b').textContent = series;
     section.querySelector('p').textContent = group.credit;
     const list = section.querySelector('div');
-    for (const [key, name] of group.cast) {
+    for (const [key, name, page] of group.cast) {
       const link = document.createElement('a');
-      link.href = group.url + key + (art === 'osalove' ? '/' : '');
+      link.href = group.url + (page || key + (art === 'osalove' ? '/' : ''));
       link.target = '_blank';
       link.rel = 'noopener';
       const image = document.createElement('img');

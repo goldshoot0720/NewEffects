@@ -1,0 +1,72 @@
+[
+ {
+  "key": "sakura",
+  "id": 2,
+  "ver": "idol",
+  "name": "源さくら",
+  "cv": "本渡楓",
+  "file": "sakura.png",
+  "source": "https://zombielandsaga.com/assets/img/character2_idol.png",
+  "page": "https://zombielandsaga.com/character/2.php"
+ },
+ {
+  "key": "tatsumi",
+  "id": 1,
+  "ver": "main",
+  "name": "巽幸太郎",
+  "cv": "宮野真守",
+  "file": "tatsumi.png",
+  "source": "https://zombielandsaga.com/assets/img/character1_main.png",
+  "page": "https://zombielandsaga.com/character/1.php"
+ },
+ {
+  "key": "saki",
+  "id": 3,
+  "ver": "idol",
+  "name": "二階堂サキ",
+  "cv": "田野アサミ",
+  "file": "saki.png",
+  "source": "https://zombielandsaga.com/assets/img/character3_idol.png",
+  "page": "https://zombielandsaga.com/character/3.php"
+ },
+ {
+  "key": "ai",
+  "id": 4,
+  "ver": "idol",
+  "name": "水野愛",
+  "cv": "種田梨沙",
+  "file": "ai.png",
+  "source": "https://zombielandsaga.com/assets/img/character4_idol.png",
+  "page": "https://zombielandsaga.com/character/4.php"
+ },
+ {
+  "key": "junko",
+  "id": 5,
+  "ver": "idol",
+  "name": "紺野純子",
+  "cv": "河瀬茉希",
+  "file": "junko.png",
+  "source": "https://zombielandsaga.com/assets/img/character5_idol.png",
+  "page": "https://zombielandsaga.com/character/5.php"
+ },
+ {
+  "key": "yuugiri",
+  "id": 6,
+  "ver": "idol",
+  "name": "ゆうぎり",
+  "cv": "衣川里佳",
+  "file": "yuugiri.png",
+  "source": "https://zombielandsaga.com/assets/img/character6_idol.png",
+  "page": "https://zombielandsaga.com/character/6.php"
+ },
+ {
+  "key": "lily",
+  "id": 7,
+  "ver": "idol",
+  "name": "星川リリィ",
+  "cv": "田中美海",
+  "file": "lily.png",
+  "source": "https://zombielandsaga.com/assets/img/character7_idol.png",
+  "page": "https://zombielandsaga.com/character/7.php"
+ }
+]

@@ -39,7 +39,9 @@ def is_skippable(ch):
 
 
 def norm_char(c):
-    c = unicodedata.normalize('NFKC', c)
+    n = unicodedata.normalize('NFKC', c)
+    # NFKC 會把「…」展開成三個點，這裡維持單一字元。
+    c = n if len(n) == 1 else unicodedata.normalize('NFC', c)
     if 'ァ' <= c <= 'ヺ':          # 片假名 → 平假名
         c = chr(ord(c) - 0x60)
     return c
