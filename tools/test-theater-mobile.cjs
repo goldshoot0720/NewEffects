@@ -37,7 +37,18 @@ async function test(browser) {
   await where('cc').tap()
   assert.equal(await where('mobileCaption').isVisible(), true)
   await where('full').tap()
+  await page.setViewportSize({ width: 568, height: 320 })
+  await where('mobileCaption').waitFor({ state: 'visible' })
+  for (const format of ['comic', 'novel']) {
+    await where(format).tap()
+    assert.equal(await where('reader').isVisible(), true)
+    assert.equal(await where('screen').isVisible(), false)
+    await where('art').tap()
+    await page.waitForSelector('#play:enabled')
+    assert.equal(await where('mobileCaption').isVisible(), true)
+  }
   await where('comic').tap()
+  await page.setViewportSize({ width: 390, height: 844 })
   await where('pagePicker').selectOption('2')
   await where('bookPage').evaluate(el => {
     function touch(type, x) {
