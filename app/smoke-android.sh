@@ -34,16 +34,23 @@ if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" != 1 ]]
 fi
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
-adb install packages/NewEffects-android.apk
-id=com.goldshoot0720.neweffects
+apk=packages/NewEffects-android.apk
+aapt=$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)
+"$aapt" dump badging "$apk" > "$RUNNER_TEMP/badging.txt"
+grep -E "^(package|launchable-activity|native-code):" "$RUNNER_TEMP/badging.txt"
+id=$(sed -n "s/^package: name='\([^']*\)'.*/\1/p" "$RUNNER_TEMP/badging.txt")
+activity=$(sed -n "s/^launchable-activity: name='\([^']*\)'.*/\1/p" "$RUNNER_TEMP/badging.txt")
+test -n "$id" && test -n "$activity"
+adb install -r -t "$apk"
+adb shell pm path "$id"
 adb shell wm density 320
 adb shell wm size 780x1688
-adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -p "$id"
+adb shell am start -W -n "$id/$activity"
 mkdir -p "$RUNNER_TEMP/screens"
 for layout in phone tablet; do
   if [[ "$layout" = tablet ]]; then adb shell wm size 1536x2048; fi
   sleep 10
   adb exec-out screencap -p > "$RUNNER_TEMP/screens/$layout.png"
   adb shell pidof "$id" || { adb logcat -d -b crash | tail -80; exit 1; }
-  adb shell dumpsys activity activities | grep -iE '(resumedactivity|mresumed|topResumed).*com[.]goldshoot0720[.]neweffects'
+  adb shell dumpsys activity activities | grep -iE '(resumedactivity|mresumed|topResumed)' | grep -F "$id"
 done
