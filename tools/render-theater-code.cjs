@@ -1,6 +1,6 @@
 // Run from a checkout with @napi-rs/canvas, FFmpeg and ffprobe installed.
 // Usage: node tools/render-theater-code.cjs <film-id|all> <output-directory>
-// For art sheets use EDITION=art and a single film id. Set DUB=en, ja or yue for a translated film.
+// For art sheets use EDITION=art and a single film id. Set DUB=zh-TW, nan, hak, en, ja or yue for multilingual titles.
 const fs = require('node:fs')
 const path = require('node:path')
 const { spawn, execFileSync } = require('node:child_process')
@@ -10,21 +10,23 @@ const root = path.resolve(__dirname, '..')
 const scripts = ['catalog', 'episodes', 'storyboards', 'details', 'drama', 'stories', 'music', 'concert',
   'lyric-story', 'tori', 'ika', 'rap', 'arcade', 'engagement', 'engagement-languages', 'exam-languages']
 const source = scripts.map((name) => fs.readFileSync(path.join(root, 'theater', name + '.js'), 'utf8')).join('\n')
-const { films, paintTheaterPanel, createConcertScene, createMusicScene, createStoryScene, drawTheaterDetails } = Function(
-  source + '\nreturn { films: theaterFilms, paintTheaterPanel, createConcertScene, createMusicScene, createStoryScene, drawTheaterDetails }',
+const { films, paintTheaterPanel, createConcertScene, createMusicScene, createStoryScene, drawTheaterDetails, drawVoiceCredit } = Function(
+  source + '\nreturn { films: theaterFilms, paintTheaterPanel, createConcertScene, createMusicScene, createStoryScene, drawTheaterDetails, drawVoiceCredit }',
 )()
 
 if (process.env.DUB) {
   for (const [id, film] of Object.entries(films)) {
     if (!film.withLanguage) continue
     films[id] = film.withLanguage(process.env.DUB)
-    if (films[id].language !== process.env.DUB) throw Error('Unknown dub: ' + process.env.DUB)
   }
 }
 
 function createStage(id, paintings = null, album = paintings) {
   if (!Object.hasOwn(films, id)) throw Error('Unknown film ' + id)
   const film = films[id]
+  if (process.env.DUB && film.withLanguage && film.language !== process.env.DUB) {
+    throw Error('Unknown dub for ' + id + ': ' + process.env.DUB)
+  }
   const canvas = createCanvas(film.width || 1920, 1080)
   const scene = film.fps === 24 ? createStoryScene : createMusicScene
   const render = film.shots || film.panels
@@ -37,6 +39,7 @@ function createStage(id, paintings = null, album = paintings) {
     const t = frame / film.fps
     render(t, true)
     if (!paintings) drawTheaterDetails(canvas, film, t)
+    drawVoiceCredit(canvas, film, t)
   }
   return { canvas, draw, count, audio }
 }
@@ -66,7 +69,7 @@ async function renderFilm(id, dir) {
   const dest = path.join(dir, 'feng-' + id + '-' + edition + suffix + '.mp4')
   if (fs.existsSync(dest)) throw Error('Output already exists: ' + dest)
   const tmp = dest + '.' + process.pid + '.mp4'
-  const codec = films[id].audio && !suffix ? ['-c:a', 'aac', '-b:a', '224k'] : ['-c:a', 'copy']
+  const codec = films[id].audio && !films[id].withLanguage ? ['-c:a', 'aac', '-b:a', '224k'] : ['-c:a', 'copy']
   const ff = spawn('ffmpeg', [
     '-v', 'error', '-nostdin', '-n', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s:v', canvas.width + 'x1080',
     '-framerate', String(fps), '-i', 'pipe:0', '-i', audio, '-map', '0:v:0', '-map', '1:a:0', ...codec,

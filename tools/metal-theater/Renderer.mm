@@ -22,6 +22,7 @@ static Film readFilm(NSString *path) {
     throw std::runtime_error("No catalog");
   Film film{str(d[@"id"]), str(d[@"title"]), [d[@"seconds"] floatValue], [d[@"fps"] intValue],
             [d[@"width"] intValue] == 1440 ? 960 : 1280, [d[@"bpm"] floatValue]};
+  film.voiceCredit = str(d[@"voiceCredit"]);
   for (NSArray *l in d[@"cues"]) {
     Cue c{[l[0] intValue], [l[1] intValue], str(l[2])};
     if (l.count > 3) {

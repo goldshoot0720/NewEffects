@@ -7,7 +7,7 @@ const files = ['catalog', 'episodes', 'storyboards', 'details', 'lyric-story', '
   .map(name => 'theater/' + name + '.js').filter(
   (file) => fs.existsSync(file),
 )
-const films = vm.runInNewContext(files.map((file) => fs.readFileSync(file, 'utf8')).join('\n') + '\ntheaterFilms')
+const { films, theaterVoiceCredit } = vm.runInNewContext(files.map((file) => fs.readFileSync(file, 'utf8')).join('\n') + '\n;({ films: theaterFilms, theaterVoiceCredit })')
 if (!Object.hasOwn(films, id)) throw new Error('Unknown film ' + id)
 const film = films[id].withLanguage?.(process.env.DUB) ?? films[id]
 if (process.env.DUB && film.withLanguage && film.language !== process.env.DUB) throw Error('Unknown dub: ' + process.env.DUB)
@@ -56,7 +56,7 @@ for (let start = 0; start < pcm.length; start += 800) {
 }
 const peak = wave.slice().sort((x, y) => x - y)[Math.floor(wave.length * 0.96)] || 1
 film.amplitude = wave.map((x) => Math.min(1, x / peak))
-fs.writeFileSync(out, JSON.stringify({ ...film, id }))
+fs.writeFileSync(out, JSON.stringify({ ...film, id, voiceCredit: theaterVoiceCredit(film) }))
 console.log(
   [film.title, film.width || 1920, film.fps, Math.ceil(film.seconds * film.fps), film.audio || ''].join('\t'),
 )

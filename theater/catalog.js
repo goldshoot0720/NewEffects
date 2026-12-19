@@ -1302,3 +1302,23 @@ theaterFilms.agi = studioMusical({
     [233.1, '……謝謝您。', 235.35],
   ],
 })
+
+// Only the host and the spoken interjections are dubbed. The Japanese vocals
+// and the Traditional Chinese lyric timing are shared by all six mixes.
+;(() => {
+  const song = theaterFilms.duet
+  const voices = { 'zh-TW': '國語', nan: '台語', hak: '客語', en: '英語', ja: '日語', yue: '粵語' }
+  const mix = language => ({
+    language,
+    audio: 'theater/duet/sound-' + language + '.m4a',
+    subtitle: '日語演唱　' + voices[language] + '口白　繁中字幕',
+  })
+  Object.assign(song, mix('zh-TW'), {
+    spokenOnly: true,
+    release: 'pv-feng-duet-voices-2026-12-19',
+    withLanguage(language) {
+      if (language === 'zh-TW' || !Object.hasOwn(voices, language)) return song
+      return { ...song, ...mix(language) }
+    },
+  })
+})()

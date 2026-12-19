@@ -17,6 +17,12 @@
   const formats = ['code', 'art', 'metal', 'novel', 'comic']
   const isBook = mode => mode === 'novel' || mode === 'comic'
   const release = 'https://github.com/goldshoot0720/NewEffects/releases/download/'
+  // The soundtrack keeps its filename across releases. Refresh it with the film.
+  function audioUrl(id) {
+    const src = film.audio || pathFor(id, 'sound.m4a')
+    if (!film.release || !src.startsWith('theater/') || location.protocol === 'file:') return src
+    return src + '?v=' + encodeURIComponent(film.release)
+  }
   const collection = release + 'pv-feng-theater-2026-12-14-v2/'
   const codeCollection = release + 'pv-feng-theater-code-2026-12-14/'
   const editionUrl = (id, type) => {
@@ -73,7 +79,7 @@
       f = Math.floor(t * film.fps + 0.0001)
     if (!force && lastFrame === f) return
     lastFrame = f
-    const separate = captions && film.withLanguage && media === audio && (screen.clientWidth < 665 || landscape.matches)
+    const separate = captions && film.withLanguage && !film.spokenOnly && media === audio && (screen.clientWidth < 665 || landscape.matches)
     mobileCaption.hidden = !separate
     if (media === audio && render) {
       if (film.credits && f >= film.credits.start) {
@@ -81,6 +87,7 @@
       } else {
         render(t === 0 && media.paused && film.preview ? film.preview : t, captions && !separate)
         if (version === 'code') drawTheaterDetails(frame, film, t)
+        drawVoiceCredit(frame, film, t)
         if (film.credits && f >= film.credits.start - film.fps) images.prepareAlbum()
       }
     }
@@ -102,7 +109,7 @@
     const index = film.cues.findIndex(([a, b]) => f >= a && f < b)
     if (separate && (force || index !== lastLine)) {
       mobileCaption.lang = film.language
-      const lineBreak = film.language === 'zh-TW' ? '\n' : undefined
+      const lineBreak = ['zh-TW', 'nan', 'hak'].includes(film.language) ? '\n' : undefined
       mobileCaption.textContent = index < 0 ? '' : textOf(film, film.cues[index], lineBreak).replaceAll('　', ' ')
     }
     if (index === lastLine) return
@@ -163,23 +170,31 @@
       if (!names[index] || cache.has(index)) return
       const image = new Image()
       cache.set(index, image)
-      image.src = pathFor(id, names[index] + '.webp')
-      image
-        .decode()
-        .then(() => {
-          if (images === selectSheet && media === audio &&
-            (albumSheets ? albumSheets.has(index) : current === index && version === 'art')) paint(true)
-        })
-        .catch(() => {
-          if (cache.get(index) !== image) return
-          if (albumSheets?.has(index)) return
-          cache.delete(index)
-          if (current === index && images === selectSheet && version === 'art') {
-            images = null
-            setVersion('code')
-            status.textContent = '分鏡圖未載入，已切換至程式碼影片。'
-          }
-        })
+      const src = pathFor(id, names[index] + '.webp')
+      image.src = src
+      const decode = async () => {
+        try {
+          await image.decode()
+        } catch (error) {
+          if (cache.get(index) !== image || images !== selectSheet) return
+          if (!src.startsWith('theater/') || location.protocol === 'file:') throw error
+          // A failed cached request can otherwise force a permanent switch to code.
+          image.src = src + '?retry=1'
+          await image.decode()
+        }
+      }
+      decode().then(() => {
+        if (images === selectSheet && media === audio &&
+          (albumSheets ? albumSheets.has(index) : current === index && version === 'art')) paint(true)
+      }, () => {
+        if (cache.get(index) !== image || albumSheets?.has(index)) return
+        cache.delete(index)
+        if (current === index && images === selectSheet && version === 'art') {
+          images = null
+          setVersion('code')
+          status.textContent = '分鏡圖未載入，已切換至程式碼影片。'
+        }
+      })
     }
     function selectSheet(c, time) {
       const frame = Math.floor(time * fps + 0.0001)
@@ -348,16 +363,16 @@
     $('title').textContent = film.title
     $('byline').textContent = film.subtitle
     $('dub').hidden = !film.withLanguage
+    $('dubLabel').textContent = film.spokenOnly ? '開場與口白' : '配音與字幕'
     language.value = film.language || 'zh-TW'
-    lines.lang = language.value
-    chapters.lang = language.value
-    $('title').lang = language.value
-    const translated = language.value !== 'zh-TW'
-    $('trackFiles').hidden = !translated
-    document.querySelector('.keys').hidden = translated
-    if (translated) {
+    const captionLanguage = film.spokenOnly ? 'zh-TW' : language.value
+    lines.lang = chapters.lang = $('title').lang = captionLanguage
+    const trackFiles = film.spokenOnly || language.value !== 'zh-TW'
+    $('trackFiles').hidden = !trackFiles
+    document.querySelector('.keys').hidden = trackFiles
+    if (trackFiles) {
       const base = 'feng-' + key + '-' + film.language
-      $('downloadAudio').href = film.audio
+      $('downloadAudio').href = audioUrl(key)
       $('downloadAudio').download = base + '.m4a'
       $('downloadCaptions').href = release + film.release + '/' + base + '.srt'
     }
@@ -375,7 +390,7 @@
     }))
     $('cueHeading').textContent = story && !film.bilingual ? '逐句台詞' : '逐句歌詞'
     $('cc').title = film.lyrics ? '顯示或關閉中文旁白、日文歌詞與繁中翻譯' : film.bilingual ? '顯示或關閉日文與繁體中文字幕' : '顯示或關閉繁體中文字幕'
-    if (translated) $('cc').title = '顯示或關閉字幕（' + language.selectedOptions[0].text + '）'
+    if (captionLanguage !== 'zh-TW') $('cc').title = '顯示或關閉字幕（' + language.selectedOptions[0].text + '）'
     $(story ? 'storyLink' : 'musicLink').setAttribute('aria-current', 'page')
     $(story ? 'musicLink' : 'storyLink').removeAttribute('aria-current')
     const rows = []
@@ -450,7 +465,7 @@
   async function loadAudio(id) {
     fetchAudio = new AbortController()
     const { signal } = fetchAudio
-    const src = film.audio || pathFor(id, 'sound.m4a')
+    const src = audioUrl(id)
     if (src.startsWith('data:') || location.protocol === 'file:') {
       audio.src = src
       return

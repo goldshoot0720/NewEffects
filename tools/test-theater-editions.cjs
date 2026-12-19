@@ -6,11 +6,11 @@ const { execFileSync } = require('node:child_process')
 const { createHash } = require('node:crypto')
 
 const html = fs.readFileSync('theater.html', 'utf8')
-const src = [...html.matchAll(/src="(theater\/[\w-]+\.js)"/g)].map(m => m[1])
+const src = [...html.matchAll(/src="(theater\/[\w-]+\.js)(?:\?[^"]*)?"/g)].map(m => m[1])
 const program = src.slice(0, src.indexOf('theater/player.js')).map(f => fs.readFileSync(f, 'utf8')).join('\n')
 const { films, books } = vm.runInNewContext(program + '\n;({films:theaterFilms, books:theaterBooks})')
 const soundtracks = new Set()
-for (const [id, pages, lines] of [['exam', 16, 25], ['engagement', 18, 147]]) {
+for (const [id, pages, lines] of [['exam', 16, 25], ['engagement', 18, 148]]) {
   const original = films[id]
   assert.equal(original.withLanguage('zh-TW'), original)
   assert.equal(original.withLanguage('unknown'), original)
@@ -21,16 +21,22 @@ for (const [id, pages, lines] of [['exam', 16, 25], ['engagement', 18, 147]]) {
     assert.ok(chapter.title && chapter.prose && chapter.panels.every(x => x.trim().length))
     assert.ok(chapter.panels.length >= 2)
   }
-  for (const lang of ['en', 'ja', 'yue']) {
+  const languages = ['en', 'ja', 'yue', 'nan', 'hak']
+  for (const lang of languages) {
     const film = original.withLanguage(lang)
     assert.equal(film.language, lang)
     assert.equal(film.cues.length, lines)
     assert.equal(film.chapters.length, original.chapters.length)
     assert.equal(film.audio, 'theater/' + id + '/sound-' + lang + '.m4a')
     assert.ok(film.release && film.title && film.subtitle)
+    const aten = lang === 'nan' || lang === 'hak'
     film.cues.forEach(([a, b, text, , who], i) => {
       assert.ok(text.trim())
-      assert.deepEqual([a, b], Array.from(original.cues[i].slice(0, 2)))
+      if (aten && film.cues[i][5] === 'creditProduction') {
+        assert.equal(a, original.cues[i][0])
+        assert.ok(b > original.cues[i][1] && b <= film.seconds * film.fps)
+        assert.ok(text.includes((lang === 'nan' ? '台語' : '客語') + '配音由宏正自動科技優聲學提供'))
+      } else assert.deepEqual([a, b], Array.from(original.cues[i].slice(0, 2)))
       if (who) assert.ok(film.speakers[who])
     })
     film.chapters.forEach(([time, chapter], i) => {
@@ -41,7 +47,7 @@ for (const [id, pages, lines] of [['exam', 16, 25], ['engagement', 18, 147]]) {
       const { credits } = film
       const spokenCredit = key => film.cues.findLast(c => c[5] === key)[2]
       assert.equal(credits.title, spokenCredit('creditTitle'))
-      assert.equal(credits.castHeading, { en: 'Cast', ja: 'キャスト', yue: '演員表' }[lang])
+      assert.equal(credits.castHeading, { en: 'Cast', ja: 'キャスト', yue: '演員表', nan: '演員表', hak: '演員表' }[lang])
       assert.equal(credits.cast.length, 6)
       for (const role of credits.cast) assert.ok(spokenCredit('creditCast').toLowerCase().includes(role.toLowerCase()))
       assert.equal(credits.writer, spokenCredit('creditWriter'))
@@ -61,12 +67,27 @@ for (const [id, pages, lines] of [['exam', 16, 25], ['engagement', 18, 147]]) {
       film.drawCredits(canvas, credits.castEnd - 1, () => null)
       assert.deepEqual(drawn.splice(0), [film.title, ...credits.subtitle, credits.castHeading, credits.cast.join('　　')])
       film.drawCredits(canvas, credits.castEnd, () => null)
-      assert.deepEqual(drawn, [film.title, credits.writer, credits.production])
+      assert.deepEqual(drawn, [film.title, credits.writer, credits.production,
+        ...(aten ? ['語音使用　優聲學　銀質會員'] : [])])
       const cues = film.cues.filter(cue => !cue[5])
-      assert.equal(cues[115][4], 'J')
-      assert.match(cues[116][2], /芷萱|Zhixuan/)
-      assert.match(cues[117][2], /fiancée|婚約者|未婚妻/)
-      assert.match(cues[118][2], /first love|初恋|初戀/)
+      const blessing = { en: 'Wishing you both happiness.', ja: 'お二人とも、お幸せに。', yue: '祝兩位幸福。', nan: '祝兩位幸福。', hak: '祝兩位幸福。' }
+      assert.equal(new Set(film.cues.map(c => c[4])).size, 6)
+      assert.equal(film.speakers.W, credits.cast[3])
+      assert.deepEqual(Array.from(cues.filter(c => c[4] === 'W'), c => c[2]), [blessing[lang]])
+      assert.equal(cues[98][4], 'W')
+      assert.equal(cues[116][4], 'J')
+      assert.match(cues[117][2], /芷萱|Zhixuan/)
+      assert.match(cues[118][2], /fiancée|婚約者|未婚妻/)
+      assert.match(cues[119][2], /first love|初恋|初戀/)
+      const lastQuestion = {
+        en: 'Do I have to wait until 2027 to be his fiancée?',
+        ja: '2027年まで待たないと、彼の婚約者になれないの……？',
+        yue: '唔通要等到2027年，我先可以做佢嘅未婚妻……？',
+        nan: '敢講愛到 2027 年，我才會當做伊的未婚妻……？',
+        hak: '敢講愛到 2027 年，厓正做得做佢个未婚妻……？',
+      }
+      assert.equal(cues.at(-1)[4], 'Z')
+      assert.equal(cues.at(-1)[2].replace('\n', lang === 'en' ? ' ' : ''), lastQuestion[lang])
       const words = cues.map(c => c[2])
       assert.match(words[8], /lottery luck|くじ運|偏財運/)
       assert.match(words[7], /lottery luck|くじ運|偏財運/)
@@ -92,7 +113,21 @@ for (const [id, pages, lines] of [['exam', 16, 25], ['engagement', 18, 147]]) {
   }
   console.log(id, pages, 'chapters,', original.art.frames.length, 'panels,', lines, 'cues per voice track')
 }
-assert.equal(soundtracks.size, 6)
+assert.equal(soundtracks.size, 10)
+const duet = films.duet
+assert.equal(duet.withLanguage('unknown'), duet)
+for (const code of ['zh-TW', 'nan', 'hak', 'en', 'ja', 'yue']) {
+  const track = duet.withLanguage(code)
+  assert.equal(track.language, code)
+  assert.equal(track.cues, duet.cues)
+  assert.equal(track.audio, 'theater/duet/sound-' + code + '.m4a')
+  const seconds = Number(execFileSync('ffprobe', [
+    '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', track.audio,
+  ]))
+  assert.ok(Math.abs(seconds - duet.seconds) < 1 / duet.fps)
+  soundtracks.add(createHash('sha256').update(fs.readFileSync(track.audio)).digest('hex'))
+}
+assert.equal(soundtracks.size, 16)
 assert.deepEqual(Array.from(books.engagement, p => p.ending).filter(Boolean), ['完結？！', '完結？！', '完！！！'])
 const dialogue = films.engagement.cues.filter(cue => !cue[5])
 const classroom = books.engagement.at(-1)
@@ -109,6 +144,8 @@ for (const text of [ending.prose, ending.panels.join('')]) {
   assert.match(text, /我可是鋒兄的高一同班同學芷萱，/)
 }
 const panels = books.engagement.flatMap(chapter => chapter.panels)
+assert.equal(panels.filter(text => text === '另一個女人›祝兩位幸福。').length, 1)
+assert(books.engagement.some(chapter => chapter.prose.includes('「祝兩位幸福。」')))
 assert.equal(panels.filter(line => line === '鋒兄›我看還是交由偏財運來決定吧。').length, 2)
 assert.equal(panels.filter(line => line === '芷萱›比起偏財運，那你幹嘛把兩張桌子併在一起？').length, 2)
 assert.deepEqual(Array.from(panels.filter(text => text.startsWith('鋒兄（心裡話）›'))),

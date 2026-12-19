@@ -368,7 +368,9 @@ struct Show : Cast {
       d.pop();
     }
     d.txt(showCast ? f.castHeading : f.writer, X, 580, 38, 0xfff3df, W - 115);
-    d.txt(showCast ? f.castLine : f.production, X, 643, 31, 0xf6cca8, W - 110);
+    const bool showVoice = !showCast && !f.voiceCredit.empty();
+    d.txt(showCast ? f.castLine : f.production, X, showVoice ? 628 : 643, 31, 0xf6cca8, W - 110);
+    if (showVoice) d.txt(f.voiceCredit, X, 675, 31, 0xf6cca8, W - 110);
     const float edge = min(elapsed, int(f.length * f.fps) - frame) / 10.f;
     d.box(X, 360, W, 720, 0x110f20, 0, 0, Ink, 0, 1 - sat(edge));
   }
@@ -409,6 +411,14 @@ struct Show : Cast {
     filter.u = t;
     if (!f.backing.empty()) storyCaptions();
     else if (!f.illustration) captions();
+    if (!f.voiceCredit.empty() && !f.cues.empty()) {
+      const bool rally = f.id == "exam";
+      if (frame >= (rally ? f.cues.back().a : f.cues.back().b)) {
+        const float x = rally ? 1000 : X, y = rally ? 46 : 68;
+        d.box(x, y, 460, 56, 0x171125, 12, 0, Ink, 0, .91f);
+        d.txt(f.voiceCredit, x, y + 1, 29, 0xffdfaa, 430);
+      }
+    }
     d.box(X, 360, W, 720, 0x090619, 0, 0, Ink, 0, 1 - smooth((f.length - t) / .68f));
   }
 };

@@ -41,13 +41,23 @@ bash tools/metal-theater/render.sh all
 | prince | 塗哥水電王子爆紅 | 1920 × 1080，30 fps |
 | legend | 鋒兄的傳奇人生 | 1920 × 1080，30 fps |
 
+## 配音版本
+
+《退婚流》、《高考三級資訊處理榜首鋒兄小劇場》和《請叫我的名字》支援 `DUB=zh-TW`（預設國語）、`nan`（台語）、`hak`（客語）、`en`、`ja` 和 `yue`。台語與客語會顯示片尾語音署名。《請叫我的名字》只切換主持人開場、點名和口白，保留日語演唱與繁中歌詞。
+
+```bash
+DUB=nan OUT="$PWD/out" bash tools/metal-theater/render.sh engagement
+DUB=hak EDITION=art node tools/render-theater-code.cjs exam out
+DUB=ja node tools/render-theater-code.cjs duet out
+```
+
 ## 鋒兄劇場的佐賀故事
 
 `tori`、`ika`、`rap`、`arcade` 各自使用 `theater/<代號>/sound.m4a` 的中文旁白混音。`theater/lyric-story.js` 分開處理旁白與配樂的字幕。修改時間軸後，執行 `node tools/test-tori.cjs` 和 `node tools/test-lyric-stories.cjs` 檢查台詞、歌詞與分鏡。
 
 ### 退婚流
 
-`theater/engagement.js` 設定 36 章、70 個舞台分段和 147 句台詞與旁白。圖片影片與漫畫共用 91 格分鏡。片尾 65 張圖分成 33 組，每組 1.5 秒。前半段顯示長標題和演員表，後半段顯示編劇與製作資訊，男聲依序朗讀一次。鋒兄的三句心裡話只出現在本篇。2007 年篇在九班教室加入江同學的提問與芷萱的回答。2027 年篇重用開場的十個舞台分段與二十一句台詞，略過三句心裡話及對應時長，從訂婚後的超音波照片開始分岔。兩次穿越前的「完結？！」與片尾「完！！！」都由同一份 `cards` 時間表控制。三個版本共用 `theater/engagement/sound.m4a`，含國語合成配音、音效和配樂。下列指令輸出〈幫妳留了位子〉的獨立音軌及三版成片。配樂需要 Python 和 NumPy，Canvas 影片需要 Node.js 和 `@napi-rs/canvas`。請使用空的輸出目錄。
+`theater/engagement.js` 設定 36 章、70 個舞台分段和 148 句台詞與旁白。圖片影片與漫畫共用 91 格分鏡。片尾 65 張圖分成 33 組，每組 1.5 秒。前半段顯示長標題和演員表，後半段顯示編劇與製作資訊，男聲依序朗讀一次。鋒兄的三句心裡話只出現在本篇。2007 年篇在九班教室加入江同學的提問與芷萱的回答。2027 年篇重用開場的十個舞台分段與二十一句台詞，略過三句心裡話及對應時長，從訂婚後的超音波照片開始分岔。兩次穿越前的「完結？！」與片尾「完！！！」都由同一份 `cards` 時間表控制。三個版本共用 `theater/engagement/sound.m4a`，含國語合成配音、音效和配樂。下列指令輸出〈幫妳留了位子〉的獨立音軌及三版成片。配樂需要 Python 和 NumPy，Canvas 影片需要 Node.js 和 `@napi-rs/canvas`。請使用空的輸出目錄。
 
 ```bash
 node tools/test-engagement.cjs

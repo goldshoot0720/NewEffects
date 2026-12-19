@@ -19,7 +19,11 @@ public sealed class TheaterView : UserControl
     readonly Grid shell = new() { RowDefinitions = new("Auto,*"), Background = Paper };
     readonly ContentControl bar = new() { HorizontalContentAlignment = HorizontalAlignment.Stretch };
     readonly ContentControl main = new() { HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Stretch };
-    readonly string[] locales = ["zh-TW", "en", "ja", "yue"];
+    static readonly (string Code, string Label)[] locales =
+    [
+        ("zh-TW", "國語"), ("nan", "台語"), ("hak", "客語"),
+        ("en", "English"), ("ja", "日本語"), ("yue", "粵語")
+    ];
     int language, textSize = 20;
     Book? book;
     bool comics;
@@ -123,7 +127,7 @@ public sealed class TheaterView : UserControl
     public void Home()
     {
         Reset();
-        var langs = new ComboBox { ItemsSource = new[]{"國語", "English", "日本語", "粵語"},
+        var langs = new ComboBox { ItemsSource = locales.Select(locale => locale.Label).ToArray(),
             SelectedIndex = language, MinWidth = 115, MinHeight = 44 };
         Avalonia.Automation.AutomationProperties.SetName(langs, "影片配音與字幕");
         langs.SelectionChanged += (_, _) => language = Math.Max(0, langs.SelectedIndex);
@@ -135,6 +139,7 @@ public sealed class TheaterView : UserControl
         list.Children.Add(Text("影片可切換配音與字幕，小說和漫畫可離線閱讀。", 15, Muted));
         responsive = new UniformGrid();
         Resize();
+        void Play(string id) => Online($"theater.html?lang={locales[language].Code}#{id}");
         foreach (var item in books)
         {
             var story = Stack();
@@ -142,7 +147,7 @@ public sealed class TheaterView : UserControl
             story.Children.Add(Text(item.Title, 20, Ink, true));
             story.Children.Add(Text($"{item.Pages.Length} 章小說　·　{item.Pages.Length} 頁全彩漫畫", 14, Muted));
             var actions = new UniformGrid { Columns = 3, ColumnSpacing = 7 };
-            actions.Children.Add(ActionButton("播放影片", () => Online($"theater.html?lang={locales[language]}#{item.Id}"), true));
+            actions.Children.Add(ActionButton("播放影片", () => Play(item.Id), true));
             actions.Children.Add(ActionButton("小說", () => Read(item, false)));
             actions.Children.Add(ActionButton("漫畫", () => Read(item, true)));
             story.Children.Add(actions);
@@ -151,10 +156,13 @@ public sealed class TheaterView : UserControl
         list.Children.Add(responsive);
         list.Children.Add(Text("線上片庫", 20, Ink, true));
         var links = new UniformGrid { Columns = 2, RowSpacing = 8, ColumnSpacing = 8, Margin = new Thickness(6) };
-        foreach (var (label, path) in new[] { ("歌詞 PV","pv.html"), ("人物 PV","pv.html?mode=characters"),
-                 ("鋒兄音樂劇場","theater.html#duet"), ("鋒兄劇場","theater.html#exam"),
-                 ("角色圖鑑","characters.html"), ("人物切圖","cast.html") })
-            links.Children.Add(ActionButton(label, () => Online(path)));
+        void AddLink(string label, Action open) => links.Children.Add(ActionButton(label, open));
+        AddLink("歌詞 PV", () => Online("pv.html"));
+        AddLink("人物 PV", () => Online("pv.html?mode=characters"));
+        AddLink("鋒兄音樂劇場", () => Play("duet"));
+        AddLink("鋒兄劇場", () => Play("exam"));
+        AddLink("角色圖鑑", () => Online("characters.html"));
+        AddLink("人物切圖", () => Online("cast.html"));
         list.Children.Add(links);
         main.Content = Scroll(list);
     }

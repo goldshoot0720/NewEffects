@@ -29,7 +29,9 @@
 
 程式碼版透過 [Canvas 輸出工具](tools/render-theater-code.cjs) 逐格繪製。備妥 Node.js、`@napi-rs/canvas`、FFmpeg、ffprobe 和中日文字型後，可執行 `node tools/render-theater-code.cjs all "$HOME/Movies/NewEffects-Code"`。把 `all` 換成 `exam` 或 `yearbook` 等劇場網址中的作品代號即可單獨輸出。
 
-劇場也收錄[請叫我的名字](https://neweffects.vercel.app/theater.html#duet)、[統一發票頭獎得主鋒兄・威力彩頭獎得主塗哥](https://neweffects.vercel.app/theater.html#lottery)、[台北有鋒兄真好](https://neweffects.vercel.app/theater.html#taipei)、[愛拼不會贏](https://neweffects.vercel.app/theater.html#penguin)、[三年的見異思遷](https://neweffects.vercel.app/theater.html#third-year)與[Gemini認為妳出現幻覺](https://neweffects.vercel.app/theater.html#gemini)。
+[請叫我的名字](https://neweffects.vercel.app/theater.html#duet)保留日語演唱和繁中歌詞。從「開場與口白」選擇國語、[台語](https://neweffects.vercel.app/theater.html?lang=nan#duet)、[客語](https://neweffects.vercel.app/theater.html?lang=hak#duet)、英語、日語或粵語，塗哥的開場和歌中穿插的口白、人名會一起切換。[六語影片與音訊下載](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-duet-voices-2026-12-19)
+
+劇場也收錄[統一發票頭獎得主鋒兄・威力彩頭獎得主塗哥](https://neweffects.vercel.app/theater.html#lottery)、[台北有鋒兄真好](https://neweffects.vercel.app/theater.html#taipei)、[愛拼不會贏](https://neweffects.vercel.app/theater.html#penguin)、[三年的見異思遷](https://neweffects.vercel.app/theater.html#third-year)與[Gemini認為妳出現幻覺](https://neweffects.vercel.app/theater.html#gemini)。
 
 《三年的見異思遷》由鋒兄（畫面左側）與芷萱（畫面右側）同台演出，保留かなえ先生與犬山たまき的日文對唱，可點選日文歌詞或繁中翻譯跳轉。《Gemini認為妳出現幻覺》由十位角色同台演出。GitHub Releases 提供[三年的見異思遷（鋒兄與芷萱版）](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-third-year-2026-12-14-v2)、[三年的見異思遷（初版）](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-third-year-2026-12-14)與[Gemini認為妳出現幻覺](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-gemini-2026-12-14)的圖片版及程式碼版 MP4。
 
@@ -41,8 +43,8 @@
 
 | 作品 | 配音與字幕 | 繁中閱讀 | 下載 |
 | --- | --- | --- | --- |
-| 退婚流 | [國語](https://neweffects.vercel.app/theater.html#engagement) · [英語](https://neweffects.vercel.app/theater.html?lang=en#engagement) · [日語](https://neweffects.vercel.app/theater.html?lang=ja#engagement) · [粵語](https://neweffects.vercel.app/theater.html?lang=yue#engagement) | [18 章小說](https://neweffects.vercel.app/theater.html?version=novel#engagement) · [18 頁漫畫](https://neweffects.vercel.app/theater.html?version=comic#engagement) | [國語、英語、日語與粵語版](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-engagement-2026-12-19-v6) |
-| 高考三級資訊處理榜首鋒兄小劇場 | [國語](https://neweffects.vercel.app/theater.html#exam) · [英語](https://neweffects.vercel.app/theater.html?lang=en#exam) · [日語](https://neweffects.vercel.app/theater.html?lang=ja#exam) · [粵語](https://neweffects.vercel.app/theater.html?lang=yue#exam) | [16 章小說](https://neweffects.vercel.app/theater.html?version=novel#exam) · [16 頁漫畫](https://neweffects.vercel.app/theater.html?version=comic#exam) | [多語影片、音訊與字幕](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-exam-languages-2026-12-19) |
+| 退婚流 | [國語](https://neweffects.vercel.app/theater.html#engagement) · [台語](https://neweffects.vercel.app/theater.html?lang=nan#engagement) · [客語](https://neweffects.vercel.app/theater.html?lang=hak#engagement) · [英語](https://neweffects.vercel.app/theater.html?lang=en#engagement) · [日語](https://neweffects.vercel.app/theater.html?lang=ja#engagement) · [粵語](https://neweffects.vercel.app/theater.html?lang=yue#engagement) | [18 章小說](https://neweffects.vercel.app/theater.html?version=novel#engagement) · [18 頁漫畫](https://neweffects.vercel.app/theater.html?version=comic#engagement) | [國語、台語、客語、英語、日語與粵語版](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-engagement-2026-12-19-v7) |
+| 高考三級資訊處理榜首鋒兄小劇場 | [國語](https://neweffects.vercel.app/theater.html#exam) · [台語](https://neweffects.vercel.app/theater.html?lang=nan#exam) · [客語](https://neweffects.vercel.app/theater.html?lang=hak#exam) · [英語](https://neweffects.vercel.app/theater.html?lang=en#exam) · [日語](https://neweffects.vercel.app/theater.html?lang=ja#exam) · [粵語](https://neweffects.vercel.app/theater.html?lang=yue#exam) | [16 章小說](https://neweffects.vercel.app/theater.html?version=novel#exam) · [16 頁漫畫](https://neweffects.vercel.app/theater.html?version=comic#exam) | [台語與客語](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-exam-voices-2026-12-19) · [多語影片、音訊與字幕](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-exam-languages-2026-12-19) |
 
 切換配音會保留播放時間。從影片切到小說或漫畫時會開啟對應章節。觸控螢幕可左右滑動翻頁，也能用鍵盤方向鍵或頁尾按鈕。連結中的 `page=3` 代表第三章或第三頁。
 
@@ -52,18 +54,18 @@
 
 | 線上播放 | 故事 | MP4 下載 |
 | --- | --- | --- |
-| [退婚流](https://neweffects.vercel.app/theater.html#engagement) | 訂婚第七年，鋒兄和芷萱因沒能生育而退婚。多年後，小企鵝為芷萱留了第一排的位子。第一次回到 2027 年，重逢和訂婚一如當年，這回芷萱生下了小企鵝。戒指再一轉，芷萱回到 2007 年，在九班教室向江同學亮出戒指。 | [三版本、四語配音與配樂](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-engagement-2026-12-19-v6) |
+| [退婚流](https://neweffects.vercel.app/theater.html#engagement) | 訂婚第七年，鋒兄和芷萱因沒能生育而退婚。多年後，小企鵝為芷萱留了第一排的位子。第一次回到 2027 年，重逢和訂婚一如當年，這回芷萱生下了小企鵝。戒指再一轉，芷萱回到 2007 年，在九班教室向江同學亮出戒指。 | [三版本、六語配音與配樂](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-engagement-2026-12-19-v7) |
 | [高考三級資訊處理榜首鋒兄小劇場](https://neweffects.vercel.app/theater.html#exam) | 高考三級變成越野拉力賽，跟著名次和賽道看鋒兄如何超車。 | [程式碼](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-theater-code-2026-12-14)・[圖片與 Metal](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-theater-2026-12-14-v2) |
 | [ドライブイン鳥](https://neweffects.vercel.app/theater.html#tori) | 三位單車旅人循著炭火的香氣，走進佐賀路邊的烤雞小店。 | [三版本](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-drive-in-tori-story-zh) |
 | [イカの魂無駄にはしない](https://neweffects.vercel.app/theater.html#ika) | 老師傅咬下一口魷魚絲，想起小魷魚告別家鄉的那一天。 | [三版本](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-ika-no-tamashii-story-zh) |
 | [DEAD or RAP！！！](https://neweffects.vercel.app/theater.html#rap) | 兩位歌手爭奪麥克風，最後一排的銀髮觀眾也站起來接唱。 | [三版本](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-dead-or-rap-story-zh) |
 | [サガ・アーケードラップ](https://neweffects.vercel.app/theater.html#arcade) | 深夜的商店街，三個男孩和背吉他的女孩把試音變成街頭演唱會。 | [三版本](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-saga-arcade-rap-story-zh) |
 
-《退婚流》的原創配樂〈幫妳留了位子〉用六個音串起重逢、女兒的邀請和婚禮，婚戒倒轉時旋律也跟著逆行。純配樂與影片等長，可下載 [M4A](https://github.com/goldshoot0720/NewEffects/releases/download/pv-feng-engagement-2026-12-19-v6/feng-engagement-score.m4a) 或 [無損 FLAC](https://github.com/goldshoot0720/NewEffects/releases/download/pv-feng-engagement-2026-12-19-v6/feng-engagement-score.flac)。
+《退婚流》的原創配樂〈幫妳留了位子〉用六個音串起重逢、女兒的邀請和婚禮，婚戒倒轉時旋律也跟著逆行。純配樂與影片等長，可下載 [M4A](https://github.com/goldshoot0720/NewEffects/releases/download/pv-feng-engagement-2026-12-19-v7/feng-engagement-score.m4a) 或 [無損 FLAC](https://github.com/goldshoot0720/NewEffects/releases/download/pv-feng-engagement-2026-12-19-v7/feng-engagement-score.flac)。
 
 ### 播放與切換版本
 
-在歌詞 PV 控制列選擇劇場，播放中可切換「程式碼影片」、「圖片影片」和「Metal」，接續目前進度。點選段落、歌詞或台詞即可跳轉。《請叫我的名字》保留日文歌曲，由不同的合成聲音為塗哥、鋒兄、芷萱配上中文人名與稱謂。
+在歌詞 PV 控制列選擇劇場，播放中可切換「程式碼影片」、「圖片影片」和「Metal」，接續目前進度。點選段落、歌詞或台詞即可跳轉。《請叫我的名字》的「開場與口白」可切換六種語言，日語演唱和繁中歌詞保持不變。
 
 [音樂劇場 Metal 版](https://neweffects.vercel.app/theater.html?version=metal#gemini)與[小劇場 Metal 版](https://neweffects.vercel.app/theater.html?version=metal#exam)播放由 [C++ 與 Metal](tools/metal-theater/README.md) 預先繪製的 MP4，字幕已嵌入畫面。程式碼影片與 Metal 版同步加入劇情道具。《我與國中畢業紀念冊的對話》隨歌詞顯示班號推算，高考小劇場以賽道路線和名次呈現鋒兄的超車過程。
 

@@ -23,7 +23,7 @@
   ]
   panels.push(...panels.slice(54, 60).map(frame => frame + repeatDelay), 13713, 13868)
   const names = ['reunion', 'fortune', 'terms', 'rain', 'family', 'seat', 'promise', 'wedding', 'rewind', 'together', 'graduation', 'answer', 'desks', 'windfall', 'encounter', 'arrival', 'sigh']
-  const speakers = { Z: '芷萱', F: '鋒兄', P: '小企鵝', J: '江同學', N: '旁白' }
+  const speakers = { Z: '芷萱', F: '鋒兄', P: '小企鵝', J: '江同學', W: '另一個女人', N: '旁白' }
   const openingChapters = [
     ['靠窗的位子', '高中畢業二十年，芷萱重回高一的教室。有人替她留了位子。', 'school', 'FZ', 'book', '畢業二十年'],
     ['紅鸞星動', '芷萱只給紅鸞星一年。她問鋒兄要不要交往，鋒兄把答案交給了偏財運。', 'school', 'FZ', 'letter', '最長一年'],
@@ -48,7 +48,7 @@
     ['回到 2027 年', ...openingChapters[0].slice(1)],
     ...openingChapters.slice(1),
     ['七年之內', '這回訂婚才到第三年，芷萱就帶回了超音波照片。鋒兄一口答應結婚。', 'room', 'FZ', 'shoes', '訂婚第三年'],
-    ['多一張桌子', '婚禮後，芷萱認出了擦肩而過的短髮女子。後來小企鵝出生，靠窗的兩張桌子得再加一張了。', 'garden', 'FZ', 'house', '寶寶出生'],
+    ['多一張桌子', '婚禮後，芷萱認出了擦肩而過的短髮女子。她輕聲說了句「祝兩位幸福」。後來小企鵝出生，靠窗的兩張桌子得再加一張了。', 'garden', 'WFZ', 'house', '寶寶出生'],
     ['小企鵝的全家福', '小企鵝還是穿著那件企鵝外套。這回，她把畫交給親生媽媽芷萱，還替她留了第一排的位子。', 'garden', 'FPZ', 'palette', '我們的女兒'],
     ['坐我們中間', '便當裡還是要有小番茄。爸爸又找不到位子，母女倆一起招手，叫他坐到中間。', 'room', 'FPZ', 'house', '一家三口'],
     ['回到 2007 年', '婚戒再轉一圈。高中畢業前夕，芷萱連紀念冊都沒拿就往九班跑。', 'school', 'Z', 'rings', '畢業前夕'],
@@ -59,7 +59,7 @@
     ['我再說一遍', '當著鋒兄的面，芷萱從「九班一號，江同學！」開始重說。', 'school', 'ZJ', 'book', '九班一號'],
     ['當著他的面', '江同學問她是誰。芷萱挺起胸膛，報上了自己的名字。', 'school', 'ZJ', 'book', '同班同學'],
     ['未婚妻與初戀', '芷萱再度舉起戴著戒指的手，這次鋒兄就在旁邊。', 'school', 'ZJ', 'rings', '那枚戒指'],
-    ['只能在 2027 年嗎？', '鋒兄攔在兩人中間。芷萱失望地放下手，低頭看著那枚戒指。', 'school', 'JFZ', 'rings', '畢業前夕'],
+    ['要等到 2027 年嗎？', '鋒兄攔在兩人中間。芷萱失望地放下手，低頭看著那枚戒指。', 'school', 'JFZ', 'rings', '畢業前夕'],
   ].map((scene, i) => [panels[i * 2] / fps, ...scene])
 
   const openingCues = [
@@ -144,9 +144,10 @@
     [10020, 10155, '對啊。那雙小鞋，總算有人穿了。你還要我等嗎？', '', 'Z'],
     [10169, 10293, '不等了！芷萱，我答應妳。我們結婚！', '', 'F'],
     [10327, 10447, '這個時空，我沒被退婚，也沒當上拖油瓶的繼母。', '', 'Z'],
-    [10456, 10507, '至於另一個女人……', '', 'Z'],
-    [10525, 10566, '她漂亮嗎？', '', 'Z'],
-    [10576, 10621, '沒有妳漂亮。', '', 'F'],
+    [10451, 10486, '至於另一個女人……', '', 'Z'],
+    [10488, 10533, '祝兩位幸福。', '', 'W'],
+    [10535, 10575, '她漂亮嗎？', '', 'Z'],
+    [10577, 10622, '沒有妳漂亮。', '', 'F'],
     [10639, 10723, '我生下了小企鵝，成了她的親媽。', '', 'Z'],
     [10736, 10815, '芷萱，妳看，鞋子剛剛好。', '', 'F'],
     [10833, 10940, '靠窗那兩張桌子，現在，得再加一張了。', '', 'Z'],
@@ -171,10 +172,10 @@
     [12872, 12996, '鋒兄也跑到了九班，正好撞見芷萱對江同學大小聲。', '', 'N'],
     [13005, 13062, '妳是在大聲什麼啦？', '', 'F'],
     [13072, 13111, '我再說一遍！', '', 'Z'],
-    ...cues.slice(113, 119).map(([a, b, ...line]) => [a + repeatDelay, b + repeatDelay, ...line]),
+    ...cues.slice(114, 120).map(([a, b, ...line]) => [a + repeatDelay, b + repeatDelay, ...line]),
     [13718, 13830, '什麼未婚妻、初戀、2027 年？\n妳到底是在自說自話什麼？', '', 'F'],
     [13834, 13894, '反正輪不到妳芷萱插手！', '', 'F'],
-    [13900, 14005, '莫非未婚妻身份只能在 2027 年才能有……？', '', 'Z'],
+    [13900, 14005, '難道要等到 2027 年，我才能當他的未婚妻……？', '', 'Z'],
   )
   // Focus points and zoom endpoints in each of the four panels per sheet.
   const camera = [
@@ -232,15 +233,15 @@
   // After the wedding, catch the passerby and then cut back to the newlyweds.
   insert(0,
     [cues[97][0], detail('encounter', 0, .64, .42)],
-    [10498, detail('encounter', 1, .55, .4, .95, 1)],
-    [cues[98][0], detail('encounter', 2, .53, .42)],
-    [cues[99][0], detail('encounter', 3, .47, .39)])
+    [cues[98][0], detail('encounter', 1, .55, .4, .95, 1)],
+    [cues[99][0], detail('encounter', 2, .53, .42)],
+    [cues[100][0], detail('encounter', 3, .47, .39)])
   insert(0,
     [12927, detail('arrival', 1, .66, .47, .93, 1)],
-    [cues[121][0], detail('arrival', 3, .52, .44)],
+    [cues[122][0], detail('arrival', 3, .52, .44)],
     // Cut to the three classmates on the second question, before Feng steps in.
     [13787, detail('sigh', 1, .59, .47, .94, 1)],
-    [cues[130][0], detail('sigh', 3, .44, .5, 1, .87)])
+    [cues[131][0], detail('sigh', 3, .44, .5, 1, .87)])
   const cuts = [...shots.keys()].sort((a, b) => a - b)
 
   // The album shows each illustration once, even if the dialogue was replayed.
@@ -323,7 +324,9 @@
     c.fillText(showCast ? credits.castHeading : writer, 640, 580)
     c.font = '500 31px "PingFang TC", sans-serif'
     c.fillStyle = '#f6cca8'
-    c.fillText(showCast ? credits.cast.join('　　') : production, 640, 643, 1170)
+    const voiceCredit = !showCast && theaterVoiceCredit(this)
+    c.fillText(showCast ? credits.cast.join('　　') : production, 640, voiceCredit ? 628 : 643, 1170)
+    if (voiceCredit) c.fillText(voiceCredit, 640, 675, 1170)
     c.fillStyle = '#110f20'
     c.globalAlpha = Math.max(0, 1 - Math.min(elapsed, frames - frame) / 10)
     c.fillRect(0, 0, 1280, 720)
@@ -335,8 +338,8 @@
   const cards = [
     [cues[64][1], panels[32], '退婚流', '完結？！'],
     [panels[32], cues[65][0], '平行時空 Ⅰ', '回到 2027 年'],
-    [cues[109][1], panels[52], '平行時空 Ⅰ', '完結？！'],
-    [panels[52], cues[110][0], '平行時空 Ⅱ', '回到 2007 年'],
+    [cues[110][1], panels[52], '平行時空 Ⅰ', '完結？！'],
+    [panels[52], cues[111][0], '平行時空 Ⅱ', '回到 2007 年'],
     [cues.at(-1)[1] + 17, credits.start - introFrames, '全劇終', '完！！！'],
   ].map(([a, b, ...text]) => [storyFrame(a), storyFrame(b), ...text])
 
@@ -458,7 +461,7 @@
         const who = cue[4]
         const lines = cue[2].split('\n')
         const two = lines.length === 2
-        c.fillStyle = { Z: '#ffb9c3', F: '#9ee9fe', P: '#ffdc86', J: '#b7cfff', N: '#ffe2b0' }[who]
+        c.fillStyle = { Z: '#ffb9c3', F: '#9ee9fe', P: '#ffdc86', J: '#b7cfff', W: '#ffb8c4', N: '#ffe2b0' }[who]
         c.font = '600 29px "PingFang TC", sans-serif'
         c.fillText(cue[3] || this.speakers[who], 640, two ? 537 : 570, 580)
         c.fillStyle = '#fffbef'
@@ -483,7 +486,7 @@
     subtitle: '本篇與兩段平行時空　國語配音',
     description: '本篇中，鋒兄與芷萱在訂婚第七年退婚。第一次穿越回 2027 年，兩人從同學會一路走到訂婚，這回芷萱生下了小企鵝。第二次穿越，芷萱回到 2007 年的畢業前夕，在九班教室向江同學亮出戒指，卻被趕來的鋒兄撞見。',
     welcomeTitle: '歡迎收看　鋒兄劇場',
-    release: 'pv-feng-engagement-2026-12-19-v6',
+    release: 'pv-feng-engagement-2026-12-19-v7',
     poster: ['reunion', 2],
     preview: 1.5,
     seconds: frames / fps,

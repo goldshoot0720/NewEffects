@@ -155,6 +155,33 @@
   for (const [id, list] of Object.entries(events)) theaterFilms[id].details = list
 })()
 
+// The credit is part of the picture even when the viewer turns captions off.
+function theaterVoiceCredit(film) {
+  return film.language === 'nan' || film.language === 'hak' ? '語音使用　優聲學　銀質會員' : ''
+}
+
+function drawVoiceCredit(canvas, film, t) {
+  const credit = theaterVoiceCredit(film)
+  if (!credit || film.credits || t < film.cues.at(-1)[0] / film.fps) return
+  const rally = film.scene === theaterFilms.exam.scene
+  if (!rally && t < film.cues.at(-1)[1] / film.fps) return
+  const c = canvas.getContext('2d')
+  c.save()
+  const scale = canvas.height / 720
+  c.setTransform(scale, 0, 0, scale, rally ? 1000 * scale : canvas.width / 2, (rally ? 46 : 637) * scale)
+  c.globalAlpha = Math.max(0, Math.min(1, (film.seconds - t) / 0.45))
+  c.fillStyle = '#171125e8'
+  c.beginPath()
+  c.roundRect(-230, -28, 460, 56, 12)
+  c.fill()
+  c.fillStyle = '#ffdfaa'
+  c.font = '600 29px "PingFang TC", sans-serif'
+  c.textAlign = 'center'
+  c.textBaseline = 'middle'
+  c.fillText(credit, 0, 1, 430)
+  c.restore()
+}
+
 function drawTheaterDetails(canvas, film, t) {
   if (!film.details) return
   const c = canvas.getContext('2d')
