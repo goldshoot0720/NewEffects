@@ -41,7 +41,7 @@ window.Height = 844;
 foreach (var item in Library.Load())
 {
     var total = item.Pages.Sum(page => page.Panels.Length);
-    if (total != (item.Id == "exam" ? 64 : 60)) throw new Exception(item.Id);
+    if (total != (item.Id == "exam" ? 64 : 73)) throw new Exception(item.Id);
     for (int i = 0; i < item.Pages.Length; i++)
     {
         view.Read(item, true, i);

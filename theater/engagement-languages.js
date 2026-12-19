@@ -44,7 +44,8 @@
         "Feng, it's my lucky year\nfor love. Just one year.",
         "Wanna go out with me?",
         "This woman's lost it!",
-        "Then why'd you push our desks together?",
+        "I think I’ll leave it to my lottery luck.",
+        "Forget lottery luck. Why did you\npush our desks together, then?",
         "After that, we hit the\nnight market every Friday.",
         "My fortune teller says I've\ngot a year of lucky wins, too!",
         "Zhixuan, I won again!",
@@ -174,7 +175,8 @@
         "鋒兄、恋の星が来たの。一年限定よ。",
         "付き合わない？",
         "この女、正気か？",
-        "じゃあ、なんで机をくっつけたの？",
+        "やっぱり、くじ運に任せようか。",
+        "くじ運より、なんで机をくっつけたの？",
         "それから毎週金曜、二人で夜市に通った。",
         "占いじゃ、俺も一年限定でくじ運がいいんだ！",
         "芷萱、また当たった！",
@@ -304,7 +306,8 @@
         "鋒兄，我紅鸞星動呀，最多得一年。",
         "同我拍拖好唔好？",
         "呢個女人癲咗呀？",
-        "咁你做乜拍埋兩張枱呀？",
+        "我睇都係交畀偏財運嚟決定啦。",
+        "比起偏財運，咁你做乜拍埋兩張枱呀？",
         "後嚟，個個禮拜五我哋都去行夜市。",
         "睇相佬話我行偏財運，最多又係一年！",
         "芷萱，我又中喇！",
@@ -397,11 +400,11 @@
   original.withLanguage = (language) => {
     if (!Object.hasOwn(dubs, language)) return original
     const { label, title, speakers, thought, labels, cards, scenes, lines } = dubs[language]
-    // Replay only the spoken lines, preserving the original reaction shots.
-    const firstPass = lines.slice(0, 67)
-    firstPass.splice(12, 0, thought[0])
-    const reprise = firstPass.slice(0, 23).filter((_, i) => !original.cues[i][3])
-    const script = [...firstPass, ...reprise, ...lines.slice(67)]
+    // Replay only the spoken lines on the shorter 2027 timeline.
+    const firstPass = lines.slice(0, 68)
+    firstPass.splice(13, 0, thought[0])
+    const reprise = firstPass.slice(0, 24).filter((_, i) => !original.cues[i][3])
+    const script = [...firstPass, ...reprise, ...lines.slice(68)]
     const headings = [...scenes.slice(0, 18), ...scenes.slice(1, 5), ...scenes.slice(18)]
     const titles = [labels[0], labels[1], labels[1], labels[2], labels[3]]
     const endings = [cards[0], cards[1], cards[0], cards[2], cards[3]]

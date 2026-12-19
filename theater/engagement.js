@@ -1,22 +1,29 @@
 // All three editions follow the same 30 fps dialogue recording.
 ;(() => {
-  const fps = 30, frames = 12990
+  const fps = 30, frames = 12840
   // Only the original night market visit pauses for Feng's inner monologue.
   const thoughtPause = 120
   const replayStart = 7585
-  const openingPanels = [0, 267, 514, 674, 853, 1078, 1265, 1474, 1647, 1808]
+  const openingPanels = [0, 267, 496, 639, 880, 1078, 1265, 1474, 1647, 1808]
+  // In 2027, go straight from the question to the answer, and from the
+  // sweet potatoes to the proposal. Leave six and eight frames between lines.
+  function replayFrame(frame) {
+    const afterQuestion = Math.min(64, Math.max(0, frame - 637))
+    const afterGift = Math.min(86, Math.max(0, frame - 1393))
+    return replayStart + frame - afterQuestion - afterGift
+  }
   const panels = [
     ...openingPanels.map(frame => frame >= openingPanels[6] ? frame + thoughtPause : frame),
     2320, 2489, 2622, 2824, 3000, 3214, 3353, 3544, 3731, 3888, 4099, 4435, 4741, 4998, 5210, 5475, 5673, 6032, 6206, 6455, 6675, 6866, 7165, 7431,
-    ...openingPanels.map(frame => replayStart + frame),
-    9785, 10100, 10472, 10701, 10931, 11181, 11335, 11588, 11834, 12116, 12247, 12328,
-    12466, 12540, 12655, 12745,
+    ...openingPanels.map(replayFrame),
+    9635, 9950, 10322, 10551, 10781, 11031, 11185, 11438, 11684, 11966, 12097, 12178,
+    12316, 12390, 12505, 12595,
   ]
-  const names = ['reunion', 'fortune', 'terms', 'rain', 'family', 'seat', 'promise', 'wedding', 'rewind', 'together', 'graduation', 'answer']
+  const names = ['reunion', 'fortune', 'terms', 'rain', 'family', 'seat', 'promise', 'wedding', 'rewind', 'together', 'graduation', 'answer', 'desks', 'windfall']
   const speakers = { Z: '芷萱', F: '鋒兄', P: '小企鵝', J: '江同學' }
   const openingChapters = [
     ['靠窗的位子', '高中畢業二十年，芷萱重回高一的教室。有人替她留了位子。', 'school', 'FZ', 'book', '畢業二十年'],
-    ['紅鸞星動', '芷萱只給紅鸞星一年。鋒兄嘴上沒答應，手倒是先動了。', 'school', 'FZ', 'letter', '最長一年'],
+    ['紅鸞星動', '芷萱只給紅鸞星一年。她問鋒兄要不要交往，鋒兄把答案交給了偏財運。', 'school', 'FZ', 'letter', '最長一年'],
     ['偏財運', '夜市裡，鋒兄的好運跟芷萱的紅鸞星一樣有期限。', 'night', 'FZ', 'coins', '星期五的夜市'],
     ['兩條地瓜', '鋒兄連續中獎三次，每次十五萬元。芷萱只買了兩條烤地瓜，把大條的留給他。他手裡還藏著一個小盒子。', 'city', 'FZ', 'rings', '真愛的證據'],
     ['未婚妻的期限', '有了孩子或其他充分理由，就提早結婚。兩人約好，婚約最長七年。', 'room', 'FZ', 'plan', '最長七年'],
@@ -51,13 +58,14 @@
     [94, 187, '高中畢業二十年，我回到高一的教室。', '', 'Z'],
     [195, 258, '靠窗那個位子，還空著。', '', 'Z'],
     [272, 363, '芷萱，這邊！我幫妳留了位子。', '', 'F'],
-    [371, 505, '我叫芷萱。這個人，是我高一的同班同學，鋒兄。', '', 'Z'],
-    [519, 614, '鋒兄，我紅鸞星動了。最長一年。', '', 'Z'],
-    [622, 665, '你要不要跟我交往？', '', 'Z'],
-    [679, 749, '我看這個女人瘋了吧！', '鋒兄（心裡話）', 'F'],
-    [757, 839, '那你幹嘛，把兩張桌子併在一起？', '', 'Z'],
-    [865, 962, '後來，每個星期五，我們都去逛夜市。', '', 'Z'],
-    [970, 1069, '算命的說，我偏財運亨通，最長也是一年！', '', 'F'],
+    [371, 490, '我叫芷萱。這個人，是我高一的同班同學，鋒兄。', '', 'Z'],
+    [499, 583, '鋒兄，我紅鸞星動了。最長一年。', '', 'Z'],
+    [589, 631, '你要不要跟我交往？', '', 'Z'],
+    [642, 693, '我看這個女人瘋了吧！', '鋒兄（心裡話）', 'F'],
+    [701, 770, '我看還是交由偏財運來決定吧。', '', 'F'],
+    [777, 876, '比起偏財運，那你幹嘛把兩張桌子併在一起？', '', 'Z'],
+    [884, 972, '後來，每個星期五，我們都去逛夜市。', '', 'Z'],
+    [978, 1069, '算命的說，我偏財運亨通，最長也是一年！', '', 'F'],
     [1083, 1129, '芷萱，我又中了！', '', 'F'],
     [1143, 1158, '多少？', '', 'Z'],
     [1173, 1249, '我連續中了三次，每次十五萬！', '', 'F'],
@@ -72,9 +80,9 @@
     [2045, 2180, '未婚妻，最長七年。看情況，可以提前退婚。', '', 'F'],
   ]
   const cues = [
-    ...openingCues.slice(0, 12),
+    ...openingCues.slice(0, 13),
     [1165, 1280, '真是太神奇了！莫非芷萱對我帶財？', '鋒兄（心裡話）', 'F'],
-    ...openingCues.slice(12).map(([a, b, ...line]) => [a + thoughtPause, b + thoughtPause, ...line]),
+    ...openingCues.slice(13).map(([a, b, ...line]) => [a + thoughtPause, b + thoughtPause, ...line]),
     [2325, 2398, '第一年，我們買了一雙小鞋。', '', 'Z'],
     [2413, 2468, '這麼小一雙，穿得下嗎？', '', 'F'],
     [2494, 2595, '第六年了。那雙鞋，鞋底還是新的。', '', 'Z'],
@@ -120,33 +128,33 @@
     [7330, 7409, '奇怪，花瓣怎麼往天上飛了？', '', 'Z'],
     [7436, 7566, '我再轉一圈。那七年的月曆，一頁一頁，倒著翻。', '', 'Z'],
     [7597, 7659, '2027 年，我回來了！', '', 'Z'],
-    ...openingCues.filter(cue => !cue[3]).map(([a, b, ...line]) => [a + replayStart, b + replayStart, ...line]),
-    [9797, 9870, '第一年，我們買了一雙小鞋。', '', 'Z'],
-    [9908, 10005, '訂婚第三年，我把超音波照片遞給他。', '', 'Z'],
-    [10013, 10076, '鋒兄，咱們做人成功啦！', '', 'Z'],
-    [10105, 10162, '這、這是我們的孩子？', '', 'F'],
-    [10170, 10305, '對啊。那雙小鞋，總算有人穿了。你還要我等嗎？', '', 'Z'],
-    [10319, 10443, '不等了！芷萱，我答應妳。我們結婚！', '', 'F'],
-    [10477, 10597, '這個時空，我沒被退婚，也沒當上拖油瓶的繼母。', '', 'Z'],
-    [10609, 10693, '我生下了小企鵝，成了她的親媽。', '', 'Z'],
-    [10706, 10785, '芷萱，妳看，鞋子剛剛好。', '', 'F'],
-    [10803, 10910, '靠窗那兩張桌子，現在，得再加一張了。', '', 'Z'],
-    [10938, 11065, '幾年後，我們的女兒小企鵝，又畫了這張全家福。', '', 'Z'],
-    [11075, 11169, '這是爸爸，這是我。這個是妳！', '', 'P'],
-    [11188, 11323, '媽媽，第一排，爸爸旁邊。我幫妳留了位子。', '', 'P'],
-    [11342, 11454, '接下來這一年，我陪她上學，聽她說心事。', '', 'Z'],
-    [11464, 11576, '媽媽，明天的便當，還要有小番茄喔！', '', 'P'],
-    [11595, 11680, '媽媽，爸爸還在找位子耶！', '', 'P'],
-    [11690, 11758, '快叫他過來，坐我們中間！', '', 'Z'],
-    [11918, 11972, '戒指，又轉了一圈。', '', 'Z'],
-    [11980, 12098, '2007 年？這回，竟然是高中畢業前夕！', '', 'Z'],
-    [12121, 12223, '我連畢業紀念冊都沒拿，拔腿就往九班跑。', '', 'Z'],
-    [12252, 12304, '九班一號，江同學！', '', 'Z'],
-    [12333, 12455, '當初要是如果沒有你，老娘就不需要等到 2027 年！', '', 'Z'],
-    [12474, 12533, '你到底是誰？', '', 'J'],
-    [12545, 12651, '我可是鋒兄的高一同班同學芷萱，', '', 'Z'],
-    [12659, 12741, '同時也是鋒兄未來的未婚妻。', '', 'Z'],
-    [12750, 12830, '而你只不過是鋒兄的初戀而已。', '', 'Z'],
+    ...openingCues.filter(cue => !cue[3]).map(([a, b, ...line]) => [replayFrame(a), replayFrame(b), ...line]),
+    [9647, 9720, '第一年，我們買了一雙小鞋。', '', 'Z'],
+    [9758, 9855, '訂婚第三年，我把超音波照片遞給他。', '', 'Z'],
+    [9863, 9926, '鋒兄，咱們做人成功啦！', '', 'Z'],
+    [9955, 10012, '這、這是我們的孩子？', '', 'F'],
+    [10020, 10155, '對啊。那雙小鞋，總算有人穿了。你還要我等嗎？', '', 'Z'],
+    [10169, 10293, '不等了！芷萱，我答應妳。我們結婚！', '', 'F'],
+    [10327, 10447, '這個時空，我沒被退婚，也沒當上拖油瓶的繼母。', '', 'Z'],
+    [10459, 10543, '我生下了小企鵝，成了她的親媽。', '', 'Z'],
+    [10556, 10635, '芷萱，妳看，鞋子剛剛好。', '', 'F'],
+    [10653, 10760, '靠窗那兩張桌子，現在，得再加一張了。', '', 'Z'],
+    [10788, 10915, '幾年後，我們的女兒小企鵝，又畫了這張全家福。', '', 'Z'],
+    [10925, 11019, '這是爸爸，這是我。這個是妳！', '', 'P'],
+    [11038, 11173, '媽媽，第一排，爸爸旁邊。我幫妳留了位子。', '', 'P'],
+    [11192, 11304, '接下來這一年，我陪她上學，聽她說心事。', '', 'Z'],
+    [11314, 11426, '媽媽，明天的便當，還要有小番茄喔！', '', 'P'],
+    [11445, 11530, '媽媽，爸爸還在找位子耶！', '', 'P'],
+    [11540, 11608, '快叫他過來，坐我們中間！', '', 'Z'],
+    [11768, 11822, '戒指，又轉了一圈。', '', 'Z'],
+    [11830, 11948, '2007 年？這回，竟然是高中畢業前夕！', '', 'Z'],
+    [11971, 12073, '我連畢業紀念冊都沒拿，拔腿就往九班跑。', '', 'Z'],
+    [12102, 12154, '九班一號，江同學！', '', 'Z'],
+    [12183, 12305, '當初要是如果沒有你，老娘就不需要等到 2027 年！', '', 'Z'],
+    [12324, 12383, '你到底是誰？', '', 'J'],
+    [12395, 12501, '我可是鋒兄的高一同班同學芷萱，', '', 'Z'],
+    [12509, 12591, '同時也是鋒兄未來的未婚妻。', '', 'Z'],
+    [12600, 12680, '而你只不過是鋒兄的初戀而已。', '', 'Z'],
   ]
   // Focus points and zoom endpoints in each of the four panels per sheet.
   const camera = [
@@ -170,12 +178,39 @@
   camera.splice(34, 2, ...camera.slice(0, 10))
   camera.splice(48, 0, camera[20], camera[21], camera[24], camera[31])
 
+  // The picture edition and the comic share these extra cuts. Keep the stage
+  // clock independent so character blocking and scene effects keep their timing.
+  function detail(sheet, cell, x, y, from = 1, to = .91) {
+    return [names.indexOf(sheet), x, y, from, to,
+      .5 * (cell % 2) + .006, .5 * Math.floor(cell / 2) + .006, .488, .488]
+  }
+  const coin = detail('desks', 0, .49, .41)
+  const reaction = detail('desks', 1, .43, .34, .96, 1)
+  const slide = detail('desks', 2, .4, .69)
+  const seam = detail('desks', 3, .62, .46, .93, 1)
+  const ticket = detail('windfall', 0, .47, .38)
+  const glance = detail('windfall', 1, .51, .38)
+  const gift = detail('windfall', 2, .47, .55, .92, 1)
+  const box = detail('windfall', 3, .45, .5)
+  const shots = new Map(panels.map((frame, i) => [frame, camera[i]]))
+  function insert(start, ...cuts) {
+    for (const [offset, view] of cuts) shots.set(start + offset, view)
+  }
+  // He thinks before answering. In 2027, show the coin as soon as he answers.
+  insert(0, [openingPanels[3], reaction], [701, coin], [777, slide], [819, seam])
+  insert(0, [panels[37], coin], [replayFrame(777), slide], [replayFrame(819), seam])
+  insert(0, [panels[5], ticket], [1165, glance], [1293, camera[5]], [1440, gift], [1513, box])
+  insert(0, [panels[39], ticket], [replayFrame(1173), camera[5]], [replayFrame(1308), gift], [replayFrame(1354), box])
+  // Both first years begin with the same shoes. The ultrasound belongs to year three.
+  insert(0, [panels[44], camera[10]], [cues[91][0], camera[44]])
+  const cuts = [...shots.keys()].sort((a, b) => a - b)
+
   // Cards are part of the film, even with dialogue captions switched off.
   const cards = [
-    [cues[63][1], panels[32], '退婚流', '完結？！'],
-    [panels[32], cues[64][0], '平行時空 Ⅰ', '回到 2027 年'],
-    [cues[104][1], panels[52], '平行時空 Ⅰ', '完結？！'],
-    [panels[52], cues[105][0], '平行時空 Ⅱ', '回到 2007 年'],
+    [cues[64][1], panels[32], '退婚流', '完結？！'],
+    [panels[32], cues[65][0], '平行時空 Ⅰ', '回到 2027 年'],
+    [cues[106][1], panels[52], '平行時空 Ⅰ', '完結？！'],
+    [panels[52], cues[107][0], '平行時空 Ⅱ', '回到 2007 年'],
     [cues.at(-1)[1] + 11, frames, '全劇終', '完！！！'],
   ]
 
@@ -287,6 +322,6 @@
     preview: 1.5,
     seconds: frames / fps,
     fps, bpm: 108, panels, chapters, cues, speakers, cards, drawDialogue,
-    art: { names, frames: panels, camera },
+    art: { names, frames: cuts, camera: cuts.map(frame => shots.get(frame)) },
   }
 })()
