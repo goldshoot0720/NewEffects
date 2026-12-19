@@ -71,17 +71,26 @@ jobs:
           sudo xcode-select --switch /Applications/Xcode_26.0.1.app/Contents/Developer
           xcrun --sdk macosx -f install_name_tool
           xcrun --sdk iphonesimulator --show-sdk-path
+          device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for os,ids in sorted(json.load(sys.stdin)["devices"].items(),reverse=True) if "iOS" in os for d in ids if d["name"].startswith("iPhone")))')
+          xcrun simctl bootstatus "$device" -b > "$RUNNER_TEMP/boot.log" &
+          boot=$!
           dotnet workload install ios --version 10.0.100
           xcodebuild -version
-          dotnet build app/iOS/iOS.csproj -c Debug -r iossimulator-arm64 -p:UseInterpreter=true
+          dotnet build app/iOS/iOS.csproj -c Debug -r iossimulator-arm64 -p:UseInterpreter=true -p:TrimMode=copy
           bundle=$(find app/iOS/bin -name '*.app' -type d | head -1)
-          device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for os,ids in sorted(json.load(sys.stdin)["devices"].items(),reverse=True) if "iOS" in os for d in ids if d["name"].startswith("iPhone")))')
-          xcrun simctl bootstatus "$device" -b
+          wait "$boot"
           xcrun simctl install "$device" "$bundle"
-          xcrun simctl launch "$device" com.goldshoot0720.neweffects
-          sleep 8
+          id=com.goldshoot0720.neweffects
+          xcrun simctl launch --console "$device" "$id" > "$RUNNER_TEMP/launch.log" 2>&1 &
+          process=$!
+          sleep 15
           xcrun simctl io "$device" screenshot "$RUNNER_TEMP/home.png"
-          xcrun simctl terminate "$device" com.goldshoot0720.neweffects
+          tail -100 "$RUNNER_TEMP/launch.log"
+          if ! kill -0 "$process" 2>/dev/null; then
+            xcrun simctl spawn "$device" log show --last 50s --predicate 'process == "NewEffects.iOS"' | tail -80
+            exit 1
+          fi
+          xcrun simctl terminate "$device" "$id"
           ditto -c -k --keepParent "$bundle" packages/NewEffects-ios-simulator-arm64.zip
       - uses: actions/upload-artifact@v4
         if: matrix.target == 'ios' && always()
