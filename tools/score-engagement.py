@@ -150,38 +150,81 @@ passage(cut(7), cut(9), 'G D/F# Em A D G A7', 'class', .9)
 phrase(cut(7), .6, [71, 69, 67, 62, 66, 69])
 phrase(cut(8), .51, [74, 78, 81, 86, 83, 81], 'bell', .86)
 
-# The ticking calendar gives way to the daughter's question.
+# A ticking calendar, a pair of unworn shoes and the seventh year.
 passage(cut(9), cut(11), 'D A Bm F#m G D/F# Em A G A7', 'calendar', .81)
 phrase(line(20), .48, [74, 73, 71, 66, 64, 61], 'pluck')
-passage(cut(11), cut(13), 'Bm F#m G Gm', 'rain', .77)
-phrase(cut(11) + .17, .72, [78, 76, 74, 73], 'bell', .66)
-passage(cut(13), line(26) - .63, 'Bm F#m', 'rain', .73)
+passage(cut(11), cut(13), 'D F#m G Gm', 'rain', .77)
+shoes = [78, 76, 74, 73]
+phrase(cut(11) + .17, .72, shoes, 'bell', .66)
+passage(cut(13), line(28) - .53, 'Bm F#m Gm', 'rain', .73)
 phrase(cut(13), .74, [66, 64, 62], level=.62)
 
-# Let the rain stand alone over the breakup. The theme returns an octave lower.
-passage(line(27), cut(16), 'Bm F#m G D/F# Em', 'rain', .73)
-phrase(line(28), .75, [66, 64, 62, 57, 59, 57], level=.78)
-passage(cut(16), cut(17), 'G Asus', 'rain', .68)
-phrase(cut(16) + .08, .65, [71, 74, 76], 'bell', .7)
-passage(cut(17), cut(20), 'D G D G Bm F#m G A D G Em A7', 'return', .84)
-phrase(line(33), .62, instrument='bell', level=.89)
-phrase(line(35), .56, answer, level=.82)
-phrase(line(38), .51, [76, 74, 71, 69, 73, 76], 'pluck')
-passage(cut(20), cut(21), 'G Asus A7', 'return', 1)
-phrase(line(40), .42, [69, 73, 76, 81], 'bell', .77)
+# Leave the breakup to the rain. The father's solo is a lower, incomplete theme.
+passage(line(30), cut(17), 'Bm F#m G D/F# Em Asus', 'rain', .72)
+phrase(line(30), .75, [66, 64, 62, 57, 59, 57], level=.78)
+passage(cut(17), cut(18), 'D G A', 'class', .76)
+phrase(line(34), .54, [74, 78, 81], 'bell', .79)
+passage(cut(18), cut(20), 'F#m Bm Em Gm', 'rain', .65)
+phrase(line(36), .91, [66, 64, 62, 57], level=.69)
+passage(cut(20), cut(21), 'D G D A', 'market', .79)
+phrase(line(39), .42, [74, 78, 81], 'pluck', 1.13)
 
-# Registration, wedding, the punchline, then a final rolled D major chord.
-passage(cut(21), cut(23), 'D G Bm F#m G D/F# Em A7', 'wedding', 1.14)
-phrase(cut(21), .61, instrument='bell', level=1.1)
-phrase(cut(21) + 3.82, .6, answer)
-phrase(cut(22), .62, [79, 78, 76, 74, 78, 81], 'bell', .86)
-phrase(cut(22) + 3.75, .6, [83, 81, 79, 76, 73, 69])
-passage(cut(23), line(46), 'D A', 'market', .84)
-phrase(line(46) + .49, .42, [74, 78, 81, 86], 'pluck', .98)
-passage(cut(24), duration - 2.94, 'G D/F# A7', 'return', .87)
-phrase(line(48), .77, instrument='bell', level=.92)
+# The child now plays the answer. Zhixuan's promise resolves the shoes motif.
+passage(cut(21), cut(24), 'D G D G Bm F#m G A D G Em A7 D G A', 'return', .83)
+phrase(line(42), .59, answer, 'bell', .87)
+phrase(line(44), .63, instrument='bell', level=.88)
+phrase(line(46), .55, [76, 74, 71, 69, 73, 76], 'pluck')
+passage(cut(24), cut(25), 'G Asus A7', 'return', 1)
+phrase(line(48), .42, [69, 73, 76, 81], 'bell', .77)
+passage(cut(25), cut(26), 'D G D A', 'market', .72)
+phrase(line(50), .51, answer, 'pluck')
+passage(cut(26), cut(28), 'Bm F#m G Em D/F# G Asus A', 'rain', .74)
+phrase(line(54), .73, shoes + [74], 'bell', .73)
+passage(cut(28), cut(29), 'G A D', 'return', .92)
+
+# The wedding cadences in D before the ring turns back.
+passage(cut(29), cut(31), 'D G Bm F#m G D/F# Em A7', 'wedding', 1.14)
+phrase(cut(29), .61, instrument='bell', level=1.08)
+phrase(cut(29) + 4.1, .59, answer)
+phrase(cut(30), .62, [79, 78, 76, 74, 78, 81], 'bell', .86)
+passage(cut(31), cut(32), 'D A G A7', 'market', .84)
+phrase(line(61), .43, [74, 78, 81, 86], 'pluck', .98)
+passage(cut(32), cut(33), 'G D/F# A7 D', 'return', .85)
+phrase(line(63), .77, instrument='bell', level=.92)
+
+
+def turn_ring(at):
+    for i, key in enumerate([86, 81, 78, 74, 69, 66, 62, 57]):
+        note(at + i * .126, 'bell', key, .044, .6 - .16 * i)
+    for i, key in enumerate(reversed(theme)):
+        note(at + 1.1 + i * .155, 'piano', key, .054, -.7 + .24 * i)
+
+
+# 2027. Reverse the opening, then repeat the school phrase in its original key.
+turn_ring(cut(33) - .23)
+passage(line(64), cut(35), 'G F#m Em Bm Gm Asus', 'rain', .73)
+turn_ring(cut(34) + .45)
+passage(cut(35), cut(37), 'D G D/F# A D G A', 'class', .84)
+phrase(cut(35) + .16, .61, instrument='bell')
+phrase(line(69), .59)
+passage(cut(37), cut(39), 'D G Bm A G D/F# Em A G A7 D', 'return', .87)
+phrase(line(72), .63, answer, 'bell', .77)
+phrase(line(75), .67, shoes + [74], 'bell', .81)
+phrase(line(76), .45, [74, 78, 81, 86], level=.93)
+passage(cut(39), cut(41), 'D G Bm F#m Em A D G D', 'wedding', .91)
+phrase(line(77), .61, instrument='bell')
+phrase(line(79), .74, answer)
+
+# 2007. A faster last turn, footsteps down the corridor, then silence for the punchline.
+turn_ring(cut(41) - .1)
+passage(line(81), cut(42), 'Bm A G A', 'calendar', .76)
+passage(cut(42), cut(43), 'D G A7', 'market', 1.08)
+phrase(cut(42), .39, [62, 66, 69, 74, 78, 81], 'pluck', 1.23)
+note(line(84) + .17, 'pluck', 57, .09, -.28)
+note(line(84) + .35, 'pluck', 50, .08, .27)
+phrase((edit['cues'][-1][1] + 6.5) / edit['fps'], .23, [78, 76, 74, 69], 'pluck', 1.15)
 for i, n in enumerate([38, 50, 57, 62, 66, 69, 74, 78, 81, 86]):
-    note(duration - 2.94 + i * .065, 'bell' if i > 6 else 'piano', n, .068, (-1) ** i * .32)
+    note(duration - 3.73 + i * .071, 'bell' if i > 6 else 'piano', n, .068, (-1) ** i * .32)
 
 # Early reflections plus a short, diffuse stereo tail.
 dry = music.copy()

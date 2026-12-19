@@ -27,7 +27,7 @@ function paintTheaterPanel(c, film, sheet, frame, i) {
 // concert actors, with different blocking and animated props for each chapter.
 function createDramaRenderer(data, getSheet, tools) {
   const { c, actor, push, pop, panel, rect, oval, dot, path, line, grad, glow, star, label, flower } = tools
-  const roles = { F: 1, T: 9, B: 8, K: 5, Z: 7, P: 0, Y: 7, W: 3, H: 2, S: 4, D: 6 }
+  const roles = { F: 1, T: 9, B: 8, K: 5, Z: 7, P: 0, Y: 7, W: 3, J: 3, H: 2, S: 4, D: 6 }
   const { cos, sin, PI, max, min } = Math
   const ink = '#211738',
     paper = '#fff9e6',
@@ -258,6 +258,16 @@ function createDramaRenderer(data, getSheet, tools) {
       line([-110, -28, [-264, 46, 264, 46, 110, -28]], yellow, 11)
       star(171 * cos(t * 1.8), 55 * sin(t * 1.8), 23, paper, t)
       pop()
+    } else if (name === 'shoes') {
+      for (const side of [-1, 1]) {
+        push(side * 82, 5, 1, side * (.12 + .03 * sin(beat)))
+        panel(-59, -66, 118, 137, 39, paper, ink, 6)
+        oval(0, 49, 73, 48, paper, ink, 6)
+        oval(0, -59, 58, 24, '#b17c64', ink, 6)
+        for (const d of [-1, 1]) oval(d * 24, -3, 28, 19, yellow, ink, 4)
+        dot(0, -3, 13, '#f48b40', ink, 4)
+        pop()
+      }
     } else if (name === 'rings') {
       for (const side of [-1, 1]) {
         arc(52 * side, 11, 79, 0, PI * 2, ink, 26)
@@ -467,7 +477,7 @@ function createDramaRenderer(data, getSheet, tools) {
       const n = cast.length,
         wide = n > 2,
         hero = shot % n
-      const focus = n === 1 || (!wide && shot % 3 === 1)
+      const focus = n === 1 || (!wide && shot % 3 === 1 && !cast.includes('J'))
       const lead = data.speakers
         ? data.cues.findLast(([start]) => start <= frame)?.[4]
         : { 54: 'B', 58: 'T', 70: 'T', 74: 'F' }[data.track]
@@ -505,7 +515,8 @@ function createDramaRenderer(data, getSheet, tools) {
           data.speakers ? (i !== who ? 'wait' : 'speak') : pose,
           i * 0.81,
           x < 640 ? 1 : -1,
-          object === 'coins' ? 'shock' : data.speakers && stage === 'night' ? 'sigh' : 'happy',
+          cast[i] === 'J' || object === 'coins' ? 'shock' : cast.includes('J') ? 'mad'
+            : data.speakers && stage === 'night' ? 'sigh' : 'happy',
           data.speakers ? .52 : 1,
         )
       }
@@ -525,7 +536,7 @@ function createDramaRenderer(data, getSheet, tools) {
       const width = min(970, max(460, detail.length * 32 + title.length * 27 + 130))
       panel(640 - width / 2, 22, width, 62, 31, ink, yellow, 3)
       label(title + '   /   ' + detail, 640, 53, 31, paper, null, 0, width - 48)
-      if ((t < 3 || t > data.seconds - 4) && !data.cues.some(([a, b]) => frame >= a - 2 && frame < b))
+      if ((t < 3 || (!data.cards && t > data.seconds - 4)) && !data.cues.some(([a, b]) => frame >= a - 2 && frame < b))
         label(data.title, 640, 625, 68, yellow, ink, 10, 1140)
     }
     if (data.drawDialogue) data.drawDialogue(c, t, frame, shot, cc, false)

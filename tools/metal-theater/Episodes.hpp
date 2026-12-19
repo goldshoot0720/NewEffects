@@ -12,6 +12,7 @@ int role(char key) {
     return Kitty;
   case 'Z':
     return Zhixuan;
+  case 'J':
   case 'W':
     return Yuru;
   case 'Y':
@@ -288,6 +289,16 @@ void objectOfStory(Show &s, const Scene &p, float x, float y, float z, float tur
     d.arc(0, 0, 171, 48, -.75f, Pi + .75f, 11, Gold, 48);
     d.spark(171 * cos(t * 1.8f), 48 * sin(t * 1.8f), 23, White, t);
     d.pop();
+  } else if (o == "shoes") {
+    for (float side : {-1.f, 1.f}) {
+      d.push(side * 82, 5, 1, side * (.12f + .03f * sin(b)));
+      d.box(0, 2, 118, 137, White, 39, 6);
+      d.oval(0, 49, 73, 48, White, 6, Ink, 0xffd299);
+      d.oval(0, -59, 58, 24, 0xb17c64, 6);
+      for (float u : {-24.f, 24.f}) d.oval(u, -3, 28, 19, Gold, 4);
+      d.disc(0, -3, 13, 0xf48b40, 4);
+      d.pop();
+    }
   } else if (o == "rings") {
     for (float i : {-1.f, 1.f}) {
       d.arc(47 * i, 10 + i * a, 72, 72, 0, tau, 27, 0x9b4731, 48);
@@ -478,9 +489,9 @@ void Show::episode() {
   const int next = idx + 1 < int(f.panels.size()) ? f.panels[idx + 1] : int(f.length * f.fps);
   const float progress = sat((frame - first) / float(max(1, next - first)));
   age = (frame - first) / float(f.fps);
-  const bool title = t < 3.1f || (t > f.length - 5 && !lyric);
+  const bool title = t < 3.1f || (f.cards.empty() && t > f.length - 5 && !lyric);
   int angle = title ? 0 : (idx + 2 * chapter) % 5;
-  if (n > 2)
+  if (n > 2 || p.cast.find('J') != string::npos)
     angle = 0;
   const bool portrait = angle == 1 || angle == 3;
   const bool insert = angle == 4;

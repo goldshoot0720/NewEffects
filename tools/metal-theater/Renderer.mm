@@ -35,6 +35,8 @@ static Film readFilm(NSString *path) {
       c.who = str(l[4]);
     film.cues.push_back(c);
   }
+  for (NSArray *card in d[@"cards"])
+    film.cards.push_back({[card[0] intValue], [card[1] intValue], str(card[3]), str(card[2])});
   if (d[@"songCaptions"]) {
     film.endTitle = str(d[@"endTitle"]);
     film.credit = str(d[@"credit"]);

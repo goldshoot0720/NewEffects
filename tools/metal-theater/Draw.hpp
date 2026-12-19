@@ -215,7 +215,7 @@ struct Film {
   float length;
   int fps, width;
   float bpm = 0;
-  vector<Cue> cues, backing;
+  vector<Cue> cues, backing, cards;
   string endTitle, credit;
   Color tint = Gold;
   vector<std::pair<float, string>> chapters;

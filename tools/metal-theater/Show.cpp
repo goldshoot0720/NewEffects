@@ -193,6 +193,13 @@ struct Show : Cast {
     if (frame >= credits) finale(f.endTitle, f.credit, 576, sat((frame - credits) / 15.f));
   }
   void captions() {
+    for (const auto &card : f.cards) {
+      if (frame < card.a || frame >= card.b) continue;
+      d.put(7, {X, 586}, X, 134, 0x100c26);
+      d.txt(card.extra, X, 530, 32, Gold, W - 150);
+      d.txt(card.line, X, 608, 76, White, W - 150);
+      return;
+    }
     if (!lyric)
       return;
     const auto &c = *lyric;
