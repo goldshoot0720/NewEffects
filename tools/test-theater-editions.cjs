@@ -10,7 +10,7 @@ const src = [...html.matchAll(/src="(theater\/[\w-]+\.js)"/g)].map(m => m[1])
 const program = src.slice(0, src.indexOf('theater/player.js')).map(f => fs.readFileSync(f, 'utf8')).join('\n')
 const { films, books } = vm.runInNewContext(program + '\n;({films:theaterFilms, books:theaterBooks})')
 const soundtracks = new Set()
-for (const [id, pages, lines] of [['exam', 16, 25], ['engagement', 15, 116]]) {
+for (const [id, pages, lines] of [['exam', 16, 25], ['engagement', 15, 114]]) {
   const original = films[id]
   assert.equal(original.withLanguage('zh-TW'), original)
   assert.equal(original.withLanguage('unknown'), original)
@@ -40,12 +40,17 @@ for (const [id, pages, lines] of [['exam', 16, 25], ['engagement', 15, 116]]) {
     })
     if (id === 'engagement') {
       assert.equal(film.cues.at(-4)[4], 'J')
+      assert.match(film.cues.at(-3)[2], /芷萱|Zhixuan/)
       assert.match(film.cues.at(-2)[2], /fiancée|婚約者|未婚妻/)
       assert.match(film.cues.at(-1)[2], /first love|初恋|初戀/)
       const words = film.cues.map(c => c[2])
-      assert.deepEqual(Array.from(words.slice(68, 90)), [...words.slice(0, 12), ...words.slice(13, 23)])
-      assert.ok(film.cues[12][3] && film.cues[12][4] === 'F')
-      assert.equal(words.filter(word => word === words[12]).length, 1)
+      const spoken = film.cues.slice(0, 23).filter(cue => !cue[3])
+      assert.deepEqual(Array.from(words.slice(68, 88)), Array.from(spoken, cue => cue[2]))
+      assert.equal(film.cues.filter(cue => cue[3]).length, 3)
+      for (const i of [6, 12, 15]) {
+        assert.ok(film.cues[i][3] && film.cues[i][4] === 'F')
+        assert.equal(words.filter(word => word === words[i]).length, 1)
+      }
       assert.equal(film.cards[0][3], film.cards[2][3])
       assert.match(film.cards[1][3], /2027/)
       assert.match(film.cards[3][3], /2007/)
@@ -60,3 +65,10 @@ for (const [id, pages, lines] of [['exam', 16, 25], ['engagement', 15, 116]]) {
 }
 assert.equal(soundtracks.size, 6)
 assert.deepEqual(Array.from(books.engagement, p => p.ending).filter(Boolean), ['完結？！', '完結？！', '完！！！'])
+const ending = books.engagement.at(-1)
+for (const text of [ending.prose, ending.panels.join('')]) {
+  assert.match(text, /我可是鋒兄的高一同班同學芷萱，/)
+}
+const panels = books.engagement.flatMap(chapter => chapter.panels)
+assert.deepEqual(Array.from(panels.filter(text => text.startsWith('鋒兄（心裡話）›'))),
+  [6, 12, 15].map(i => '鋒兄（心裡話）›' + films.engagement.cues[i][2]))

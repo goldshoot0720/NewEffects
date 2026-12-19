@@ -221,34 +221,34 @@ length = len(reprise)
 reprise[-RATE // 5:] *= np.linspace(1, 0, RATE // 5)[:, None]
 music[start:start + length] += reprise
 passage(cut(45), cut(47), 'D G Bm A G D/F# Em A G A7 D', 'return', .87)
-phrase(line(92), .63, answer, 'bell', .77)
-phrase(line(95), .67, shoes + [74], 'bell', .81)
-phrase(line(96), .45, [74, 78, 81, 86], level=.93)
+phrase(line(90), .63, answer, 'bell', .77)
+phrase(line(93), .67, shoes + [74], 'bell', .81)
+phrase(line(94), .45, [74, 78, 81, 86], level=.93)
 passage(cut(47), cut(49), 'D G Bm F#m Em A D G D', 'wedding', .91)
-phrase(line(97), .61, instrument='bell')
-phrase(line(99), .74, answer)
+phrase(line(95), .61, instrument='bell')
+phrase(line(97), .74, answer)
 
 # The same family moments return with the daughter calling Zhixuan Mum.
 passage(cut(49), cut(51), 'D G A D G A7', 'class', .82)
-phrase(line(101), .60, answer, 'bell', .87)
-phrase(line(103), .49, [69, 73, 76, 81], 'bell', .77)
+phrase(line(99), .60, answer, 'bell', .87)
+phrase(line(101), .49, [69, 73, 76, 81], 'bell', .77)
 passage(cut(51), cut(52), 'D G D A', 'market', .72)
-phrase(line(104), .51, answer, 'pluck')
+phrase(line(102), .51, answer, 'pluck')
 passage(cut(52), cut(53), 'G D/F# A7 D', 'return', .85)
-phrase(line(107), .65, instrument='bell', level=.92)
+phrase(line(105), .65, instrument='bell', level=.92)
 
 # 2007. A faster last turn, footsteps down the corridor, then silence for the punchline.
 turn_ring(cut(53) - .1)
-passage(line(108), cut(54), 'Bm A G A', 'calendar', .76)
+passage(line(106), cut(54), 'Bm A G A', 'calendar', .76)
 passage(cut(54), cut(55), 'D G A7', 'market', 1.08)
 phrase(cut(54), .39, [62, 66, 69, 74, 78, 81], 'pluck', 1.23)
-note(line(111) + .17, 'pluck', 57, .09, -.28)
-note(line(111) + .35, 'pluck', 50, .08, .27)
+note(line(109) + .17, 'pluck', 57, .09, -.28)
+note(line(109) + .35, 'pluck', 50, .08, .27)
 # Jiang's question rises, then the familiar classroom theme returns with the ring.
 phrase(cut(57) + .08, .42, [62, 69, 73], 'pluck', .83)
 passage(cut(58), cut(60), 'G D/F# Em A7', 'class', .78)
-phrase(line(114), .58, level=.76)
-phrase(line(115) + .21, .42, answer, 'bell', .69)
+phrase(line(112), .58, level=.76)
+phrase(line(113) + .21, .42, answer, 'bell', .69)
 # Leave the last retort exposed before the final cadence.
 phrase((edit['cues'][-1][1] + 6.5) / edit['fps'], .23, [78, 76, 74, 69], 'pluck', 1.15)
 for i, n in enumerate([38, 50, 57, 62, 66, 69, 74, 78, 81, 86]):

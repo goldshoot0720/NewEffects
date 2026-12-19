@@ -43,7 +43,7 @@
         "I'm Zhixuan. That's Feng.\nWe were classmates our first year of high school.",
         "Feng, it's my lucky year\nfor love. Just one year.",
         "Wanna go out with me?",
-        "I thought, this woman's lost it!",
+        "This woman's lost it!",
         "Then why'd you push our desks together?",
         "After that, we hit the\nnight market every Friday.",
         "My fortune teller says I've\ngot a year of lucky wins, too!",
@@ -51,7 +51,7 @@
         "How much?",
         "Three straight wins! 150,000 each!",
         "Let's get two baked sweet potatoes.\nYou take the big one.",
-        "I thought, now that's true love.",
+        "Now that's true love.",
         "Zhixuan, will you be my fiancée?",
         "Sure! Careful, don't drop your sweet potato!",
         "The next day, he opened a calendar.",
@@ -127,7 +127,7 @@
         "Class Nine, number one! Jiang!",
         "If it weren't for you,\nI wouldn't have had to wait till 2027!",
         "Who are you, anyway?",
-        "I was in Feng’s class\nin our first year of high school.",
+        "I’m Zhixuan. I was in Feng’s class\nour first year of high school.",
         "And I’m his future fiancée.",
         "You’re just his first love.",
       ],
@@ -173,7 +173,7 @@
         "私は芷萱。彼は鋒兄。高一の時、同じクラスだった。",
         "鋒兄、恋の星が来たの。一年限定よ。",
         "付き合わない？",
-        "この女、正気かって思ったよ。",
+        "この女、正気か？",
         "じゃあ、なんで机をくっつけたの？",
         "それから毎週金曜、二人で夜市に通った。",
         "占いじゃ、俺も一年限定でくじ運がいいんだ！",
@@ -257,7 +257,7 @@
         "９組１番、江さん！",
         "あんたさえいなきゃ、\nこっちは2027年まで待たずに済んだのよ！",
         "あなた、いったい誰なの？",
-        "私は高一のとき、鋒兄と同じクラスだったのよ。",
+        "高一で鋒兄と同じクラスの芷萱よ。",
         "それに、鋒兄の未来の婚約者でもあるの。",
         "あんたは鋒兄の初恋の人にすぎないわ。",
       ],
@@ -303,7 +303,7 @@
         "我叫芷萱。呢個人，就係我高一嘅同班同學，鋒兄。",
         "鋒兄，我紅鸞星動呀，最多得一年。",
         "同我拍拖好唔好？",
-        "我心諗，呢個女人癲咗呀？",
+        "呢個女人癲咗呀？",
         "咁你做乜拍埋兩張枱呀？",
         "後嚟，個個禮拜五我哋都去行夜市。",
         "睇相佬話我行偏財運，最多又係一年！",
@@ -387,7 +387,7 @@
         "九班一號，江同學！",
         "當年要係冇你，老娘就唔使等到2027年啦！",
         "你究竟係邊個呀？",
-        "我同鋒兄高一嗰陣係同班同學嚟㗎，",
+        "我係鋒兄高一嗰陣嘅同班同學芷萱呀，",
         "仲係鋒兄將來嘅未婚妻添。",
         "而你只不過係鋒兄嘅初戀咋。",
       ],
@@ -397,9 +397,11 @@
   original.withLanguage = (language) => {
     if (!Object.hasOwn(dubs, language)) return original
     const { label, title, speakers, thought, labels, cards, scenes, lines } = dubs[language]
-    // The 2027 timeline repeats the reunion through the seven-year agreement.
-    const script = [...lines.slice(0, 67), ...lines.slice(0, 22), ...lines.slice(67)]
-    script.splice(12, 0, thought[0])
+    // Replay only the spoken lines, preserving the original reaction shots.
+    const firstPass = lines.slice(0, 67)
+    firstPass.splice(12, 0, thought[0])
+    const reprise = firstPass.slice(0, 23).filter((_, i) => !original.cues[i][3])
+    const script = [...firstPass, ...reprise, ...lines.slice(67)]
     const headings = [...scenes.slice(0, 18), ...scenes.slice(1, 5), ...scenes.slice(18)]
     const titles = [labels[0], labels[1], labels[1], labels[2], labels[3]]
     const endings = [cards[0], cards[1], cards[0], cards[2], cards[3]]
