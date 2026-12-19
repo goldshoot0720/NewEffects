@@ -490,6 +490,14 @@ void Show::episode() {
   d.push(X, 335, zoom);
   d.push(-X, -335);
   int speaking = idx % n;
+  if (f.id == "engagement") {
+    // Hold the same close-up through a pause in the dialogue.
+    for (const auto &cue : f.cues) {
+      if (cue.a > frame) break;
+      if (!cue.who.empty() && p.cast.find(cue.who[0]) != string::npos)
+        speaking = int(p.cast.find(cue.who[0]));
+    }
+  }
   if (f.id == "bubu")
     speaking = int(p.cast.find('B'));
   if (f.id == "prince" || f.id == "plumbing")
@@ -525,6 +533,10 @@ void Show::episode() {
     if (!f.backing.empty()) {
       scale = n > 2 ? .78f : portrait ? 1.15f : 1.05f;
       y = 568 - scale * 268;
+    }
+    if (f.id == "engagement") {
+      scale = (n > 2 ? .93f : portrait ? 1.38f : insert ? .94f : 1.12f) * (member == Penguin ? .79f : 1.f);
+      y = 581 - scale * 268;
     }
     if (insert)
       x += x < 640 ? -67 : 67;

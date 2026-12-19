@@ -3,7 +3,7 @@ const fs = require('node:fs')
 const vm = require('node:vm')
 const { execFileSync } = require('node:child_process')
 const [id, out] = process.argv.slice(2)
-const files = ['catalog', 'episodes', 'storyboards', 'details', 'lyric-story', 'tori', 'ika', 'rap', 'arcade']
+const files = ['catalog', 'episodes', 'storyboards', 'details', 'lyric-story', 'tori', 'ika', 'rap', 'arcade', 'engagement']
   .map(name => 'theater/' + name + '.js').filter(
   (file) => fs.existsSync(file),
 )

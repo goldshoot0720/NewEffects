@@ -37,15 +37,18 @@
 
 ### 鋒兄劇場
 
-[鋒兄劇場](https://neweffects.vercel.app/theater.html#exam) 收錄五部短片。四部佐賀故事以中文旁白搭配原曲，畫面上方顯示日文歌詞與繁中翻譯，下方顯示旁白。點選「逐句台詞」可跳到對應段落。
+[鋒兄劇場](https://neweffects.vercel.app/theater.html#exam) 收錄六部短片。四部佐賀故事以中文旁白搭配原曲，畫面上方顯示日文歌詞與繁中翻譯，下方顯示旁白。點選「逐句台詞」可跳到對應段落。
 
 | 線上播放 | 故事 | MP4 下載 |
 | --- | --- | --- |
+| [退婚流](https://neweffects.vercel.app/theater.html#engagement) | 畢業二十年再相遇，說好最長七年的婚約，第七天就退了。女兒卻替芷萱留了一個位子。 | [三版本、國語配音與配樂](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-engagement-2026-12-19) |
 | [高考三級資訊處理榜首鋒兄小劇場](https://neweffects.vercel.app/theater.html#exam) | 高考三級變成越野拉力賽，跟著名次和賽道看鋒兄如何超車。 | [程式碼](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-theater-code-2026-12-14)・[圖片與 Metal](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-theater-2026-12-14-v2) |
 | [ドライブイン鳥](https://neweffects.vercel.app/theater.html#tori) | 三位單車旅人循著炭火的香氣，走進佐賀路邊的烤雞小店。 | [三版本](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-drive-in-tori-story-zh) |
 | [イカの魂無駄にはしない](https://neweffects.vercel.app/theater.html#ika) | 老師傅咬下一口魷魚絲，想起小魷魚告別家鄉的那一天。 | [三版本](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-ika-no-tamashii-story-zh) |
 | [DEAD or RAP！！！](https://neweffects.vercel.app/theater.html#rap) | 兩位歌手爭奪麥克風，最後一排的銀髮觀眾也站起來接唱。 | [三版本](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-dead-or-rap-story-zh) |
 | [サガ・アーケードラップ](https://neweffects.vercel.app/theater.html#arcade) | 深夜的商店街，三個男孩和背吉他的女孩把試音變成街頭演唱會。 | [三版本](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-saga-arcade-rap-story-zh) |
+
+《退婚流》的原創配樂〈幫妳留了位子〉用六個音串起重逢、女兒的邀請和婚禮。純配樂與影片等長，可下載 [M4A](https://github.com/goldshoot0720/NewEffects/releases/download/pv-feng-engagement-2026-12-19/feng-engagement-score.m4a) 或 [無損 FLAC](https://github.com/goldshoot0720/NewEffects/releases/download/pv-feng-engagement-2026-12-19/feng-engagement-score.flac)。
 
 ### 播放與切換版本
 

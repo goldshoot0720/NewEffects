@@ -27,7 +27,11 @@
   const poster = (id) => 'theater/metal/' + id + '.webp'
   const requested = new URLSearchParams(location.search).get('version')
   const clock = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')
-  const textOf = (film, row) => (film.fps === 24 ? row.slice(2).join('|') : row[2]).replaceAll('|', '　')
+  const textOf = (film, row) => {
+    const name = film.speakers?.[row[4]]
+    const words = (film.fps === 24 ? row.slice(2).join('|') : row[2]).replaceAll('|', '　')
+    return name ? name + '　' + words : words
+  }
   let key,
     film,
     scene,
@@ -120,8 +124,6 @@
     const {
       art: { names, frames, camera },
       fps,
-      seconds,
-      width,
     } = theaterFilms[id]
     let current = -1
     function read(index) {
@@ -147,7 +149,7 @@
     function selectSheet(c, time) {
       const frame = Math.floor(time * fps + 0.0001)
       const i = frames.findLastIndex((start) => start <= frame)
-      const [index, x, y, from, to, left, top, w, h] = camera[i]
+      const [index] = camera[i]
       const next = camera[i + 1]?.[0]
       current = index
       for (const k of cache.keys()) if (k !== index && k !== next) cache.delete(k)
@@ -155,24 +157,7 @@
       read(next)
       const sheet = cache.get(index)
       if (!sheet?.naturalWidth || !sheet.complete) return null
-      const elapsed = frame - frames[i]
-      const u = Math.min(1, elapsed / ((frames[i + 1] ?? Math.ceil(seconds * fps)) - frames[i]))
-      const scale = from + (to - from) * u * u * (3 - 2 * u)
-      const sw = sheet.naturalWidth,
-        sh = sheet.naturalHeight
-      c.imageSmoothingQuality = 'high'
-      c.drawImage(
-        sheet,
-        (left + w * (1 - scale) * x) * sw,
-        (top + h * (1 - scale) * y) * sh,
-        scale * w * sw,
-        scale * h * sh,
-        0,
-        0,
-        width === 1440 ? 960 : 1280,
-        720,
-      )
-      return { i, dt: elapsed / fps }
+      return paintTheaterPanel(c, theaterFilms[id], sheet, frame, i)
     }
     return selectSheet
   }

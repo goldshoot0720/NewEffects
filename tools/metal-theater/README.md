@@ -1,12 +1,12 @@
 # 鋒兄音樂劇場 · Metal 重繪版
 
-這套離線渲染器在 macOS 上輸出二十一支有聲 MP4。角色、服裝、道具、燈光和字幕由程式繪製，僅需劇場的時間表與各片原音。影片不依賴瀏覽器或三視圖的原始路徑。
+這套離線渲染器在 macOS 上輸出二十二支有聲 MP4。角色、服裝、道具、燈光和字幕由程式繪製，僅需劇場的時間表與各片原音。影片不依賴瀏覽器或三視圖的原始路徑。
 
 ## 重新繪製
 
 在配備 Metal 的 Apple Silicon Mac 上使用 Xcode Command Line Tools、Node.js、FFmpeg 和 ffprobe。影片編碼使用 FFmpeg 的 h264_videotoolbox。已在 Apple M4 以 Apple Clang 21 與 Node.js 24 實測。中文字型使用蘋方，日文使用 Hiragino Sans。
 
-從專案根目錄執行下列命令。第一行只輸出三張預覽，數字代表從零開始計算的影格。第二行輸出整首歌，第三行輸出全部二十一部。
+從專案根目錄執行下列命令。第一行只輸出三張預覽，數字代表從零開始計算的影格。第二行輸出整首歌，第三行輸出全部二十二部。
 
 ```bash
 bash tools/metal-theater/render.sh third-year 182 2256 6346
@@ -31,6 +31,7 @@ bash tools/metal-theater/render.sh all
 | ika | イカの魂無駄にはしない | 1920 × 1080，30 fps |
 | rap | DEAD or RAP！！！ | 1920 × 1080，30 fps |
 | arcade | サガ・アーケードラップ | 1920 × 1080，30 fps |
+| engagement | 退婚流 | 1920 × 1080，30 fps |
 | wedding | 最瞎結婚理由 | 1920 × 1080，30 fps |
 | evolution | 鋒兄進化 Show！🔥 | 1920 × 1080，30 fps |
 | bubu | 喵布布本喵掉的毛 | 1920 × 1080，30 fps |
@@ -44,6 +45,19 @@ bash tools/metal-theater/render.sh all
 
 `tori`、`ika`、`rap`、`arcade` 各自使用 `theater/<代號>/sound.m4a` 的中文旁白混音。`theater/lyric-story.js` 分開處理旁白與配樂的字幕。修改時間軸後，執行 `node tools/test-tori.cjs` 和 `node tools/test-lyric-stories.cjs` 檢查台詞、歌詞與分鏡。
 
+### 退婚流
+
+`theater/engagement.js` 設定 12 章、24 個鏡頭和 48 句台詞。三個版本共用 `theater/engagement/sound.m4a`，含國語合成配音、音效和配樂。下列指令輸出〈幫妳留了位子〉的獨立音軌及三版成片。配樂需要 Python 和 NumPy，Canvas 影片需要 Node.js 和 `@napi-rs/canvas`。請使用空的輸出目錄。
+
+```bash
+node tools/test-engagement.cjs
+mkdir -p out
+python3 tools/score-engagement.py out/feng-engagement-score.flac
+node tools/render-theater-code.cjs engagement out
+EDITION=art node tools/render-theater-code.cjs engagement out
+OUT="$PWD/out" bash tools/metal-theater/render.sh engagement
+```
+
 ## 劇情音樂影片
 
 《畫圖拍片找我呀》和《小大老師・小章魚・AGI》的分鏡與歌詞寫在 `theater/catalog.js`。各曲以六張 3×3 圖集依序播放，`scenes` 各列的首個切點也是章節起點。
@@ -52,9 +66,9 @@ bash tools/metal-theater/render.sh all
 
 劇情寫在 tools/episode-plans.cjs。每幕依序指定起始歌詞行號（從一開始，零為片頭，負值代表間奏秒數）、幕名、劇情、場景、演員、道具與道具標題。修改劇情後請先重建時間軸。
 
-## 全部二十一部作品的圖片影片
+## 全部二十二部作品的圖片影片
 
-兩首 MiniMax 劇目依照 `theater/catalog.js` 的切點逐格讀取九格圖。四部佐賀故事在各自的劇本中設定鏡頭切點。其餘十五部作品在 `theater/storyboards.js` 設定每幕的插畫順序。每列的第一個數字是開場圖片編號，之後每兩個數字依序是全片秒數和圖片編號。負數取絕對值對應各片的 `take-NN.webp`。八部劇情新作的正數對應 `art-NN.webp`，其餘七部的非負數對應原有四格圖中從零開始的格號。變更後請檢查所有分鏡再輸出。
+兩首 MiniMax 劇目依照 `theater/catalog.js` 的切點逐格讀取九格圖。四部佐賀故事與《退婚流》在各自的劇本中設定鏡頭切點。其餘十五部作品在 `theater/storyboards.js` 設定每幕的插畫順序。每列的第一個數字是開場圖片編號，之後每兩個數字依序是全片秒數和圖片編號。負數取絕對值對應各片的 `take-NN.webp`。八部劇情新作的正數對應 `art-NN.webp`，其餘七部的非負數對應原有四格圖中從零開始的格號。變更後請檢查所有分鏡再輸出。
 
 ```bash
 node tools/build-episodes.cjs
@@ -64,7 +78,7 @@ EDITION=art bash tools/metal-theater/render.sh bubu
 EDITION=art bash tools/metal-theater/render.sh all
 ```
 
-原有十七部圖片影片的 798 個鏡頭各用一幅插畫。四部佐賀故事另有 63 個鏡頭，共用各片的分鏡圖集。網頁和 MP4 共用取景、章節和字幕時間。MP4 以 MetalKit 讀入插畫，Metal 負責運鏡、燈光與字幕，輸出到 `成片/歌名-圖片影片.mp4`。未指定 EDITION 時輸出程式繪製的 Metal 版。
+原有十七部圖片影片的 798 個鏡頭各用一幅插畫。四部佐賀故事另有 63 個鏡頭，共用各片的分鏡圖集。網頁和 MP4 共用取景、章節和字幕時間。《退婚流》發行的圖片版採用上面的 Canvas 指令，保留網頁版的雨景和片尾字卡。以 render.sh 輸出的圖片版 MP4 以 MetalKit 讀入插畫，Metal 負責運鏡、燈光與字幕，輸出到 `成片/歌名-圖片影片.mp4`。未指定 EDITION 時輸出程式繪製的 Metal 版。
 
 如需檢視 Metal 版的無字幕分鏡，可安裝 cwebp 後執行 `bash tools/metal-theater/panels.sh bubu`。指令更新 Metal 封面並將分鏡表寫至 `$OUT/panels/bubu`，保留網站使用的插畫。
 

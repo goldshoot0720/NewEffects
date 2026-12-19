@@ -66,7 +66,7 @@ render() {
 }
 
 if [[ ${1:-all} == all ]]; then
-  for id in third-year gemini minimax agi duet lottery taipei penguin exam tori ika rap arcade wedding evolution bubu plumbing century yearbook prince legend; do render "$id"; done
+  for id in third-year gemini minimax agi duet lottery taipei penguin exam tori ika rap arcade engagement wedding evolution bubu plumbing century yearbook prince legend; do render "$id"; done
 else
   render "$@"
 fi

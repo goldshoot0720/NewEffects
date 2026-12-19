@@ -1,3 +1,27 @@
+// Shared eased crop for browser playback and offline Canvas exports.
+function paintTheaterPanel(c, film, sheet, frame, i) {
+  const { fps, seconds, width, art: { frames, camera } } = film
+  const [, x, y, from, to, left, top, w, h] = camera[i]
+  const elapsed = frame - frames[i]
+  const u = Math.min(1, elapsed / ((frames[i + 1] ?? Math.ceil(seconds * fps)) - frames[i]))
+  const scale = from + (to - from) * u * u * (3 - 2 * u)
+  const sw = sheet.naturalWidth,
+    sh = sheet.naturalHeight
+  c.imageSmoothingQuality = 'high'
+  c.drawImage(
+    sheet,
+    (left + w * (1 - scale) * x) * sw,
+    (top + h * (1 - scale) * y) * sh,
+    scale * w * sw,
+    scale * h * sh,
+    0,
+    0,
+    width === 1440 ? 960 : 1280,
+    720,
+  )
+  return { i, dt: elapsed / fps }
+}
+
 // A scene follows the audio clock, including after a seek or a switch of editions.
 // The picture edition follows the same camera cuts as the MP4. The live edition uses the ten
 // concert actors, with different blocking and animated props for each chapter.
@@ -416,6 +440,7 @@ function createDramaRenderer(data, getSheet, tools) {
     )
     if (getSheet) {
       if (!getSheet(c, t)) return
+      if (data.drawDialogue) return data.drawDialogue(c, t, frame, shot, cc, true)
       // A moving foreground between painted cuts. Keep each pose intact.
       for (let j = 0; j < 14; j++)
         star(
@@ -443,7 +468,9 @@ function createDramaRenderer(data, getSheet, tools) {
         wide = n > 2,
         hero = shot % n
       const focus = n === 1 || (!wide && shot % 3 === 1)
-      const lead = { 54: 'B', 58: 'T', 70: 'T', 74: 'F' }[data.track]
+      const lead = data.speakers
+        ? data.cues.findLast(([start]) => start <= frame)?.[4]
+        : { 54: 'B', 58: 'T', 70: 'T', 74: 'F' }[data.track]
       const who = cast.includes(lead) ? cast.indexOf(lead) : hero
       const left = n === 1 ? shot % 4 !== 3 : who === 0
       for (let i = 0; i < n; i++) {
@@ -474,11 +501,12 @@ function createDramaRenderer(data, getSheet, tools) {
           roles[cast[i]],
           x,
           data.songCaptions ? 568 : wide ? 582 : focus ? 665 : 565,
-          size,
-          pose,
+          data.speakers ? (wide ? .94 : focus ? 1.33 : 1.17) * (cast[i] === 'P' ? .77 : 1) : size,
+          data.speakers ? (i !== who ? 'wait' : 'speak') : pose,
           i * 0.81,
           x < 640 ? 1 : -1,
-          object === 'coins' ? 'shock' : 'happy',
+          object === 'coins' ? 'shock' : data.speakers && stage === 'night' ? 'sigh' : 'happy',
+          data.speakers ? .52 : 1,
         )
       }
       prop(
@@ -500,6 +528,7 @@ function createDramaRenderer(data, getSheet, tools) {
       if ((t < 3 || t > data.seconds - 4) && !data.cues.some(([a, b]) => frame >= a - 2 && frame < b))
         label(data.title, 640, 625, 68, yellow, ink, 10, 1140)
     }
-    if (cc) subtitle(frame)
+    if (data.drawDialogue) data.drawDialogue(c, t, frame, shot, cc, false)
+    else if (cc) subtitle(frame)
   }
 }

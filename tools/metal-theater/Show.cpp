@@ -196,6 +196,13 @@ struct Show : Cast {
     if (!lyric)
       return;
     const auto &c = *lyric;
+    if (f.id == "engagement") {
+      d.put(7, {X, 602}, X, 118, 0x100c26);
+      d.txt(c.who == "P" ? "小企鵝" : c.who == "F" ? "鋒兄" : "芷萱", X, 572, 30,
+            c.who == "P" ? Gold : c.who == "F" ? Aqua : 0xffb8c4, 240);
+      d.txt(c.line, X, 635, 46, White, W - 115);
+      return;
+    }
     bool ja = f.id == "third-year", spoken = f.id == "exam";
     auto parts = lines(c.line);
     if (ja)

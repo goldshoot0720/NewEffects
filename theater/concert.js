@@ -1357,7 +1357,7 @@ function createConcertScene(canvas, data, paintings = null) {
         path([-6, 19, 6, 19, 0, 25], '#ed8797', black, 1.6)
         line([-13, 27, [-6, 31, 0, 25], [6, 31, 13, 27]], black, 2)
       }
-      let mouth = (solo || pose === 'point') && row ? 3 + 7 * sing : 0
+      let mouth = (solo || pose === 'point' || pose === 'speak') && row ? 3 + 7 * sing : 0
       if (gasp) oval(0, 36, 9, 11, '#8a3047', black, 2.8)
       else if (mouth > 3) {
         oval(0, 35, 11, mouth, '#83183f', black, 2.5)

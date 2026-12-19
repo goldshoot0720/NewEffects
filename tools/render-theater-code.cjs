@@ -1,41 +1,56 @@
 // Run from a checkout with @napi-rs/canvas, FFmpeg and ffprobe installed.
 // Usage: node tools/render-theater-code.cjs <film-id|all> <output-directory>
+// For an episode with its own art sheets, use EDITION=art and a single film id.
 const fs = require('node:fs')
 const path = require('node:path')
 const { spawn, execFileSync } = require('node:child_process')
 const { once } = require('node:events')
-const { createCanvas } = require('@napi-rs/canvas')
+const { createCanvas, loadImage } = require('@napi-rs/canvas')
 const root = path.resolve(__dirname, '..')
 const scripts = ['catalog', 'episodes', 'details', 'drama', 'stories', 'music', 'concert',
-  'lyric-story', 'tori', 'ika', 'rap', 'arcade']
+  'lyric-story', 'tori', 'ika', 'rap', 'arcade', 'engagement']
 const source = scripts.map((name) => fs.readFileSync(path.join(root, 'theater', name + '.js'), 'utf8')).join('\n')
-const { films, createConcertScene, createMusicScene, createStoryScene, drawTheaterDetails } = Function(
-  source + '\nreturn { films: theaterFilms, createConcertScene, createMusicScene, createStoryScene, drawTheaterDetails }',
+const { films, paintTheaterPanel, createConcertScene, createMusicScene, createStoryScene, drawTheaterDetails } = Function(
+  source + '\nreturn { films: theaterFilms, paintTheaterPanel, createConcertScene, createMusicScene, createStoryScene, drawTheaterDetails }',
 )()
 
-function createStage(id) {
+function createStage(id, paintings = null) {
   if (!Object.hasOwn(films, id)) throw Error('Unknown film ' + id)
   const film = films[id]
   const canvas = createCanvas(film.width || 1920, 1080)
   const scene = film.fps === 24 ? createStoryScene : createMusicScene
   const render = film.shots || film.panels
-    ? createConcertScene(canvas, film)
+    ? createConcertScene(canvas, film, paintings)
     : scene(canvas, film.scene, film.cues)
   const audio = path.resolve(root, film.audio || 'theater/' + id + '/sound.m4a')
   const count = Math.ceil(film.seconds * film.fps)
   function draw(frame) {
     const t = frame / film.fps
     render(t, true)
-    drawTheaterDetails(canvas, film, t)
+    if (!paintings) drawTheaterDetails(canvas, film, t)
   }
   return { canvas, draw, count, audio }
 }
 
+async function loadPanels(id) {
+  const film = films[id]
+  if (!film?.panels || !film.art) throw Error('Expected an illustrated episode: ' + id)
+  const { names, camera, frames } = film.art
+  const sheets = await Promise.all(names.map(name => loadImage(path.join(root, 'theater', id, name + '.webp'))))
+  return (c, time) => {
+    const frame = Math.floor(time * film.fps + .0001)
+    const i = frames.findLastIndex(start => start <= frame)
+    return paintTheaterPanel(c, film, sheets[camera[i][0]], frame, i)
+  }
+}
+
 async function renderFilm(id, dir) {
-  const { canvas, draw, count, audio } = createStage(id)
+  const paintings = process.env.EDITION === 'art' ? await loadPanels(id) : null
+  const edition = paintings ? 'illustrated' : 'code'
+  const { canvas, draw, count, audio } = createStage(id, paintings)
   const { fps, title } = films[id]
   fs.mkdirSync(dir, { recursive: true })
-  const dest = path.join(dir, 'feng-' + id + '-code.mp4')
+  const dest = path.join(dir, 'feng-' + id + '-' + edition + '.mp4')
   if (fs.existsSync(dest)) throw Error('Output already exists: ' + dest)
   const tmp = dest + '.' + process.pid + '.mp4'
   const codec = films[id].audio ? ['-c:a', 'aac', '-b:a', '224k'] : ['-c:a', 'copy']
@@ -45,7 +60,7 @@ async function renderFilm(id, dir) {
     '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
     '-c:v', 'libx264', '-threads:v', '3', '-preset', 'veryfast', '-crf', '17', '-g', String(fps * 2),
     '-colorspace', 'bt709', '-color_trc', 'bt709', '-color_primaries', 'bt709', '-movflags', '+faststart',
-    '-metadata', 'title=' + title, '-metadata', 'comment=NewEffects · JavaScript / Canvas · 程式碼影片', tmp,
+    '-metadata', 'title=' + title, '-metadata', 'comment=NewEffects · JavaScript / Canvas · ' + (paintings ? '圖片影片' : '程式碼影片'), tmp,
   ], { stdio: ['pipe', 'ignore', 'inherit'] })
   const done = once(ff, 'close')
   const start = Date.now()
@@ -75,7 +90,7 @@ async function main() {
   for (const key of id === 'all' ? Object.keys(films) : [id]) await renderFilm(key, dir)
 }
 
-module.exports = { films, createStage }
+module.exports = { films, createStage, loadPanels }
 if (require.main === module) main().catch((e) => {
   console.error(e)
   process.exitCode = 1

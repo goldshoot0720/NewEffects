@@ -1,24 +1,24 @@
 {
   "tracks": 333,
   "duration": "21:20:00",
-  "files": 495,
-  "code": 62202,
+  "files": 498,
+  "code": 62648,
   "languages": [
     {
       "name": "JavaScript",
-      "lines": 38319
+      "lines": 38578
     },
     {
       "name": "Python",
-      "lines": 12861
+      "lines": 13029
     },
     {
       "name": "HTML",
-      "lines": 5744
+      "lines": 5745
     },
     {
       "name": "C/C++ Header",
-      "lines": 2262
+      "lines": 2273
     },
     {
       "name": "CSS",
@@ -26,7 +26,7 @@
     },
     {
       "name": "C++",
-      "lines": 431
+      "lines": 438
     },
     {
       "name": "Objective-C++",
