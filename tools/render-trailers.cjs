@@ -74,6 +74,20 @@ function atmosphere(g,time,race,rain) {
   }
   g.restore();
 }
+// Keep the edition visible even when the player chrome is hidden or the clip is downloaded.
+function cinemaMark(g,race) {
+  const ink=race?amber:gold;
+  g.save();
+  g.translate(51,44);
+  if (race) g.transform(1,0,-.12,1,0,0);
+  box(g,0,-17,47,34,ink);
+  box(g,3,-9,41,18,'#030305');
+  for (let x=4;x<46;x+=9) {
+    for (const y of [-15,11]) box(g,x,y,4,4,'#030305');
+  }
+  text(g,'電影預告',65,-3,30,ink,800,race?sans:serif,'left');
+  g.restore();
+}
 function broadcast(g,race,age,at,k) {
   const right=race?'高考三級資訊處理榜首　鋒兄小劇場':'退婚流';
   g.save();g.shadowColor='#000d';g.shadowBlur=6;
@@ -104,9 +118,9 @@ function subtitle(g,cue,scope) {
 async function render(name){
   const shots=cuts[name];
   const [id,mode]=name.split('-'), race=id==='exam', scope=mode==='cinema', tv=mode==='tv';
-  const seconds=mode==='dvd'?30:90, accent=race?amber:gold;
+  const seconds=scope?60:tv?30:15, accent=race?amber:gold;
   const images=await panels(id,shots.map(s=>s[1]));
-  const poster=mode==='dvd'?await loadImage(dir+'/'+id+'-poster.webp'):null;
+  const poster=tv?null:await loadImage(dir+'/'+id+'-poster.webp');
   const c=createCanvas(1280,720),g=c.getContext('2d');
   const cues=cueList(id,films[id],shots);
   const vignette=g.createRadialGradient(640,350,175,640,350,810);
@@ -127,8 +141,8 @@ async function render(name){
     }
     if(scope||graphic) atmosphere(g,t,race,!race&&!graphic&&[19,20,21,22].includes(idx));
     if(k==='product') product(g,race,poster,age);
-    if(k==='title') {
-      const scale=tv?.82+.18*ease(age/.45):.93+pos*.11;
+    if(k==='title'||k==='opening') {
+      const scale=k==='opening'?1+.04*pos:tv?.82+.18*ease(age/.45):.93+pos*.11;
       title(g,race,640,339,scale);
       text(g,tv?'鋒兄劇場　電視劇預告':'鋒 兄 劇 場',640,566,24,cream,600);
     }else if(k==='end'){
@@ -146,7 +160,7 @@ async function render(name){
       if(sub)text(g,sub,640,436,40,accent,700,race?sans:serif);
       g.restore();
     }
-    if(tv&&k!=='title')broadcast(g,race,age,at,k);
+    if(tv&&k!=='title'&&k!=='opening')broadcast(g,race,age,at,k);
     if(mode==='dvd'&&k!=='product'){
       box(g,52,40,222,49,'#130f20dd');text(g,'DVD　單片 '+(race?'333':'520')+' 元',163,61,23,accent);
     }
@@ -156,14 +170,24 @@ async function render(name){
       box(g,0,0,250,720,race?'#f9b728':'#e37881');box(g,270,0,12,720,cream);g.restore();
     }
     subtitle(g,cues.find(c=>t>=c.t-.055&&t<c.t+c.length),scope);
-    const fade=Math.max(1-clamp(t/.38),1-clamp((seconds-t)/.46),
+    // Hold the full portrait cover over the wide view without cropping the title.
+    if(k==='poster') {
+      const height=720-24*ease(pos), width=height*poster.width/poster.height;
+      g.save();
+      g.shadowColor='#000c';g.shadowBlur=48;
+      g.drawImage(poster,(1280-width)/2,(720-height)/2,width,height);
+      g.restore();
+    }
+    const opening=k==='poster'||k==='opening';
+    const fade=opening?1-clamp((end-t)/.22):Math.max(1-clamp((seconds-t)/.46),
       scope&&graphic?1-clamp(Math.min(age,end-t)/.24):0);
     if(fade>0){g.save();g.globalAlpha=fade;box(g,0,0,1280,720,'black');g.restore();}
+    if(scope) cinemaMark(g,race);
   }
-  const cover=mode==='dvd'?28:tv?87:84;
+  const cover=mode==='dvd'?13:0;
   if(stills){
     const sheet=createCanvas(1200,900), ctx=sheet.getContext('2d');
-    const times=seconds===90?[1.4,5,11.3,17.7,30.2,40,50,61.5,72.6,77.7,82.6,cover]:[.7,3,5,7,10,12,15,18,21,24,26,28];
+    const times=Array.from({length:12},(_,i)=>i*seconds/12);
     times.forEach((t,i)=>{draw(t);ctx.drawImage(c,400*(i%3),225*Math.floor(i/3),400,225)});
     fs.writeFileSync(tmp+'/'+name+'-test.jpg',sheet.toBuffer('image/jpeg',90));
   }else{

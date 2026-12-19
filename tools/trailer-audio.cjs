@@ -103,43 +103,43 @@ function mix(id, mode, cues, shots, seconds, file) {
   for (let j=0;begin+j*beat<climax-.32;j++){
     const at = begin+j*beat, bar=floor(j/4), pos=j%4, ch=chords[bar%4];
     let level = scope ? .6+.55*at/seconds : .9;
-    if (scope && !race && at>47 && at<58) level *= .33;
+    if (scope && !race && at>40 && at<48) level *= .33;
     if (scope && at>climax-2.4) continue;
     if (!pos) {
       pad(at-.15,ch,beat*5,.021*level);
       hit(at,.12*level);
     }
-    const step = (race||!scope||at>32)?2:1;
+    const step = (race||!scope||at>25)?2:1;
     for(let b=0;b<step;b++){
       const key = ch[[2,1,3,4,3,1,2,3][(pos*step+b)%8]];
-      if(!scope || race || at<48 || at>58) note(at+b*beat/step,key+(race?0:12),beat*(race?.85:1.5),level*(b?.036:.065));
+      if(!scope || race || at<40 || at>48) note(at+b*beat/step,key+(race?0:12),beat*(race?.85:1.5),level*(b?.036:.065));
     }
     const w=tau*hz(ch[0]-(race?0:12));
     sound(at,beat*.94,.095*level,(t,p)=>(sin(w*t)+.33*sin(2*w*t))*(1-p)**.5);
-    if (!scope||at>(race?14:35)) {
+    if (!scope||at>(race?12:29)) {
       if (pos%2===0 || race && pos===3) hit(at,.14*level);
       if (pos%2===1) sound(at,.27,.063*level,t=>(noise()+.66*sin(tau*182*t))*exp(-t*16));
       sound(at+beat/2,.14,level*.032,t=>noise()*exp(-32*t));
     }
   }
   if (race) {
-    (scope?[0,7,25,36,49,62,72,77]:tv?[0,17,56,68,80]:[2,12,20]).forEach(at=>engine(at,3.9));
+    (scope?[0,5.8,15.3,24.6,35.8,42.9,48.3]:tv?[0,6,15,23.5]:[0,7.5]).forEach(at=>engine(at,3.9));
     if(scope) for(let i=0;i<3;i++) note(.2+i*1.1,81,.142,.09);
   } else if(scope){
-    for(const at of [0,64]){
+    for(const at of [0,45]){
       let low=0;
-      sound(at,at?10:12,.065,(t,p)=>{
+      sound(at,at?8:10,.065,(t,p)=>{
         low=.89*low+.11*noise();
         return (low+noise()*.16)*sin(PI*p)**.5;
       });
     }
-    [0,2.9,6.55,54.35,75.9].forEach((at,i)=>note(at,[76,71,69,64,72][i],1.9,.092));
-    for(let i=0;i<7;i++) sound(48+i,.1,.08,t=>(noise()*.5+sin(8420*t))*exp(-76*t));
+    [0,2.9,6.55,44.9,49.75].forEach((at,i)=>note(at,[76,71,69,64,72][i],1.9,.092));
+    for(let i=0;i<7;i++) sound(41.4+i,.1,.08,t=>(noise()*.5+sin(8420*t))*exp(-76*t));
   }
   for (const [t,,key,label] of shots) {
     if(t && (label||key==='title'||key==='product'||key==='end')){
       sweep(t,.13,.95); hit(t,.21);
-    } else if(scope && t>69 && t<80) sweep(t,.076,.45);
+    } else if(scope && t>climax-5 && t<climax) sweep(t,.076,.45);
   }
   pad(climax-.1,chords[2],seconds-climax,.034);
   chords[2].forEach((key,i)=>note(climax+.135*i,key+12,2.1,.09));

@@ -23,18 +23,21 @@ async function check(page) {
       return video.currentTime>.02 && !video.paused && video.readyState>=2;
     },id,{timeout:15000});
     const [seconds,url,portrait] = await page.locator('#'+id).evaluate(el=>[el.duration,el.currentSrc,el.videoHeight>el.videoWidth]);
-    assert.ok(Math.abs(seconds-(key.endsWith('dvd')?30:90))<.05,key+' length '+seconds);
+    const expected = id==='film' ? 90 : {cinema:60,tv:30,dvd:15}[key.split('-')[1]];
+    assert.ok(Math.abs(seconds-expected)<.05,key+' length '+seconds);
+    if (id==='trailer') {
+      const time=page.locator('[data-trailer="'+key+'"] time');
+      assert.equal(await time.getAttribute('datetime'),'PT'+expected+'S');
+      assert.equal(await time.textContent(),expected===60?'1:00':'0:'+expected);
+    }
     assert.ok(new URL(url).pathname.endsWith('/'+key+'.webm'));
     assert.equal(portrait,key==='mobile');
     assert.equal(new URL(page.url()).hash,'#'+key);
     assert.equal(await page.locator('a[download]:visible').last().evaluate(el=>el.href),url);
     console.log(key, seconds);
   }
-  for(const key of ['web','mobile','desktop']) {
-    await page.locator('[data-film="'+key+'"]').click();
-    await duration(key,'film');
-    // The same opening stage must be present inside the video and on its cover.
-    const difference=await page.locator('#film').evaluate(async video=>{
+  async function checkOpening(key, id) {
+    const difference=await page.locator('#'+id).evaluate(async video=>{
       video.pause();
       const poster = new Image();
       poster.src = video.poster;
@@ -58,6 +61,11 @@ async function check(page) {
     });
     assert.ok(difference<8,key+' opening differs from poster by '+difference);
   }
+  for(const key of ['web','mobile','desktop']) {
+    await page.locator('[data-film="'+key+'"]').click();
+    await duration(key,'film');
+    await checkOpening(key,'film');
+  }
   for (const id of ['exam','engagement']) {
     const card=page.locator('#'+id);
     assert.match(await card.innerText(),id==='exam'?/333/:/520/);
@@ -68,6 +76,26 @@ async function check(page) {
       const key=id+'-'+mode;
       await page.locator('[data-trailer="'+key+'"]').click();
       await duration(key,'trailer');
+      if (mode!=='dvd') await checkOpening(key,'trailer');
+      if (mode==='cinema') {
+        // The label is part of the image, including the downloaded video.
+        const proof=await page.locator('#trailer').evaluate(async (video,id)=>{
+          const art=document.querySelector('#'+id+' .poster img');
+          await art.decode();
+          const canvas=document.createElement('canvas');
+          const ctx=canvas.getContext('2d',{willReadFrequently:true});
+          ctx.drawImage(video,110,15,140,55,0,0,140,55);
+          const pixels=ctx.getImageData(0,0,140,55).data;
+          const marked=pixels.filter((value,i)=>i%4===0 && value>180).length>300;
+          ctx.drawImage(video,400,0,480,720,0,0,48,72);
+          const center=ctx.getImageData(0,0,48,72).data;
+          ctx.drawImage(art,0,0,48,72);
+          const original=ctx.getImageData(0,0,48,72).data;
+          return {marked, error:center.reduce((sum,x,i)=>sum+Math.abs(x-original[i]),0)/center.length};
+        },id);
+        assert.ok(proof.marked,key+' missing movie label in the top matte');
+        assert.ok(proof.error<20,key+' differs from the movie poster by '+proof.error);
+      }
       assert.ok(await page.locator('#film').evaluate(el=>el.paused));
       await page.keyboard.press('Escape');
       await page.locator('dialog[open]').waitFor({state:'detached'});

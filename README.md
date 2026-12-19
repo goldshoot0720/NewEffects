@@ -2,7 +2,7 @@
 
 [關於 NewEffects](https://neweffects.vercel.app/about.html) 收錄網頁、手機 App 和電腦 App 三支 90 秒宣傳影片。每支都以 [Dannie May〈未完成婚姻論〉](https://neweffects.vercel.app/pv.html?track=169) 配樂，從 9 首中文獨立歌曲帶到兩個劇場，最後由《退婚流》壓軸。兩支 App 影片以網頁操作畫面預覽介面。歌詞 PV 和人物 PV 的歌名旁可直接複製曲名。
 
-[劇情懶人包與預告片](https://neweffects.vercel.app/about.html#previews)收錄《高考三級資訊處理榜首鋒兄小劇場》和《退婚流》的電影海報及簡介。每部作品各有 90 秒的電影與電視劇預告，以及 30 秒的 DVD 販售預告。海報和影片都可以下載。
+[劇情懶人包與預告片](https://neweffects.vercel.app/about.html#previews)收錄《高考三級資訊處理榜首鋒兄小劇場》和《退婚流》的電影海報及簡介。每部作品各有海報開場的 60 秒電影預告、主標題開場的 30 秒電視劇預告，以及 15 秒的 DVD 販售預告。海報和影片都可以下載。
 
 更新程式碼或曲目後，安裝 cloc 並執行 `node tools/build-about-stats.mjs` 重新產生統計。統計包含網頁與工具的原始碼，排除空行、註解、字幕與資料檔。
 

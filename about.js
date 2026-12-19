@@ -47,8 +47,9 @@ function showPreview(button, play) {
   if (key) {
     previewTitle.textContent = title + button.querySelector('span').textContent;
     trailer.setAttribute('aria-label', previewTitle.textContent);
-    trailer.poster = 'assets/promo/' + key + '.jpg';
-    trailer.src = 'assets/promo/' + key + '.webm';
+    const revision = '?v=short-2';
+    trailer.poster = 'assets/promo/' + key + '.jpg' + revision;
+    trailer.src = 'assets/promo/' + key + '.webm' + revision;
     save.href = trailer.src;
     save.download = 'NewEffects-' + key + '.webm';
   } else {
