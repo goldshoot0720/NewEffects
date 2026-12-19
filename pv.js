@@ -1509,7 +1509,17 @@ function splitLineup(){
     count:group.length, indices:group.map(i=>MEMBERS[i].idx), solo:true, lineup:true
   }));
 }
-const CHARACTER_GROUPS = song.cast[0][0] === 'anaru'
+// 一～兩人的個人曲：全曲人物動畫直接讓主唱（們）輪流出場，不套用多人分組。
+function tinyCastGroups(){
+  const sheets=[...new Set(MEMBERS.map(m=>m.sheet))];
+  if(MEMBERS.length>2) return null;
+  if(sheets.length===1) return [{sheet:sheets[0], title:song.series||song.title, src:ART.src, colors:[T.accent,T.cool], count:MEMBERS.length, indices:MEMBERS.map(m=>m.idx), solo:true, lineup:true}];
+  return sheets.map(sheet=>{
+    const list=MEMBERS.filter(m=>m.sheet===sheet);
+    return {sheet, title:song.series||song.title, src:ART.src, colors:[T.accent,T.cool], count:list.length, indices:list.map(m=>m.idx), solo:true, lineup:true};
+  });
+}
+const CHARACTER_GROUPS = tinyCastGroups() || song.cast[0][0] === 'anaru'
   ? [{sheet:'anaru', title:'生徒会六人', src:'assets/ref/anaru6.png', colors:['#49b4ef','#ffe14a'], count:6, solo:true, lineup:true}]
   : song.cast[0][0] === 'kaze'
   // 風の中は走るっきゃないっ！：官方 OP 立繪六人＋單曲封面少女的跑步造型

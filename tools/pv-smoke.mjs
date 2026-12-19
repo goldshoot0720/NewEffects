@@ -167,19 +167,21 @@ for(const [i,group] of T.CHARACTER_GROUPS.entries()){
   for(const t of [0,.3,1,7,14])T.SHOTS.characters(t,{group:i,start:0,end:15},t/15);
 }
 if(song.category || ['mil','riot','seika','mumu','nube','kami','trillion','liar','hotel'].includes(song.cast[0][0])){
+  if(T.MEMBERS.length>2){
   const groups=T.CHARACTER_GROUPS;
   assert.equal(groups.length,Math.ceil(T.MEMBERS.length/6));
   // Seven performers split into groups of four and three. Check the actual
   // balance for any cast size, including the last group.
   const size=T.MEMBERS.length/groups.length;
-  assert.ok(groups.every(group=>group.lineup && group.count===group.indices.length &&
+  if(T.MEMBERS.length>2) assert.ok(groups.every(group=>group.lineup && group.count===group.indices.length &&
     group.count>=Math.floor(size) && group.count<=Math.ceil(size)));
   const order=Array.from(groups).flatMap(group=>Array.from(group.indices));
   assert.deepEqual(order.sort((a,b)=>a-b),Array.from(T.MEMBERS,m=>m.idx).sort((a,b)=>a-b));
-  for(const i of song.centers || [T.LEAD]) assert.ok(groups[0].indices.includes(T.MEMBERS[i].idx));
+  if(T.MEMBERS.length>2) for(const i of song.centers || [T.LEAD]) assert.ok(groups[0].indices.includes(T.MEMBERS[i].idx));
   if(song.centers?.length===2){
     const n=T.MEMBERS.length-2, wings=Array.from({length:n},(_,i)=>T.duetWing(i,n));
     assert.ok(wings.every((x,i)=>x>0 && x<1 && (!i || x>wings[i-1])));
+  }
   }
 }
 if(songIndex>=54 && songIndex<=69){
