@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>NewEffects</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Controls.WebView" Version="12.1.2" />
+    <EmbeddedResource Include="obj/library.json" LogicalName="library.json" />
+    <EmbeddedResource Include="../../theater/exam/*.webp" Exclude="../../theater/exam/._*" LogicalName="exam/%(Filename).webp" />
+    <EmbeddedResource Include="../../theater/engagement/*.webp" Exclude="../../theater/engagement/._*" LogicalName="engagement/%(Filename).webp" />
+  </ItemGroup>
+  <Target Name="PrepareLibrary" BeforeTargets="PrepareForBuild">
+    <MakeDir Directories="obj" />
+    <Exec Command="node ../library.cjs" />
+  </Target>
+</Project>

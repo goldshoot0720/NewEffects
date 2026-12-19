@@ -1,0 +1,87 @@
+name: NewEffects apps
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    name: Build ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [android, ios, win-x64, linux-x64, osx-arm64]
+    runs-on: ${{ (matrix.target == 'ios' || matrix.target == 'osx-arm64') && 'macos-15' || 'ubuntu-latest' }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            app
+            theater
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Select .NET 10
+        run: |
+          sdk=$(dotnet --list-sdks | awk '/^10\.0\.[0-9]+ / {v=$1} END {print v}')
+          dotnet new globaljson --sdk-version "$sdk"
+          mkdir packages
+      - name: Check readers and package desktop
+        if: matrix.target == 'osx-arm64'
+        run: |
+          dotnet run --project app/Checks/Checks.csproj
+          bash app/package-mac.sh packages
+      - name: Package Windows or Linux
+        if: matrix.target == 'win-x64' || matrix.target == 'linux-x64'
+        run: |
+          dotnet publish app/Desktop/Desktop.csproj -c Release -r "${{ matrix.target }}" --self-contained true -o "$RUNNER_TEMP/desktop"
+          if [[ "${{ matrix.target }}" == win-x64 ]]; then
+            (cd "$RUNNER_TEMP/desktop" && zip -qr "$GITHUB_WORKSPACE/packages/NewEffects-win-x64.zip" .)
+          else
+            tar -C "$RUNNER_TEMP/desktop" -czf packages/NewEffects-linux-x64.tar.gz .
+          fi
+      - uses: actions/setup-java@v4
+        if: matrix.target == 'android'
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Package Android
+        if: matrix.target == 'android'
+        run: |
+          dotnet workload install android
+          dotnet publish app/Android/Android.csproj -c Release -p:RunAOTCompilation=false -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME" -o "$RUNNER_TEMP/android"
+          cp "$RUNNER_TEMP"/android/*-Signed.apk packages/NewEffects-android.apk
+          verifier=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          "$verifier" verify packages/NewEffects-android.apk
+      - name: Build and launch on iOS Simulator
+        if: matrix.target == 'ios'
+        run: |
+          ls /Applications | grep Xcode
+          dotnet workload install ios
+          xcodebuild -version
+          dotnet build app/iOS/iOS.csproj -c Debug -r iossimulator-arm64 -p:UseInterpreter=true
+          bundle=$(find app/iOS/bin -name '*.app' -type d | head -1)
+          device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for ids in json.load(sys.stdin)["devices"].values() for d in ids if d["name"].startswith("iPhone")))')
+          xcrun simctl bootstatus "$device" -b
+          xcrun simctl install "$device" "$bundle"
+          xcrun simctl launch "$device" com.goldshoot0720.neweffects
+          sleep 8
+          xcrun simctl io "$device" screenshot "$RUNNER_TEMP/home.png"
+          xcrun simctl terminate "$device" com.goldshoot0720.neweffects
+          ditto -c -k --keepParent "$bundle" packages/NewEffects-ios-simulator-arm64.zip
+      - uses: actions/upload-artifact@v4
+        if: matrix.target == 'ios' && always()
+        with:
+          name: simulator-home
+          path: ${{ runner.temp }}/home.png
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: packages/*
+          compression-level: 0
+          if-no-files-found: error

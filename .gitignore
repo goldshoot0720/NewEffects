@@ -24,3 +24,9 @@ assets/ref/dgc-remade/imagegen-request.json
 
 # 本機畫布擷取的預覽圖
 .mavis/canvas-assets/
+
+# 本機 Avalonia 建置產物
+/app/**/bin/
+/app/**/obj/
+/app/**/.avalonia-build-tasks/
+/app/.vs/
