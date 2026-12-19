@@ -11,7 +11,7 @@ public sealed class TheaterApplication : AvaloniaAndroidApplication<TheaterApp>
 }
 
 [Activity(Name = "com.goldshoot0720.neweffects.MainActivity", Label = "NewEffects", MainLauncher = true, Exported = true,
-    Theme = "@android:style/Theme.Material.Light.NoActionBar",
+    Theme = "@style/Theme.AppCompat.Light.NoActionBar",
     ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize |
         ConfigChanges.UiMode | ConfigChanges.SmallestScreenSize | ConfigChanges.KeyboardHidden)]
 public sealed class MainActivity : AvaloniaMainActivity { }
