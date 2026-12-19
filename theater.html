@@ -8,8 +8,8 @@
       name="description"
       content="欣賞鋒兄音樂劇場與鋒兄劇場，切換程式碼、圖片和 Metal 版，點選歌詞或台詞即可跳轉。"
     />
-    <link rel="stylesheet" href="theater/player.css?v=20261220-1" />
-    <link rel="stylesheet" href="theater/reader.css?v=20261220-1" />
+    <link rel="stylesheet" href="theater/player.css?v=20261220-3" />
+    <link rel="stylesheet" href="theater/reader.css?v=20261220-4" />
   </head>
   <body>
     <header>
@@ -89,6 +89,10 @@
                   <span id="pageName"></span>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </button>
+                <select id="readingMode" aria-label="朗讀方式">
+                  <option value="single">只播放單頁</option>
+                  <option value="next">自動播放下一頁</option>
+                </select>
                 <label id="sizeLabel">字級
                   <select id="bookScale">
                     <option value="17">小</option>
@@ -175,6 +179,18 @@
             </details>
           </section>
         </div>
+        <section id="transcript" aria-labelledby="cueHeading">
+          <div class="cueTitle">
+            <h2>
+              <button id="toggleLines" type="button" aria-expanded="false" aria-controls="linePanel">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+                <span id="cueHeading">逐句歌詞</span>
+              </button>
+            </h2>
+            <span class="cueHint">點選跳轉</span>
+          </div>
+          <div class="scroll" id="linePanel" hidden><ol id="lines" aria-labelledby="cueHeading"></ol></div>
+        </section>
         <aside>
           <div class="programHead">
             <h2 id="program">鋒兄音樂劇場</h2>
@@ -184,11 +200,6 @@
             </select>
           </div>
           <nav id="playlist" aria-label="選擇劇場作品"></nav>
-          <div class="cueTitle">
-            <h2 id="cueHeading">逐句歌詞</h2>
-            <span>點選跳轉</span>
-          </div>
-          <div class="scroll"><ol id="lines" aria-labelledby="cueHeading"></ol></div>
         </aside>
       </div>
     </main>
@@ -211,7 +222,8 @@
     <script src="theater/exam-languages.js?v=20261219-7"></script>
     <script src="theater/books.js?v=20261219-7"></script>
     <script src="theater/book-languages.js?v=20261220-1"></script>
-    <script src="theater/reader.js?v=20261220-1"></script>
-    <script src="theater/player.js?v=20261220-1"></script>
+    <script src="theater/book-audio.js?v=20261220-6"></script>
+    <script src="theater/reader.js?v=20261220-5"></script>
+    <script src="theater/player.js?v=20261220-7"></script>
   </body>
 </html>

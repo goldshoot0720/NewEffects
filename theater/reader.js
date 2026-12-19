@@ -1,8 +1,15 @@
-// Each page is tied to its first shot, so switching formats keeps the same scene.
-function createTheaterReader(root, pathFor, seekTo) {
+// Shot times map each page back to its corresponding film scene.
+function createTheaterReader(root, pathFor, changePage, playFrom, clock) {
   const get = id => document.getElementById(id)
   const body = get('bookPage'), picker = get('pagePicker'), toc = get('bookIndex')
   let pages, art, key, format, current
+  let sentences = [], activeSentence
+  const topNav = element('div', 'bookNav')
+  const previous = [element('button', 'previous'), get('previousPage')]
+  const next = [element('button', 'next'), get('nextPage')]
+  topNav.append(previous[0], next[0])
+  const voice = get('readerVoice')
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
   function element(tag, cls, content) {
     const el = document.createElement(tag)
     el.className = cls
@@ -47,6 +54,63 @@ function createTheaterReader(root, pathFor, seekTo) {
     const phase = key === 'exam' ? '越野拉力賽' : current < 8 ? '本篇' : '平行時空 ' + part
     return phase + '　／　第 ' + n + (novel ? ' 章' : ' 頁')
   }
+  function linkAudio(el, time, label) {
+    el.classList.add('readJump')
+    el.setAttribute('role', 'button')
+    el.title = '從 ' + clock(time) + ' 開始朗讀'
+    if (label) el.setAttribute('aria-label', label + '，' + el.title)
+    el.onclick = () => {
+      if (get('seek').disabled || !window.getSelection()?.isCollapsed) return
+      setIndexOpen(false)
+      playFrom(time)
+    }
+    el.onkeydown = event => {
+      if (event.key !== 'Enter' && event.key !== ' ') return
+      event.preventDefault()
+      event.stopPropagation()
+      el.click()
+    }
+  }
+  function bindNarration(cues) {
+    sentences = []
+    activeSentence = null
+    const blocks = body.querySelectorAll('.readTitle, .prose p, figcaption, .readEnding')
+    if (!cues || cues.length !== blocks.length) return
+    blocks.forEach((block, i) => {
+      // Preserve the visible speaker label. Only the final text node is spoken.
+      const original = block.lastChild
+      const panel = block.closest('.comicFrame')
+      if (panel) linkAudio(panel.querySelector('.illustration'), cues[i][0][1], '第 ' + i + ' 格')
+      const parts = cues[i].map(([start, time], j) => {
+        const end = cues[i][j + 1]?.[0]
+        const span = element('span', 'readSentence', original.textContent.slice(start, end))
+        linkAudio(span, time)
+        sentences.push({ time, span, panel })
+        return span
+      })
+      original.replaceWith(...parts)
+    })
+    const cover = body.querySelector('.prose .illustration')
+    if (cover) linkAudio(cover, cues[1][0][1], '正文第一句')
+  }
+  function follow(time, seeking = false) {
+    if (!sentences.length) return
+    const current = sentences.findLast(s => s.time <= time + .001) || sentences[0]
+    if (current === activeSentence && !seeking) return
+    activeSentence?.span.removeAttribute('aria-current')
+    activeSentence = current
+    current.span.setAttribute('aria-current', 'true')
+    if (!toc.hidden || !window.getSelection()?.isCollapsed) return
+    const top = voice.offsetHeight + 16
+    const bottom = innerHeight - 24
+    const rect = (current.panel || current.span).getBoundingClientRect()
+    if (rect.top >= top && rect.bottom <= bottom) return
+    // Leave some of the following paragraph visible. For tall panels give
+    // priority to the caption, keeping it clear of the sticky controls.
+    const room = bottom - top - rect.height
+    const y = top + (room < 0 ? (format === 'comic' ? room : 0) : room * .32)
+    window.scrollBy({ top: rect.top - y, behavior: seeking || reducedMotion.matches ? 'instant' : 'smooth' })
+  }
   function show(n, manual = true) {
     current = Math.min(pages.length - 1, Math.max(0, n))
     const page = pages[current], novel = format === 'novel'
@@ -63,7 +127,9 @@ function createTheaterReader(root, pathFor, seekTo) {
     })
     const title = element('h2', 'readTitle', page.title)
     title.id = 'readTitle'
-    body.replaceChildren(element('p', 'readKicker', chapterLabel(novel)), title)
+    const head = element('div', 'readHead')
+    head.append(element('p', 'readKicker', chapterLabel(novel)), topNav)
+    body.replaceChildren(head, title)
     if (novel) {
       const prose = element('div', 'prose')
       prose.append(picture(page.start))
@@ -75,13 +141,18 @@ function createTheaterReader(root, pathFor, seekTo) {
       body.append(grid)
     }
     if (page.ending) body.append(element('p', 'readEnding', page.ending))
+    bindNarration(page.cues)
     get('pageStatus').textContent = (current + 1) + ' / ' + count
-    get('previousPage').disabled = current === 0
-    get('nextPage').textContent = current === count - 1 ? '回到開頭' : novel ? '下一章 →' : '下一頁 →'
-    get('previousPage').textContent = novel ? '← 上一章' : '← 上一頁'
+    for (const button of previous) {
+      button.disabled = current === 0
+      button.textContent = novel ? '← 上一章' : '← 上一頁'
+    }
+    for (const button of next) {
+      button.textContent = current === count - 1 ? '回到開頭' : novel ? '下一章 →' : '下一頁 →'
+    }
     if (manual) {
       setIndexOpen(false)
-      seekTo(page.time)
+      changePage()
       body.focus({ preventScroll: true })
       root.scrollIntoView({ block: 'start' })
     }
@@ -105,8 +176,8 @@ function createTheaterReader(root, pathFor, seekTo) {
     const dx = e.changedTouches[0].clientX - start.x, dy = e.changedTouches[0].clientY - start.y
     if (Math.abs(dx) > Math.max(60, Math.abs(dy) * 2)) turn(dx < 0 ? 1 : -1)
   }, { passive: true })
-  get('previousPage').onclick = () => turn(-1)
-  get('nextPage').onclick = () => show((current + 1) % pages.length)
+  for (const button of previous) button.onclick = () => turn(-1)
+  for (const button of next) button.onclick = () => show((current + 1) % pages.length)
   function setIndexOpen(open) {
     toc.hidden = !open
     picker.setAttribute('aria-expanded', String(open))
@@ -129,14 +200,21 @@ function createTheaterReader(root, pathFor, seekTo) {
   const size = get('bookScale')
   size.onchange = () => root.style.setProperty('--reading-size', size.value + 'px')
   return {
-    turn,
-    follow(time) {
-      const next = pageAt(time)
-      if (next === current) return
+    turn, follow,
+    enableJumps(ready) {
+      for (const el of body.querySelectorAll('.readJump')) {
+        el.tabIndex = ready ? 0 : -1
+        el.setAttribute('aria-disabled', String(!ready))
+      }
+    },
+    get page() { return current + 1 },
+    get filmTime() { return pages[current].time },
+    advance() {
+      if (current + 1 >= pages.length) return
       const { top, bottom } = root.getBoundingClientRect()
-      // Let a listener keep keyboard focus on the transport when the page changes.
-      show(next, false)
+      show(current + 1, false)
       if (top < 0 && bottom > 0) root.scrollIntoView({ block: 'start' })
+      changePage(true)
     },
     open(id, film, mode, time, requestedPage) {
       key = id
@@ -150,8 +228,8 @@ function createTheaterReader(root, pathFor, seekTo) {
       get('sizeLabel').hidden = !novel
       get('indexTitle').textContent = novel ? '小說目錄' : '漫畫目錄'
       let start = 0
-      pages = book.map(page => {
-        const entry = { ...page, start, time: art.frames[start] / film.fps }
+      pages = book.map((page, i) => {
+        const entry = { ...page, start, time: art.frames[start] / film.fps, cues: film.recording?.pages[i]?.cues }
         start += page.panels.length
         return entry
       })
@@ -166,7 +244,6 @@ function createTheaterReader(root, pathFor, seekTo) {
       const index = pageAt(time)
       const specified = Number.isInteger(requestedPage) && requestedPage > 0
       show(specified ? requestedPage - 1 : index, false)
-      return specified ? pages[current].time : time
     },
   }
 }

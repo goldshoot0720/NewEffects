@@ -3,7 +3,7 @@ const assert = require('node:assert/strict')
 const { chromium } = require('playwright')
 const base = process.argv[2] || 'http://127.0.0.1:18631'
 const sizes = [[320, 640], [360, 740], [390, 844], [414, 896], [568, 320], [667, 375], [844, 390],
-  [932, 430], [640, 960], [641, 960], [768, 1024], [820, 1180], [1024, 768], [1180, 820], [1366, 912]]
+  [932, 430], [640, 960], [641, 960], [768, 1024], [820, 1180], [1024, 768], [1180, 820], [1366, 912], [1920, 1080]]
 
 async function test(browser) {
   const page = await browser.newPage({ isMobile: true, hasTouch: true, viewport: { width: 390, height: 844 } })
@@ -14,6 +14,10 @@ async function test(browser) {
   await page.addInitScript(() => Object.defineProperty(document, 'fullscreenEnabled', { value: false }))
   await page.goto(base + '/theater.html?lang=en#exam', { waitUntil: 'domcontentloaded' })
   await page.waitForSelector('#play:enabled')
+  assert.equal(await where('lines').isVisible(),false)
+  assert.equal(await where('cueHeading').innerText(),'逐句台詞')
+  await where('toggleLines').tap()
+  assert.ok(await where('lines').isVisible())
   for (const [width, height] of sizes) {
     await page.setViewportSize({ width, height })
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
@@ -22,6 +26,13 @@ async function test(browser) {
         .filter(el => el.scrollWidth > el.clientWidth + 1)
         .map(el => el.id || el.className || el.tagName)
       if (innerHeight <= 520 && document.getElementById('screen').offsetHeight > innerHeight) clipped.push('height')
+      const rect = id => document.getElementById(id).getBoundingClientRect()
+      const film = rect('screen'), dialogue = rect('transcript'), list = rect('playlist')
+      if (innerWidth > 1000 && innerHeight > 520) {
+        if (dialogue.right >= film.left || Math.abs(dialogue.top-film.top)>1) clipped.push('dialogue placement')
+        if (Math.abs(dialogue.bottom-film.bottom)>1) clipped.push('dialogue height')
+        if (innerWidth >= 1300 && list.left <= film.right) clipped.push('playlist placement')
+      } else if (dialogue.top < film.bottom || dialogue.bottom > list.top) clipped.push('stacked dialogue')
       for (const a of document.querySelectorAll('#playlist a:not([hidden])')) {
         if (a.offsetHeight < a.querySelector('.thumb').offsetHeight) clipped.push('thumbnail')
       }
@@ -88,6 +99,7 @@ async function test(browser) {
   await where('language').selectOption('nan')
   await page.waitForFunction(() => document.getElementById('mobileCaption').textContent.includes('自講自話'))
   assert.match(await where('mobileCaption').innerText(), /2027 年？\n妳到底咧自講自話啥？$/)
+  await where('toggleLines').tap()
   await page.locator('#lines button').filter({ hasText: '祝兩位幸福。' }).tap()
   await page.waitForFunction(() => document.getElementById('mobileCaption').textContent.includes('另一個女人 祝兩位幸福。'))
   await page.locator('#playlist a[href="#exam"]').tap()
@@ -108,6 +120,27 @@ async function test(browser) {
   assert.match(await where('downloadMetal').getAttribute('href'), /feng-duet-illustrated-hak\.mp4$/)
   assert.equal(await where('lines').getAttribute('lang'), 'zh-TW')
   assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth + 1))
+  await page.setViewportSize({ width:1920, height:900 })
+  const toggle = where('toggleLines')
+  assert.equal(await where('cueHeading').innerText(),'逐句歌詞')
+  assert.equal(await toggle.getAttribute('aria-expanded'),'false')
+  assert.equal(await where('lines').isVisible(),false)
+  const closedWidth = (await where('screen').boundingBox()).width
+  await toggle.press('Enter')
+  assert.equal(await toggle.getAttribute('aria-expanded'),'true')
+  await page.waitForFunction(()=>{
+    const list = document.querySelector('#lines').getBoundingClientRect()
+    const rect = document.querySelector('#lines [aria-current]')?.getBoundingClientRect()
+    return rect && rect.top >= list.top && rect.bottom <= list.bottom
+  },null,{timeout:2500})
+  const box = await where('screen').boundingBox(), cues = await where('lines').boundingBox()
+  assert.ok(cues.x + cues.width < box.x && box.width < closedWidth)
+  await where('play').tap()
+  await toggle.tap()
+  assert.ok(await where('lines').isHidden())
+  assert.ok(await where('audio').evaluate(a=>!a.paused && a.currentTime>=94))
+  await page.reload()
+  assert.equal(await toggle.getAttribute('aria-expanded'),'false')
   assert.deepEqual(errors, [])
   console.log('OK', sizes.length, 'viewports, fullscreen fallback, captions, swipe, format and title changes')
 }

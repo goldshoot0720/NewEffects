@@ -45,18 +45,24 @@
 
 [電腦、Android 及 iOS 應用程式](app/README.md)採用 Avalonia。兩部作品的繁中小說和漫畫可離線閱讀，播放器和片庫需要網路。
 
-網站上的小說與漫畫支援國語、台語、客語、英語、日語和粵語。從播放軸上方的目錄選擇章節，按播放後會跟著劇場原聲自動翻頁，拖曳時間軸也會換到對應章節。各語言依劇本編寫，小說增寫的段落沒有另外錄音。
+網站上的小說與漫畫提供國語、英語、日語和粵語朗讀。小說朗讀章名和正文，漫畫逐格朗讀旁白和對白，略過對話框的角色標示。每頁都有獨立的 MP3，播放軸只控制當頁進度。目錄旁可選「只播放單頁」或「自動播放下一頁」。第一次預設只播單頁，瀏覽器會記住之後的選擇。連播到末頁就停止。台語和客語仍可在正片中選用。
 
-| 作品 | 配音與字幕 | 六語閱讀與配音 | 下載 |
+朗讀時會標出當前句子，並自動捲動到該句或漫畫格。點句子會從該句開始播放，點漫畫圖片會從該格第一句開始播放，點小說插圖則從正文第一句開始。拖曳播放軸會保留原本的播放或暫停狀態。
+
+| 作品 | 配音與字幕 | 四語逐頁朗讀 | 下載 |
 | --- | --- | --- | --- |
 | 退婚流 | [國語](https://neweffects.vercel.app/theater.html?lang=zh-TW#engagement) · [台語](https://neweffects.vercel.app/theater.html?lang=nan#engagement) · [客語](https://neweffects.vercel.app/theater.html?lang=hak#engagement) · [英語](https://neweffects.vercel.app/theater.html?lang=en#engagement) · [日語](https://neweffects.vercel.app/theater.html?lang=ja#engagement) · [粵語](https://neweffects.vercel.app/theater.html?lang=yue#engagement) | [18 章小說](https://neweffects.vercel.app/theater.html?version=novel#engagement) · [18 頁漫畫](https://neweffects.vercel.app/theater.html?version=comic#engagement) | [國語、台語、客語、英語、日語與粵語版](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-engagement-2026-12-19-v7) |
 | 高考三級資訊處理榜首鋒兄小劇場 | [國語](https://neweffects.vercel.app/theater.html?lang=zh-TW#exam) · [台語](https://neweffects.vercel.app/theater.html?lang=nan#exam) · [客語](https://neweffects.vercel.app/theater.html?lang=hak#exam) · [英語](https://neweffects.vercel.app/theater.html?lang=en#exam) · [日語](https://neweffects.vercel.app/theater.html?lang=ja#exam) · [粵語](https://neweffects.vercel.app/theater.html?lang=yue#exam) | [16 章小說](https://neweffects.vercel.app/theater.html?version=novel#exam) · [16 頁漫畫](https://neweffects.vercel.app/theater.html?version=comic#exam) | [台語與客語](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-exam-voices-2026-12-19) · [多語影片、音訊與字幕](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-exam-languages-2026-12-19) |
 
 同一個瀏覽器會分別記住兩個劇場上次選的作品，以及手動選擇的配音、影片版本和清單篩選。直接開啟[劇場](https://neweffects.vercel.app/theater.html)時，會回到上次選的作品，從頭開始。指定作品、曲號、語言或版本的連結優先。
 
-切換配音會保留播放時間。從影片切到小說或漫畫時會開啟對應章節。觸控螢幕可左右滑動翻頁，也能用鍵盤方向鍵或頁尾按鈕。連結中的 `page=3` 代表第三章或第三頁。
+正片切換配音會保留播放時間。切換到小說或漫畫時會開啟對應章節。變更朗讀語言或閱讀版本時，會從當頁開頭朗讀。觸控螢幕可左右滑動翻頁，也能用鍵盤方向鍵或頁首、頁尾按鈕。連結中的 `page=3` 代表第三章或第三頁。
 
-執行 `node tools/test-theater-editions.cjs` 檢查台詞、音訊長度和分鏡。安裝 Playwright 與 Chrome、以 `python3 tools/serve-local.py 18631` 啟動網站後，可用 `node tools/test-theater-mobile.cjs` 檢查觸控版面與翻頁，並用 `node tools/test-theater-preferences.cjs` 檢查重新開啟分頁及切換劇場後的選擇。
+朗讀稿由 `tools/book-script.cjs` 直接讀取網頁使用的章節內容。安裝 Node、Python 3.10 以上、edge-tts、FFmpeg 與 ffprobe 後，可執行 `python3 tools/render-book-audio.py` 逐頁產生語音，加上 `--cached` 則只核對及匯出已有錄音。製作和測試順序為國語、英語、日語、粵語。同一語言每頁依序完成《高考三級》小說、《退婚流》小說、《高考三級》漫畫及《退婚流》漫畫，再往下一頁。《高考三級》共 16 頁，第 17、18 頁只有《退婚流》。
+
+執行 `node tools/test-theater-editions.cjs` 檢查台詞、音訊長度和分鏡。安裝 Playwright 與 Chrome、以 `python3 tools/serve-local.py 18631` 啟動網站後，可用 `node tools/test-book-audio.cjs` 逐頁核對朗讀稿、音檔與播放。`node tools/test-theater-reader.cjs` 檢查句子和圖片點播、自動捲動及翻頁，`node tools/test-theater-mobile.cjs` 檢查觸控版面與收合操作，`node tools/test-theater-preferences.cjs` 檢查重新開啟分頁及切換劇場後的選擇。
+
+兩個劇場的「逐句歌詞」和「逐句台詞」預設收合。按影片左側的按鈕可展開清單，點選其中一句即可跳轉。窄螢幕的按鈕位於影片下方。展開與收合都不會中斷播放。
 
 [鋒兄劇場](https://neweffects.vercel.app/theater.html#story) 收錄六部短片。四部佐賀故事以中文旁白搭配原曲，畫面上方顯示日文歌詞與繁中翻譯，下方顯示旁白。點選「逐句台詞」可跳到對應段落。
 

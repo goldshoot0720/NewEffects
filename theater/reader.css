@@ -1,5 +1,5 @@
 #versions button[hidden], .reading #screen, .reading .tools, .reading #plot,
-.reading .cueTitle, .reading .scroll {
+.reading #transcript {
   display: none;
 }
 .reading {
@@ -20,9 +20,9 @@
 .reading aside {
   align-self: start;
 }
-.reading #playlist {
-  max-height: 270px;
-  overflow-y: auto;
+.story #playlist {
+  max-height: none;
+  overflow: visible;
 }
 #readerTools, #bookFoot {
   display: flex;
@@ -31,7 +31,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
 }
-#readerTools select, #pagePicker, #bookFoot button {
+#readerTools select, #pagePicker, #bookFoot button, .bookNav button {
   min-height: 44px;
   padding: 0 14px;
   color: var(--accent);
@@ -136,6 +136,16 @@
 #bookPage:lang(en) .prose { letter-spacing: normal; line-height: 1.8; }
 #bookPage:lang(en) .readKicker { letter-spacing: normal; }
 #bookPage:lang(en) .readTitle { text-wrap: balance; }
+.readHead, .bookNav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.bookNav { margin-left: auto; }
+.bookNav button { font-size: 15px; }
+#reader :is(.bookNav, #bookFoot) button:enabled:hover { background: var(--silver); color: white; }
 .readKicker {
   font: 700 14px var(--system);
   letter-spacing: .1em;
@@ -169,6 +179,31 @@
   line-break: strict;
 }
 .prose p + p { margin-top: .72em; }
+.readJump {
+  scroll-margin-top: 112px;
+  cursor: pointer;
+  user-select: text;
+}
+.readJump[aria-disabled="true"] { cursor: auto; }
+.readSentence[aria-current] {
+  background: var(--tint);
+  color: var(--silver);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+@media (hover: hover) {
+  .readSentence[aria-disabled="false"]:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: .17em;
+  }
+  .illustration.readJump[aria-disabled="false"]:hover { filter: brightness(1.07); }
+}
+.illustration.readJump:focus-visible { outline-offset: -4px; }
+.comicFrame:has(.readSentence[aria-current]) {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
 .prose .illustration {
   float: right;
   width: 46%;
@@ -244,7 +279,7 @@
   padding: 18px 0;
   font-size: 16px;
 }
-#bookFoot button:disabled { opacity: .45; cursor: default; }
+#bookFoot button:disabled, .bookNav button:disabled { opacity: .45; cursor: default; }
 #bookFoot #nextPage {
   background: var(--accent);
   color: white;
@@ -288,7 +323,7 @@
   #versions:has(#novel:not([hidden])) svg { display: none; }
   #versions:has(#novel:not([hidden])) button { font-size: 14px; padding: 0 3px; }
   #bookFoot { gap: 4px; }
-  #readerTools select, #pagePicker, #bookFoot button { padding: 0 8px; }
+  #readerTools select, #pagePicker, #bookFoot button, .bookNav button { padding: 0 8px; }
   #pagePicker { gap: 6px; font-size: 14px; }
   #pagePicker svg { width: 17px; }
 }
@@ -335,7 +370,6 @@
   #playlist { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .layout { grid-template-columns: minmax(0,1fr); gap: 18px; }
   .scroll { height: 310px; flex: none; }
-  .reading #playlist { max-height: 210px; }
 }
 @media (max-width: 640px) {
   .wrap { width: calc(100% - 24px); }
@@ -344,7 +378,10 @@
   .heading:has(#novel:not([hidden])) #byline { margin-top: 4px; font-size: 14px; }
   .top { min-height: auto; padding-top: 5px; }
   header nav a { line-height: 36px; }
+  #readerTools { gap: 6px; }
   #readerTools select { padding-inline: 6px; }
+  #pagePicker { flex-basis: 100%; }
+  #readingMode { flex: 1; }
   #versions:has(#novel:not([hidden])) button { font-size: clamp(12px,3.7vw,15px); }
   .tools { margin-top: 10px; gap: 4px 8px; }
   #chapters { font-size: 16px; min-width: 0; }
@@ -354,6 +391,8 @@
   #bookIndex button { min-height: 48px; }
   #bookIndex:not([hidden]) { max-height: min(46dvh, 345px); }
   #bookPage { padding: 16px 12px; }
+  .readKicker { font-size: 13px; letter-spacing: normal; }
+  .bookNav button { font-size: 14px; }
   #bookFoot { padding: 12px 0 16px; }
   #bookFoot button { font-size: 15px; }
   .controls { padding: 0 5px 4px; }
