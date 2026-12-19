@@ -144,43 +144,45 @@ phrase(cut(4), .66, answer, level=.88)
 passage(cut(5), line(12) - .4, 'D G D A Bm G A', 'market', 1.05)
 phrase(cut(5), .47, [74, 78, 81, 78, 79, 76], 'pluck', 1.25)
 phrase(cut(6) + .11, .27, [71, 74, 78, 83, 86, 90], 'bell', .68)
-note(line(13), 'pluck', 50, .092, -.19)
+# A quiet, questioning figure under the thought. Only the win has three chimes.
+phrase(line(13) + .19, .5, [66, 69, 71, 73], 'bell', .44)
+note(line(14), 'pluck', 50, .092, -.19)
 for i, key in enumerate((74, 78, 86)):
-    note(line(13) + 1.01 + .68 * i, 'bell', key, .068, -.25 + .25 * i)
+    note(line(14) + 1.01 + .68 * i, 'bell', key, .068, -.25 + .25 * i)
 passage(cut(7), cut(9), 'G D/F# Em A D G A7', 'class', .9)
 phrase(cut(7), .6, [71, 69, 67, 62, 66, 69])
 phrase(cut(8), .51, [74, 78, 81, 86, 83, 81], 'bell', .86)
 
 # A ticking calendar, a pair of unworn shoes and the seventh year.
 passage(cut(9), cut(11), 'D A Bm F#m G D/F# Em A G A7', 'calendar', .81)
-phrase(line(20), .48, [74, 73, 71, 66, 64, 61], 'pluck')
+phrase(line(21), .48, [74, 73, 71, 66, 64, 61], 'pluck')
 passage(cut(11), cut(13), 'D F#m G Gm', 'rain', .77)
 shoes = [78, 76, 74, 73]
 phrase(cut(11) + .17, .72, shoes, 'bell', .66)
-passage(cut(13), line(28) - .53, 'Bm F#m Gm', 'rain', .73)
+passage(cut(13), line(29) - .53, 'Bm F#m Gm', 'rain', .73)
 phrase(cut(13), .74, [66, 64, 62], level=.62)
 
 # Leave the breakup to the rain. The father's solo is a lower, incomplete theme.
-passage(line(30), cut(17), 'Bm F#m G D/F# Em Asus', 'rain', .72)
-phrase(line(30), .75, [66, 64, 62, 57, 59, 57], level=.78)
+passage(line(31), cut(17), 'Bm F#m G D/F# Em Asus', 'rain', .72)
+phrase(line(31), .75, [66, 64, 62, 57, 59, 57], level=.78)
 passage(cut(17), cut(18), 'D G A', 'class', .76)
-phrase(line(34), .54, [74, 78, 81], 'bell', .79)
+phrase(line(35), .54, [74, 78, 81], 'bell', .79)
 passage(cut(18), cut(20), 'F#m Bm Em Gm', 'rain', .65)
-phrase(line(36), .91, [66, 64, 62, 57], level=.69)
+phrase(line(37), .91, [66, 64, 62, 57], level=.69)
 passage(cut(20), cut(21), 'D G D A', 'market', .79)
-phrase(line(39), .42, [74, 78, 81], 'pluck', 1.13)
+phrase(line(40), .42, [74, 78, 81], 'pluck', 1.13)
 
 # The child now plays the answer. Zhixuan's promise resolves the shoes motif.
 passage(cut(21), cut(24), 'D G D G Bm F#m G A D G Em A7 D G A', 'return', .83)
-phrase(line(42), .59, answer, 'bell', .87)
-phrase(line(44), .63, instrument='bell', level=.88)
-phrase(line(46), .55, [76, 74, 71, 69, 73, 76], 'pluck')
+phrase(line(43), .59, answer, 'bell', .87)
+phrase(line(45), .63, instrument='bell', level=.88)
+phrase(line(47), .55, [76, 74, 71, 69, 73, 76], 'pluck')
 passage(cut(24), cut(25), 'G Asus A7', 'return', 1)
-phrase(line(48), .42, [69, 73, 76, 81], 'bell', .77)
+phrase(line(49), .42, [69, 73, 76, 81], 'bell', .77)
 passage(cut(25), cut(26), 'D G D A', 'market', .72)
-phrase(line(50), .51, answer, 'pluck')
+phrase(line(51), .51, answer, 'pluck')
 passage(cut(26), cut(28), 'Bm F#m G Em D/F# G Asus A', 'rain', .74)
-phrase(line(54), .73, shoes + [74], 'bell', .73)
+phrase(line(55), .73, shoes + [74], 'bell', .73)
 passage(cut(28), cut(29), 'G A D', 'return', .92)
 
 # The wedding cadences in D before the ring turns back.
@@ -189,9 +191,9 @@ phrase(cut(29), .61, instrument='bell', level=1.08)
 phrase(cut(29) + 4.1, .59, answer)
 phrase(cut(30), .62, [79, 78, 76, 74, 78, 81], 'bell', .86)
 passage(cut(31), cut(32), 'D A G A7', 'market', .84)
-phrase(line(61), .43, [74, 78, 81, 86], 'pluck', .98)
+phrase(line(62), .43, [74, 78, 81, 86], 'pluck', .98)
 passage(cut(32), cut(33), 'G D/F# A7 D', 'return', .85)
-phrase(line(63), .77, instrument='bell', level=.92)
+phrase(line(64), .77, instrument='bell', level=.92)
 
 
 def turn_ring(at):
@@ -203,39 +205,51 @@ def turn_ring(at):
 
 # 2027. Reverse the opening, then repeat the school phrase in its original key.
 turn_ring(cut(33) - .23)
-passage(line(64), cut(35), 'G F#m Em Bm Gm Asus', 'rain', .73)
+passage(line(65), cut(35), 'G F#m Em Bm Gm Asus', 'rain', .73)
 turn_ring(cut(34) + .45)
 # The same school, night market and calendar score plays again up to the new outcome.
 start = round(cut(35) * RATE)
 length = round(cut(11) * RATE)
-assert round(cut(45) * RATE) == start + length
-reprise = music[:length].copy()
+# Skip the pause for Feng's private thought on the second visit.
+skip = length - round((cut(45) - cut(35)) * RATE)
+join = round(line(13) * RATE)
+reprise = np.concatenate((music[:join], music[join + skip:length]))
+fade = RATE // 25
+reprise[join - fade:join] *= np.linspace(1, 0, fade)[:, None]
+reprise[join:join + fade] *= np.linspace(0, 1, fade)[:, None]
+length = len(reprise)
 reprise[-RATE // 5:] *= np.linspace(1, 0, RATE // 5)[:, None]
 music[start:start + length] += reprise
 passage(cut(45), cut(47), 'D G Bm A G D/F# Em A G A7 D', 'return', .87)
-phrase(line(91), .63, answer, 'bell', .77)
-phrase(line(94), .67, shoes + [74], 'bell', .81)
-phrase(line(95), .45, [74, 78, 81, 86], level=.93)
+phrase(line(92), .63, answer, 'bell', .77)
+phrase(line(95), .67, shoes + [74], 'bell', .81)
+phrase(line(96), .45, [74, 78, 81, 86], level=.93)
 passage(cut(47), cut(49), 'D G Bm F#m Em A D G D', 'wedding', .91)
-phrase(line(96), .61, instrument='bell')
-phrase(line(98), .74, answer)
+phrase(line(97), .61, instrument='bell')
+phrase(line(99), .74, answer)
 
 # The same family moments return with the daughter calling Zhixuan Mum.
 passage(cut(49), cut(51), 'D G A D G A7', 'class', .82)
-phrase(line(100), .60, answer, 'bell', .87)
-phrase(line(102), .49, [69, 73, 76, 81], 'bell', .77)
+phrase(line(101), .60, answer, 'bell', .87)
+phrase(line(103), .49, [69, 73, 76, 81], 'bell', .77)
 passage(cut(51), cut(52), 'D G D A', 'market', .72)
-phrase(line(103), .51, answer, 'pluck')
+phrase(line(104), .51, answer, 'pluck')
 passage(cut(52), cut(53), 'G D/F# A7 D', 'return', .85)
-phrase(line(106), .65, instrument='bell', level=.92)
+phrase(line(107), .65, instrument='bell', level=.92)
 
 # 2007. A faster last turn, footsteps down the corridor, then silence for the punchline.
 turn_ring(cut(53) - .1)
-passage(line(107), cut(54), 'Bm A G A', 'calendar', .76)
+passage(line(108), cut(54), 'Bm A G A', 'calendar', .76)
 passage(cut(54), cut(55), 'D G A7', 'market', 1.08)
 phrase(cut(54), .39, [62, 66, 69, 74, 78, 81], 'pluck', 1.23)
-note(line(110) + .17, 'pluck', 57, .09, -.28)
-note(line(110) + .35, 'pluck', 50, .08, .27)
+note(line(111) + .17, 'pluck', 57, .09, -.28)
+note(line(111) + .35, 'pluck', 50, .08, .27)
+# Jiang's question rises, then the familiar classroom theme returns with the ring.
+phrase(cut(57) + .08, .42, [62, 69, 73], 'pluck', .83)
+passage(cut(58), cut(60), 'G D/F# Em A7', 'class', .78)
+phrase(line(114), .58, level=.76)
+phrase(line(115) + .21, .42, answer, 'bell', .69)
+# Leave the last retort exposed before the final cadence.
 phrase((edit['cues'][-1][1] + 6.5) / edit['fps'], .23, [78, 76, 74, 69], 'pluck', 1.15)
 for i, n in enumerate([38, 50, 57, 62, 66, 69, 74, 78, 81, 86]):
     note(duration - 3.73 + i * .071, 'bell' if i > 6 else 'piano', n, .068, (-1) ** i * .32)

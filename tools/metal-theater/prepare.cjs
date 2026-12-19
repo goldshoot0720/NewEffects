@@ -12,7 +12,7 @@ if (!Object.hasOwn(films, id)) throw new Error('Unknown film ' + id)
 const film = films[id].withLanguage?.(process.env.DUB) ?? films[id]
 if (process.env.DUB && film.withLanguage && film.language !== process.env.DUB) throw Error('Unknown dub: ' + process.env.DUB)
 if (id === 'engagement') {
-  film.cues = film.cues.map(([a, b, text, , who]) => [a, b, text, film.speakers[who], who])
+  film.cues = film.cues.map(([a, b, text, aside, who]) => [a, b, text, aside || film.speakers[who], who])
 }
 if (process.env.EDITION === 'art') {
   film.camera = film.art.camera

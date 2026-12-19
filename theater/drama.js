@@ -478,8 +478,10 @@ function createDramaRenderer(data, getSheet, tools) {
         wide = n > 2,
         hero = shot % n
       const focus = n === 1 || (!wide && shot % 3 === 1 && !cast.includes('J'))
+      const dialogue = data.speakers && data.cues.findLast(([start]) => start <= frame)
+      const thinking = dialogue?.[3] && frame < dialogue[1]
       const lead = data.speakers
-        ? data.cues.findLast(([start]) => start <= frame)?.[4]
+        ? dialogue?.[4]
         : { 54: 'B', 58: 'T', 70: 'T', 74: 'F' }[data.track]
       const who = cast.includes(lead) ? cast.indexOf(lead) : hero
       const left = n === 1 ? shot % 4 !== 3 : who === 0
@@ -512,10 +514,10 @@ function createDramaRenderer(data, getSheet, tools) {
           x,
           data.songCaptions ? 568 : wide ? 582 : focus ? 665 : 565,
           data.speakers ? (wide ? .94 : focus ? 1.33 : 1.17) * (cast[i] === 'P' ? .77 : 1) : size,
-          data.speakers ? (i !== who ? 'wait' : 'speak') : pose,
+          data.speakers ? (i !== who || thinking ? 'wait' : 'speak') : pose,
           i * 0.81,
           x < 640 ? 1 : -1,
-          cast[i] === 'J' || object === 'coins' ? 'shock' : cast.includes('J') ? 'mad'
+          cast[i] === 'J' || object === 'coins' ? 'shock' : cast.includes('J') && object !== 'rings' ? 'mad'
             : data.speakers && stage === 'night' ? 'sigh' : 'happy',
           data.speakers ? .52 : 1,
         )

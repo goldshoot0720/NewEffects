@@ -104,13 +104,20 @@ jobs:
           id=com.goldshoot0720.neweffects
           xcrun simctl launch --console "$device" "$id" > "$RUNNER_TEMP/launch.log" 2>&1 &
           process=$!
-          sleep 15
+          # Slow simulator boots may initially show SpringBoard. Wait for the actual view.
+          for attempt in {1..50}; do
+            grep -q 'NewEffects theater ready' "$RUNNER_TEMP/launch.log" && break
+            kill -0 "$process" 2>/dev/null || break
+            sleep 3
+          done
+          sleep 5
           xcrun simctl io "$device" screenshot "$RUNNER_TEMP/home.png"
           tail -100 "$RUNNER_TEMP/launch.log"
           if ! kill -0 "$process" 2>/dev/null; then
             find "$HOME/Library/Logs/DiagnosticReports" -name 'NewEffects*.ips' -exec head -c 3500 {} \;
             exit 1
           fi
+          grep -q 'NewEffects theater ready' "$RUNNER_TEMP/launch.log"
           xcrun simctl terminate "$device" "$id"
           ditto -c -k --keepParent "$bundle" packages/NewEffects-ios-simulator-arm64.zip
       - uses: actions/upload-artifact@v4

@@ -35,7 +35,7 @@
   const requested = new URLSearchParams(location.search).get('version')
   const clock = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')
   const textOf = (film, row) => {
-    const name = film.speakers?.[row[4]]
+    const name = film.speakers && (row[3] || film.speakers[row[4]])
     const words = (film.fps === 24 ? row.slice(2).join('|') : row[2])
       .replaceAll('|', '　').replaceAll('\n', film.language === 'en' ? ' ' : '')
     return name ? name + '　' + words : words
@@ -444,13 +444,19 @@
     const original = theaterFilms[id]
     const next = original.withLanguage?.(requestedLanguage) ?? original
     if (key === id && film.language === next.language) return
-    if (key && key !== id && isBook(version)) {
+    if (key && key !== id) {
+      // A shared time or page belongs only to the episode it came with.
       const url = new URL(location.href)
       url.searchParams.delete('page')
+      url.searchParams.delete('t')
       history.replaceState(history.state, '', url)
     }
     // Several rapid changes may happen before the next soundtrack has loaded.
-    const resume = key === id ? pending || { time: media.currentTime, playing: !media.paused } : null
+    const offset = Number(new URLSearchParams(location.search).get('t'))
+    let resume = key === id ? pending || { time: media.currentTime, playing: !media.paused } : null
+    if (!key && !isBook(version) && offset > 0 && offset < next.seconds) {
+      resume = { time: offset, playing: false }
+    }
     media.pause()
     clearAudio()
     cancelAnimationFrame(request)

@@ -10,7 +10,7 @@ const src = [...html.matchAll(/src="(theater\/[\w-]+\.js)"/g)].map(m => m[1])
 const program = src.slice(0, src.indexOf('theater/player.js')).map(f => fs.readFileSync(f, 'utf8')).join('\n')
 const { films, books } = vm.runInNewContext(program + '\n;({films:theaterFilms, books:theaterBooks})')
 const soundtracks = new Set()
-for (const [id, pages, lines] of [['exam', 16, 25], ['engagement', 14, 111]]) {
+for (const [id, pages, lines] of [['exam', 16, 25], ['engagement', 15, 116]]) {
   const original = films[id]
   assert.equal(original.withLanguage('zh-TW'), original)
   assert.equal(original.withLanguage('unknown'), original)
@@ -39,8 +39,13 @@ for (const [id, pages, lines] of [['exam', 16, 25], ['engagement', 14, 111]]) {
       assert.ok(chapter.trim())
     })
     if (id === 'engagement') {
+      assert.equal(film.cues.at(-4)[4], 'J')
+      assert.match(film.cues.at(-2)[2], /fiancée|婚約者|未婚妻/)
+      assert.match(film.cues.at(-1)[2], /first love|初恋|初戀/)
       const words = film.cues.map(c => c[2])
-      assert.deepEqual(words.slice(67, 89), words.slice(0, 22))
+      assert.deepEqual(Array.from(words.slice(68, 90)), [...words.slice(0, 12), ...words.slice(13, 23)])
+      assert.ok(film.cues[12][3] && film.cues[12][4] === 'F')
+      assert.equal(words.filter(word => word === words[12]).length, 1)
       assert.equal(film.cards[0][3], film.cards[2][3])
       assert.match(film.cards[1][3], /2027/)
       assert.match(film.cards[3][3], /2007/)

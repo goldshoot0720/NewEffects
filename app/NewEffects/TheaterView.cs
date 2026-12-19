@@ -29,6 +29,8 @@ public sealed class TheaterView : UserControl
 
     public TheaterView()
     {
+        // Let the top level apply the system insets once, including on rotation.
+        TopLevel.SetAutoSafeAreaPadding(this, true);
         Grid.SetRow(main, 1);
         shell.Children.Add(bar);
         shell.Children.Add(main);
@@ -39,22 +41,16 @@ public sealed class TheaterView : UserControl
             top = TopLevel.GetTopLevel(this);
             if (top == null) return;
             top.BackRequested += Back;
-            if (top.InsetsManager is { } insets)
-            {
-                shell.Margin = insets.SafeAreaPadding;
-                insets.SafeAreaChanged += InsetsChanged;
-            }
         };
         DetachedFromVisualTree += (_, _) =>
         {
             if (top != null) top.BackRequested -= Back;
-            if (top?.InsetsManager is { } insets) insets.SafeAreaChanged -= InsetsChanged;
         };
+#if DEBUG
+        if (OperatingSystem.IsIOS()) Loaded += (_, _) => Console.WriteLine("NewEffects theater ready");
+#endif
         Home();
     }
-
-    void InsetsChanged(object? sender, EventArgs args) =>
-        shell.Margin = top?.InsetsManager?.SafeAreaPadding ?? default;
 
     void Back(object? sender, RoutedEventArgs args)
     {

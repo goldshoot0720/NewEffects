@@ -4,7 +4,8 @@
   const dubs = {
     en: {
       label: "英語", title: "The Broken Engagement",
-      speakers: { Z: "Zhixuan", F: "Feng", P: "Little Penguin" },
+      speakers: { Z: "Zhixuan", F: "Feng", P: "Little Penguin", J: "Jiang" },
+      thought: ["This is incredible! Could Zhixuan\nbe bringing me good fortune?", "Feng (thinking)"],
       labels: ["The Broken Engagement", "Parallel Timeline I", "Parallel Timeline II", "Finale"],
       cards: ["The End?!", "Back to 2027", "Back to 2007", "The End!!!"],
       scenes: [
@@ -32,6 +33,8 @@
         ["Sit Between Us", "A Family of Three"],
         ["Back to 2007", "Graduation Eve"],
         ["Class Nine, Number One", "Jiang"],
+        ["Who Are You?", "Class Nine"],
+        ["His Future Fiancée", "Feng’s First Love"],
       ],
       lines: [
         "Twenty years after graduation,\nI was back in homeroom.",
@@ -123,11 +126,16 @@
         "I didn't even grab my yearbook.\nI ran straight to Class Nine.",
         "Class Nine, number one! Jiang!",
         "If it weren't for you,\nI wouldn't have had to wait till 2027!",
+        "Who are you, anyway?",
+        "I was in Feng’s class\nin our first year of high school.",
+        "And I’m his future fiancée.",
+        "You’re just his first love.",
       ],
     },
     ja: {
       label: "日語", title: "婚約破棄",
-      speakers: { Z: "芷萱", F: "鋒兄", P: "小ペンギン" },
+      speakers: { Z: "芷萱", F: "鋒兄", P: "小ペンギン", J: "江さん" },
+      thought: ["すごい！芷萱が俺に金運を\n運んでくれてるのか？", "鋒兄（心の声）"],
       labels: ["婚約破棄", "パラレルワールド Ⅰ", "パラレルワールド Ⅱ", "大団円"],
       cards: ["完結？！", "2027年へ", "2007年へ", "完！！！"],
       scenes: [
@@ -155,6 +163,8 @@
         ["真ん中に座って", "三人家族"],
         ["2007年へ", "卒業式の前日"],
         ["九組一番", "江さん"],
+        ["あなた、誰なの？", "九組の教室"],
+        ["未来の婚約者", "鋒兄の初恋"],
       ],
       lines: [
         "卒業から二十年。高一の教室に戻った。",
@@ -246,11 +256,16 @@
         "卒業アルバムも受け取らず、九組に走った。",
         "９組１番、江さん！",
         "あんたさえいなきゃ、\nこっちは2027年まで待たずに済んだのよ！",
+        "あなた、いったい誰なの？",
+        "私は高一のとき、鋒兄と同じクラスだったのよ。",
+        "それに、鋒兄の未来の婚約者でもあるの。",
+        "あんたは鋒兄の初恋の人にすぎないわ。",
       ],
     },
     yue: {
       label: "粵語", title: "退婚流",
-      speakers: { Z: "芷萱", F: "鋒兄", P: "小企鵝" },
+      speakers: { Z: "芷萱", F: "鋒兄", P: "小企鵝", J: "江同學" },
+      thought: ["真係咁神奇？唔通芷萱旺我財運？", "鋒兄（心諗）"],
       labels: ["退婚流", "平行時空 Ⅰ", "平行時空 Ⅱ", "全劇終"],
       cards: ["完結？！", "返到 2027 年", "返到 2007 年", "完！！！"],
       scenes: [
@@ -278,6 +293,8 @@
         ["坐我哋中間", "一家三口"],
         ["返到 2007 年", "畢業前一日"],
         ["九班一號", "江同學"],
+        ["你究竟係邊個呀？", "九班課室"],
+        ["將來嘅未婚妻", "鋒兄嘅初戀"],
       ],
       lines: [
         "高中畢業廿年，我返到高一嗰間課室。",
@@ -369,15 +386,20 @@
         "我連畢業紀念冊都冇攞，拔腳就跑去九班。",
         "九班一號，江同學！",
         "當年要係冇你，老娘就唔使等到2027年啦！",
+        "你究竟係邊個呀？",
+        "我同鋒兄高一嗰陣係同班同學嚟㗎，",
+        "仲係鋒兄將來嘅未婚妻添。",
+        "而你只不過係鋒兄嘅初戀咋。",
       ],
     },
   }
   original.language = 'zh-TW'
   original.withLanguage = (language) => {
     if (!Object.hasOwn(dubs, language)) return original
-    const { label, title, speakers, labels, cards, scenes, lines } = dubs[language]
+    const { label, title, speakers, thought, labels, cards, scenes, lines } = dubs[language]
     // The 2027 timeline repeats the reunion through the seven-year agreement.
     const script = [...lines.slice(0, 67), ...lines.slice(0, 22), ...lines.slice(67)]
+    script.splice(12, 0, thought[0])
     const headings = [...scenes.slice(0, 18), ...scenes.slice(1, 5), ...scenes.slice(18)]
     const titles = [labels[0], labels[1], labels[1], labels[2], labels[3]]
     const endings = [cards[0], cards[1], cards[0], cards[2], cards[3]]
@@ -386,8 +408,7 @@
       language, title, speakers,
       subtitle: '退婚流　' + label + '配音與字幕',
       audio: 'theater/engagement/sound-' + language + '.m4a',
-      release: 'pv-feng-engagement-languages-2026-12-19',
-      cues: original.cues.map(([a, b, , , who], i) => [a, b, script[i], '', who]),
+      cues: original.cues.map(([a, b, , aside, who], i) => [a, b, script[i], aside ? thought[1] : '', who]),
       cards: original.cards.map(([a, b], i) => [a, b, titles[i], endings[i]]),
       chapters: original.chapters.map(([t, , story, stage, cast, prop], i) =>
         [t, headings[i][0], story, stage, cast, prop, headings[i][1]]),

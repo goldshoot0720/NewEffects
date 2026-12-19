@@ -16,10 +16,10 @@ const duration = Number(execFileSync('ffprobe', [
   '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', 'theater/engagement/sound.m4a',
 ]))
 assert(Math.abs(duration * fps - frames) < 1, 'soundtrack and pictures must end together')
-assert.equal(panels.length, 56)
+assert.equal(panels.length, 60)
 assert.equal(art.camera.length, panels.length)
-assert.equal(cues.length, 111)
-assert.equal(chapters.length, 28)
+assert.equal(cues.length, 116)
+assert.equal(chapters.length, 30)
 assert.equal(panels[0], 0)
 assert.deepEqual(panels, art.frames)
 for (const name of art.names) assert(fs.statSync('theater/engagement/' + name + '.webp').size > 0)
@@ -61,14 +61,25 @@ assert.match(firstTimeline, /2027 年.*高中畢業二十年.*我連續中了三
 assert.doesNotMatch(firstTimeline, /2007 年|畢業前夕|江同學/)
 assert.match(text(panels[52], frames), /2007 年.*畢業前夕.*九班一號，江同學！當初要是如果沒有你，老娘就不需要等到 2027 年！/)
 assert(chapters.at(-1)[4].includes('J'))
-// In 2027 their choices stay the same through the proposal and seven-year agreement.
+assert.equal(film.speakers.J, '江同學')
+assert.equal(Array.from(cues.slice(-4), cue => cue[4]).join(''), 'JZZZ')
+assert.equal(text(panels[56], cards.at(-1)[0]),
+  '你到底是誰？我可是鋒兄的高一同班同學，同時也是鋒兄未來的未婚妻。而你只不過是鋒兄的初戀而已。')
+// The private thought is heard only during the original visit, before the amount.
+assert.equal(cues.filter(cue => cue[3]).length, 1)
+assert.equal(cues[12][3], '鋒兄（心裡話）')
+assert.match(text(0, panels[6]), /多少？真是太神奇了！莫非芷萱對我帶財？我連續中了三次，每次十五萬！/)
+assert.match(firstTimeline, /多少？我連續中了三次，每次十五萬！/)
+assert.doesNotMatch(firstTimeline, /帶財/)
+const pause = panels[6] - (panels[40] - panels[34])
 for (let i = 0; i < 10; i++) {
-  assert.equal(panels[34 + i] - panels[34], panels[i])
+  assert.equal(panels[34 + i] - panels[34], panels[i] - (i >= 6 ? pause : 0))
   assert.deepEqual(art.camera[34 + i], art.camera[i])
 }
 for (let i = 0; i < 22; i++) {
-  const [a, b, ...line] = cues[67 + i]
-  assert.deepEqual([a - panels[34], b - panels[34], ...line], Array.from(cues[i]))
+  const [a, b, ...line] = cues[68 + i]
+  const delta = i < 12 ? 0 : pause
+  assert.deepEqual([a - panels[34] + delta, b - panels[34] + delta, ...line], Array.from(cues[i < 12 ? i : i + 1]))
 }
 const reprise = text(panels[48], panels[52])
 assert.match(reprise, /女兒小企鵝.*媽媽，第一排.*媽媽，明天的便當.*坐我們中間/)

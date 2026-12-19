@@ -61,10 +61,10 @@ async function test(browser) {
   assert.equal(await where('pageStatus').innerText(), '4 / 16')
   await page.locator('#playlist a[href="#engagement"]').tap()
   await page.waitForSelector('#reader[data-book="engagement"]')
-  assert.equal(await where('pageStatus').innerText(), '1 / 14')
+  assert.equal(await where('pageStatus').innerText(), '1 / 15')
   await where('nextPage').tap()
   await where('novel').tap()
-  assert.equal(await where('pageStatus').innerText(), '2 / 14')
+  assert.equal(await where('pageStatus').innerText(), '2 / 15')
   assert.deepEqual(errors, [])
   console.log('OK', sizes.length, 'viewports, fullscreen fallback, captions, swipe, format and title changes')
 }

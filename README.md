@@ -41,7 +41,7 @@
 
 | 作品 | 配音與字幕 | 繁中閱讀 | 下載 |
 | --- | --- | --- | --- |
-| 退婚流 | [國語](https://neweffects.vercel.app/theater.html#engagement) · [英語](https://neweffects.vercel.app/theater.html?lang=en#engagement) · [日語](https://neweffects.vercel.app/theater.html?lang=ja#engagement) · [粵語](https://neweffects.vercel.app/theater.html?lang=yue#engagement) | [14 章小說](https://neweffects.vercel.app/theater.html?version=novel#engagement) · [14 頁漫畫](https://neweffects.vercel.app/theater.html?version=comic#engagement) | [多語影片、音訊與字幕](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-engagement-languages-2026-12-19) |
+| 退婚流 | [國語](https://neweffects.vercel.app/theater.html#engagement) · [英語](https://neweffects.vercel.app/theater.html?lang=en#engagement) · [日語](https://neweffects.vercel.app/theater.html?lang=ja#engagement) · [粵語](https://neweffects.vercel.app/theater.html?lang=yue#engagement) | [15 章小說](https://neweffects.vercel.app/theater.html?version=novel#engagement) · [15 頁漫畫](https://neweffects.vercel.app/theater.html?version=comic#engagement) | [多語影片、音訊與字幕](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-engagement-2026-12-19-v5) |
 | 高考三級資訊處理榜首鋒兄小劇場 | [國語](https://neweffects.vercel.app/theater.html#exam) · [英語](https://neweffects.vercel.app/theater.html?lang=en#exam) · [日語](https://neweffects.vercel.app/theater.html?lang=ja#exam) · [粵語](https://neweffects.vercel.app/theater.html?lang=yue#exam) | [16 章小說](https://neweffects.vercel.app/theater.html?version=novel#exam) · [16 頁漫畫](https://neweffects.vercel.app/theater.html?version=comic#exam) | [多語影片、音訊與字幕](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-exam-languages-2026-12-19) |
 
 切換配音會保留播放時間。從影片切到小說或漫畫時會開啟對應章節。觸控螢幕可左右滑動翻頁，也能用鍵盤方向鍵或頁尾按鈕。連結中的 `page=3` 代表第三章或第三頁。
@@ -52,14 +52,14 @@
 
 | 線上播放 | 故事 | MP4 下載 |
 | --- | --- | --- |
-| [退婚流](https://neweffects.vercel.app/theater.html#engagement) | 訂婚第七年，鋒兄和芷萱因沒能生育而退婚。多年後，小企鵝為芷萱留了第一排的位子。第一次回到 2027 年，重逢和訂婚一如當年，這回芷萱生下了小企鵝。戒指再一轉，芷萱回到了 2007 年。 | [三版本、國語配音與配樂](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-engagement-2026-12-19-v4) |
+| [退婚流](https://neweffects.vercel.app/theater.html#engagement) | 訂婚第七年，鋒兄和芷萱因沒能生育而退婚。多年後，小企鵝為芷萱留了第一排的位子。第一次回到 2027 年，重逢和訂婚一如當年，這回芷萱生下了小企鵝。戒指再一轉，芷萱回到 2007 年，在九班教室向江同學亮出戒指。 | [三版本、國語配音與配樂](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-engagement-2026-12-19-v5) |
 | [高考三級資訊處理榜首鋒兄小劇場](https://neweffects.vercel.app/theater.html#exam) | 高考三級變成越野拉力賽，跟著名次和賽道看鋒兄如何超車。 | [程式碼](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-theater-code-2026-12-14)・[圖片與 Metal](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-theater-2026-12-14-v2) |
 | [ドライブイン鳥](https://neweffects.vercel.app/theater.html#tori) | 三位單車旅人循著炭火的香氣，走進佐賀路邊的烤雞小店。 | [三版本](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-drive-in-tori-story-zh) |
 | [イカの魂無駄にはしない](https://neweffects.vercel.app/theater.html#ika) | 老師傅咬下一口魷魚絲，想起小魷魚告別家鄉的那一天。 | [三版本](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-ika-no-tamashii-story-zh) |
 | [DEAD or RAP！！！](https://neweffects.vercel.app/theater.html#rap) | 兩位歌手爭奪麥克風，最後一排的銀髮觀眾也站起來接唱。 | [三版本](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-dead-or-rap-story-zh) |
 | [サガ・アーケードラップ](https://neweffects.vercel.app/theater.html#arcade) | 深夜的商店街，三個男孩和背吉他的女孩把試音變成街頭演唱會。 | [三版本](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-saga-arcade-rap-story-zh) |
 
-《退婚流》的原創配樂〈幫妳留了位子〉用六個音串起重逢、女兒的邀請和婚禮，婚戒倒轉時旋律也跟著逆行。純配樂與影片等長，可下載 [M4A](https://github.com/goldshoot0720/NewEffects/releases/download/pv-feng-engagement-2026-12-19-v4/feng-engagement-score.m4a) 或 [無損 FLAC](https://github.com/goldshoot0720/NewEffects/releases/download/pv-feng-engagement-2026-12-19-v4/feng-engagement-score.flac)。
+《退婚流》的原創配樂〈幫妳留了位子〉用六個音串起重逢、女兒的邀請和婚禮，婚戒倒轉時旋律也跟著逆行。純配樂與影片等長，可下載 [M4A](https://github.com/goldshoot0720/NewEffects/releases/download/pv-feng-engagement-2026-12-19-v5/feng-engagement-score.m4a) 或 [無損 FLAC](https://github.com/goldshoot0720/NewEffects/releases/download/pv-feng-engagement-2026-12-19-v5/feng-engagement-score.flac)。
 
 ### 播放與切換版本
 
