@@ -1,10 +1,11 @@
 using Avalonia.iOS;
 using Foundation;
-using NewEffects;
 using UIKit;
 
-[Register("AppDelegate")]
-public sealed class AppDelegate : AvaloniaAppDelegate<TheaterApp> { }
+namespace NewEffects.iOS;
+
+[Register("NewEffectsAppDelegate")]
+public partial class AppDelegate : AvaloniaAppDelegate<TheaterApp> { }
 
 public static class Program
 {

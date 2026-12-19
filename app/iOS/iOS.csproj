@@ -4,6 +4,8 @@
     <TargetFramework>net10.0-ios</TargetFramework>
     <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
     <AssemblyName>NewEffects.iOS</AssemblyName>
+    <!-- Register the concrete delegate at build time, including simulator builds. -->
+    <Registrar>managed-static</Registrar>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../NewEffects/NewEffects.csproj" />

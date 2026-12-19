@@ -86,7 +86,7 @@ jobs:
         if: matrix.target == 'ios'
         timeout-minutes: 15
         run: |
-          dotnet build app/iOS/iOS.csproj -c Debug -r iossimulator-arm64 -p:UseInterpreter=true -p:TrimMode=copy
+          dotnet build app/iOS/iOS.csproj -c Debug -r iossimulator-arm64 -p:UseInterpreter=true
       - name: Boot iPhone
         if: matrix.target == 'ios'
         timeout-minutes: 9
