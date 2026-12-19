@@ -193,11 +193,25 @@ struct Show : Cast {
     if (frame >= credits) finale(f.endTitle, f.credit, 576, sat((frame - credits) / 15.f));
   }
   void captions() {
+    if (frame < f.openingEnd) {
+      d.put(7, {X, 447}, X, 273, 0x100c26);
+      d.txt(f.welcome, X, 295, 28, Gold, W - 130);
+      d.txt(f.title, X, 393, 92, White, W - 130);
+      d.box(X, 476, 610, 2, 0xe5ab8b);
+      for (int i = 1; i <= 3; ++i) {
+        const auto &row = f.cues.at(i);
+        d.txt(row.line, X, 540 + 51 * (i - 1), 37, frame >= row.a && frame < row.b ? Gold : White, W - 120);
+      }
+      return;
+    }
     for (const auto &card : f.cards) {
       if (frame < card.a || frame >= card.b) continue;
       d.put(7, {X, 586}, X, 134, 0x100c26);
-      d.txt(card.extra, X, 530, 32, Gold, W - 150);
-      d.txt(card.line, X, 608, 76, White, W - 150);
+      const bool teaser = !f.continueText.empty() && (&card == &f.cards[0] || &card == &f.cards[2]);
+      if (teaser && singing() && lyric->line == f.continueText)
+        d.txt(lyric->line, X, 666, 33, White, W - 115);
+      d.txt(card.extra, X, teaser ? 491 : 530, 32, Gold, W - 150);
+      d.txt(card.line, X, teaser ? 566 : 608, 76, White, W - 150);
       return;
     }
     if (!lyric)
@@ -208,7 +222,7 @@ struct Show : Cast {
       const bool two = rows.size() == 2;
       d.put(7, {X, 602}, X, 118, 0x100c26);
       d.txt(c.extra, X, two ? 537 : 572, 30,
-            c.who == "P" ? Gold : c.who == "F" ? Aqua : c.who == "J" ? 0xb7cfff : 0xffb8c4, 240);
+            (c.who == "P" || c.who == "N") ? Gold : c.who == "F" ? Aqua : c.who == "J" ? 0xb7cfff : 0xffb8c4, 240);
       for (int i = 0; i < int(rows.size()); ++i)
         d.txt(rows[i], X, two ? 594 + i * 55 : 635, two ? 43 : 46, White, W - 115);
       return;
@@ -325,7 +339,44 @@ struct Show : Cast {
       d.txt(f.title, X, 614, 65, White, W - 130);
     }
   }
+  void album() {
+    const int elapsed = frame - f.albumStart;
+    const int page = min(elapsed / f.albumStep, (int(f.album.size()) - 1) / 2);
+    const int first = 2 * page, count = min(2, int(f.album.size()) - first);
+    d.box(X, 360, W, 720, 0x382033, 0, 0, Ink, 0x110f20);
+    for (int j = 0; j < 52; ++j)
+      d.oval((353 * j + 24) % 1280, fmod(271 * j + 1440 - elapsed * (.13f + (j % 5) * .08f), 720.f),
+             1.6f, 1.6f, Gold, 0, Ink, 0, .33f);
+    const bool showCast = frame < f.castEnd;
+    const float titleY = showCast ? 53 : 88;
+    if (showCast)
+      for (int j = 0; j < int(f.albumSubtitle.size()); ++j)
+        d.txt(f.albumSubtitle[j], X, 111 + j * 41, 32, 0xffe3bd, W - 110);
+    d.txt(f.albumTitle, X, titleY, 56, 0xfff2d9, W - 130);
+    for (int side : {-1, 1}) d.box(X + side * 273, titleY, 250, 1.5f, 0xcc9671);
+    for (int j = 0; j < count; ++j) {
+      const auto &photo = f.album.at(first + j);
+      (j ? d.secondPaintingIndex : d.paintingIndex) = photo.index;
+      const int side = count == 1 ? 0 : (j ? 1 : -1);
+      d.push(X + 298 * side, 361, 1, .023f * side);
+      d.box(0, 0, 562, 324, 0xfff6e6);
+      auto &quad = d.put(8 + j, {0, 0}, 272, 153, 0);
+      quad.u = photo.left;
+      quad.v = photo.top;
+      quad.w = photo.width;
+      quad.h = photo.height;
+      d.pop();
+    }
+    d.txt(showCast ? "演員表" : f.writer, X, 580, 38, 0xfff3df, W - 115);
+    d.txt(showCast ? f.castLine : f.production, X, 643, 31, 0xf6cca8, W - 110);
+    const float edge = min(elapsed, int(f.length * f.fps) - frame) / 10.f;
+    d.box(X, 360, W, 720, 0x110f20, 0, 0, Ink, 0, 1 - sat(edge));
+  }
   void run() {
+    if (!f.album.empty() && frame >= f.albumStart) {
+      album();
+      return;
+    }
     if (!f.camera.empty())
       illustrated();
     else if (!f.scenes.empty())

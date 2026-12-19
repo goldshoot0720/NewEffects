@@ -10,25 +10,31 @@ assert(files.indexOf('theater/engagement.js') < files.indexOf('theater/player.js
 const program = files.slice(0, files.indexOf('theater/player.js')).map(file => fs.readFileSync(file, 'utf8')).join('\n')
 const film = vm.runInNewContext(program + '\ntheaterFilms.engagement')
 assert(film.story && film.title === '退婚流')
-const { panels, chapters, cues, art, fps } = film
+const { panels, chapters, art, fps, credits } = film
+const cues = film.cues.filter(cue => !cue[5])
 const frames = Math.ceil(film.seconds * fps)
 const duration = Number(execFileSync('ffprobe', [
   '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', 'theater/engagement/sound.m4a',
 ]))
 assert(Math.abs(duration * fps - frames) < 1, 'soundtrack and pictures must end together')
-assert.equal(panels.length, 60)
-assert.equal(art.frames.length, 73)
+assert.equal(panels.length, 70)
+assert.equal(art.frames.length, 91)
 assert.equal(art.camera.length, art.frames.length)
-assert.equal(cues.length, 116)
-assert.equal(chapters.length, 30)
+assert.equal(cues.length, 131)
+assert.equal(chapters.length, 36)
+for (const i of [4, 21]) {
+  assert.equal(chapters[i][5], 'calendar')
+  assert.match(chapters[i][2], /2027 年 13 月 32 日/)
+}
+assert(cues.some(cue => cue[2] === '你問我，男主角是同一個人嗎？！' && cue[4] === 'Z'))
 assert.equal(panels[0], 0)
 assert(panels.every(frame => art.frames.includes(frame)))
 const pictureAt = frame => art.camera[art.frames.findLastIndex(start => start <= frame)]
-assert.deepEqual(pictureAt(cues[90][0]), pictureAt(2325))
-assert.deepEqual(pictureAt(cues[91][0] - 1), pictureAt(2325))
+assert.deepEqual(pictureAt(cues[90][0]), pictureAt(panels[10]))
+assert.deepEqual(pictureAt(cues[91][0] - 1), pictureAt(panels[10]))
 assert.equal(art.names[pictureAt(cues[91][0])[0]], 'together')
-assert.equal(art.names[pictureAt(701)[0]], 'desks')
-assert.equal(art.names[pictureAt(1165)[0]], 'windfall')
+assert.equal(art.names[pictureAt(cues[7][0])[0]], 'desks')
+assert.equal(art.names[pictureAt(cues[13][0])[0]], 'windfall')
 for (const name of art.names) assert(fs.statSync('theater/engagement/' + name + '.webp').size > 0)
 assert(fs.existsSync('theater/metal/engagement.webp'))
 assert(art.names.includes(film.poster[0]))
@@ -47,7 +53,7 @@ cues.forEach(([a, b, words, , who], i) => {
   assert(words && film.speakers[who])
   assert(a >= (cues[i - 1]?.[1] ?? 0) && a < b && b <= frames)
   const scene = chapters.findLast(([start]) => start <= a / fps)
-  assert(scene[4].includes(who), scene[1] + ' / ' + words)
+  assert(who === 'N' || scene[4].includes(who), scene[1] + ' / ' + words)
 })
 // Both false endings and the final card must survive seeking and fit between lines.
 const { cards } = film
@@ -62,18 +68,19 @@ assert.equal(cards[0][1], panels[32])
 assert.equal(cards[1][0], panels[32])
 assert.equal(cards[2][1], panels[52])
 assert.equal(cards[3][0], panels[52])
-assert.equal(cards[4][1], frames)
+assert.equal(cards[4][1], credits.start)
 
 const text = (from, to) => cues.filter(([a]) => a >= from && a < to).map(cue => cue[2]).join('')
 assert.match(text(0, panels[32]), /我連續中了三次，每次十五萬！.*訂婚第七年.*退婚吧.*另一個女人.*女兒.*她媽媽就走了.*我願意當她的繼母.*我答應妳/)
+assert.equal(text(panels[17], panels[18]), '但是沒有想到，女兒還沒滿周歲，她媽媽就走了。拉著行李箱，一去就沒回來。')
 const firstTimeline = text(panels[32], panels[52])
 assert.match(firstTimeline, /2027 年.*高中畢業二十年.*我連續中了三次，每次十五萬！.*訂婚.*做人成功.*我們結婚.*生下了小企鵝.*親媽/)
 assert.doesNotMatch(firstTimeline, /2007 年|畢業前夕|江同學/)
 assert.match(text(panels[52], frames), /2007 年.*畢業前夕.*九班一號，江同學！當初要是如果沒有你，老娘就不需要等到 2027 年！/)
-assert(chapters.at(-1)[4].includes('J'))
+assert(chapters.at(-2)[4].includes('J'))
 assert.equal(film.speakers.J, '江同學')
-assert.equal(Array.from(cues.slice(-4), cue => cue[4]).join(''), 'JZZZ')
-assert.equal(text(panels[56], cards.at(-1)[0]),
+assert.equal(Array.from(cues.slice(115, 119), cue => cue[4]).join(''), 'JZZZ')
+assert.equal(text(panels[56], panels[60]),
   '你到底是誰？我可是鋒兄的高一同班同學芷萱，同時也是鋒兄未來的未婚妻。而你只不過是鋒兄的初戀而已。')
 assert.match(text(0, panels[4]), /你要不要跟我交往？我看這個女人瘋了吧！我看還是交由偏財運來決定吧。比起偏財運，那你幹嘛把兩張桌子併在一起？/)
 assert.match(firstTimeline, /你要不要跟我交往？我看還是交由偏財運來決定吧。比起偏財運，那你幹嘛把兩張桌子併在一起？/)
@@ -110,4 +117,31 @@ for (const [i, source] of [20, 21, 24, 31].entries()) {
 assert(chapters.every(([start, , , , cast]) => !cast.includes('P') ||
   (start >= panels[16] / fps && start < panels[32] / fps) ||
   (start >= panels[48] / fps && start < panels[52] / fps)))
+assert.equal(cues[97][3], '')
+assert.equal(cues[119][4], 'N')
+assert.match(cues[119][2], /撞見芷萱/)
+assert.deepEqual(cues.slice(122, 128).map(c => c.slice(2)), cues.slice(113, 119).map(c => c.slice(2)))
+assert.match(cues.at(-1)[2], /莫非一定要是 2027 年/)
+const announcements = film.cues.filter(c => c[5])
+assert(announcements.every(c => c[4] === 'N'))
+assert.equal(announcements.filter(c => c[5] === 'continue').length, 2)
+assert.deepEqual(Array.from(announcements.filter(c => c[5].startsWith('year')), c => c[2]),
+  ['平行時空，回到 2027 年。', '平行時空，回到 2007 年。'])
+for (const [i, kind] of ['continue', 'year2027', 'continue', 'year2007', 'finale'].entries()) {
+  const [a, b] = cards[i]
+  assert.deepEqual(Array.from(announcements.filter(c => c[0] >= a && c[1] <= b), c => c[5]), [kind])
+}
+assert.deepEqual(Array.from(credits.cast), ['鋒兄', '芷萱', '小企鵝', '另一個女人', '江同學', '旁白'])
+assert.equal(credits.images.length, 65)
+assert.equal(credits.step, 1.5 * fps)
+assert.equal(frames, credits.start + Math.ceil(credits.images.length / 2) * credits.step)
+assert(Math.abs(2 * credits.castEnd - credits.start - frames) <= 1)
+const ed = film.cues.filter(c => c[0] >= credits.start)
+assert.deepEqual(Array.from(ed, c => c[5]),
+  ['creditTitle', 'premise', 'stepmom', 'twist', 'creditCast', 'creditWriter', 'creditProduction'])
+assert.equal(ed.slice(1, 4).map(c => c[2]).join(''), credits.subtitle.join(''))
+assert.equal(ed[4][2], '演員表：' + credits.cast.join('、') + '。')
+assert(ed[4][1] <= credits.castEnd && ed[5][0] >= credits.castEnd && ed[6][1] <= frames)
+assert.deepEqual(Array.from(ed.slice(5), c => c[2]), [credits.writer, credits.production])
+assert(film.cues.every(([a, b], i) => a < b && (!i || a >= film.cues[i - 1][1])))
 console.log('退婚流', frames, 'frames,', art.frames.length, 'shots,', cues.length, 'lines')

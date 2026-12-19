@@ -57,9 +57,29 @@ static Film readFilm(NSString *path) {
     for (NSNumber *frame in d[@"panels"])
       film.panels.push_back(frame.intValue);
     film.illustration = [d[@"illustration"] boolValue];
+    for (NSString *name in d[@"sheets"])
+      film.paintings.push_back("theater/" + film.id + "/" + str(name) + ".webp");
+    if (NSDictionary *credits = d[@"credits"]) {
+      film.openingEnd = [d[@"openingEnd"] intValue];
+      film.welcome = str(d[@"welcomeTitle"]);
+      film.continueText = str(d[@"continueText"]);
+      film.albumStart = [credits[@"start"] intValue];
+      film.albumStep = [credits[@"step"] intValue];
+      film.castEnd = [credits[@"castEnd"] intValue];
+      for (NSString *line in credits[@"subtitle"]) film.albumSubtitle.push_back(str(line));
+      film.albumTitle = str(credits[@"title"]);
+      film.writer = str(credits[@"writer"]);
+      film.production = str(credits[@"production"]);
+      film.castLine = str(credits[@"castLine"]);
+      for (NSArray *s in credits[@"images"]) {
+        int index = [s[0] intValue];
+        if (index < 0 || index >= int(film.paintings.size()) || film.albumStep <= 0)
+          throw std::runtime_error("Invalid credits sheet or interval");
+        film.album.push_back({index, 0, 0, 1, 1, [s[1] floatValue], [s[2] floatValue],
+                              [s[3] floatValue], [s[4] floatValue]});
+      }
+    }
     if ([d[@"pictureMovie"] boolValue]) {
-      for (NSString *name in d[@"sheets"])
-        film.paintings.push_back("theater/" + film.id + "/" + str(name) + ".webp");
       for (NSArray *shot in d[@"camera"])
         film.camera.push_back({[shot[0] intValue], [shot[1] floatValue], [shot[2] floatValue],
                                [shot[3] floatValue], [shot[4] floatValue], [shot[5] floatValue],
@@ -207,7 +227,7 @@ static int render(int argc, const char **argv) {
   auto queue = [dev newCommandQueue];
   Atlas atlas(dev);
   NSMutableArray<id<MTLTexture>> *pictures = [NSMutableArray array];
-  if (!film.camera.empty()) {
+  if (!film.paintings.empty()) {
     auto loader = [[MTKTextureLoader alloc] initWithDevice:dev];
     for (const auto &path : film.paintings) {
       auto texture = [loader newTextureWithContentsOfURL:[NSURL fileURLWithPath:ns(path)]
@@ -267,6 +287,7 @@ static int render(int argc, const char **argv) {
       [e setFragmentBuffer:s.instances offset:0 atIndex:1];
       [e setFragmentTexture:atlas.tex atIndex:0];
       [e setFragmentTexture:pictures.count ? pictures[d.paintingIndex] : atlas.tex atIndex:1];
+      [e setFragmentTexture:pictures.count ? pictures[d.secondPaintingIndex] : atlas.tex atIndex:2];
       [e drawPrimitives:MTLPrimitiveTypeTriangleStrip
             vertexStart:0
             vertexCount:4

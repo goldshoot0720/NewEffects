@@ -433,6 +433,15 @@ void objectOfStory(Show &s, const Scene &p, float x, float y, float z, float tur
       d.box(0, 10, 88, 24, Rose, 9, 5);
       d.pop();
     }
+  } else if (o == "calendar") {
+    d.box(0, 4, 316, 247, White, 16, 6);
+    d.box(0, -82, 316, 75, 0xb53642, 14, 6);
+    for (int i = -3; i <= 3; i++)
+      d.box(40 * i, -119, 12, 33, Gold, 6, 4);
+    d.txt("2027 年 13 月", 0, -77, 36, White, 280);
+    d.oval(0, 40, 80, 68, White, 7, 0xc42636);
+    d.txt("32", 0, 40, 82, Ink, 126, White);
+    d.txt("日", 111, 64, 34, Ink, 44, White);
   } else if (o == "house" || o == "plan") {
     if (o == "plan") {
       d.box(0, 0, 333, 221, 0x21508e, 12, 6);
@@ -489,7 +498,7 @@ void Show::episode() {
   const int next = idx + 1 < int(f.panels.size()) ? f.panels[idx + 1] : int(f.length * f.fps);
   const float progress = sat((frame - first) / float(max(1, next - first)));
   age = (frame - first) / float(f.fps);
-  const bool title = t < 3.1f || (f.cards.empty() && t > f.length - 5 && !lyric);
+  const bool title = (f.openingEnd ? frame < f.openingEnd : t < 3.1f) || (f.cards.empty() && t > f.length - 5 && !lyric);
   int angle = title ? 0 : (idx + 2 * chapter) % 5;
   if (n > 2 || p.cast.find('J') != string::npos)
     angle = 0;
@@ -569,15 +578,17 @@ void Show::episode() {
       motion = Wave;
     if (!singing() && t > f.length - 3)
       motion = Bow;
-    player(member, x + shift * 18, y, scale, motion, solo && singing(), x < X ? 1 : -1, false, .7f * j);
+    player(member, x + shift * 18, y, scale, motion, solo && singing() && lyric->who != "N", x < X ? 1 : -1, false, .7f * j);
   }
-  objectOfStory(*this, p, objectX, objectY + 7 * sin(t * 2), objectSize, .039 * sin(t * 2.1));
+  if (frame >= f.openingEnd)
+    objectOfStory(*this, p, objectX, objectY + 7 * sin(t * 2), objectSize, .039 * sin(t * 2.1));
   d.pop();
   d.pop();
   if (!f.backing.empty()) {
     if (p.setting == "stage") lights(28, Gold, true);
     return;
   }
+  if (frame < f.openingEnd) return;
   if (!title || lyric) {
     sign(X, 56, p.label, min(780.f, max(365.f, float(p.label.length()) * 13 + 75)),
          f.illustration ? Aqua : Gold, 32);

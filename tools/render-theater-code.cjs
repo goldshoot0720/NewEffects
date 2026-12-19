@@ -22,7 +22,7 @@ if (process.env.DUB) {
   }
 }
 
-function createStage(id, paintings = null) {
+function createStage(id, paintings = null, album = paintings) {
   if (!Object.hasOwn(films, id)) throw Error('Unknown film ' + id)
   const film = films[id]
   const canvas = createCanvas(film.width || 1920, 1080)
@@ -33,6 +33,7 @@ function createStage(id, paintings = null) {
   const audio = path.resolve(root, film.audio || 'theater/' + id + '/sound.m4a')
   const count = Math.ceil(film.seconds * film.fps)
   function draw(frame) {
+    if (film.credits && frame >= film.credits.start) return film.drawCredits(canvas, frame, album.sheet)
     const t = frame / film.fps
     render(t, true)
     if (!paintings) drawTheaterDetails(canvas, film, t)
@@ -45,17 +46,20 @@ async function loadPanels(id) {
   if (!film?.art) throw Error('Expected an illustrated episode: ' + id)
   const { names, camera, frames } = film.art
   const sheets = await Promise.all(names.map(name => loadImage(path.join(root, 'theater', id, name + '.webp'))))
-  return (c, time) => {
+  const paint = (c, time) => {
     const frame = Math.floor(time * film.fps + .0001)
     const i = frames.findLastIndex(start => start <= frame)
     return paintTheaterPanel(c, film, sheets[camera[i][0]], frame, i)
   }
+  paint.sheet = i => sheets[i]
+  return paint
 }
 
 async function renderFilm(id, dir) {
   const paintings = process.env.EDITION === 'art' ? await loadPanels(id) : null
   const edition = paintings ? 'illustrated' : 'code'
-  const { canvas, draw, count, audio } = createStage(id, paintings)
+  const album = paintings || (films[id].credits ? await loadPanels(id) : null)
+  const { canvas, draw, count, audio } = createStage(id, paintings, album)
   const { fps, title } = films[id]
   fs.mkdirSync(dir, { recursive: true })
   const suffix = films[id].language && films[id].language !== 'zh-TW' ? '-' + films[id].language : ''

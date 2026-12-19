@@ -61,19 +61,33 @@
   audio.addEventListener('volumechange', syncVolume)
   syncVolume()
 
+  // Never expose a silent tail when a local preview is shorter than the edit.
+  function playableSeconds() {
+    return media.readyState >= 1 && Number.isFinite(media.duration)
+      ? Math.min(film.seconds, media.duration) : film.seconds
+  }
   function paint(force = false) {
     if (isBook(version)) return
-    const t = pending?.time ?? media.currentTime ?? 0,
+    const end = playableSeconds()
+    const t = Math.min(end, pending?.time ?? media.currentTime ?? 0),
       f = Math.floor(t * film.fps + 0.0001)
     if (!force && lastFrame === f) return
     lastFrame = f
     const separate = captions && film.withLanguage && media === audio && (screen.clientWidth < 665 || landscape.matches)
     mobileCaption.hidden = !separate
-    if (media === audio && render) render(t === 0 && media.paused && film.preview ? film.preview : t, captions && !separate)
-    if (version === 'code' && render) drawTheaterDetails(frame, film, t)
+    if (media === audio && render) {
+      if (film.credits && f >= film.credits.start) {
+        images.album(frame, f)
+      } else {
+        render(t === 0 && media.paused && film.preview ? film.preview : t, captions && !separate)
+        if (version === 'code') drawTheaterDetails(frame, film, t)
+        if (film.credits && f >= film.credits.start - film.fps) images.prepareAlbum()
+      }
+    }
+    seek.max = end
     seek.value = t
     seek.setAttribute('aria-valuetext', clock(t))
-    $('clock').textContent = clock(t) + ' / ' + clock(film.seconds)
+    $('clock').textContent = clock(t) + ' / ' + clock(end)
     const current = Math.max(
       0,
       film.chapters.findLastIndex(([a]) => a <= t + 0.000001),
@@ -107,7 +121,7 @@
   }
   function jump(t) {
     if (seek.disabled) return
-    media.currentTime = Math.max(0, Math.min(t, film.seconds))
+    media.currentTime = Math.max(0, Math.min(t, playableSeconds()))
     paint(true)
   }
   function toggle() {
@@ -136,14 +150,14 @@
     tick()
   }
 
-  // Keep only the current and next sheet decoded, including during arbitrary seeks.
+  // Decode only the current and next shots, or the current and next pairs in the credits.
   function storyboard(id) {
     const cache = new Map()
     const {
       art: { names, frames, camera },
       fps,
     } = theaterFilms[id]
-    let current = -1
+    let current = -1, albumSheets = null
     function read(index) {
       if (!names[index] || cache.has(index)) return
       const image = new Image()
@@ -152,10 +166,12 @@
       image
         .decode()
         .then(() => {
-          if (current === index && images === selectSheet && version === 'art') paint(true)
+          if (images === selectSheet && media === audio &&
+            (albumSheets ? albumSheets.has(index) : current === index && version === 'art')) paint(true)
         })
         .catch(() => {
           if (cache.get(index) !== image) return
+          if (albumSheets?.has(index)) return
           cache.delete(index)
           if (current === index && images === selectSheet && version === 'art') {
             images = null
@@ -168,7 +184,8 @@
       const frame = Math.floor(time * fps + 0.0001)
       const i = frames.findLastIndex((start) => start <= frame)
       const [index] = camera[i]
-      const next = camera[i + 1]?.[0]
+      const next = camera[i + 1]?.[0] ?? film.credits?.images[0]?.[0]
+      albumSheets = null
       current = index
       for (const k of cache.keys()) if (k !== index && k !== next) cache.delete(k)
       read(index)
@@ -176,6 +193,17 @@
       const sheet = cache.get(index)
       if (!sheet?.naturalWidth || !sheet.complete) return null
       return paintTheaterPanel(c, theaterFilms[id], sheet, frame, i)
+    }
+    selectSheet.prepareAlbum = () => {
+      for (const [sheet] of film.credits.images.slice(0, 2)) read(sheet)
+    }
+    selectSheet.album = (canvas, frame) => {
+      const { images, start, step } = film.credits
+      const i = Math.min(Math.floor((frame - start) / step), Math.ceil(images.length / 2) - 1) * 2
+      albumSheets = new Set(images.slice(i, i + 4).map(shot => shot[0]))
+      for (const k of cache.keys()) if (!albumSheets.has(k)) cache.delete(k)
+      albumSheets.forEach(read)
+      film.drawCredits(canvas, frame, index => cache.get(index))
     }
     return selectSheet
   }
@@ -260,7 +288,7 @@
       reflectPlayback()
     }
     if (useVideo) return
-    if (version === 'art' && !images) images = storyboard(key)
+    if ((version === 'art' || film.credits) && !images) images = storyboard(key)
     const picture = version === 'art' ? images : null
     render = picture && film.createScene
       ? film.createScene(frame, film, picture)
@@ -467,7 +495,6 @@
     scene = film.fps === 24 ? createStoryScene : createMusicScene
     images = render = null
     frame.setAttribute('aria-label', film.description)
-    seek.max = film.seconds
     showProgram()
     setVersion(version, true, resume)
   }
@@ -500,7 +527,7 @@
     pending = null
     enableTransport(true)
     if (media === video) status.textContent = ''
-    if (resume && resume.time !== media.currentTime) media.currentTime = Math.min(resume.time, media.duration)
+    if (resume && resume.time !== media.currentTime) media.currentTime = Math.min(resume.time, playableSeconds())
     paint(true)
     if (resume?.playing) startPlayback()
   }

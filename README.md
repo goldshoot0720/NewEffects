@@ -41,7 +41,7 @@
 
 | 作品 | 配音與字幕 | 繁中閱讀 | 下載 |
 | --- | --- | --- | --- |
-| 退婚流 | [國語](https://neweffects.vercel.app/theater.html#engagement) · [英語](https://neweffects.vercel.app/theater.html?lang=en#engagement) · [日語](https://neweffects.vercel.app/theater.html?lang=ja#engagement) · [粵語](https://neweffects.vercel.app/theater.html?lang=yue#engagement) | [15 章小說](https://neweffects.vercel.app/theater.html?version=novel#engagement) · [15 頁漫畫](https://neweffects.vercel.app/theater.html?version=comic#engagement) | [多語影片、音訊與字幕](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-engagement-2026-12-19-v5) |
+| 退婚流 | [國語](https://neweffects.vercel.app/theater.html#engagement) · [英語](https://neweffects.vercel.app/theater.html?lang=en#engagement) · [日語](https://neweffects.vercel.app/theater.html?lang=ja#engagement) · [粵語](https://neweffects.vercel.app/theater.html?lang=yue#engagement) | [18 章小說](https://neweffects.vercel.app/theater.html?version=novel#engagement) · [18 頁漫畫](https://neweffects.vercel.app/theater.html?version=comic#engagement) | [多語影片、音訊與字幕](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-engagement-2026-12-19-v5) |
 | 高考三級資訊處理榜首鋒兄小劇場 | [國語](https://neweffects.vercel.app/theater.html#exam) · [英語](https://neweffects.vercel.app/theater.html?lang=en#exam) · [日語](https://neweffects.vercel.app/theater.html?lang=ja#exam) · [粵語](https://neweffects.vercel.app/theater.html?lang=yue#exam) | [16 章小說](https://neweffects.vercel.app/theater.html?version=novel#exam) · [16 頁漫畫](https://neweffects.vercel.app/theater.html?version=comic#exam) | [多語影片、音訊與字幕](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-exam-languages-2026-12-19) |
 
 切換配音會保留播放時間。從影片切到小說或漫畫時會開啟對應章節。觸控螢幕可左右滑動翻頁，也能用鍵盤方向鍵或頁尾按鈕。連結中的 `page=3` 代表第三章或第三頁。

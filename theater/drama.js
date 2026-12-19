@@ -378,6 +378,14 @@ function createDramaRenderer(data, getSheet, tools) {
         pop()
       }
       pop()
+    } else if (name === 'calendar') {
+      panel(-158, -119, 316, 247, 16, paper, ink, 6)
+      panel(-158, -119, 316, 75, 14, '#b53642', ink, 6)
+      for (let i = -3; i <= 3; i++) panel(i * 40 - 6, -135, 12, 33, 6, yellow, ink, 4)
+      label('2027 年 13 月', 0, -77, 36, paper)
+      oval(0, 40, 80, 68, paper, '#c42636', 7)
+      label('32', 0, 40, 82, ink)
+      label('日', 111, 64, 34, ink)
     } else if (name === 'plan' || name === 'house') {
       if (name === 'plan') panel(-178, -126, 356, 252, 6, '#264c83', blue, 5)
       panel(-103, -26, 206, 133, 9, paper, ink, 6)
@@ -479,7 +487,7 @@ function createDramaRenderer(data, getSheet, tools) {
         hero = shot % n
       const focus = n === 1 || (!wide && shot % 3 === 1 && !cast.includes('J'))
       const dialogue = data.speakers && data.cues.findLast(([start]) => start <= frame)
-      const thinking = dialogue?.[3] && frame < dialogue[1]
+      const thinking = dialogue?.[4] === 'N' || (dialogue?.[3] && frame < dialogue[1])
       const lead = data.speakers
         ? dialogue?.[4]
         : { 54: 'B', 58: 'T', 70: 'T', 74: 'F' }[data.track]
@@ -517,11 +525,13 @@ function createDramaRenderer(data, getSheet, tools) {
           data.speakers ? (i !== who || thinking ? 'wait' : 'speak') : pose,
           i * 0.81,
           x < 640 ? 1 : -1,
-          cast[i] === 'J' || object === 'coins' ? 'shock' : cast.includes('J') && object !== 'rings' ? 'mad'
+          data.credits && shot === data.panels.length - 1 && cast[i] === 'Z' ? 'sigh'
+            : cast[i] === 'J' || object === 'coins' ? 'shock' : cast.includes('J') && object !== 'rings' ? 'mad'
             : data.speakers && stage === 'night' ? 'sigh' : 'happy',
           data.speakers ? .52 : 1,
         )
       }
+      if (frame < data.openingEnd) return data.drawDialogue(c, t, frame, shot, cc, false)
       prop(
         object,
         focus ? (left ? 906 : 374) : 640,

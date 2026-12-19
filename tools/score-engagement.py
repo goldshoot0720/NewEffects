@@ -16,6 +16,7 @@ edit = json.loads(subprocess.check_output([
     'node', '-e', 'global.theaterFilms={};require("./theater/engagement.js");'
     'console.log(JSON.stringify(theaterFilms.engagement))',
 ], cwd=ROOT))
+dialogue = [cue for cue in edit['cues'] if len(cue) == 5]
 duration = edit['seconds']
 music = np.zeros((round(duration * RATE), 2), dtype=np.float32)
 rng = np.random.default_rng(1220)
@@ -26,7 +27,7 @@ def cut(n):
 
 
 def line(n):
-    return edit['cues'][n - 1][0] / edit['fps']
+    return dialogue[n - 1][0] / edit['fps']
 
 
 @lru_cache(maxsize=160)
@@ -135,9 +136,13 @@ def phrase(at, beat, melody=theme, instrument='piano', level=1):
 
 # Let the music lead the cut as Zhixuan finishes her question.
 market_start = cut(5) - .9
-passage(0, market_start, 'D G D/F# A D G Bm F#m G D/F# Em A7 G A', 'class', .84)
+intro = edit['introFrames'] / edit['fps']
+passage(0, intro, 'D G Bm A', 'class', .78)
 phrase(.16, .61, instrument='bell')
 phrase(4.06, .63, answer)
+passage(intro, market_start, 'D G D/F# A D G Bm F#m G D/F# Em A7 G A', 'class', .84)
+phrase(intro + .16, .61, instrument='bell')
+phrase(intro + 4.06, .63, answer)
 phrase(line(3), .59)
 phrase(cut(3) + .6, .64, [71, 74, 78, 76, 74, 73], 'bell', .76)
 phrase(line(8) - .9, .66, answer, level=.88)
@@ -214,7 +219,7 @@ start = round(cut(35) * RATE)
 length = round(cut(11) * RATE)
 # Match each returning line to the shortened edit. Blend the score across
 # the three omissions instead of leaving music-only gaps in the dialogue.
-reprise = music[:length].copy()
+reprise = music[round(intro * RATE):length].copy()
 fade = RATE // 15
 for original, repeated in [(8, 76), (15, 82), (18, 84)]:
     left = round(line(repeated) * RATE) - start
@@ -233,33 +238,62 @@ phrase(line(95), .67, shoes + [74], 'bell', .81)
 phrase(line(96), .45, [74, 78, 81, 86], level=.93)
 passage(cut(47), cut(49), 'D G Bm F#m Em A D G D', 'wedding', .91)
 phrase(line(97), .61, instrument='bell')
-phrase(line(99), .74, answer)
+# A brief glance back, then Feng answers his bride.
+phrase(line(98) + .16, .49, [74, 71, 69], 'pluck', .5)
+phrase(line(100) + .14, .45, [69, 73, 74], 'bell', .58)
+phrase(line(102), .74, answer)
 
 # The same family moments return with the daughter calling Zhixuan Mum.
 passage(cut(49), cut(51), 'D G A D G A7', 'class', .82)
-phrase(line(101), .60, answer, 'bell', .87)
-phrase(line(103), .49, [69, 73, 76, 81], 'bell', .77)
+phrase(line(104), .60, answer, 'bell', .87)
+phrase(line(106), .49, [69, 73, 76, 81], 'bell', .77)
 passage(cut(51), cut(52), 'D G D A', 'market', .72)
-phrase(line(104), .51, answer, 'pluck')
+phrase(line(107), .51, answer, 'pluck')
 passage(cut(52), cut(53), 'G D/F# A7 D', 'return', .85)
-phrase(line(107), .65, instrument='bell', level=.92)
+phrase(line(110), .65, instrument='bell', level=.92)
 
 # 2007. A faster last turn, footsteps down the corridor, then silence for the punchline.
 turn_ring(cut(53) - .1)
-passage(line(108), cut(54), 'Bm A G A', 'calendar', .76)
+passage(line(111), cut(54), 'Bm A G A', 'calendar', .76)
 passage(cut(54), cut(55), 'D G A7', 'market', 1.08)
 phrase(cut(54), .39, [62, 66, 69, 74, 78, 81], 'pluck', 1.23)
-note(line(111) + .17, 'pluck', 57, .09, -.28)
-note(line(111) + .35, 'pluck', 50, .08, .27)
+note(line(114) + .17, 'pluck', 57, .09, -.28)
+note(line(114) + .35, 'pluck', 50, .08, .27)
 # Jiang's question rises, then the familiar classroom theme returns with the ring.
 phrase(cut(57) + .08, .42, [62, 69, 73], 'pluck', .83)
 passage(cut(58), cut(60), 'G D/F# Em A7', 'class', .78)
-phrase(line(114), .58, level=.76)
-phrase(line(115) + .21, .42, answer, 'bell', .69)
-# Leave the last retort exposed before the final cadence.
-phrase((edit['cues'][-1][1] + 6.5) / edit['fps'], .23, [78, 76, 74, 69], 'pluck', 1.15)
-for i, n in enumerate([38, 50, 57, 62, 66, 69, 74, 78, 81, 86]):
-    note(duration - 3.73 + i * .071, 'bell' if i > 6 else 'piano', n, .068, (-1) ** i * .32)
+phrase(line(117), .58, level=.76)
+phrase(line(118) + .21, .42, answer, 'bell', .69)
+# Feng arrives. The six repeated lines end very differently this time.
+passage(cut(61), cut(62), 'Bm G A', 'calendar', .81)
+phrase(cut(61), .34, [57, 62, 66, 69, 71, 73], 'pluck', .83)
+phrase(line(122), .32, [74, 78, 81], 'bell', .68)
+passage(cut(63), cut(65), 'D G A D', 'market', .8)
+passage(cut(65), cut(69), 'G D/F# Em A7 Bm F#m', 'class', .76)
+phrase(line(125), .48, [62, 69, 73], 'pluck', .69)
+phrase(line(127), .48, answer, 'bell', .74)
+note(line(129), 'piano', 47, .079, -.16)
+note(line(130), 'piano', 42, .087, .16)
+passage(cut(70), edit['credits']['start'] / edit['fps'], 'Bm Gm D/F# Asus', 'rain', .84)
+phrase(line(131) + .78, .82, [78, 76, 74, 69], level=.83)
+
+# Two pairs of photographs per phrase. Piano and bells trade the theme.
+album = edit['credits']['start'] / edit['fps']
+spread = edit['credits']['step'] / edit['fps']
+for section, (style, chords, lead) in enumerate([
+    ('class', 'D A Bm F#m G D/F# Em A7', 'piano'),
+    ('market', 'D G F#m Bm Em G Asus A', 'pluck'),
+    ('wedding', 'D A Bm F#m G D/F# Em A', 'piano'),
+    ('return', 'D G D/F# Bm Em Gm A7 D', 'piano'),
+]):
+    at = album + section * 8 * spread
+    passage(at, at + 8 * spread, chords, style, .96)
+    for j, melody in enumerate([theme, [76, 78, 81, 78, 74, 71], shoes + [69, 71], answer]):
+        phrase(at + j * 2 * spread, spread / 3, melody, lead, .96)
+    if section in (2, 3):
+        phrase(at + 4 * spread, spread / 3, [n - 12 for n in answer], 'bow', .4)
+for i, pitch in enumerate([38, 50, 57, 62, 66, 69, 74, 78, 81, 86]):
+    note(duration - spread + i * .079, 'bell' if i > 6 else 'piano', pitch, .064, (-1) ** i * .32)
 
 # Early reflections plus a short, diffuse stereo tail.
 dry = music.copy()
