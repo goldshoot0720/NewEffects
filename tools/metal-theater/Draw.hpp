@@ -230,6 +230,7 @@ struct Film {
   bool illustration = false;
   int openingEnd = 0, albumStart = 0, albumStep = 0, castEnd = 0;
   vector<string> albumSubtitle;
-  string welcome, continueText, albumTitle, writer, production, castLine;
+  string welcome, continueText, albumTitle, writer, production, castHeading, castLine;
+  bool wideTitle = false;
   vector<Painting> album;
 };

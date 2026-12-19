@@ -352,8 +352,8 @@ struct Show : Cast {
     if (showCast)
       for (int j = 0; j < int(f.albumSubtitle.size()); ++j)
         d.txt(f.albumSubtitle[j], X, 111 + j * 41, 32, 0xffe3bd, W - 110);
-    d.txt(f.albumTitle, X, titleY, 56, 0xfff2d9, W - 130);
-    for (int side : {-1, 1}) d.box(X + side * 273, titleY, 250, 1.5f, 0xcc9671);
+    d.txt(f.albumTitle, X, titleY, 56, 0xfff2d9, 700);
+    for (int side : {-1, 1}) d.box(X + side * (f.wideTitle ? 475 : 273), titleY, f.wideTitle ? 190 : 250, 1.5f, 0xcc9671);
     for (int j = 0; j < count; ++j) {
       const auto &photo = f.album.at(first + j);
       (j ? d.secondPaintingIndex : d.paintingIndex) = photo.index;
@@ -367,7 +367,7 @@ struct Show : Cast {
       quad.h = photo.height;
       d.pop();
     }
-    d.txt(showCast ? "演員表" : f.writer, X, 580, 38, 0xfff3df, W - 115);
+    d.txt(showCast ? f.castHeading : f.writer, X, 580, 38, 0xfff3df, W - 115);
     d.txt(showCast ? f.castLine : f.production, X, 643, 31, 0xf6cca8, W - 110);
     const float edge = min(elapsed, int(f.length * f.fps) - frame) / 10.f;
     d.box(X, 360, W, 720, 0x110f20, 0, 0, Ink, 0, 1 - sat(edge));

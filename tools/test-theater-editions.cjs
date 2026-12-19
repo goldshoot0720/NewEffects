@@ -30,8 +30,7 @@ for (const [id, pages, lines] of [['exam', 16, 25], ['engagement', 18, 147]]) {
     assert.ok(film.release && film.title && film.subtitle)
     film.cues.forEach(([a, b, text, , who], i) => {
       assert.ok(text.trim())
-      assert.equal(a, original.cues[i][0])
-      assert.equal(b, original.cues[i][1])
+      assert.deepEqual([a, b], Array.from(original.cues[i].slice(0, 2)))
       if (who) assert.ok(film.speakers[who])
     })
     film.chapters.forEach(([time, chapter], i) => {
@@ -39,6 +38,30 @@ for (const [id, pages, lines] of [['exam', 16, 25], ['engagement', 18, 147]]) {
       assert.ok(chapter.trim())
     })
     if (id === 'engagement') {
+      const { credits } = film
+      const spokenCredit = key => film.cues.findLast(c => c[5] === key)[2]
+      assert.equal(credits.title, spokenCredit('creditTitle'))
+      assert.equal(credits.castHeading, { en: 'Cast', ja: 'キャスト', yue: '演員表' }[lang])
+      assert.equal(credits.cast.length, 6)
+      for (const role of credits.cast) assert.ok(spokenCredit('creditCast').toLowerCase().includes(role.toLowerCase()))
+      assert.equal(credits.writer, spokenCredit('creditWriter'))
+      assert.equal(credits.production, spokenCredit('creditProduction'))
+      assert.equal(credits.subtitle.join('').replaceAll(' ', ''),
+        ['premise', 'stepmom', 'twist'].map(spokenCredit).join('').replaceAll(' ', ''))
+      assert.ok(film.chapters.at(-1)[2].includes(credits.writer))
+      assert.equal(credits.castEnd, original.credits.castEnd)
+      assert.equal(credits.images, original.credits.images)
+      // Exercise the actual drawing function to catch references to the original language.
+      const drawn = []
+      const context = new Proxy({
+        fillText: text => drawn.push(text),
+        createLinearGradient: () => ({ addColorStop() {} }),
+      }, { get: (target, key) => target[key] ?? (() => {}) })
+      const canvas = { width: 1280, height: 720, getContext: () => context }
+      film.drawCredits(canvas, credits.castEnd - 1, () => null)
+      assert.deepEqual(drawn.splice(0), [film.title, ...credits.subtitle, credits.castHeading, credits.cast.join('　　')])
+      film.drawCredits(canvas, credits.castEnd, () => null)
+      assert.deepEqual(drawn, [film.title, credits.writer, credits.production])
       const cues = film.cues.filter(cue => !cue[5])
       assert.equal(cues[115][4], 'J')
       assert.match(cues[116][2], /芷萱|Zhixuan/)
@@ -72,6 +95,12 @@ for (const [id, pages, lines] of [['exam', 16, 25], ['engagement', 18, 147]]) {
 assert.equal(soundtracks.size, 6)
 assert.deepEqual(Array.from(books.engagement, p => p.ending).filter(Boolean), ['完結？！', '完結？！', '完！！！'])
 const dialogue = films.engagement.cues.filter(cue => !cue[5])
+const classroom = books.engagement.at(-1)
+for (const [, , line] of dialogue.slice(-3)) {
+  const text = line.replace('\n', '')
+  assert(classroom.prose.includes(text))
+  assert(classroom.panels.some(panel => panel.endsWith(text)))
+}
 const father = books.engagement[4]
 assert(father.prose.includes(dialogue[36][2]))
 assert(father.panels.includes('鋒兄›' + dialogue[36][2]))

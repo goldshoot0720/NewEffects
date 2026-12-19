@@ -34,10 +34,10 @@
   const poster = (id) => 'theater/metal/' + id + '.webp'
   const requested = new URLSearchParams(location.search).get('version')
   const clock = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')
-  const textOf = (film, row) => {
+  const textOf = (film, row, lineBreak = film.language === 'en' ? ' ' : '') => {
     const name = film.speakers && (row[3] || film.speakers[row[4]])
     const words = (film.fps === 24 ? row.slice(2).join('|') : row[2])
-      .replaceAll('|', '　').replaceAll('\n', film.language === 'en' ? ' ' : '')
+      .replaceAll('|', '　').replaceAll('\n', lineBreak)
     return name ? name + '　' + words : words
   }
   let key,
@@ -102,7 +102,8 @@
     const index = film.cues.findIndex(([a, b]) => f >= a && f < b)
     if (separate && (force || index !== lastLine)) {
       mobileCaption.lang = film.language
-      mobileCaption.textContent = index < 0 ? '' : textOf(film, film.cues[index]).replaceAll('　', ' ')
+      const lineBreak = film.language === 'zh-TW' ? '\n' : undefined
+      mobileCaption.textContent = index < 0 ? '' : textOf(film, film.cues[index], lineBreak).replaceAll('　', ' ')
     }
     if (index === lastLine) return
     lines.children[lastLine]?.firstChild.removeAttribute('aria-current')

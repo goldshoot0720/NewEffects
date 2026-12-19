@@ -65,6 +65,10 @@ async function test(browser) {
   await where('nextPage').tap()
   await where('novel').tap()
   assert.equal(await where('pageStatus').innerText(), '2 / 18')
+  await page.goto(base + '/theater.html?version=art&lang=zh-TW&t=466#engagement')
+  await where('mobileCaption').waitFor({ state: 'visible' })
+  await page.waitForFunction(() => document.getElementById('mobileCaption').textContent.includes('自說自話'))
+  assert.match(await where('mobileCaption').innerText(), /2027 年？\n妳到底是在自說自話什麼？$/)
   assert.deepEqual(errors, [])
   console.log('OK', sizes.length, 'viewports, fullscreen fallback, captions, swipe, format and title changes')
 }

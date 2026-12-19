@@ -70,6 +70,8 @@ static Film readFilm(NSString *path) {
       film.albumTitle = str(credits[@"title"]);
       film.writer = str(credits[@"writer"]);
       film.production = str(credits[@"production"]);
+      film.castHeading = str(credits[@"castHeading"]);
+      film.wideTitle = [credits[@"title"] length] > 6;
       film.castLine = str(credits[@"castLine"]);
       for (NSArray *s in credits[@"images"]) {
         int index = [s[0] intValue];

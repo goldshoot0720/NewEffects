@@ -53,13 +53,13 @@
     ['坐我們中間', '便當裡還是要有小番茄。爸爸又找不到位子，母女倆一起招手，叫他坐到中間。', 'room', 'FPZ', 'house', '一家三口'],
     ['回到 2007 年', '婚戒再轉一圈。高中畢業前夕，芷萱連紀念冊都沒拿就往九班跑。', 'school', 'Z', 'rings', '畢業前夕'],
     ['九班一號', '江同學從畢業紀念冊前抬起頭，聽見芷萱一口氣喊出了整整二十年的委屈。', 'school', 'ZJ', 'book', '江同學'],
-    ['你到底是誰？', '江同學指了指自己，疑惑地問起眼前這個女孩的身分。', 'school', 'ZJ', 'book', '九班教室'],
+    ['妳到底是誰？', '江同學指了指自己，疑惑地問起眼前這個女孩的身分。', 'school', 'ZJ', 'book', '九班教室'],
     ['未來的未婚妻', '芷萱亮出戒指。這回，輪到江同學說不出話了。', 'school', 'ZJ', 'rings', '鋒兄的初戀'],
     ['鋒兄也來了', '鋒兄也跑到了九班，正好撞見芷萱對江同學大小聲。芷萱豎起一根手指，要再說一遍。', 'school', 'FZJ', 'book', '九班門口'],
     ['我再說一遍', '當著鋒兄的面，芷萱從「九班一號，江同學！」開始重說。', 'school', 'ZJ', 'book', '九班一號'],
     ['當著他的面', '江同學問她是誰。芷萱挺起胸膛，報上了自己的名字。', 'school', 'ZJ', 'book', '同班同學'],
     ['未婚妻與初戀', '芷萱再度舉起戴著戒指的手，這次鋒兄就在旁邊。', 'school', 'ZJ', 'rings', '那枚戒指'],
-    ['一定要是 2027 年嗎？', '鋒兄攔在兩人中間。芷萱失望地放下手，低頭看著那枚戒指。', 'school', 'JFZ', 'rings', '畢業前夕'],
+    ['只能在 2027 年嗎？', '鋒兄攔在兩人中間。芷萱失望地放下手，低頭看著那枚戒指。', 'school', 'JFZ', 'rings', '畢業前夕'],
   ].map((scene, i) => [panels[i * 2] / fps, ...scene])
 
   const openingCues = [
@@ -161,20 +161,20 @@
     [12010, 12128, '2007 年？這回，竟然是高中畢業前夕！', '', 'Z'],
     [12151, 12253, '我連畢業紀念冊都沒拿，拔腿就往九班跑。', '', 'Z'],
     [12282, 12334, '九班一號，江同學！', '', 'Z'],
-    [12363, 12485, '當初要是如果沒有你，老娘就不需要等到 2027 年！', '', 'Z'],
-    [12504, 12563, '你到底是誰？', '', 'J'],
+    [12363, 12485, '當初要是如果沒有妳，老娘就不需要等到 2027 年！', '', 'Z'],
+    [12504, 12563, '妳到底是誰？', '', 'J'],
     [12575, 12681, '我可是鋒兄的高一同班同學芷萱，', '', 'Z'],
     [12689, 12771, '同時也是鋒兄未來的未婚妻。', '', 'Z'],
-    [12780, 12860, '而你只不過是鋒兄的初戀而已。', '', 'Z'],
+    [12780, 12860, '而妳只不過是鋒兄的初戀而已。', '', 'Z'],
   ]
   cues.push(
     [12872, 12996, '鋒兄也跑到了九班，正好撞見芷萱對江同學大小聲。', '', 'N'],
     [13005, 13062, '妳是在大聲什麼啦？', '', 'F'],
     [13072, 13111, '我再說一遍！', '', 'Z'],
     ...cues.slice(113, 119).map(([a, b, ...line]) => [a + repeatDelay, b + repeatDelay, ...line]),
-    [13718, 13778, '什麼未婚妻、初戀？', '', 'F'],
-    [13787, 13867, '反正輪不到你芷萱插手！', '', 'F'],
-    [13900, 14005, '莫非一定要是 2027 年……？', '', 'Z'],
+    [13718, 13830, '什麼未婚妻、初戀、2027 年？\n妳到底是在自說自話什麼？', '', 'F'],
+    [13834, 13894, '反正輪不到妳芷萱插手！', '', 'F'],
+    [13900, 14005, '莫非未婚妻身份只能在 2027 年才能有……？', '', 'Z'],
   )
   // Focus points and zoom endpoints in each of the four panels per sheet.
   const camera = [
@@ -238,7 +238,8 @@
   insert(0,
     [12927, detail('arrival', 1, .66, .47, .93, 1)],
     [cues[121][0], detail('arrival', 3, .52, .44)],
-    [cues[129][0], detail('sigh', 1, .59, .47, .94, 1)],
+    // Cut to the three classmates on the second question, before Feng steps in.
+    [13787, detail('sigh', 1, .59, .47, .94, 1)],
     [cues[130][0], detail('sigh', 3, .44, .5, 1, .87)])
   const cuts = [...shots.keys()].sort((a, b) => a - b)
 
@@ -253,6 +254,7 @@
   const credits = {
     subtitle: [longTitle[0], longTitle[1] + longTitle[2]],
     start: storyFrame(14130), step: fps * 1.5, title: '退婚流', writer: '編劇　鋒兄', production: '使用 GPT-6.3 Astra 製作影片',
+    castHeading: '演員表',
     cast: ['鋒兄', '芷萱', '小企鵝', '另一個女人', '江同學', '旁白'],
     images: cuts.map(frame => shots.get(frame)).filter((shot, i, all) => all.indexOf(shot) === i)
       .map(([sheet, , , , , ...crop]) => [sheet, ...crop]),
@@ -265,6 +267,7 @@
 
   // Canvas playback and both offline Canvas editions use the same album clock.
   function drawCredits(canvas, frame, read) {
+    const { credits } = this
     const { start, step, images, title, writer, production } = credits
     const elapsed = Math.min(frames - 1, frame) - start
     const page = Math.floor(elapsed / step)
@@ -290,10 +293,11 @@
     c.font = 'bold 56px "Songti TC", "PingFang TC", serif'
     const showCast = frame < credits.castEnd
     const titleY = showCast ? 53 : 88
-    c.fillText(title, 640, titleY)
+    const wide = title.length > 6
+    c.fillText(title, 640, titleY, 700)
     c.fillStyle = '#cc9671'
-    c.fillRect(242, titleY, 250, 1.5)
-    c.fillRect(788, titleY, 250, 1.5)
+    const width = wide ? 190 : 250
+    for (const side of [-1, 1]) c.fillRect(640 + side * (wide ? 475 : 273) - width / 2, titleY, width, 1.5)
     if (showCast) {
       c.fillStyle = '#ffe3bd'
       c.font = '500 32px "PingFang TC", sans-serif'
@@ -316,7 +320,7 @@
     c.globalAlpha = 1
     c.font = 'bold 38px "PingFang TC", sans-serif'
     c.fillStyle = '#fff3df'
-    c.fillText(showCast ? '演員表' : writer, 640, 580)
+    c.fillText(showCast ? credits.castHeading : writer, 640, 580)
     c.font = '500 31px "PingFang TC", sans-serif'
     c.fillStyle = '#f6cca8'
     c.fillText(showCast ? credits.cast.join('　　') : production, 640, 643, 1170)
@@ -346,7 +350,7 @@
     [cards[3][0] + 2, cards[3][1] - 4, '平行時空，回到 2007 年。', '', 'N', 'year2007'],
     [cards[4][0] + 11, cards[4][1] - 24, '全劇終，完！', '', 'N', 'finale'],
     ...[cards[0], cards[2]].map(([start]) =>
-      [start + 4, start + 74, '還沒有完結，繼續看下去。', '', 'N', 'continue']),
+      [start + 4, start + 74, '還沒有完結，請繼續看下去。', '', 'N', 'continue']),
   ]
   // Read each credit once. Photo changes never restart the narrator.
   const creditCues = [
@@ -354,7 +358,7 @@
     [60, 156, longTitle[0], 'premise'],
     [160, 264, longTitle[1], 'stepmom'],
     [270, 333, longTitle[2], 'twist'],
-    [363, 582, '演員表：' + credits.cast.join('、') + '。', 'creditCast'],
+    [363, 582, credits.castHeading + '：' + credits.cast.join('、') + '。', 'creditCast'],
   ].map(([a, b, text, key]) => [credits.start + a, credits.start + b, text, '', 'N', key])
   creditCues.push(
     [credits.castEnd + 9, credits.castEnd + 66, credits.writer, '', 'N', 'creditWriter'],
@@ -479,7 +483,7 @@
     subtitle: '本篇與兩段平行時空　國語配音',
     description: '本篇中，鋒兄與芷萱在訂婚第七年退婚。第一次穿越回 2027 年，兩人從同學會一路走到訂婚，這回芷萱生下了小企鵝。第二次穿越，芷萱回到 2007 年的畢業前夕，在九班教室向江同學亮出戒指，卻被趕來的鋒兄撞見。',
     welcomeTitle: '歡迎收看　鋒兄劇場',
-    release: 'pv-feng-engagement-2026-12-19-v5',
+    release: 'pv-feng-engagement-2026-12-19-v6',
     poster: ['reunion', 2],
     preview: 1.5,
     seconds: frames / fps,

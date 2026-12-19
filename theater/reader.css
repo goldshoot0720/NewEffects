@@ -212,6 +212,7 @@
   font: 600 clamp(16px, 3.9vw, 19px)/1.45 var(--system);
   color: white;
   text-align: center;
+  white-space: pre-line;
   text-wrap: pretty;
   overflow-wrap: anywhere;
 }
