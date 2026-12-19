@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 
 const audio = fileURLToPath(new URL('../audio/', import.meta.url));
-const files = readdirSync(audio).filter(name => /\.mp3$/i.test(name));
+const files = readdirSync(audio).filter(name => /\.mp3$/i.test(name) && !name.startsWith('._'));
 const durations = new Map();
 for (const file of files) {
   const name = file.normalize('NFC');

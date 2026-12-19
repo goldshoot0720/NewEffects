@@ -5,7 +5,7 @@
 // 再把整首的 token 串存成 asr-ja.json，給逐句對齊與填色用。
 //
 // 輸入：
-//   audio/ムリムリ進化論.mp3
+//   audio/flirtflirt.mp3
 // 輸出：
 //   assets/ref/watanare/asr-ja.json    {note, words:[{w,s,e}]}
 //   assets/ref/watanare/segments.json  whisper 段落邊界
@@ -19,7 +19,7 @@ import {fileURLToPath} from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REF = path.join(root, 'assets/ref/watanare');
-const AUDIO = path.join(root, 'audio/ムリムリ進化論.mp3');
+const AUDIO = path.join(root, 'audio/flirtflirt.mp3');
 const MODEL = path.join(os.homedir(), '.cache/whisper-models/ggml-large-v3-turbo-q8_0.bin');
 const WCLI = '/opt/homebrew/bin/whisper-cli';
 const FFMPEG = '/opt/homebrew/bin/ffmpeg';

@@ -66,7 +66,7 @@ never give up!
 14
 00:00:48,400 --> 00:00:51,100
 Perfect-area complete!
-Perfect-area complete!
+完美領域，完成！
 
 15
 00:00:51,100 --> 00:00:53,700
@@ -166,7 +166,7 @@ No! やりなおしかきなおし
 34
 00:02:00,600 --> 00:02:03,220
 Passive-nature conversation!
-Passive-nature conversation!
+天性被動的對話！
 
 35
 00:02:03,240 --> 00:02:05,860

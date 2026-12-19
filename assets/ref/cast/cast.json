@@ -11463,17 +11463,17 @@
    "portrait": 740
   },
   {
-   "file": "kamisama-1.png",
-   "sheet": "kamisama",
+   "file": "kamisama-1-full.png",
+   "sheet": "cast/kamisama-1-full.png",
    "name": "枸雅詩緒",
    "intact": true,
-   "w": 244,
-   "h": 402,
-   "headX": 132,
-   "headY": 41,
+   "w": 460,
+   "h": 821,
+   "headX": 259,
+   "headY": 104,
    "source": [
     0,
-    25
+    0
    ],
    "portrait": 741
   },
@@ -11538,17 +11538,17 @@
    "portrait": 745
   },
   {
-   "file": "kamisama-6.png",
-   "sheet": "kamisama",
+   "file": "kamisama-6-full.png",
+   "sheet": "cast/kamisama-6-full.png",
    "name": "空張久羽子",
    "intact": true,
-   "w": 183,
-   "h": 439,
-   "headX": 82,
-   "headY": 45,
+   "w": 326,
+   "h": 857,
+   "headX": 158,
+   "headY": 92,
    "source": [
-    15,
-    29
+    0,
+    0
    ],
    "portrait": 746
   },
@@ -11570,29 +11570,29 @@
  ],
  "flirtflirt": [
   {
-   "file": "flirtflirt-0.png",
-   "sheet": "flirtflirt",
+   "file": "flirtflirt-0-full.png",
+   "sheet": "cast/flirtflirt-0-full.png",
    "name": "ルファス・マファール",
    "intact": true,
-   "w": 440,
-   "h": 548,
-   "headX": 209,
-   "headY": 57,
+   "w": 466,
+   "h": 724,
+   "headX": 340,
+   "headY": 79,
    "source": [
     0,
-    2
+    0
    ],
    "portrait": 748
   },
   {
-   "file": "flirtflirt-1.png",
-   "sheet": "flirtflirt",
+   "file": "flirtflirt-1-full.png",
+   "sheet": "cast/flirtflirt-1-full.png",
    "name": "ディーナ",
    "intact": true,
-   "w": 440,
-   "h": 550,
-   "headX": 178,
-   "headY": 58,
+   "w": 369,
+   "h": 718,
+   "headX": 158,
+   "headY": 79,
    "source": [
     0,
     0
@@ -11600,29 +11600,29 @@
    "portrait": 749
   },
   {
-   "file": "flirtflirt-2.png",
-   "sheet": "flirtflirt",
+   "file": "flirtflirt-2-full.png",
+   "sheet": "cast/flirtflirt-2-full.png",
    "name": "アリエス",
    "intact": true,
-   "w": 437,
-   "h": 527,
-   "headX": 286,
-   "headY": 55,
+   "w": 381,
+   "h": 690,
+   "headX": 273,
+   "headY": 77,
    "source": [
     0,
-    23
+    0
    ],
    "portrait": 750
   },
   {
-   "file": "flirtflirt-3.png",
-   "sheet": "flirtflirt",
+   "file": "flirtflirt-3-full.png",
+   "sheet": "cast/flirtflirt-3-full.png",
    "name": "リーブラ",
    "intact": true,
-   "w": 440,
-   "h": 550,
-   "headX": 229,
-   "headY": 58,
+   "w": 420,
+   "h": 720,
+   "headX": 203,
+   "headY": 96,
    "source": [
     0,
     0
@@ -11630,44 +11630,44 @@
    "portrait": 751
   },
   {
-   "file": "flirtflirt-4.png",
-   "sheet": "flirtflirt",
+   "file": "flirtflirt-4-full.png",
+   "sheet": "cast/flirtflirt-4-full.png",
    "name": "アイゴケロス",
    "intact": true,
-   "w": 350,
-   "h": 550,
-   "headX": 199,
-   "headY": 53,
+   "w": 244,
+   "h": 741,
+   "headX": 127,
+   "headY": 89,
    "source": [
-    51,
+    0,
     0
    ],
    "portrait": 752
   },
   {
-   "file": "flirtflirt-5.png",
-   "sheet": "flirtflirt",
+   "file": "flirtflirt-5-full.png",
+   "sheet": "cast/flirtflirt-5-full.png",
    "name": "パルテノス",
    "intact": true,
-   "w": 440,
-   "h": 516,
-   "headX": 281,
-   "headY": 54,
+   "w": 319,
+   "h": 714,
+   "headX": 159,
+   "headY": 73,
    "source": [
     0,
-    34
+    0
    ],
    "portrait": 753
   },
   {
-   "file": "flirtflirt-6.png",
-   "sheet": "flirtflirt",
+   "file": "flirtflirt-6-full.png",
+   "sheet": "cast/flirtflirt-6-full.png",
    "name": "ウィルゴ",
    "intact": true,
-   "w": 440,
-   "h": 550,
-   "headX": 125,
-   "headY": 57,
+   "w": 329,
+   "h": 698,
+   "headX": 169,
+   "headY": 82,
    "source": [
     0,
     0
@@ -11675,44 +11675,44 @@
    "portrait": 754
   },
   {
-   "file": "flirtflirt-7.png",
-   "sheet": "flirtflirt",
+   "file": "flirtflirt-7-full.png",
+   "sheet": "cast/flirtflirt-7-full.png",
    "name": "カルキノス",
    "intact": true,
-   "w": 440,
-   "h": 537,
-   "headX": 221,
-   "headY": 56,
+   "w": 354,
+   "h": 732,
+   "headX": 203,
+   "headY": 72,
    "source": [
     0,
-    13
+    0
    ],
    "portrait": 755
   },
   {
-   "file": "flirtflirt-8.png",
-   "sheet": "flirtflirt",
+   "file": "flirtflirt-8-full.png",
+   "sheet": "cast/flirtflirt-8-full.png",
    "name": "スコルピウス",
    "intact": true,
-   "w": 440,
-   "h": 548,
-   "headX": 267,
-   "headY": 57,
+   "w": 363,
+   "h": 731,
+   "headX": 190,
+   "headY": 86,
    "source": [
     0,
-    2
+    0
    ],
    "portrait": 756
   },
   {
-   "file": "flirtflirt-9.png",
-   "sheet": "flirtflirt",
+   "file": "flirtflirt-9-full.png",
+   "sheet": "cast/flirtflirt-9-full.png",
    "name": "カストール",
    "intact": true,
-   "w": 440,
-   "h": 550,
-   "headX": 227,
-   "headY": 57,
+   "w": 393,
+   "h": 741,
+   "headX": 216,
+   "headY": 106,
    "source": [
     0,
     0
@@ -11720,14 +11720,14 @@
    "portrait": 757
   },
   {
-   "file": "flirtflirt-10.png",
-   "sheet": "flirtflirt",
+   "file": "flirtflirt-10-full.png",
+   "sheet": "cast/flirtflirt-10-full.png",
    "name": "サジタリウス",
    "intact": true,
-   "w": 440,
-   "h": 550,
-   "headX": 224,
-   "headY": 58,
+   "w": 382,
+   "h": 711,
+   "headX": 196,
+   "headY": 81,
    "source": [
     0,
     0
@@ -11735,14 +11735,14 @@
    "portrait": 758
   },
   {
-   "file": "flirtflirt-11.png",
-   "sheet": "flirtflirt",
+   "file": "flirtflirt-11-full.png",
+   "sheet": "cast/flirtflirt-11-full.png",
    "name": "レオン",
    "intact": true,
-   "w": 440,
-   "h": 550,
-   "headX": 210,
-   "headY": 58,
+   "w": 415,
+   "h": 733,
+   "headX": 201,
+   "headY": 92,
    "source": [
     0,
     0
@@ -11750,14 +11750,14 @@
    "portrait": 759
   },
   {
-   "file": "flirtflirt-12.png",
-   "sheet": "flirtflirt",
+   "file": "flirtflirt-12-full.png",
+   "sheet": "cast/flirtflirt-12-full.png",
    "name": "剣王・アリオト",
    "intact": true,
-   "w": 440,
-   "h": 550,
-   "headX": 227,
-   "headY": 57,
+   "w": 439,
+   "h": 728,
+   "headX": 224,
+   "headY": 77,
    "source": [
     0,
     0
@@ -11765,14 +11765,14 @@
    "portrait": 760
   },
   {
-   "file": "flirtflirt-13.png",
-   "sheet": "flirtflirt",
+   "file": "flirtflirt-13-full.png",
+   "sheet": "cast/flirtflirt-13-full.png",
    "name": "賢王・メグレズ",
    "intact": true,
-   "w": 440,
-   "h": 550,
-   "headX": 220,
-   "headY": 58,
+   "w": 274,
+   "h": 719,
+   "headX": 125,
+   "headY": 71,
    "source": [
     0,
     0
@@ -11780,29 +11780,29 @@
    "portrait": 761
   },
   {
-   "file": "flirtflirt-14.png",
-   "sheet": "flirtflirt",
+   "file": "flirtflirt-14-full.png",
+   "sheet": "cast/flirtflirt-14-full.png",
    "name": "天空王・メラク",
    "intact": true,
-   "w": 440,
-   "h": 548,
-   "headX": 308,
-   "headY": 57,
+   "w": 354,
+   "h": 712,
+   "headX": 179,
+   "headY": 73,
    "source": [
     0,
-    2
+    0
    ],
    "portrait": 762
   },
   {
-   "file": "flirtflirt-15.png",
-   "sheet": "flirtflirt",
+   "file": "flirtflirt-15-full.png",
+   "sheet": "cast/flirtflirt-15-full.png",
    "name": "吸血姫・ベネトナシュ",
    "intact": true,
-   "w": 440,
-   "h": 550,
-   "headX": 224,
-   "headY": 57,
+   "w": 428,
+   "h": 693,
+   "headX": 234,
+   "headY": 74,
    "source": [
     0,
     0
@@ -11810,59 +11810,59 @@
    "portrait": 763
   },
   {
-   "file": "flirtflirt-16.png",
-   "sheet": "flirtflirt",
+   "file": "flirtflirt-16-full.png",
+   "sheet": "cast/flirtflirt-16-full.png",
    "name": "ミザール",
    "intact": true,
-   "w": 440,
-   "h": 494,
-   "headX": 218,
-   "headY": 51,
+   "w": 478,
+   "h": 707,
+   "headX": 244,
+   "headY": 68,
    "source": [
     0,
-    56
+    0
    ],
    "portrait": 764
   },
   {
-   "file": "flirtflirt-17.png",
-   "sheet": "flirtflirt",
+   "file": "flirtflirt-17-full.png",
+   "sheet": "cast/flirtflirt-17-full.png",
    "name": "量産型リーブラ",
    "intact": true,
-   "w": 435,
-   "h": 550,
-   "headX": 223,
-   "headY": 57,
+   "w": 357,
+   "h": 727,
+   "headX": 170,
+   "headY": 90,
    "source": [
-    5,
+    0,
     0
    ],
    "portrait": 765
   },
   {
-   "file": "flirtflirt-18.png",
-   "sheet": "flirtflirt",
+   "file": "flirtflirt-18-full.png",
+   "sheet": "cast/flirtflirt-18-full.png",
    "name": "南十字瀬衣",
    "intact": true,
-   "w": 401,
-   "h": 539,
-   "headX": 171,
-   "headY": 56,
+   "w": 333,
+   "h": 700,
+   "headX": 123,
+   "headY": 71,
    "source": [
-    39,
-    11
+    0,
+    0
    ],
    "portrait": 766
   },
   {
-   "file": "flirtflirt-19.png",
-   "sheet": "flirtflirt",
+   "file": "flirtflirt-19-full.png",
+   "sheet": "cast/flirtflirt-19-full.png",
    "name": "魔神王オルム",
    "intact": true,
-   "w": 440,
-   "h": 550,
-   "headX": 217,
-   "headY": 57,
+   "w": 338,
+   "h": 733,
+   "headX": 161,
+   "headY": 101,
    "source": [
     0,
     0
@@ -11870,44 +11870,44 @@
    "portrait": 767
   },
   {
-   "file": "flirtflirt-20.png",
-   "sheet": "flirtflirt",
+   "file": "flirtflirt-20-full.png",
+   "sheet": "cast/flirtflirt-20-full.png",
    "name": "マルス",
    "intact": true,
-   "w": 340,
-   "h": 550,
-   "headX": 172,
-   "headY": 58,
+   "w": 269,
+   "h": 728,
+   "headX": 130,
+   "headY": 99,
    "source": [
-    39,
+    0,
     0
    ],
    "portrait": 768
   },
   {
-   "file": "flirtflirt-21.png",
-   "sheet": "flirtflirt",
+   "file": "flirtflirt-21-full.png",
+   "sheet": "cast/flirtflirt-21-full.png",
    "name": "ユピテル",
    "intact": true,
-   "w": 439,
-   "h": 550,
-   "headX": 197,
-   "headY": 57,
+   "w": 320,
+   "h": 735,
+   "headX": 143,
+   "headY": 88,
    "source": [
-    1,
+    0,
     0
    ],
    "portrait": 769
   },
   {
-   "file": "flirtflirt-22.png",
-   "sheet": "flirtflirt",
+   "file": "flirtflirt-22-full.png",
+   "sheet": "cast/flirtflirt-22-full.png",
    "name": "テラ",
    "intact": true,
-   "w": 440,
-   "h": 550,
-   "headX": 225,
-   "headY": 57,
+   "w": 400,
+   "h": 725,
+   "headX": 203,
+   "headY": 90,
    "source": [
     0,
     0
@@ -11915,32 +11915,32 @@
    "portrait": 770
   },
   {
-   "file": "flirtflirt-23.png",
-   "sheet": "flirtflirt",
+   "file": "flirtflirt-23-full.png",
+   "sheet": "cast/flirtflirt-23-full.png",
    "name": "ルーナ",
    "intact": true,
-   "w": 375,
-   "h": 543,
-   "headX": 214,
-   "headY": 57,
+   "w": 261,
+   "h": 693,
+   "headX": 146,
+   "headY": 81,
    "source": [
     0,
-    7
+    0
    ],
    "portrait": 771
   },
   {
-   "file": "flirtflirt-24.png",
-   "sheet": "flirtflirt",
+   "file": "flirtflirt-24-full.png",
+   "sheet": "cast/flirtflirt-24-full.png",
    "name": "メルクリウス",
    "intact": true,
-   "w": 422,
-   "h": 545,
-   "headX": 195,
-   "headY": 57,
+   "w": 289,
+   "h": 714,
+   "headX": 143,
+   "headY": 81,
    "source": [
-    18,
-    5
+    0,
+    0
    ],
    "portrait": 772
   }
@@ -14333,82 +14333,82 @@
  "anpk": [
   {
    "name": "潮田渚",
-   "sheet": "anpk/chara14_main.png",
-   "file": "anpk-0.png",
-   "intact": true,
-   "w": 800,
-   "h": 1409,
-   "headX": 312,
-   "headY": 158,
-   "source": [
-    213,
-    59
-   ],
    "cv": "渕上舞",
+   "sheet": "ansatsu/nagisa.png",
+   "file": "ansatsu-0.png",
+   "intact": true,
+   "w": 223,
+   "h": 931,
+   "headX": 109,
+   "headY": 98,
+   "source": [
+    156,
+    0
+   ],
    "portrait": 921
   },
   {
    "name": "茅野カエデ",
-   "sheet": "anpk/chara10_main.png",
-   "file": "anpk-1.png",
-   "intact": true,
-   "w": 509,
-   "h": 1413,
-   "headX": 267,
-   "headY": 159,
-   "source": [
-    243,
-    55
-   ],
    "cv": "洲崎綾",
+   "sheet": "ansatsu/kaede.png",
+   "file": "ansatsu-1.png",
+   "intact": true,
+   "w": 341,
+   "h": 888,
+   "headX": 201,
+   "headY": 93,
+   "source": [
+    81,
+    0
+   ],
    "portrait": 922
   },
   {
    "name": "赤羽業",
-   "sheet": "anpk/chara4_main.png",
-   "file": "anpk-2.png",
-   "intact": true,
-   "w": 705,
-   "h": 1368,
-   "headX": 382,
-   "headY": 154,
-   "source": [
-    97,
-    100
-   ],
    "cv": "岡本信彦",
+   "sheet": "ansatsu/karuma.png",
+   "file": "ansatsu-2.png",
+   "intact": true,
+   "w": 404,
+   "h": 1047,
+   "headX": 176,
+   "headY": 110,
+   "source": [
+    65,
+    0
+   ],
    "portrait": 923
   },
   {
    "name": "磯貝悠馬",
-   "sheet": "anpk/chara25_main.png",
-   "file": "anpk-3.png",
-   "intact": true,
-   "w": 1025,
-   "h": 1374,
-   "headX": 632,
-   "headY": 155,
-   "source": [
-    -12,
-    94
-   ],
    "cv": "逢坂良太",
+   "sheet": "ansatsu/yuma.png",
+   "file": "ansatsu-3.png",
+   "intact": true,
+   "w": 270,
+   "h": 1073,
+   "headX": 140,
+   "headY": 113,
+   "source": [
+    132,
+    0
+   ],
    "portrait": 924
   },
   {
    "name": "前原陽斗",
-   "sheet": "anpk/chara5_main.png",
-   "file": "anpk-4.png",
-   "intact": true,
-   "w": 802,
-   "h": 1394,
-   "headX": 390,
-   "headY": 157,
-   "source": [
-    119,
-    74
-   ],
    "cv": "浅沼晋太郎",
+   "sheet": "ansatsu/haruto.png",
+   "file": "ansatsu-4.png",
+   "intact": true,
+   "w": 535,
+   "h": 1040,
+   "headX": 334,
+   "headY": 109,
+   "source": [
+    0,
+    0
+   ],
    "portrait": 925
   },
   {
@@ -14892,96 +14892,96 @@
  ],
  "toshokan": [
   {
-   "file": "toshokan-0.png",
-   "w": 233,
-   "h": 1087,
-   "headX": 82,
-   "headY": 6,
+   "file": "toshokan-0-full.png",
+   "w": 240,
+   "h": 696,
+   "headX": 103,
+   "headY": 63,
    "source": [
-    153,
-    39
+    0,
+    0
    ],
-   "sheet": "toshokan/lineup.png",
+   "sheet": "cast/toshokan-0-full.png",
    "name": "笠原郁",
    "intact": true,
    "cv": "井上麻里奈",
    "portrait": 955
   },
   {
-   "file": "toshokan-1.png",
-   "w": 253,
-   "h": 1034,
-   "headX": 93,
-   "headY": 7,
+   "file": "toshokan-1-full.png",
+   "w": 151,
+   "h": 660,
+   "headX": 74,
+   "headY": 63,
    "source": [
-    99,
-    52
+    0,
+    0
    ],
-   "sheet": "toshokan/lineup.png",
+   "sheet": "cast/toshokan-1-full.png",
    "name": "柴崎麻子",
    "intact": true,
    "cv": "沢城みゆき",
    "portrait": 956
   },
   {
-   "file": "toshokan-2.png",
-   "w": 378,
-   "h": 1112,
-   "headX": 172,
-   "headY": 13,
+   "file": "toshokan-2-full.png",
+   "w": 366,
+   "h": 801,
+   "headX": 184,
+   "headY": 69,
    "source": [
     0,
     0
    ],
-   "sheet": "toshokan/lineup.png",
+   "sheet": "cast/toshokan-2-full.png",
    "name": "玄田竜助",
    "intact": true,
    "cv": "鈴森勘司",
    "portrait": 957
   },
   {
-   "file": "toshokan-3.png",
-   "w": 234,
-   "h": 1089,
-   "headX": 101,
-   "headY": 7,
+   "file": "toshokan-3-full.png",
+   "w": 213,
+   "h": 725,
+   "headX": 131,
+   "headY": 64,
    "source": [
-    258,
-    32
+    0,
+    0
    ],
-   "sheet": "toshokan/lineup.png",
+   "sheet": "cast/toshokan-3-full.png",
    "name": "小牧幹久",
    "intact": true,
    "cv": "石田彰",
    "portrait": 958
   },
   {
-   "file": "toshokan-4.png",
-   "w": 232,
-   "h": 1049,
-   "headX": 91,
-   "headY": 7,
+   "file": "toshokan-4-full.png",
+   "w": 179,
+   "h": 687,
+   "headX": 84,
+   "headY": 69,
    "source": [
-    206,
-    44
+    0,
+    0
    ],
-   "sheet": "toshokan/lineup.png",
+   "sheet": "cast/toshokan-4-full.png",
    "name": "堂上篤",
    "intact": true,
    "cv": "前野智昭",
    "portrait": 959
   },
   {
-   "file": "toshokan-5.png",
-   "w": 251,
-   "h": 1112,
+   "file": "toshokan-5-full.png",
+   "w": 254,
+   "h": 752,
    "headX": 113,
-   "headY": 6,
+   "headY": 63,
    "source": [
-    311,
-    20
+    0,
+    0
    ],
-   "sheet": "toshokan/lineup.png",
+   "sheet": "cast/toshokan-5-full.png",
    "name": "手塚光",
    "intact": true,
    "cv": "鈴木達央",
@@ -14992,96 +14992,96 @@
   {
    "name": "初瀬カリラ",
    "cv": "茅野愛衣",
-   "sheet": "c3bu/karira.png",
-   "file": "c3bu-0.png",
+   "sheet": "cast/c3bu-0-full.png",
+   "file": "c3bu-0-full.png",
    "intact": true,
-   "w": 166,
-   "h": 532,
-   "headX": 66,
-   "headY": 60,
+   "w": 335,
+   "h": 712,
+   "headX": 162,
+   "headY": 86,
    "source": [
-    -5,
-    -5
+    0,
+    0
    ],
    "portrait": 961
   },
   {
    "name": "陸奥ほのか",
    "cv": "斎藤千和",
-   "sheet": "c3bu/honoka.png",
-   "file": "c3bu-1.png",
+   "sheet": "cast/c3bu-1-full.png",
+   "file": "c3bu-1-full.png",
    "intact": true,
-   "w": 158,
-   "h": 528,
-   "headX": 62,
-   "headY": 60,
+   "w": 225,
+   "h": 723,
+   "headX": 88,
+   "headY": 90,
    "source": [
-    -5,
-    -5
+    0,
+    0
    ],
    "portrait": 962
   },
   {
    "name": "霧島れんと",
    "cv": "西崎莉麻",
-   "sheet": "c3bu/rento.png",
-   "file": "c3bu-2.png",
+   "sheet": "cast/c3bu-2-full.png",
+   "file": "c3bu-2-full.png",
    "intact": true,
-   "w": 170,
-   "h": 541,
-   "headX": 77,
-   "headY": 61,
+   "w": 233,
+   "h": 728,
+   "headX": 118,
+   "headY": 92,
    "source": [
-    -5,
-    -5
+    0,
+    0
    ],
    "portrait": 963
   },
   {
    "name": "鹿島そのら",
    "cv": "沢城みゆき",
-   "sheet": "c3bu/sonora.png",
-   "file": "c3bu-3.png",
+   "sheet": "cast/c3bu-3-full.png",
+   "file": "c3bu-3-full.png",
    "intact": true,
-   "w": 262,
-   "h": 526,
-   "headX": 80,
-   "headY": 59,
+   "w": 400,
+   "h": 722,
+   "headX": 171,
+   "headY": 98,
    "source": [
-    -5,
-    -5
+    0,
+    0
    ],
    "portrait": 964
   },
   {
    "name": "大和ゆら",
    "cv": "牧野由依",
-   "sheet": "c3bu/yura.png",
-   "file": "c3bu-4.png",
+   "sheet": "cast/c3bu-4-full.png",
+   "file": "c3bu-4-full.png",
    "intact": true,
-   "w": 140,
-   "h": 518,
-   "headX": 71,
-   "headY": 58,
+   "w": 174,
+   "h": 717,
+   "headX": 87,
+   "headY": 94,
    "source": [
-    -5,
-    -5
+    0,
+    0
    ],
    "portrait": 965
   },
   {
    "name": "日向八千代",
    "cv": "米澤円",
-   "sheet": "c3bu/yachiyo.png",
-   "file": "c3bu-5.png",
+   "sheet": "cast/c3bu-5-full.png",
+   "file": "c3bu-5-full.png",
    "intact": true,
-   "w": 260,
-   "h": 564,
-   "headX": 135,
-   "headY": 64,
+   "w": 421,
+   "h": 702,
+   "headX": 204,
+   "headY": 134,
    "source": [
-    -6,
-    -6
+    0,
+    0
    ],
    "portrait": 966
   }
@@ -15461,128 +15461,6 @@
    "portrait": 989
   }
  ],
- "songPins": [
-  {
-   "file": "songPins-0.png",
-   "w": 389,
-   "h": 382,
-   "headX": 195,
-   "headY": 191,
-   "source": [
-    0,
-    0
-   ],
-   "sheet": "cast/songPins-0.png",
-   "intact": true,
-   "name": "爆竜",
-   "portrait": 990
-  },
-  {
-   "file": "songPins-1.png",
-   "w": 374,
-   "h": 364,
-   "headX": 187,
-   "headY": 182,
-   "source": [
-    0,
-    0
-   ],
-   "sheet": "cast/songPins-1.png",
-   "intact": true,
-   "name": "四つ葉",
-   "portrait": 991
-  },
-  {
-   "file": "songPins-2.png",
-   "w": 378,
-   "h": 388,
-   "headX": 189,
-   "headY": 194,
-   "source": [
-    0,
-    0
-   ],
-   "sheet": "cast/songPins-2.png",
-   "intact": true,
-   "name": "探偵帽",
-   "portrait": 992
-  },
-  {
-   "file": "songPins-3.png",
-   "w": 393,
-   "h": 369,
-   "headX": 197,
-   "headY": 185,
-   "source": [
-    0,
-    0
-   ],
-   "sheet": "cast/songPins-3.png",
-   "intact": true,
-   "name": "コンビニ",
-   "portrait": 993
-  },
-  {
-   "file": "songPins-4.png",
-   "w": 363,
-   "h": 398,
-   "headX": 182,
-   "headY": 199,
-   "source": [
-    0,
-    0
-   ],
-   "sheet": "cast/songPins-4.png",
-   "intact": true,
-   "name": "ロボットうさぎ",
-   "portrait": 994
-  },
-  {
-   "file": "songPins-5.png",
-   "w": 407,
-   "h": 375,
-   "headX": 204,
-   "headY": 188,
-   "source": [
-    0,
-    0
-   ],
-   "sheet": "cast/songPins-5.png",
-   "intact": true,
-   "name": "りんご",
-   "portrait": 995
-  },
-  {
-   "file": "songPins-6.png",
-   "w": 364,
-   "h": 394,
-   "headX": 182,
-   "headY": 197,
-   "source": [
-    0,
-    0
-   ],
-   "sheet": "cast/songPins-6.png",
-   "intact": true,
-   "name": "取扱説明書",
-   "portrait": 996
-  },
-  {
-   "file": "songPins-7.png",
-   "w": 388,
-   "h": 382,
-   "headX": 194,
-   "headY": 191,
-   "source": [
-    0,
-    0
-   ],
-   "sheet": "cast/songPins-7.png",
-   "intact": true,
-   "name": "お魚",
-   "portrait": 997
-  }
- ],
  "marikowa": [
   {
    "file": "marikowa-0.png",
@@ -15597,7 +15475,7 @@
    "sheet": "cast/marikowa-0.png",
    "intact": true,
    "name": "北見彼方",
-   "portrait": 998
+   "portrait": 990
   },
   {
    "file": "marikowa-1.png",
@@ -15612,7 +15490,7 @@
    "sheet": "cast/marikowa-1.png",
    "intact": true,
    "name": "千歳茉莉花",
-   "portrait": 999
+   "portrait": 991
   },
   {
    "file": "marikowa-2.png",
@@ -15627,7 +15505,7 @@
    "sheet": "cast/marikowa-2.png",
    "intact": true,
    "name": "豊富紗雪",
-   "portrait": 1000
+   "portrait": 992
   },
   {
    "file": "marikowa-3.png",
@@ -15642,7 +15520,7 @@
    "sheet": "cast/marikowa-3.png",
    "intact": true,
    "name": "三笠心菜",
-   "portrait": 1001
+   "portrait": 993
   },
   {
    "file": "marikowa-4.png",
@@ -15657,7 +15535,7 @@
    "sheet": "cast/marikowa-4.png",
    "intact": true,
    "name": "日高新乃",
-   "portrait": 1002
+   "portrait": 994
   }
  ],
  "watanare": [
@@ -15674,7 +15552,7 @@
    "sheet": "cast/watanare-0.png",
    "intact": true,
    "name": "甘織れな子",
-   "portrait": 1003
+   "portrait": 995
   },
   {
    "file": "watanare-1.png",
@@ -15689,7 +15567,7 @@
    "sheet": "cast/watanare-1.png",
    "intact": true,
    "name": "王塚真唯",
-   "portrait": 1004
+   "portrait": 996
   },
   {
    "file": "watanare-2.png",
@@ -15704,7 +15582,7 @@
    "sheet": "cast/watanare-2.png",
    "intact": true,
    "name": "瀬名紫陽花",
-   "portrait": 1005
+   "portrait": 997
   },
   {
    "file": "watanare-3.png",
@@ -15719,7 +15597,7 @@
    "sheet": "cast/watanare-3.png",
    "intact": true,
    "name": "琴紗月",
-   "portrait": 1006
+   "portrait": 998
   },
   {
    "file": "watanare-4.png",
@@ -15734,7 +15612,7 @@
    "sheet": "cast/watanare-4.png",
    "intact": true,
    "name": "小柳香穂",
-   "portrait": 1007
+   "portrait": 999
   }
  ],
  "hasunosora": [
@@ -15751,7 +15629,7 @@
    "sheet": "cast/hasunosora-0.png",
    "intact": true,
    "name": "日野下花帆",
-   "portrait": 1008
+   "portrait": 1000
   },
   {
    "file": "hasunosora-1.png",
@@ -15766,7 +15644,7 @@
    "sheet": "cast/hasunosora-1.png",
    "intact": true,
    "name": "乙宗梢",
-   "portrait": 1009
+   "portrait": 1001
   },
   {
    "file": "hasunosora-2.png",
@@ -15781,7 +15659,7 @@
    "sheet": "cast/hasunosora-2.png",
    "intact": true,
    "name": "百生吟子",
-   "portrait": 1010
+   "portrait": 1002
   },
   {
    "file": "hasunosora-3.png",
@@ -15796,7 +15674,7 @@
    "sheet": "cast/hasunosora-3.png",
    "intact": true,
    "name": "村野さやか",
-   "portrait": 1011
+   "portrait": 1003
   },
   {
    "file": "hasunosora-4.png",
@@ -15811,7 +15689,7 @@
    "sheet": "cast/hasunosora-4.png",
    "intact": true,
    "name": "夕霧綴理",
-   "portrait": 1012
+   "portrait": 1004
   },
   {
    "file": "hasunosora-5.png",
@@ -15826,7 +15704,7 @@
    "sheet": "cast/hasunosora-5.png",
    "intact": true,
    "name": "徒町小鈴",
-   "portrait": 1013
+   "portrait": 1005
   },
   {
    "file": "hasunosora-6.png",
@@ -15841,7 +15719,7 @@
    "sheet": "cast/hasunosora-6.png",
    "intact": true,
    "name": "大沢瑠璃乃",
-   "portrait": 1014
+   "portrait": 1006
   },
   {
    "file": "hasunosora-7.png",
@@ -15856,7 +15734,7 @@
    "sheet": "cast/hasunosora-7.png",
    "intact": true,
    "name": "藤島慈",
-   "portrait": 1015
+   "portrait": 1007
   },
   {
    "file": "hasunosora-8.png",
@@ -15871,7 +15749,7 @@
    "sheet": "cast/hasunosora-8.png",
    "intact": true,
    "name": "安養寺姫芽",
-   "portrait": 1016
+   "portrait": 1008
   }
  ],
  "sylphy": [
@@ -15888,7 +15766,7 @@
    "name": "シルフィー",
    "w": 288,
    "h": 668,
-   "portrait": 1017
+   "portrait": 1009
   },
   {
    "file": "sylphy-1.png",
@@ -15903,7 +15781,7 @@
    "name": "ツインテール",
    "w": 342,
    "h": 670,
-   "portrait": 1018
+   "portrait": 1010
   },
   {
    "file": "sylphy-2.png",
@@ -15918,7 +15796,7 @@
    "name": "ミントパーカー",
    "w": 304,
    "h": 700,
-   "portrait": 1019
+   "portrait": 1011
   },
   {
    "file": "sylphy-3.png",
@@ -15933,7 +15811,7 @@
    "name": "お団子ヘア",
    "w": 308,
    "h": 672,
-   "portrait": 1020
+   "portrait": 1012
   },
   {
    "file": "sylphy-4.png",
@@ -15948,7 +15826,7 @@
    "name": "ゴーグル犬",
    "w": 361,
    "h": 671,
-   "portrait": 1021
+   "portrait": 1013
   },
   {
    "file": "sylphy-5.png",
@@ -15963,7 +15841,7 @@
    "name": "袴スタイル",
    "w": 300,
    "h": 693,
-   "portrait": 1022
+   "portrait": 1014
   },
   {
    "file": "sylphy-6.png",
@@ -15978,7 +15856,7 @@
    "name": "リボン制服",
    "w": 318,
    "h": 668,
-   "portrait": 1023
+   "portrait": 1015
   }
  ],
  "engageKiss": [
@@ -15995,7 +15873,7 @@
    "name": "キサラ",
    "w": 355,
    "h": 843,
-   "portrait": 1024
+   "portrait": 1016
   },
   {
    "file": "engageKiss-1.png",
@@ -16010,7 +15888,7 @@
    "name": "緒方シュウ",
    "w": 292,
    "h": 890,
-   "portrait": 1025
+   "portrait": 1017
   },
   {
    "file": "engageKiss-2.png",
@@ -16025,7 +15903,7 @@
    "name": "夕桐アヤノ",
    "w": 313,
    "h": 860,
-   "portrait": 1026
+   "portrait": 1018
   },
   {
    "file": "engageKiss-3.png",
@@ -16040,7 +15918,235 @@
    "name": "シャロン・ホーリーグレイル",
    "w": 298,
    "h": 855,
+   "portrait": 1019
+  }
+ ],
+ "dinoRock": [
+  {
+   "name": "爆竜ギタリスト",
+   "file": "dinoRock-0-full.png",
+   "intact": true,
+   "source": [
+    0,
+    0
+   ],
+   "headX": 221,
+   "headY": 115,
+   "w": 407,
+   "h": 723,
+   "sheet": "cast/dinoRock-0-full.png",
+   "portrait": 1020
+  }
+ ],
+ "clover": [
+  {
+   "name": "クローバーの歌姫",
+   "file": "clover-0-full.png",
+   "intact": true,
+   "source": [
+    0,
+    0
+   ],
+   "headX": 143,
+   "headY": 115,
+   "w": 336,
+   "h": 710,
+   "sheet": "cast/clover-0-full.png",
+   "portrait": 1021
+  }
+ ],
+ "milky": [
+  {
+   "name": "シャーロック・シェリンフォード",
+   "file": "milky-0-full.png",
+   "intact": true,
+   "source": [
+    0,
+    0
+   ],
+   "headX": 206,
+   "headY": 152,
+   "w": 350,
+   "h": 745,
+   "sheet": "cast/milky-0-full.png",
+   "portrait": 1022
+  },
+  {
+   "name": "エルキュール・バートン",
+   "file": "milky-1-full.png",
+   "intact": true,
+   "source": [
+    0,
+    0
+   ],
+   "headX": 159,
+   "headY": 135,
+   "w": 330,
+   "h": 733,
+   "sheet": "cast/milky-1-full.png",
+   "portrait": 1023
+  },
+  {
+   "name": "譲崎ネロ",
+   "file": "milky-2-full.png",
+   "intact": true,
+   "source": [
+    0,
+    0
+   ],
+   "headX": 193,
+   "headY": 133,
+   "w": 326,
+   "h": 722,
+   "sheet": "cast/milky-2-full.png",
+   "portrait": 1024
+  },
+  {
+   "name": "コーデリア・グラウカ",
+   "file": "milky-3-full.png",
+   "intact": true,
+   "source": [
+    0,
+    0
+   ],
+   "headX": 199,
+   "headY": 123,
+   "w": 356,
+   "h": 740,
+   "sheet": "cast/milky-3-full.png",
+   "portrait": 1025
+  }
+ ],
+ "feathers": [
+  {
+   "name": "常盤カズミ",
+   "file": "feathers-0-full.png",
+   "intact": true,
+   "source": [
+    0,
+    0
+   ],
+   "headX": 149,
+   "headY": 101,
+   "w": 301,
+   "h": 696,
+   "sheet": "cast/feathers-0-full.png",
+   "portrait": 1026
+  },
+  {
+   "name": "明神川アリス",
+   "file": "feathers-1-full.png",
+   "intact": true,
+   "source": [
+    0,
+    0
+   ],
+   "headX": 195,
+   "headY": 121,
+   "w": 371,
+   "h": 710,
+   "sheet": "cast/feathers-1-full.png",
    "portrait": 1027
+  }
+ ],
+ "konbini": [
+  {
+   "name": "コンビニ店員",
+   "file": "konbini-0-full.png",
+   "intact": true,
+   "source": [
+    0,
+    0
+   ],
+   "headX": 122,
+   "headY": 97,
+   "w": 228,
+   "h": 715,
+   "sheet": "cast/konbini-0-full.png",
+   "portrait": 1028
+  }
+ ],
+ "robotBunny": [
+  {
+   "name": "ロボットうさぎ",
+   "file": "robotBunny-0-full.png",
+   "intact": true,
+   "source": [
+    0,
+    0
+   ],
+   "headX": 146,
+   "headY": 170,
+   "w": 287,
+   "h": 505,
+   "sheet": "cast/robotBunny-0-full.png",
+   "portrait": 1029
+  }
+ ],
+ "orchard": [
+  {
+   "name": "りんご農家の夫",
+   "file": "orchard-0-full.png",
+   "intact": true,
+   "source": [
+    0,
+    0
+   ],
+   "headX": 148,
+   "headY": 81,
+   "w": 336,
+   "h": 879,
+   "sheet": "cast/orchard-0-full.png",
+   "portrait": 1030
+  },
+  {
+   "name": "りんご農家の妻",
+   "file": "orchard-1-full.png",
+   "intact": true,
+   "source": [
+    0,
+    0
+   ],
+   "headX": 160,
+   "headY": 85,
+   "w": 346,
+   "h": 834,
+   "sheet": "cast/orchard-1-full.png",
+   "portrait": 1031
+  }
+ ],
+ "diary": [
+  {
+   "name": "日記の歌姫",
+   "file": "diary-0-full.png",
+   "intact": true,
+   "source": [
+    0,
+    0
+   ],
+   "headX": 179,
+   "headY": 107,
+   "w": 338,
+   "h": 718,
+   "sheet": "cast/diary-0-full.png",
+   "portrait": 1032
+  }
+ ],
+ "fishFest": [
+  {
+   "name": "お魚まつりの歌姫",
+   "file": "fishFest-0-full.png",
+   "intact": true,
+   "source": [
+    0,
+    0
+   ],
+   "headX": 201,
+   "headY": 114,
+   "w": 402,
+   "h": 703,
+   "sheet": "cast/fishFest-0-full.png",
+   "portrait": 1033
   }
  ]
 }

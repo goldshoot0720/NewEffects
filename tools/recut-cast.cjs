@@ -205,7 +205,7 @@ async function main() {
         m.headY = Math.round(m.h * center[1]);
       }
       // The D.U.P. trio are chibi, so their heads need a taller portrait window.
-      const span = key === "songPins" ? 1 : key === "sylphy" ? 0.445 : portraitSpans[m.file] ?? 0.3;
+      const span = key === "robotBunny" ? 0.65 : key === "sylphy" ? 0.445 : portraitSpans[m.file] ?? 0.3;
       const size = Math.min(m.w, Math.round(m.h * span));
       const left = Math.max(
         0,

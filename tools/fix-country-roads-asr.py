@@ -18,6 +18,9 @@ whisper-cli 對這首歌會出三種問題，都用整首重跑（帶歌詞提�
      也只聽到 168 秒之後才有聲音。→ 刪掉攤開的部分，
      補上 168.5–175.0 的正確逐字時間。
   5. 247 秒之後 whisper 幻聽出「チャンネル登録をお願いします」，整段刪掉。
+  6. 尾聲那兩句 hook：整首重跑把 217.5–222.8 併成一句，但 204–224 秒單獨辨識
+     聽到的是兩句（217.0–220.0、220.0–223.0），MV 在 219 秒與 222.5 秒也各有一張
+     hook 歌詞卡。→ 改成兩段。
 
 用法：/usr/bin/python3 tools/fix-country-roads-asr.py
 """
@@ -53,6 +56,14 @@ VERSE3 = [
 
 def dropped(t):
     return any(a <= t < b for a, b in DROP)
+
+
+def hook_tokens(s, e, times=1):
+    """把一段英文 hook 的時間平均分配給片假名（times=2 時是主歌加和聲兩份）。"""
+    chars = HOOK_KANA * times
+    span = (e - s) / len(chars)
+    return [{'w': ch, 's': round(s + span * k, 3), 'e': round(s + span * (k + 1), 3)}
+            for k, ch in enumerate(chars)]
 
 
 def is_hook_word(text):
@@ -102,6 +113,15 @@ def main():
 
     for ch, s, e in VERSE3:
         out.append({'w': ch, 's': s, 'e': e})
+    # 尾聲的兩句 hook：整首重跑併成一句，改成兩段；第二句是主歌加和聲，
+    # 所以給十六個片假名，歌詞的「(カントリー・ロード)」才有時間可以填。
+    out = [t for t in out if not (216.90 <= t['s'] < 223.00)]
+    out.extend(hook_tokens(217.00, 220.00))
+    out.extend(hook_tokens(220.00, 223.00, times=2))
+    # 刪掉剛才連帶刪掉的「明日は」三個字
+    out.extend([{'w': '明', 's': 223.00, 'e': 223.93},
+                {'w': '日', 's': 223.93, 'e': 224.92},
+                {'w': 'は', 's': 224.92, 'e': 225.98}])
     out.sort(key=lambda t: t['s'])
 
     rows = [{'start': t['s'], 'end': t['e'], 'text': t['w'], 'words': [t]} for t in out]

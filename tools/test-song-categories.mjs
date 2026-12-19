@@ -147,7 +147,7 @@ for(const [label,key,size,n] of [['Lapis Re:LiGHTs','lights',5,3],['ばっどが
 }
 // Full-body covers must also fit with dancing turned off. Reserve the middle for the vocalist(s).
 const dance=fs.readFileSync(path.join(root,'dance.js'),'utf8');
-const wingSlots=vm.runInNewContext(dance.slice(dance.indexOf('function wingSlots('),dance.indexOf('function backSlots('))+';wingSlots');
+const spriteSlots=vm.runInNewContext(dance.slice(dance.indexOf('function spriteSlots('),dance.indexOf('function backSlots('))+';spriteSlots');
 const coverClasses=new Set();
 const showCover=vm.runInNewContext(v2.slice(v2.indexOf('function showCover('),v2.indexOf("$('#srcSeg').addEventListener"))+';showCover',{
   cfgOf:id=>DEFAULT_SONGS.find(s=>s.id===id)||{},
@@ -163,11 +163,16 @@ for(const song of v2Playback.slice(112)){
   assert.deepEqual(Array.from(entry.cast,([sheet,index])=>gallery[sheet][index].file),roster.map(m=>m.file),song.title);
   assert.deepEqual(Array.from(entry.cast,m=>m[2]),roster.map(m=>m.name),song.title);
   assert.equal(song.lead,entry.lead);
-  if(roster.length<10) continue;
-  const duet=song.centers?.length===2, n=roster.length-(duet?2:1);
-  const slots=wingSlots(n,duet);
-  assert.equal(new Set(slots.map(String)).size,n);
-  assert.ok(slots.every(([x,y])=>x>0 && x<1 && Math.abs(x-.5)>(duet ? .16 : .12) && y>0 && y<.56));
+  const centers=song.centers || [song.lead || 0];
+  const others=roster.map((_,i)=>i).filter(i=>!centers.includes(i));
+  const slots=spriteSlots(others,centers);
+  assert.equal(new Set(slots.map(String)).size,roster.length);
+  for(const [i,[x,y,width]] of slots.entries()){
+    assert.ok(width>0 && x-width/2>=-1e-6 && x+width/2<=1+1e-6 && y>0 && y<.56,song.title);
+    if(roster.length>=10 && !centers.includes(i)){
+      assert.ok(Math.abs(x-.5)>Math.max(.12,.08*centers.length),song.title);
+    }
+  }
 }
 // 群像封面的歌不會顯示全身像。
 const groupCover=v2Playback.map(song=>({song,index:v2Playback.indexOf(song)})).filter(({song})=>!(song.cover||'').startsWith('assets/ref/cast/')).pop();

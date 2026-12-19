@@ -129,116 +129,136 @@ PAN-PAN PUNCH☆MIND PAN-PAN-PAN-PAN Punch☆Mind
 快點啪嗒啪嗒啪嗒啪嗒　順著這股氣勢衝吧
 
 27
-00:01:48,480 --> 00:02:04,108
-PAN-PAN PUNCH☆MIND PAN-PAN-PAN-PAN パンチ☆マインド
-PAN-PAN PUNCH☆MIND PAN-PAN-PAN-PAN Punch☆Mind
+00:01:48,380 --> 00:01:49,840
+PAN-PAN PUNCH☆MIND
+砰砰，打起精神！
 
 28
-00:02:04,120 --> 00:02:06,768
-PAN-PAN PUNCH☆MIND 負けないで　パンチ☆マインド
-PAN-PAN PUNCH☆MIND 別認輸啊 Punch☆Mind
+00:01:51,450 --> 00:01:52,910
+UNHAPPYよ、バーイバイ！
+不開心，掰掰！
 
 29
-00:02:06,780 --> 00:02:09,748
-PAN-PAN PUNCH☆MIND PAN-PAN-PAN-PAN パンチ☆マインド
-PAN-PAN PUNCH☆MIND PAN-PAN-PAN-PAN Punch☆Mind
+00:01:54,500 --> 00:01:55,960
+PAN-PAN-PAN-PAN パンチ☆マインド
+砰砰砰砰，打起精神！
 
 30
-00:02:09,760 --> 00:02:12,788
-PAN-PAN PUNCH☆MIND 負けないで　パンチ☆マインド
-PAN-PAN PUNCH☆MIND 別認輸啊 Punch☆Mind
+00:01:57,540 --> 00:01:59,000
+UNHAPPYよ、バーイバイ！
+不開心，掰掰！
 
 31
-00:02:12,800 --> 00:02:15,848
+00:02:00,660 --> 00:02:03,670
 PAN-PAN PUNCH☆MIND PAN-PAN-PAN-PAN パンチ☆マインド
 PAN-PAN PUNCH☆MIND PAN-PAN-PAN-PAN Punch☆Mind
 
 32
+00:02:03,700 --> 00:02:06,760
+PAN-PAN PUNCH☆MIND 負けないで　パンチ☆マインド
+PAN-PAN PUNCH☆MIND 別認輸啊 Punch☆Mind
+
+33
+00:02:06,780 --> 00:02:09,748
+PAN-PAN PUNCH☆MIND PAN-PAN-PAN-PAN パンチ☆マインド
+PAN-PAN PUNCH☆MIND PAN-PAN-PAN-PAN Punch☆Mind
+
+34
+00:02:09,760 --> 00:02:12,788
+PAN-PAN PUNCH☆MIND 負けないで　パンチ☆マインド
+PAN-PAN PUNCH☆MIND 別認輸啊 Punch☆Mind
+
+35
+00:02:12,800 --> 00:02:15,848
+PAN-PAN PUNCH☆MIND PAN-PAN-PAN-PAN パンチ☆マインド
+PAN-PAN PUNCH☆MIND PAN-PAN-PAN-PAN Punch☆Mind
+
+36
 00:02:15,860 --> 00:02:18,868
 PAN-PAN PUNCH☆MIND もう一声だ　パンチ☆マインド
 PAN-PAN PUNCH☆MIND 再喊一聲 Punch☆Mind
 
-33
+37
 00:02:18,880 --> 00:02:21,888
 PAN-PAN PUNCH☆MIND あと一回だ　パンチ☆マインド
 PAN-PAN PUNCH☆MIND 再來一次 Punch☆Mind
 
-34
+38
 00:02:21,900 --> 00:02:24,870
 PAN-PAN PUNCH☆MIND はいはい最後の　パンチ☆マインド
 PAN-PAN PUNCH☆MIND 好好最後一拳 Punch☆Mind
 
-35
+39
 00:02:24,900 --> 00:02:31,188
 幸せはどこにあるのだろ？ 胸の中とか言わないでよ
 幸福到底在哪裡呢？ 別說在胸口裡面啦
 
-36
+40
 00:02:31,200 --> 00:02:34,390
 かたちが欲しいお年頃
 正是想要具體形狀的年紀
 
-37
+41
 00:02:34,440 --> 00:02:38,468
 (やあやあ誰か捕まえてはやく　ケンカはしないよね)
 （喂喂誰快來幫我抓住　我們不會吵架的啦）
 
-38
+42
 00:02:38,480 --> 00:02:41,588
 こーっち！こっちへおいでよ！！
 這～邊！快到這邊來！！
 
-39
+43
 00:02:41,600 --> 00:02:44,530
 がんばっちゃおう (PAN-PAN) がんばっちゃおう (PAN-PAN)
 加油吧（PAN-PAN）加油吧（PAN-PAN）
 
-40
+44
 00:02:44,640 --> 00:02:47,430
 元気になあれって叫んだら
 大喊一聲「振作起來」
 
-41
+45
 00:02:47,880 --> 00:02:53,590
 生命力アップだ　精神力アップだ　強い自分になれそうだいっ
 生命力 UP、精神力 UP　感覺就能變成更強的自己
 
-42
+46
 00:02:53,740 --> 00:02:56,650
 がんばりましょ (PAN-PAN) がんばりましょ (PAN-PAN)
 繼續努力吧（PAN-PAN）努力吧（PAN-PAN）
 
-43
+47
 00:02:56,800 --> 00:03:00,270
 未来がキレイに晴れるようにね
 願未來能一片晴朗
 
-44
+48
 00:03:00,400 --> 00:03:06,168
 私たちこれから　きっとねきっとねHAPPYをつかみとるんだ
 我們從今以後　一定一定會抓住 HAPPY 的
 
-45
+49
 00:03:06,180 --> 00:03:09,170
 UNHAPPYなんてさ気にしないんだよ
 UNHAPPY 什麼的根本不會在意
 
-46
+50
 00:03:09,320 --> 00:03:12,328
 PAN-PAN PUNCH☆MIND PAN-PAN-PAN-PAN パンチ☆マインド
 PAN-PAN PUNCH☆MIND PAN-PAN-PAN-PAN Punch☆Mind
 
-47
+51
 00:03:12,340 --> 00:03:14,890
 PAN-PAN PUNCH☆MIND UNHAPPYよ、バーイバイ！
 PAN-PAN PUNCH☆MIND UNHAPPY 啊、掰掰！
 
-48
+52
 00:03:15,020 --> 00:03:17,830
 PAN-PAN PUNCH☆MIND PAN-PAN-PAN-PAN パンチ☆マインド
 PAN-PAN PUNCH☆MIND PAN-PAN-PAN-PAN Punch☆Mind
 
-49
+53
 00:03:18,040 --> 00:03:21,070
 PAN-PAN PUNCH☆MIND UNHAPPYよ、バーイバイ！
 PAN-PAN PUNCH☆MIND UNHAPPY 啊、掰掰！

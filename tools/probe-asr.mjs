@@ -55,9 +55,25 @@ function run(from, to) {
 const all = [];
 for (let start = 0; start < TOTAL; start += STEP) {
   const to = Math.min(TOTAL, start + CHUNK);
-  const {words, raw} = run(start, to);
-  console.log(`  ${start}-${to.toFixed(1)}s → ${words.length} tokens`);
-  fs.writeFileSync(path.join(WORK, `cli-${start}.json`), JSON.stringify(raw, null, 1));
+  const cached = path.join(WORK, `cli-${start}.json`);
+  let raw, words;
+  if (fs.existsSync(cached)) {
+    raw = JSON.parse(fs.readFileSync(cached, 'utf8'));
+    words = [];
+    for (const seg of raw.transcription || []) {
+      for (const t of seg.tokens || []) {
+        const w = (t.text || '').trim();
+        if (!w || w.startsWith('_') || w.startsWith('[')) continue;
+        const o = t.offsets || {};
+        if (o.from == null || o.to == null) continue;
+        words.push({w, s: +(start + o.from / 1000).toFixed(3), e: +(start + o.to / 1000).toFixed(3)});
+      }
+    }
+  } else {
+    ({words, raw} = run(start, to));
+    fs.writeFileSync(cached, JSON.stringify(raw, null, 1));
+  }
+  console.log(`  ${start}-${to.toFixed(1)}s → ${words.length} tokens${fs.existsSync(cached) ? '' : ''}`);
   all.push({from: start, to, words});
 }
 fs.rmSync(tmp, {recursive: true, force: true});

@@ -184,7 +184,7 @@ def build_portraits(entries, manifest):
     tile = TILE
     cols = COLS
     existing = max((m.get('portrait', -1) for key, items in manifest.items()
-                     if key != GROUP and isinstance(items, list) for m in items
+                     if key not in (GROUP, 'mirai') and isinstance(items, list) for m in items
                      if isinstance(m, dict) and 'portrait' in m), default=-1)
     base = existing + 1
     rows_needed = (base + len(entries) + cols - 1) // cols
@@ -192,6 +192,11 @@ def build_portraits(entries, manifest):
         grown = Image.new('RGBA', (atlas.width, rows_needed * tile), (0, 0, 0, 0))
         grown.paste(atlas, (0, 0))
         atlas = grown
+    # 清掉上一次重跑留下的舊格子（base 之後本來就沒有別人用）
+    slots = (atlas.width // tile) * (atlas.height // tile)
+    for idx in range(base, slots):
+        atlas.paste(Image.new('RGBA', (tile, tile), (0, 0, 0, 0)),
+                    ((idx % cols) * tile, (idx // cols) * tile))
     for i, (entry, path) in enumerate(zip(entries, [e['path'] for e in entries])):
         img = Image.open(path).convert('RGBA')
         span = 0.3

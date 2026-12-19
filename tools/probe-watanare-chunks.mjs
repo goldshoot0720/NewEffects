@@ -6,7 +6,7 @@
 // 各段只取「核心區」（前後各扣 2.5 秒）避免接縫重複，之後合併成一條 token 序列。
 //
 // 輸入：
-//   audio/ムリムリ進化論.mp3
+//   audio/flirtflirt.mp3
 // 輸出：
 //   assets/ref/watanare/asr-ja.json    {note, words:[{w,s,e}]}
 //
@@ -19,7 +19,7 @@ import {fileURLToPath} from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REF = path.join(root, 'assets/ref/watanare');
-const AUDIO = path.join(root, 'audio/ムリムリ進化論.mp3');
+const AUDIO = path.join(root, 'audio/flirtflirt.mp3');
 const MODEL = path.join(os.homedir(), '.cache/whisper-models/ggml-large-v3-turbo-q8_0.bin');
 const WCLI = '/opt/homebrew/bin/whisper-cli';
 const FFMPEG = '/opt/homebrew/bin/ffmpeg';

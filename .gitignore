@@ -6,6 +6,8 @@
 !/subtitles/*.srt
 
 .DS_Store
+# macOS 在外接卷上產生的 AppleDouble 資源檔
+._*
 .claude/
 
 # PV 輸出影片（檔案大，只放本機）

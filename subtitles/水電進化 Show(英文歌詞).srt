@@ -120,8 +120,8 @@ One song gets the fans jumping high, the leader wants another line!
 
 25
 00:02:11,440 --> 00:02:14,460
-(Final Chorus)
-（最後副歌）
+Oh, oh, oh!
+喔，喔，喔！
 
 26
 00:02:14,460 --> 00:02:18,380
@@ -147,3 +147,8 @@ Evolution, evolution!
 00:02:31,840 --> 00:02:39,340
 No! This is the Plumbing Evolution Show! 🔥
 不！這是水電進化秀！🔥
+
+31
+00:02:43,560 --> 00:02:46,600
+No! Oh! Oh! Evolution Show! Hey!
+不！喔！喔！進化秀！嘿！

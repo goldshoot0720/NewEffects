@@ -13,7 +13,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MODEL = path.join(os.homedir(), '.cache/whisper-models/ggml-large-v3-turbo-q8_0.bin');
 const WCLI = '/opt/homebrew/bin/whisper-cli';
 const FFMPEG = '/opt/homebrew/bin/ffmpeg';
-const AUDIO = process.env.PROBE_AUDIO || path.join(root, 'audio/thankful.mp3');
+const AUDIO = process.env.PROBE_AUDIO || path.join(root, 'audio/egatae.mp3');
 
 const from = Number(process.argv[2]);
 const to = Number(process.argv[3]);

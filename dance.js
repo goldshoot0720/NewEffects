@@ -21,15 +21,33 @@ MEMBERS.forEach((m,index) => { m.index=index; m.blinkAt = 1 + Math.random()*3; m
 let dancers = MEMBERS;
 // 後排站位：預設五人沿用原本的左右分佈，其他人數以中央主唱為軸左右交錯
 const DEFAULT_SLOTS = [[.10, .66], [.27, .65], [.40, .63], [.74, .65], [.90, .66]];
-// 大編制分站兩側，主唱和字幕各有獨立空間。
-function wingSlots(n, duet){
-  const span=duet ? .34 : .38;
-  return [Math.ceil(n/2),Math.floor(n/2)].flatMap((size,side)=>
-    [Math.ceil(size/2),Math.floor(size/2)].flatMap((count,row)=>
-      Array.from({length:count},(_,i)=>{
-        const x=span*(i+.5)/count;
-        return [side ? 1-x : x,row ? .535 : .285];
-      })));
+// 每格保留整張立繪的寬度。大編制分站兩側，為合唱預留中央空間。
+function spriteSlots(order, centers) {
+  const slots = [];
+  const row = (members, start, width, baseline) => {
+    if (!members.length) return;
+    const cell = Math.min(.32, width / members.length);
+    const left = start + (width - cell * members.length) / 2;
+    members.forEach((m,i) => { slots[m] = [left + cell * (i + .5), baseline, cell]; });
+  };
+  const n = order.length + centers.length;
+  if (n < 10) {
+    const members = order.slice();
+    members.splice(Math.ceil(order.length / 2), 0, ...centers);
+    row(members, .02, .96, .49);
+    for (const m of centers) slots[m][1] = .535;
+    return slots;
+  }
+  const span = Math.min(.38, .5 - .08 * centers.length);
+  row(centers, span, 1 - 2 * span, .535);
+  const mid = Math.ceil(order.length / 2);
+  for (const [side, members] of [order.slice(0,mid),order.slice(mid)].entries()) {
+    const start = side ? 1 - span : 0;
+    const top = Math.ceil(members.length / 2);
+    row(members.slice(0,top), start, span, .285);
+    row(members.slice(top), start, span, .535);
+  }
+  return slots;
 }
 function backSlots(n){
   if(n>11){
@@ -122,12 +140,11 @@ function bow(x, y, sz, col, edge){
 function drawDancer(m, x, y, s, st){
   if(prefs.danceStyle === 'anime' && window.SpriteDancers?.ready){
     const fit=Math.min(.88, CW/CH/2.05);
-    const crowded=dancers.length>12;
     const height=st.wings ? (st.mic ? .48 : .25)
-      : st.mic ? (crowded ? .43 : st.duet ? .47 : .53) : (crowded ? .29 : .43);
+      : st.mic ? (st.duet ? .47 : .53) : .43;
     const painted = SpriteDancers.draw(g,m.index,x,y,CH*height*fit,{
       wave:st.armWave,energy:st.energy,hop:st.hopY*CH/155,
-      tilt:st.tilt,squash:st.squash*.45,mouth:st.mouth,lead:st.mic
+      tilt:st.tilt,squash:st.squash*.45,mouth:st.mouth,lead:st.mic,maxWidth:st.maxWidth
     });
     if(painted) return st;
   }
@@ -295,18 +312,18 @@ function frame(dt, playing){
     m.blinkT = Math.max(0, m.blinkT - dt);
   }
 
-  const wings = prefs.danceStyle==='anime' && cnt>=10;
-  const slots = wings ? wingSlots(order.length,centers.length===2)
-    : centers.length===2 && order.length<=6 ? [[.07,.60],[.20,.60],[.32,.60],[.68,.60],[.80,.60],[.93,.60]] : backSlots(order.length);
+  const figures = prefs.danceStyle==='anime' && window.SpriteDancers?.ready ? spriteSlots(order,centers) : null;
+  const wings = figures && cnt>=10;
+  const slots = figures ? null : centers.length===2 && order.length<=6 ? [[.07,.60],[.20,.60],[.32,.60],[.68,.60],[.80,.60],[.93,.60]] : backSlots(order.length);
   order.forEach((mi, k) => {
-    const [fx, fy] = slots[k], left = fx < .5;
+    const [fx, fy, width] = figures ? figures[mi] : slots[k], left = fx < .5;
     const pk = p - k*.05;
     const mv = moveFn(pk);
     const hop = playing ? AS(pk)*amp*mv.hop : Math.max(0, breath);
     // 小編制原先站在畫面下方，預留位置給雙語歌詞與下一句。
-    const baseline = wings ? fy : fy * .75;
+    const baseline = figures ? fy : fy * .75;
     drawDancer(dancers[mi], CW*fx, CH*baseline, unit*.3, {
-      wings, la: left ? mv.ra : mv.la, ra: left ? mv.la : mv.ra, tilt: (left ? -1 : 1)*mv.tilt,
+      wings, maxWidth: CW*width, la: left ? mv.ra : mv.la, ra: left ? mv.la : mv.ra, tilt: (left ? -1 : 1)*mv.tilt,
       hopY: hop, squash: playing ? .05*Math.pow(1 - AS(pk), 6)*level : 0, flare: hop*.25,
       sway: S(pk/2), armWave:S(pk/2),energy:playing ? strength : 0,
       happy: playing && mv.happy && env > .3, blink: MEMBERS[mi % MEMBERS.length].blinkT > 0, mouth: 0
@@ -317,10 +334,10 @@ function frame(dt, playing){
   const mv = moveFn(p);
   const mouth = singing && playing ? clamp((vocal - .1)*3.2, 0, 1) : 0;
   const hopL = playing ? AS(p)*amp*.55*mv.hop : Math.max(0, breath);
-  const sx = CW*(centers.length===2 ? .42 : wings ? .50 : .55);
+  const sx = CW*(figures ? figures[lead][0] : centers.length===2 ? .42 : .55);
   const sy = CH*.535, ss = unit*.38;
-  centers.forEach((mi,i)=>drawDancer(dancers[mi],centers.length>1?CW*(.5+(i-(centers.length-1)/2)*.16):sx,sy,ss,{
-    wings, la: singing ? mv.la : mv.la, ra: 2.72 + .08*S(p), tilt: mv.tilt*.5,
+  centers.forEach((mi,i)=>drawDancer(dancers[mi],figures ? CW*figures[mi][0] : centers.length>1?CW*(.5+(i-(centers.length-1)/2)*.16):sx,sy,ss,{
+    wings, maxWidth: figures && CW*figures[mi][2], la: singing ? mv.la : mv.la, ra: 2.72 + .08*S(p), tilt: mv.tilt*.5,
     hopY: hopL, squash: playing ? .04*Math.pow(1 - AS(p), 6)*level : 0, flare: hopL*.25,
     sway: S(p/2),armWave:S(p/2),energy:playing ? strength : 0,
     happy: false, blink: MEMBERS[mi % MEMBERS.length].blinkT > 0 && !mouth, mouth:mi===lead?mouth:0, mic:true,duet:centers.length===2

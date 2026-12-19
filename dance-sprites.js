@@ -5,27 +5,30 @@
   // best4u 依主唱選單：小日向理瀬、葉山陽和、前原純華、小鷹咲希、橘雪乃、御社智
   // anaru 是「生徒会にも穴はある！」六人，lucky 是招財喵布布八人，都只在該首歌使用
   const SETS = {
+    dinoRock: {"sheet":"dinoRock","idx":[0]},
+    clover: {"sheet":"clover","idx":[0]},
+    milky: {"sheet":"milky","idx":[0,1,2,3]},
+    konbini: {"sheet":"konbini","idx":[0]},
+    robotBunny: {"sheet":"robotBunny","idx":[0]},
+    orchard: {"sheet":"orchard","idx":[0,1]},
+    diary: {"sheet":"diary","idx":[0]},
+    fishFest: {"sheet":"fishFest","idx":[0]},
+    feathers: {"sheet":"feathers","idx":[0,1]},
+    rise: {"sheet":"idol","idx":[0,1,2,3,4]},
+    helloHero: {"sheet":"casual","idx":[8,7,11,9,10]},
     engageKiss: {"sheet":"engageKiss","idx":[0,1,2,3]},
     sylphy: {"sheet":"sylphy","idx":[0,1,2,3,4,5,6]},
     c3bu: {"sheet":"c3bu","idx":[0,1,2,3,4,5]},
     dollchestra: {"sheet":"hasunosora","idx":[3,4,5]},
-    pin7: {"sheet":"songPins","idx":[7]},
-    pin6: {"sheet":"songPins","idx":[6]},
-    pin5: {"sheet":"songPins","idx":[5]},
     sabagebu: {"sheet":"sabagebu","idx":[0,1,2,3,4,5,6,7,8,9,10,11]},
     mirapa: {"sheet":"hasunosora","idx":[6,7,8]},
-    pin4: {"sheet":"songPins","idx":[4]},
-    pin3: {"sheet":"songPins","idx":[3]},
     koe: {"sheet":"koe","idx":[0,1,2]},
     bouquet: {"sheet":"hasunosora","idx":[0,1,2]},
     marikowa: {"sheet":"marikowa","idx":[0,1,2,3,4]},
-    pin2: {"sheet":"songPins","idx":[2]},
     kamisama: {"sheet":"kamisama","idx":[0,1,2,3,4,5,6,7]},
     watanare: {"sheet":"watanare","idx":[0,1,2,3,4]},
     toshokan: {"sheet":"toshokan","idx":[0,1,2,3,4,5]},
     hasunosora: {"sheet":"hasunosora","idx":[0,1,2,3,4,5,6,7,8]},
-    pin1: {"sheet":"songPins","idx":[1]},
-    pin0: {"sheet":"songPins","idx":[0]},
     makeineAnna: {"sheet":"makeine","idx":[0]},
     zlsFlag: {"sheet":"zls","idx":[0,3,1,2,4,5,6]},
     zlsSaki: {"sheet":"zls","idx":[3,0,1,2,4,5,6]},
@@ -203,14 +206,17 @@
   function draw(ctx, index, x, y, height, state){
     const actor = actors[active][index];
     if(!api.ready || !actor) return false;
-    const {img} = actor, iw = img.width, ih = img.height, w = iw*height/ih;
+    const {img} = actor, aspect = img.width / img.height;
+    // 預留左右傾斜與踏步的空間。跳躍幅度跟著實際身高縮放，避免上排出框。
+    if(state.maxWidth) height = Math.min(height, state.maxWidth / (aspect + .2));
+    const w = aspect * height;
     const wave = state.wave || 0, energy = state.energy || 0, squash = state.squash || 0;
     ctx.save();
     ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(x, y, w*.32, height*.022, 0, 0, Math.PI*2); ctx.fill();
     ctx.restore();
     // 手臂／腿／身體分層的傀儡動畫，見 dance-rig.js
     SpriteRig.draw(ctx, img, x + (actor.meta.intact ? wave*height*.018 : 0), y, height, {
-      wave, energy, hop: state.hop || 0, tilt: state.tilt || 0, squash: squash*.45,
+      wave, energy, hop: Math.min(state.hop || 0, height * .08), tilt: state.tilt || 0, squash: squash*.45,
       armScale: actor.meta.armScale, legScale: actor.meta.legScale, intact: !!actor.meta?.intact,
       halo: actor.meta?.halo ?? .18
     });

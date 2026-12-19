@@ -438,7 +438,7 @@
     if(st.halo > 0) halo(ctx, x, y, w, h, hop, tilt, st.halo);
     // 已經擺好姿勢的立繪不是 T 字。再拆手腳會把伸向鏡頭的手臂從肩膀切開，腿上也會留下細縫。
     if(st.intact){
-      ctx.save(); ctx.translate(x, y); ctx.translate(0, -hop); ctx.rotate(tilt); ctx.scale(1 + sq*.5, 1 - sq);
+      ctx.save(); ctx.translate(x, y - hop); ctx.rotate(tilt);
       ctx.drawImage(img, -w/2, -h, w, h); ctx.restore(); return;
     }
     const r = measure(img);

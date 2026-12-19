@@ -4,7 +4,7 @@
 // 做法：整首先用歌詞提示詞跑一次 whisper-cli（large-v3-turbo，DTW token 時間），
 // 再把 token 轉成 faster-whisper 格式，餵給 tools/build-fill.py 做逐字對齊。
 //
-// 輸入： audio/thankful.mp3
+// 輸入： audio/egatae.mp3
 // 輸出： assets/ref/egatae/asr-ja.json    {note, words:[{w,s,e}]}
 //        .zwork/egatae/cli.json          whisper-cli 的原始輸出
 //
@@ -17,7 +17,7 @@ import {fileURLToPath} from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REF = path.join(root, 'assets/ref/egatae');
-const AUDIO = path.join(root, 'audio/thankful.mp3');
+const AUDIO = path.join(root, 'audio/egatae.mp3');
 const MODEL = path.join(os.homedir(), '.cache/whisper-models/ggml-large-v3-turbo-q8_0.bin');
 const WCLI = '/opt/homebrew/bin/whisper-cli';
 const FFMPEG = '/opt/homebrew/bin/ffmpeg';
