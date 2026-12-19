@@ -25,7 +25,7 @@
 
 劇場預設播放圖片影片。16 首歌曲和高考小劇場共用 798 幅分鏡插畫，每幅只用一次。《最瞎結婚理由》裡，鋒兄向紅髮貓耳的牙妹求婚，塗哥捧著戒指追上深棕長髮的魚妹。《喵布布本喵掉的毛》由穿黑外套、米色帽衫的三花貓喵布布主持拍賣會。
 
-播放器下方的 MP4 下載連結會隨分頁切換。兩首新歌收錄在 [MiniMax 雙曲合輯](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-minimax-2026-12-16)。其餘作品收錄在[程式碼影片合輯](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-theater-code-2026-12-14)和[圖片影片與 Metal 合輯](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-theater-2026-12-14-v2)，每部作品都有三個含字幕的 1080p 版本。
+播放器下方的 MP4 下載連結會隨分頁切換。兩首新歌收錄在 [MiniMax 雙曲合輯](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-minimax-2026-12-16)。第 58 首《水電進化 Show》和第 70 首《塗哥水電王子爆紅》收錄在[字幕校正版](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-58-70-sync-2026-12-19)。其餘作品收錄在[程式碼影片合輯](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-theater-code-2026-12-14)和[圖片影片與 Metal 合輯](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-theater-2026-12-14-v2)，每部作品都有三個含字幕的 1080p 版本。
 
 程式碼版透過 [Canvas 輸出工具](tools/render-theater-code.cjs) 逐格繪製。備妥 Node.js、`@napi-rs/canvas`、FFmpeg、ffprobe 和中日文字型後，可執行 `node tools/render-theater-code.cjs all "$HOME/Movies/NewEffects-Code"`。把 `all` 換成 `exam` 或 `yearbook` 等劇場網址中的作品代號即可單獨輸出。
 

@@ -47,6 +47,7 @@ module.exports = {
     ],
   },
   plumbing: {
+    release: 'pv-feng-58-70-sync-2026-12-19',
     track:58, title:'水電進化 Show', subtitle:'漏水聲打出第一拍，塗哥把水管接成樂器，帶團員一路演到兩廳院。',
     plan:[
       [0,'一滴水的拍子','塗哥聽見水管滴答作響，拿起螺絲起子，跟著敲了四拍。','workshop','T','pipes','滴答  滴答'],
@@ -96,6 +97,7 @@ module.exports = {
     ],
   },
   prince: {
+    release: 'pv-feng-58-70-sync-2026-12-19',
     track:70,title:'塗哥水電王子爆紅',subtitle:'畢業紀念冊上的簽名一路跑進電視、課本和電影。塗哥追著自己的名字，發現只差一個字。',
     plan:[
       [0,'畢業簽名','二〇〇四年六月十五日，塗三傑在紀念冊上留下簽名。墨水還沒乾，故事開始了。','school','T','book','2004 ・ 06 ・ 15'],
