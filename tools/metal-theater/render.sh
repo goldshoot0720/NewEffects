@@ -45,7 +45,11 @@ render() {
   local tmp="$out/work/$id-$edition.mp4"
   local sound=(-i "theater/$id/sound.m4a" -c:a copy)
   local bitrate=8500k
-  if [[ -n "$audio" ]]; then
+  local suffix=
+  if [[ ( "$id" == engagement || "$id" == exam ) && -n "${DUB:-}" && "${DUB:-}" != zh-TW ]]; then suffix="-$DUB"; fi
+  if [[ -n "$suffix" ]]; then
+    sound=(-i "$audio" -c:a copy)
+  elif [[ -n "$audio" ]]; then
     sound=(-i "$audio" -c:a aac -b:a 224k)
     bitrate=5400k
     if [[ $edition != Metal ]]; then bitrate=4200k; fi
@@ -62,7 +66,7 @@ render() {
     echo "$id expected $count frames, got $actual" >&2
     return 1
   fi
-  mv "$tmp" "$out/成片/$title-$edition.mp4"
+  mv "$tmp" "$out/成片/$title-$edition$suffix.mp4"
 }
 
 if [[ ${1:-all} == all ]]; then

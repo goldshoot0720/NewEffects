@@ -5,18 +5,25 @@
     frame = $('frame'),
     audio = $('audio'),
     video = $('metalVideo'),
+    language = $('language'),
     seek = $('seek'),
     chapters = $('chapters'),
     lines = $('lines'),
     status = $('status')
   const pathFor = (id, asset) => window.theaterMedia?.[id + '/' + asset] || 'theater/' + id + '/' + asset
+  const reader = createTheaterReader($('reader'), pathFor)
+  const mobileCaption = $('mobileCaption')
+  const landscape = matchMedia('(orientation: landscape) and (max-height: 520px)')
+  const formats = ['code', 'art', 'metal', 'novel', 'comic']
+  const isBook = mode => mode === 'novel' || mode === 'comic'
   const release = 'https://github.com/goldshoot0720/NewEffects/releases/download/'
   const collection = release + 'pv-feng-theater-2026-12-14-v2/'
   const codeCollection = release + 'pv-feng-theater-code-2026-12-14/'
   const editionUrl = (id, type) => {
-    const tag = theaterFilms[id].release
+    const tag = film.release
     const base = tag ? release + tag + '/' : type === 'code' ? codeCollection : collection
-    return base + 'feng-' + id + '-' + type + '.mp4'
+    const suffix = film.language && film.language !== 'zh-TW' ? '-' + film.language : ''
+    return base + 'feng-' + id + '-' + type + suffix + '.mp4'
   }
   const movie = (id) => editionUrl(id, 'metal')
   const downloads = {
@@ -29,7 +36,8 @@
   const clock = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')
   const textOf = (film, row) => {
     const name = film.speakers?.[row[4]]
-    const words = (film.fps === 24 ? row.slice(2).join('|') : row[2]).replaceAll('|', '　')
+    const words = (film.fps === 24 ? row.slice(2).join('|') : row[2])
+      .replaceAll('|', '　').replaceAll('\n', film.language === 'en' ? ' ' : '')
     return name ? name + '　' + words : words
   }
   let key,
@@ -37,7 +45,7 @@
     scene,
     images,
     render,
-    version = ['metal', 'code'].includes(requested) ? requested : 'art',
+    version = formats.includes(requested) ? requested : 'art',
     media = audio,
     pending = null,
     captions = true,
@@ -54,11 +62,14 @@
   syncVolume()
 
   function paint(force = false) {
+    if (isBook(version)) return
     const t = pending?.time ?? media.currentTime ?? 0,
       f = Math.floor(t * film.fps + 0.0001)
     if (!force && lastFrame === f) return
     lastFrame = f
-    if (media === audio && render) render(t === 0 && media.paused && film.preview ? film.preview : t, captions)
+    const separate = captions && film.withLanguage && media === audio && (screen.clientWidth < 665 || landscape.matches)
+    mobileCaption.hidden = !separate
+    if (media === audio && render) render(t === 0 && media.paused && film.preview ? film.preview : t, captions && !separate)
     if (version === 'code' && render) drawTheaterDetails(frame, film, t)
     seek.value = t
     seek.setAttribute('aria-valuetext', clock(t))
@@ -75,6 +86,10 @@
       $('sceneStory').textContent = film.chapters[current][2]
     }
     const index = film.cues.findIndex(([a, b]) => f >= a && f < b)
+    if (separate && (force || index !== lastLine)) {
+      mobileCaption.lang = film.language
+      mobileCaption.textContent = index < 0 ? '' : textOf(film, film.cues[index]).replaceAll('　', ' ')
+    }
     if (index === lastLine) return
     lines.children[lastLine]?.firstChild.removeAttribute('aria-current')
     lastLine = index
@@ -105,6 +120,9 @@
     startPlayback()
   }
   function startPlayback() {
+    if (landscape.matches) {
+      screen.scrollIntoView({ block: 'center' })
+    }
     const source = media
     source.play().catch((err) => {
       if (source !== media || err.name === 'AbortError' || source.error) return
@@ -162,16 +180,49 @@
     return selectSheet
   }
   // Canvas scenes use the original audio clock. Metal has its own synchronized audio and picture.
-  function setVersion(next, newFilm = false) {
+  function setVersion(next, newFilm = false, resume = null) {
     if (!newFilm && next === version) return
+    const available = Object.hasOwn(theaterBooks, key)
+    $('novel').hidden = $('comic').hidden = !available
+    if (isBook(next) && !available) next = 'art'
+    const reading = isBook(next), fromBook = isBook(version)
+    const url = new URL(location.href)
+    const page = newFilm && !resume ? Number(url.searchParams.get('page')) : null
+    $('reader').hidden = $('contents').hidden = !reading
+    document.body.classList.toggle('reading', reading)
+    for (const id of formats) $(id).setAttribute('aria-pressed', String(id === next))
+    if (reading) {
+      if (screen.classList.contains('expanded')) expand(false)
+      const time = newFilm ? resume?.time || 0 : fromBook ? reader.time : pending?.time ?? media.currentTime
+      version = next
+      pending = null
+      media.pause()
+      cancelAnimationFrame(request)
+      video.removeAttribute('src')
+      video.load()
+      clearAudio()
+      $('title').textContent = theaterFilms[key].title
+      $('title').lang = 'zh-TW'
+      $('byline').textContent = next === 'novel' ? '繁體中文小說' : '繁體中文全彩漫畫'
+      document.title = $('title').textContent + ' · ' + $('byline').textContent + ' | 鋒兄劇場'
+      reader.open(key, next, time, page)
+      updatePosters()
+      return
+    }
+    if (fromBook && !newFilm) {
+      resume = { time: reader.time, playing: false }
+      lastLine = lastFrame = lastChapter = -1
+      showProgram()
+      newFilm = true
+    }
     const useVideo = next === 'metal'
     const target = useVideo ? video : audio
     version = next
-    for (const id of ['code', 'art', 'metal']) $(id).setAttribute('aria-pressed', String(id === version))
     $('cc').hidden = useVideo
     $('fixedCC').hidden = !useVideo
     frame.hidden = useVideo
     video.hidden = !useVideo
+    if (useVideo) mobileCaption.hidden = true
     status.textContent = ''
     const [edition, getDownload] = downloads[version]
     const download = $('downloadMetal')
@@ -180,8 +231,8 @@
     download.title = '下載含字幕的' + edition + '版 MP4'
     download.setAttribute('aria-label', '下載《' + film.title + '》' + edition + '版 MP4')
     updatePosters()
-    if (!newFilm) {
-      const url = new URL(location.href)
+    if (!newFilm || fromBook) {
+      url.searchParams.delete('page')
       if (next === 'art') url.searchParams.delete('version')
       else url.searchParams.set('version', next)
       history.replaceState(history.state, '', url)
@@ -190,7 +241,7 @@
     if (newFilm || target !== media) {
       // A second click during metadata loading must not lose the original position.
       pending = newFilm
-        ? { time: 0, playing: false }
+        ? resume || { time: 0, playing: false }
         : pending || { time: media.currentTime, playing: !media.paused }
       media.pause()
       cancelAnimationFrame(request)
@@ -267,6 +318,20 @@
     document.title = film.title + ' | ' + section
     $('title').textContent = film.title
     $('byline').textContent = film.subtitle
+    $('dub').hidden = !film.withLanguage
+    language.value = film.language || 'zh-TW'
+    lines.lang = language.value
+    chapters.lang = language.value
+    $('title').lang = language.value
+    const translated = language.value !== 'zh-TW'
+    $('trackFiles').hidden = !translated
+    document.querySelector('.keys').hidden = translated
+    if (translated) {
+      const base = 'feng-' + key + '-' + film.language
+      $('downloadAudio').href = film.audio
+      $('downloadAudio').download = base + '.m4a'
+      $('downloadCaptions').href = release + film.release + '/' + base + '.srt'
+    }
     $('program').textContent = section
     const lyrics = $('songLyrics')
     lyrics.hidden = !film.lyrics
@@ -281,6 +346,7 @@
     }))
     $('cueHeading').textContent = story && !film.bilingual ? '逐句台詞' : '逐句歌詞'
     $('cc').title = film.lyrics ? '顯示或關閉中文旁白、日文歌詞與繁中翻譯' : film.bilingual ? '顯示或關閉日文與繁體中文字幕' : '顯示或關閉繁體中文字幕'
+    if (translated) $('cc').title = '顯示或關閉字幕（' + language.selectedOptions[0].text + '）'
     $(story ? 'storyLink' : 'musicLink').setAttribute('aria-current', 'page')
     $(story ? 'musicLink' : 'storyLink').removeAttribute('aria-current')
     const rows = []
@@ -355,7 +421,7 @@
   async function loadAudio(id) {
     fetchAudio = new AbortController()
     const { signal } = fetchAudio
-    const src = theaterFilms[id].audio || pathFor(id, 'sound.m4a')
+    const src = film.audio || pathFor(id, 'sound.m4a')
     if (src.startsWith('data:') || location.protocol === 'file:') {
       audio.src = src
       return
@@ -374,24 +440,41 @@
   function select() {
     const hash = location.hash.slice(1)
     const id = Object.hasOwn(theaterFilms, hash) ? hash : 'duet'
-    if (key === id) return
+    const requestedLanguage = new URLSearchParams(location.search).get('lang')
+    const original = theaterFilms[id]
+    const next = original.withLanguage?.(requestedLanguage) ?? original
+    if (key === id && film.language === next.language) return
+    if (key && key !== id && isBook(version)) {
+      const url = new URL(location.href)
+      url.searchParams.delete('page')
+      history.replaceState(history.state, '', url)
+    }
+    // Several rapid changes may happen before the next soundtrack has loaded.
+    const resume = key === id ? pending || { time: media.currentTime, playing: !media.paused } : null
     media.pause()
     clearAudio()
     cancelAnimationFrame(request)
     lastLine = lastFrame = lastChapter = -1
     key = id
-    film = theaterFilms[key]
+    film = next
     frame.width = film.width ?? 1920
     scene = film.fps === 24 ? createStoryScene : createMusicScene
     images = render = null
     frame.setAttribute('aria-label', film.description)
     seek.max = film.seconds
     showProgram()
-    setVersion(version, true)
+    setVersion(version, true, resume)
   }
 
+  language.onchange = () => {
+    const url = new URL(location.href)
+    if (language.value === 'zh-TW') url.searchParams.delete('lang')
+    else url.searchParams.set('lang', language.value)
+    history.replaceState(history.state, '', url)
+    select()
+  }
   $('play').onclick = frame.onclick = video.onclick = toggle
-  for (const id of ['code', 'art', 'metal']) $(id).onclick = () => setVersion(id)
+  for (const id of formats) $(id).onclick = () => setVersion(id)
   $('cc').onclick = () => {
     captions = !captions
     $('cc').setAttribute('aria-pressed', String(captions))
@@ -406,7 +489,7 @@
   }
   seek.oninput = () => jump(Number(seek.value))
   function ready() {
-    if (media.readyState < 1) return
+    if (isBook(version) || media.readyState < 1) return
     const resume = pending
     pending = null
     enableTransport(true)
@@ -439,19 +522,47 @@
     if (media === video) status.textContent = ''
   }
   video.onerror = () => {
-    if (media !== video || !video.error) return
+    if (isBook(version) || media !== video || !video.error) return
     setVersion('code')
     status.textContent = 'Metal 版暫時無法播放，已切換至程式碼影片。可點選下方連結下載。'
   }
-  $('full').hidden = !document.fullscreenEnabled
-  $('full').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : screen.requestFullscreen())
-  document.onfullscreenchange = () => {
-    const label = document.fullscreenElement ? '離開全螢幕' : '全螢幕'
+  // Some mobile WebViews only allow native fullscreen for a <video>, not the canvas.
+  function updateFullscreen() {
+    paint(true)
+    const label = document.fullscreenElement || screen.classList.contains('expanded') ? '離開全螢幕' : '全螢幕'
     $('full').setAttribute('aria-label', label)
     $('full').title = label
   }
+  document.onfullscreenchange = updateFullscreen
+  function expand(active) {
+    screen.classList.toggle('expanded', active)
+    document.body.classList.toggle('watching', active)
+    for (const el of document.querySelectorAll('header, .heading, aside, .tools, #plot')) el.inert = active
+    updateFullscreen()
+  }
+  $('full').onclick = async () => {
+    if (document.fullscreenElement) return document.exitFullscreen()
+    if (screen.classList.contains('expanded')) return expand(false)
+    if (document.fullscreenEnabled) {
+      try { await screen.requestFullscreen(); return } catch { /* use the viewport */ }
+    }
+    expand(true)
+  }
+  landscape.addEventListener('change', () => {
+    paint(true)
+    if (!media.paused) requestAnimationFrame(() => screen.scrollIntoView({ block: 'center' }))
+  })
   document.addEventListener('keydown', (e) => {
-    if (e.altKey || e.metaKey || e.ctrlKey || e.target.closest('input,select,button,a,[contenteditable]')) return
+    if (e.key === 'Escape' && screen.classList.contains('expanded')) return expand(false)
+    if (e.altKey || e.metaKey || e.ctrlKey || e.target.closest('input,select,[contenteditable]')) return
+    if (isBook(version)) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault()
+        reader.turn(e.key === 'ArrowRight' ? 1 : -1)
+      }
+      return
+    }
+    if (e.target.closest('button,a')) return
     if (e.code === 'Space') {
       e.preventDefault()
       toggle()
@@ -477,4 +588,5 @@
   }
   window.addEventListener('hashchange', select)
   select()
+  new ResizeObserver(() => paint(true)).observe(screen)
 })()

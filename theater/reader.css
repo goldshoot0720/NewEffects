@@ -1,0 +1,326 @@
+#versions button[hidden], .reading #screen, .reading .tools, .reading #plot,
+.reading .cueTitle, .reading .scroll, .reading #dub:not([hidden]) {
+  display: none;
+}
+#reader {
+  --book-ink: #292135;
+  --book-color: #8d3352;
+  --reading-size: 20px;
+  scroll-margin: 12px;
+}
+#reader[data-book='exam'] {
+  --book-ink: #1a283a;
+  --book-color: #9c4214;
+}
+.reading aside {
+  align-self: start;
+}
+.reading #playlist {
+  max-height: 270px;
+  overflow-y: auto;
+}
+#readerTools, #bookFoot {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+#readerTools select, #bookFoot button {
+  min-height: 44px;
+  padding: 0 14px;
+  color: var(--accent);
+  font-weight: 650;
+  border-radius: 10px;
+  background-color: var(--tint);
+}
+#sizeLabel {
+  color: var(--muted);
+  font-size: 14px;
+}
+#readerTools {
+  margin-bottom: 12px;
+}
+#pagePicker {
+  min-width: 0;
+  max-width: 100%;
+  flex: 1;
+}
+#bookPage {
+  touch-action: pan-y pinch-zoom;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fffefb;
+  padding: clamp(16px, 3vw, 38px);
+  color: var(--book-ink);
+  outline: none;
+}
+.readKicker {
+  font: 700 14px var(--system);
+  letter-spacing: .1em;
+  color: var(--book-color);
+}
+.readTitle, .readEnding {
+  font: 800 clamp(28px, 3vw, 42px)/1.4 'Songti TC', 'Noto Serif TC', serif;
+  margin: 6px 0 20px;
+}
+.readEnding {
+  text-align: center;
+  color: var(--book-color);
+  margin: 30px 0 6px;
+}
+.illustration {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--tint2);
+}
+.illustration img {
+  position: absolute;
+  max-width: none;
+}
+.prose {
+  display: flow-root;
+  font: 500 var(--reading-size)/2.05 'Songti TC', 'Noto Serif TC', 'PMingLiU', serif;
+  letter-spacing: .035em;
+  max-width: 38em;
+  margin: 0 auto;
+  line-break: strict;
+}
+.prose p + p { margin-top: .72em; }
+.prose .illustration {
+  float: right;
+  width: 46%;
+  margin: .45em 0 .8em 1.4em;
+  border-radius: 6px;
+}
+.comicGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 18px);
+}
+.comicFrame {
+  margin: 0;
+  border: 3px solid var(--book-ink);
+  background: #fff;
+  box-shadow: 3px 3px 0 var(--book-ink);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.comicFrame .illustration {
+  border-bottom: 2px solid var(--book-ink);
+}
+.comicFrame:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.comicFrame:last-child:nth-child(odd) .illustration {
+  aspect-ratio: 2.9;
+}
+.comicFrame:last-child:nth-child(odd) img {
+  transform: scaleY(1.63);
+  transform-origin: var(--panel-x, 50%) var(--panel-y, 50%);
+}
+.comicFrame figcaption {
+  position: relative;
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.6;
+  font-weight: 650;
+  text-wrap: pretty;
+}
+.narration {
+  background: #fff1cd;
+  padding: 12px 16px;
+  flex: 1;
+}
+.bubble {
+  align-self: center;
+  margin: -12px 10px 10px;
+  border: 2px solid var(--book-ink);
+  border-radius: 25px;
+  padding: 10px 16px;
+  background: white;
+}
+.bubble::before {
+  content: '';
+  position: absolute;
+  left: 26%;
+  top: -11px;
+  width: 16px;
+  height: 16px;
+  background: white;
+  border: solid var(--book-ink);
+  border-width: 2px 0 0 2px;
+  transform: skew(-15deg) rotate(45deg);
+}
+.comicFrame:nth-child(even) .bubble::before { left: 70%; }
+.bubble strong {
+  color: var(--book-color);
+  margin-right: .7em;
+  font-size: .83em;
+}
+#bookFoot {
+  padding: 18px 0;
+  font-size: 16px;
+}
+#bookFoot button:disabled { opacity: .45; cursor: default; }
+#bookFoot #nextPage {
+  background: var(--accent);
+  color: white;
+}
+#pageStatus { font: 14px var(--mono); }
+#bookIndex {
+  display: grid;
+  margin-top: 10px;
+}
+#bookIndex button {
+  min-height: 44px;
+  text-align: left;
+  border-radius: 8px;
+  padding: 6px 12px;
+}
+#bookIndex button:hover, #bookIndex button[aria-current] {
+  background-color: var(--tint);
+  color: var(--accent);
+  font-weight: 650;
+}
+@media (max-width: 1180px) {
+  .heading:has(#novel:not([hidden])) { flex-wrap: wrap; }
+  .heading:has(#novel:not([hidden])) > :first-child { width: 100%; }
+}
+@media (max-width: 860px) {
+  #versions:has(#novel:not([hidden])) { width: 100%; }
+  #versions:has(#novel:not([hidden])) button { flex: auto; padding: 0 6px; min-height: 44px; }
+}
+@media (max-width: 640px) {
+  .comicGrid { grid-template-columns: 1fr; }
+  .comicFrame:last-child:nth-child(odd) .illustration { aspect-ratio: 16 / 9; }
+  .comicFrame:last-child:nth-child(odd) img { transform: none; }
+  .prose .illustration { float: none; width: 100%; margin: 0 0 16px; }
+  #versions:has(#novel:not([hidden])) svg { display: none; }
+  #versions:has(#novel:not([hidden])) button { font-size: 14px; padding: 0 3px; }
+  #bookFoot { gap: 4px; }
+  #readerTools select, #bookFoot button { padding: 0 8px; }
+}
+
+/* Keep captions legible when the stage is narrower than a tablet. */
+#mobileCaption:not([hidden]) {
+  display: grid;
+  align-items: center;
+  min-height: 5.3em;
+  padding: .5em .9em;
+  font: 600 clamp(16px, 3.9vw, 19px)/1.45 var(--system);
+  color: white;
+  text-align: center;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+@media (pointer: coarse) {
+  .buttons button, #versions button, #lines button, #readerTools select, .tools select { min-height: 44px; }
+  #seek { height: 32px; }
+  .tools select, #readerTools select { font-size: 16px; }
+  .buttons button { min-width: 44px; }
+}
+@media (min-width: 641px) and (max-width: 1250px) {
+  .heading:has(#novel:not([hidden])) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px 14px;
+    margin: 16px 0;
+  }
+  .heading:has(#novel:not([hidden])) > :first-child { min-width: 0; width: auto; }
+  .heading:has(#novel:not([hidden])) #versions {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  #versions:has(#novel:not([hidden])) button { flex: 1 1 auto; }
+  .heading:has(#novel:not([hidden])) h1 { font-size: clamp(21px, 2.55vw, 29px); }
+  .tools:has(#trackFiles:not([hidden])) { gap: 8px; }
+  .tools:has(#trackFiles:not([hidden])) select { flex: 1 1 140px; }
+  #trackFiles:not([hidden]) { gap: 12px; }
+}
+@media (min-width: 641px) and (max-width: 1000px) {
+  #versions:has(#novel:not([hidden])) button { padding: 0 5px; gap: 5px; }
+  #playlist { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .layout { grid-template-columns: minmax(0,1fr); gap: 18px; }
+  .scroll { height: 310px; flex: none; }
+  .reading #playlist { max-height: 210px; }
+  #bookIndex { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .wrap { width: calc(100% - 24px); }
+  .heading:has(#novel:not([hidden])) { gap: 8px; margin: 12px 0 10px; }
+  .heading:has(#novel:not([hidden])) h1 { font-size: clamp(19px, 5.2vw, 24px); }
+  .heading:has(#novel:not([hidden])) #byline { margin-top: 4px; font-size: 14px; }
+  .top { min-height: auto; padding-top: 5px; }
+  nav a { line-height: 36px; }
+  #readerTools select { padding-inline: 6px; }
+  #versions:has(#novel:not([hidden])) button { font-size: clamp(12px,3.7vw,15px); }
+  .tools { margin-top: 10px; gap: 4px 8px; }
+  #chapters { font-size: 16px; min-width: 0; }
+  .tools:has(#trackFiles:not([hidden])) #chapters { flex-basis: calc(100% - 80px); }
+  #playlist { grid-template-columns: minmax(0,1fr); }
+  .layout { gap: 12px; }
+  #bookIndex button { min-height: 48px; }
+  #bookPage { padding: 16px 12px; }
+  #bookFoot { padding: 12px 0 16px; }
+  #bookFoot button { font-size: 15px; }
+  .controls { padding: 0 5px 4px; }
+  .buttons button { padding: 0 3px; min-width: 42px; }
+  #clock { margin: auto; font-size: 12px; }
+}
+@media (max-width: 365px) {
+  .buttons button { min-width: 40px; }
+  .buttons #forward, .buttons #rewind { display: block; font-size: 12px; }
+  #clock { font-size: 10px; }
+  #volume, #volumeValue { display: none; }
+  #trackFiles:not([hidden]) { gap: 8px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .scroll { height: 260px; flex: none; }
+  .heading { margin: 8px 0 10px; }
+  #screen {
+    --stage-height: max(120px, 100dvh - 88px);
+    margin-inline: auto;
+  }
+  #screen:not(:fullscreen, .expanded) {
+    max-width: calc(var(--stage-height) * 16 / 9);
+  }
+  #screen:has(#mobileCaption:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(165px, 32%, 275px);
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  #screen:has(#mobileCaption:not([hidden])):not(:fullscreen, .expanded) {
+    max-width: min(100%, calc(var(--stage-height) * 16 / 9 + clamp(165px, 29vw, 275px)));
+  }
+  #screen :is(#frame, #metalVideo) { max-height: var(--stage-height); }
+  #mobileCaption:not([hidden]) {
+    max-height: var(--stage-height);
+    overflow: auto;
+    font-size: clamp(15px, 2vw, 19px);
+    padding: .5em .7em;
+  }
+  .controls { grid-column: 1 / -1; padding: 0 6px 4px; }
+  .buttons { gap: 0; }
+  .buttons button { min-height: 44px; min-width: 40px; padding: 0 4px; }
+  #volume, #volumeValue { display: none; }
+  #clock { margin: auto; font-size: 12px; }
+  #cc { margin: 0; }
+}
+@media (max-width: 365px) {
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(6,minmax(38px,1fr));
+    align-items: center;
+  }
+  .buttons button { min-width: 0; }
+  .buttons .space { display: none; }
+  #clock { grid-row: 1; grid-column: 1 / -1; font-size: 12px; padding: 3px 0; }
+  #fixedCC:not([hidden]) { display: inline; font-size: 11px; white-space: normal; text-align: center; }
+}
+@media (max-width: 400px) and (orientation: portrait) {
+  #mobileCaption[lang='en']:not([hidden]) { min-height: 6.8em; }
+}

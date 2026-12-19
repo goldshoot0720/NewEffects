@@ -204,10 +204,13 @@ struct Show : Cast {
       return;
     const auto &c = *lyric;
     if (f.id == "engagement") {
+      const auto rows = lines(c.line);
+      const bool two = rows.size() == 2;
       d.put(7, {X, 602}, X, 118, 0x100c26);
-      d.txt(c.who == "P" ? "小企鵝" : c.who == "F" ? "鋒兄" : "芷萱", X, 572, 30,
+      d.txt(c.extra, X, two ? 537 : 572, 30,
             c.who == "P" ? Gold : c.who == "F" ? Aqua : 0xffb8c4, 240);
-      d.txt(c.line, X, 635, 46, White, W - 115);
+      for (int i = 0; i < int(rows.size()); ++i)
+        d.txt(rows[i], X, two ? 594 + i * 55 : 635, two ? 43 : 46, White, W - 115);
       return;
     }
     bool ja = f.id == "third-year", spoken = f.id == "exam";

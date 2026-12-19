@@ -37,6 +37,17 @@
 
 ### 鋒兄劇場
 
+[電腦、Android 及 iOS 應用程式](app/README.md)採用 Avalonia。兩部作品的繁中小說和漫畫可離線閱讀，播放器和片庫需要網路。
+
+| 作品 | 配音與字幕 | 繁中閱讀 | 下載 |
+| --- | --- | --- | --- |
+| 退婚流 | [國語](https://neweffects.vercel.app/theater.html#engagement) · [英語](https://neweffects.vercel.app/theater.html?lang=en#engagement) · [日語](https://neweffects.vercel.app/theater.html?lang=ja#engagement) · [粵語](https://neweffects.vercel.app/theater.html?lang=yue#engagement) | [14 章小說](https://neweffects.vercel.app/theater.html?version=novel#engagement) · [14 頁漫畫](https://neweffects.vercel.app/theater.html?version=comic#engagement) | [多語影片、音訊與字幕](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-engagement-languages-2026-12-19) |
+| 高考三級資訊處理榜首鋒兄小劇場 | [國語](https://neweffects.vercel.app/theater.html#exam) · [英語](https://neweffects.vercel.app/theater.html?lang=en#exam) · [日語](https://neweffects.vercel.app/theater.html?lang=ja#exam) · [粵語](https://neweffects.vercel.app/theater.html?lang=yue#exam) | [16 章小說](https://neweffects.vercel.app/theater.html?version=novel#exam) · [16 頁漫畫](https://neweffects.vercel.app/theater.html?version=comic#exam) | [多語影片、音訊與字幕](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-exam-languages-2026-12-19) |
+
+切換配音會保留播放時間。從影片切到小說或漫畫時會開啟對應章節。觸控螢幕可左右滑動翻頁，也能用鍵盤方向鍵或頁尾按鈕。連結中的 `page=3` 代表第三章或第三頁。
+
+執行 `node tools/test-theater-editions.cjs` 檢查台詞、音訊長度和分鏡。安裝 Playwright 與 Chrome、以 `python3 tools/serve-local.py 18631` 啟動網站後，可用 `node tools/test-theater-mobile.cjs` 檢查觸控版面與翻頁。
+
 [鋒兄劇場](https://neweffects.vercel.app/theater.html#exam) 收錄六部短片。四部佐賀故事以中文旁白搭配原曲，畫面上方顯示日文歌詞與繁中翻譯，下方顯示旁白。點選「逐句台詞」可跳到對應段落。
 
 | 線上播放 | 故事 | MP4 下載 |

@@ -172,8 +172,8 @@
     const { sin, cos, min, max } = Math
     const clamp = x => max(0, min(1, x))
     const remaining = this.seconds - t
-    const cue = cues.find(([a, b]) => frame >= a && frame < b)
-    const card = cards.find(([a, b]) => frame >= a && frame < b)
+    const cue = this.cues.find(([a, b]) => frame >= a && frame < b)
+    const card = this.cards.find(([a, b]) => frame >= a && frame < b)
     const title = (illustrated && t < 3.1) || card
     c.save()
     if (illustrated && shot >= 12 && shot <= 15) {
@@ -223,8 +223,8 @@
         if (!opening) c.scale(.77, .77)
         c.font = '600 25px "PingFang TC", sans-serif'
         c.fillStyle = '#ffdfa3'
-        c.fillText(opening ? '鋒  兄  劇  場' : card[2], 0, -105)
-        c.font = 'bold 116px "Songti TC", "PingFang TC", serif'
+        c.fillText(opening ? (this.language === 'en' ? 'FENG THEATER' : '鋒  兄  劇  場') : card[2], 0, -105)
+        c.font = this.language === 'en' ? 'bold 86px Georgia, serif' : 'bold 116px "Songti TC", "PingFang TC", serif'
         c.fillStyle = '#fff7e6'
         c.fillText(opening ? this.title : card[3], 0, -5, 1050)
         // A red thread meets a pair of rings under the title.
@@ -244,12 +244,15 @@
         }
       } else if (cue) {
         const who = cue[4]
+        const lines = cue[2].split('\n')
+        const two = lines.length === 2
         c.fillStyle = { Z: '#ffb9c3', F: '#9ee9fe', P: '#ffdc86' }[who]
         c.font = '600 29px "PingFang TC", sans-serif'
-        c.fillText(speakers[who], 640, 570)
+        c.fillText(this.speakers[who], 640, two ? 537 : 570)
         c.fillStyle = '#fffbef'
-        c.font = '600 46px "PingFang TC", sans-serif'
-        c.fillText(cue[2], 640, 634, 1160)
+        const face = this.language === 'ja' ? '"Hiragino Sans", "Noto Sans JP"' : '"PingFang TC"'
+        c.font = '600 ' + (two ? 43 : 46) + 'px ' + face + ', sans-serif'
+        lines.forEach((line, i) => c.fillText(line, 640, two ? 594 + i * 55 : 634, 1160))
       }
     }
     c.restore()

@@ -3,13 +3,17 @@ const fs = require('node:fs')
 const vm = require('node:vm')
 const { execFileSync } = require('node:child_process')
 const [id, out] = process.argv.slice(2)
-const files = ['catalog', 'episodes', 'storyboards', 'details', 'lyric-story', 'tori', 'ika', 'rap', 'arcade', 'engagement']
+const files = ['catalog', 'episodes', 'storyboards', 'details', 'lyric-story', 'tori', 'ika', 'rap', 'arcade', 'engagement', 'engagement-languages', 'exam-languages']
   .map(name => 'theater/' + name + '.js').filter(
   (file) => fs.existsSync(file),
 )
 const films = vm.runInNewContext(files.map((file) => fs.readFileSync(file, 'utf8')).join('\n') + '\ntheaterFilms')
 if (!Object.hasOwn(films, id)) throw new Error('Unknown film ' + id)
-const film = films[id]
+const film = films[id].withLanguage?.(process.env.DUB) ?? films[id]
+if (process.env.DUB && film.withLanguage && film.language !== process.env.DUB) throw Error('Unknown dub: ' + process.env.DUB)
+if (id === 'engagement') {
+  film.cues = film.cues.map(([a, b, text, , who]) => [a, b, text, film.speakers[who], who])
+}
 if (process.env.EDITION === 'art') {
   film.camera = film.art.camera
   film.sheets = film.art.names

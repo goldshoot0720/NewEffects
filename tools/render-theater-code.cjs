@@ -1,18 +1,26 @@
 // Run from a checkout with @napi-rs/canvas, FFmpeg and ffprobe installed.
 // Usage: node tools/render-theater-code.cjs <film-id|all> <output-directory>
-// For an episode with its own art sheets, use EDITION=art and a single film id.
+// For art sheets use EDITION=art and a single film id. Set DUB=en, ja or yue for a translated film.
 const fs = require('node:fs')
 const path = require('node:path')
 const { spawn, execFileSync } = require('node:child_process')
 const { once } = require('node:events')
 const { createCanvas, loadImage } = require('@napi-rs/canvas')
 const root = path.resolve(__dirname, '..')
-const scripts = ['catalog', 'episodes', 'details', 'drama', 'stories', 'music', 'concert',
-  'lyric-story', 'tori', 'ika', 'rap', 'arcade', 'engagement']
+const scripts = ['catalog', 'episodes', 'storyboards', 'details', 'drama', 'stories', 'music', 'concert',
+  'lyric-story', 'tori', 'ika', 'rap', 'arcade', 'engagement', 'engagement-languages', 'exam-languages']
 const source = scripts.map((name) => fs.readFileSync(path.join(root, 'theater', name + '.js'), 'utf8')).join('\n')
 const { films, paintTheaterPanel, createConcertScene, createMusicScene, createStoryScene, drawTheaterDetails } = Function(
   source + '\nreturn { films: theaterFilms, paintTheaterPanel, createConcertScene, createMusicScene, createStoryScene, drawTheaterDetails }',
 )()
+
+if (process.env.DUB) {
+  for (const [id, film] of Object.entries(films)) {
+    if (!film.withLanguage) continue
+    films[id] = film.withLanguage(process.env.DUB)
+    if (films[id].language !== process.env.DUB) throw Error('Unknown dub: ' + process.env.DUB)
+  }
+}
 
 function createStage(id, paintings = null) {
   if (!Object.hasOwn(films, id)) throw Error('Unknown film ' + id)
@@ -21,7 +29,7 @@ function createStage(id, paintings = null) {
   const scene = film.fps === 24 ? createStoryScene : createMusicScene
   const render = film.shots || film.panels
     ? createConcertScene(canvas, film, paintings)
-    : scene(canvas, film.scene, film.cues)
+    : scene(canvas, film.scene, film.cues, paintings)
   const audio = path.resolve(root, film.audio || 'theater/' + id + '/sound.m4a')
   const count = Math.ceil(film.seconds * film.fps)
   function draw(frame) {
@@ -34,7 +42,7 @@ function createStage(id, paintings = null) {
 
 async function loadPanels(id) {
   const film = films[id]
-  if (!film?.panels || !film.art) throw Error('Expected an illustrated episode: ' + id)
+  if (!film?.art) throw Error('Expected an illustrated episode: ' + id)
   const { names, camera, frames } = film.art
   const sheets = await Promise.all(names.map(name => loadImage(path.join(root, 'theater', id, name + '.webp'))))
   return (c, time) => {
@@ -50,10 +58,11 @@ async function renderFilm(id, dir) {
   const { canvas, draw, count, audio } = createStage(id, paintings)
   const { fps, title } = films[id]
   fs.mkdirSync(dir, { recursive: true })
-  const dest = path.join(dir, 'feng-' + id + '-' + edition + '.mp4')
+  const suffix = films[id].language && films[id].language !== 'zh-TW' ? '-' + films[id].language : ''
+  const dest = path.join(dir, 'feng-' + id + '-' + edition + suffix + '.mp4')
   if (fs.existsSync(dest)) throw Error('Output already exists: ' + dest)
   const tmp = dest + '.' + process.pid + '.mp4'
-  const codec = films[id].audio ? ['-c:a', 'aac', '-b:a', '224k'] : ['-c:a', 'copy']
+  const codec = films[id].audio && !suffix ? ['-c:a', 'aac', '-b:a', '224k'] : ['-c:a', 'copy']
   const ff = spawn('ffmpeg', [
     '-v', 'error', '-nostdin', '-n', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s:v', canvas.width + 'x1080',
     '-framerate', String(fps), '-i', 'pipe:0', '-i', audio, '-map', '0:v:0', '-map', '1:a:0', ...codec,

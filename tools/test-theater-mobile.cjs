@@ -1,0 +1,63 @@
+// Start tools/serve-local.py and run with Playwright and Chrome installed.
+const assert = require('node:assert/strict')
+const { chromium } = require('playwright')
+const base = process.argv[2] || 'http://127.0.0.1:18631'
+const sizes = [[320, 640], [360, 740], [390, 844], [414, 896], [568, 320], [667, 375], [844, 390],
+  [932, 430], [640, 960], [641, 960], [768, 1024], [820, 1180], [1024, 768], [1180, 820], [1366, 912]]
+
+async function test(browser) {
+  const page = await browser.newPage({ isMobile: true, hasTouch: true, viewport: { width: 390, height: 844 } })
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  const where = id => page.locator('#' + id)
+  // Exercise the fallback used by phones that disallow fullscreen on a canvas.
+  await page.addInitScript(() => Object.defineProperty(document, 'fullscreenEnabled', { value: false }))
+  await page.goto(base + '/theater.html?lang=en#exam', { waitUntil: 'domcontentloaded' })
+  await page.waitForSelector('#play:enabled')
+  for (const [width, height] of sizes) {
+    await page.setViewportSize({ width, height })
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+    const issues = await page.evaluate(() => {
+      const clipped = Array.from(document.querySelectorAll('html, .heading, #versions, .layout, #screen, .buttons, .tools, #playlist'))
+        .filter(el => el.scrollWidth > el.clientWidth + 1)
+        .map(el => el.id || el.className || el.tagName)
+      if (innerHeight <= 520 && document.getElementById('screen').offsetHeight > innerHeight) clipped.push('height')
+      for (const a of document.querySelectorAll('#playlist a:not([hidden])')) {
+        if (a.offsetHeight < a.querySelector('.thumb').offsetHeight) clipped.push('thumbnail')
+      }
+      return clipped
+    })
+    assert.deepEqual(issues, [], width + 'x' + height + ' ' + issues.join(', '))
+  }
+  await page.setViewportSize({ width: 390, height: 844 })
+  await where('full').tap()
+  await page.waitForSelector('#screen.expanded')
+  await where('cc').tap()
+  assert.equal(await where('mobileCaption').isVisible(), false)
+  await where('cc').tap()
+  assert.equal(await where('mobileCaption').isVisible(), true)
+  await where('full').tap()
+  await where('comic').tap()
+  await where('pagePicker').selectOption('2')
+  await where('bookPage').evaluate(el => {
+    function touch(type, x) {
+      const point = new Touch({ identifier: 7, target: el, clientX: x, clientY: 287 })
+      el.dispatchEvent(new TouchEvent(type, { touches: type === 'touchstart' ? [point] : [], changedTouches: [point] }))
+    }
+    touch('touchstart', 250)
+    touch('touchend', 90)
+  })
+  assert.equal(await where('pageStatus').innerText(), '4 / 16')
+  await page.locator('#playlist a[href="#engagement"]').tap()
+  await page.waitForSelector('#reader[data-book="engagement"]')
+  assert.equal(await where('pageStatus').innerText(), '1 / 14')
+  await where('nextPage').tap()
+  await where('novel').tap()
+  assert.equal(await where('pageStatus').innerText(), '2 / 14')
+  assert.deepEqual(errors, [])
+  console.log('OK', sizes.length, 'viewports, fullscreen fallback, captions, swipe, format and title changes')
+}
+;(async () => {
+  const browser = await chromium.launch({ channel: 'chrome', args: ['--mute-audio'] })
+  try { await test(browser) } finally { await browser.close() }
+})().catch(error => { console.error(error); process.exitCode = 1 })

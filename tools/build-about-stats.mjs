@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 const cwd = fileURLToPath(new URL('../', import.meta.url));
 const read = name => fs.readFileSync(cwd + name, 'utf8');
 const files = execFileSync('git', ['ls-files','-z','--cached','--others','--exclude-standard'], {cwd,encoding:'utf8'})
-  .split('\0').filter(f => /\.(m?js|cjs|py|html|sh|css|hpp|mm|cpp|metal|command|swift)$/.test(f) && fs.existsSync(cwd + f) && !f.split('/').some(part => part.startsWith('._')));
+  .split('\0').filter(f => /\.(m?js|cjs|py|html|sh|css|hpp|mm|cpp|metal|command|swift|cs)$/.test(f) && fs.existsSync(cwd + f) && !f.split('/').some(part => part.startsWith('._')));
 const args = ['--json','--skip-uniqueness','--force-lang=Bourne Shell,command','--force-lang=C++,metal', ...files];
 const {CLOC} = process.env;
 const {header, SUM, ...result} = JSON.parse(execFileSync(CLOC ? 'perl' : 'cloc', CLOC ? [CLOC,...args] : args, {cwd,encoding:'utf8'}));

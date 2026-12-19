@@ -9,6 +9,7 @@
       content="欣賞鋒兄音樂劇場與鋒兄劇場，切換程式碼、圖片和 Metal 版，點選歌詞或台詞即可跳轉。"
     />
     <link rel="stylesheet" href="theater/player.css" />
+    <link rel="stylesheet" href="theater/reader.css" />
   </head>
   <body>
     <header>
@@ -39,7 +40,15 @@
           <h1 id="title">請叫我的名字</h1>
           <p id="byline"></p>
         </div>
-        <div id="versions" role="group" aria-label="影片版本">
+        <label id="dub" hidden>配音與字幕
+          <select id="language">
+            <option value="zh-TW">國語</option>
+            <option value="en" lang="en">English</option>
+            <option value="ja" lang="ja">日本語</option>
+            <option value="yue" lang="yue">粵語</option>
+          </select>
+        </label>
+        <div id="versions" role="group" aria-label="觀看或閱讀版本">
           <button id="code" type="button" aria-pressed="false">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 4l-4 16" /></svg
             >程式碼影片
@@ -57,14 +66,42 @@
             </svg>
             Metal
           </button>
+          <button id="novel" type="button" hidden aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v15q5-2 10 1q5-3 10-1V5q-5-2-10 1v15"/></svg>
+            小說
+          </button>
+          <button id="comic" type="button" hidden aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 11h18M14 11l-4 10"/></svg>
+            漫畫
+          </button>
         </div>
       </div>
       <noscript>請啟用 JavaScript 播放影片。</noscript>
       <div class="layout">
         <div class="viewer">
+          <section id="reader" aria-label="閱讀劇場" hidden>
+            <div id="readerTools">
+              <select id="pagePicker" aria-label="跳到章節或頁面"></select>
+              <label id="sizeLabel">字級
+                <select id="bookScale">
+                  <option value="17">小</option>
+                  <option value="20" selected>中</option>
+                  <option value="24">大</option>
+                  <option value="28">特大</option>
+                </select>
+              </label>
+            </div>
+            <article id="bookPage" tabindex="-1" aria-labelledby="readTitle"></article>
+            <div id="bookFoot">
+              <button id="previousPage" type="button">上一頁</button>
+              <span id="pageStatus" aria-live="polite"></span>
+              <button id="nextPage" type="button">下一頁</button>
+            </div>
+          </section>
           <section id="screen" aria-label="影片播放器">
             <canvas id="frame" width="1920" height="1080" role="img">鋒兄劇場</canvas>
             <video id="metalVideo" playsinline preload="metadata" hidden></video>
+            <div id="mobileCaption" hidden></div>
             <audio id="audio" preload="auto" aria-label="影片音軌"></audio>
             <div class="controls">
               <input type="range" id="seek" min="0" max="150" step="0.01" value="0" aria-label="播放位置" />
@@ -98,6 +135,10 @@
             <label for="chapters">跳到段落</label>
             <select id="chapters"></select>
             <span class="keys">空白鍵播放或暫停　方向鍵前後 5 秒</span>
+            <span id="trackFiles" hidden>
+              <a id="downloadAudio" download>音訊 M4A</a>
+              <a id="downloadCaptions" download>字幕 SRT</a>
+            </span>
             <a id="downloadMetal" download title="下載含字幕的 Metal 版 MP4">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
@@ -127,6 +168,10 @@
             </select>
           </div>
           <div id="playlist"></div>
+          <section id="contents" hidden>
+            <h2 id="indexTitle">目錄</h2>
+            <div id="bookIndex"></div>
+          </section>
           <div class="cueTitle">
             <h2 id="cueHeading">逐句歌詞</h2>
             <span>點選跳轉</span>
@@ -150,6 +195,10 @@
     <script src="theater/rap.js"></script>
     <script src="theater/arcade.js"></script>
     <script src="theater/engagement.js"></script>
+    <script src="theater/engagement-languages.js"></script>
+    <script src="theater/exam-languages.js"></script>
+    <script src="theater/books.js"></script>
+    <script src="theater/reader.js"></script>
     <script src="theater/player.js"></script>
   </body>
 </html>
