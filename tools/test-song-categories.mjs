@@ -65,7 +65,7 @@ for (const filename of ['README.md','SONGS.md']){
   const rows=Array.from(catalog.matchAll(/^\| (\d+) \| \[(.*?)\]\(https:\/\/neweffects\.vercel\.app\/pv\.html\?track=(\d+)\)/gm),m=>[m[1],m[2],Number(m[3])]);
   assert.deepEqual(rows,Array.from(playback,(song,i)=>[String(i+1).padStart(2,'0'),song.title,i+1]),filename);
 }
-const startup=pv.slice(pv.indexOf('const LAST_SONG_KEY'),pv.indexOf('song.audio ??='));
+const startup=pv.slice(pv.indexOf('const LAST_SONG_KEY'),pv.indexOf('const msg = s =>'));
 function openSong(query='',stored=null){
   const location={pathname:'/pv.html',search:query,hash:'#here'};
   let url,remembered;

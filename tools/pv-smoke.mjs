@@ -14,8 +14,8 @@ const songIndex = Number(process.argv[2] || 5);
 const raw = fs.readFileSync(path.join(ROOT, 'pv.js'), 'utf8');
 
 // 把 init() 換成測試掛勾，其餘原封不動地載入
-const cut = raw.lastIndexOf('init().catch(');
-if(cut < 0) throw new Error('找不到 init()，pv.js 結構可能變了');
+const startup = 'init().catch(onLoadError);';
+if(!raw.includes(startup)) throw new Error('找不到 init()，pv.js 結構可能變了');
 const hook = `window.__t = {buildShots, characterShotLength, SHOTS, MEMBERS, LEAD, OTHERS, parseSrt, SONGS, CHARACTER_GROUPS, characterLineup, duetWing,
   setA(a){ A = a; },
   setup(list, cast){
@@ -38,7 +38,7 @@ const hook = `window.__t = {buildShots, characterShotLength, SHOTS, MEMBERS, LEA
     });
     prepare({width: 673, height: 537});
     sections = buildSections(); shots = buildShots();
-  }};\n})();\n`;
+  }};`;
 
 const N = 4000;
 const wave = () => { const a = new Float32Array(N); for(let i = 0; i < N; i++) a[i] = .35 + .3*Math.sin(i*.05); return a; };
@@ -69,7 +69,7 @@ const sandbox = {
   }},
   console, Math, Date, JSON, Number, String, Array, Object, Float32Array, Int32Array, Uint8Array, Uint8ClampedArray,
   ImageData: class { constructor(d, w, h){ this.data = d; this.width = w; this.height = h; } },
-  URLSearchParams, performance: {now: () => Date.now()},
+  AbortController, URLSearchParams, performance: {now: () => Date.now()},
   requestAnimationFrame(){}, setTimeout, clearTimeout,
   fetch: async () => ({ok: false, json: async () => ({}), text: async () => '', arrayBuffer: async () => new ArrayBuffer(0)}),
   Image: class { constructor(){ this.width = 1024; this.height = 1216; } set src(v){ setTimeout(() => this.onload && this.onload(), 0); } },
@@ -82,7 +82,7 @@ sandbox.self = sandbox;
 vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync(path.join(ROOT,'playlist-order.js'),'utf8'),sandbox,{filename:'playlist-order.js'});
 vm.runInContext(fs.readFileSync(path.join(ROOT,'lyric-text.js'),'utf8'),sandbox,{filename:'lyric-text.js'});
-vm.runInContext(raw.slice(0, cut) + hook, sandbox, {filename: 'pv.js'});
+vm.runInContext(raw.replace(startup, hook), sandbox, {filename: 'pv.js'});
 
 const T = sandbox.window.__t;
 const song = T.SONGS[songIndex];

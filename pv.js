@@ -5,10 +5,6 @@
 const W = 1920, H = 1080, FPS = 30;
 const params = new URLSearchParams(location.search);
 const CHARACTER_PV = params.get('mode') === 'characters';
-// 大型卡司也要在曲終前至少輪完一遍。
-function characterShotLength(){
-  return Math.min(15, A.dur/CHARACTER_GROUPS.length);
-}
 const RENDER = params.has('render');
 const JOB = params.get('job') || '0';
 const cv = document.getElementById('pv');
@@ -1453,9 +1449,8 @@ function initialSongIndex(){
   return savedSong();
 }
 const songIndex = initialSongIndex();
-const position = playback.findIndex(s=>s.index===songIndex);
-const song = SONGS[songIndex];
 if(!RENDER){
+  const position = playback.findIndex(s=>s.index===songIndex);
   rememberSong(songIndex);
   if(trackParam!==String(position+1) || params.has('song')){
     try{
@@ -1466,7 +1461,63 @@ if(!RENDER){
     }catch{}
   }
 }
+
+const msg = s => { $('#msg').textContent = s; };
+function post(path, body){ return fetch(`/__pv/${path}?job=${encodeURIComponent(JOB)}`, {method: 'POST', body}); }
+window.addEventListener('error', e => { if(RENDER) post('error', String(e.message || e)); });
+window.addEventListener('unhandledrejection', e => { if(RENDER) post('error', String(e.reason?.stack || e.reason)); });
+
+// 連按換曲時，下一首還沒解碼完也要保留播放或暫停的選擇。
+let wantsPlayback = false;
+// 單曲循環開關（loop.js）：開啟時播完從 0 秒重播，畫面也重跑一次片頭。
+let loopControl = null;
+// 自動下一首開關（loop.js）：開啟時播完直接換到清單的下一首並自動播放。
+let autoNextControl = null;
+function pvQuery(index, characterMode){
+  const query = new URLSearchParams({track:String(playback.findIndex(s=>s.index===index)+1)});
+  if(characterMode) query.set('mode','characters');
+  const speed = $('#speed').value;
+  if(speed !== '1') query.set('speed', speed);
+  return query;
+}
+let audioContext, trackController, selectQueueRow, castData;
+let navigating = false;
+function changeSong(index, autoplay, queueCategory){
+  if(navigating) return;
+  const query = pvQuery(index, CHARACTER_PV);
+  const list = queueCategory ?? $('#queueCategory').value;
+  if(list) query.set('list',list);
+  if(autoplay ?? wantsPlayback) query.set('autoplay','1');
+  // 整頁跳轉會移除全螢幕中的 .deck。保留同一份文件和已啟用的音訊環境。
+  if(document.fullscreenElement || $('.deck').classList.contains('full-window')){
+    history.replaceState(null, '', '?' + query);
+    rememberSong(index);
+    startTrack(index, query);
+    return;
+  }
+  navigating = true;
+  location.search = query.toString();
+}
+addEventListener('pagehide', event => {
+  navigating = false;
+  if(event.persisted) return;
+  trackController?.abort();
+  audioContext?.close();
+});
+
+// 一首歌一份分鏡、字幕、音源與事件。換曲時連同未完成的載入一起取消。
+function startTrack(songIndex, params){
+trackController?.abort();
+trackController = new AbortController();
+const {signal} = trackController;
+wantsPlayback = params.get('autoplay') === '1';
+const position = playback.findIndex(s=>s.index===songIndex);
+const song = SONGS[songIndex];
 song.audio ??= song.file + '.mp3';
+// 大型卡司也要在曲終前至少輪完一遍。
+function characterShotLength(){
+  return Math.min(15, A.dur/CHARACTER_GROUPS.length);
+}
 const T = THEMES[song.theme];
 // 鏡頭裡的深色底（膠卷窗、LED 螢幕、地板、歌詞描邊）預設是原本的深藍紫；
 // 主題沒特別寫就沿用，其他歌的畫面不會跟著動。
@@ -1482,7 +1533,7 @@ const PAPER_DOTS = T.paperDots || '80,90,140';
 const CHAR_TINT = T.charTint || '7,12,34';
 const CHAR_FLOOR = T.charFloor || '8,14,40';
 const POP_T = T.pop || POP;
-const ART = ARTS[song.art], AW = ART.crop[2], AH = ART.crop[3], FACES = ART.faces;
+const ART = ARTS[song.art], AW = ART.crop[2], AH = ART.crop[3], FACES = ART.faces.slice();
 // 成員：song.lead 是主唱（預設第一位）；名字未知的成員以編號標示
 const MEMBERS = song.cast.map(([sheet, idx, name, color], i) => ({sheet, idx, name: name || `No.${pad(i + 1)}`, color, img: null, meta: null}));
 const LEAD = clamp(+(song.lead ?? 0) | 0, 0, MEMBERS.length - 1);
@@ -1519,7 +1570,7 @@ function tinyCastGroups(){
     return {sheet, title:song.series||song.title, src:ART.src, colors:[T.accent,T.cool], count:list.length, indices:list.map(m=>m.idx), solo:true, lineup:true};
   });
 }
-const CHARACTER_GROUPS = tinyCastGroups() || song.cast[0][0] === 'anaru'
+const CHARACTER_GROUPS = tinyCastGroups() || (song.cast[0][0] === 'anaru'
   ? [{sheet:'anaru', title:'生徒会六人', src:'assets/ref/anaru6.png', colors:['#49b4ef','#ffe14a'], count:6, solo:true, lineup:true}]
   : song.cast[0][0] === 'kaze'
   // 風の中は走るっきゃないっ！：官方 OP 立繪六人＋單曲封面少女的跑步造型
@@ -1587,7 +1638,7 @@ const CHARACTER_GROUPS = tinyCastGroups() || song.cast[0][0] === 'anaru'
   ? [{sheet:'inside', title:'INSIDE IDENTITY · 四人', src:'assets/ref/inside-identity/cover.jpg', colors:['#8c0f1c','#ff8a9e'], count:4, solo:true, lineup:true}]
   : song.art === 'breakshoot'
   ? [{sheet:'casual', title:'Extreme Hearts · 十二人', src:'assets/ref/casual-remade/group.png', colors:['#5cabe0','#f3afd3'], count:12,solo:true}]
-  : BASE_CHARACTER_GROUPS;
+  : BASE_CHARACTER_GROUPS);
 let A = null, cues = [], sections = [], shots = [], TJ = [], TZ = [], C = {}, songScript = 'cjk';
 // 預覽停在 0 秒、還沒按播放時，片頭淡入會把整個畫面蓋成黑的，看起來像沒有畫面。
 // 這種時候直接畫第一格；按播放後仍照原本的淡入。
@@ -3331,35 +3382,8 @@ function render(t){
 }
 
 /* ---------------- 載入、預覽與逐格輸出 ---------------- */
-const msg = s => { $('#msg').textContent = s; };
-function post(path, body){ return fetch(`/__pv/${path}?job=${encodeURIComponent(JOB)}`, {method: 'POST', body}); }
-window.addEventListener('error', e => { if(RENDER) post('error', String(e.message || e)); });
-window.addEventListener('unhandledrejection', e => { if(RENDER) post('error', String(e.reason?.stack || e.reason)); });
-
-let previewAudio = null;
-// 單曲循環開關（loop.js）：開啟時播完從 0 秒重播，畫面也重跑一次片頭。
-let loopControl = null;
-// 自動下一首開關（loop.js）：開啟時播完直接換到清單的下一首並自動播放。
-let autoNextControl = null;
-function pvQuery(index, characterMode){
-  const query = new URLSearchParams({track:String(playback.findIndex(s=>s.index===index)+1)});
-  if(characterMode) query.set('mode','characters');
-  const speed = $('#speed').value;
-  if(speed !== '1') query.set('speed', speed);
-  return query;
-}
 function updateModeLink(){
   $('#modeLink').href = `pv.html?${pvQuery(songIndex, !CHARACTER_PV)}`;
-}
-let navigating = false;
-function changeSong(index, autoplay, queueCategory){
-  // 自動下一首和主迴圈可能同時判定播完，只排一次換頁
-  if(navigating) return;
-  navigating = true;
-  const query = pvQuery((index+SONGS.length)%SONGS.length, CHARACTER_PV);
-  if(queueCategory) query.set('list',queueCategory);
-  if(autoplay ?? (previewAudio && !previewAudio.paused)) query.set('autoplay','1');
-  location.search = query.toString();
 }
 // 自動下一首要跳的那一首：跟「下一首」按鈕用同一份排序
 function nextSongIndex(){
@@ -3367,15 +3391,27 @@ function nextSongIndex(){
 }
 async function init(){
   // 播放模式開關先綁好，不用等音訊解碼完才能按
-  loopControl = window.PlayerLoop?.bind($('#loopSingle')) || null;
-  autoNextControl = window.PlayerLoop?.bindNext($('#autoNext')) || null;
+  loopControl ??= window.PlayerLoop?.bind($('#loopSingle'));
+  autoNextControl ??= window.PlayerLoop?.bindNext($('#autoNext'));
   window.SpriteRig?.setCacheLimit?.(Math.max(MEMBERS.length,...(CHARACTER_PV?CHARACTER_GROUPS.map(g=>g.count):[])));
   if(RENDER) document.body.classList.add('render');
-  if(!RENDER) PVControls.drawProfiles(song);
+  if(!RENDER){
+    PVControls.drawProfiles(song);
+    PVControls.setPlaying(false);
+    $('#ui').classList.remove('idle');
+    for(const id of ['#play','#seek','#rewind5','#forward5','#speed']) $(id).disabled = true;
+    $('#time').textContent = $('#duration').textContent = '0:00';
+    $('#seek').value = 0;
+    $('#seek').removeAttribute('aria-valuetext');
+    PVControls.trackFill($('#seek'));
+  }
   const theaterLink = $('#musicTheater');
   if (theaterLink && [46,50,54,58,62,66,70,74].includes(position+1)) {
     theaterLink.href = 'theater.html?track=' + (position+1);
-    theaterLink.title = '觀看《' + SONGS[songIndex].title + '》劇情版';
+    theaterLink.title = '觀看《' + song.title + '》劇情版';
+  }else if(theaterLink){
+    theaterLink.href = 'theater.html#music';
+    theaterLink.removeAttribute('title');
   }
   const sel = $('#song');
   const category=$('#category');
@@ -3385,7 +3421,8 @@ async function init(){
   }
   category.oninput=sel.oninput=syncPickerText;
   const currentGroup=songGroups.find(g=>g.items.some(s=>s.index===songIndex));
-  songGroups.forEach(g=>category.add(new Option(SongOrder.categoryLabel(g),g.id,false,g===currentGroup)));
+  if(!category.options.length) songGroups.forEach(g=>category.add(new Option(SongOrder.categoryLabel(g),g.id)));
+  category.value = currentGroup.id;
   const showSongs=(group,selected)=>{
     sel.innerHTML='';
     if(group?.items.length){
@@ -3445,20 +3482,25 @@ async function init(){
     return images.get(src);
   }
   const get = async (folder, name, kind) => {
-    const response = await fetch(folder + '/' + encodeURIComponent(name));
+    const response = await fetch(folder + '/' + encodeURIComponent(name), {signal});
     if(!response.ok) throw new Error('找不到 ' + folder + '/' + name);
     return response[kind]();
   };
-  const castData = fetch('assets/ref/cast/cast.json').then(r => { if(!r.ok) throw new Error('人物切圖清單載入失敗'); return r.json(); }).catch(error=>{
+  castData ??= fetch('assets/ref/cast/cast.json').then(r => { if(!r.ok) throw new Error('人物切圖清單載入失敗'); return r.json(); }).catch(error=>{
     if(RENDER) throw error;
     console.warn(error.message); return {};
   });
-  if(!RENDER) castData.then(cast=>PVControls.drawQueue({groups:songGroups,current:songIndex,cast,changeSong}));
+  if(!RENDER) castData.then(cast=>{
+    if(signal.aborted) return;
+    selectQueueRow ??= PVControls.drawQueue({groups:songGroups,cast,changeSong});
+    selectQueueRow(songIndex);
+  });
   const [cover, srt, buf, castJson] = await Promise.all([
     loadImg(ART.src), get('subtitles', song.subs, 'text'), get('audio', song.audio, 'arrayBuffer'), castData
   ]);
   // 逐字填色時間軸（有的歌才有）：由 ASR 對到音訊後產生，見 tools/build-forever-fill.mjs
-  const fillData = song.fill ? await fetch(song.fill).then(r => r.ok ? r.json() : null).catch(() => null) : null;
+  signal.throwIfAborted();
+  const fillData = song.fill ? await fetch(song.fill, {signal}).then(r => r.ok ? r.json() : null).catch(() => null) : null;
   await Promise.all([jpFont(40), zhFont(40), `300 40px ${FONT.mincho}`, `40px ${FONT.maru}`, `italic 800 40px ${FONT.logo}`, `600 40px ${FONT.cond}`]
     .map(f => document.fonts.load(f, 'あ漢字ABC')));
   if(song.art==='vwest') FACES.push(...(castJson.vwest||[]).map(m=>m.groupFace));
@@ -3476,8 +3518,10 @@ async function init(){
     gradient.addColorStop(0,group.colors[0]);gradient.addColorStop(1,group.colors[1]);ctx.fillStyle=gradient;ctx.fillRect(0,0,W,H);
     ctx.fillStyle=`rgba(${CHAR_TINT},.48)`;ctx.fillRect(0,0,W,H);
   }));
+  signal.throwIfAborted();
   msg('分析節拍…');
   A = await analyse(buf);
+  signal.throwIfAborted();
   cues = parseSrt(srt);
   {
     let ja = 0, en = 0;
@@ -3563,7 +3607,7 @@ async function renderAll(){
 function preview(buf){
   // 以前用 Blob 交給 <audio> 邊播邊解 MP3。畫面每格都在畫 1920×1080，Firefox 的解碼會被主執行緒卡住，音樂就一陣有一陣無。
   // 這裡先把整首解成 PCM，交給音訊執行緒的 AudioBuffer 播放，畫面再忙也不會把聲音切掉。
-  const ctx = new (window.AudioContext || window.webkitAudioContext)({latencyHint:'playback'});
+  const ctx = audioContext ??= new (window.AudioContext || window.webkitAudioContext)({latencyHint:'playback'});
   const master = ctx.createGain();
   master.connect(ctx.destination);
   const listeners = {};
@@ -3588,15 +3632,22 @@ function preview(buf){
     if(!playing || !buffer) return offset;
     return Math.min(buffer.duration, offset + (ctx.currentTime - startedAt) * rate);
   };
-  // 播到結尾再 start 會丟 InvalidStateError。剩下不到一格就當作已經結束。
+  // 播放中拖到最尾端時不會再有音源送出 ended，和自然播完走同一條路。
+  const finish = () => {
+    offset = buffer.duration;
+    playing = false;
+    audio.paused = true;
+    source = null;
+    if(loopControl?.single && buffer.duration >= .03 && startSource(0)){ fire('play'); return; }
+    if(autoNextControl?.auto){ changeSong(nextSongIndex(), true); return; }
+    fire('pause');
+  };
   const startSource = pos => {
     stopSource();
     const end = buffer.duration;
     offset = Math.min(Math.max(pos, 0), end);
     if(end - offset < 0.03){
-      offset = end;
-      playing = false;
-      audio.paused = true;
+      finish();
       return false;
     }
     const src = ctx.createBufferSource();
@@ -3605,16 +3656,7 @@ function preview(buf){
     src.connect(master);
     const when = ctx.currentTime;
     src.onended = () => {
-      if(src !== source) return;
-      offset = end;
-      playing = false;
-      audio.paused = true;
-      source = null;
-      // 單曲循環：直接回到開頭續播，不送 pause，播放鍵不會閃一下「▶ 播放」
-      if(loopControl?.single && startSource(0)){ fire('play'); return; }
-      // 自動下一首：換到清單的下一首並自動播放（和按「下一首」走同一條路）
-      if(autoNextControl?.auto){ changeSong(nextSongIndex(), true); return; }
-      fire('pause');
+      if(src === source) finish();
     };
     source = src;
     startedAt = when;
@@ -3704,14 +3746,21 @@ function preview(buf){
       set(v){ muted = !!v; applyGain(); }
     }
   });
-  previewAudio = audio;
-  PlayerVolume.bind(audio);
+  PlayerVolume.bind(audio, signal);
+  signal.addEventListener('abort', () => {
+    audio.pause();
+    master.disconnect();
+  }, {once:true});
   decodePromise.then(ab => {
+    if(signal.aborted) return;
     buffer = ab;
     audio.readyState = 4;
     fire('loadedmetadata');
-  }).catch(e => { msg('音訊解碼失敗：' + e.message); });
-  addEventListener('pagehide', () => { stopSource(); try{ ctx.close(); }catch{} }, {once:true});
+  }).catch(e => {
+    if(signal.aborted) return;
+    wantsPlayback = false;
+    msg('音訊解碼失敗：' + e.message);
+  });
   const speed = $('#speed');
   const applySpeed = () => {
     const rate = Number(speed.value);
@@ -3719,15 +3768,16 @@ function preview(buf){
     audio.playbackRate = rate;
     updateModeLink();
   };
-  speed.addEventListener('change', applySpeed);
+  speed.addEventListener('change', applySpeed, {signal});
   applySpeed();
   speed.disabled = false;
   const play = $('#play'), seek = $('#seek'), time = $('#time');
   let seekDragging = false, writingSeek = false;
   const releaseSeek = () => { seekDragging = false; };
-  seek.addEventListener('pointerdown', () => { seekDragging = true; });
-  for(const event of ['pointerup','pointercancel','blur']) addEventListener(event,releaseSeek);
-  seek.addEventListener('blur',releaseSeek);
+  seek.disabled = false;
+  seek.addEventListener('pointerdown', () => { seekDragging = true; }, {signal});
+  for(const event of ['pointerup','pointercancel','blur']) addEventListener(event,releaseSeek,{signal});
+  seek.addEventListener('blur',releaseSeek,{signal});
   const skip = delta => {
     window.PV.hold=false;
     audio.currentTime=clamp(audio.currentTime+delta,0,A.dur);
@@ -3736,9 +3786,14 @@ function preview(buf){
   $('#rewind5').onclick = () => skip(-5);
   $('#forward5').onclick = () => skip(5);
   const fmt = s => `${Math.floor(s/60)}:${pad(Math.floor(s % 60))}`;
-  const startPlayback = () => audio.play().catch(e=>{
-    msg(e.name==='NotAllowedError' ? '瀏覽器已暫停自動播放，請按「▶ 播放」開始。' : '播放失敗：'+e.message);
-  });
+  const startPlayback = () => {
+    wantsPlayback = true;
+    audio.play().catch(e=>{
+      if(signal.aborted) return;
+      wantsPlayback = false;
+      msg(e.name==='NotAllowedError' ? '瀏覽器已暫停自動播放，請按「▶ 播放」開始。' : '播放失敗：'+e.message);
+    });
+  };
   play.disabled = false;
   PVControls.setPlaying(false);
   const duration = SongOrder.formatDuration(A.dur);
@@ -3749,7 +3804,7 @@ function preview(buf){
     audio.paused ? startPlayback() : audio.pause();
   };
   audio.onplay = () => { msg(''); PVControls.setPlaying(true); };
-  audio.onpause = () => { PVControls.setPlaying(false); };
+  audio.onpause = () => { wantsPlayback = false; PVControls.setPlaying(false); };
   seek.oninput = () => { if(writingSeek) return; window.PV.hold=false; audio.currentTime = seek.value/1000*A.dur; };
   const groupIndex=CHARACTER_PV ? CHARACTER_GROUPS.findIndex(g=>g.sheet===params.get('cast')) : -1;
   const groupStart=groupIndex>=0 ? groupIndex*characterShotLength()+1.4 : 0;
@@ -3757,21 +3812,21 @@ function preview(buf){
   // Set the initial offset once. Decoding can finish after the user has sought.
   audio.currentTime=start;
   audio.addEventListener('loadedmetadata',()=>{
-    if(params.get('autoplay')==='1') startPlayback();
+    if(wantsPlayback) startPlayback();
   },{once:true});
-  addEventListener('keydown', e => { if(e.code === 'Space' && e.target === document.body){ e.preventDefault(); play.click(); } });
-  let idle = 0; addEventListener('pointermove', () => { idle = performance.now(); $('#ui').classList.remove('idle'); });
+  addEventListener('keydown', e => { if(e.code === 'Space' && e.target === document.body){ e.preventDefault(); play.click(); } }, {signal});
+  let idle = 0; addEventListener('pointermove', () => { idle = performance.now(); $('#ui').classList.remove('idle'); }, {signal});
   // 畫面出錯時不要讓迴圈整個停掉、只留下一張靜止的背景；把原因顯示在畫面上，才看得出是哪一首、哪裡壞。
   let renderError = '';
   let lastRendered = -1;
   const loop = () => {
+    if(signal.aborted) return;
     const t = Math.min(audio.currentTime,A.dur);
-    // 走到結尾：單曲循環直接回到開頭，不等音訊的 ended（A.dur 和音訊長度可能差幾毫秒，
-    // 這裡先停下來的話就永遠等不到 ended）。自動下一首則直接換頁，沒開才照舊停在結尾。
+    // 分析長度與音源可能差幾毫秒。畫面先到尾端時取消音源回呼，避免換兩次。
     if(audio.currentTime>=A.dur && !audio.paused){
-      if(loopControl?.single) audio.currentTime = 0;
-      else if(autoNextControl?.auto) changeSong(nextSongIndex(), true);
-      else audio.pause();
+      stopSource();
+      finish();
+      if(signal.aborted || navigating) return;
     }
     if(!window.PV.hold && (lastRendered!==t || !audio.paused)){
       lastRendered=t;
@@ -3795,5 +3850,15 @@ function preview(buf){
   loop();
 }
 window.PV = {ready:false,hold: false, render: t => {if(!A || !shots.length) throw new Error('PV 尚未載入'); window.PV.hold = true; render(t); }, get shots(){ return shots; }, get analysis(){ return A; }, get sections(){ return sections; },get groups(){return CHARACTER_GROUPS.map(({sheet,count,members})=>({sheet,count,loaded:members?.filter(actor=>actor.img).length||0}));}};
-init().catch(e => { console.error(e); msg('錯誤：' + e.message); if(RENDER) post('error', String(e.stack || e)); });
+function onLoadError(e){
+  if(signal.aborted) return;
+  wantsPlayback = false;
+  console.error(e);
+  msg('錯誤：' + e.message);
+  if(RENDER) post('error', String(e.stack || e));
+}
+init().catch(onLoadError);
+}
+
+startTrack(songIndex, params);
 })();

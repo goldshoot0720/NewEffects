@@ -2,7 +2,7 @@
 (() => {
   const KEY = 'lyricfx:volume';
   window.PlayerVolume = {
-    bind(media){
+    bind(media, signal){
       let saved;
       try{ saved = JSON.parse(localStorage.getItem(KEY)); }catch{}
       let volume = typeof saved?.volume === 'number' && Number.isFinite(saved.volume)
@@ -43,12 +43,12 @@
         volume = Number(slider.value);
         muted = false;
         apply();
-      });
+      }, {signal});
       button.addEventListener('click', () => {
         if(volume === 0){ volume = lastVolume; muted = false; }
         else muted = !muted;
         apply();
-      });
+      }, {signal});
       media.addEventListener('volumechange', () => {
         volume = Math.round(media.volume * 100);
         muted = media.muted;

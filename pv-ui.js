@@ -67,20 +67,22 @@
     play.setAttribute('aria-pressed', String(on));
     play.setAttribute('aria-label', (play.title = on ? '暫停' : '播放'));
   };
+  let copyTimer;
   function bindSongCopy(song, group) {
     const status = $('copyStatus');
+    clearTimeout(copyTimer);
+    status.textContent = '';
     // Independent songs list the title in the category row and the language in the song row.
     const independent = group.kind === 'song';
     const title = independent ? group.label : song.title;
-    if (independent) $('category').closest('.picker-row').append($('copySong'));
-    let timer;
+    $(independent ? 'category' : 'song').closest('.picker-row').append($('copySong'));
     $('copySong').onclick = async () => {
-      clearTimeout(timer);
+      clearTimeout(copyTimer);
       status.textContent = '';
       try {
         await navigator.clipboard.writeText(title);
         status.textContent = '已複製歌名';
-        timer = setTimeout(() => { status.textContent = ''; }, 1800);
+        copyTimer = setTimeout(() => { status.textContent = ''; }, 1800);
       } catch {
         $('copyTitle').value = title;
         $('manualCopy').showModal();
@@ -91,7 +93,7 @@
   const filter = $('filter'),
     category = $('queueCategory'),
     list = $('tracks');
-  function drawQueue({ groups, current, cast, changeSong }) {
+  function drawQueue({ groups, cast, changeSong }) {
     const normal = (s) => s.normalize('NFKC').toLowerCase().replace(/\s/g, '');
     const kinds = { anime: '動畫', game: '遊戲', radio: '廣播', artist: '歌手', song: '獨立歌曲' };
     for (const [kind, label] of Object.entries(kinds)) {
@@ -131,15 +133,12 @@
         const duration = SongOrder.durationOf(s);
         node.querySelector('.track-duration').textContent = SongOrder.formatDuration(duration);
         node.title = s.title + ' · ' + sub;
-        if (current === s.index) {
-          node.setAttribute('aria-current', 'true');
-          currentRow = node;
-          node.onclick = () => $('play').click();
-        } else node.onclick = () => changeSong(s.index, undefined, category.value);
+        node.onclick = () => node === currentRow ? $('play').click() : changeSong(s.index, undefined, category.value);
         list.append(node);
         const names = s.cast.map(([sheet, index, name]) => (cast[sheet]?.[index]?.name || '') + name);
         items.push({
           node,
+          index: s.index,
           group,
           duration,
           match: normal([track, node.title, s.ver, group.label, s.tv, s.series, ...names].join(' ')),
@@ -167,7 +166,12 @@
     }
     category.onchange = update;
     filter.oninput = update;
-    update();
+    return index => {
+      currentRow?.removeAttribute('aria-current');
+      currentRow = items.find(item => item.index === index).node;
+      currentRow.setAttribute('aria-current', 'true');
+      update();
+    };
   }
   // Character sheets belong to the static reference section only.
   const profiles = {
@@ -222,6 +226,7 @@
     },
   };
   function drawProfiles({ art, series }) {
+    $('profiles')?.remove();
     const group = profiles[art];
     if (!group) return;
     const template = $('profileList');

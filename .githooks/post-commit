@@ -1,0 +1,20 @@
+#!/bin/sh
+# Push only the checked-out branch. Vercel deploys main to production.
+set -eu
+[ "${NEWEFFECTS_LOCAL_ONLY:-}" = 1 ] && exit 0
+ref=$(git symbolic-ref -q HEAD) || exit 0
+commit=$(git rev-parse HEAD)
+
+if ! git push origin "$ref:$ref"; then
+  echo "Auto-push failed. Commit $commit remains local." >&2
+  exit 1
+fi
+remote=$(git ls-remote --exit-code origin "$ref") || {
+  echo "Could not verify $ref on origin." >&2
+  exit 1
+}
+if [ "${remote%%[[:space:]]*}" != "$commit" ]; then
+  echo "The remote $ref does not match local commit $commit." >&2
+  exit 1
+fi
+echo "Verified origin/${ref#refs/heads/} at $commit."
