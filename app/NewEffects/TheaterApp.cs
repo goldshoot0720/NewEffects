@@ -22,6 +22,8 @@ public sealed class TheaterApp : Application
                 Width = 1120, Height = 810, MinWidth = 360, MinHeight = 520,
                 Title = "NewEffects · 鋒兄劇場", Content = new TheaterView()
             };
+        else if (ApplicationLifetime is IActivityApplicationLifetime activities)
+            activities.MainViewFactory = () => new TheaterView();
         else if (ApplicationLifetime is ISingleViewApplicationLifetime mobile)
             mobile.MainView = new TheaterView();
         base.OnFrameworkInitializationCompleted();
