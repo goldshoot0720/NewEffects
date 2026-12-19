@@ -3,7 +3,10 @@
 set -eu
 name="neweffects-$GITHUB_RUN_ID"
 image='system-images;android-35;google_apis;x86_64'
-sdkmanager "emulator" "$image" >/dev/null
+tools=$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)
+export PATH="$(dirname "$tools"):$ANDROID_HOME/platform-tools:$PATH"
+if [[ ! -x "$ANDROID_HOME/emulator/emulator" ]]; then sdkmanager "emulator"; fi
+sdkmanager "$image" >/dev/null
 echo no | avdmanager create avd -n "$name" -k "$image" -d pixel_6
 sudo chgrp "$(id -gn)" /dev/kvm
 sudo chmod g+rw /dev/kvm
