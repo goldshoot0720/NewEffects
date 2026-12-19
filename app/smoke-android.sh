@@ -6,18 +6,32 @@ image='system-images;android-35;google_apis;x86_64'
 tools=$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)
 export PATH="$(dirname "$tools"):$ANDROID_HOME/platform-tools:$PATH"
 if [[ ! -x "$ANDROID_HOME/emulator/emulator" ]]; then sdkmanager "emulator"; fi
+export ANDROID_USER_HOME="$HOME/.android"
+export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+mkdir -p "$ANDROID_AVD_HOME"
 sdkmanager "$image" >/dev/null
-echo no | avdmanager create avd -n "$name" -k "$image" -d pixel_6
+echo no | avdmanager create avd -n "$name" -k "$image" -d pixel_6 -p "$ANDROID_AVD_HOME/$name.avd"
+if [[ ! -f "$ANDROID_AVD_HOME/$name.ini" ]]; then
+  # Newer command line tools may put the descriptor under the XDG config directory.
+  descriptor=$(find "$HOME" -name "$name.ini" -print -quit)
+  cp "$descriptor" "$ANDROID_AVD_HOME/$name.ini"
+fi
+"$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx "$name"
 sudo chgrp "$(id -gn)" /dev/kvm
 sudo chmod g+rw /dev/kvm
 export ANDROID_SERIAL=emulator-5554
-"$ANDROID_HOME/emulator/emulator" -avd "$name" -port 5554 -no-window -no-audio -gpu swiftshader_indirect -no-snapshot -no-boot-anim > "$RUNNER_TEMP/emulator.log" 2>&1 &
+"$ANDROID_HOME/emulator/emulator" -avd "$name" -port 5554 -no-window -no-audio -gpu swiftshader -no-snapshot -no-boot-anim > "$RUNNER_TEMP/emulator.log" 2>&1 &
 emulator=$!
 trap 'kill "$emulator" 2>/dev/null || true' EXIT
-timeout 220 bash -c 'until [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]]; do sleep 3; done' || {
+for i in {1..80}; do
+  kill -0 "$emulator" 2>/dev/null || break
+  if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ]]; then break; fi
+  sleep 3
+done
+if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" != 1 ]]; then
   tail -50 "$RUNNER_TEMP/emulator.log"
   exit 1
-}
+fi
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
 adb install packages/NewEffects-android.apk
