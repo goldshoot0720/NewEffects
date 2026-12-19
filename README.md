@@ -1,6 +1,10 @@
 # NewEffects
 
-[關於 NewEffects](https://neweffects.vercel.app/about.html) 收錄網頁、手機 App 和電腦 App 三支 60 秒宣傳影片。兩支 App 影片以網頁操作畫面預覽介面。更新程式碼或曲目後，安裝 cloc 並執行 `node tools/build-about-stats.mjs` 重新產生統計。統計包含網頁與工具的原始碼，排除空行、註解、字幕與資料檔。
+[關於 NewEffects](https://neweffects.vercel.app/about.html) 收錄網頁、手機 App 和電腦 App 三支 90 秒宣傳影片。每支都以 [Dannie May〈未完成婚姻論〉](https://neweffects.vercel.app/pv.html?track=169) 配樂，從 9 首中文獨立歌曲帶到兩個劇場，最後由《退婚流》壓軸。兩支 App 影片以網頁操作畫面預覽介面。歌詞 PV 和人物 PV 的歌名旁可直接複製曲名。
+
+[劇情懶人包與預告片](https://neweffects.vercel.app/about.html#previews)收錄《高考三級資訊處理榜首鋒兄小劇場》和《退婚流》的電影海報及簡介。每部作品各有 90 秒的電影與電視劇預告，以及 30 秒的 DVD 販售預告。海報和影片都可以下載。
+
+更新程式碼或曲目後，安裝 cloc 並執行 `node tools/build-about-stats.mjs` 重新產生統計。統計包含網頁與工具的原始碼，排除空行、註解、字幕與資料檔。
 
 動態歌詞播放器可用 [第 264 首 Enter](https://neweffects.vercel.app/v2.html?track=264) 這類網址指定曲目。一般模式的舞台維持 16∶9。視窗較矮時，往下捲動可調整歌詞和舞蹈。
 
@@ -41,7 +45,9 @@
 
 [電腦、Android 及 iOS 應用程式](app/README.md)採用 Avalonia。兩部作品的繁中小說和漫畫可離線閱讀，播放器和片庫需要網路。
 
-| 作品 | 配音與字幕 | 繁中閱讀 | 下載 |
+網站上的小說與漫畫支援國語、台語、客語、英語、日語和粵語。從播放軸上方的目錄選擇章節，按播放後會跟著劇場原聲自動翻頁，拖曳時間軸也會換到對應章節。各語言依劇本編寫，小說增寫的段落沒有另外錄音。
+
+| 作品 | 配音與字幕 | 六語閱讀與配音 | 下載 |
 | --- | --- | --- | --- |
 | 退婚流 | [國語](https://neweffects.vercel.app/theater.html?lang=zh-TW#engagement) · [台語](https://neweffects.vercel.app/theater.html?lang=nan#engagement) · [客語](https://neweffects.vercel.app/theater.html?lang=hak#engagement) · [英語](https://neweffects.vercel.app/theater.html?lang=en#engagement) · [日語](https://neweffects.vercel.app/theater.html?lang=ja#engagement) · [粵語](https://neweffects.vercel.app/theater.html?lang=yue#engagement) | [18 章小說](https://neweffects.vercel.app/theater.html?version=novel#engagement) · [18 頁漫畫](https://neweffects.vercel.app/theater.html?version=comic#engagement) | [國語、台語、客語、英語、日語與粵語版](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-engagement-2026-12-19-v7) |
 | 高考三級資訊處理榜首鋒兄小劇場 | [國語](https://neweffects.vercel.app/theater.html?lang=zh-TW#exam) · [台語](https://neweffects.vercel.app/theater.html?lang=nan#exam) · [客語](https://neweffects.vercel.app/theater.html?lang=hak#exam) · [英語](https://neweffects.vercel.app/theater.html?lang=en#exam) · [日語](https://neweffects.vercel.app/theater.html?lang=ja#exam) · [粵語](https://neweffects.vercel.app/theater.html?lang=yue#exam) | [16 章小說](https://neweffects.vercel.app/theater.html?version=novel#exam) · [16 頁漫畫](https://neweffects.vercel.app/theater.html?version=comic#exam) | [台語與客語](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-exam-voices-2026-12-19) · [多語影片、音訊與字幕](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-exam-languages-2026-12-19) |

@@ -8,10 +8,12 @@ const { createHash } = require('node:crypto')
 const html = fs.readFileSync('theater.html', 'utf8')
 const src = [...html.matchAll(/src="(theater\/[\w-]+\.js)(?:\?[^"]*)?"/g)].map(m => m[1])
 const program = src.slice(0, src.indexOf('theater/player.js')).map(f => fs.readFileSync(f, 'utf8')).join('\n')
-const { films, books } = vm.runInNewContext(program + '\n;({films:theaterFilms, books:theaterBooks})')
+const { films, books, bookPages } = vm.runInNewContext(program +
+  '\n;({films:theaterFilms, books:theaterBooks, bookPages:theaterBookPages})')
 const soundtracks = new Set()
 for (const [id, pages, lines] of [['exam', 16, 25], ['engagement', 18, 148]]) {
   const original = films[id]
+  assert.deepEqual(bookPages(id, original), books[id])
   assert.equal(original.withLanguage('zh-TW'), original)
   assert.equal(original.withLanguage('unknown'), original)
   assert.equal(books[id].length, pages)
@@ -24,6 +26,17 @@ for (const [id, pages, lines] of [['exam', 16, 25], ['engagement', 18, 148]]) {
   const languages = ['en', 'ja', 'yue', 'nan', 'hak']
   for (const lang of languages) {
     const film = original.withLanguage(lang)
+    const translated = bookPages(id, film)
+    assert.equal(translated.length, pages)
+    translated.forEach(({ title, prose, panels, ending }, i) => {
+      const context = id + ' ' + lang + ' page ' + (i + 1)
+      assert.equal(panels.length, books[id][i].panels.length, context + ' storyboard alignment')
+      assert.equal(Boolean(ending), Boolean(books[id][i].ending), context + ' ending')
+      for (const text of [title, prose, ...panels]) {
+        assert.ok(text?.trim(), context + ' missing text')
+        assert.doesNotMatch(text, /undefined|\||^›|›$/, context)
+      }
+    })
     assert.equal(film.language, lang)
     assert.equal(film.cues.length, lines)
     assert.equal(film.chapters.length, original.chapters.length)

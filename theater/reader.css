@@ -1,7 +1,12 @@
 #versions button[hidden], .reading #screen, .reading .tools, .reading #plot,
-.reading .cueTitle, .reading .scroll, .reading #dub:not([hidden]) {
+.reading .cueTitle, .reading .scroll {
   display: none;
 }
+.reading {
+  --focus: var(--accent);
+  --field-edge: color-mix(in srgb, var(--accent) 72%, var(--tint));
+}
+.reading :is(#language, #pagePicker, #readerTools select) { border: 1px solid var(--field-edge); }
 #reader {
   --book-ink: #292135;
   --book-color: #8d3352;
@@ -26,7 +31,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
 }
-#readerTools select, #bookFoot button {
+#readerTools select, #pagePicker, #bookFoot button {
   min-height: 44px;
   padding: 0 14px;
   color: var(--accent);
@@ -39,12 +44,84 @@
   font-size: 14px;
 }
 #readerTools {
-  margin-bottom: 12px;
+  margin-bottom: 4px;
+}
+#readerVoice {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--paper);
+  padding: 6px 0 10px;
+}
+#readerVoice .controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  color: var(--accent);
+}
+#readerVoice .buttons { display: contents; }
+#readerVoice :is(#cc, #fixedCC, #full, .space) { display: none; }
+#readerVoice button {
+  min-height: 44px;
+  min-width: 44px;
+}
+#readerVoice button:hover { background: var(--tint); }
+#readerVoice #play {
+  background: var(--accent);
+  color: var(--white);
+  border-radius: 50%;
+}
+#readerVoice #play:hover { background: var(--silver); }
+#readerVoice #play:disabled { background: var(--muted); }
+#readerVoice input {
+  accent-color: var(--accent);
+  height: 44px;
+}
+#readerVoice #seek {
+  order: 1;
+  flex: 1;
+  min-width: 0;
+  margin: 0 6px;
+}
+#readerVoice #clock {
+  color: var(--ink);
+  margin: 0;
+  order: 2;
+}
+#readerVoice :is(#mute, #volume) { order: 3; }
+#readerVoice #status {
+  position: static;
+  display: block;
+  color: var(--muted);
+  background: none;
+  padding: 4px 0;
+  transform: none;
+}
+#readerVoice #status:empty { display: none; }
+@media (max-width: 560px) {
+  #readerVoice { padding-top: 0; }
+  #readerVoice .controls { flex-wrap: wrap; justify-content: space-between; gap: 0; }
+  #readerVoice #seek { order: -1; flex: 1 0 100%; margin: 0; }
+  #readerVoice #clock { font-size: 12px; }
 }
 #pagePicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   min-width: 0;
   max-width: 100%;
   flex: 1;
+}
+#indexTitle, #pagePicker svg { flex: none; }
+#pagePicker[aria-expanded='true'] svg { transform: rotate(180deg); }
+#pageName {
+  margin-right: auto;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 500;
+  color: var(--ink);
 }
 #bookPage {
   touch-action: pan-y pinch-zoom;
@@ -54,7 +131,11 @@
   padding: clamp(16px, 3vw, 38px);
   color: var(--book-ink);
   outline: none;
+  overflow-wrap: anywhere;
 }
+#bookPage:lang(en) .prose { letter-spacing: normal; line-height: 1.8; }
+#bookPage:lang(en) .readKicker { letter-spacing: normal; }
+#bookPage:lang(en) .readTitle { text-wrap: balance; }
 .readKicker {
   font: 700 14px var(--system);
   letter-spacing: .1em;
@@ -169,9 +250,15 @@
   color: white;
 }
 #pageStatus { font: 14px var(--mono); }
-#bookIndex {
+#bookIndex:not([hidden]) {
   display: grid;
-  margin-top: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 218px), 1fr));
+  position: relative;
+  max-height: 46dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-block: 4px;
+  border-bottom: 1px solid var(--line);
 }
 #bookIndex button {
   min-height: 44px;
@@ -184,6 +271,7 @@
   color: var(--accent);
   font-weight: 650;
 }
+#bookIndex button:focus-visible { outline-offset: -3px; }
 @media (max-width: 1180px) {
   .heading:has(#novel:not([hidden])) { flex-wrap: wrap; }
   .heading:has(#novel:not([hidden])) > :first-child { width: 100%; }
@@ -200,7 +288,9 @@
   #versions:has(#novel:not([hidden])) svg { display: none; }
   #versions:has(#novel:not([hidden])) button { font-size: 14px; padding: 0 3px; }
   #bookFoot { gap: 4px; }
-  #readerTools select, #bookFoot button { padding: 0 8px; }
+  #readerTools select, #pagePicker, #bookFoot button { padding: 0 8px; }
+  #pagePicker { gap: 6px; font-size: 14px; }
+  #pagePicker svg { width: 17px; }
 }
 
 /* Keep captions legible when the stage is narrower than a tablet. */
@@ -246,7 +336,6 @@
   .layout { grid-template-columns: minmax(0,1fr); gap: 18px; }
   .scroll { height: 310px; flex: none; }
   .reading #playlist { max-height: 210px; }
-  #bookIndex { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
   .wrap { width: calc(100% - 24px); }
@@ -254,7 +343,7 @@
   .heading:has(#novel:not([hidden])) h1 { font-size: clamp(19px, 5.2vw, 24px); }
   .heading:has(#novel:not([hidden])) #byline { margin-top: 4px; font-size: 14px; }
   .top { min-height: auto; padding-top: 5px; }
-  nav a { line-height: 36px; }
+  header nav a { line-height: 36px; }
   #readerTools select { padding-inline: 6px; }
   #versions:has(#novel:not([hidden])) button { font-size: clamp(12px,3.7vw,15px); }
   .tools { margin-top: 10px; gap: 4px 8px; }
@@ -263,6 +352,7 @@
   #playlist { grid-template-columns: minmax(0,1fr); }
   .layout { gap: 12px; }
   #bookIndex button { min-height: 48px; }
+  #bookIndex:not([hidden]) { max-height: min(46dvh, 345px); }
   #bookPage { padding: 16px 12px; }
   #bookFoot { padding: 12px 0 16px; }
   #bookFoot button { font-size: 15px; }

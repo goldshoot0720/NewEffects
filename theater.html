@@ -8,8 +8,8 @@
       name="description"
       content="欣賞鋒兄音樂劇場與鋒兄劇場，切換程式碼、圖片和 Metal 版，點選歌詞或台詞即可跳轉。"
     />
-    <link rel="stylesheet" href="theater/player.css" />
-    <link rel="stylesheet" href="theater/reader.css" />
+    <link rel="stylesheet" href="theater/player.css?v=20261220-1" />
+    <link rel="stylesheet" href="theater/reader.css?v=20261220-1" />
   </head>
   <body>
     <header>
@@ -82,17 +82,25 @@
       <div class="layout">
         <div class="viewer">
           <section id="reader" aria-label="閱讀劇場" hidden>
-            <div id="readerTools">
-              <select id="pagePicker" aria-label="跳到章節或頁面"></select>
-              <label id="sizeLabel">字級
-                <select id="bookScale">
-                  <option value="17">小</option>
-                  <option value="20" selected>中</option>
-                  <option value="24">大</option>
-                  <option value="28">特大</option>
-                </select>
-              </label>
+            <div id="contents">
+              <div id="readerTools">
+                <button id="pagePicker" type="button" aria-controls="bookIndex" aria-expanded="false">
+                  <span id="indexTitle">目錄</span>
+                  <span id="pageName"></span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <label id="sizeLabel">字級
+                  <select id="bookScale">
+                    <option value="17">小</option>
+                    <option value="20" selected>中</option>
+                    <option value="24">大</option>
+                    <option value="28">特大</option>
+                  </select>
+                </label>
+              </div>
+              <div id="bookIndex" role="group" aria-labelledby="indexTitle" hidden></div>
             </div>
+            <div id="readerVoice" role="group" aria-label="語音播放"></div>
             <article id="bookPage" tabindex="-1" aria-labelledby="readTitle"></article>
             <div id="bookFoot">
               <button id="previousPage" type="button">上一頁</button>
@@ -117,7 +125,13 @@
                 <button id="forward" aria-label="快轉 5 秒" title="快轉 5 秒">+5秒</button>
                 <time id="clock">0:00 / 2:29</time>
                 <span class="space"></span>
-                <button id="mute" aria-label="靜音"></button>
+                <button id="mute" aria-label="靜音">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 9h4l5-4v14l-5-4H3z" />
+                    <path class="soundOn" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" />
+                    <path class="soundOff" d="m16 9 6 6m0-6-6 6" />
+                  </svg>
+                </button>
                 <input id="volume" type="range" min="0" max="100" value="100" aria-label="音量" /><span
                   id="volumeValue"
                   hidden
@@ -169,11 +183,7 @@
               <option value="episodes">劇情新作</option>
             </select>
           </div>
-          <div id="playlist"></div>
-          <section id="contents" hidden>
-            <h2 id="indexTitle">目錄</h2>
-            <div id="bookIndex"></div>
-          </section>
+          <nav id="playlist" aria-label="選擇劇場作品"></nav>
           <div class="cueTitle">
             <h2 id="cueHeading">逐句歌詞</h2>
             <span>點選跳轉</span>
@@ -200,7 +210,8 @@
     <script src="theater/engagement-languages.js?v=20261219-7"></script>
     <script src="theater/exam-languages.js?v=20261219-7"></script>
     <script src="theater/books.js?v=20261219-7"></script>
-    <script src="theater/reader.js"></script>
-    <script src="theater/player.js?v=20261219-8"></script>
+    <script src="theater/book-languages.js?v=20261220-1"></script>
+    <script src="theater/reader.js?v=20261220-1"></script>
+    <script src="theater/player.js?v=20261220-1"></script>
   </body>
 </html>

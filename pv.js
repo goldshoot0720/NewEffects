@@ -3424,6 +3424,7 @@ async function init(){
   $('#currentMode').textContent=CHARACTER_PV ? '人物 PV' : '歌詞 PV';
   $('#currentMode').href='pv.html?'+pvQuery(songIndex,CHARACTER_PV);
   if(CHARACTER_PV) $('#currentMode').before($('#modeLink'));
+  if(!RENDER) PVControls.bindSongCopy(song, currentGroup);
   document.title=song.title+' · '+$('#currentMode').textContent+' · NewEffects';
   cv.setAttribute('aria-label',document.title);
   msg('載入音訊與素材…');

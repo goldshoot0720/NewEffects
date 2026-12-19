@@ -49,7 +49,9 @@ async function test(browser) {
   }
   await where('comic').tap()
   await page.setViewportSize({ width: 390, height: 844 })
-  await where('pagePicker').selectOption('2')
+  await where('pagePicker').tap()
+  await page.locator('#bookIndex button').nth(2).tap()
+  assert.equal(await where('bookIndex').isVisible(), false)
   await where('bookPage').evaluate(el => {
     function touch(type, x) {
       const point = new Touch({ identifier: 7, target: el, clientX: x, clientY: 287 })

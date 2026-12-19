@@ -141,6 +141,7 @@ svg {
 #more a,
 .now,
 .settings,
+.picker-row,
 .picker-field,
 .timeline,
 .volume,
@@ -328,13 +329,70 @@ svg {
   gap: 8px;
 }
 .now {
+  position: relative;
   justify-content: space-between;
   gap: 14px;
 }
 .pickers {
+  position: relative;
   display: grid;
   min-width: 0;
   gap: 2px;
+}
+.picker-row {
+  width: fit-content;
+  max-width: 100%;
+  gap: 6px;
+}
+#copySong {
+  width: 34px;
+  height: 32px;
+  flex: none;
+}
+#copySong svg {
+  width: 18px;
+  height: 18px;
+}
+#copyStatus {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  right: 0;
+  border-radius: 8px;
+  background: var(--message);
+  color: var(--selected-text);
+  font-size: 14px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#copyStatus:not(:empty) {
+  padding: 5px 10px;
+}
+#manualCopy {
+  width: min(90%, 360px);
+  padding: 18px;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--field-border);
+  border-radius: 14px;
+}
+#manualCopy::backdrop {
+  background: var(--message);
+}
+#copyTitle {
+  width: 100%;
+  margin-block: 12px;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 8px;
+  background: var(--field);
+}
+#manualCopy button {
+  display: flex;
+  width: 72px;
+  height: 44px;
+  margin-left: auto;
+  color: var(--accent-ink);
+  background: var(--accent);
 }
 .picker-field {
   position: relative;
@@ -346,7 +404,7 @@ svg {
   cursor: pointer;
   min-height: 22px;
 }
-.picker-field:first-child {
+.picker-row:first-child .picker-field {
   font-size: clamp(16px, 1.45vw, 22px);
   color: var(--text);
   letter-spacing: 0.01em;
@@ -757,7 +815,7 @@ input[type='range']:hover {
     padding: 9px 18px 10px;
     gap: 0;
   }
-  .picker-field:first-child {
+  .picker-row:first-child .picker-field {
     font-size: 16px;
   }
   #play {
@@ -866,7 +924,7 @@ input[type='range']:hover {
   }
 }
 @media (pointer: coarse) {
-  .controls button, .settings button, #speed, #menu {
+  .controls button, .settings button, #copySong, #speed, #menu {
     min-height: 44px;
     min-width: 44px;
   }
@@ -910,17 +968,26 @@ input[type='range']:hover {
     gap: 5px;
   }
   .now {
-    align-items: start;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-auto-flow: dense;
     gap: 4px;
   }
   .pickers {
-    gap: 4px;
+    display: contents;
+  }
+  .picker-row {
+    grid-column: 1;
+  }
+  .picker-row:has(#copySong) {
+    grid-column: 1 / -1;
   }
   .picker-field {
     font-size: 14px;
     min-height: 34px;
   }
   .settings {
+    grid-column: 2;
     gap: 0;
   }
   #autoNext {

@@ -56,7 +56,7 @@ header {
   border-bottom: 1px solid var(--line);
 }
 .top,
-nav,
+header nav,
 #brand,
 .heading,
 #versions,
@@ -78,19 +78,19 @@ nav,
 #brand svg {
   color: var(--accent);
 }
-nav {
+header nav {
   gap: 24px;
 }
-nav a,
+header nav a,
 .back {
   font-size: 15px;
   font-weight: 650;
   line-height: 44px;
 }
-nav a {
+header nav a {
   border-block: 3px solid transparent;
 }
-nav a[aria-current] {
+header nav a[aria-current] {
   border-bottom-color: var(--accent);
   color: var(--accent);
 }
@@ -273,6 +273,8 @@ input {
 #volume {
   width: 75px;
 }
+#mute[aria-pressed='true'] .soundOn,
+#mute[aria-pressed='false'] .soundOff { display: none; }
 .buttons {
   gap: 4px;
 }
@@ -533,11 +535,11 @@ h2 {
     justify-content: space-between;
     padding: 8px 0 0;
   }
-  nav {
+  header nav {
     order: 3;
     width: 100%;
   }
-  nav a {
+  header nav a {
     line-height: 38px;
   }
   #brand {

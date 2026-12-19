@@ -2,6 +2,7 @@
   'use strict'
   const $ = (id) => document.getElementById(id)
   const screen = $('screen'),
+    controls = screen.querySelector('.controls'),
     frame = $('frame'),
     audio = $('audio'),
     video = $('metalVideo'),
@@ -11,11 +12,12 @@
     lines = $('lines'),
     status = $('status')
   const pathFor = (id, asset) => window.theaterMedia?.[id + '/' + asset] || 'theater/' + id + '/' + asset
-  const reader = createTheaterReader($('reader'), pathFor)
+  const reader = createTheaterReader($('reader'), pathFor, jump)
   const mobileCaption = $('mobileCaption')
   const landscape = matchMedia('(orientation: landscape) and (max-height: 520px)')
   const formats = ['code', 'art', 'metal', 'novel', 'comic']
   const isBook = mode => mode === 'novel' || mode === 'comic'
+  const audioFailure = '音訊載入失敗，請檢查連線或重新載入。'
   const release = 'https://github.com/goldshoot0720/NewEffects/releases/download/'
   // The soundtrack keeps its filename across releases. Refresh it with the film.
   function audioUrl(id) {
@@ -98,12 +100,16 @@
       ? Math.min(film.seconds, media.duration) : film.seconds
   }
   function paint(force = false) {
-    if (isBook(version)) return
     const end = playableSeconds()
     const t = Math.min(end, pending?.time ?? media.currentTime ?? 0),
       f = Math.floor(t * film.fps + 0.0001)
     if (!force && lastFrame === f) return
     lastFrame = f
+    seek.max = end
+    seek.value = t
+    seek.setAttribute('aria-valuetext', clock(t))
+    $('clock').textContent = clock(t) + ' / ' + clock(end)
+    if (isBook(version)) return reader.follow(t)
     const separate = captions && film.withLanguage && !film.spokenOnly && media === audio && (screen.clientWidth < 665 || landscape.matches)
     mobileCaption.hidden = !separate
     if (media === audio && render) {
@@ -116,10 +122,6 @@
         if (film.credits && f >= film.credits.start - film.fps) images.prepareAlbum()
       }
     }
-    seek.max = end
-    seek.value = t
-    seek.setAttribute('aria-valuetext', clock(t))
-    $('clock').textContent = clock(t) + ' / ' + clock(end)
     const current = Math.max(
       0,
       film.chapters.findLastIndex(([a]) => a <= t + 0.000001),
@@ -153,8 +155,11 @@
     if (!media.paused) request = requestAnimationFrame(tick)
   }
   function jump(t) {
-    if (seek.disabled) return
-    media.currentTime = Math.max(0, Math.min(t, playableSeconds()))
+    const time = Math.max(0, Math.min(t, playableSeconds()))
+    // Browsing a book works even before the voice track has finished loading.
+    if (pending && isBook(version)) pending.time = time
+    else if (!seek.disabled) media.currentTime = time
+    else return
     paint(true)
   }
   function toggle() {
@@ -167,7 +172,7 @@
     startPlayback()
   }
   function startPlayback() {
-    if (landscape.matches) {
+    if (landscape.matches && !isBook(version)) {
       screen.scrollIntoView({ block: 'center' })
     }
     const source = media
@@ -248,7 +253,7 @@
     }
     return selectSheet
   }
-  // Canvas scenes use the original audio clock. Metal has its own synchronized audio and picture.
+  // The reader and canvas share a soundtrack and transport. Metal has its own audio.
   function setVersion(next, newFilm = false, resume = null) {
     if (!newFilm && next === version) return
     const available = Object.hasOwn(theaterBooks, key)
@@ -257,32 +262,22 @@
     const reading = isBook(next), fromBook = isBook(version)
     const url = new URL(location.href)
     const page = newFilm && !resume ? Number(url.searchParams.get('page')) : null
-    $('reader').hidden = $('contents').hidden = !reading
+    $('reader').hidden = !reading
     document.body.classList.toggle('reading', reading)
     for (const id of formats) $(id).setAttribute('aria-pressed', String(id === next))
+    if (reading && screen.classList.contains('expanded')) expand(false)
+    const container = reading ? $('readerVoice') : screen
+    if (controls.parentElement !== container) container.append(controls, status)
+    audio.setAttribute('aria-label', reading ? '劇場語音' : '影片音軌')
+    seek.setAttribute('aria-label', reading ? '語音播放位置' : '播放位置')
+    const bookLabel = next === 'novel' ? '小說' : '全彩漫畫'
+    $('dubLabel').textContent = reading ? '文字與配音' : film.spokenOnly ? '開場與口白' : '配音與字幕'
+    $('byline').textContent = reading ? bookLabel + '，播放語音時自動翻頁' : film.subtitle
+    document.title = film.title + (reading ? ' · ' + bookLabel : '') + ' | ' + $('program').textContent
     if (reading) {
-      if (screen.classList.contains('expanded')) expand(false)
-      const time = newFilm ? resume?.time || 0 : fromBook ? reader.time : pending?.time ?? media.currentTime
-      version = next
-      pending = null
-      media.pause()
-      cancelAnimationFrame(request)
-      video.removeAttribute('src')
-      video.load()
-      clearAudio()
-      $('title').textContent = theaterFilms[key].title
-      $('title').lang = 'zh-TW'
-      $('byline').textContent = next === 'novel' ? '繁體中文小說' : '繁體中文全彩漫畫'
-      document.title = $('title').textContent + ' · ' + $('byline').textContent + ' | 鋒兄劇場'
-      reader.open(key, next, time, page)
-      updatePosters()
-      return
-    }
-    if (fromBook && !newFilm) {
-      resume = { time: reader.time, playing: false }
-      lastLine = lastFrame = lastChapter = -1
-      showProgram()
-      newFilm = true
+      const time = newFilm ? resume?.time || 0 : pending?.time ?? media.currentTime
+      const start = reader.open(key, film, next, time, page)
+      if (newFilm && !resume) resume = { time: start, playing: false }
     }
     const useVideo = next === 'metal'
     const target = useVideo ? video : audio
@@ -291,16 +286,20 @@
     $('fixedCC').hidden = !useVideo
     frame.hidden = useVideo
     video.hidden = !useVideo
-    if (useVideo) mobileCaption.hidden = true
-    status.textContent = ''
-    const [edition, getDownload] = downloads[version]
-    const download = $('downloadMetal')
-    download.href = getDownload(key)
-    $('downloadLabel').textContent = edition + ' MP4'
-    download.title = '下載含字幕的' + edition + '版 MP4'
-    download.setAttribute('aria-label', '下載《' + film.title + '》' + edition + '版 MP4')
+    if (useVideo || reading) mobileCaption.hidden = true
+    status.textContent = !useVideo && audio.error ? audioFailure : ''
+    if (!reading) {
+      const [edition, getDownload] = downloads[version]
+      const download = $('downloadMetal')
+      download.href = getDownload(key)
+      $('downloadLabel').textContent = edition + ' MP4'
+      download.title = '下載含字幕的' + edition + '版 MP4'
+      download.setAttribute('aria-label', '下載《' + film.title + '》' + edition + '版 MP4')
+    }
     updatePosters()
-    if (!newFilm || fromBook) {
+    // The reader has a shorter playlist viewport. Center the title after layout.
+    if (newFilm || reading !== fromBook) filterProgram()
+    if (!reading && (!newFilm || fromBook)) {
       url.searchParams.delete('page')
       if (next === 'art') url.searchParams.delete('version')
       else url.searchParams.set('version', next)
@@ -329,6 +328,7 @@
       reflectPlayback()
     }
     if (useVideo) return
+    if (reading) return paint(true)
     if ((version === 'art' || film.credits) && !images) images = storyboard(key)
     const picture = version === 'art' ? images : null
     render = picture && film.createScene
@@ -385,11 +385,8 @@
     const list = new URLSearchParams(location.search).get('list') ?? saved('list')
     $('programFilter').value = !story && film.panels && list === 'episodes' ? 'episodes' : 'all'
     const section = story ? '鋒兄劇場' : '鋒兄音樂劇場'
-    document.title = film.title + ' | ' + section
     $('title').textContent = film.title
-    $('byline').textContent = film.subtitle
     $('dub').hidden = !film.withLanguage
-    $('dubLabel').textContent = film.spokenOnly ? '開場與口白' : '配音與字幕'
     language.value = film.language || 'zh-TW'
     const captionLanguage = film.spokenOnly ? 'zh-TW' : language.value
     lines.lang = chapters.lang = $('title').lang = captionLanguage
@@ -446,7 +443,6 @@
       rows.push(a)
     }
     $('playlist').replaceChildren(...rows)
-    filterProgram()
     chapters.replaceChildren(...film.chapters.map(([t, s]) => new Option(clock(t) + '　' + s, t)))
     lines.replaceChildren(
       ...film.cues.map((cue) => {
@@ -529,7 +525,7 @@
     // Several rapid changes may happen before the next soundtrack has loaded.
     const offset = Number(url.searchParams.get('t'))
     let resume = key === id ? pending || { time: media.currentTime, playing: !media.paused } : null
-    if (!key && !isBook(version) && offset > 0 && offset < next.seconds) {
+    if (!key && offset > 0 && offset < next.seconds) {
       resume = { time: offset, playing: false }
     }
     media.pause()
@@ -574,7 +570,7 @@
   }
   seek.oninput = () => jump(Number(seek.value))
   function ready() {
-    if (isBook(version) || media.readyState < 1) return
+    if (media.readyState < 1) return
     const resume = pending
     pending = null
     enableTransport(true)
@@ -598,7 +594,13 @@
     }
   }
   audio.onerror = () => {
-    if (media === audio) status.textContent = '音訊載入失敗，請檢查連線或重新載入。'
+    if (media !== audio || !audio.error) return
+    pending ??= { time: audio.currentTime, playing: false }
+    enableTransport(false)
+    status.textContent = audioFailure
+  }
+  audio.onplaying = () => {
+    if (media === audio) status.textContent = ''
   }
   video.onwaiting = () => {
     if (media === video) status.textContent = '載入 Metal 版…'
@@ -635,16 +637,14 @@
   }
   landscape.addEventListener('change', () => {
     paint(true)
-    if (!media.paused) requestAnimationFrame(() => screen.scrollIntoView({ block: 'center' }))
+    if (!media.paused && !isBook(version)) requestAnimationFrame(() => screen.scrollIntoView({ block: 'center' }))
   })
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && screen.classList.contains('expanded')) return expand(false)
     if (e.altKey || e.metaKey || e.ctrlKey || e.target.closest('input,select,[contenteditable]')) return
-    if (isBook(version)) {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-        e.preventDefault()
-        reader.turn(e.key === 'ArrowRight' ? 1 : -1)
-      }
+    if (isBook(version) && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+      e.preventDefault()
+      reader.turn(e.key === 'ArrowRight' ? 1 : -1)
       return
     }
     if (e.target.closest('button,a')) return

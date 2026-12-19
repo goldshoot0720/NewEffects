@@ -1,8 +1,8 @@
 // Each page is tied to its first shot, so switching formats keeps the same scene.
-function createTheaterReader(root, pathFor) {
+function createTheaterReader(root, pathFor, seekTo) {
   const get = id => document.getElementById(id)
   const body = get('bookPage'), picker = get('pagePicker'), toc = get('bookIndex')
-  let pages, art, fps, key, format, current, position
+  let pages, art, key, format, current
   function element(tag, cls, content) {
     const el = document.createElement(tag)
     el.className = cls
@@ -33,25 +33,37 @@ function createTheaterReader(root, pathFor) {
     box.append(picture(index), words)
     return box
   }
-  function show(n, scroll = true) {
+  function chapterLabel(novel) {
+    const n = current + 1
+    const part = current < 13 ? 'Ⅰ' : 'Ⅱ'
+    if (body.lang === 'en') {
+      const phase = key === 'exam' ? 'Cross-country rally' : current < 8 ? 'Main story' : 'Parallel timeline ' + part
+      return phase + ' / ' + (novel ? 'Chapter ' : 'Page ') + n
+    }
+    if (body.lang === 'ja') {
+      const phase = key === 'exam' ? 'クロスカントリーラリー' : current < 8 ? '本編' : '並行世界 ' + part
+      return phase + '　／　' + (novel ? '第' + n + '章' : n + 'ページ')
+    }
+    const phase = key === 'exam' ? '越野拉力賽' : current < 8 ? '本篇' : '平行時空 ' + part
+    return phase + '　／　第 ' + n + (novel ? ' 章' : ' 頁')
+  }
+  function show(n, manual = true) {
     current = Math.min(pages.length - 1, Math.max(0, n))
     const page = pages[current], novel = format === 'novel'
     const count = pages.length
-    position = page.time
     const url = new URL(location.href)
+    url.searchParams.delete('t')
     url.searchParams.set('version', format)
     url.searchParams.set('page', current + 1)
     history.replaceState(history.state, '', url)
-    picker.selectedIndex = current
+    get('pageName').textContent = toc.children[current].textContent
     Array.from(toc.children).forEach((link, i) => {
       if (i === current) link.setAttribute('aria-current', 'page')
       else link.removeAttribute('aria-current')
     })
-    const phase = key === 'exam' ? '越野拉力賽' : current < 8 ? '本篇' : current < 13 ? '平行時空 Ⅰ' : '平行時空 Ⅱ'
-    const series = phase + '　／　' + (novel ? '第 ' + (current + 1) + ' 章' : '第 ' + (current + 1) + ' 頁')
     const title = element('h2', 'readTitle', page.title)
     title.id = 'readTitle'
-    body.replaceChildren(element('p', 'readKicker', series), title)
+    body.replaceChildren(element('p', 'readKicker', chapterLabel(novel)), title)
     if (novel) {
       const prose = element('div', 'prose')
       prose.append(picture(page.start))
@@ -67,11 +79,14 @@ function createTheaterReader(root, pathFor) {
     get('previousPage').disabled = current === 0
     get('nextPage').textContent = current === count - 1 ? '回到開頭' : novel ? '下一章 →' : '下一頁 →'
     get('previousPage').textContent = novel ? '← 上一章' : '← 上一頁'
-    if (scroll) {
+    if (manual) {
+      setIndexOpen(false)
+      seekTo(page.time)
       body.focus({ preventScroll: true })
       root.scrollIntoView({ block: 'start' })
     }
   }
+  const pageAt = time => Math.max(0, pages.findLastIndex(p => p.time <= time + .0001))
   function turn(by) {
     if (current + by >= 0 && current + by < pages.length) show(current + by)
   }
@@ -92,18 +107,43 @@ function createTheaterReader(root, pathFor) {
   }, { passive: true })
   get('previousPage').onclick = () => turn(-1)
   get('nextPage').onclick = () => show((current + 1) % pages.length)
-  picker.onchange = () => show(picker.selectedIndex)
+  function setIndexOpen(open) {
+    toc.hidden = !open
+    picker.setAttribute('aria-expanded', String(open))
+    if (open) {
+      const selected = toc.children[current]
+      toc.scrollTop = selected.offsetTop - (toc.clientHeight - selected.offsetHeight) / 2
+    }
+  }
+  picker.onclick = () => setIndexOpen(toc.hidden)
+  get('contents').onkeydown = e => {
+    if (e.key === 'Escape' && !toc.hidden) {
+      setIndexOpen(false)
+      picker.focus()
+    } else if (e.key === 'ArrowDown' && e.target === picker) {
+      e.preventDefault()
+      setIndexOpen(true)
+      toc.children[current].focus()
+    }
+  }
   const size = get('bookScale')
   size.onchange = () => root.style.setProperty('--reading-size', size.value + 'px')
   return {
-    get time() { return position },
     turn,
-    open(id, mode, time, requestedPage) {
+    follow(time) {
+      const next = pageAt(time)
+      if (next === current) return
+      const { top, bottom } = root.getBoundingClientRect()
+      // Let a listener keep keyboard focus on the transport when the page changes.
+      show(next, false)
+      if (top < 0 && bottom > 0) root.scrollIntoView({ block: 'start' })
+    },
+    open(id, film, mode, time, requestedPage) {
       key = id
       format = mode
-      const book = theaterBooks[key]
-      art = theaterFilms[id].art
-      fps = theaterFilms[id].fps
+      const book = theaterBookPages(id, film)
+      art = film.art
+      body.lang = get('pageName').lang = toc.lang = film.language
       root.dataset.book = key
       root.dataset.format = format
       const novel = mode === 'novel'
@@ -111,22 +151,22 @@ function createTheaterReader(root, pathFor) {
       get('indexTitle').textContent = novel ? '小說目錄' : '漫畫目錄'
       let start = 0
       pages = book.map(page => {
-        const entry = { ...page, start, time: art.frames[start] / fps }
+        const entry = { ...page, start, time: art.frames[start] / film.fps }
         start += page.panels.length
         return entry
       })
       const label = (page, i) => String(i + 1).padStart(2, '0') + '　' + page.title
-      picker.replaceChildren(...pages.map((page, i) => new Option(label(page, i), i)))
+      setIndexOpen(false)
       toc.replaceChildren(...pages.map((page, i) => {
         const button = element('button', '', label(page, i))
         button.type = 'button'
         button.onclick = () => show(i)
         return button
       }))
-      const index = pages.findLastIndex(p => p.time <= time + .0001)
+      const index = pageAt(time)
       const specified = Number.isInteger(requestedPage) && requestedPage > 0
       show(specified ? requestedPage - 1 : index, false)
-      if (!specified && index >= 0) position = time
+      return specified ? pages[current].time : time
     },
   }
 }

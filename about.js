@@ -2,22 +2,28 @@ const film = document.querySelector('#film');
 const choices = [...document.querySelectorAll('[data-film]')];
 const description = document.querySelector('#description');
 const download = document.querySelector('#download');
+const preview = document.querySelector('#preview');
+const previewTitle = document.querySelector('#previewTitle');
+const trailer = document.querySelector('#trailer');
+const enlarged = document.querySelector('#enlarged');
+const save = preview.querySelector('.save');
+const trailers = [...document.querySelectorAll('[data-trailer]')];
 
 function selectFilm(choice, play) {
   const key = choice.dataset.film;
   const name = choice.querySelector('span').textContent;
   const path = 'assets/promo/' + key;
   for (const button of choices) button.setAttribute('aria-pressed', String(button === choice));
-  if (film.getAttribute('src') !== path + '.webm') {
+  if (film.getAttribute('src') !== path + '.webm?v=169-90') {
     film.pause();
-    film.poster = path + '.jpg';
-    film.src = path + '.webm';
+    film.poster = path + '.jpg?v=169-90';
+    film.src = path + '.webm?v=169-90';
     film.setAttribute('aria-label', name);
     film.parentElement.classList.toggle('vertical', key === 'mobile');
     download.href = film.src;
     download.download = 'NewEffects-' + key + '.webm';
   }
-  description.textContent = key === 'web' ? '網頁實機畫面' : '以網頁版示範 ' + (key === 'mobile' ? '手機' : '電腦') + ' App 介面';
+  description.textContent = key === 'web' ? '網頁實機畫面' : '以網頁版示範' + (key === 'mobile' ? '手機' : '電腦') + ' App 介面';
   if (play) film.play().catch(() => {
     if (film.error) description.textContent = '瀏覽器無法播放，可下載影片觀看。';
   });
@@ -28,8 +34,70 @@ for (const button of choices) {
     selectFilm(button, true);
   };
 }
+
+function showPreview(button, play) {
+  const card = button.closest('article');
+  const key = button.dataset.trailer;
+  const title = '《' + card.querySelector('h3').textContent + '》';
+  film.pause();
+  trailer.pause();
+  trailer.hidden = !key;
+  enlarged.hidden = !!key;
+  preview.classList.toggle('posterView', !key);
+  if (key) {
+    previewTitle.textContent = title + button.querySelector('span').textContent;
+    trailer.setAttribute('aria-label', previewTitle.textContent);
+    trailer.poster = 'assets/promo/' + key + '.jpg';
+    trailer.src = 'assets/promo/' + key + '.webm';
+    save.href = trailer.src;
+    save.download = 'NewEffects-' + key + '.webm';
+  } else {
+    previewTitle.textContent = title + '電影海報';
+    enlarged.src = button.querySelector('img').src;
+    enlarged.alt = previewTitle.textContent;
+    save.href = enlarged.src;
+    save.download = 'NewEffects-' + card.id + '-poster.webp';
+  }
+  save.querySelector('span').textContent = key ? '下載影片' : '下載海報';
+  if (!preview.open) preview.showModal();
+  if (play && key) trailer.play().catch(() => {
+    if (trailer.error) previewTitle.textContent += '（請下載影片觀看）';
+  });
+}
+for (const button of document.querySelectorAll('.poster, [data-trailer]')) {
+  button.onclick = () => {
+    if (button.dataset.trailer) history.replaceState(null, '', '#' + button.dataset.trailer);
+    showPreview(button, true);
+  };
+}
+function closePreview() {
+  trailer.pause();
+  preview.close();
+}
+preview.querySelector('button').onclick = closePreview;
+preview.addEventListener('cancel', () => trailer.pause());
+preview.addEventListener('click', event => {
+  if (event.target !== preview) return;
+  const {left,right,top,bottom} = preview.getBoundingClientRect();
+  if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) closePreview();
+});
+preview.addEventListener('close', () => {
+  if (preview.open) return;
+  trailer.pause();
+  if (trailers.some(b => '#' + b.dataset.trailer === location.hash)) {
+    history.replaceState(null, '', '#previews');
+  }
+});
 function fromHash() {
-  selectFilm(choices.find(b => '#' + b.dataset.film === location.hash) || choices[0], false);
+  const movie = trailers.find(b => '#' + b.dataset.trailer === location.hash);
+  if (movie) {
+    movie.closest('article').scrollIntoView({block:'center'});
+    showPreview(movie, false);
+  } else {
+    if (preview.open) closePreview();
+    const choice = choices.find(b => '#' + b.dataset.film === location.hash);
+    if (choice) selectFilm(choice, false);
+  }
 }
 window.addEventListener('hashchange', fromHash);
 fromHash();

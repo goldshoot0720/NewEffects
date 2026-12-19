@@ -44,7 +44,7 @@
   wide.onclick = () => wide.setAttribute('aria-pressed', String(document.body.classList.toggle('expanded')));
   $('pv').onclick = () => $('play').click();
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && deck.classList.contains('full-window')) fallback();
+    if (e.key === 'Escape' && deck.classList.contains('full-window') && !$('manualCopy').open) fallback();
     if (e.target !== document.body || e.altKey || e.metaKey || e.ctrlKey) return;
     const key = { ArrowLeft: 'rewind5', ArrowRight: 'forward5', f: 'full', m: 'mute' }[e.key];
     if (key) {
@@ -67,6 +67,27 @@
     play.setAttribute('aria-pressed', String(on));
     play.setAttribute('aria-label', (play.title = on ? '暫停' : '播放'));
   };
+  function bindSongCopy(song, group) {
+    const status = $('copyStatus');
+    // Independent songs list the title in the category row and the language in the song row.
+    const independent = group.kind === 'song';
+    const title = independent ? group.label : song.title;
+    if (independent) $('category').closest('.picker-row').append($('copySong'));
+    let timer;
+    $('copySong').onclick = async () => {
+      clearTimeout(timer);
+      status.textContent = '';
+      try {
+        await navigator.clipboard.writeText(title);
+        status.textContent = '已複製歌名';
+        timer = setTimeout(() => { status.textContent = ''; }, 1800);
+      } catch {
+        $('copyTitle').value = title;
+        $('manualCopy').showModal();
+        $('copyTitle').select();
+      }
+    };
+  }
   const filter = $('filter'),
     category = $('queueCategory'),
     list = $('tracks');
@@ -223,5 +244,5 @@
     template.after(section);
     if (location.hash === '#profiles') section.scrollIntoView();
   }
-  window.PVControls = { drawProfiles, drawQueue, setPlaying, trackFill };
+  window.PVControls = { bindSongCopy, drawProfiles, drawQueue, setPlaying, trackFill };
 })();

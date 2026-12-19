@@ -7,12 +7,12 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath stroke='%23be9aff' stroke-width='5' stroke-linecap='round' d='M4 15v7m8-14v21m8-25v19M28 12v19m8-17v9'/%3E%3C/svg%3E"
     />
-    <meta name="description" content="認識 NewEffects，觀看網頁、手機與電腦版宣傳影片，查看專案程式碼行數。" />
+    <meta name="description" content="認識 NewEffects 的中文獨立歌曲和鋒兄劇場，欣賞《退婚流》與《高考三級資訊處理榜首鋒兄小劇場》的電影海報、劇情簡介及預告片。" />
     <title>關於 · NewEffects</title>
     <link rel="stylesheet" href="pv.css" />
-    <link rel="stylesheet" href="about.css" />
+    <link rel="stylesheet" href="about.css?v=20261220-3" />
     <script src="pv-ui.js" defer></script>
-    <script src="about.js" defer></script>
+    <script src="about.js?v=20261220-3" defer></script>
   </head>
   <body>
     <header class="masthead">
@@ -47,36 +47,85 @@
       <section class="feature" aria-labelledby="intro">
         <div class="intro">
           <h1 id="intro">關於 NewEffects</h1>
-          <p>跟著逐字亮起的雙語歌詞唱，或切換到人物 PV，看角色隨著歌曲輪番登台。</p>
+          <p>從 9 首中文獨立歌曲出發，走進鋒兄的兩座劇場。</p>
           <p class="catalog" id="catalog"></p>
+          <a class="jump" href="#previews">劇情懶人包與預告片 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
         </div>
         <div class="reels" role="group" aria-label="選擇宣傳影片">
           <button type="button" data-film="web" aria-pressed="true" aria-controls="film">
             <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18Z"/></svg>
-            <span>網頁宣傳影片</span><time datetime="PT1M">1:00</time>
+            <span>網頁宣傳影片</span><time datetime="PT1M30S">1:30</time>
           </button>
           <button type="button" data-film="mobile" aria-pressed="false" aria-controls="film">
             <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>
-            <span>手機 App 宣傳影片</span><time datetime="PT1M">1:00</time>
+            <span>手機 App 宣傳影片</span><time datetime="PT1M30S">1:30</time>
           </button>
           <button type="button" data-film="desktop" aria-pressed="false" aria-controls="film">
             <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></svg>
-            <span>電腦 App 宣傳影片</span><time datetime="PT1M">1:00</time>
+            <span>電腦 App 宣傳影片</span><time datetime="PT1M30S">1:30</time>
           </button>
         </div>
         <figure>
           <div class="player">
-            <video id="film" controls playsinline preload="none" poster="assets/promo/web.jpg"
-              src="assets/promo/web.webm" aria-label="網頁宣傳影片"></video>
+            <video id="film" controls playsinline preload="none" poster="assets/promo/web.jpg?v=169-90"
+              src="assets/promo/web.webm?v=169-90" aria-label="網頁宣傳影片"></video>
           </div>
           <figcaption>
-            <span id="description" aria-live="polite">網頁實機畫面</span>
-            <a id="download" href="assets/promo/web.webm" download="NewEffects-web.webm">
+            <span><span id="description" aria-live="polite">網頁實機畫面</span><a class="score" href="pv.html?track=169">配樂　未完成婚姻論 · Dannie May</a></span>
+            <a id="download" href="assets/promo/web.webm?v=169-90" download="NewEffects-web.webm">
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下載影片
             </a>
           </figcaption>
         </figure>
       </section>
+      <section id="previews" aria-labelledby="briefs">
+        <h2 id="briefs">劇情懶人包與預告片</h2>
+        <div class="features">
+          <article id="exam" aria-labelledby="exam-title">
+            <button class="poster" type="button" aria-label="放大《高考三級資訊處理榜首鋒兄小劇場》電影海報" aria-haspopup="dialog">
+              <img width="1024" height="1536" alt="《高考三級資訊處理榜首鋒兄小劇場》電影海報" src="assets/promo/exam-poster.webp">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg>
+            </button>
+            <div class="synopsis">
+              <span>賽車喜劇</span>
+              <h3 id="exam-title"><span>高考三級</span><span>資訊處理榜首</span><wbr><span>鋒兄小劇場</span></h3>
+              <p>高考變成越野拉力賽，百支車隊同時起跑。鋒兄帶著喵布布和林三花迎戰強敵，隊員怎麼還有空打廣告？</p>
+            </div>
+            <div class="trailers" role="group" aria-label="《高考三級資訊處理榜首鋒兄小劇場》預告片">
+              <button type="button" data-trailer="exam-cinema" aria-haspopup="dialog"><svg aria-hidden="true" class="solid" viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg><span>電影預告片</span><time datetime="PT90S">1:30</time></button>
+              <button type="button" data-trailer="exam-tv" aria-haspopup="dialog"><svg aria-hidden="true" class="solid" viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg><span>電視劇預告片</span><time datetime="PT90S">1:30</time></button>
+              <button type="button" data-trailer="exam-dvd" aria-haspopup="dialog"><svg aria-hidden="true" class="solid" viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg><span>DVD 販售預告</span><small>單片 333 元</small><time datetime="PT30S">0:30</time></button>
+            </div>
+            <a class="watch" href="theater.html?version=art#exam">觀看正片 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          </article>
+          <article id="engagement" aria-labelledby="engagement-title">
+            <button class="poster" type="button" aria-label="放大《退婚流》電影海報" aria-haspopup="dialog">
+              <img width="1024" height="1536" alt="《退婚流》電影海報" src="assets/promo/engagement-poster.webp">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg>
+            </button>
+            <div class="synopsis">
+              <span>愛情劇</span>
+              <h3 id="engagement-title">退婚流</h3>
+              <p>畢業二十年後，芷萱回到高一教室，鋒兄還替她留著靠窗的位子。從併桌到每週五的夜市約會，兩人想要的未來一樣嗎？</p>
+            </div>
+            <div class="trailers" role="group" aria-label="《退婚流》預告片">
+              <button type="button" data-trailer="engagement-cinema" aria-haspopup="dialog"><svg aria-hidden="true" class="solid" viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg><span>電影預告片</span><time datetime="PT90S">1:30</time></button>
+              <button type="button" data-trailer="engagement-tv" aria-haspopup="dialog"><svg aria-hidden="true" class="solid" viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg><span>電視劇預告片</span><time datetime="PT90S">1:30</time></button>
+              <button type="button" data-trailer="engagement-dvd" aria-haspopup="dialog"><svg aria-hidden="true" class="solid" viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg><span>DVD 販售預告</span><small>單片 520 元</small><time datetime="PT30S">0:30</time></button>
+            </div>
+            <a class="watch" href="theater.html?version=art#engagement">觀看正片 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          </article>
+        </div>
+      </section>
+      <dialog id="preview" aria-labelledby="previewTitle">
+        <div class="previewBar">
+          <h2 id="previewTitle"></h2>
+          <button type="button" aria-label="關閉" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+        </div>
+        <video id="trailer" controls playsinline preload="none" hidden></video>
+        <img id="enlarged" alt="" hidden>
+        <a class="save" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>下載影片</span></a>
+      </dialog>
       <section class="stats" aria-labelledby="stats-title">
         <div>
           <h2 id="stats-title">程式碼行數</h2>

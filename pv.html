@@ -9,7 +9,7 @@
     />
     <meta name="description" content="挑選歌曲，切換同步歌詞與人物演出的音樂 PV。" />
     <title>歌詞 PV · NewEffects</title>
-    <link rel="stylesheet" href="pv.css" />
+    <link rel="stylesheet" href="pv.css?v=20261220-2" />
   </head>
   <body>
     <header class="masthead">
@@ -49,16 +49,27 @@
         <div id="ui">
           <div class="now">
             <div class="pickers">
-              <label class="picker-field">
-                <span id="songText" aria-hidden="true"></span>
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
-                <select id="song" aria-label="歌曲或語言版本"></select>
-              </label>
-              <label class="picker-field">
-                <span id="categoryText" aria-hidden="true"></span>
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
-                <select id="category" aria-label="作品或歌曲分類"></select>
-              </label>
+              <div class="picker-row">
+                <label class="picker-field">
+                  <span id="songText" aria-hidden="true"></span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+                  <select id="song" aria-label="歌曲或語言版本"></select>
+                </label>
+                <button type="button" id="copySong" aria-label="複製歌名" title="複製歌名">
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <rect x="8" y="8" width="13" height="13" rx="2" />
+                    <path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2" />
+                  </svg>
+                </button>
+              </div>
+              <div class="picker-row">
+                <label class="picker-field">
+                  <span id="categoryText" aria-hidden="true"></span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+                  <select id="category" aria-label="作品或歌曲分類"></select>
+                </label>
+              </div>
+              <span id="copyStatus" role="status"></span>
             </div>
             <div class="settings">
               <button id="loopSingle" aria-label="單曲循環" aria-pressed="false" title="單曲循環">
@@ -71,6 +82,13 @@
               </button>
             </div>
           </div>
+          <dialog id="manualCopy" aria-labelledby="copyHint">
+            <form method="dialog">
+              <label id="copyHint" for="copyTitle">無法自動複製，請手動複製歌名。</label>
+              <input id="copyTitle" readonly autofocus />
+              <button>關閉</button>
+            </form>
+          </dialog>
           <div class="timeline">
             <span id="time">0:00</span>
             <input id="seek" type="range" min="0" max="1000" value="0" aria-label="播放位置" />
@@ -185,7 +203,7 @@
     <script src="track-durations.js"></script>
     <script src="playlist-order.js"></script>
     <script src="lyric-text.js"></script>
-    <script src="pv-ui.js"></script>
-    <script src="pv.js"></script>
+    <script src="pv-ui.js?v=20261220-2"></script>
+    <script src="pv.js?v=20261220-2"></script>
   </body>
 </html>
