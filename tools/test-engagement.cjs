@@ -16,10 +16,10 @@ const duration = Number(execFileSync('ffprobe', [
   '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', 'theater/engagement/sound.m4a',
 ]))
 assert(Math.abs(duration * fps - frames) < 1, 'soundtrack and pictures must end together')
-assert.equal(panels.length, 48)
+assert.equal(panels.length, 56)
 assert.equal(art.camera.length, panels.length)
-assert.equal(cues.length, 92)
-assert.equal(chapters.length, 24)
+assert.equal(cues.length, 111)
+assert.equal(chapters.length, 28)
 assert.equal(panels[0], 0)
 assert.deepEqual(panels, art.frames)
 for (const name of art.names) assert(fs.statSync('theater/engagement/' + name + '.webp').size > 0)
@@ -50,24 +50,33 @@ cards.forEach(([start, end], i) => {
 })
 assert.equal(cards[0][1], panels[32])
 assert.equal(cards[1][0], panels[32])
-assert.equal(cards[2][1], panels[44])
-assert.equal(cards[3][0], panels[44])
+assert.equal(cards[2][1], panels[52])
+assert.equal(cards[3][0], panels[52])
 assert.equal(cards[4][1], frames)
 
 const text = (from, to) => cues.filter(([a]) => a >= from && a < to).map(cue => cue[2]).join('')
-assert.match(text(0, panels[32]), /兩百萬！.*訂婚第七年.*退婚吧.*另一個女人.*女兒.*她媽媽就走了.*我願意當她的繼母.*我答應妳/)
-const firstTimeline = text(panels[32], panels[44])
-assert.match(firstTimeline, /2027 年。高中畢業二十年.*做人成功.*我們結婚.*親媽/)
+assert.match(text(0, panels[32]), /我連續中了三次，每次十五萬！.*訂婚第七年.*退婚吧.*另一個女人.*女兒.*她媽媽就走了.*我願意當她的繼母.*我答應妳/)
+const firstTimeline = text(panels[32], panels[52])
+assert.match(firstTimeline, /2027 年.*高中畢業二十年.*我連續中了三次，每次十五萬！.*訂婚.*做人成功.*我們結婚.*生下了小企鵝.*親媽/)
 assert.doesNotMatch(firstTimeline, /2007 年|畢業前夕|江同學/)
-assert.match(text(panels[44], frames), /2007 年.*畢業前夕.*九班一號，江同學！當初要是如果沒有你，老娘就不需要等到 2027 年！/)
+assert.match(text(panels[52], frames), /2007 年.*畢業前夕.*九班一號，江同學！當初要是如果沒有你，老娘就不需要等到 2027 年！/)
 assert(chapters.at(-1)[4].includes('J'))
-const reprise = text(panels[40], panels[44])
+// In 2027 their choices stay the same through the proposal and seven-year agreement.
+for (let i = 0; i < 10; i++) {
+  assert.equal(panels[34 + i] - panels[34], panels[i])
+  assert.deepEqual(art.camera[34 + i], art.camera[i])
+}
+for (let i = 0; i < 22; i++) {
+  const [a, b, ...line] = cues[67 + i]
+  assert.deepEqual([a - panels[34], b - panels[34], ...line], Array.from(cues[i]))
+}
+const reprise = text(panels[48], panels[52])
 assert.match(reprise, /女兒小企鵝.*媽媽，第一排.*媽媽，明天的便當.*坐我們中間/)
 assert.doesNotMatch(reprise, /阿姨|繼母/)
 for (const [i, source] of [20, 21, 24, 31].entries()) {
-  assert.deepEqual(art.camera[i + 40], art.camera[source])
+  assert.deepEqual(art.camera[i + 48], art.camera[source])
 }
 assert(chapters.every(([start, , , , cast]) => !cast.includes('P') ||
   (start >= panels[16] / fps && start < panels[32] / fps) ||
-  (start >= panels[40] / fps && start < panels[44] / fps)))
+  (start >= panels[48] / fps && start < panels[52] / fps)))
 console.log('退婚流', frames, 'frames,', panels.length, 'shots,', cues.length, 'lines')
