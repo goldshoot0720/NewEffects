@@ -38,7 +38,32 @@
     metal: ['Metal', movie],
   }
   const poster = (id) => 'theater/metal/' + id + '.webp'
-  const requested = new URLSearchParams(location.search).get('version')
+  // Save the stable film IDs, so reordering the playlist won't change a selection.
+  const preference = 'lyricfx:theater:'
+  function saved(name) {
+    try { return localStorage.getItem(preference + name) } catch { return null }
+  }
+  function remember(name, value) {
+    try { localStorage.setItem(preference + name, value) } catch {}
+  }
+  function selectedFilm(url) {
+    const hash = url.hash.slice(1)
+    if (Object.hasOwn(theaterFilms, hash)) return hash
+    const track = Number(url.searchParams.get('track'))
+    if (!hash && track) {
+      const match = Object.keys(theaterFilms).find(id => theaterFilms[id].track === track)
+      if (match) return match
+    }
+    const story = hash === 'story' || (!hash && !url.searchParams.has('list') && saved('section') === 'story')
+    const last = saved(story ? 'story' : 'music')
+    const valid = last && Object.hasOwn(theaterFilms, last) && !!theaterFilms[last].story === story
+    if (story) return valid ? last : 'exam'
+    // Only an explicit filter can override a remembered title outside that list.
+    if (url.searchParams.get('list') === 'episodes' && (!valid || !theaterFilms[last].panels)) return 'wedding'
+    return valid ? last : 'duet'
+  }
+  const videoPreference = saved('video')
+  const requested = new URLSearchParams(location.search).get('version') ?? (isBook(videoPreference) ? 'art' : videoPreference)
   const clock = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')
   const textOf = (film, row, lineBreak = film.language === 'en' ? ' ' : '') => {
     const name = film.speakers && (row[3] || film.speakers[row[4]])
@@ -339,6 +364,7 @@
       active && !active.hidden ? active.offsetTop - (list.clientHeight - active.offsetHeight) / 2 : 0
   }
   $('programFilter').onchange = () => {
+    remember('list', $('programFilter').value)
     filterProgram()
     const url = new URL(location.href)
     if ($('programFilter').value === 'episodes') url.searchParams.set('list', 'episodes')
@@ -356,8 +382,8 @@
     video.setAttribute('aria-label', film.description + '（含內嵌字幕）')
     const story = !!film.story
     $('programFilter').hidden = story
-    const list = new URLSearchParams(location.search).get('list')
-    $('programFilter').value = !story && list === 'episodes' ? 'episodes' : 'all'
+    const list = new URLSearchParams(location.search).get('list') ?? saved('list')
+    $('programFilter').value = !story && film.panels && list === 'episodes' ? 'episodes' : 'all'
     const section = story ? '鋒兄劇場' : '鋒兄音樂劇場'
     document.title = film.title + ' | ' + section
     $('title').textContent = film.title
@@ -482,21 +508,26 @@
     }
   }
   function select() {
-    const hash = location.hash.slice(1)
-    const id = Object.hasOwn(theaterFilms, hash) ? hash : 'duet'
-    const requestedLanguage = new URLSearchParams(location.search).get('lang')
+    const url = new URL(location.href)
+    const id = selectedFilm(url)
+    const requestedLanguage = url.searchParams.get('lang') ?? saved('language')
     const original = theaterFilms[id]
     const next = original.withLanguage?.(requestedLanguage) ?? original
-    if (key === id && film.language === next.language) return
+    // Resolve the section's entrance to a shareable link to the actual film.
+    url.hash = id
+    url.searchParams.delete('track')
     if (key && key !== id) {
       // A shared time or page belongs only to the episode it came with.
-      const url = new URL(location.href)
       url.searchParams.delete('page')
       url.searchParams.delete('t')
-      history.replaceState(history.state, '', url)
     }
+    if (url.href !== location.href) history.replaceState(history.state, '', url)
+    if (key === id && film.language === next.language) return
+    const section = original.story ? 'story' : 'music'
+    remember(section, id)
+    remember('section', section)
     // Several rapid changes may happen before the next soundtrack has loaded.
-    const offset = Number(new URLSearchParams(location.search).get('t'))
+    const offset = Number(url.searchParams.get('t'))
     let resume = key === id ? pending || { time: media.currentTime, playing: !media.paused } : null
     if (!key && !isBook(version) && offset > 0 && offset < next.seconds) {
       resume = { time: offset, playing: false }
@@ -516,6 +547,7 @@
   }
 
   language.onchange = () => {
+    remember('language', language.value)
     const url = new URL(location.href)
     if (language.value === 'zh-TW') url.searchParams.delete('lang')
     else url.searchParams.set('lang', language.value)
@@ -523,7 +555,11 @@
     select()
   }
   $('play').onclick = frame.onclick = video.onclick = toggle
-  for (const id of formats) $(id).onclick = () => setVersion(id)
+  for (const id of formats) $(id).onclick = () => {
+    // A temporary network fallback must not overwrite the chosen video format.
+    if (!isBook(id)) remember('video', id)
+    setVersion(id)
+  }
   $('cc').onclick = () => {
     captions = !captions
     $('cc').setAttribute('aria-pressed', String(captions))
@@ -621,20 +657,6 @@
       jump(media.currentTime + (e.key === 'ArrowRight' ? 5 : -5))
     }
   })
-  const fromPV = new URL(location.href)
-  const track = Number(fromPV.searchParams.get('track'))
-  if (fromPV.searchParams.get('list') === 'episodes' && !track && !fromPV.hash) {
-    fromPV.hash = 'wedding'
-    history.replaceState(history.state, '', fromPV)
-  }
-  if (track && !fromPV.hash) {
-    const match = Object.keys(theaterFilms).find((id) => theaterFilms[id].track === track)
-    if (match) {
-      fromPV.hash = match
-      fromPV.searchParams.delete('track')
-      history.replaceState(history.state, '', fromPV)
-    }
-  }
   window.addEventListener('hashchange', select)
   select()
   new ResizeObserver(() => paint(true)).observe(screen)

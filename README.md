@@ -8,7 +8,7 @@
 
 ## 鋒兄音樂劇場與鋒兄劇場
 
-[鋒兄音樂劇場](https://neweffects.vercel.app/theater.html)共有 16 部音樂影片。從播放清單選擇「[劇情新作](https://neweffects.vercel.app/theater.html?list=episodes#wedding)」可單獨瀏覽十首劇情歌曲。點選「跳到段落」或歌詞，播放器下方的劇情會跟著切換。
+[鋒兄音樂劇場](https://neweffects.vercel.app/theater.html#music)共有 16 部音樂影片。從播放清單選擇「[劇情新作](https://neweffects.vercel.app/theater.html?list=episodes#wedding)」可單獨瀏覽十首劇情歌曲。點選「跳到段落」或歌詞，播放器下方的劇情會跟著切換。
 
 | 原曲 | 劇情版 | 故事 |
 | --- | --- | --- |
@@ -43,14 +43,16 @@
 
 | 作品 | 配音與字幕 | 繁中閱讀 | 下載 |
 | --- | --- | --- | --- |
-| 退婚流 | [國語](https://neweffects.vercel.app/theater.html#engagement) · [台語](https://neweffects.vercel.app/theater.html?lang=nan#engagement) · [客語](https://neweffects.vercel.app/theater.html?lang=hak#engagement) · [英語](https://neweffects.vercel.app/theater.html?lang=en#engagement) · [日語](https://neweffects.vercel.app/theater.html?lang=ja#engagement) · [粵語](https://neweffects.vercel.app/theater.html?lang=yue#engagement) | [18 章小說](https://neweffects.vercel.app/theater.html?version=novel#engagement) · [18 頁漫畫](https://neweffects.vercel.app/theater.html?version=comic#engagement) | [國語、台語、客語、英語、日語與粵語版](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-engagement-2026-12-19-v7) |
-| 高考三級資訊處理榜首鋒兄小劇場 | [國語](https://neweffects.vercel.app/theater.html#exam) · [台語](https://neweffects.vercel.app/theater.html?lang=nan#exam) · [客語](https://neweffects.vercel.app/theater.html?lang=hak#exam) · [英語](https://neweffects.vercel.app/theater.html?lang=en#exam) · [日語](https://neweffects.vercel.app/theater.html?lang=ja#exam) · [粵語](https://neweffects.vercel.app/theater.html?lang=yue#exam) | [16 章小說](https://neweffects.vercel.app/theater.html?version=novel#exam) · [16 頁漫畫](https://neweffects.vercel.app/theater.html?version=comic#exam) | [台語與客語](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-exam-voices-2026-12-19) · [多語影片、音訊與字幕](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-exam-languages-2026-12-19) |
+| 退婚流 | [國語](https://neweffects.vercel.app/theater.html?lang=zh-TW#engagement) · [台語](https://neweffects.vercel.app/theater.html?lang=nan#engagement) · [客語](https://neweffects.vercel.app/theater.html?lang=hak#engagement) · [英語](https://neweffects.vercel.app/theater.html?lang=en#engagement) · [日語](https://neweffects.vercel.app/theater.html?lang=ja#engagement) · [粵語](https://neweffects.vercel.app/theater.html?lang=yue#engagement) | [18 章小說](https://neweffects.vercel.app/theater.html?version=novel#engagement) · [18 頁漫畫](https://neweffects.vercel.app/theater.html?version=comic#engagement) | [國語、台語、客語、英語、日語與粵語版](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-engagement-2026-12-19-v7) |
+| 高考三級資訊處理榜首鋒兄小劇場 | [國語](https://neweffects.vercel.app/theater.html?lang=zh-TW#exam) · [台語](https://neweffects.vercel.app/theater.html?lang=nan#exam) · [客語](https://neweffects.vercel.app/theater.html?lang=hak#exam) · [英語](https://neweffects.vercel.app/theater.html?lang=en#exam) · [日語](https://neweffects.vercel.app/theater.html?lang=ja#exam) · [粵語](https://neweffects.vercel.app/theater.html?lang=yue#exam) | [16 章小說](https://neweffects.vercel.app/theater.html?version=novel#exam) · [16 頁漫畫](https://neweffects.vercel.app/theater.html?version=comic#exam) | [台語與客語](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-exam-voices-2026-12-19) · [多語影片、音訊與字幕](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-exam-languages-2026-12-19) |
+
+同一個瀏覽器會分別記住兩個劇場上次選的作品，以及手動選擇的配音、影片版本和清單篩選。直接開啟[劇場](https://neweffects.vercel.app/theater.html)時，會回到上次選的作品，從頭開始。指定作品、曲號、語言或版本的連結優先。
 
 切換配音會保留播放時間。從影片切到小說或漫畫時會開啟對應章節。觸控螢幕可左右滑動翻頁，也能用鍵盤方向鍵或頁尾按鈕。連結中的 `page=3` 代表第三章或第三頁。
 
-執行 `node tools/test-theater-editions.cjs` 檢查台詞、音訊長度和分鏡。安裝 Playwright 與 Chrome、以 `python3 tools/serve-local.py 18631` 啟動網站後，可用 `node tools/test-theater-mobile.cjs` 檢查觸控版面與翻頁。
+執行 `node tools/test-theater-editions.cjs` 檢查台詞、音訊長度和分鏡。安裝 Playwright 與 Chrome、以 `python3 tools/serve-local.py 18631` 啟動網站後，可用 `node tools/test-theater-mobile.cjs` 檢查觸控版面與翻頁，並用 `node tools/test-theater-preferences.cjs` 檢查重新開啟分頁及切換劇場後的選擇。
 
-[鋒兄劇場](https://neweffects.vercel.app/theater.html#exam) 收錄六部短片。四部佐賀故事以中文旁白搭配原曲，畫面上方顯示日文歌詞與繁中翻譯，下方顯示旁白。點選「逐句台詞」可跳到對應段落。
+[鋒兄劇場](https://neweffects.vercel.app/theater.html#story) 收錄六部短片。四部佐賀故事以中文旁白搭配原曲，畫面上方顯示日文歌詞與繁中翻譯，下方顯示旁白。點選「逐句台詞」可跳到對應段落。
 
 | 線上播放 | 故事 | MP4 下載 |
 | --- | --- | --- |
@@ -422,7 +424,7 @@ macOS 也可雙擊 `啟動播放器.command`，會在終端機啟動伺服器並
 
 ## 音檔與播放清單
 
-《ドライブイン鳥》、《イカの魂無駄にはしない》、《DEAD or RAP！！！》和《サガ・アーケードラップ》由[鋒兄劇場](https://neweffects.vercel.app/theater.html#exam)播放，保留在音檔目錄，不列入一般播放清單。
+《ドライブイン鳥》、《イカの魂無駄にはしない》、《DEAD or RAP！！！》和《サガ・アーケードラップ》由[鋒兄劇場](https://neweffects.vercel.app/theater.html#story)播放，保留在音檔目錄，不列入一般播放清單。
 
 `audio/` 裡 5 個位元重複的檔名已移除（`-Star Divine- フィナーレ.mp3`、`thankful.mp3`、`田中有紀「Treasure Chest」MUSIC VIDEO.mp3`、`零 L.E.I ⧸ Enter（Animation Music Video）.mp3`、`ムリムリ進化論.mp3`），播放清單用的是 `star-divine-finale.mp3`、`egatae.mp3`、`Treasure Chest.mp3`、`Enter.mp3`、`flirtflirt.mp3`。
 
