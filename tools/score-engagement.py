@@ -140,12 +140,13 @@ phrase(line(3), .59)
 phrase(cut(3), .64, [71, 74, 78, 76, 74, 73], 'bell', .76)
 phrase(cut(4), .66, answer, level=.88)
 
-# Night market. Stop before the question, then two low plucks for the $200 reveal.
+# Night market. Stop before the question, then three chimes as Feng announces the two-million prize.
 passage(cut(5), line(12) - .4, 'D G D A Bm G A', 'market', 1.05)
 phrase(cut(5), .47, [74, 78, 81, 78, 79, 76], 'pluck', 1.25)
 phrase(cut(6) + .11, .27, [71, 74, 78, 83, 86, 90], 'bell', .68)
 note(line(13), 'pluck', 50, .092, -.19)
-note(line(13) + .23, 'pluck', 45, .078, .22)
+for i, key in enumerate((74, 78, 86)):
+    note(line(13) + .54 + .12 * i, 'bell', key, .068, -.25 + .25 * i)
 passage(cut(7), cut(9), 'G D/F# Em A D G A7', 'class', .9)
 phrase(cut(7), .6, [71, 69, 67, 62, 66, 69])
 phrase(cut(8), .51, [74, 78, 81, 86, 83, 81], 'bell', .86)
@@ -215,13 +216,22 @@ passage(cut(39), cut(41), 'D G Bm F#m Em A D G D', 'wedding', .91)
 phrase(line(77), .61, instrument='bell')
 phrase(line(79), .74, answer)
 
+# The same family moments return with the daughter calling Zhixuan Mum.
+passage(cut(41), cut(43), 'D G A D G A7', 'class', .82)
+phrase(line(81), .60, answer, 'bell', .87)
+phrase(line(83), .49, [69, 73, 76, 81], 'bell', .77)
+passage(cut(43), cut(44), 'D G D A', 'market', .72)
+phrase(line(84), .51, answer, 'pluck')
+passage(cut(44), cut(45), 'G D/F# A7 D', 'return', .85)
+phrase(line(87), .65, instrument='bell', level=.92)
+
 # 2007. A faster last turn, footsteps down the corridor, then silence for the punchline.
-turn_ring(cut(41) - .1)
-passage(line(81), cut(42), 'Bm A G A', 'calendar', .76)
-passage(cut(42), cut(43), 'D G A7', 'market', 1.08)
-phrase(cut(42), .39, [62, 66, 69, 74, 78, 81], 'pluck', 1.23)
-note(line(84) + .17, 'pluck', 57, .09, -.28)
-note(line(84) + .35, 'pluck', 50, .08, .27)
+turn_ring(cut(45) - .1)
+passage(line(88), cut(46), 'Bm A G A', 'calendar', .76)
+passage(cut(46), cut(47), 'D G A7', 'market', 1.08)
+phrase(cut(46), .39, [62, 66, 69, 74, 78, 81], 'pluck', 1.23)
+note(line(91) + .17, 'pluck', 57, .09, -.28)
+note(line(91) + .35, 'pluck', 50, .08, .27)
 phrase((edit['cues'][-1][1] + 6.5) / edit['fps'], .23, [78, 76, 74, 69], 'pluck', 1.15)
 for i, n in enumerate([38, 50, 57, 62, 66, 69, 74, 78, 81, 86]):
     note(duration - 3.73 + i * .071, 'bell' if i > 6 else 'piano', n, .068, (-1) ** i * .32)

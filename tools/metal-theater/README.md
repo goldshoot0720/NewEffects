@@ -47,7 +47,7 @@ bash tools/metal-theater/render.sh all
 
 ### 退婚流
 
-`theater/engagement.js` 設定 22 章、44 個鏡頭和 85 句台詞。兩次穿越前的「完結？！」與片尾「完！！！」都由同一份 `cards` 時間表控制。三個版本共用 `theater/engagement/sound.m4a`，含國語合成配音、音效和配樂。下列指令輸出〈幫妳留了位子〉的獨立音軌及三版成片。配樂需要 Python 和 NumPy，Canvas 影片需要 Node.js 和 `@napi-rs/canvas`。請使用空的輸出目錄。
+`theater/engagement.js` 設定 24 章、48 個鏡頭和 92 句台詞。兩次穿越前的「完結？！」與片尾「完！！！」都由同一份 `cards` 時間表控制。三個版本共用 `theater/engagement/sound.m4a`，含國語合成配音、音效和配樂。下列指令輸出〈幫妳留了位子〉的獨立音軌及三版成片。配樂需要 Python 和 NumPy，Canvas 影片需要 Node.js 和 `@napi-rs/canvas`。請使用空的輸出目錄。
 
 ```bash
 node tools/test-engagement.cjs
