@@ -6,3 +6,10 @@ pluginManagement {
     }
 }
 rootProject.name = 'NewEffects'
+
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
