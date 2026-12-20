@@ -1,0 +1,17 @@
+{
+  "name": "neweffects-cli",
+  "version": "1.0.0",
+  "description": "NewEffects 終端機音樂播放器與同步雙語歌詞",
+  "type": "module",
+  "bin": { "neweffects": "neweffects.mjs" },
+  "engines": { "node": ">=20.3" },
+  "scripts": {
+    "test": "node --test test.mjs",
+    "bundle": "node pack.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/goldshoot0720/NewEffects.git",
+    "directory": "cli"
+  }
+}

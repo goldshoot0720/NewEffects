@@ -1,0 +1,92 @@
+name: NewEffects CLI
+on:
+  push:
+    branches: [main]
+    paths: ['cli/**', '.github/workflows/cli.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    env:
+      SDL_AUDIODRIVER: dummy
+      NPM_CONFIG_IGNORE_SCRIPTS: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /README.md
+            /cli/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify README URLs and the published package
+        shell: bash
+        run: |
+          version=$(node -p "require('./cli/package.json').version")
+          file="neweffects-cli-$version.tgz"
+          url="https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/$file"
+          for doc in README.md cli/README.md; do
+            grep -Fx "npm install -g $url" "$doc"
+            grep -Fx "npm.ps1 install -g $url" "$doc"
+            grep -Fx "npm install -g --prefix \"\$HOME/.local\" $url" "$doc"
+          done
+          curl -fsSL --retry 3 "$url" | cmp - "cli/$file"
+          echo "PACKAGE_URL=$url" >> "$GITHUB_ENV"
+      - name: Install FFplay on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (!(Get-Command ffplay -ErrorAction SilentlyContinue)) {
+            choco install ffmpeg -y --no-progress
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+          ffplay -version
+      - name: Install and play a song in CMD
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          chcp 65001 >nul
+          set "NPM_CONFIG_PREFIX=%RUNNER_TEMP%\cli-cmd"
+          set "PATH=%NPM_CONFIG_PREFIX%;%PATH%"
+          call npm install -g "%PACKAGE_URL%" || exit /b 1
+          call neweffects --version || exit /b 1
+          call neweffects play 299 --from 11 --duration 2 --volume 0 > lyrics.txt || exit /b 1
+      - name: Install and play both theaters in PowerShell
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          [Console]::OutputEncoding = [Text.Encoding]::UTF8
+          $env:NPM_CONFIG_PREFIX = "$env:RUNNER_TEMP\cli-powershell"
+          $env:PATH = "$env:NPM_CONFIG_PREFIX;$env:PATH"
+          npm.ps1 install -g $env:PACKAGE_URL
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          neweffects.ps1 music 1 --duration 1.5 --volume 0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          neweffects.ps1 story exam --duration 1.5 --volume 0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Install and play a song on Linux
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          if ! command -v ffplay; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          npm install -g --prefix "$HOME/.local" "$PACKAGE_URL"
+          export PATH="$HOME/.local/bin:$PATH"
+          neweffects --version
+          neweffects play 299 --from 11 --duration 2 --volume 0 > lyrics.txt
+      - name: Check synchronized lyrics
+        shell: bash
+        run: |
+          grep -F '一道光閃過' lyrics.txt
+          grep -F '是開始的信號嗎' lyrics.txt

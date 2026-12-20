@@ -1,5 +1,50 @@
 # NewEffects
 
+## NewEffects CLI
+
+在 macOS、Linux、Windows CMD 或 PowerShell 播放 333 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
+
+[下載 CLI 安裝包 1.0.0](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/neweffects-cli-1.0.0.tgz) 或用下列指令直接安裝。請先準備 Node.js 20.3 以上版本、npm 和含 `ffplay` 的 FFmpeg，確認 `node --version` 與 `ffplay -version` 都能執行。
+
+**macOS 終端機**
+
+```sh
+npm install -g https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/neweffects-cli-1.0.0.tgz
+neweffects
+```
+
+**Linux 終端機（Bash / Zsh）**
+
+Ubuntu 或 Debian 若缺少 `ffplay`，可先執行 `sudo apt update && sudo apt install ffmpeg`。以下指令將 CLI 安裝到個人目錄。
+
+```sh
+npm install -g --prefix "$HOME/.local" https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/neweffects-cli-1.0.0.tgz
+export PATH="$HOME/.local/bin:$PATH"
+neweffects
+```
+
+若新開終端機後找不到指令，將上述 `export PATH` 那行加入 `~/.bashrc` 或 `~/.zshrc`，也可以直接執行 `~/.local/bin/neweffects`。
+
+**Windows CMD**
+
+```bat
+npm install -g https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/neweffects-cli-1.0.0.tgz
+neweffects
+```
+
+**Windows PowerShell**
+
+使用 PowerShell 的 `.ps1` 指令碼。若系統禁止執行指令碼，請改開 CMD，使用上方 Windows CMD 的指令。
+
+```powershell
+npm.ps1 install -g https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/neweffects-cli-1.0.0.tgz
+neweffects.ps1
+```
+
+選「歌詞 PV」後，用 ↑ ↓ 和 Enter 依序選主分類、次分類和歌曲。Esc 回上一層，Q 離開。安裝版會先下載當首音檔再播放。[CLI 說明文件](cli/README.md)提供劇場指令、快捷鍵、連播與離線播放設定。
+
+## 網頁播放器
+
 [關於 NewEffects](https://neweffects.vercel.app/about.html) 收錄網頁、手機 App 和電腦 App 三支 90 秒宣傳影片。每支都以 [Dannie May〈未完成婚姻論〉](https://neweffects.vercel.app/pv.html?track=169) 配樂，從 9 首中文獨立歌曲帶到兩個劇場，最後由《退婚流》壓軸。兩支 App 影片以網頁操作畫面預覽介面。歌詞 PV 和人物 PV 的歌名旁可直接複製曲名。
 
 [劇情懶人包與預告片](https://neweffects.vercel.app/about.html#previews)收錄《高考三級資訊處理榜首鋒兄小劇場》和《退婚流》的電影海報及簡介。每部作品各有海報開場的 60 秒電影預告、主標題開場的 30 秒電視劇預告，以及 15 秒的 DVD 販售預告。海報和影片都可以下載。
