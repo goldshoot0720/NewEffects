@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import {parseArgs} from 'node:util';
-import {openTerminal, matching, selectSong, selectLanguage, buildSections, statsLines, languageKind} from './menu.mjs';
+import {openTerminal, matching, selectSong, selectLanguage, buildSections, statsLines, edition, playbackError} from './menu.mjs';
 import {readFileSync, existsSync} from 'node:fs';
 import {mkdtemp, rm, writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
@@ -25,13 +25,14 @@ function help() {
     'NewEffects ' + version + '   ' + songs.length + ' 首歌曲',
     '  neweffects                         互動選歌（主分類 → 次分類 → 歌曲）',
     '  neweffects list                    完整歌單',
-    '  neweffects search 關鍵字           搜尋歌名、歌手、作品',
+    '  neweffects search 關鍵字           搜尋曲號、歌名、歌手或作品',
     '  neweffects play 299                播放並同步顯示歌詞',
     '  neweffects music                   列出鋒兄音樂劇場，加編號或代號播放',
     '  neweffects story                   列出鋒兄劇場，加編號或代號播放',
     '  neweffects music 1                 請叫我的名字',
     '  neweffects story engagement        退婚流',
     '  neweffects story exam --lang ja    選擇配音，播放時按 L 切換',
+    '  neweffects novel exam --lang en    英語小說目錄',
     '  neweffects novel exam 1            小說第 1 章',
     '  neweffects comic engagement 2      漫畫第 2 頁',
     '  neweffects about                   宣傳片、預告片和程式碼行數',
@@ -41,7 +42,7 @@ function help() {
     `--from 秒數或分:秒    --duration 播放秒數    --volume 0–100（預設 ${defaultVolume}%）`,
     '音量只控制播放器，100% 沿用目前的系統音量。',
     '選單用 ↑ ↓ 選取，Enter 確認，Esc 回上一層，Q 離開。',
-    '--next 自動下一首     --help 使用說明          --version 版本',
+    '--next 自動下一首或下一頁     --help 使用說明     --version 版本',
     '播放需要 ffplay。--online 取用正式站音軌，NEWEFFECTS_ROOT 可指定本機專案目錄。'
   ].join('\n'));
 }
@@ -51,7 +52,7 @@ function parseTime(value) {
   return value.split(':').reduce((a,b) => a * 60 + Number(b), 0);
 }
 
-function list(items, query) {
+function list(items, query = '') {
   const found = matching(items, query);
   for (const song of found) {
     console.log([String(song.number).padStart(3), time(Math.round(song.duration)), song.title, song.artist, song.id || song.category,
@@ -60,18 +61,12 @@ function list(items, query) {
   if (!found.length) console.log('找不到符合的歌曲。');
 }
 
-function findItem(items, input) {
-  return /^\d+$/.test(input) ? items[Number(input) - 1] : items.find(item => item.id === input);
+function numberedItem(items, input) {
+  const number = input?.normalize('NFKC');
+  if (/^\d+$/.test(number)) return items[Number(number) - 1];
 }
 
 const sections = buildSections(library);
-
-function edition(song, code) {
-  if (!song.editions) return song;
-  const selected = song.editions.find(e => e.code === code) || song.editions[0];
-  return {...song, ...selected, cues:selected.cues ?? song.cues,
-    language:languageKind(song) + ' · ' + selected.label};
-}
 
 // A standalone install fetches one soundtrack and reuses it until the track changes.
 async function withAudio(song, online, signal, play) {
@@ -89,7 +84,7 @@ async function withAudio(song, online, signal, play) {
     const url = 'https://neweffects.vercel.app/' + asset.normalize('NFC').split('/').map(encodeURIComponent).join('/');
     const response = await fetch(url, {signal: AbortSignal.any([signal, AbortSignal.timeout(60000)])});
     if (!response.ok || response.headers.get('content-type')?.includes('text/html')) {
-      throw new Error('無法取得第 ' + song.number + ' 首音檔（HTTP ' + response.status + '）');
+      throw new Error('無法取得音檔（HTTP ' + response.status + '）');
     }
     await writeFile(file, new Uint8Array(await response.arrayBuffer()), {signal});
     if (!signal.aborted) return await play(file);
@@ -131,7 +126,9 @@ async function playTrack(song, options, from, until, paused) {
       state.at = Math.max(0, state.at + (key.name === 'left' ? -5 : 5));
       if (state.at >= (until ?? song.duration)) return finish('end');
     } else if (key.name === 'up' || key.name === 'down') {
-      state.volume = options.volume = Math.max(0, Math.min(100, state.volume + (key.name === 'up' ? 5 : -5)));
+      const volume = Math.max(0, Math.min(100, state.volume + (key.name === 'up' ? 5 : -5)));
+      if (state.volume === volume) return;
+      state.volume = options.volume = volume;
     } else return;
     interrupt();
     render(state);
@@ -181,7 +178,17 @@ async function playEdition(song, options, from) {
   let until = options.duration == null ? null : Math.min(track.duration, from + options.duration);
   if (from >= track.duration) throw new Error('起點超過歌曲長度 ' + time(track.duration));
   for (;;) {
-    const result = await playTrack(track, options, from, until, paused);
+    let result;
+    try {
+      result = await playTrack(track, options, from, until, paused);
+    } catch (error) {
+      if (!interactive) throw error;
+      const message = error.name === 'TimeoutError' ? '載入音檔逾時，請檢查網路連線。'
+        : error.message === 'fetch failed' ? '無法連線至正式站，請檢查網路連線。' : error.message;
+      const action = await playbackError(track.title, message);
+      if (action === 'retry') continue;
+      return action;
+    }
     if (result.action !== 'language') return result.action;
     const code = await selectLanguage(song, track.code, true);
     if (code == null) return 'quit';
@@ -216,7 +223,7 @@ async function main() {
     const entry = about.find(row => row.id === args[0]);
     if (!entry || args.length > (entry.items ? 2 : 1)) throw new Error('請輸入 neweffects about 查看項目');
     items = entry.items ?? about.filter(row => row.asset);
-    if (entry.items && !args[1]) return list(items);
+    if (entry.items && !args[1]) return list(items.map(item => ({...item, id: item.id.split('-')[0]})));
     song = entry.items ? items.find(row => row.id === args[1] + '-' + entry.id) : entry;
     if (!song) throw new Error('請指定 exam 或 engagement');
   } else if (command === 'novel' || command === 'comic') {
@@ -224,16 +231,14 @@ async function main() {
     if (!args.length) return console.log(works.map(w=>w.id + '  ' + w.title + '  ' + w.items.length + ' ' + w.unit).join('\n'));
     items = works.find(w=>w.id === args[0])?.items;
     if (!items) throw new Error('請指定 exam 或 engagement');
-    if (!args[1]) {
-      if (!interactive) return list(items);
-    } else {
-      song = items[Number(args[1])-1];
+    if (args.length > 1) {
+      song = numberedItem(items, args[1]);
       if (!song || args.length > 2) throw new Error('請輸入 1–' + items.length + ' 的章節或頁碼');
     }
   } else if (command) {
     if (!items) throw new Error('請輸入 neweffects --help 查看指令');
     if (!args.length && command !== 'play') return list(items, '');
-    song = findItem(items, args[0]);
+    song = numberedItem(items, args[0]) ?? items.find(item => item.id === args[0]);
     if (!song || args.length !== 1) throw new Error('請輸入 1–' + items.length + ' 的編號' + (items === songs ? '' : '或作品代號'));
   }
   let from = parseTime(values.from);
@@ -247,6 +252,7 @@ async function main() {
     if (!code) throw new Error(target?.editions ? '可用語言：' + target.editions.map(e=>e.code).join(', ') : '請指定有多語言版本的作品');
     options[target.mode ? 'reading' : 'language'] = code;
   }
+  if (!interactive && !song) return list(items.map(item => edition(item, options.reading)));
   const close = interactive ? openTerminal() : () => {};
   try {
     await runPlaylist({song, items, options, from, menu: !song, prompt: values.lang == null});
@@ -257,13 +263,14 @@ async function main() {
 
 async function runPlaylist({song, items, options, from, menu, prompt}) {
   let previous = !song && items ? {song:items[0]} : undefined;
+  const requestedBook = !song && !prompt ? items : null;
   for (;;) {
     if (!song) {
-      const choice = await selectSong(sections, previous);
+      const choice = await selectSong(sections, previous && {...previous, reading:options.reading});
       if (!choice) return;
       previous = choice;
       ({song, items} = choice);
-      prompt = true;
+      prompt = !requestedBook?.includes(song);
     }
     previous = {...previous, song};
     if (interactive && prompt && song.editions) {

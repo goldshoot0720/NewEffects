@@ -1,6 +1,6 @@
 {
   "name": "neweffects-cli",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "NewEffects 終端機音樂播放器與同步雙語歌詞",
   "type": "module",
   "bin": { "neweffects": "neweffects.mjs" },

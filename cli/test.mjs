@@ -286,3 +286,100 @@ test('theater languages, recorded pages and promotional audio use matching media
   assert.match(run('about','web','--duration','1','--volume','0').stdout,/打開網頁/);
   assert.match(run('about','dvd','engagement','--duration','1','--volume','0').stdout,/高中畢業/);
 });
+
+test('list trailers and all book pages without a search term or audio device', () => {
+  for (const mode of ['cinema', 'tv', 'dvd']) {
+    const result = run('about', mode);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /高考三級.*退婚流/s);
+    assert.equal(result.stdout.trim().split('\n').length, 2);
+  }
+  for (const type of ['novel', 'comic']) {
+    for (const [id, count] of [['exam', 16], ['engagement', 18]]) {
+      const result = run(type, id);
+      assert.equal(result.status, 0, result.stderr);
+      assert.equal(result.stdout.trim().split('\n').length, count);
+    }
+  }
+  const english = run('novel', 'exam', '--lang', 'en');
+  assert.match(english.stdout, /0:35 +A Hundred Flags/);
+  assert.notEqual(run('comic', 'exam', '--lang', 'nan').status, 0);
+});
+
+test('full-width numbers work for direct playback and reading as well as search', () => {
+  for (const args of [['play','２９９'], ['novel','exam','１'], ['comic','engagement','２']]) {
+    const result = run(...args, '--duration', '0.3', '--volume', '0');
+    assert.equal(result.status, 0, result.stderr);
+  }
+  assert.notEqual(run('novel','exam','1e1','--duration','0.1','--volume','0').status, 0);
+});
+
+test('search accepts public numbers, full-width input and spacing variations', () => {
+  for (const value of ['299', '２９９', 'love?reasonwhy!!']) {
+    assert.match(run('search', value).stdout, /^ *299 +3:57 +Love\? Reason why!!/);
+  }
+  assert.match(run('search','DannieMay').stdout, /169.*未完成婚姻論/);
+  assert.match(run('search','65535').stdout, /144.*65535/);
+});
+
+test('text search keeps its playback queue and selection, number jumps keep the full queue', async () => {
+  const {PassThrough} = await import('node:stream');
+  const {buildSections, selectSong} = await import('./menu.mjs');
+  const sections = buildSections(await import('./source.mjs'));
+  const input = new PassThrough(), output = new PassThrough();
+  input.setRawMode = value => { input.isRaw = value; };
+  let screen;
+  output.on('data', data => { screen = data.toString(); });
+  const selection = selectSong(sections, null, input, output);
+  input.write('\r水電' + '\x1b[B'.repeat(3) + '\r');
+  const choice = await selection;
+  assert.equal(choice.song.number, 61);
+  assert.deepEqual(Array.from(choice.items, s=>s.number), [58,59,60,61,70,71,72,73]);
+  const resume = selectSong(sections, {...choice, song:choice.items[4]}, input, output);
+  assert.match(screen, /5 \/ 8.*搜尋  水電.*› +70 /s);
+  input.emit('keypress', '\x1b', {name:'escape'});
+  assert.match(screen, /主分類/);
+  input.write('２９９\r');
+  const jump = await resume;
+  assert.equal(jump.song.number, 299);
+  assert.equal(jump.items.length, 333);
+});
+
+test('playback failures support retry, back and quit without leaving stale key listeners', async () => {
+  const {PassThrough} = await import('node:stream');
+  const {playbackError} = await import('./menu.mjs');
+  const input = new PassThrough(), output = new PassThrough();
+  input.setRawMode = value => { input.isRaw = value; };
+  let screen;
+  output.on('data', data => { screen = data.toString(); });
+  for (const [key, action] of [['return','retry'], ['escape','menu'], ['q','quit']]) {
+    const result = playbackError('測試音軌', '找不到音檔', input, output);
+    assert.match(screen, /測試音軌.*找不到音檔.*Enter 重試.*Esc 返回.*Q 離開/s);
+    input.emit('keypress', '', {name:key});
+    assert.equal(await result, action);
+    assert.equal(input.listenerCount('keypress'), 0);
+    assert.equal(output.listenerCount('resize'), 0);
+    assert.equal(input.isRaw, false);
+  }
+});
+
+test('a selected reading language also drives chapter titles, durations and search', async () => {
+  const {PassThrough} = await import('node:stream');
+  const {buildSections, selectSong} = await import('./menu.mjs');
+  const lib = await import('./source.mjs');
+  const items = lib.books.novel[0].items;
+  const input = new PassThrough(), output = new PassThrough();
+  input.setRawMode = value => { input.isRaw = value; };
+  let screen;
+  output.on('data', chunk => { screen = chunk.toString(); });
+  const result = selectSong(buildSections(lib), {song: items[0], reading:'en'}, input, output);
+  try {
+    assert.match(screen, /0:35 +A Hundred Flags/);
+    input.write('hundredflags');
+    assert.match(screen, /› +1 +0:35 +A Hundred Flags/);
+    input.write('\r');
+    assert.equal((await result).song, items[0]);
+  } finally {
+    if (input.isRaw) input.write('q');
+  }
+});

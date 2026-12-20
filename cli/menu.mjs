@@ -16,9 +16,22 @@ export function openTerminal(input = process.stdin, output = process.stdout) {
   };
 }
 
-export function matching(items, query) {
-  const keyword = query.trim().toLowerCase();
-  return items.filter(s => [s.title, s.artist, s.category, s.id].join(' ').toLowerCase().includes(keyword));
+const normalize = value => value.normalize('NFKC').replace(/\s/g, '').toLowerCase();
+
+export function matching(items, query = '', prefix = false) {
+  const keyword = normalize(query);
+  if (!keyword) return items;
+  if (/^\d+$/.test(keyword)) {
+    const number = String(Number(keyword));
+    const byNumber = items.filter(item => prefix
+      ? String(item.number).startsWith(number) : String(item.number) === number);
+    // Titles such as "65535" are searchable even though they look like numbers.
+    if (byNumber.length) return byNumber;
+  }
+  const matches = value => value && normalize(value).includes(keyword);
+  return items.filter(song =>
+    [song.title, song.artist, song.category, song.id].some(matches) ||
+    (song.mode && song.editions.some(e => matches(e.title))));
 }
 
 function step(index, key, count) {
@@ -57,26 +70,22 @@ export function statsLines(stats) {
     'cloc 統計，排除空行、註解、字幕與資料檔。'];
 }
 
+export function edition(song, code) {
+  if (!song.editions) return song;
+  const selected = song.editions.find(e => e.code === code) || song.editions[0];
+  return {...song, ...selected, cues:selected.cues ?? song.cues,
+    language:languageKind(song) + ' · ' + selected.label};
+}
+
 export function languageKind(song) {
   return song.spokenOnly ? '開場與口白' : song.mode ? '朗讀與文字' : '配音與字幕';
 }
 
-export function selectLanguage(song, preferred, switching, input = process.stdin, output = process.stdout) {
-  const rows = song.editions;
-  let active = Math.max(0, rows.findIndex(row => row.code === preferred));
+function dialog(input, output, linesForWidth, onKey, exitValue) {
   const close = openTerminal(input, output);
   return new Promise(resolve => {
     function draw() {
-      const width = Math.max(15, Math.min(88, (output.columns || 80) - 5));
-      const lines = [accent('NewEffects') + '   選擇語言　' + languageKind(song),
-        muted('─'.repeat(width)), fit(song.title, width),
-        song.spokenOnly ? muted('日語演唱與繁中字幕不變') : '',
-        ...rows.map(({label,code}, i) => {
-          const text = fit((i === active ? '› ' : '  ') + (i+1) + '   ' + label + '   ' + code +
-            (switching && code === preferred ? '　目前使用' : ''), width);
-          return i === active ? color('1;7',text) : text;
-        }), '', muted('─'.repeat(width)),
-        '↑ ↓ 或 1–' + rows.length + ' 選取   Enter 確認   Esc ' + (switching ? '取消切換' : '返回') + '   Q 離開'];
+      const lines = linesForWidth(Math.max(15, Math.min(88, (output.columns || 80) - 5)));
       output.write('\x1b[H' + lines.map(line => '  ' + line + '\x1b[K').join('\r\n') + '\x1b[J');
     }
     function done(result) {
@@ -87,15 +96,11 @@ export function selectLanguage(song, preferred, switching, input = process.stdin
       close();
       resolve(result);
     }
-    const quit = () => done(null);
+    const quit = () => done(exitValue);
     function keypress(char, key) {
-      const name = key.name;
-      if (name === 'q' || (key.ctrl && name === 'c')) return quit();
-      if (name === 'left' || name === 'escape') return done('back');
-      if (['right','return','enter'].includes(name)) return done(rows[active].code);
-      if (name === 'up' || name === 'down') active = step(active, name, rows.length);
-      else if (/^[1-9]$/.test(char) && +char <= rows.length) active = +char-1;
-      else return;
+      if (key.name === 'q' || (key.ctrl && key.name === 'c')) return quit();
+      const result = onKey(key.name, char);
+      if (result !== undefined) return done(result);
       draw();
     }
     input.on('keypress', keypress);
@@ -104,6 +109,38 @@ export function selectLanguage(song, preferred, switching, input = process.stdin
     process.once('SIGTERM', quit);
     draw();
   });
+}
+
+export function playbackError(title, message, input = process.stdin, output = process.stdout) {
+  return dialog(input, output, width => [
+    accent('無法播放') + '   ' + fit(title, Math.max(4, width - 11)),
+    muted('─'.repeat(width)), '', message, '',
+    'Enter 重試   Esc 返回歌單   Q 離開'
+  ], name => {
+    if (name === 'return' || name === 'enter') return 'retry';
+    if (name === 'escape' || name === 'left') return 'menu';
+  }, 'quit');
+}
+
+export function selectLanguage(song, preferred, switching, input = process.stdin, output = process.stdout) {
+  const rows = song.editions;
+  let active = Math.max(0, rows.findIndex(row => row.code === preferred));
+  return dialog(input, output, width => {
+    return [accent('NewEffects') + '   選擇語言　' + languageKind(song),
+      muted('─'.repeat(width)), fit(song.title, width),
+      song.spokenOnly ? muted('日語演唱與繁中字幕不變') : '',
+      ...rows.map(({label,code}, i) => {
+        const text = fit((i === active ? '› ' : '  ') + (i+1) + '   ' + label + '   ' + code +
+          (switching && code === preferred ? '　目前使用' : ''), width);
+        return i === active ? color('1;7',text) : text;
+      }), '', muted('─'.repeat(width)),
+      '↑ ↓ 或 1–' + rows.length + ' 選取   Enter 確認   Esc ' + (switching ? '取消切換' : '返回') + '   Q 離開'];
+  }, (name, char) => {
+    if (name === 'left' || name === 'escape') return 'back';
+    if (['right','return','enter'].includes(name)) return rows[active].code;
+    if (name === 'up' || name === 'down') active = step(active, name, rows.length);
+    else if (/^[1-9]$/.test(char) && +char <= rows.length) active = +char-1;
+  }, null);
 }
 
 export function buildSections({songs, music, story, books, about, stats}) {
@@ -157,8 +194,11 @@ function label(row, depth, index, choice) {
 export function selectSong(sections, previous, input = process.stdin, output = process.stdout) {
   const path = previous?.path ?? initialPath(sections, previous?.song);
   let page = path.at(-1);
-  if (previous) page.selected = (page.choices ?? page.items).indexOf(previous.song);
-  let query = '', visible;
+  let query = previous?.query || '', visible;
+  if (previous) {
+    const rows = query ? previous.items : page.choices ?? page.items;
+    page.selected = rows.indexOf(previous.song);
+  }
   const pageSize = () => Math.max(1, (output.rows || 24) - 9);
 
   function draw() {
@@ -174,9 +214,7 @@ export function selectSong(sections, previous, input = process.stdin, output = p
       visible = depth === 1 ? page.children :
         [{title: depth === 2 ? '全部分類' : '全部' + page.title, items: page.items, all: true}, ...page.children];
     } else {
-      visible = /^\d+$/.test(query)
-        ? page.items.filter(item => String(item.number).startsWith(String(Number(query))))
-        : matching(page.items, query.replace(/^\//, ''));
+      visible = matching(page.items, query.replace(/^\//, ''), true);
     }
     page.selected = Math.max(0, Math.min(page.selected, visible.length - 1));
     const selected = page.selected;
@@ -195,7 +233,8 @@ export function selectSong(sections, previous, input = process.stdin, output = p
       const index = top + i;
       const active = selected === index;
       if (page.stats) return lines.push(fit(row, cols));
-      const text = fit((active ? '› ' : '  ') + label(row, depth, index, page.choices), cols);
+      const display = row.mode ? edition(row, previous?.reading) : row;
+      const text = fit((active ? '› ' : '  ') + label(display, depth, index, page.choices), cols);
       lines.push(active ? color('1;7', text) : text);
     });
     if (!visible.length) lines.push('找不到符合的作品，按 Esc 清除搜尋。');
@@ -224,6 +263,10 @@ export function selectSong(sections, previous, input = process.stdin, output = p
         const row = visible[page.selected];
         if (!row) return;
         if (!row.items && !row.choices && !row.stats) {
+          // A number jumps within the current queue. Words create a filtered queue.
+          if (query && !/^\d+$/.test(normalize(query))) {
+            return finish({items: visible, song: row, path, query});
+          }
           if (page.children) {
             page.selected = 0;
             path.push({title: path.length === 2 ? '全部分類' : '全部' + page.title, items: page.items});

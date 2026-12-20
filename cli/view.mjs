@@ -62,6 +62,8 @@ export function screenView(song, cues) {
     const active = [currentCue(cues, at), song.backing && currentCue(song.backing, at)].filter(Boolean);
     const size = Math.max(5, Math.min(52, w - 17));
     const filled = Math.min(size, Math.floor(size * at / song.duration));
+    const mode = song.mode ? (auto ? '自動播放下一頁' : '只播放單頁')
+      : (auto ? '自動下一首' : '單曲播放');
     const lines = [
       accent('NewEffects') + '   ' + muted((song.id ? song.category : '歌詞 PV') + ' #' + song.number),
       '',
@@ -70,7 +72,7 @@ export function screenView(song, cues) {
       ...(song.language ? [accent(song.language) + '   L 切換語言'] : []),
       '',
       time(at) + '  ' + accent('━'.repeat(filled)) + muted('─'.repeat(size - filled)) + '  ' + time(Math.round(song.duration)),
-      ...wrap((paused ? '暫停' : '播放中') + '   音量 ' + volume + '%   ' + (auto ? '自動下一首' : '單曲播放'), w),
+      ...wrap((paused ? '暫停' : '播放中') + '   音量 ' + volume + '%   ' + mode, w),
       ''
     ];
     for (const cue of active) {

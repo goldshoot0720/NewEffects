@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-version=1.0.2
+version=1.0.3
 package="neweffects-cli-$version.tgz"
 source="https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/$package"
 if [ "${1:-}" = --local ]; then source="$(cd "$(dirname "$0")" && pwd)/$package"; fi
