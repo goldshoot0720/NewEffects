@@ -6,7 +6,16 @@ out="$(cd ../../.. && pwd)/packages"
 mkdir -p "$out"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-xcodegen generate
+patch=${APP_PATCH:-0}
+[[ "$patch" =~ ^(0|[1-9][0-9]{0,7})$ ]]
+# Use a copy for substituted settings so local builds leave tracked files unchanged.
+spec="release-$$.yml"
+trap 'rm -rf "$work"; rm -f "$spec"' EXIT
+sed -e "s/MARKETING_VERSION:.*/MARKETING_VERSION: \"1.0.$patch\"/" \
+    -e "s/CURRENT_PROJECT_VERSION:.*/CURRENT_PROJECT_VERSION: \"$((patch+1))\"/" project.yml > "$spec"
+xcodegen generate --spec "$spec"
+rm -f "$spec"
+trap 'rm -rf "$work"' EXIT
 for sdk in iphonesimulator iphoneos; do
   destination="generic/platform=iOS"
   if [[ "$sdk" = iphonesimulator ]]; then destination+=" Simulator"; fi
@@ -29,5 +38,5 @@ for sdk in iphonesimulator iphoneos; do
 done
 cd ../..
 # Preserve relative paths in the Xcode project. Do not ship local workspace metadata.
-zip -qr "$out/NewEffects-ios-Xcode.zip" native/ios/{NewEffects.swift,PrivacyInfo.xcprivacy,NewEffects.xcodeproj,project.yml} \
+zip -qr "$out/NewEffects-ios-Xcode.zip" native/ios/{NewEffects.swift,PrivacyInfo.xcprivacy,NewEffects.xcodeproj} \
   native/Library iOS/Assets.xcassets README.md -x '*/xcuserdata/*' '*/.DS_Store' '*/._*'

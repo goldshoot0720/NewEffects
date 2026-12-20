@@ -1,13 +1,15 @@
 #!/bin/bash
 set -euo pipefail
 out=${1:-.zwork/packages}
+patch=${APP_PATCH:-0}
+[[ "$patch" =~ ^(0|[1-9][0-9]{0,7})$ ]]
 mkdir -p "$out"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 app="$tmp/NewEffects.app"
 mkdir -p "$app/Contents/Resources" "$tmp/Brand.iconset"
 dotnet publish "$(dirname "$0")/Desktop/Desktop.csproj" -c Release -r osx-arm64 \
-  --self-contained true -p:PublishSingleFile=true -p:DebugType=None -o "$app/Contents/MacOS"
+  --self-contained true -p:Version="1.0.$patch" -p:PublishSingleFile=true -p:DebugType=None -o "$app/Contents/MacOS"
 cat > "$app/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -38,6 +40,8 @@ for n in 16 32 128 256 512; do
   sips -Z "$((n*2))" "$tmp/icon.png" --out "$tmp/Brand.iconset/icon_${n}x${n}@2x.png" >/dev/null
 done
 iconutil -c icns "$tmp/Brand.iconset" -o "$app/Contents/Resources/Brand.icns"
+plutil -replace CFBundleVersion -string "$((patch+1))" "$app/Contents/Info.plist"
+plutil -replace CFBundleShortVersionString -string "1.0.$patch" "$app/Contents/Info.plist"
 codesign --force --deep --sign - "$app"
 codesign --verify --deep --strict "$app"
 ditto -c -k --keepParent --norsrc --noextattr "$app" "$out/NewEffects-osx-arm64.zip"

@@ -35,6 +35,14 @@ gradle -p app/native/android assembleRelease
 bash app/native/ios/package.sh
 ```
 
+## 自動發行
+
+此專案的簽署 Mac 已透過 Git 本機設定啟用 neweffects.autoRelease。掛鉤確認 main 推送成功後，若桌面或原生程式、離線書庫來源或插圖有異動，就會執行 bash app/release.sh。一般網站與說明文件變更不發 App 版本。可在簽署 Mac 以 git config --local neweffects.autoRelease false 暫停，以 true 恢復。
+
+流程逐次增加 apps-v1.0.x 版號，在 Mac 建置三種桌面包，透過 GitHub Actions 編譯及測試原生手機版，接著在本機簽署 Android APK。簽署用的 android-release.p12 與 password 保存在 ~/.config/neweffects，請另作安全備份。建置需要 .NET 10、JDK 17、Node.js 和已登入的 GitHub CLI。安裝最新版本的 GitHub CLI，以便取得工作流程網址。
+
+公開前會核對 main、建置提交、已上傳檔案的大小和 SHA-256。遇到錯誤時，到 .zwork/app-build 查看提交版本對應的紀錄。可在同一版 main 執行 bash app/release.sh 重試。它會沿用該次提交尚未公開的草稿，已公開的版本會跳過。
+
 ## Avalonia 開發與測試
 
 在專案根目錄使用 .NET 10 SDK 及 Node.js 22 或更新版本。建置時會從 theater/ 讀取分鏡與中文內容並嵌入應用程式。檔案不包含影片。

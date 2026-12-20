@@ -106,7 +106,7 @@ neweffects
 
 ### 鋒兄劇場
 
-[下載 NewEffects 1.0.0](https://github.com/goldshoot0720/NewEffects/releases/tag/apps-v1.0.0) · [安裝與建置說明](app/README.md)
+[下載 NewEffects 1.0.0](https://github.com/goldshoot0720/NewEffects/releases/tag/apps-v1.0.0) · [所有 App 發行版本](https://github.com/goldshoot0720/NewEffects/releases?q=apps-v) · [安裝與建置說明](app/README.md)
 
 桌面版使用 Avalonia，提供 Windows x64、Linux x64 與 Apple Silicon Mac 版本。Android 提供原生 APK。iOS 採用 SwiftUI，提供模擬器版、Xcode 專案和未簽署的實機 IPA，iPhone 與 iPad 安裝前需自行簽署。兩部作品的繁中小說和漫畫可離線閱讀，影片、朗讀和線上片庫需要網路。
 

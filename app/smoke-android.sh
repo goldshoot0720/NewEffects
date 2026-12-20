@@ -54,3 +54,6 @@ for layout in phone tablet; do
   adb shell pidof "$id" || { adb logcat -d -b crash | tail -80; exit 1; }
   adb shell dumpsys activity activities | grep -iE '(resumedactivity|mresumed|topResumed)' | grep -F "$id"
 done
+if [[ "$id" = com.goldshoot0720.neweffects.nativeapp ]]; then
+  python3 app/native/android/smoke.py
+fi

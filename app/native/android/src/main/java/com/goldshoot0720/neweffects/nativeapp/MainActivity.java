@@ -67,6 +67,9 @@ public final class MainActivity extends Activity {
         root = box(false);
         root.setBackgroundColor(PAPER);
         if (android.os.Build.VERSION.SDK_INT >= 35) {
+            int darkIcons = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                    | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+            getWindow().getInsetsController().setSystemBarsAppearance(darkIcons, darkIcons);
             root.setOnApplyWindowInsetsListener((v, insets) -> {
                 android.graphics.Insets bars = insets.getInsets(android.view.WindowInsets.Type.systemBars()
                         | android.view.WindowInsets.Type.displayCutout());

@@ -2,6 +2,8 @@ plugins {
     id 'com.android.application' version '8.10.1'
 }
 
+def patch = Integer.parseInt(System.getenv('APP_PATCH') ?: '0')
+
 android {
     namespace 'com.goldshoot0720.neweffects.nativeapp'
     compileSdk 35
@@ -9,8 +11,8 @@ android {
         applicationId 'com.goldshoot0720.neweffects.nativeapp'
         minSdk 24
         targetSdk 35
-        versionCode 1
-        versionName '1.0.0'
+        versionCode (patch + 1)
+        versionName "1.0.$patch"
     }
     sourceSets.main {
         assets.srcDirs = ['../Library']
