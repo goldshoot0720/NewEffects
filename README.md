@@ -4,12 +4,24 @@
 
 在 macOS、Linux、Windows CMD 或 PowerShell 播放 333 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
 
-[下載 CLI 安裝包 1.0.0](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/neweffects-cli-1.0.0.tgz) 或用下列指令直接安裝。請先準備 Node.js 20.3 以上版本、npm 和含 `ffplay` 的 FFmpeg，確認 `node --version` 與 `ffplay -version` 都能執行。
+請先準備 Node.js 20.3 以上版本、npm 和含 `ffplay` 的 FFmpeg，確認 `node --version` 與 `ffplay -version` 都能執行。
+
+**Windows CMD 和 PowerShell**
+
+可在任意目錄執行下列指令。若之前出現 `EALLOWREMOTE`，請複製完整的一行，保留 `--allow-remote=root`。這個參數只在本次安裝允許直接指定的套件網址，不會變更 npm 的永久設定。
+
+```powershell
+npm.cmd install -g --allow-remote=root --ignore-scripts https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/neweffects-cli-1.0.0.tgz
+```
+
+安裝成功後，輸入 `neweffects.cmd` 開啟選單，或用 `neweffects.cmd --version` 確認版本。請注意 `neweffects` 結尾的 `s`。
+
+若已[下載 CLI 安裝包 1.0.0](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/neweffects-cli-1.0.0.tgz)，也可以在檔案所在的資料夾執行 `npm.cmd install -g .\neweffects-cli-1.0.0.tgz`，不用解壓縮。
 
 **macOS 終端機**
 
 ```sh
-npm install -g https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/neweffects-cli-1.0.0.tgz
+npm install -g --allow-remote=root --ignore-scripts https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/neweffects-cli-1.0.0.tgz
 neweffects
 ```
 
@@ -18,28 +30,12 @@ neweffects
 Ubuntu 或 Debian 若缺少 `ffplay`，可先執行 `sudo apt update && sudo apt install ffmpeg`。以下指令將 CLI 安裝到個人目錄。
 
 ```sh
-npm install -g --prefix "$HOME/.local" https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/neweffects-cli-1.0.0.tgz
+npm install -g --prefix "$HOME/.local" --allow-remote=root --ignore-scripts https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/neweffects-cli-1.0.0.tgz
 export PATH="$HOME/.local/bin:$PATH"
 neweffects
 ```
 
 若新開終端機後找不到指令，將上述 `export PATH` 那行加入 `~/.bashrc` 或 `~/.zshrc`，也可以直接執行 `~/.local/bin/neweffects`。
-
-**Windows CMD**
-
-```bat
-npm install -g https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/neweffects-cli-1.0.0.tgz
-neweffects
-```
-
-**Windows PowerShell**
-
-使用 PowerShell 的 `.ps1` 指令碼。若系統禁止執行指令碼，請改開 CMD，使用上方 Windows CMD 的指令。
-
-```powershell
-npm.ps1 install -g https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/neweffects-cli-1.0.0.tgz
-neweffects.ps1
-```
 
 選「歌詞 PV」後，用 ↑ ↓ 和 Enter 依序選主分類、次分類和歌曲。Esc 回上一層，Q 離開。安裝版會先下載當首音檔再播放。[CLI 說明文件](cli/README.md)提供劇場指令、快捷鍵、連播與離線播放設定。
 
