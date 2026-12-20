@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 import {parseArgs} from 'node:util';
-import {openTerminal, matching, selectSong, selectLanguage, buildSections, statsLines, edition, playbackError} from './menu.mjs';
+import {openTerminal, matching, selectSong, selectLanguage, buildSections, statsLines, edition, playbackError, aboutDocuments, exportNotice} from './menu.mjs';
 import {readFileSync, existsSync} from 'node:fs';
-import {mkdtemp, rm, writeFile} from 'node:fs/promises';
+import {mkdtemp, readFile, rm, writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {join, resolve} from 'node:path';
 import {tmpdir} from 'node:os';
@@ -36,6 +36,8 @@ function help() {
     '  neweffects novel exam 1            小說第 1 章',
     '  neweffects comic engagement 2      漫畫第 2 頁',
     '  neweffects about                   宣傳片、預告片和程式碼行數',
+    '  neweffects about pdf [檔名]        匯出 PDF 簡介',
+    '  neweffects about ppt [檔名]        匯出 PowerPoint 簡報（.pptx）',
     '  neweffects about stats             依語言顯示程式碼行數',
     '  neweffects play 299 --from 1:53 --volume 60 --next',
     '',
@@ -203,6 +205,19 @@ async function playEdition(song, options, from) {
   }
 }
 
+async function exportDocument({document}, filename = document) {
+  const destination = resolve(filename);
+  const source = local((bundled ? '' : '../assets/promo/') + document);
+  try {
+    await writeFile(destination, await readFile(source), {flag:'wx'});
+  } catch (error) {
+    if (error.code === 'EEXIST') throw new Error('檔案已存在，請指定其他檔名。' + destination);
+    if (['EACCES','EPERM','EROFS'].includes(error.code)) throw new Error('沒有寫入權限，請改存至其他資料夾。');
+    throw error;
+  }
+  return '已匯出至 ' + destination;
+}
+
 async function main() {
   const {values, positionals: [command, ...args]} = parseArgs({allowPositionals: true, options: {
     from: {type: 'string', default: '0'}, duration: {type: 'string'},
@@ -218,7 +233,13 @@ async function main() {
   let song;
   if (command === 'about') {
     if (!args.length) return console.log([...about.map(row => row.id + '  ' + row.title +
-      (row.items ? '  [exam / engagement]' : '')), 'stats  程式碼行數'].join('\n'));
+      (row.items ? '  [exam / engagement]' : '')), 'stats  程式碼行數',
+      ...aboutDocuments.map(row => row.id + '  ' + row.title)].join('\n'));
+    const document = aboutDocuments.find(row => row.id === (args[0] === 'pptx' ? 'ppt' : args[0]));
+    if (document) {
+      if (args.length > 2) throw new Error('請只指定一個輸出檔名，含空格的路徑請加上引號。');
+      return console.log(await exportDocument(document, args[1]));
+    }
     if (args[0] === 'stats') return console.log(statsLines(stats).join('\n'));
     const entry = about.find(row => row.id === args[0]);
     if (!entry || args.length > (entry.items ? 2 : 1)) throw new Error('請輸入 neweffects about 查看項目');
@@ -269,6 +290,11 @@ async function runPlaylist({song, items, options, from, menu, prompt}) {
       const choice = await selectSong(sections, previous && {...previous, reading:options.reading});
       if (!choice) return;
       previous = choice;
+      if (choice.song.document) {
+        const message = await exportDocument(choice.song).catch(error => error.message);
+        if (await exportNotice(message) === 'quit') return;
+        continue;
+      }
       ({song, items} = choice);
       prompt = !requestedBook?.includes(song);
     }

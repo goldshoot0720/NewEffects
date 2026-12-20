@@ -20,6 +20,22 @@
 }
 .intro p { font-size: 16px; }
 .intro .catalog { color: var(--accent); font-size: 14px; min-height: 1.8em; }
+.about-files { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 14px; }
+.about-files a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--selected-text);
+  background: var(--selection);
+  font-size: 14px;
+  font-weight: 600;
+}
+.about-files svg { width: 18px; height: 18px; }
+.about-files a:hover { background: var(--download-hover); }
+.about-files a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .reels { display: grid; gap: 6px; align-self: start; }
 .reels button {
   width: 100%;

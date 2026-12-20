@@ -1,6 +1,6 @@
 @echo off
 setlocal
-set "VERSION=1.0.3"
+set "VERSION=1.0.4"
 set "PACKAGE=neweffects-cli-%VERSION%.tgz"
 set "SOURCE=https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/%PACKAGE%"
 if /i "%~1"=="--local" set "SOURCE=%~dp0%PACKAGE%"

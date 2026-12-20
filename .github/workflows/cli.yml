@@ -2,7 +2,7 @@ name: NewEffects CLI
 on:
   push:
     branches: [main]
-    paths: ['README.md', 'cli/**', '.github/workflows/cli.yml', 'assets/promo/*-voice.m4a', 'about-stats.json']
+    paths: ['README.md', 'cli/**', '.github/workflows/cli.yml', 'assets/promo/NewEffects-About.*', 'assets/promo/*-voice.m4a', 'about-stats.json']
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,6 +25,7 @@ jobs:
           sparse-checkout: |
             /README.md
             /cli/
+            /assets/promo/NewEffects-About.*
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
@@ -65,6 +66,7 @@ jobs:
           set "NPM_CONFIG_PREFIX=%CLI_DIR%"
           call cli\install.cmd || exit /b 1
           call neweffects --version || exit /b 1
+          call neweffects.cmd about pdf || exit /b 1
           call neweffects play 299 --from 11 --duration 2 --volume 0 > lyrics.txt || exit /b 1
       - name: Install and play both theaters in PowerShell
         if: runner.os == 'Windows'
@@ -74,6 +76,8 @@ jobs:
           $cliDir = "$env:RUNNER_TEMP\cli-powershell"
           $env:PATH = "$cliDir;$env:PATH"
           npm.ps1 install -g --prefix "$cliDir" --allow-remote=root --ignore-scripts "$env:PACKAGE_URL"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          neweffects.ps1 about ppt
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           neweffects.ps1 music 1 --lang nan --duration 1.5 --volume 0
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
@@ -92,10 +96,15 @@ jobs:
           sh cli/install.sh
           export PATH="$HOME/.local/bin:$PATH"
           neweffects --version
+          neweffects about pdf
+          neweffects about ppt
           neweffects play 299 --from 11 --duration 2 --volume 0 > lyrics.txt
-      - name: Check synchronized lyrics
+      - name: Check About exports and synchronized lyrics
         shell: bash
         run: |
+          for file in NewEffects-About.pdf NewEffects-About.pptx; do
+            cmp "assets/promo/$file" "$file"
+          done
           grep -F '一道光閃過' lyrics.txt
           grep -F '是開始的信號嗎' lyrics.txt
           neweffects_check="$(node -p "require('./cli/package.json').version")"

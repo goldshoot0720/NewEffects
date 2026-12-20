@@ -383,3 +383,43 @@ test('a selected reading language also drives chapter titles, durations and sear
     if (input.isRaw) input.write('q');
   }
 });
+
+test('About exports PDF and PowerPoint offline and never overwrites a file', async t => {
+  const {mkdtemp, readFile, rm, writeFile} = await import('node:fs/promises');
+  const {tmpdir} = await import('node:os');
+  const {join} = await import('node:path');
+  const dir = await mkdtemp(join(tmpdir(), 'neweffects-about-'));
+  t.after(() => rm(dir, {recursive:true, force:true}));
+  const list = run('about');
+  assert.match(list.stdout, /pdf .*PDF.*ppt .*PowerPoint/s);
+  for (const format of ['pdf','ppt','pptx']) {
+    const ext = format === 'pdf' ? 'pdf' : 'pptx';
+    const target = join(dir, '我的簡介 ' + format + '.' + ext);
+    const result = run('about', format, target);
+    assert.equal(result.status, 0, result.stderr);
+    const doc = await readFile(target);
+    assert.equal(doc.subarray(0, 2).toString(), ext === 'pdf' ? '%P' : 'PK');
+    assert.deepEqual(doc, await readFile(new URL('../assets/promo/NewEffects-About.' + ext, import.meta.url)));
+    await writeFile(target, 'original');
+    const again = run('about', format, target);
+    assert.notEqual(again.status, 0);
+    assert.match(again.stderr, /已存在/);
+    assert.equal(await readFile(target, 'utf8'), 'original');
+  }
+});
+
+test('About menu offers both documents separately from playable tracks', async () => {
+  const {PassThrough} = await import('node:stream');
+  const {buildSections, selectSong} = await import('./menu.mjs');
+  const sections = buildSections(await import('./source.mjs'));
+  const input = new PassThrough(), output = new PassThrough();
+  input.setRawMode = value => {input.isRaw = value;};
+  for (const [key, file] of [['8','NewEffects-About.pdf'],['9','NewEffects-About.pptx']]) {
+    const choice = selectSong(sections, null, input, output);
+    input.write('4\r' + key + '\r');
+    if (input.isRaw) input.emit('keypress', 'q', {name:'q'});
+    const result = await choice;
+    assert.equal(result?.song.document, file);
+    assert.ok(result.items.every(item => item.asset && !item.document));
+  }
+});

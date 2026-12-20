@@ -143,11 +143,25 @@ export function selectLanguage(song, preferred, switching, input = process.stdin
   }, null);
 }
 
+export const aboutDocuments = [
+  {id:'pdf', title:'匯出 PDF', document:'NewEffects-About.pdf'},
+  {id:'ppt', title:'匯出 PowerPoint', document:'NewEffects-About.pptx'}
+];
+
+export function exportNotice(message) {
+  return dialog(process.stdin, process.stdout, width => [
+    accent('NewEffects') + '   關於', muted('─'.repeat(width)), '', message, '',
+    'Enter 或 Esc 返回   Q 離開'
+  ], name => {
+    if (['return','enter','escape','left'].includes(name)) return 'menu';
+  }, 'quit');
+}
+
 export function buildSections({songs, music, story, books, about, stats}) {
   const theater = [{title:'劇場播放', items:story},
     {title:'小說', choices:books.novel}, {title:'漫畫', choices:books.comic}];
   return [['歌詞 PV', songs], ['鋒兄音樂劇場', music], ['鋒兄劇場', story, theater],
-    ['關於', [], [...about, {title:'程式碼行數', stats}]]];
+    ['關於', [], [...about, {title:'程式碼行數', stats}, ...aboutDocuments]]];
 }
 
 function initialPath(sections, song) {
@@ -173,8 +187,8 @@ function label(row, depth, index, choice) {
   if (choice) {
     const count = row.choices?.length ?? row.items?.length;
     const unit = row.unit || (row.choices ? '項' : row.items?.[0]?.id ? '部' : '首');
-    const info = row.stats ? row.stats.code.toLocaleString('zh-TW') + ' 行' :
-      row.asset ? time(row.duration) : count + ' ' + unit;
+    const info = row.document || (row.stats ? row.stats.code.toLocaleString('zh-TW') + ' 行' :
+      row.asset ? time(row.duration) : count + ' ' + unit);
     return (index + 1) + '   ' + row.title + '    ' + info;
   }
   if (!row.items) {
