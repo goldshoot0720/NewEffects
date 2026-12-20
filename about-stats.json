@@ -1,16 +1,16 @@
 {
   "tracks": 333,
   "duration": "21:20:00",
-  "files": 547,
-  "code": 71393,
+  "files": 548,
+  "code": 71643,
   "languages": [
     {
       "name": "JavaScript",
-      "lines": 44745
+      "lines": 44760
     },
     {
       "name": "Python",
-      "lines": 13282
+      "lines": 13291
     },
     {
       "name": "HTML",
@@ -29,20 +29,20 @@
       "lines": 511
     },
     {
+      "name": "Java",
+      "lines": 480
+    },
+    {
       "name": "Shell",
       "lines": 477
     },
     {
+      "name": "Swift",
+      "lines": 422
+    },
+    {
       "name": "C#",
       "lines": 415
-    },
-    {
-      "name": "Swift",
-      "lines": 356
-    },
-    {
-      "name": "Java",
-      "lines": 320
     },
     {
       "name": "Objective-C++",

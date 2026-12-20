@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import WebKit
 
 private struct Panel: Decodable {
     let file, words: String
@@ -93,8 +94,10 @@ private struct Shelf: View {
                 Text("線上片庫").font(.title2.bold())
                 LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], alignment: .leading, spacing: 12) {
                     ForEach(links, id: \.1) { name, path in
-                        Link(destination: Library.site(path)) {
-                            Label(name, systemImage: "arrow.up.right").frame(minHeight: 44)
+                        NavigationLink {
+                            OnlinePlayer(url: Library.site(path))
+                        } label: {
+                            Text(name).frame(minHeight: 44)
                         }
                     }
                 }.font(.subheadline.weight(.medium))
@@ -123,8 +126,9 @@ private struct Shelf: View {
             Text("小說 \(book.pages.count) 章　全彩漫畫 \(book.pages.count) 頁")
                 .font(.subheadline).foregroundStyle(.secondary)
             HStack {
-                Link("播放影片", destination: Library.site("theater.html?lang=\(language)#\(book.id)"))
-                    .buttonStyle(.borderedProminent)
+                NavigationLink("播放影片") {
+                    OnlinePlayer(url: Library.site("theater.html?autoplay=1&lang=\(language)#\(book.id)"))
+                }.buttonStyle(.borderedProminent)
                 NavigationLink("小說") { Reader(book: book, comic: false) }
                 NavigationLink("漫畫") { Reader(book: book, comic: true) }
             }.buttonStyle(.bordered).controlSize(.large)
@@ -136,12 +140,13 @@ private struct Reader: View {
     let book: Book
     @State private var comic: Bool
     @State private var index: Int
+    @State private var listening = false
     @AppStorage("textSize") private var size = 20
     private var chapter: Chapter { book.pages[index] }
     private var unit: String { comic ? "頁" : "章" }
     private var link: URL {
         let mode = comic ? "comic" : "novel"
-        return Library.site("theater.html?version=\(mode)&page=\(index+1)#\(book.id)")
+        return Library.site("theater.html?autoplay=1&version=\(mode)&page=\(index+1)#\(book.id)")
     }
 
     init(book: Book, comic: Bool) {
@@ -182,6 +187,7 @@ private struct Reader: View {
         }
         .id("\(index)-\(comic)")
         .navigationTitle(book.title).navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(isPresented: $listening) { OnlinePlayer(url: link) }
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Menu {
@@ -191,7 +197,7 @@ private struct Reader: View {
                             ForEach([17,20,23,26], id: \.self) { value in Text("\(value)").tag(value) }
                         }
                     }
-                    Link("線上朗讀", destination: link)
+                    Button("線上朗讀") { listening = true }
                 } label: { Label("閱讀選項", systemImage: "ellipsis.circle") }
             }
         }
@@ -207,5 +213,76 @@ private struct Reader: View {
             }.buttonStyle(.bordered).controlSize(.large).padding(12).background(.regularMaterial)
         }
         .onChange(of: index) { value in UserDefaults.standard.set(value, forKey: book.id) }
+    }
+}
+
+private struct OnlinePlayer: View {
+    let url: URL
+    @State private var failed = false
+    @State private var reload = 0
+
+    var body: some View {
+        Group {
+            if failed {
+                Text("載入失敗，請檢查網路連線後重新載入。").padding()
+            } else {
+                PlayerPage(url: url, failed: $failed).id(reload)
+            }
+        }
+        .navigationTitle("NewEffects").navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button("重新載入") { reload += 1; failed = false }
+            }
+        }
+    }
+}
+
+private struct PlayerPage: UIViewRepresentable {
+    let url: URL
+    @Binding var failed: Bool
+
+    final class Coordinator: NSObject, WKNavigationDelegate {
+        let page: PlayerPage
+        init(_ page: PlayerPage) { self.page = page }
+
+        func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
+                     decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+            guard let target = action.request.url, target.scheme == "https",
+                  target.host == page.url.host, (target.port ?? 443) == 443 else {
+                decisionHandler(.cancel)
+                return
+            }
+            decisionHandler(.allow)
+        }
+
+        func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!,
+                     withError error: Error) {
+            if (error as NSError).code != NSURLErrorCancelled { page.failed = true }
+        }
+
+        func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+            if (error as NSError).code != NSURLErrorCancelled { page.failed = true }
+        }
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator(self) }
+
+    func makeUIView(context: Context) -> WKWebView {
+        let config = WKWebViewConfiguration()
+        config.allowsInlineMediaPlayback = true
+        config.mediaTypesRequiringUserActionForPlayback = []
+        let view = WKWebView(frame: .zero, configuration: config)
+        view.navigationDelegate = context.coordinator
+        view.load(URLRequest(url: url))
+        return view
+    }
+
+    func updateUIView(_ view: WKWebView, context: Context) {}
+
+    static func dismantleUIView(_ view: WKWebView, coordinator: Coordinator) {
+        view.navigationDelegate = nil
+        view.pauseAllMediaPlayback(completionHandler: nil)
+        view.stopLoading()
     }
 }

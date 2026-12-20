@@ -106,9 +106,9 @@ neweffects
 
 ### 鋒兄劇場
 
-[下載 NewEffects 1.0.0](https://github.com/goldshoot0720/NewEffects/releases/tag/apps-v1.0.0) · [所有 App 發行版本](https://github.com/goldshoot0720/NewEffects/releases?q=apps-v) · [安裝與建置說明](app/README.md)
+[下載 NewEffects 1.0.1](https://github.com/goldshoot0720/NewEffects/releases/tag/apps-v1.0.1) · [所有 App 發行版本](https://github.com/goldshoot0720/NewEffects/releases?q=apps-v) · [安裝與建置說明](app/README.md)
 
-桌面版使用 Avalonia，提供 Windows x64、Linux x64 與 Apple Silicon Mac 版本。Android 提供原生 APK。iOS 採用 SwiftUI，提供模擬器版、Xcode 專案和未簽署的實機 IPA，iPhone 與 iPad 安裝前需自行簽署。兩部作品的繁中小說和漫畫可離線閱讀，影片、朗讀和線上片庫需要網路。
+桌面版使用 Avalonia，提供 Windows x64、Linux x64 與 Apple Silicon Mac 版本。Android 提供原生 APK。iOS 採用 SwiftUI，提供模擬器版、Xcode 專案和未簽署的實機 IPA，iPhone 與 iPad 安裝前需自行簽署。兩部作品的繁中小說和漫畫可離線閱讀。原生 Android 和 iOS 提供 App 內影片、音樂和朗讀播放，播放時需要網路。
 
 網站上的小說與漫畫提供國語、英語、日語和粵語朗讀。小說朗讀章名和正文，漫畫逐格朗讀旁白和對白，略過對話框的角色標示。每頁都有獨立的 MP3，播放軸只控制當頁進度。目錄旁可選「只播放單頁」或「自動播放下一頁」。第一次預設只播單頁，瀏覽器會記住之後的選擇。連播到末頁就停止。台語和客語仍可在正片中選用。
 

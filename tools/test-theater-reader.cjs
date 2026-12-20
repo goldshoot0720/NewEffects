@@ -45,6 +45,20 @@ async function check(browser) {
 
   const mode = page.locator('#readingMode')
   const playing = () => page.waitForFunction(() => !document.getElementById('audio').paused)
+  // Explicit app launches start once, preserving the selected book page.
+  await open('autoplay=1&version=novel&page=2#exam')
+  await ready()
+  await onPage(2)
+  await page.waitForFunction(() => !document.getElementById('audio').paused, null, {timeout: 5000})
+  assert.equal(new URL(page.url()).searchParams.has('autoplay'), false)
+  await page.reload()
+  await ready()
+  assert.ok(await paused())
+  await open('autoplay=1&version=art#engagement')
+  await ready()
+  await playing()
+  await play.click()
+  assert.ok(await paused())
   const duration = () => page.locator('#audio').evaluate(el => el.duration)
   const files = []
   page.on('response', res => {
@@ -281,6 +295,6 @@ async function check(browser) {
 }
 
 ;(async () => {
-  const browser = await chromium.launch({ channel: 'chrome', args: ['--mute-audio'] })
+  const browser = await chromium.launch({ channel: 'chrome', args: ['--mute-audio','--autoplay-policy=no-user-gesture-required'] })
   try { await check(browser) } finally { await browser.close() }
 })().catch(error => { console.error(error); process.exitCode = 1 })

@@ -1,6 +1,6 @@
 # NewEffects 鋒兄劇場
 
-[GitHub Releases 下載 1.0.0](https://github.com/goldshoot0720/NewEffects/releases/tag/apps-v1.0.0)
+[GitHub Releases 下載 1.0.1](https://github.com/goldshoot0720/NewEffects/releases/tag/apps-v1.0.1)
 
 Avalonia 桌面版提供《退婚流》及《高考三級資訊處理榜首鋒兄小劇場》的離線繁體中文小說、漫畫、字級切換、章節選擇和翻頁。閱讀進度在本次啟動期間保留。平板橫放、直放或分割視窗時，會依可用寬度切換一欄、兩欄。
 
@@ -18,7 +18,7 @@ Avalonia 桌面版提供《退婚流》及《高考三級資訊處理榜首鋒�
 | iPhone、iPad | NewEffects-ios-Xcode.zip | 解壓整包，從 `native/ios/NewEffects.xcodeproj` 開啟。選擇 NewEffects target 的 Signing & Capabilities，指定自己的 Team 和可用的 Bundle Identifier，再選實機執行 |
 | iOS 實機組建 | NewEffects-ios-arm64-unsigned.ipa | 未簽署，需使用有效的 Apple 憑證和描述檔重新簽署，無法直接點選安裝 |
 
-原生 Android 使用 Java 與 Android SDK，原生 iOS 使用 SwiftUI。兩者都將插圖與文字保存在裝置內，按作品記住上次閱讀頁面。點選影片、線上朗讀或片庫時會開啟瀏覽器。線上朗讀從目前章節或漫畫頁開始。
+原生 Android 使用 Java 與 Android SDK，原生 iOS 使用 SwiftUI。兩者都將插圖與文字保存在裝置內，按作品記住上次閱讀頁面。影片、歌詞 PV、音樂劇場與朗讀均在 App 內播放。點選「播放影片」或「線上朗讀」後會自動開始。從朗讀畫面返回時，閱讀器會停留在原本的章節或漫畫頁。
 
 ## 原生手機版建置
 

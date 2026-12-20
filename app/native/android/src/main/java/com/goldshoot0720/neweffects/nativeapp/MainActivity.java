@@ -2,7 +2,6 @@ package com.goldshoot0720.neweffects.nativeapp;
 
 import android.app.Activity;
 import android.app.AlertDialog;
-import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
@@ -10,7 +9,6 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
-import android.net.Uri;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
@@ -66,18 +64,7 @@ public final class MainActivity extends Activity {
         }
         root = box(false);
         root.setBackgroundColor(PAPER);
-        if (android.os.Build.VERSION.SDK_INT >= 35) {
-            int darkIcons = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
-                    | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
-            root.setOnApplyWindowInsetsListener((v, insets) -> {
-                android.view.WindowInsetsController controller = v.getWindowInsetsController();
-                if (controller != null) controller.setSystemBarsAppearance(darkIcons, darkIcons);
-                android.graphics.Insets bars = insets.getInsets(android.view.WindowInsets.Type.systemBars()
-                        | android.view.WindowInsets.Type.displayCutout());
-                v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
-                return insets;
-            });
-        }
+        applyInsets(root);
         setContentView(root);
         render();
         if (state != null) {
@@ -96,6 +83,21 @@ public final class MainActivity extends Activity {
     @Override public void onBackPressed() {
         if (bookIndex >= 0) open(-1, false);
         else super.onBackPressed();
+    }
+
+    static void applyInsets(View root) {
+        if (android.os.Build.VERSION.SDK_INT >= 35) {
+            int darkIcons = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                    | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+            root.setOnApplyWindowInsetsListener((v, insets) -> {
+                android.view.WindowInsetsController controller = v.getWindowInsetsController();
+                if (controller != null) controller.setSystemBarsAppearance(darkIcons, darkIcons);
+                android.graphics.Insets bars = insets.getInsets(android.view.WindowInsets.Type.systemBars()
+                        | android.view.WindowInsets.Type.displayCutout());
+                v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+                return insets;
+            });
+        }
     }
 
     private int dp(int value) {
@@ -167,11 +169,8 @@ public final class MainActivity extends Activity {
     }
 
     private void online(String path) {
-        try {
-            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://neweffects.vercel.app/" + path)));
-        } catch (ActivityNotFoundException e) {
-            Toast.makeText(this, "請安裝瀏覽器以開啟線上片庫。", Toast.LENGTH_LONG).show();
-        }
+        startActivity(new Intent(this, PlayerActivity.class)
+                .putExtra("path", path).putExtra("reading", bookIndex >= 0));
     }
 
     private void open(int index, boolean asComic) {
@@ -224,7 +223,7 @@ public final class MainActivity extends Activity {
             card.addView(label(book.optString("title"), 20, true));
             card.addView(label("小說 " + pages.length() + " 章　全彩漫畫 " + pages.length() + " 頁", 15, false));
             LinearLayout actions = box(true);
-            column(actions, button("播放影片", true, () -> online("theater.html?lang=" + CODES[language] + "#" + id)));
+            column(actions, button("播放影片", true, () -> online("theater.html?autoplay=1&lang=" + CODES[language] + "#" + id)));
             column(actions, button("小說", false, () -> open(index, false)));
             column(actions, button("漫畫", false, () -> open(index, true)));
             card.addView(actions);
@@ -234,7 +233,7 @@ public final class MainActivity extends Activity {
             LinearLayout row = box(true);
             for (int j = i; j < Math.min(i + 2, LINKS.length); j++) {
                 String[] link = LINKS[j];
-                column(row, button(link[0] + " ↗", false, () -> online(link[1])));
+                column(row, button(link[0], false, () -> online(link[1])));
             }
             body.addView(row);
         }
@@ -256,7 +255,7 @@ public final class MainActivity extends Activity {
         String mode = comic ? "comic" : "novel";
         column(header, button("書架", false, () -> open(-1, false)));
         column(header, button(comic ? "讀小說" : "看漫畫", false, () -> open(bookIndex, !comic)));
-        column(header, button("線上朗讀", true, () -> online("theater.html?version=" + mode + "&page=" + (index+1) + "#" + id)));
+        column(header, button("線上朗讀", true, () -> online("theater.html?autoplay=1&version=" + mode + "&page=" + (index+1) + "#" + id)));
         LinearLayout options = box(true);
         String[] titles = new String[pages.length()];
         for (int i = 0; i < titles.length; i++) titles[i] = (i+1) + "　" + pages.optJSONObject(i).optString("title");

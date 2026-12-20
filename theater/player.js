@@ -556,6 +556,9 @@
   function select(mode = version) {
     const url = new URL(location.href)
     const id = selectedFilm(url)
+    // An explicit app launch requests playback only for the first selection.
+    const autoplay = !key && url.searchParams.get('autoplay') === '1'
+    if (autoplay) url.searchParams.delete('autoplay')
     if (isBook(mode) && !Object.hasOwn(theaterBooks, id)) mode = 'art'
     const recordings = isBook(mode) ? globalThis.BookAudio?.[mode]?.[id] ?? {} : null
     let requestedLanguage = url.searchParams.get('lang') ?? saved('language')
@@ -595,8 +598,8 @@
     if (resume && isBook(version)) {
       resume = { page: reader.page, time: reader.filmTime, playing: resume.playing }
     }
-    if (!key && offset > 0 && offset < next.seconds) {
-      resume = { time: offset, playing: false }
+    if (!key) {
+      resume = { time: offset > 0 && offset < next.seconds ? offset : 0, playing: autoplay }
     }
     media.pause()
     clearAudio()
