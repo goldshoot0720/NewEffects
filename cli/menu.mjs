@@ -1,9 +1,28 @@
 import {emitKeypressEvents} from 'node:readline';
 import {accent, color, muted, time, width} from './view.mjs';
 
+// A lone Esc should return promptly, but arrow keys can arrive in two chunks.
+// Node sets this timeout only when it first attaches to a stream.
+export function openTerminal(input = process.stdin, output = process.stdout) {
+  if (input.isRaw) return () => {};
+  emitKeypressEvents(input, {escapeCodeTimeout: 50});
+  input.setRawMode(true);
+  output.write('\x1b[?1049h\x1b[?25l\x1b[2J');
+  input.resume();
+  return () => {
+    output.write('\x1b[?25h\x1b[?1049l');
+    input.setRawMode(false);
+    input.pause();
+  };
+}
+
 export function matching(items, query) {
   const keyword = query.trim().toLowerCase();
   return items.filter(s => [s.title, s.artist, s.category, s.id].join(' ').toLowerCase().includes(keyword));
+}
+
+function step(index, key, count) {
+  return count ? (index + (key === 'up' ? -1 : 1) + count) % count : 0;
 }
 
 function fit(text, columns) {
@@ -31,24 +50,100 @@ export function categories(songs) {
   }).filter(kind => kind.items.length);
 }
 
+export function statsLines(stats) {
+  const count = n => n.toLocaleString('zh-TW');
+  return ['共 ' + count(stats.code) + ' 行　' + count(stats.files) + ' 個原始碼檔案',
+    ...stats.languages.map(({name, lines}) => name.padEnd(19) + count(lines).padStart(8) + ' 行'),
+    'cloc 統計，排除空行、註解、字幕與資料檔。'];
+}
+
+export function languageKind(song) {
+  return song.spokenOnly ? '開場與口白' : song.mode ? '朗讀與文字' : '配音與字幕';
+}
+
+export function selectLanguage(song, preferred, switching, input = process.stdin, output = process.stdout) {
+  const rows = song.editions;
+  let active = Math.max(0, rows.findIndex(row => row.code === preferred));
+  const close = openTerminal(input, output);
+  return new Promise(resolve => {
+    function draw() {
+      const width = Math.max(15, Math.min(88, (output.columns || 80) - 5));
+      const lines = [accent('NewEffects') + '   選擇語言　' + languageKind(song),
+        muted('─'.repeat(width)), fit(song.title, width),
+        song.spokenOnly ? muted('日語演唱與繁中字幕不變') : '',
+        ...rows.map(({label,code}, i) => {
+          const text = fit((i === active ? '› ' : '  ') + (i+1) + '   ' + label + '   ' + code +
+            (switching && code === preferred ? '　目前使用' : ''), width);
+          return i === active ? color('1;7',text) : text;
+        }), '', muted('─'.repeat(width)),
+        '↑ ↓ 或 1–' + rows.length + ' 選取   Enter 確認   Esc ' + (switching ? '取消切換' : '返回') + '   Q 離開'];
+      output.write('\x1b[H' + lines.map(line => '  ' + line + '\x1b[K').join('\r\n') + '\x1b[J');
+    }
+    function done(result) {
+      input.off('keypress', keypress);
+      output.off('resize', draw);
+      process.off('SIGINT', quit);
+      process.off('SIGTERM', quit);
+      close();
+      resolve(result);
+    }
+    const quit = () => done(null);
+    function keypress(char, key) {
+      const name = key.name;
+      if (name === 'q' || (key.ctrl && name === 'c')) return quit();
+      if (name === 'left' || name === 'escape') return done('back');
+      if (['right','return','enter'].includes(name)) return done(rows[active].code);
+      if (name === 'up' || name === 'down') active = step(active, name, rows.length);
+      else if (/^[1-9]$/.test(char) && +char <= rows.length) active = +char-1;
+      else return;
+      draw();
+    }
+    input.on('keypress', keypress);
+    output.on('resize', draw);
+    process.once('SIGINT', quit);
+    process.once('SIGTERM', quit);
+    draw();
+  });
+}
+
+export function buildSections({songs, music, story, books, about, stats}) {
+  const theater = [{title:'劇場播放', items:story},
+    {title:'小說', choices:books.novel}, {title:'漫畫', choices:books.comic}];
+  return [['歌詞 PV', songs], ['鋒兄音樂劇場', music], ['鋒兄劇場', story, theater],
+    ['關於', [], [...about, {title:'程式碼行數', stats}]]];
+}
+
 function initialPath(sections, song) {
-  const children = sections.map(([title, items], i) => ({
-    title, items, children: i === 0 ? categories(items) : undefined
+  const children = sections.map(([title, items, choices], i) => ({
+    title, items, choices, children: i === 0 ? categories(items) : undefined
   }));
-  const selected = children.findIndex(row => row.items.includes(song));
-  const path = [{title: '選擇專區', children, selected: Math.max(0, selected)}];
-  if (selected >= 0) {
-    const section = children[selected];
-    path.push({...section, selected: 0});
-    if (section.children) path.push({title: '全部分類', items: section.items});
+  function locate(page) {
+    const rows = page.choices ?? page.items ?? [];
+    if (rows.includes(song)) return [{...page, selected:rows.indexOf(song)}];
+    for (const [selected, row] of (page.choices || []).entries()) {
+      if (!row.items && !row.choices) continue;
+      const sub = locate(row);
+      if (sub) return [{...page, selected}, ...sub];
+    }
   }
+  const root = {title:'選擇專區', choices:children, selected:0};
+  const path = (song && locate(root)) || [root];
+  if (path.at(-1).children) path.push({title:'全部分類', items:path.at(-1).items});
   return path;
 }
 
-function label(row, depth, index) {
+function label(row, depth, index, choice) {
+  if (choice) {
+    const count = row.choices?.length ?? row.items?.length;
+    const unit = row.unit || (row.choices ? '項' : row.items?.[0]?.id ? '部' : '首');
+    const info = row.stats ? row.stats.code.toLocaleString('zh-TW') + ' 行' :
+      row.asset ? time(row.duration) : count + ' ' + unit;
+    return (index + 1) + '   ' + row.title + '    ' + info;
+  }
   if (!row.items) {
     return [String(row.number).padStart(3), time(Math.round(row.duration)).padStart(5),
-      row.version, row.title, row.artist, row.id || (depth < 4 && row.category)].filter(Boolean).join('  ');
+      row.version, row.title, row.editions && !row.mode && '〔' + row.editions.length + ' 語〕',
+      !row.mode && row.artist, !row.mode && (row.id || (depth < 4 && row.category))].filter(Boolean).join('  ');
   }
   const count = row.items.length;
   const unit = row.items[0]?.id ? ' 部' : ' 首';
@@ -62,7 +157,7 @@ function label(row, depth, index) {
 export function selectSong(sections, previous, input = process.stdin, output = process.stdout) {
   const path = previous?.path ?? initialPath(sections, previous?.song);
   let page = path.at(-1);
-  if (previous) page.selected = page.items.indexOf(previous.song);
+  if (previous) page.selected = (page.choices ?? page.items).indexOf(previous.song);
   let query = '', visible;
   const pageSize = () => Math.max(1, (output.rows || 24) - 9);
 
@@ -71,7 +166,11 @@ export function selectSong(sections, previous, input = process.stdin, output = p
     const count = pageSize();
     const depth = path.length;
     const folders = page.children && !query;
-    if (folders) {
+    if (page.stats) {
+      visible = statsLines(page.stats);
+    } else if (page.choices) {
+      visible = page.choices;
+    } else if (folders) {
       visible = depth === 1 ? page.children :
         [{title: depth === 2 ? '全部分類' : '全部' + page.title, items: page.items, all: true}, ...page.children];
     } else {
@@ -83,24 +182,26 @@ export function selectSong(sections, previous, input = process.stdin, output = p
     const selected = page.selected;
     const top = Math.max(0, Math.min(selected - Math.floor(count / 2), visible.length - count));
     const position = (visible.length ? selected + 1 : 0) + ' / ' + visible.length;
-    const title = folders ? ['選擇專區', '主分類', '次分類'][depth - 1] : page.items[0]?.id ? '作品' : '歌曲';
+    const title = page.stats || page.choices ? page.title : folders ? ['選擇專區', '主分類', '次分類'][depth - 1] :
+      page.unit ? '選擇' + page.unit + '次' : page.items[0]?.id ? '作品' : '歌曲';
     const trail = path.slice(1).map(node => node.title).join(' / ');
     const lines = [
       accent('NewEffects') + '   ' + title + '    ' + muted(position),
       muted('─'.repeat(cols)),
-      fit(query ? '搜尋  ' + query : trail || '↑ ↓ 選擇專區，或輸入 1–3', cols),
+      fit(query ? '搜尋  ' + query : trail || '↑ ↓ 選擇專區，或輸入 1–' + visible.length, cols),
       ''
     ];
     visible.slice(top, top + count).forEach((row, i) => {
       const index = top + i;
       const active = selected === index;
-      const text = fit((active ? '› ' : '  ') + label(row, depth, index), cols);
+      if (page.stats) return lines.push(fit(row, cols));
+      const text = fit((active ? '› ' : '  ') + label(row, depth, index, page.choices), cols);
       lines.push(active ? color('1;7', text) : text);
     });
     if (!visible.length) lines.push('找不到符合的作品，按 Esc 清除搜尋。');
     lines.push('', muted('─'.repeat(cols)),
-      fit('↑ ↓ 選取   Enter 確認   ' + (query ? 'Esc 清除搜尋   ' : depth > 1 ? 'Esc 回上一層   ' : '') + 'Q 離開', cols));
-    if (depth > 1) lines.push(muted(fit('輸入編號或關鍵字搜尋   PgUp / PgDn 翻頁   Home / End 首尾', cols)));
+      fit('↑ ↓ 選取   Enter 確認   ' + (query ? 'Esc 清除搜尋   ' : depth > 1 ? '← / Esc 回上一層   ' : '') + 'Q 離開', cols));
+    if (depth > 1 && !page.choices && !page.stats) lines.push(muted(fit('輸入編號或關鍵字搜尋   PgUp / PgDn 翻頁   Home / End 首尾', cols)));
     output.write('\x1b[H' + lines.map(line => '  ' + line + '\x1b[K').join('\r\n') + '\x1b[J');
   }
 
@@ -110,24 +211,24 @@ export function selectSong(sections, previous, input = process.stdin, output = p
       output.off('resize', draw);
       process.off('SIGTERM', quit);
       process.off('SIGINT', quit);
-      input.setRawMode(false);
-      input.pause();
-      output.write('\x1b[?25h\x1b[?1049l');
+      close();
       resolve(result);
     }
     function quit() { finish(null); }
     function onKey(char, key) {
       const name = key.name;
       if ((key.ctrl && name === 'c') || name === 'q') return quit();
-      if (name === 'return' || name === 'enter' || name === 'right') {
+      if (page.stats && ['return','enter','right'].includes(name)) {
+        path.pop(); page = path.at(-1);
+      } else if (name === 'return' || name === 'enter' || name === 'right') {
         const row = visible[page.selected];
         if (!row) return;
-        if (!row.items) {
+        if (!row.items && !row.choices && !row.stats) {
           if (page.children) {
             page.selected = 0;
             path.push({title: path.length === 2 ? '全部分類' : '全部' + page.title, items: page.items});
           }
-          return finish({items: page.items, song: row, path});
+          return finish({items: page.choices?.filter(item => item.asset) ?? page.items, song: row, path});
         }
         page = {...row, selected: row.children ? 1 : 0};
         path.push(page);
@@ -135,13 +236,13 @@ export function selectSong(sections, previous, input = process.stdin, output = p
         if (query) { query = ''; page.selected = 0; }
         else if (path.length === 1) return;
         else { path.pop(); page = path.at(-1); }
-      } else if (name === 'down') page.selected++;
-      else if (name === 'up') page.selected--;
+      } else if (name === 'down' || name === 'up') page.selected = step(page.selected, name, visible.length);
       else if (name === 'pageup') page.selected -= pageSize();
       else if (name === 'pagedown') page.selected += pageSize();
       else if (name === 'home') page.selected = 0;
       else if (name === 'end') page.selected = visible.length - 1;
-      else if (path.length === 1 && /^[1-3]$/.test(char)) page.selected = Number(char) - 1;
+      else if (page.choices && /^[1-9]$/.test(char) && Number(char) <= visible.length) page.selected = Number(char) - 1;
+      else if (page.choices || page.stats) return;
       else if (path.length > 1 && name === 'backspace') {
         query = [...query].slice(0, -1).join('');
         page.selected = 0;
@@ -151,14 +252,11 @@ export function selectSong(sections, previous, input = process.stdin, output = p
       } else return;
       draw();
     }
-    emitKeypressEvents(input);
-    input.setRawMode(true);
+    const close = openTerminal(input, output);
     input.on('keypress', onKey);
     output.on('resize', draw);
     process.once('SIGTERM', quit);
     process.once('SIGINT', quit);
-    output.write('\x1b[?1049h\x1b[?25l\x1b[2J');
     draw();
-    input.resume();
   });
 }

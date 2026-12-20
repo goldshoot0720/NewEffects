@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 import {parseArgs} from 'node:util';
-import {matching, selectSong} from './menu.mjs';
-import {emitKeypressEvents} from 'node:readline';
+import {openTerminal, matching, selectSong, selectLanguage, buildSections, statsLines, languageKind} from './menu.mjs';
 import {readFileSync, existsSync} from 'node:fs';
 import {mkdtemp, rm, writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
@@ -13,9 +12,10 @@ import {plainView, screenView, time} from './view.mjs';
 const local = name => fileURLToPath(new URL(name, import.meta.url));
 const {version} = JSON.parse(readFileSync(local('package.json'), 'utf8'));
 const bundled = existsSync(local('library.json'));
-const {songs, lyrics, music, story} = bundled
+const library = bundled
   ? JSON.parse(readFileSync(local('library.json'), 'utf8'))
   : await import('./source.mjs');
+const {songs, lyrics, music, story, books, about, stats} = library;
 const {stdin, stdout} = process;
 const interactive = stdin.isTTY && stdout.isTTY && process.env.TERM !== 'dumb';
 
@@ -30,6 +30,11 @@ function help() {
     '  neweffects story                   列出鋒兄劇場，加編號或代號播放',
     '  neweffects music 1                 請叫我的名字',
     '  neweffects story engagement        退婚流',
+    '  neweffects story exam --lang ja    選擇配音，播放時按 L 切換',
+    '  neweffects novel exam 1            小說第 1 章',
+    '  neweffects comic engagement 2      漫畫第 2 頁',
+    '  neweffects about                   宣傳片、預告片和程式碼行數',
+    '  neweffects about stats             依語言顯示程式碼行數',
     '  neweffects play 299 --from 1:53 --volume 60 --next',
     '',
     '--from 秒數或分:秒    --duration 播放秒數    --volume 0–100（預設 80）',
@@ -47,7 +52,8 @@ function parseTime(value) {
 function list(items, query) {
   const found = matching(items, query);
   for (const song of found) {
-    console.log([String(song.number).padStart(3), time(Math.round(song.duration)), song.title, song.artist, song.id || song.category].filter(Boolean).join('  '));
+    console.log([String(song.number).padStart(3), time(Math.round(song.duration)), song.title, song.artist, song.id || song.category,
+      song.editions?.map(e=>e.code).join('/')].filter(Boolean).join('  '));
   }
   if (!found.length) console.log('找不到符合的歌曲。');
 }
@@ -56,11 +62,14 @@ function findItem(items, input) {
   return /^\d+$/.test(input) ? items[Number(input) - 1] : items.find(item => item.id === input);
 }
 
-const sections = [
-  ['歌詞 PV', songs],
-  ['鋒兄音樂劇場', music],
-  ['鋒兄劇場', story]
-];
+const sections = buildSections(library);
+
+function edition(song, code) {
+  if (!song.editions) return song;
+  const selected = song.editions.find(e => e.code === code) || song.editions[0];
+  return {...song, ...selected, cues:selected.cues ?? song.cues,
+    language:languageKind(song) + ' · ' + selected.label};
+}
 
 // A standalone install fetches one soundtrack and reuses it until the track changes.
 async function withAudio(song, online, signal, play) {
@@ -68,13 +77,13 @@ async function withAudio(song, online, signal, play) {
   const root = process.env.NEWEFFECTS_ROOT || (!bundled && local('..'));
   if (!online && root) {
     const file = resolve(root, asset);
-    if (!existsSync(file)) throw new Error('找不到音檔：' + file + '，可改用 --online');
-    return play(file);
+    if (existsSync(file)) return play(file);
+    if (process.env.NEWEFFECTS_ROOT) throw new Error('找不到音檔：' + file + '，可改用 --online');
   }
   if (interactive) stdout.write('  正在載入 ' + song.title + '…   Esc 回歌單   Q 離開');
   const folder = await mkdtemp(join(tmpdir(), 'neweffects-'));
   try {
-    const file = join(folder, asset.endsWith('.m4a') ? 'track.m4a' : 'track.mp3');
+    const file = join(folder, 'track.' + asset.split('.').at(-1));
     const url = 'https://neweffects.vercel.app/' + asset.normalize('NFC').split('/').map(encodeURIComponent).join('/');
     const response = await fetch(url, {signal: AbortSignal.any([signal, AbortSignal.timeout(60000)])});
     if (!response.ok || response.headers.get('content-type')?.includes('text/html')) {
@@ -87,11 +96,10 @@ async function withAudio(song, online, signal, play) {
   }
 }
 
-async function playTrack(song, options, from) {
+async function playTrack(song, options, from, until, paused) {
   const cues = song.cues ?? lyrics(song);
   const render = interactive ? screenView(song, cues) : plainView(song, cues);
-  const until = options.duration == null ? null : Math.min(song.duration, from + options.duration);
-  const state = {at: from, paused: false, ...options};
+  const state = {at: from, paused, ...options};
   const lifetime = new AbortController();
   let current, wake, action, ready = false;
 
@@ -106,8 +114,10 @@ async function playTrack(song, options, from) {
   }
   const quit = () => finish('quit');
   function onKey(char, key) {
+    if (action) return;
     if ((key.ctrl && key.name === 'c') || key.name === 'q') return quit();
     if (key.name === 'escape') return finish('menu');
+    if (key.name === 'l' && song.editions) return finish('language');
     if (!ready) return;
     if (key.name === 'n' || key.name === 'p') return finish(key.name);
     if (key.name === 'a') {
@@ -148,11 +158,8 @@ async function playTrack(song, options, from) {
   process.once('SIGTERM', quit);
   try {
     if (interactive) {
-      stdout.write('\x1b[?1049h\x1b[?25l\x1b[2J');
-      emitKeypressEvents(stdin);
-      stdin.setRawMode(true);
+      stdout.write('\x1b[H\x1b[2J');
       stdin.on('keypress', onKey);
-      stdin.resume();
     }
     await withAudio(song, options.online, lifetime.signal, play);
   } catch (error) {
@@ -160,21 +167,38 @@ async function playTrack(song, options, from) {
   } finally {
     process.off('SIGINT', quit);
     process.off('SIGTERM', quit);
-    if (interactive && stdin.isRaw) {
-      stdin.off('keypress', onKey);
-      stdin.setRawMode(false);
-      stdin.pause();
-      stdout.write('\x1b[?25h\x1b[?1049l');
-    }
+    if (interactive) stdin.off('keypress', onKey);
   }
-  return action;
+  return {action, at:state.at, paused:state.paused};
+}
+
+async function playEdition(song, options, from) {
+  const preference = song.mode ? 'reading' : 'language';
+  let track = edition(song, options[preference]);
+  let paused = false;
+  let until = options.duration == null ? null : Math.min(track.duration, from + options.duration);
+  if (from >= track.duration) throw new Error('起點超過歌曲長度 ' + time(track.duration));
+  for (;;) {
+    const result = await playTrack(track, options, from, until, paused);
+    if (result.action !== 'language') return result.action;
+    const code = await selectLanguage(song, track.code, true);
+    if (code == null) return 'quit';
+    const next = edition(song, code === 'back' ? track.code : code);
+    // Dubs share a film timeline. Readings vary in length, so keep the page progress.
+    const scale = next.duration / track.duration;
+    from = Math.min(result.at * scale, next.duration - 0.1);
+    if (until != null) until = Math.min(next.duration, from + Math.max(0.01, until - result.at));
+    paused = result.paused;
+    options[preference] = next.code;
+    track = next;
+  }
 }
 
 async function main() {
   const {values, positionals: [command, ...args]} = parseArgs({allowPositionals: true, options: {
     from: {type: 'string', default: '0'}, duration: {type: 'string'},
     volume: {type: 'string', default: '80'}, next: {type: 'boolean', default: false},
-    online: {type: 'boolean'},
+    online: {type: 'boolean'}, lang: {type:'string'},
     help: {type: 'boolean', short: 'h'}, version: {type: 'boolean', short: 'v'}
   }});
   if (values.version) return console.log(version);
@@ -183,7 +207,28 @@ async function main() {
   const direct = new Map([['play', songs], ['music', music], ['story', story]]);
   let items = direct.get(command);
   let song;
-  if (command) {
+  if (command === 'about') {
+    if (!args.length) return console.log([...about.map(row => row.id + '  ' + row.title +
+      (row.items ? '  [exam / engagement]' : '')), 'stats  程式碼行數'].join('\n'));
+    if (args[0] === 'stats') return console.log(statsLines(stats).join('\n'));
+    const entry = about.find(row => row.id === args[0]);
+    if (!entry || args.length > (entry.items ? 2 : 1)) throw new Error('請輸入 neweffects about 查看項目');
+    items = entry.items ?? about.filter(row => row.asset);
+    if (entry.items && !args[1]) return list(items);
+    song = entry.items ? items.find(row => row.id === args[1] + '-' + entry.id) : entry;
+    if (!song) throw new Error('請指定 exam 或 engagement');
+  } else if (command === 'novel' || command === 'comic') {
+    const works = books[command];
+    if (!args.length) return console.log(works.map(w=>w.id + '  ' + w.title + '  ' + w.items.length + ' ' + w.unit).join('\n'));
+    items = works.find(w=>w.id === args[0])?.items;
+    if (!items) throw new Error('請指定 exam 或 engagement');
+    if (!args[1]) {
+      if (!interactive) return list(items);
+    } else {
+      song = items[Number(args[1])-1];
+      if (!song || args.length > 2) throw new Error('請輸入 1–' + items.length + ' 的章節或頁碼');
+    }
+  } else if (command) {
     if (!items) throw new Error('請輸入 neweffects --help 查看指令');
     if (!args.length && command !== 'play') return list(items, '');
     song = findItem(items, args[0]);
@@ -194,17 +239,40 @@ async function main() {
   if (duration != null && (!Number.isFinite(duration) || duration <= 0)) throw new Error('播放長度必須大於零');
   if (!/^\d+$/.test(values.volume) || Number(values.volume) > 100) throw new Error('音量必須為 0–100 的整數');
   const options = {online: values.online, auto: values.next, volume: Number(values.volume), duration};
-  let menu = !command, previous;
+  if (values.lang != null) {
+    const target = song || items?.[0];
+    const code = target?.editions?.find(e=>e.code.toLowerCase() === values.lang.toLowerCase())?.code;
+    if (!code) throw new Error(target?.editions ? '可用語言：' + target.editions.map(e=>e.code).join(', ') : '請指定有多語言版本的作品');
+    options[target.mode ? 'reading' : 'language'] = code;
+  }
+  const close = interactive ? openTerminal() : () => {};
+  try {
+    await runPlaylist({song, items, options, from, menu: !song, prompt: values.lang == null});
+  } finally {
+    close();
+  }
+}
+
+async function runPlaylist({song, items, options, from, menu, prompt}) {
+  let previous = !song && items ? {song:items[0]} : undefined;
   for (;;) {
     if (!song) {
       const choice = await selectSong(sections, previous);
       if (!choice) return;
       previous = choice;
       ({song, items} = choice);
+      prompt = true;
     }
-    if (from >= song.duration) throw new Error('起點超過歌曲長度 ' + time(song.duration));
     previous = {...previous, song};
-    const action = await playTrack(song, options, from);
+    if (interactive && prompt && song.editions) {
+      const key = song.mode ? 'reading' : 'language';
+      const language = await selectLanguage(song, options[key], false);
+      if (language == null) return;
+      if (language === 'back') { menu = true; song = null; continue; }
+      options[key] = language;
+    }
+    prompt = false;
+    const action = await playEdition(song, options, from);
     if (action === 'quit') return;
     if (action === 'menu') { menu = true; song = null; }
     else if (action === 'p') song = items[Math.max(0, items.indexOf(song) - 1)];

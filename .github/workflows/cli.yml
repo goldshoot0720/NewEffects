@@ -2,7 +2,7 @@ name: NewEffects CLI
 on:
   push:
     branches: [main]
-    paths: ['README.md', 'cli/**', '.github/workflows/cli.yml']
+    paths: ['README.md', 'cli/**', '.github/workflows/cli.yml', 'assets/promo/*-voice.m4a', 'about-stats.json']
   workflow_dispatch:
 permissions:
   contents: read
@@ -35,6 +35,8 @@ jobs:
           version=$(node -p "require('./cli/package.json').version")
           file="neweffects-cli-$version.tgz"
           url="https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/$file"
+          grep -F "VERSION=$version" cli/install.cmd
+          grep -F "version=$version" cli/install.sh
           for doc in README.md cli/README.md; do
             text=$(tr -d '\r' < "$doc")
             grep -F "]($url)" <<< "$text"
@@ -42,7 +44,7 @@ jobs:
             grep -Fx "npm install -g --allow-remote=root --ignore-scripts $url" <<< "$text"
             grep -Fx "npm install -g --prefix \"\$HOME/.local\" --allow-remote=root --ignore-scripts $url" <<< "$text"
           done
-          curl -fsSL --retry 3 "$url" | cmp - "cli/$file"
+          curl -fsSL --retry 4 --retry-all-errors "$url" | cmp - "cli/$file"
           echo "PACKAGE_URL=$url" >> "$GITHUB_ENV"
       - name: Install FFplay on Windows
         if: runner.os == 'Windows'
@@ -60,7 +62,8 @@ jobs:
           chcp 65001 >nul
           set "CLI_DIR=%RUNNER_TEMP%\cli-cmd"
           set "PATH=%CLI_DIR%;%PATH%"
-          call npm.cmd install -g --prefix "%CLI_DIR%" --allow-remote=root --ignore-scripts "%PACKAGE_URL%" || exit /b 1
+          set "NPM_CONFIG_PREFIX=%CLI_DIR%"
+          call cli\install.cmd || exit /b 1
           call neweffects --version || exit /b 1
           call neweffects play 299 --from 11 --duration 2 --volume 0 > lyrics.txt || exit /b 1
       - name: Install and play both theaters in PowerShell
@@ -72,9 +75,11 @@ jobs:
           $env:PATH = "$cliDir;$env:PATH"
           npm.cmd install -g --prefix "$cliDir" --allow-remote=root --ignore-scripts "$env:PACKAGE_URL"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          neweffects.cmd music 1 --duration 1.5 --volume 0
+          neweffects.cmd music 1 --lang nan --duration 1.5 --volume 0
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          neweffects.cmd story exam --duration 1.5 --volume 0
+          neweffects.cmd story exam --lang en --duration 1.5 --volume 0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          neweffects.cmd comic engagement 1 --lang yue --duration 1 --volume 0
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Install and play a song on Linux
         if: runner.os == 'Linux'
@@ -84,7 +89,7 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y -qq ffmpeg
           fi
-          npm install -g --prefix "$HOME/.local" --allow-remote=root --ignore-scripts "$PACKAGE_URL"
+          sh cli/install.sh
           export PATH="$HOME/.local/bin:$PATH"
           neweffects --version
           neweffects play 299 --from 11 --duration 2 --volume 0 > lyrics.txt
@@ -93,3 +98,14 @@ jobs:
         run: |
           grep -F '一道光閃過' lyrics.txt
           grep -F '是開始的信號嗎' lyrics.txt
+          neweffects_check="$(node -p "require('./cli/package.json').version")"
+          tar -xOf "cli/neweffects-cli-$neweffects_check.tgz" package/library.json | node -e '
+            const lib = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
+            const assert = require("node:assert/strict");
+            assert.equal(lib.songs.length, 333);
+            assert.equal(lib.story.filter(f => f.editions?.length === 6).length, 2);
+            assert.equal(lib.music[0].editions.length, 6);
+            assert.deepEqual(lib.books.novel.map(b => b.items.length), [16,18]);
+            assert.deepEqual(lib.books.comic.map(b => b.items.length), [16,18]);
+            assert.equal(lib.about.length, 6);
+          '

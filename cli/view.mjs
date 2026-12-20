@@ -12,7 +12,7 @@ export function currentCue(cues, t) {
 }
 
 export function plainView(song, cues) {
-  console.log(song.number + '  ' + song.title + '  ' + song.artist);
+  console.log([song.number, song.title, song.artist, song.language].filter(Boolean).join('  '));
   const previous = [];
   return ({at}) => {
     [cues, song.backing].forEach((track, i) => {
@@ -66,7 +66,8 @@ export function screenView(song, cues) {
       accent('NewEffects') + '   ' + muted((song.id ? song.category : '歌詞 PV') + ' #' + song.number),
       '',
       ...wrap(song.title, w).map(line => color('1', line)),
-      ...wrap(song.artist, w).map(muted),
+      ...wrap(song.artist || '', w).map(muted),
+      ...(song.language ? [accent(song.language) + '   L 切換語言'] : []),
       '',
       time(at) + '  ' + accent('━'.repeat(filled)) + muted('─'.repeat(size - filled)) + '  ' + time(Math.round(song.duration)),
       ...wrap((paused ? '暫停' : '播放中') + '   音量 ' + volume + '%   ' + (auto ? '自動下一首' : '單曲播放'), w),
@@ -82,10 +83,11 @@ export function screenView(song, cues) {
       if (cue.translation) lines.push(...wrap(cue.translation, w).map(line => color('93', line)));
     }
     if (!active.length) {
-      lines.push(muted(at < cues[0].start ? '前奏' : at >= cues.at(-1).end ? '尾奏' : '間奏'));
+      lines.push(muted(!cues.length ? '播放中' : at < cues[0].start ? '前奏' : at >= cues.at(-1).end ? '尾奏' : '間奏'));
     }
     lines.push('', ...wrap('空白鍵 暫停／繼續   ← → 5 秒   ↑ ↓ 音量', w).map(muted),
-      ...wrap('P 上一首   N 下一首   A 連播   Esc 回歌單   Q 離開', w).map(muted));
+      ...wrap((song.mode ? 'P 上一' + (song.mode === 'novel' ? '章' : '頁') + '   N 下一' + (song.mode === 'novel' ? '章' : '頁') :
+        'P 上一首   N 下一首') + '   A 連播   Esc 返回   Q 離開', w).map(muted));
     const frame = lines.slice(0, process.stdout.rows || 24).map(line => '  ' + line + '\x1b[K').join('\r\n');
     if (lastFrame !== frame) process.stdout.write('\x1b[H' + frame + '\x1b[J');
     lastFrame = frame;

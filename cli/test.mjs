@@ -148,6 +148,39 @@ test('PV menu drills into the five main categories, their works and the original
   assert.equal((await searched).song.number, 326);
 });
 
+test('a raw Esc returns from the theater before the next arrow key', async () => {
+  const {PassThrough} = await import('node:stream');
+  const {setTimeout: wait} = await import('node:timers/promises');
+  const {selectSong} = await import('./menu.mjs');
+  const {songs, music, story} = await import('./source.mjs');
+  const input = new PassThrough(), output = new PassThrough();
+  input.setRawMode = value => { input.isRaw = value; };
+  let screen = '';
+  output.on('data', data => { screen = data.toString(); });
+  const menu = selectSong([['歌詞 PV',songs],['鋒兄音樂劇場',music],['鋒兄劇場',story]], null, input, output);
+  try {
+    input.write('3\r');
+    assert.match(screen, /作品.*1 \/ 6.*鋒兄劇場/s);
+    // The leading Esc in a split arrow sequence must stay part of that key.
+    input.write('\x1b');
+    input.write('[B');
+    assert.match(screen, /作品.*2 \/ 6/s);
+    input.write('\x1b');
+    await wait(150);
+    input.write('\x1b[A');
+    assert.match(screen, /選擇專區.*2 \/ 3.*› 2 +鋒兄音樂劇場/s);
+    input.write('\r1');
+    assert.match(screen, /搜尋  1/);
+    input.write('\x1b');
+    await wait(150);
+    assert.doesNotMatch(screen, /搜尋  1/);
+    assert.match(screen, /作品.*鋒兄音樂劇場/s);
+  } finally {
+    input.write('q');
+    await menu;
+  }
+});
+
 test('Esc goes up one level, Q exits from any screen', async () => {
   const {songs, music, story} = await import('./source.mjs');
   const {selectSong} = await import('./menu.mjs');
@@ -179,4 +212,75 @@ test('Esc goes up one level, Q exits from any screen', async () => {
   input.write('\r\r\rQ');
   assert.equal(await nested, null);
   assert.equal(input.isRaw, false);
+});
+
+test('wraps 1 ↔ 333, 1 ↔ 18, and filtered results without changing track numbers', async () => {
+  const {PassThrough} = await import('node:stream');
+  const {buildSections, selectSong, selectLanguage} = await import('./menu.mjs');
+  const lib = await import('./source.mjs');
+  const input = new PassThrough(), output = new PassThrough();
+  input.setRawMode = value => { input.isRaw = value; };
+  let screen;
+  output.on('data', data => { screen = data.toString(); });
+  const sections = buildSections(lib), up='\x1b[A', down='\x1b[B';
+  const songs = selectSong(sections, null, input, output);
+  input.write('\r'+up+'\r'+up);
+  assert.match(screen, /333 \/ 333.*› 333.*誰彼スクランブル/s);
+  input.write(down);
+  assert.match(screen, /1 \/ 333.*› +1 +4:57 +SUNRISE/s);
+  input.write('33'+up);
+  assert.match(screen, /› 333 +4:26/);
+  input.write(down+'\r');
+  assert.equal((await songs).song.number, 33);
+  const novel = selectSong(sections, null, input, output);
+  input.write('3\r2\r2\r'+up);
+  assert.match(screen, /18 \/ 18.*退婚流.*› +18 +/s);
+  input.write(down);
+  assert.match(screen, /1 \/ 18.*› +1 +.*靠窗的空位/s);
+  input.write('\r');
+  const first = (await novel).song;
+  assert.equal(first.number, 1);
+  const picker = selectLanguage(first, 'zh-TW', false, input, output);
+  input.write(up+'\r');
+  assert.equal(await picker, 'yue');
+  const comic = selectSong(sections, null, input, output);
+  input.write('3\r3\r1\r'+up+'\r');
+  assert.equal((await comic).song.number, 16);
+  const about = selectSong(sections, null, input, output);
+  input.write('4\r7\r');
+  assert.match(screen, /程式碼行數.*JavaScript.*Python/s);
+  input.write('\x1b[D4\r2\r');
+  assert.equal((await about).song.id, 'engagement-cinema');
+});
+
+test('theater languages, recorded pages and promotional audio use matching media', async () => {
+  const {music, story, books, about, stats} = await import('./source.mjs');
+  for (const film of [music[0],story[0],story[5]]) {
+    assert.deepEqual(film.editions.map(e=>e.code), ['zh-TW','nan','hak','en','ja','yue']);
+    assert.equal(new Set(film.editions.map(e=>e.asset)).size, 6);
+  }
+  assert.equal(music[0].spokenOnly, true);
+  assert.match(story[0].editions[3].cues[0].text, /Welcome back/);
+  assert.match(story[5].editions[4].cues[0].text, /婚約破棄/);
+  for (const works of Object.values(books)) {
+    assert.deepEqual(works.map(b=>b.items.length), [16,18]);
+    for (const chapter of works.flatMap(b=>b.items)) {
+      assert.deepEqual(chapter.editions.map(e=>e.code), ['zh-TW','en','ja','yue']);
+      for (const version of chapter.editions) {
+        assert.ok(version.asset.endsWith('/'+version.code+'/'+String(chapter.number).padStart(2,'0')+'.mp3'));
+        assert.ok(version.cues.every(c=>c.start <= c.end && c.end <= version.duration));
+        assert.equal(version.cues[0].text, version.title);
+      }
+    }
+  }
+  assert.equal(about.length,6);
+  assert.equal(about.flatMap(a=>a.items ?? [a]).length,9);
+  assert.equal(stats.languages.reduce((sum,row)=>sum+row.lines,0), stats.code);
+  assert.match(run('about','stats').stdout, /JavaScript/);
+  assert.notEqual(run('novel','exam','1','--lang','hak').status,0);
+  assert.notEqual(run('comic','engagement','19').status,0);
+  assert.match(run('story','exam','--lang','en','--duration','1','--volume','0').stdout,/Welcome back/);
+  assert.match(run('comic','engagement','1','--lang','yue','--duration','1','--volume','0').stdout,/窗邊個空位/);
+  assert.match(run('about','web','--duration','1','--volume','0').stdout,/打開網頁/);
+  assert.match(run('about','dvd','engagement','--duration','1','--volume','0').stdout,/高中畢業/);
 });
