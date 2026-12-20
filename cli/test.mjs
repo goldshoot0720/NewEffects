@@ -58,7 +58,9 @@ test('catalog and captions cover every recording, with a 250 ms pre-roll and no 
 });
 
 test('running without a terminal gives usable help, list works without audio hardware', () => {
-  assert.match(run().stdout, /neweffects play 299/);
+  const help = run().stdout;
+  assert.match(help, /neweffects play 299/);
+  assert.match(help, /--volume 0–100（預設 100%）/);
   assert.match(run('list').stdout, /333 +\d+:\d\d/);
   assert.match(run('--version').stdout, /\d+\.\d+\.\d+/);
 });

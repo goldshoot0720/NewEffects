@@ -6,31 +6,45 @@
 
 安裝和升級使用同一份腳本。Windows 下載 [install.cmd](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/install.cmd) 後雙擊執行，macOS 或 Linux 下載 [install.sh](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/install.sh) 後執行 `sh install.sh`。若已下載安裝包，可將它和腳本放在同一資料夾，執行 `./install.cmd --local` 或 `sh install.sh --local`。更新後按 Q 離開舊版，再開啟播放器。
 
-## Windows CMD 和 PowerShell
+## Windows CMD
 
 可在任意目錄執行下列指令。若之前出現 `EALLOWREMOTE`，請複製完整的一行，保留 `--allow-remote=root`。這個參數只在本次安裝允許直接指定的套件網址，不會變更 npm 的永久設定。
 
-```powershell
-npm.cmd install -g --allow-remote=root --ignore-scripts https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/neweffects-cli-1.0.1.tgz
+```bat
+npm.cmd install -g --allow-remote=root --ignore-scripts https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/neweffects-cli-1.0.2.tgz
 ```
 
 安裝成功後，輸入 `neweffects.cmd` 開啟選單，或用 `neweffects.cmd --version` 確認版本。請注意 `neweffects` 結尾的 `s`。
 
-若已[下載 CLI 安裝包 1.0.1](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/neweffects-cli-1.0.1.tgz)，也可以在檔案所在的資料夾執行 `npm.cmd install -g .\neweffects-cli-1.0.1.tgz`，不用解壓縮。
+若已[下載 CLI 安裝包 1.0.2](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/neweffects-cli-1.0.2.tgz)，也可以在檔案所在的資料夾執行 `npm.cmd install -g .\neweffects-cli-1.0.2.tgz`，不用解壓縮。
+
+## Windows PowerShell
+
+```powershell
+npm.ps1 install -g --allow-remote=root --ignore-scripts https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/neweffects-cli-1.0.2.tgz
+neweffects.ps1
+```
+
+若執行原則限制 `.ps1`，可直接使用上方的 `npm.cmd` 和 `neweffects.cmd`，無須變更執行原則。
 
 ## macOS 終端機
 
+以下指令會將 CLI 安裝到個人目錄，避免寫入 `/usr/local/bin` 時發生 `EACCES`。不需要 `sudo`。
+
 ```sh
-npm install -g --allow-remote=root --ignore-scripts https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/neweffects-cli-1.0.1.tgz
+npm install -g --prefix "$HOME/.local" --allow-remote=root --ignore-scripts https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/neweffects-cli-1.0.2.tgz
+export PATH="$HOME/.local/bin:$PATH"
 neweffects
 ```
+
+若新開終端機後出現 `zsh: command not found: neweffects`，可先用 `~/.local/bin/neweffects --version` 確認安裝，再將上方的 `export PATH` 那一行加入 `~/.zshrc`。
 
 ## Linux 終端機（Bash / Zsh）
 
 Ubuntu 或 Debian 若缺少 `ffplay`，可先執行 `sudo apt update && sudo apt install ffmpeg`。以下指令將 CLI 安裝到個人目錄。
 
 ```sh
-npm install -g --prefix "$HOME/.local" --allow-remote=root --ignore-scripts https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/neweffects-cli-1.0.1.tgz
+npm install -g --prefix "$HOME/.local" --allow-remote=root --ignore-scripts https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/neweffects-cli-1.0.2.tgz
 export PATH="$HOME/.local/bin:$PATH"
 neweffects
 ```
@@ -38,6 +52,8 @@ neweffects
 若新開終端機後找不到指令，將上述 `export PATH` 那行加入 `~/.bashrc` 或 `~/.zshrc`，也可以直接執行 `~/.local/bin/neweffects`。
 
 ## 選歌與播放
+
+播放器預設音量為 **100%**，沿用目前的系統音量，不會更改系統設定。播放時按 ↑ 或 ↓ 可調高或調低 5 個百分點，也可以用 `--volume 50` 指定本次啟動的音量。
 
 選「歌詞 PV」後，依序選主分類、次分類和歌曲。例如「動畫 → 01–04 Extreme Hearts → 02 HELLO HERO」。選「全部分類」可以瀏覽整份歌單，選「全部動畫」可以跨作品連播。也可以直接輸入曲號、歌名、歌手或作品名稱。
 
@@ -65,7 +81,7 @@ neweffects
 
 ## 指令範例
 
-也可以直接執行指令。在 PowerShell 可將下列 `neweffects` 寫成 `neweffects.cmd`。
+也可以直接執行指令。在 PowerShell 可將下列 `neweffects` 寫成 `neweffects.ps1`。
 
 ```sh
 neweffects list

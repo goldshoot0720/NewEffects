@@ -18,6 +18,7 @@ const library = bundled
 const {songs, lyrics, music, story, books, about, stats} = library;
 const {stdin, stdout} = process;
 const interactive = stdin.isTTY && stdout.isTTY && process.env.TERM !== 'dumb';
+const defaultVolume = '100';
 
 function help() {
   console.log([
@@ -37,7 +38,8 @@ function help() {
     '  neweffects about stats             依語言顯示程式碼行數',
     '  neweffects play 299 --from 1:53 --volume 60 --next',
     '',
-    '--from 秒數或分:秒    --duration 播放秒數    --volume 0–100（預設 80）',
+    `--from 秒數或分:秒    --duration 播放秒數    --volume 0–100（預設 ${defaultVolume}%）`,
+    '音量只控制播放器，100% 沿用目前的系統音量。',
     '選單用 ↑ ↓ 選取，Enter 確認，Esc 回上一層，Q 離開。',
     '--next 自動下一首     --help 使用說明          --version 版本',
     '播放需要 ffplay。--online 取用正式站音軌，NEWEFFECTS_ROOT 可指定本機專案目錄。'
@@ -197,7 +199,7 @@ async function playEdition(song, options, from) {
 async function main() {
   const {values, positionals: [command, ...args]} = parseArgs({allowPositionals: true, options: {
     from: {type: 'string', default: '0'}, duration: {type: 'string'},
-    volume: {type: 'string', default: '80'}, next: {type: 'boolean', default: false},
+    volume: {type: 'string', default: defaultVolume}, next: {type: 'boolean', default: false},
     online: {type: 'boolean'}, lang: {type:'string'},
     help: {type: 'boolean', short: 'h'}, version: {type: 'boolean', short: 'v'}
   }});

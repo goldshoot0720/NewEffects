@@ -41,8 +41,8 @@ jobs:
             text=$(tr -d '\r' < "$doc")
             grep -F "]($url)" <<< "$text"
             grep -Fx "npm.cmd install -g --allow-remote=root --ignore-scripts $url" <<< "$text"
-            grep -Fx "npm install -g --allow-remote=root --ignore-scripts $url" <<< "$text"
-            grep -Fx "npm install -g --prefix \"\$HOME/.local\" --allow-remote=root --ignore-scripts $url" <<< "$text"
+            grep -Fx "npm.ps1 install -g --allow-remote=root --ignore-scripts $url" <<< "$text"
+            test "$(grep -Fxc "npm install -g --prefix \"\$HOME/.local\" --allow-remote=root --ignore-scripts $url" <<< "$text")" -eq 2
           done
           curl -fsSL --retry 4 --retry-all-errors "$url" | cmp - "cli/$file"
           echo "PACKAGE_URL=$url" >> "$GITHUB_ENV"
@@ -73,13 +73,13 @@ jobs:
           [Console]::OutputEncoding = [Text.Encoding]::UTF8
           $cliDir = "$env:RUNNER_TEMP\cli-powershell"
           $env:PATH = "$cliDir;$env:PATH"
-          npm.cmd install -g --prefix "$cliDir" --allow-remote=root --ignore-scripts "$env:PACKAGE_URL"
+          npm.ps1 install -g --prefix "$cliDir" --allow-remote=root --ignore-scripts "$env:PACKAGE_URL"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          neweffects.cmd music 1 --lang nan --duration 1.5 --volume 0
+          neweffects.ps1 music 1 --lang nan --duration 1.5 --volume 0
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          neweffects.cmd story exam --lang en --duration 1.5 --volume 0
+          neweffects.ps1 story exam --lang en --duration 1.5 --volume 0
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          neweffects.cmd comic engagement 1 --lang yue --duration 1 --volume 0
+          neweffects.ps1 comic engagement 1 --lang yue --duration 1 --volume 0
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Install and play a song on Linux
         if: runner.os == 'Linux'
