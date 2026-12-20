@@ -442,7 +442,11 @@
         c.font = this.language === 'en' ? 'bold 86px Georgia, serif' : 'bold 116px "Songti TC", "PingFang TC", serif'
         c.fillStyle = '#fff7e6'
         c.fillText(opening ? this.title : card[3], 0, -5, 1050)
-        // A red thread meets a pair of rings under the title.
+        // Android WebView can clip the whole frame to a shadowed path's bounds.
+        // Keep the title shadow on the lettering only.
+        c.shadowBlur = 0
+        c.shadowColor = 'transparent'
+        c.shadowOffsetY = 0
         c.strokeStyle = '#ff796b'
         c.lineWidth = 3
         c.beginPath()

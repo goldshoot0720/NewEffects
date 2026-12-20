@@ -155,4 +155,12 @@ assert.equal(ed[4][2], '演員表：' + credits.cast.join('、') + '。')
 assert(ed[4][1] <= credits.castEnd && ed[5][0] >= credits.castEnd && ed[6][1] <= frames)
 assert.deepEqual(Array.from(ed.slice(5), c => c[2]), [credits.writer, credits.production])
 assert(film.cues.every(([a, b], i) => a < b && (!i || a >= film.cues[i - 1][1])))
+// On Android WebView a shadowed stroke can clip the rest of the title frame.
+const strokes = []
+const titleContext = new Proxy({
+  createLinearGradient() { return { addColorStop() {} } },
+  stroke() { strokes.push(this.shadowBlur) },
+}, { get: (target, key) => target[key] ?? (() => {}) })
+film.drawDialogue(titleContext, 2, 2 * fps, 0, false, true)
+assert.deepEqual(strokes, [0, 0, 0], 'Keep shadows off the thread and ring outlines')
 console.log('退婚流', frames, 'frames,', art.frames.length, 'shots,', cues.length, 'lines')

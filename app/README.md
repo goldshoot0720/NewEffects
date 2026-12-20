@@ -1,6 +1,6 @@
 # NewEffects 鋒兄劇場
 
-[GitHub Releases 下載 1.0.1](https://github.com/goldshoot0720/NewEffects/releases/tag/apps-v1.0.1)
+[GitHub Releases 下載 1.0.2](https://github.com/goldshoot0720/NewEffects/releases/tag/apps-v1.0.2)
 
 Avalonia 桌面版提供《退婚流》及《高考三級資訊處理榜首鋒兄小劇場》的離線繁體中文小說、漫畫、字級切換、章節選擇和翻頁。閱讀進度在本次啟動期間保留。平板橫放、直放或分割視窗時，會依可用寬度切換一欄、兩欄。
 
