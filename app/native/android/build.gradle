@@ -1,0 +1,19 @@
+plugins {
+    id 'com.android.application' version '8.10.1'
+}
+
+android {
+    namespace 'com.goldshoot0720.neweffects.nativeapp'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.goldshoot0720.neweffects.nativeapp'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+    }
+    sourceSets.main {
+        assets.srcDirs = ['../Library']
+        res.srcDirs = ['../../Android/Resources']
+    }
+}

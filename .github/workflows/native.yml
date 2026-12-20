@@ -1,0 +1,84 @@
+name: NewEffects native mobile
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Native platform
+        default: all
+        type: choice
+        options: [all, android, ios]
+permissions:
+  contents: read
+jobs:
+  android:
+    if: inputs.platform != 'ios'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            app
+            theater
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Build and validate Android packages
+        run: |
+          node app/library.cjs --native
+          node app/native/check.cjs
+          gradle -p app/native/android assembleRelease assembleDebug
+          mkdir packages
+          cp app/native/android/build/outputs/apk/release/*-unsigned.apk packages/NewEffects-android-unsigned.apk
+          cp app/native/android/build/outputs/apk/debug/*-debug.apk packages/NewEffects-android.apk
+          unzip -tq packages/NewEffects-android-unsigned.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-native
+          path: packages/NewEffects-android-unsigned.apk
+          compression-level: 0
+          if-no-files-found: error
+      - name: Launch on phone and tablet
+        run: bash app/smoke-android.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-native-screens
+          path: ${{ runner.temp }}/screens/*.png
+          if-no-files-found: ignore
+  ios:
+    if: inputs.platform != 'android'
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            app
+            theater
+      - name: Build SwiftUI for simulator and device
+        run: |
+          command -v xcodegen || HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen
+          node app/library.cjs --native
+          node app/native/check.cjs
+          bash app/native/ios/package.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-native
+          path: packages/*
+          compression-level: 0
+          if-no-files-found: error
+      - name: Test packaged app on iPhone Simulator
+        run: bash app/native/ios/smoke.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-native-home
+          path: ${{ runner.temp }}/home.png
+          if-no-files-found: ignore

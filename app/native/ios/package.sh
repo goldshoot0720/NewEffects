@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Run on a Mac with Xcode and XcodeGen. Keep the generated project and resources together.
+set -euo pipefail
+cd "$(dirname "$0")"
+out="$(cd ../../.. && pwd)/packages"
+mkdir -p "$out"
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+xcodegen generate
+for sdk in iphonesimulator iphoneos; do
+  destination="generic/platform=iOS"
+  if [[ "$sdk" = iphonesimulator ]]; then destination+=" Simulator"; fi
+  xcodebuild -quiet -project NewEffects.xcodeproj -scheme NewEffects \
+    -configuration Release -derivedDataPath "$work" -sdk "$sdk" -destination "$destination" \
+    ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build
+  bundle="$work/Build/Products/Release-$sdk/NewEffects.app"
+  test -s "$bundle/Library/library.json"
+  test -s "$bundle/PrivacyInfo.xcprivacy"
+  xcrun vtool -show-build "$bundle/NewEffects"
+  if [[ "$sdk" = iphonesimulator ]]; then
+    codesign --force --sign - "$bundle"
+    codesign --verify --strict "$bundle"
+    ditto -c -k --keepParent --norsrc --noextattr "$bundle" "$out/NewEffects-ios-simulator-arm64.zip"
+  else
+    mkdir -p "$work/Payload"
+    ditto "$bundle" "$work/Payload/NewEffects.app"
+    ditto -c -k --keepParent --norsrc --noextattr "$work/Payload" "$out/NewEffects-ios-arm64-unsigned.ipa"
+  fi
+done
+cd ../..
+# Preserve relative paths in the Xcode project. Do not ship local workspace metadata.
+zip -qr "$out/NewEffects-ios-Xcode.zip" native/ios/{NewEffects.swift,PrivacyInfo.xcprivacy,NewEffects.xcodeproj,project.yml} \
+  native/Library iOS/Assets.xcassets README.md -x '*/xcuserdata/*' '*/.DS_Store' '*/._*'
