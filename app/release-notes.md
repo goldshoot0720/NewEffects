@@ -10,6 +10,8 @@
 
 Android 7 以上請下載 **NewEffects-android.apk**。這是使用 NewEffects 專用金鑰簽署的 Android SDK 版本。
 
+Android 書架的「播放影片」會直接開啟 App 內的 Android 原生播放器，支援六種配音、章節跳轉和全螢幕。想看程式碼影片或 Metal 版本，點「其他版本」即可在 App 內切換。首頁的 NewEffects 下方會顯示版本號。舊版使用者可直接安裝新版 APK 更新。
+
 ### 原生 iOS 與 iPadOS
 
 SwiftUI 版本適用於 iOS 16 以上。**實機版需要自行簽署，無法直接安裝未簽署的 IPA。**

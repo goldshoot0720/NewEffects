@@ -3,7 +3,7 @@
 const fs = require('node:fs')
 const vm = require('node:vm')
 const path = require('node:path')
-const input = ['catalog', 'episodes', 'storyboards', 'engagement', 'books']
+const input = ['catalog', 'episodes', 'storyboards', 'engagement', 'books', 'exam-languages', 'engagement-languages']
 const script = input.map(name => fs.readFileSync(path.join(__dirname, '../theater', name + '.js'), 'utf8')).join('\n')
 const { films, books } = vm.runInNewContext(script + '\n;({films:theaterFilms,books:theaterBooks})')
 const data = Object.entries(books).map(([id, chapters]) => {
@@ -30,6 +30,18 @@ if (process.argv.includes('--native')) {
   fs.mkdirSync(root, {recursive: true})
   const sorted = ['exam','engagement'].map(id => data.find(book => book.id === id))
   for (const book of sorted) {
+    // Match the illustrated edition published by the theater, including each dub's cut.
+    book.movies = {}
+    for (const language of ['zh-TW', 'nan', 'hak', 'en', 'ja', 'yue']) {
+      const film = films[book.id].withLanguage(language)
+      if (film.language !== language) throw Error('Missing movie language ' + language)
+      const tag = film.release || 'pv-feng-theater-2026-12-14-v2'
+      const suffix = language === 'zh-TW' ? '' : '-' + language
+      book.movies[language] = {
+        url: `https://github.com/goldshoot0720/NewEffects/releases/download/${tag}/feng-${book.id}-illustrated${suffix}.mp4`,
+        chapters: film.chapters.map(([seconds, title]) => [Math.round(seconds * 1000), title])
+      }
+    }
     fs.mkdirSync(path.join(root, book.id), {recursive: true})
     const sheets = new Set(book.pages.flatMap(page => page.panels.map(panel => panel.file)))
     for (const file of sheets) {

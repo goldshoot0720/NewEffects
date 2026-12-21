@@ -22,7 +22,7 @@ echo "Verified origin/${ref#refs/heads/} at $commit."
 # Only the signing Mac opts into app releases. Documentation-only changes still deploy as usual.
 if [ "$ref" = refs/heads/main ] && [ "$(git config --local --bool neweffects.autoRelease || true)" = true ]; then
   changes=$(git diff-tree --no-commit-id -r --name-only "$commit^" "$commit")
-  if printf '%s\n' "$changes" | grep -Eq '^(app/(Desktop|NewEffects|Checks|native)/|app/(library\.cjs|Directory\.Build\.props|package-mac\.sh)$|app/(Android/Resources|iOS/Assets\.xcassets)/|theater/(catalog|episodes|storyboards|engagement|books)\.js$|theater/(exam|engagement)/.*\.webp$)' ; then
+  if printf '%s\n' "$changes" | grep -Eq '^(app/(Desktop|NewEffects|Checks|native)/|app/(library\.cjs|Directory\.Build\.props|package-mac\.sh)$|app/(Android/Resources|iOS/Assets\.xcassets)/|theater/(catalog|episodes|storyboards|engagement|books|exam-languages|engagement-languages)\.js$|theater/(exam|engagement)/.*\.webp$)' ; then
     mkdir -p .zwork/app-build
     log=".zwork/app-build/$commit.log"
     echo "Building app packages. See $log"

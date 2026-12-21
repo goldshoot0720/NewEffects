@@ -31,8 +31,8 @@ import java.nio.charset.StandardCharsets;
 
 public final class MainActivity extends Activity {
     private static final int INK = 0xff231f35, ACCENT = 0xff5944c6, PAPER = 0xfffaf9f6;
-    private static final String[] LANGUAGES = {"國語", "台語", "客語", "英語", "日語", "粵語"};
-    private static final String[] CODES = {"zh-TW", "nan", "hak", "en", "ja", "yue"};
+    static final String[] LANGUAGES = {"國語", "台語", "客語", "英語", "日語", "粵語"};
+    static final String[] CODES = {"zh-TW", "nan", "hak", "en", "ja", "yue"};
     private static final String[][] LINKS = {
         {"歌詞 PV", "pv.html"}, {"人物 PV", "pv.html?mode=characters"},
         {"鋒兄音樂劇場", "theater.html#music"}, {"鋒兄劇場", "theater.html#story"},
@@ -196,7 +196,12 @@ public final class MainActivity extends Activity {
     }
 
     private void shelf(LinearLayout header, LinearLayout body, boolean wide) {
-        column(header, label("NewEffects", 20, true));
+        LinearLayout brand = box(false);
+        brand.addView(label("NewEffects", 20, true));
+        TextView version = label("v" + BuildConfig.VERSION_NAME, 13, false);
+        version.setPadding(dp(4), 0, 0, dp(4));
+        brand.addView(version);
+        column(header, brand);
         int language = prefs.getInt("language", 0);
         header.addView(button("影片  " + LANGUAGES[language] + " ▾", false, () ->
             new AlertDialog.Builder(this).setTitle("影片語言")
@@ -223,7 +228,10 @@ public final class MainActivity extends Activity {
             card.addView(label(book.optString("title"), 20, true));
             card.addView(label("小說 " + pages.length() + " 章　全彩漫畫 " + pages.length() + " 頁", 15, false));
             LinearLayout actions = box(true);
-            column(actions, button("播放影片", true, () -> online("theater.html?autoplay=1&lang=" + CODES[language] + "#" + id)));
+            column(actions, button("播放影片", true, () ->
+                    startActivity(new Intent(this, MovieActivity.class)
+                        .putExtra("title", book.optString("title")).putExtra("id", id)
+                        .putExtra("language", language).putExtra("movies", book.optString("movies")))));
             column(actions, button("小說", false, () -> open(index, false)));
             column(actions, button("漫畫", false, () -> open(index, true)));
             card.addView(actions);

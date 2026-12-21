@@ -7,6 +7,16 @@ const books = JSON.parse(fs.readFileSync(path.join(root, 'library.json'), 'utf8'
 assert.deepEqual(books.map(book => book.id), ['exam', 'engagement'])
 const expected = {exam: [16,64], engagement: [18,91]}
 for (const book of books) {
+  assert.deepEqual(Object.keys(book.movies), ['zh-TW','nan','hak','en','ja','yue'])
+  for (const [lang, movie] of Object.entries(book.movies)) {
+    const suffix = lang === 'zh-TW' ? '' : '-' + lang
+    assert.ok(movie.url.startsWith('https://github.com/goldshoot0720/NewEffects/releases/download/'))
+    assert.ok(movie.url.endsWith(`/feng-${book.id}-illustrated${suffix}.mp4`))
+    assert.equal(movie.chapters[0][0], 0)
+    movie.chapters.forEach(([ms, title], i) => {
+      assert.ok(title && Number.isInteger(ms) && (!i || ms > movie.chapters[i-1][0]))
+    })
+  }
   assert.equal(book.pages.length, expected[book.id][0])
   let count = 0
   for (const page of book.pages) {

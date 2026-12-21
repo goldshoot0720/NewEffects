@@ -3,6 +3,8 @@
     <application android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:label="NewEffects" android:icon="@drawable/brand"
         android:allowBackup="false" android:supportsRtl="true">
+        <activity android:name=".MovieActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden"/>
         <activity android:name=".PlayerActivity" android:exported="false"
             android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden"/>
         <activity android:name=".MainActivity" android:exported="true">

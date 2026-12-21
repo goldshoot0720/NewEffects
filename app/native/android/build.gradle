@@ -6,7 +6,8 @@ def patch = Integer.parseInt(System.getenv('APP_PATCH') ?: '0')
 
 android {
     namespace 'com.goldshoot0720.neweffects.nativeapp'
-    compileSdk 35
+    compileSdk 36
+    buildFeatures { buildConfig true }
     defaultConfig {
         applicationId 'com.goldshoot0720.neweffects.nativeapp'
         minSdk 24
@@ -18,4 +19,10 @@ android {
         assets.srcDirs = ['../Library']
         res.srcDirs = ['../../Android/Resources']
     }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.15.0'
+    implementation 'androidx.media3:media3-exoplayer:1.10.1'
+    implementation 'androidx.media3:media3-ui:1.10.1'
 }
