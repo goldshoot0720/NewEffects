@@ -37,7 +37,9 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 out="$work/packages"
 mkdir -p "$out" "$work/source"
-git archive "$sha" -- app 'theater/*.js' 'theater/exam/*.webp' 'theater/engagement/*.webp' | tar -xf - -C "$work/source"
+# Archive subtrees separately so a sparse signing checkout never fetches the unrelated PV media.
+git archive "$sha:app" --prefix=app/ | tar -xf - -C "$work/source"
+git archive "$sha:theater" --prefix=theater/ -- '*.js' 'exam/*.webp' 'engagement/*.webp' | tar -xf - -C "$work/source"
 # Sign only artifacts built by the release workflow at the exact pushed revision.
 run_url=$(gh workflow run native.yml --ref main -f platform=all -f patch="$patch")
 echo "$run_url"
