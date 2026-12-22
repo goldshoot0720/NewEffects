@@ -15541,75 +15541,75 @@
  "watanare": [
   {
    "file": "watanare-0.png",
-   "w": 363,
-   "h": 892,
-   "headX": 171,
-   "headY": 103,
+   "w": 815,
+   "h": 1983,
+   "headX": 400,
+   "headY": 230,
    "source": [
     0,
     0
    ],
-   "sheet": "cast/watanare-0.png",
+   "sheet": "live/redrawn-watanare-0.png",
    "intact": true,
    "name": "甘織れな子",
    "portrait": 995
   },
   {
    "file": "watanare-1.png",
-   "w": 393,
-   "h": 892,
-   "headX": 255,
-   "headY": 103,
+   "w": 848,
+   "h": 1906,
+   "headX": 499,
+   "headY": 218,
    "source": [
     0,
     0
    ],
-   "sheet": "cast/watanare-1.png",
+   "sheet": "live/redrawn-watanare-1.png",
    "intact": true,
    "name": "王塚真唯",
    "portrait": 996
   },
   {
    "file": "watanare-2.png",
-   "w": 342,
-   "h": 892,
-   "headX": 195,
-   "headY": 103,
+   "w": 792,
+   "h": 2043,
+   "headX": 412,
+   "headY": 233,
    "source": [
     0,
     0
    ],
-   "sheet": "cast/watanare-2.png",
+   "sheet": "live/redrawn-watanare-2.png",
    "intact": true,
    "name": "瀬名紫陽花",
    "portrait": 997
   },
   {
    "file": "watanare-3.png",
-   "w": 401,
-   "h": 892,
-   "headX": 152,
-   "headY": 103,
+   "w": 856,
+   "h": 1887,
+   "headX": 336,
+   "headY": 203,
    "source": [
     0,
     0
    ],
-   "sheet": "cast/watanare-3.png",
+   "sheet": "live/redrawn-watanare-3.png",
    "intact": true,
    "name": "琴紗月",
    "portrait": 998
   },
   {
    "file": "watanare-4.png",
-   "w": 551,
-   "h": 892,
-   "headX": 303,
-   "headY": 103,
+   "w": 1001,
+   "h": 1612,
+   "headX": 540,
+   "headY": 217,
    "source": [
     0,
     0
    ],
-   "sheet": "cast/watanare-4.png",
+   "sheet": "live/redrawn-watanare-4.png",
    "intact": true,
    "name": "小柳香穂",
    "portrait": 999

@@ -34,7 +34,7 @@ const ARTS = {
   koe: {"src":"assets/ref/cast/koe-0.png","crop":[0,0,117,346],"faces":[[73,40]]},
   bouquet: {"src":"assets/ref/cast/hasunosora-0.png","crop":[0,0,965,1674],"faces":[[587,207]]},
   marikowa: {"src":"assets/ref/cast/marikowa-1.png","crop":[0,0,287,892],"faces":[[141,103]]},
-  watanare: {"src":"assets/ref/cast/watanare-0.png","crop":[0,0,363,892],"faces":[[171,103]]},
+  watanare: {"src":"assets/ref/cast/watanare-0.png","crop":[0,0,815,1983],"faces":[[400,230]]},
   hasunosora: {"src":"assets/ref/cast/hasunosora-0.png","crop":[0,0,965,1674],"faces":[[587,207]]},
   // 氷菓：官方角色立繪的四人合圖（雪白的天光往下轉成琥珀色）
   kotenbu: {"src":"assets/ref/kotenbu/group.png","crop":[0,0,1920,1080],"faces":[[715,454],[1210,455],[243,268],[1716,270]]},
