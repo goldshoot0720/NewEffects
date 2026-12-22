@@ -52,6 +52,9 @@ const portraitSpans = {
   "dgc-0.png": 0.42,
   "dgc-1.png": 0.42,
   "dgc-2.png": 0.54,
+  "jikan-0.png": 0.46,
+  "jikan-1.png": 0.46,
+  "jikan-2.png": 0.46,
 };
 const tile = 96,
   cols = 16;

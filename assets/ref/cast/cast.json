@@ -10219,46 +10219,46 @@
  "jikan": [
   {
    "name": "九重りん",
-   "sheet": "live/jikan-12.png",
+   "sheet": "live/redrawn-jikan-0.png",
    "file": "jikan-0.png",
    "intact": true,
-   "w": 512,
-   "h": 719,
-   "headX": 270,
-   "headY": 164,
+   "w": 1076,
+   "h": 1500,
+   "headX": 580,
+   "headY": 357,
    "source": [
-    111,
-    4
+    0,
+    0
    ],
    "portrait": 660
   },
   {
    "name": "鏡黒",
-   "sheet": "live/jikan-12.png",
+   "sheet": "live/redrawn-jikan-1.png",
    "file": "jikan-1.png",
    "intact": true,
-   "w": 433,
-   "h": 717,
-   "headX": 225,
-   "headY": 167,
+   "w": 989,
+   "h": 1633,
+   "headX": 522,
+   "headY": 383,
    "source": [
-    868,
-    5
+    0,
+    0
    ],
    "portrait": 661
   },
   {
    "name": "宇佐美々",
-   "sheet": "live/jikan-12.png",
+   "sheet": "live/redrawn-jikan-2.png",
    "file": "jikan-2.png",
    "intact": true,
-   "w": 487,
-   "h": 718,
-   "headX": 226,
-   "headY": 163,
+   "w": 1049,
+   "h": 1539,
+   "headX": 521,
+   "headY": 357,
    "source": [
-    1568,
-    5
+    0,
+    0
    ],
    "portrait": 662
   }
