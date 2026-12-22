@@ -1,5 +1,5 @@
 // List the next unprocessed full-body cutouts, or import a reviewed batch.
-// node tools/redraw-cast.cjs [batch.json]
+// node tools/redraw-cast.cjs [batch.json | --wait | --finish]
 // Batch format: {"sheet-0.png":{"png":"/path/to/transparent.png","head":[0.5,0.13]}}
 const fs = require('node:fs');
 const path = require('node:path');
@@ -34,9 +34,8 @@ function pending() {
   console.log(ordered.size - todo.length, '/', ordered.size, 'groups reviewed');
   console.log(done, '/', members.size, 'unique cutouts reviewed');
   if (!todo.length) return;
-  // Resume a partially reviewed group first. Stable sort keeps gallery order for ties.
-  const priority = id => cast[id].some(reviewed) ? 0 : 1;
-  const [next] = todo.sort((a, b) => priority(a) - priority(b) || cast[a].length - cast[b].length);
+  // Follow cast.html from top to bottom. Skip already reviewed shared cutouts.
+  const [next] = todo;
   const remaining = cast[next].filter(m => !reviewed(m));
   console.log(next, remaining.length, 'of', cast[next].length, 'remaining');
   for (const m of remaining.slice(0, batchLimit)) console.log(m.file, m.name);
@@ -107,5 +106,16 @@ async function update(batchFile) {
   }
   pending();
 }
-if (process.argv[2]) update(process.argv[2]).catch(e => { console.error(e); process.exitCode = 1; });
+// Measure from completion, including failed requests, across batches and retries.
+const stamp = path.join(project, '.zwork', 'cast-redraw', 'last-finished');
+function waitForCooldown() {
+  const left = fs.existsSync(stamp) ? fs.statSync(stamp).mtimeMs + 65000 - Date.now() : 0;
+  if (left > 0) setTimeout(waitForCooldown, Math.min(65000, Math.ceil(left)));
+  else console.log('Ready for one image');
+}
+if (process.argv[2] === '--finish') {
+  fs.mkdirSync(path.dirname(stamp), {recursive: true});
+  fs.writeFileSync(stamp, new Date().toISOString() + '\n');
+} else if (process.argv[2] === '--wait') waitForCooldown();
+else if (process.argv[2]) update(process.argv[2]).catch(e => { console.error(e); process.exitCode = 1; });
 else pending();

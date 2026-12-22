@@ -15464,75 +15464,75 @@
  "marikowa": [
   {
    "file": "marikowa-0.png",
-   "w": 287,
-   "h": 892,
-   "headX": 138,
-   "headY": 103,
+   "w": 741,
+   "h": 2186,
+   "headX": 358,
+   "headY": 249,
    "source": [
     0,
     0
    ],
-   "sheet": "cast/marikowa-0.png",
+   "sheet": "live/redrawn-marikowa-0.png",
    "intact": true,
    "name": "北見彼方",
    "portrait": 990
   },
   {
    "file": "marikowa-1.png",
-   "w": 287,
-   "h": 892,
-   "headX": 141,
-   "headY": 103,
+   "w": 741,
+   "h": 2186,
+   "headX": 340,
+   "headY": 271,
    "source": [
     0,
     0
    ],
-   "sheet": "cast/marikowa-1.png",
+   "sheet": "live/redrawn-marikowa-1.png",
    "intact": true,
    "name": "千歳茉莉花",
    "portrait": 991
   },
   {
    "file": "marikowa-2.png",
-   "w": 337,
-   "h": 892,
-   "headX": 162,
-   "headY": 103,
+   "w": 786,
+   "h": 2058,
+   "headX": 374,
+   "headY": 255,
    "source": [
     0,
     0
    ],
-   "sheet": "cast/marikowa-2.png",
+   "sheet": "live/redrawn-marikowa-2.png",
    "intact": true,
    "name": "豊富紗雪",
    "portrait": 992
   },
   {
    "file": "marikowa-3.png",
-   "w": 288,
-   "h": 892,
-   "headX": 130,
-   "headY": 103,
+   "w": 740,
+   "h": 2188,
+   "headX": 348,
+   "headY": 264,
    "source": [
     0,
     0
    ],
-   "sheet": "cast/marikowa-3.png",
+   "sheet": "live/redrawn-marikowa-3.png",
    "intact": true,
    "name": "三笠心菜",
    "portrait": 993
   },
   {
    "file": "marikowa-4.png",
-   "w": 315,
-   "h": 892,
-   "headX": 148,
-   "headY": 103,
+   "w": 761,
+   "h": 2128,
+   "headX": 384,
+   "headY": 245,
    "source": [
     0,
     0
    ],
-   "sheet": "cast/marikowa-4.png",
+   "sheet": "live/redrawn-marikowa-4.png",
    "intact": true,
    "name": "日高新乃",
    "portrait": 994

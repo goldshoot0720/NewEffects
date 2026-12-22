@@ -33,7 +33,7 @@ const ARTS = {
   nagase: {"src":"assets/ref/cast/nagase-0.png","crop":[0,0,208,604],"faces":[[100,63]]},
   koe: {"src":"assets/ref/cast/koe-0.png","crop":[0,0,117,346],"faces":[[73,40]]},
   bouquet: {"src":"assets/ref/cast/hasunosora-0.png","crop":[0,0,965,1674],"faces":[[587,207]]},
-  marikowa: {"src":"assets/ref/cast/marikowa-1.png","crop":[0,0,287,892],"faces":[[141,103]]},
+  marikowa: {"src":"assets/ref/cast/marikowa-1.png","crop":[0,0,741,2186],"faces":[[340,271]]},
   watanare: {"src":"assets/ref/cast/watanare-0.png","crop":[0,0,815,1983],"faces":[[400,230]]},
   hasunosora: {"src":"assets/ref/cast/hasunosora-0.png","crop":[0,0,965,1674],"faces":[[587,207]]},
   // 氷菓：官方角色立繪的四人合圖（雪白的天光往下轉成琥珀色）
