@@ -50,7 +50,7 @@ function showPreview(button, play) {
   if (key) {
     previewTitle.textContent = title + button.querySelector('span').textContent;
     trailer.setAttribute('aria-label', previewTitle.textContent);
-    const revision = card.id === 'adventure' ? '?v=20261222-voiced' : key.startsWith('engagement-') ? '?v=20261222' : '?v=short-2';
+    const revision = card.id === 'adventure' ? '?v=20261222-voice5' : key.startsWith('engagement-') ? '?v=20261222' : '?v=short-2';
     trailer.poster = 'assets/promo/' + key + '.jpg' + revision;
     trailer.src = 'assets/promo/' + key + '.webm' + revision;
     save.href = trailer.src;

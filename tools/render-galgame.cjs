@@ -135,8 +135,10 @@ function encode(key, frames, duration) {
     '-f','s16le','-ar','24000','-ac','1','-i',key+'.pcm',
     '-filter_complex','[1:a]volume=0.22,afade=t=in:d=0.4,afade=t=out:st='+(duration-2)+':d=2[bed];'+
       '[2:a]aformat=channel_layouts=stereo[voices];[bed][voices]amix=inputs=2:duration=shortest:normalize=0,alimiter=limit=0.95:level=false[mix]',
-    '-map','0:v','-map','[mix]','-t',String(duration),'-vf','fps=5','-g','30',
-    '-c:v','libvpx-vp9','-threads','8','-row-mt','1','-tile-columns','2','-crf','30','-b:v','0',
+    '-map','0:v','-map','[mix]','-t',String(duration),'-g','30',
+    '-vf','fps=5,scale=1280:720:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p',
+    '-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',
+    '-c:v','libvpx-vp9','-threads','8','-row-mt','1','-tile-columns','1','-crf','30','-b:v','0',
     '-speed','5','-pix_fmt','yuv420p','-c:a','libopus','-b:a','128k',join(dir,key+'.webm')])
   run(['-i', join(dir,key+'.webm'), '-frames:v', '1', '-q:v', '2', output + '.jpg'])
   require('node:fs').copyFileSync(join(dir,key+'.webm'),output+'.webm')
