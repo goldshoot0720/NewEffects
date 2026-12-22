@@ -22,7 +22,7 @@
     12867, 13002,
   ]
   panels.push(...panels.slice(54, 60).map(frame => frame + repeatDelay), 13713, 13868)
-  const names = ['reunion', 'fortune', 'terms', 'rain', 'family', 'seat', 'promise', 'wedding', 'rewind', 'together', 'graduation', 'answer', 'desks', 'windfall', 'encounter', 'arrival', 'sigh']
+  const names = ['reunion', 'fortune', 'terms', 'rain', 'family', 'seat', 'promise', 'wedding', 'rewind', 'together', 'graduation', 'answer', 'desks', 'windfall', 'encounter', 'arrival', 'sigh', 'guests']
   const speakers = { Z: '芷萱', F: '鋒兄', P: '小企鵝', J: '江同學', W: '另一個女人', N: '旁白' }
   const openingChapters = [
     ['靠窗的位子', '高中畢業二十年，芷萱重回高一的教室。有人替她留了位子。', 'school', 'FZ', 'book', '畢業二十年'],
@@ -36,7 +36,7 @@
     ['一雙小鞋', '訂婚第一年買的小鞋，到了第六年，鞋底還跟新的一樣。', 'room', 'FZ', 'shoes', '第一年到第六年'],
     ['訂婚第七年', '七年了，兩人始終未能生育。鋒兄想當爸爸，在雨夜向芷萱提出退婚。', 'night', 'FZ', 'drink', '七年之約'],
     ['戒指留下了', '芷萱以為兩個人也能成家。她放下戒指，獨自走進雨裡。', 'city', 'Z', 'rings', '雨夜的決定'],
-    ['後來的她', '退婚後，鋒兄和另一名女子生了女兒。女兒還沒滿周歲，生母便離家了。', 'room', 'F', 'house', '退婚以後'],
+    ['後來的她', '退婚後，鋒兄和一位印尼籍女子生了女兒。女兒還沒滿周歲，生母便獨自回到了印尼。', 'room', 'F', 'house', '退婚以後'],
     ['父女倆', '從半夜餵奶到早上綁鞋帶，鋒兄獨自把女兒帶到上幼稚園。', 'room', 'FP', 'shoes', '爸爸學綁鞋帶'],
     ['多畫一個人', '芷萱在母校園遊會遇見鋒兄和小企鵝。小企鵝拿起蠟筆，在畫裡添上了芷萱。', 'garden', 'ZP', 'palette', '園遊會重逢'],
     ['第一排', '鋒兄向芷萱道歉。表演那天，她坐上小企鵝留給她的位子。', 'stage', 'FPZ', 'mic', '換我牽你的手'],
@@ -48,7 +48,7 @@
     ['回到 2027 年', ...openingChapters[0].slice(1)],
     ...openingChapters.slice(1),
     ['七年之內', '這回訂婚才到第三年，芷萱就帶回了超音波照片。鋒兄一口答應結婚。', 'room', 'FZ', 'shoes', '訂婚第三年'],
-    ['多一張桌子', '婚禮後，芷萱認出了擦肩而過的短髮女子。她輕聲說了句「祝兩位幸福」。後來小企鵝出生，靠窗的兩張桌子得再加一張了。', 'garden', 'WFZ', 'house', '寶寶出生'],
+    ['多一張桌子', '婚禮後，芷萱認出了擦肩而過的白髮女子。她輕聲說了句「祝兩位幸福」。後來小企鵝出生，靠窗的兩張桌子得再加一張了。', 'garden', 'WFZ', 'house', '寶寶出生'],
     ['小企鵝的全家福', '小企鵝還是穿著那件企鵝外套。這回，她把畫交給親生媽媽芷萱，還替她留了第一排的位子。', 'garden', 'FPZ', 'palette', '我們的女兒'],
     ['坐我們中間', '便當裡還是要有小番茄。爸爸又找不到位子，母女倆一起招手，叫他坐到中間。', 'room', 'FPZ', 'house', '一家三口'],
     ['回到 2007 年', '婚戒再轉一圈。高中畢業前夕，芷萱連紀念冊都沒拿就往九班跑。', 'school', 'Z', 'rings', '畢業前夕'],
@@ -101,9 +101,9 @@
     [3005, 3072, '我以為，你想跟我有個家。', '', 'Z'],
     [3080, 3185, '原來，少了孩子，兩個人就不算家了。', '', 'Z'],
     [3219, 3312, '我把戒指放回盒子，自己走回了家。', '', 'Z'],
-    [3365, 3447, '退婚以後，我和另一個女人在一起。', '', 'F'],
+    [3365, 3447, '退婚後，我和一位印尼籍女子交往。', '', 'F'],
     [3455, 3526, '後來，我們生了一個女兒。', '', 'F'],
-    [3534, 3650, '但是沒有想到，女兒還沒滿周歲，她媽媽就走了。', '', 'F'],
+    [3534, 3650, '女兒還沒滿周歲，她媽媽就獨自回到了印尼。', '', 'F'],
     [3656, 3725, '拉著行李箱，一去就沒回來。', '', 'F'],
     [3736, 3869, '我總算當上爸爸了。可是一到半夜，她哭，我也哭。', '', 'F'],
     [3893, 3993, '一個人帶她到上幼稚園，總算學會綁鞋帶了。', '', 'F'],
@@ -250,6 +250,17 @@
   const introFrames = 8 * fps
   const storyFrame = frame => frame + introFrames
   const fromStart = frame => frame === 0 ? 0 : storyFrame(frame)
+  // Keep the comic panels and the credits album tied to the original narration.
+  // Only the film cuts away to classmates, shoppers and guests.
+  const sequence = frames => ({ names, frames: frames.map(fromStart), camera: frames.map(frame => shots.get(frame)) })
+  const art = sequence(cuts)
+  insert(0,
+    [184, detail('guests', 0, .5, .45)],
+    [995, detail('guests', 1, .5, .43)],
+    [5061, detail('guests', 2, .5, .43)],
+    [5134, camera[23]],
+    [6769, detail('guests', 3, .5, .42)])
+  const movieArt = sequence([...shots.keys()].sort((a, b) => a - b))
   const openingEnd = storyFrame(cues[0][0]) - 1
   const longTitle = ['被高一同班同學未婚夫退婚的我，', '華麗轉身成功結婚變成拖油瓶的繼母，', '男主角是同一人物？！']
   const credits = {
@@ -488,13 +499,15 @@
     title: '退婚流',
     story: true,
     subtitle: '本篇與兩段平行時空　國語配音',
-    description: '本篇中，鋒兄與芷萱在訂婚第七年退婚。第一次穿越回 2027 年，兩人從同學會一路走到訂婚，這回芷萱生下了小企鵝。第二次穿越，芷萱回到 2007 年的畢業前夕，在九班教室向江同學亮出戒指，卻被趕來的鋒兄撞見。',
+    description: '本篇中，鋒兄與芷萱在訂婚第七年退婚。後來，鋒兄和一位印尼籍女子有了小企鵝。女兒還沒滿周歲，生母便獨自回到了印尼。第一次穿越回 2027 年，兩人從同學會一路走到訂婚，這回芷萱生下了小企鵝。第二次穿越，芷萱回到 2007 年的畢業前夕，在九班教室向江同學亮出戒指，卻被趕來的鋒兄撞見。',
     welcomeTitle: '歡迎收看　鋒兄劇場',
     release: 'pv-feng-engagement-2026-12-19-v7',
+    illustratedRelease: 'pv-feng-engagement-art-2026-12-22',
+    audioRevision: '20261222-feng-2',
     poster: ['reunion', 2],
     preview: 1.5,
     seconds: frames / fps,
     fps, bpm: 108, introFrames, openingEnd, panels: panels.map(fromStart), chapters, cues: timeline, speakers, cards, credits, drawCredits, drawDialogue,
-    art: { names, frames: cuts.map(fromStart), camera: cuts.map(frame => shots.get(frame)) },
+    art, movieArt,
   }
 })()

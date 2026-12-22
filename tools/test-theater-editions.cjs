@@ -150,8 +150,20 @@ for (const [, , line] of dialogue.slice(-3)) {
   assert(classroom.panels.some(panel => panel.endsWith(text)))
 }
 const father = books.engagement[4]
-assert(father.prose.includes(dialogue[36][2]))
-assert(father.panels.includes('鋒兄›' + dialogue[36][2]))
+for (const text of [father.prose, father.panels.join('')]) {
+  assert.match(text, /印尼籍.*還沒滿周歲/s)
+  assert.match(text, /獨自回到了印尼/)
+}
+for (const lang of ['en', 'ja', 'yue', 'nan', 'hak']) {
+  const film = films.engagement.withLanguage(lang)
+  const chapter = bookPages('engagement', film)[4]
+  const indonesia = /印尼|Indonesi|インドネシア/
+  for (const i of [38, 40]) {
+    assert.match(film.cues[i][2], indonesia)
+  }
+  for (const panel of chapter.panels.slice(0, 2)) assert.match(panel, indonesia)
+  assert.match(chapter.prose, indonesia)
+}
 const ending = books.engagement[14]
 for (const text of [ending.prose, ending.panels.join('')]) {
   assert.match(text, /我可是鋒兄的高一同班同學芷萱，/)

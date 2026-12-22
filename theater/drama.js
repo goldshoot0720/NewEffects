@@ -1,6 +1,7 @@
 // Shared eased crop for browser playback and offline Canvas exports.
 function paintTheaterPanel(c, film, sheet, frame, i) {
-  const { fps, seconds, width, art: { frames, camera } } = film
+  const { fps, seconds, width } = film
+  const { frames, camera } = film.movieArt || film.art
   const [, x, y, from, to, left, top, w, h] = camera[i]
   const elapsed = frame - frames[i]
   const u = Math.min(1, elapsed / ((frames[i + 1] ?? Math.ceil(seconds * fps)) - frames[i]))

@@ -20,6 +20,18 @@ assert(Math.abs(duration * fps - frames) < 1, 'soundtrack and pictures must end 
 assert.equal(panels.length, 70)
 assert.equal(art.frames.length, 91)
 assert.equal(art.camera.length, art.frames.length)
+// The film can cut to the guests without shifting a single narrated comic panel.
+const movie = film.movieArt
+assert.equal(movie.frames.length, movie.camera.length)
+assert(movie.frames.every((frame, i) => frame > (movie.frames[i - 1] ?? -1)))
+art.frames.forEach((frame, i) => assert.deepEqual(movie.camera[movie.frames.indexOf(frame)], art.camera[i]))
+const guests = movie.camera.filter(([sheet]) => movie.names[sheet] === 'guests')
+assert.deepEqual(Array.from(guests, shot => (shot[5] > .5 ? 1 : 0) + (shot[6] > .5 ? 2 : 0)), [0, 1, 2, 3])
+for (const lang of ['zh-TW', 'nan', 'hak', 'en', 'ja', 'yue']) {
+  const dubbed = film.withLanguage(lang)
+  assert.equal(dubbed.illustratedRelease, 'pv-feng-engagement-art-2026-12-22')
+  assert.deepEqual(dubbed.movieArt.frames, movie.frames)
+}
 assert.equal(cues.length, 132)
 assert.equal(chapters.length, 36)
 for (const i of [4, 21]) {
@@ -71,8 +83,8 @@ assert.equal(cards[3][0], panels[52])
 assert.equal(cards[4][1], credits.start)
 
 const text = (from, to) => cues.filter(([a]) => a >= from && a < to).map(cue => cue[2]).join('')
-assert.match(text(0, panels[32]), /我連續中了三次，每次十五萬！.*訂婚第七年.*退婚吧.*另一個女人.*女兒.*她媽媽就走了.*我願意當她的繼母.*我答應妳/)
-assert.equal(text(panels[17], panels[18]), '但是沒有想到，女兒還沒滿周歲，她媽媽就走了。拉著行李箱，一去就沒回來。')
+assert.match(text(0, panels[32]), /我連續中了三次，每次十五萬！.*訂婚第七年.*退婚吧.*印尼籍女子.*女兒.*她媽媽就獨自回到了印尼.*我願意當她的繼母.*我答應妳/)
+assert.equal(text(panels[17], panels[18]), '女兒還沒滿周歲，她媽媽就獨自回到了印尼。拉著行李箱，一去就沒回來。')
 const firstTimeline = text(panels[32], panels[52])
 assert.match(firstTimeline, /2027 年.*高中畢業二十年.*我連續中了三次，每次十五萬！.*訂婚.*做人成功.*我們結婚.*生下了小企鵝.*親媽/)
 assert.match(firstTimeline, /她漂亮嗎？沒有妳漂亮。.*成了她的親媽。/)
@@ -163,4 +175,21 @@ const titleContext = new Proxy({
 }, { get: (target, key) => target[key] ?? (() => {}) })
 film.drawDialogue(titleContext, 2, 2 * fps, 0, false, true)
 assert.deepEqual(strokes, [0, 0, 0], 'Keep shadows off the thread and ring outlines')
-console.log('退婚流', frames, 'frames,', art.frames.length, 'shots,', cues.length, 'lines')
+// The two lines about Indonesia belong to Feng. Do not paint a second location label.
+for (const lang of ['zh-TW', 'nan', 'hak', 'en', 'ja', 'yue']) {
+  const dub = film.withLanguage(lang)
+  for (const index of [38, 40]) {
+    const [frame, , line, , role] = dub.cues[index]
+    assert.equal(role, 'F')
+    for (const cc of [false, true]) {
+      const drawn = []
+      titleContext.fillText = (text, x, y) => {
+        assert.ok(y > 500, lang + ' unexpected upper caption')
+        drawn.push(text)
+      }
+      dub.drawDialogue(titleContext, frame / fps, frame, 17, cc, true)
+      assert.deepEqual(drawn, cc ? [dub.speakers.F, ...line.split('\n')] : [])
+    }
+  }
+}
+console.log('退婚流', frames, 'frames,', art.frames.length, 'comic panels,', movie.frames.length, 'shots,', cues.length, 'lines')

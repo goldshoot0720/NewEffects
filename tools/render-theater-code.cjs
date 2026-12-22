@@ -47,7 +47,7 @@ function createStage(id, paintings = null, album = paintings) {
 async function loadPanels(id) {
   const film = films[id]
   if (!film?.art) throw Error('Expected an illustrated episode: ' + id)
-  const { names, camera, frames } = film.art
+  const { names, camera, frames } = film.movieArt || film.art
   const sheets = await Promise.all(names.map(name => loadImage(path.join(root, 'theater', id, name + '.webp'))))
   const paint = (c, time) => {
     const frame = Math.floor(time * film.fps + .0001)

@@ -5,6 +5,7 @@ const download = document.querySelector('#download');
 const preview = document.querySelector('#preview');
 const previewTitle = document.querySelector('#previewTitle');
 const trailer = document.querySelector('#trailer');
+const routes = document.querySelector('#routes');
 const enlarged = document.querySelector('#enlarged');
 const save = preview.querySelector('.save');
 const trailers = [...document.querySelectorAll('[data-trailer]')];
@@ -14,10 +15,10 @@ function selectFilm(choice, play) {
   const name = choice.querySelector('span').textContent;
   const path = 'assets/promo/' + key;
   for (const button of choices) button.setAttribute('aria-pressed', String(button === choice));
-  if (film.getAttribute('src') !== path + '.webm?v=169-90') {
+  if (film.getAttribute('src') !== path + '.webm?v=169-90-20261222') {
     film.pause();
-    film.poster = path + '.jpg?v=169-90';
-    film.src = path + '.webm?v=169-90';
+    film.poster = path + '.jpg?v=169-90-20261222';
+    film.src = path + '.webm?v=169-90-20261222';
     film.setAttribute('aria-label', name);
     film.parentElement.classList.toggle('vertical', key === 'mobile');
     download.href = film.src;
@@ -38,7 +39,9 @@ for (const button of choices) {
 function showPreview(button, play) {
   const card = button.closest('article');
   const key = button.dataset.trailer;
-  const title = '《' + card.querySelector('h3').textContent + '》';
+  const name = card.querySelector('h3').textContent;
+  const title = card.id === 'adventure' ? name + ' · ' : '《' + name + '》';
+  routes.hidden = key !== 'galgame-walkthrough';
   film.pause();
   trailer.pause();
   trailer.hidden = !key;
@@ -47,7 +50,7 @@ function showPreview(button, play) {
   if (key) {
     previewTitle.textContent = title + button.querySelector('span').textContent;
     trailer.setAttribute('aria-label', previewTitle.textContent);
-    const revision = '?v=short-2';
+    const revision = card.id === 'adventure' ? '?v=20261222-voiced' : key.startsWith('engagement-') ? '?v=20261222' : '?v=short-2';
     trailer.poster = 'assets/promo/' + key + '.jpg' + revision;
     trailer.src = 'assets/promo/' + key + '.webm' + revision;
     save.href = trailer.src;
@@ -71,6 +74,23 @@ for (const button of document.querySelectorAll('.poster, [data-trailer]')) {
     showPreview(button, true);
   };
 }
+const routeButtons = [...routes.querySelectorAll('button')];
+function updateRoute() {
+  if (routes.hidden) return;
+  const active = routeButtons.findLast(button => trailer.currentTime >= Number(button.dataset.time));
+  for (const button of routeButtons) {
+    if (button === active) button.setAttribute('aria-current', 'step');
+    else button.removeAttribute('aria-current');
+  }
+}
+trailer.addEventListener('loadedmetadata', updateRoute);
+trailer.addEventListener('timeupdate', updateRoute);
+for (const button of routeButtons) {
+  button.onclick = () => {
+    trailer.currentTime = Number(button.dataset.time);
+    trailer.play().catch(() => {});
+  };
+}
 function closePreview() {
   trailer.pause();
   preview.close();
@@ -86,7 +106,7 @@ preview.addEventListener('close', () => {
   if (preview.open) return;
   trailer.pause();
   if (trailers.some(b => '#' + b.dataset.trailer === location.hash)) {
-    history.replaceState(null, '', '#previews');
+    history.replaceState(null, '', location.hash.startsWith('#galgame-') ? '#adventure' : '#previews');
   }
 });
 function fromHash() {

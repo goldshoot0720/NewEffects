@@ -1,5 +1,25 @@
 # NewEffects
 
+## 《退婚流》文字冒險遊戲
+
+[開始遊玩](https://neweffects.vercel.app/galgame.html) · [遊戲宣傳片](https://neweffects.vercel.app/about.html#galgame-promo) · [全流程通關影片](https://neweffects.vercel.app/about.html#galgame-walkthrough)
+
+二十年後的同學會，芷萱問鋒兄願不願意交往。你會把桌子併在一起，還是婉拒她？兩次選擇決定結局。點畫面或按空白鍵、Enter、→ 繼續，← 回上句，1 或 2 選擇，Esc 回主畫面。進度與結局相簿儲存在目前瀏覽器，國語配音和配樂〈幫妳留了位子〉預設開啟，右上角可分別切換。點「自動播放」或按 A，語音結束後自動接下一句，遇到選項就等你決定。點姓名旁的回轉箭頭可以重聽。
+
+<details>
+<summary>通關影片章節與四個結局（含劇透）</summary>
+
+| 時間 | 首次選擇 | 第二次選擇 | 結局 |
+| --- | --- | --- | --- |
+| 0:00 | 婉拒芷萱 | 去咖啡館 | 4　另一個女人（印尼籍） |
+| 2:37 | 婉拒芷萱 | 去九班 | 3　初戀江同學 |
+| 6:26 | 選擇芷萱 | 守著七年之約 | 1　小企鵝繼母芷萱 |
+| 11:27 | 選擇芷萱 | 轉動戒指 | 2　小企鵝媽媽芷萱 |
+
+在結局 4 和結局 1 的故事裡，小企鵝的生母是印尼籍。女兒未滿周歲時，她獨自回到了印尼。
+
+</details>
+
 ## NewEffects CLI
 
 在 macOS、Linux、Windows CMD 或 PowerShell 播放 333 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
@@ -106,7 +126,7 @@ neweffects
 
 ### 鋒兄劇場
 
-[下載 NewEffects 1.0.3](https://github.com/goldshoot0720/NewEffects/releases/tag/apps-v1.0.3) · [所有 App 發行版本](https://github.com/goldshoot0720/NewEffects/releases?q=apps-v) · [安裝與建置說明](app/README.md)
+[下載 NewEffects 1.0.4](https://github.com/goldshoot0720/NewEffects/releases/tag/apps-v1.0.4) · [所有 App 發行版本](https://github.com/goldshoot0720/NewEffects/releases?q=apps-v) · [安裝與建置說明](app/README.md)
 
 桌面版使用 Avalonia，提供 Windows x64、Linux x64 與 Apple Silicon Mac 版本。Android 提供原生 APK。iOS 採用 SwiftUI，提供模擬器版、Xcode 專案和未簽署的實機 IPA，iPhone 與 iPad 安裝前需自行簽署。兩部作品的繁中小說和漫畫可離線閱讀。原生 Android 和 iOS 提供 App 內影片、音樂和朗讀播放，播放時需要網路。
 
@@ -116,7 +136,7 @@ neweffects
 
 | 作品 | 配音與字幕 | 四語逐頁朗讀 | 下載 |
 | --- | --- | --- | --- |
-| 退婚流 | [國語](https://neweffects.vercel.app/theater.html?lang=zh-TW#engagement) · [台語](https://neweffects.vercel.app/theater.html?lang=nan#engagement) · [客語](https://neweffects.vercel.app/theater.html?lang=hak#engagement) · [英語](https://neweffects.vercel.app/theater.html?lang=en#engagement) · [日語](https://neweffects.vercel.app/theater.html?lang=ja#engagement) · [粵語](https://neweffects.vercel.app/theater.html?lang=yue#engagement) | [18 章小說](https://neweffects.vercel.app/theater.html?version=novel#engagement) · [18 頁漫畫](https://neweffects.vercel.app/theater.html?version=comic#engagement) | [國語、台語、客語、英語、日語與粵語版](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-engagement-2026-12-19-v7) |
+| 退婚流 | [國語](https://neweffects.vercel.app/theater.html?lang=zh-TW#engagement) · [台語](https://neweffects.vercel.app/theater.html?lang=nan#engagement) · [客語](https://neweffects.vercel.app/theater.html?lang=hak#engagement) · [英語](https://neweffects.vercel.app/theater.html?lang=en#engagement) · [日語](https://neweffects.vercel.app/theater.html?lang=ja#engagement) · [粵語](https://neweffects.vercel.app/theater.html?lang=yue#engagement) | [18 章小說](https://neweffects.vercel.app/theater.html?version=novel#engagement) · [18 頁漫畫](https://neweffects.vercel.app/theater.html?version=comic#engagement) | [新版圖片影片，六語配音](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-engagement-art-2026-12-22) |
 | 高考三級資訊處理榜首鋒兄小劇場 | [國語](https://neweffects.vercel.app/theater.html?lang=zh-TW#exam) · [台語](https://neweffects.vercel.app/theater.html?lang=nan#exam) · [客語](https://neweffects.vercel.app/theater.html?lang=hak#exam) · [英語](https://neweffects.vercel.app/theater.html?lang=en#exam) · [日語](https://neweffects.vercel.app/theater.html?lang=ja#exam) · [粵語](https://neweffects.vercel.app/theater.html?lang=yue#exam) | [16 章小說](https://neweffects.vercel.app/theater.html?version=novel#exam) · [16 頁漫畫](https://neweffects.vercel.app/theater.html?version=comic#exam) | [台語與客語](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-exam-voices-2026-12-19) · [多語影片、音訊與字幕](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-exam-languages-2026-12-19) |
 
 同一個瀏覽器會分別記住兩個劇場上次選的作品，以及手動選擇的配音、影片版本和清單篩選。直接開啟[劇場](https://neweffects.vercel.app/theater.html)時，會回到上次選的作品，從頭開始。指定作品、曲號、語言或版本的連結優先。
@@ -133,7 +153,7 @@ neweffects
 
 | 線上播放 | 故事 | MP4 下載 |
 | --- | --- | --- |
-| [退婚流](https://neweffects.vercel.app/theater.html#engagement) | 訂婚第七年，鋒兄和芷萱因沒能生育而退婚。多年後，小企鵝為芷萱留了第一排的位子。第一次回到 2027 年，重逢和訂婚一如當年，這回芷萱生下了小企鵝。戒指再一轉，芷萱回到 2007 年，在九班教室向江同學亮出戒指。 | [三版本、六語配音與配樂](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-engagement-2026-12-19-v7) |
+| [退婚流](https://neweffects.vercel.app/theater.html#engagement) | 訂婚第七年，鋒兄和芷萱因沒能生育而退婚。多年後，小企鵝為芷萱留了第一排的位子。第一次回到 2027 年，重逢和訂婚一如當年，這回芷萱生下了小企鵝。戒指再一轉，芷萱回到 2007 年，在九班教室向江同學亮出戒指。 | [新版圖片影片](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-engagement-art-2026-12-22) · [程式碼影片、Metal 與配樂](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-engagement-2026-12-19-v7) |
 | [高考三級資訊處理榜首鋒兄小劇場](https://neweffects.vercel.app/theater.html#exam) | 高考三級變成越野拉力賽，跟著名次和賽道看鋒兄如何超車。 | [程式碼](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-theater-code-2026-12-14)・[圖片與 Metal](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-theater-2026-12-14-v2) |
 | [ドライブイン鳥](https://neweffects.vercel.app/theater.html#tori) | 三位單車旅人循著炭火的香氣，走進佐賀路邊的烤雞小店。 | [三版本](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-drive-in-tori-story-zh) |
 | [イカの魂無駄にはしない](https://neweffects.vercel.app/theater.html#ika) | 老師傅咬下一口魷魚絲，想起小魷魚告別家鄉的那一天。 | [三版本](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-ika-no-tamashii-story-zh) |

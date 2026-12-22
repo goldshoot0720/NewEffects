@@ -4,6 +4,7 @@
 *.lrc
 !/audio/*.mp3
 !/theater/*/reading/*/*/*.mp3
+!/galgame/voice/*.mp3
 !/subtitles/*.srt
 
 .DS_Store

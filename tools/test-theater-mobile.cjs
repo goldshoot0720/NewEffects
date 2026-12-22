@@ -81,7 +81,10 @@ async function test(browser) {
   // A transient sheet failure must not silently change the user's selected edition.
   let attempts = 0
   await page.route('**/theater/engagement/sigh.webp*', route => ++attempts === 1 ? route.abort() : route.continue())
-  const retried = page.waitForResponse(response => response.url().endsWith('/engagement/sigh.webp?retry=1'))
+  const retried = page.waitForResponse(response => {
+    const url = new URL(response.url())
+    return url.pathname.endsWith('/engagement/sigh.webp') && url.searchParams.get('retry') === '1' && url.searchParams.has('v')
+  })
   const mix = page.waitForResponse(response => response.url().includes('/engagement/sound.m4a'))
   await page.goto(base + '/theater.html?version=art&lang=zh-TW&t=471.4#engagement')
   await page.waitForSelector('#play:enabled')

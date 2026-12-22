@@ -833,3 +833,7 @@ select:disabled {
   body:not(.story) #playlist { max-height: calc(var(--screen-height, 520px) - 56px); }
   body:not(.reading) .thumb { width: min(6.5vw, 110px); }
 }
+
+.story-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+#gameLink { color: var(--accent); background: var(--tint); padding: 10px 12px; border-radius: 8px; font: 650 15px/1.4 var(--system); text-decoration: none; }
+#gameLink:hover { text-decoration: underline; }

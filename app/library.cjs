@@ -35,7 +35,7 @@ if (process.argv.includes('--native')) {
     for (const language of ['zh-TW', 'nan', 'hak', 'en', 'ja', 'yue']) {
       const film = films[book.id].withLanguage(language)
       if (film.language !== language) throw Error('Missing movie language ' + language)
-      const tag = film.release || 'pv-feng-theater-2026-12-14-v2'
+      const tag = film.illustratedRelease || film.release || 'pv-feng-theater-2026-12-14-v2'
       const suffix = language === 'zh-TW' ? '' : '-' + language
       book.movies[language] = {
         url: `https://github.com/goldshoot0720/NewEffects/releases/download/${tag}/feng-${book.id}-illustrated${suffix}.mp4`,

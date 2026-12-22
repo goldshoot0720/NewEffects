@@ -9,7 +9,7 @@ async function check(page) {
   page.on('response', r=>{if(r.status()>=400)errors.push(r.url()+' '+r.status())});
   await page.goto(base);
   assert.deepEqual(await page.locator('.reels time').allTextContents(),['1:30','1:30','1:30']);
-  assert.equal(await page.locator('[data-trailer]').count(),6);
+  assert.equal(await page.locator('[data-trailer]').count(),8);
   assert.equal(await page.locator('.poster').count(),2);
   const stats = require('../about-stats.json');
   await page.waitForSelector('#total:not(:empty)');
@@ -23,12 +23,12 @@ async function check(page) {
       return video.currentTime>.02 && !video.paused && video.readyState>=2;
     },id,{timeout:15000});
     const [seconds,url,portrait] = await page.locator('#'+id).evaluate(el=>[el.duration,el.currentSrc,el.videoHeight>el.videoWidth]);
-    const expected = id==='film' ? 90 : {cinema:60,tv:30,dvd:15}[key.split('-')[1]];
+    const expected = id==='film' ? 90 : {cinema:60,tv:30,dvd:15,promo:30,walkthrough:1012}[key.split('-')[1]];
     assert.ok(Math.abs(seconds-expected)<.05,key+' length '+seconds);
     if (id==='trailer') {
       const time=page.locator('[data-trailer="'+key+'"] time');
       assert.equal(await time.getAttribute('datetime'),'PT'+expected+'S');
-      assert.equal(await time.textContent(),expected===60?'1:00':'0:'+expected);
+      assert.equal(await time.textContent(),Math.floor(expected/60)+':'+String(expected%60).padStart(2,'0'));
     }
     assert.ok(new URL(url).pathname.endsWith('/'+key+'.webm'));
     assert.equal(portrait,key==='mobile');
@@ -51,6 +51,7 @@ async function check(page) {
       canvas.width=96;
       canvas.height=54;
       const ctx=canvas.getContext('2d',{willReadFrequently:true});
+      ctx.imageSmoothingQuality='high';
       const pixels=image=>{
         ctx.drawImage(image,0,0,96,54);
         return ctx.getImageData(0,0,96,54).data;
@@ -101,6 +102,27 @@ async function check(page) {
       await page.locator('dialog[open]').waitFor({state:'detached'});
       assert.ok(await page.locator('#trailer').evaluate(el=>el.paused));
     }
+  }
+  assert.equal(await page.locator('#adventure .watch').getAttribute('href'),'galgame.html');
+  for (const key of ['galgame-promo','galgame-walkthrough']) {
+    await page.locator('[data-trailer="'+key+'"]').click();
+    await duration(key,'trailer');
+    await checkOpening(key,'trailer');
+    assert.equal(await page.locator('#routes').isVisible(),key==='galgame-walkthrough');
+    if (key==='galgame-walkthrough') {
+      const buttons=page.locator('#routes button');
+      assert.deepEqual(await buttons.locator('span').allTextContents(),['結局 4 0:00', '結局 3 2:37', '結局 1 6:26', '結局 2 11:27']);
+      assert.deepEqual(await buttons.locator('small').allTextContents(),['婉拒芷萱 → 去咖啡館', '婉拒芷萱 → 去九班', '選擇芷萱 → 守七年之約', '選擇芷萱 → 轉動戒指']);
+      for (const [i,t] of [0, 157, 386, 687].entries()) {
+        await buttons.nth(i).click();
+        await page.waitForFunction(t=>{
+          const v=document.querySelector('#trailer');
+          return !v.seeking && !v.paused && v.currentTime>=t && v.currentTime<t+3;
+        },t,{timeout:10000});
+      }
+    }
+    await page.keyboard.press('Escape');
+    await page.locator('dialog[open]').waitFor({state:'detached'});
   }
   for (const width of [1440,1180,1024,821,768,480,390,320]) {
     await page.setViewportSize({width,height:800});

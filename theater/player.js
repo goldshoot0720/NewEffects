@@ -11,7 +11,13 @@
     chapters = $('chapters'),
     lines = $('lines'),
     status = $('status')
-  const pathFor = (id, asset) => window.theaterMedia?.[id + '/' + asset] || 'theater/' + id + '/' + asset
+  function pathFor(id, asset) {
+    const key = id + '/' + asset
+    if (window.theaterMedia?.[key]) return window.theaterMedia[key]
+    const revision = asset.endsWith('.webp') && theaterFilms[id]?.illustratedRelease
+    const query = revision && location.protocol !== 'file:' ? '?v=' + encodeURIComponent(revision) : ''
+    return 'theater/' + key + query
+  }
   const readingMode = $('readingMode')
   const mobileCaption = $('mobileCaption')
   const landscape = matchMedia('(orientation: landscape) and (max-height: 520px)')
@@ -25,12 +31,12 @@
   function audioUrl(id) {
     const src = film.audio || pathFor(id, 'sound.m4a')
     if (!film.release || !src.startsWith('theater/') || location.protocol === 'file:') return src
-    return src + '?v=' + encodeURIComponent(film.release)
+    return src + '?v=' + encodeURIComponent(film.audioRevision || film.illustratedRelease || film.release)
   }
   const collection = release + 'pv-feng-theater-2026-12-14-v2/'
   const codeCollection = release + 'pv-feng-theater-code-2026-12-14/'
   const editionUrl = (id, type) => {
-    const tag = film.release
+    const tag = type === 'illustrated' ? film.illustratedRelease || film.release : film.release
     const base = tag ? release + tag + '/' : type === 'code' ? codeCollection : collection
     const suffix = film.language && film.language !== 'zh-TW' ? '-' + film.language : ''
     return base + 'feng-' + id + '-' + type + suffix + '.mp4'
@@ -220,10 +226,8 @@
   // Decode only the current and next shots, or the current and next pairs in the credits.
   function storyboard(id) {
     const cache = new Map()
-    const {
-      art: { names, frames, camera },
-      fps,
-    } = theaterFilms[id]
+    const { movieArt, art, fps } = theaterFilms[id]
+    const { names, frames, camera } = movieArt || art
     let current = -1, albumSheets = null
     function read(index) {
       if (!names[index] || cache.has(index)) return
@@ -238,7 +242,7 @@
           if (cache.get(index) !== image || images !== selectSheet) return
           if (!src.startsWith('theater/') || location.protocol === 'file:') throw error
           // A failed cached request can otherwise force a permanent switch to code.
-          image.src = src + '?retry=1'
+          image.src = src + (src.includes('?') ? '&' : '?') + 'retry=1'
           await image.decode()
         }
       }
@@ -416,6 +420,7 @@
     $('programFilter').value = !story && film.panels && list === 'episodes' ? 'episodes' : 'all'
     const section = story ? '鋒兄劇場' : '鋒兄音樂劇場'
     $('title').textContent = film.title
+    $('gameLink').hidden = key !== 'engagement'
     $('dub').hidden = !film.withLanguage
     language.value = film.language || 'zh-TW'
     const captionLanguage = film.spokenOnly ? 'zh-TW' : language.value
@@ -427,7 +432,7 @@
       const base = 'feng-' + key + '-' + film.language
       $('downloadAudio').href = audioUrl(key)
       $('downloadAudio').download = base + '.m4a'
-      $('downloadCaptions').href = release + film.release + '/' + base + '.srt'
+      $('downloadCaptions').href = release + (film.illustratedRelease || film.release) + '/' + base + '.srt'
     }
     $('program').textContent = section
     const lyrics = $('songLyrics')
