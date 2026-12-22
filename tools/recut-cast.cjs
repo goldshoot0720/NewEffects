@@ -5,9 +5,11 @@ const fs = require("node:fs"),
   path = require("node:path"),
   sharp = require("sharp");
 const root = path.resolve(__dirname, "../assets/ref/cast");
-const manifest = path.join(root, "cast.json");
-const cast = JSON.parse(fs.readFileSync(manifest));
 const portraitsOnly = process.argv[2] === "--portraits-only";
+// Batch redraws stage the new sprites and atlas before replacing the live files.
+const output = portraitsOnly && process.argv[3] ? process.argv[3] : root;
+const manifest = path.join(output, "cast.json");
+const cast = JSON.parse(fs.readFileSync(manifest));
 const sheets = portraitsOnly ? null : process.argv[2];
 // For raised hands, hats and long ponytails the topmost pixels are off-centre.
 // Locate these faces in normalized sprite coordinates for playlist thumbnails.
@@ -190,7 +192,8 @@ async function main() {
   for (const [key, items] of Object.entries(cast)) {
     if (key === "mirai") continue; // old composite, not a gallery cutout
     for (const m of items) {
-      const source = path.join(root, m.file);
+      const staged = path.join(output, m.file);
+      const source = output === root || fs.existsSync(staged) ? staged : path.join(root, m.file);
       if (!sheets && !portraitsOnly) {
         const image = await pixels(source);
         // Keep separate accessories; discard isolated specks below 0.002% of area.
@@ -199,7 +202,8 @@ async function main() {
         );
         await cut(m, image, parts);
       }
-      const center = portraitCenters[m.file];
+      // Redraws already have a reviewed face position in their new canvas.
+      const center = m.sheet === "live/redrawn-" + m.file ? null : portraitCenters[m.file];
       if (center) {
         m.headX = Math.round(m.w * center[0]);
         m.headY = Math.round(m.h * center[1]);
@@ -241,9 +245,9 @@ async function main() {
     .webp({ quality: 88 })
     .toBuffer();
   // Publish only after the encoder completes, even if a rebuild is interrupted.
-  const tmp = path.join(root, ".portraits-" + process.pid + ".webp");
+  const tmp = path.join(output, ".portraits-" + process.pid + ".webp");
   fs.writeFileSync(tmp, atlas);
-  fs.renameSync(tmp, path.join(root, "portraits.webp"));
+  fs.renameSync(tmp, path.join(output, "portraits.webp"));
   fs.writeFileSync(manifest, JSON.stringify(cast, null, 1) + "\n");
   console.log("Cutouts:", portraits.length);
 }

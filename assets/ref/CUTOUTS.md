@@ -1,8 +1,34 @@
 # 複雜場景去背與人物切圖
 
+## 全身圖分批重繪
+
+圖庫有 135 組、1,034 筆，合併共用檔案後為 1,022 張。從專案根目錄執行 `node tools/redraw-cast.cjs` 查看完成組數和張數。先接續未完的組別，再從人數最少的組別開始，同人數依圖庫順序處理。每批只處理一組，大組可分批。整組驗收後在 GitHub 提交一次，共用圖隨第一組同步更新，無須重複提交。舊版 `mirai` 合圖不計入。
+
+1. 先確認沒有其他批次執行。用 `mkdir .zwork/cast-redraw/active` 標示批次開始，結束或暫停時用 `rmdir .zwork/cast-redraw/active` 解除。若目錄已存在，先核對前一批是否仍在執行，避免重複生成。查閱 `.zwork/cast-redraw/` 的批次 JSON，繼續上次未匯入的圖。每批最多生成 9 張，含重試。
+2. 檢視原圖再逐張精修。一般比例可參考 `hasunosora-0.png` 的線條與光影，Q 版可參考 `jikan-0.png`。半身原圖須依角色補齊全身。比對原圖的五官、髮型、配件、服裝和姿勢，再檢查手指、頭頂、鞋底與透明邊緣。
+3. 每張驗收後記入當批 JSON。鍵為圖庫檔名，`png` 指向生成檔，`head` 是雙眼中央相對整張圖的橫向與縱向比例，從左上角起算。每批使用獨立檔名。下方為格式示例。
+
+```json
+{
+  "example-0.png": { "png": "/path/to/approved.png", "head": [0.52, 0.13] }
+}
+```
+
+4. 匯入需要 Node.js 和 sharp。若本機尚未安裝，可執行 `npm install --prefix .zwork/cast-redraw sharp`。以下指令以第三批為例。
+
+```sh
+export NODE_PATH="$PWD/.zwork/cast-redraw/node_modules${NODE_PATH:+:$NODE_PATH}"
+node tools/redraw-cast.cjs .zwork/cast-redraw/003.json
+node tools/test-full-body-cast.cjs
+node tools/test-playlist-portraits.cjs
+node tools/redraw-cast.cjs
+```
+
+5. 匯入工具會將原圖留在 `.zwork/cast-originals/`，更新直接引用切圖的 PV 封面、頭像圖集與 `cast.json`，保留 `intact`。在本機 `cast.html` 篩選本批組別，檢查縮圖、下載檔及對應的人物 PV。以清單的完成數為準，所有圖完成後停用排程。
+
 ## 音樂演出切圖
 
-圖庫共 81 組、709 張透明 PNG。前 205 張由內建 imagegen 參考專案角色重新繪製。前一批的 20 張與第二批的 140 張共用 53 張透明原圖。《gnosinA -ODYSSEY-》的六人各用一張透明原圖，依專輯封面由左至右、由上至下排列。《gnosinA》與《gnosinA -Beyond-》的 13 張立繪來自另外 5 張透明原圖。《紫雲寺家の子供たち》的卡片與飲料兩組造型、《Turkey!》的保齡球部及 KiRaRe 通學服合計 21 張立繪，來自 8 張透明原圖。〈Yes, We Are!!!〉的オルタンシア兩人與ステラマリス三人各用一張合圖，共五張獨立立繪。《自動販売機に生まれ変わった俺は迷宮を彷徨う》的 15 張立繪取自使用者提供的透明原圖，人物 PV 每組五位輪播，三張歌曲封面依ハッコン和ラッミス的原圖分別繪製。舊 mirai 合圖不列入圖庫。
+早期圖庫有 81 組、709 張透明 PNG。當時前 205 張由內建 imagegen 參考專案角色重新繪製。前一批的 20 張與第二批的 140 張共用 53 張透明原圖。《gnosinA -ODYSSEY-》的六人各用一張透明原圖，依專輯封面由左至右、由上至下排列。《gnosinA》與《gnosinA -Beyond-》的 13 張立繪來自另外 5 張透明原圖。《紫雲寺家の子供たち》的卡片與飲料兩組造型、《Turkey!》的保齡球部及 KiRaRe 通學服合計 21 張立繪，來自 8 張透明原圖。〈Yes, We Are!!!〉的オルタンシア兩人與ステラマリス三人各用一張合圖，共五張獨立立繪。《自動販売機に生まれ変わった俺は迷宮を彷徨う》的 15 張立繪取自使用者提供的透明原圖，人物 PV 每組五位輪播，三張歌曲封面依ハッコン和ラッミス的原圖分別繪製。舊 mirai 合圖不列入圖庫。
 
 《学園アイドルマスター》的 15 張半身立繪來自[官方角色頁](https://gakuen.idolmaster-official.jp/idol/)。曲目 101–105 的歌詞版顯示演唱者，人物版另列 15 位角色。兩版皆保留原圖的姿勢和比例。
 

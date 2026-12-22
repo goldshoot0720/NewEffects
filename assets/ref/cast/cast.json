@@ -15618,135 +15618,135 @@
  "hasunosora": [
   {
    "file": "hasunosora-0.png",
-   "w": 511,
-   "h": 892,
-   "headX": 327,
-   "headY": 103,
+   "w": 965,
+   "h": 1674,
+   "headX": 587,
+   "headY": 207,
    "source": [
     0,
     0
    ],
-   "sheet": "cast/hasunosora-0.png",
+   "sheet": "live/redrawn-hasunosora-0.png",
    "intact": true,
    "name": "日野下花帆",
    "portrait": 1000
   },
   {
    "file": "hasunosora-1.png",
-   "w": 345,
-   "h": 892,
-   "headX": 193,
-   "headY": 103,
+   "w": 796,
+   "h": 2033,
+   "headX": 507,
+   "headY": 260,
    "source": [
     0,
     0
    ],
-   "sheet": "cast/hasunosora-1.png",
+   "sheet": "live/redrawn-hasunosora-1.png",
    "intact": true,
    "name": "乙宗梢",
    "portrait": 1001
   },
   {
    "file": "hasunosora-2.png",
-   "w": 408,
-   "h": 892,
-   "headX": 220,
-   "headY": 103,
+   "w": 864,
+   "h": 1871,
+   "headX": 432,
+   "headY": 229,
    "source": [
     0,
     0
    ],
-   "sheet": "cast/hasunosora-2.png",
+   "sheet": "live/redrawn-hasunosora-2.png",
    "intact": true,
    "name": "百生吟子",
    "portrait": 1002
   },
   {
    "file": "hasunosora-3.png",
-   "w": 334,
-   "h": 892,
-   "headX": 144,
-   "headY": 103,
+   "w": 783,
+   "h": 2067,
+   "headX": 253,
+   "headY": 242,
    "source": [
     0,
     0
    ],
-   "sheet": "cast/hasunosora-3.png",
+   "sheet": "live/redrawn-hasunosora-3.png",
    "intact": true,
    "name": "村野さやか",
    "portrait": 1003
   },
   {
    "file": "hasunosora-4.png",
-   "w": 333,
-   "h": 892,
-   "headX": 193,
-   "headY": 103,
+   "w": 782,
+   "h": 2070,
+   "headX": 483,
+   "headY": 234,
    "source": [
     0,
     0
    ],
-   "sheet": "cast/hasunosora-4.png",
+   "sheet": "live/redrawn-hasunosora-4.png",
    "intact": true,
    "name": "夕霧綴理",
    "portrait": 1004
   },
   {
    "file": "hasunosora-5.png",
-   "w": 371,
-   "h": 892,
-   "headX": 178,
-   "headY": 103,
+   "w": 824,
+   "h": 1962,
+   "headX": 364,
+   "headY": 251,
    "source": [
     0,
     0
    ],
-   "sheet": "cast/hasunosora-5.png",
+   "sheet": "live/redrawn-hasunosora-5.png",
    "intact": true,
    "name": "徒町小鈴",
    "portrait": 1005
   },
   {
    "file": "hasunosora-6.png",
-   "w": 628,
-   "h": 892,
-   "headX": 207,
-   "headY": 103,
+   "w": 1068,
+   "h": 1511,
+   "headX": 366,
+   "headY": 198,
    "source": [
     0,
     0
    ],
-   "sheet": "cast/hasunosora-6.png",
+   "sheet": "live/redrawn-hasunosora-6.png",
    "intact": true,
    "name": "大沢瑠璃乃",
    "portrait": 1006
   },
   {
    "file": "hasunosora-7.png",
-   "w": 374,
-   "h": 892,
-   "headX": 221,
-   "headY": 103,
+   "w": 828,
+   "h": 1954,
+   "headX": 455,
+   "headY": 241,
    "source": [
     0,
     0
    ],
-   "sheet": "cast/hasunosora-7.png",
+   "sheet": "live/redrawn-hasunosora-7.png",
    "intact": true,
    "name": "藤島慈",
    "portrait": 1007
   },
   {
    "file": "hasunosora-8.png",
-   "w": 437,
-   "h": 892,
-   "headX": 175,
-   "headY": 103,
+   "w": 893,
+   "h": 1809,
+   "headX": 315,
+   "headY": 250,
    "source": [
     0,
     0
    ],
-   "sheet": "cast/hasunosora-8.png",
+   "sheet": "live/redrawn-hasunosora-8.png",
    "intact": true,
    "name": "安養寺姫芽",
    "portrait": 1008
