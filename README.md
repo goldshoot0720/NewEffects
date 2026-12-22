@@ -6,15 +6,17 @@
 
 二十年後的同學會，芷萱問鋒兄願不願意交往。你會把桌子併在一起，還是婉拒她？兩次選擇決定結局。點畫面或按空白鍵、Enter、→ 繼續，← 回上句，1 或 2 選擇，Esc 回主畫面。進度與結局相簿儲存在目前瀏覽器，國語配音和配樂〈幫妳留了位子〉預設開啟，右上角可分別切換。點「自動播放」或按 A，語音結束後自動接下一句，遇到選項就等你決定。點姓名旁的回轉箭頭可以重聽。
 
+[原著小說](https://neweffects.vercel.app/theater.html?version=novel&lang=zh-TW&page=1#engagement)裡，兩道雨痕正往窗框滑。芷萱猜左邊的會先到，鋒兄卻在這時開了口。遊戲沿用原片 132 句國語錄音，另有 31 頁可收進回憶手帳。遇到新片段時，右上角的書本會亮起。點書本或按 M，便可重聽、用左右鍵翻頁，或從該頁繼續遊玩。改編自小說的頁面附原章節連結，遊戲原創段落則保留在手帳裡。
+
 <details>
 <summary>通關影片章節與四個結局（含劇透）</summary>
 
 | 時間 | 首次選擇 | 第二次選擇 | 結局 |
 | --- | --- | --- | --- |
 | 0:00 | 婉拒芷萱 | 去咖啡館 | 4　另一個女人（印尼籍） |
-| 2:37 | 婉拒芷萱 | 去九班 | 3　初戀江同學 |
-| 6:26 | 選擇芷萱 | 守著七年之約 | 1　小企鵝繼母芷萱 |
-| 11:27 | 選擇芷萱 | 轉動戒指 | 2　小企鵝媽媽芷萱 |
+| 3:08 | 婉拒芷萱 | 去九班 | 3　初戀江同學 |
+| 7:51 | 選擇芷萱 | 守著七年之約 | 1　小企鵝繼母芷萱 |
+| 15:00 | 選擇芷萱 | 轉動戒指 | 2　小企鵝媽媽芷萱 |
 
 在結局 4 和結局 1 的故事裡，小企鵝的生母是印尼籍。女兒未滿周歲時，她獨自回到了印尼。
 
@@ -153,7 +155,7 @@ neweffects
 
 | 線上播放 | 故事 | MP4 下載 |
 | --- | --- | --- |
-| [退婚流](https://neweffects.vercel.app/theater.html#engagement) | 訂婚第七年，鋒兄和芷萱因沒能生育而退婚。多年後，小企鵝為芷萱留了第一排的位子。第一次回到 2027 年，重逢和訂婚一如當年，這回芷萱生下了小企鵝。戒指再一轉，芷萱回到 2007 年，在九班教室向江同學亮出戒指。 | [新版圖片影片](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-engagement-art-2026-12-22) · [程式碼影片、Metal 與配樂](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-engagement-2026-12-19-v7) |
+| [退婚流](https://neweffects.vercel.app/theater.html#engagement) | 訂婚第七年，鋒兄和芷萱因沒能生育而退婚。多年後，小企鵝為芷萱留了第一排的位子。第一次回到 2027 年，重逢和訂婚一如當年，這回芷萱生下了小企鵝。戒指再一轉，芷萱回到 2007 年，在九班教室向江同學亮出戒指。 | [新版圖片影片](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-engagement-art-2026-12-22) · [新版程式碼影片、Metal 與遊戲影片](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-engagement-stage-2026-12-22) |
 | [高考三級資訊處理榜首鋒兄小劇場](https://neweffects.vercel.app/theater.html#exam) | 高考三級變成越野拉力賽，跟著名次和賽道看鋒兄如何超車。 | [程式碼](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-theater-code-2026-12-14)・[圖片與 Metal](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-feng-theater-2026-12-14-v2) |
 | [ドライブイン鳥](https://neweffects.vercel.app/theater.html#tori) | 三位單車旅人循著炭火的香氣，走進佐賀路邊的烤雞小店。 | [三版本](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-drive-in-tori-story-zh) |
 | [イカの魂無駄にはしない](https://neweffects.vercel.app/theater.html#ika) | 老師傅咬下一口魷魚絲，想起小魷魚告別家鄉的那一天。 | [三版本](https://github.com/goldshoot0720/NewEffects/releases/tag/pv-ika-no-tamashii-story-zh) |
@@ -163,6 +165,8 @@ neweffects
 《退婚流》的原創配樂〈幫妳留了位子〉用六個音串起重逢、女兒的邀請和婚禮，婚戒倒轉時旋律也跟著逆行。純配樂與影片等長，可下載 [M4A](https://github.com/goldshoot0720/NewEffects/releases/download/pv-feng-engagement-2026-12-19-v7/feng-engagement-score.m4a) 或 [無損 FLAC](https://github.com/goldshoot0720/NewEffects/releases/download/pv-feng-engagement-2026-12-19-v7/feng-engagement-score.flac)。
 
 ### 播放與切換版本
+
+《退婚流》的[程式碼影片](https://neweffects.vercel.app/theater.html?version=code&t=121#engagement)與 [Metal 版](https://neweffects.vercel.app/theater.html?version=metal&t=121#engagement)各自繪製角色、教室、毛線鞋和雨夜的行李箱，片尾由六個角色謝幕。[圖片影片](https://neweffects.vercel.app/theater.html?version=art&t=121#engagement)保留插畫分鏡和片尾相簿。
 
 在歌詞 PV 控制列選擇劇場，播放中可切換「程式碼影片」、「圖片影片」和「Metal」，接續目前進度。點選段落、歌詞或台詞即可跳轉。《請叫我的名字》的「開場與口白」可切換六種語言，日語演唱和繁中歌詞保持不變。
 

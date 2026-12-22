@@ -63,6 +63,12 @@ async function check(page, mobile) {
     assert.equal(choices.length, 0)
     assert.ok(await page.isVisible('#ending'))
     assert.equal(await page.innerText('#result'), titles[ending - 1])
+    const text = lines.join('')
+    assert.match(text, /桌肚裡塞.*開場白/)
+    if (ending === 1) assert.match(text, /撞翻番薯爐.*兩道水痕.*班表.*退婚吧.*右邊那道水.*紅傘.*蝴蝶結.*入場券.*兩倍的番茄.*裝睡/)
+    if (ending === 2) assert.match(text, /扶住了番薯爐.*另一隻手啦！.*兩雙大鞋.*正中爸爸的眼鏡/)
+    if (ending === 3) assert.match(text, /粉筆.*黑緞帶.*背帶.*走道.*藍墨水/)
+    if (ending === 4) assert.match(text, /甜醬油.*紅筆圈了兩遍.*印尼.*輪子/)
     if (ending === 4 || ending === 1) assert.match(lines.join(''), /回到(了)?印尼/)
     if (ending === 3) {
       assert.match(lines.join(''), /我想到的是初戀.*鋒兄，我喜歡你。.*九班也在同一天、同一地點.*我也喜歡妳。/)
@@ -140,12 +146,62 @@ async function voiceTest(page) {
   console.log(keys.length, 'voice clips decoded, default music, replay, auto and stop at choice OK')
 }
 
+async function journalTest(page) {
+  await page.goto(url)
+  await page.click('#start')
+  assert.ok(await page.isHidden('#notebook'))
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('a')
+  await page.keyboard.press('m')
+  await page.waitForSelector('#journal[open]')
+  assert.equal(await page.innerText('#folio'), '1 / 1')
+  assert.equal(await page.innerText('#memoryTitle'), '桌肚裡的傘')
+  assert.ok(await page.isDisabled('#later'))
+  assert.match(await page.getAttribute('#source','href'), /page=1#engagement$/)
+  await page.click('#listen')
+  await page.waitForFunction(() => journalAudio.currentTime > .15 && speech.paused && clip === 'umbrella')
+  await page.keyboard.press('Escape')
+  await page.waitForFunction(() => !journal.open && journalAudio.paused && !speech.paused && automatic)
+  await page.keyboard.press('a')
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('ArrowRight')
+  await page.click('#notebook')
+  assert.equal(await page.innerText('#folio'), '2 / 2')
+  await page.keyboard.press('ArrowLeft')
+  await page.click('#returnHere')
+  assert.equal(await page.evaluate(() => clip), 'umbrella')
+  // Before the notebook, reunion line 6 was Feng's reaction. New memories
+  // may shift its index but should never replace it in an old save.
+  await page.evaluate(() => localStorage.setItem(storageKey, JSON.stringify({current:{id:'reunion',index:6},unlocked:[3]})))
+  await page.reload()
+  await page.click('#resume')
+  assert.equal(await page.evaluate(() => clip), 'film-6')
+  assert.equal(await page.locator('#choices button').count(), 2)
+  await page.evaluate(() => read('step', scenes.step.lines.length - 1))
+  await page.reload()
+  await page.click('#resume')
+  assert.equal(await page.evaluate(() => clip), 'film-64')
+  assert.deepEqual(await page.evaluate(() => [...unlocked]), [3])
+  for (const id of ['ratih','step']) {
+    await page.evaluate(id => read(id, scenes[id].lines.findIndex(line => line[3] === 'wheels')), id)
+    await page.click('#notebook')
+    await page.click('#returnHere')
+    assert.equal(await page.evaluate(() => current.id), id)
+  }
+  console.log('Notebook, voice pause and resume, shared scene and save migration OK')
+}
+
 async function main() {
   const browser = await chromium.launch({channel: 'chrome', args: ['--mute-audio']})
   try {
     const player = await browser.newPage()
     await voiceTest(player)
     await player.close()
+    const journal = await browser.newPage()
+    await journalTest(journal)
+    await journal.close()
     for (const [width, height] of [[1280,720], [320,568], [390,844], [844,390]]) {
       const mobile = width < 1000
       const page = await browser.newPage({viewport: {width, height}, isMobile: mobile, hasTouch: mobile})

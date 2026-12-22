@@ -19,6 +19,42 @@ function movie(first, last) {
   })
 }
 
+// Insert a separate voiced page after the named recording. The last field links
+// to a one-based novel chapter. The café and reunion epilogues are game originals.
+const memories = new Map([
+  ['film-1', ['reunion0', '旁白', '芷萱差點把名字簽進緊急聯絡人那一欄。她一抬頭，鋒兄正把佔著椅子的傘往桌肚裡塞。', 'umbrella', '桌肚裡的傘', 1]],
+  ['film-3', ['reunion2', '旁白', '她一路上練習的開場白，是問他在哪裡上班。才一坐下，說出口的卻是另一件事。', 'greeting', '沒用上的開場白', 1]],
+  ['film-7', ['desks2', '旁白', '鋒兄推了兩次眼鏡，又偷偷推了一次桌子。硬幣還在他手上，兩張桌沿已經碰在一起。', 'seam', '桌沿的縫', 1]],
+  ['film-10', ['fortune0', '旁白', '頭一次中獎，鋒兄傳了照片。第二次，他打了電話。第三次，他從街尾跑回來，差點撞翻番薯爐。', 'stove', '第三次中獎', 2]],
+  ['film-16', ['windfall3', '旁白', '芷萱把大地瓜塞進他手裡。鋒兄騰出另一隻手，從口袋摸出一個紅絨盒。', 'velvet', '紅絨盒', 2]],
+  ['film-19', ['terms0', '旁白', '月曆上多了個十三月三十二日。鋒兄拿紅筆圈得太用力，連底下那一頁也沾了一點紅。', 'calendar', '十三月三十二日', 3]],
+  ['film-25', ['terms3', '旁白', '那雙米色毛線鞋一直躺在抽屜裡。芷萱擦過三次鞋盒上的灰，一次也沒洗過鞋。', 'dust', '鞋盒上的灰', 3]],
+  ['film-28', ['rain0', '旁白', '玻璃上有兩道水痕。芷萱盯著它們往下滑，猜左邊那道會先碰到窗框。', 'racing', '窗上的水痕', 4]],
+  ['film-29', ['rain1', '旁白', '她以為鋒兄又找到一家診所，伸手去拿包包裡下個月的班表。', 'shifts', '下個月的班表', 4]],
+  ['film-30', ['rain1', '旁白', '右邊那道水先到了。芷萱的手還停在包包裡。', 'droplet', '先到的那一滴', 4]],
+  ['film-33', ['rain3', '旁白', '走到第二個路口，芷萱才想起來。那把紅傘還在鋒兄那裡。', 'forgotten', '第二個路口', 4]],
+  ['film-37', ['family1', '旁白', '行李箱的輪子在樓梯上一階一階地磕。到了樓下，聲音就停了。', 'wheels', '樓梯上的輪聲', 5]],
+  ['film-40', ['family3', '旁白', '鋒兄把腳往椅子底下縮。兩隻鞋上的蝴蝶結，果然一大一小。', 'laces', '一大一小的蝴蝶結', 5]],
+  ['film-44', ['seat1', '旁白', '小企鵝在入場券背面畫了三個歪歪的方框，拿紅蠟筆把中間那格塗得滿滿的。', 'stub', '紅色的座位', 6]],
+  ['film-51', ['promise0', '旁白', '小企鵝堅持每顆小番茄都要切成兩半。照她的算法，這樣就能吃到兩倍的番茄。', 'tomatoes', '兩倍的番茄', 7]],
+  ['film-56', ['promise3', '旁白', '房間裡傳來一聲歡呼。鋒兄和芷萱這才知道，小企鵝一直在裝睡。', 'awake', '裝睡的孩子', 7]],
+  ['film-58', ['wedding0', '旁白', '叫號燈亮了。鋒兄還忙著替女兒擦掉嘴角的番茄汁，直到芷萱用手肘輕輕碰了他一下。', 'counter', '亮起的號碼燈', 8]],
+  ['film-66', ['rewind1', '旁白', '兩片花瓣擦過芷萱的鼻尖，飛回枝頭。小企鵝剛丟出去的捧花，也落回了她手裡。', 'petals', '飛回來的捧花', 9]],
+  ['film-75', ['desks3', '旁白', '這次，芷萱忍著笑，等他把桌子推過來。桌沿輕輕一碰，像有人敲了敲門。', 'knock', '像敲門的聲音', 10]],
+  ['film-78', ['fortune0', '旁白', '第三個星期五，鋒兄又從街尾跑了過來。芷萱早一步往旁邊站，順手扶住了番薯爐。', 'catch', '扶穩的番薯爐', 10]],
+  ['film-82', ['windfall2', '旁白', '戒指盒還沒拿出來，芷萱已經伸好了手。鋒兄愣了一下，把吃了一半的地瓜交給她。', 'wronghand', '伸錯的手', 10]],
+  ['film-90', ['terms2', '旁白', '這回，芷萱把小鞋擺在玄關，夾在兩雙大鞋中間。鋒兄每天下班，都會蹲下來把它們排整齊。', 'hallway', '玄關的三雙鞋', 11]],
+  ['film-102', ['together3', '旁白', '小企鵝踢了一下。才剛穿好的小鞋飛了出去，正中爸爸的眼鏡。', 'kick', '飛出去的小鞋', 12]],
+  ['film-105', ['seat1', '旁白', '入場券背面，還是那三個歪歪的方框。這回，小企鵝一開口，叫的就是媽媽。', 'crayon', '同一張入場券', 13]],
+  ['film-111', ['graduation0', '旁白', '芷萱攤開手，掌心多了一截粉筆。黑板上，值日生正擦掉畢業典禮的流程。', 'chalk', '掌心的粉筆', 14]],
+  ['film-113', ['graduation2', '旁白', '她一口氣跑過八間教室，黑緞帶一路往後飄。九班門邊，江同學手裡的筆都還沒蓋好。', 'ribbon', '九班門口', 14]],
+  ['film-120', ['arrival2', '旁白', '鋒兄的書包背帶扭了半圈。芷萱差點伸手去替他理好。', 'strap', '扭了半圈的背帶', 16]],
+  ['film-130', ['sigh2', '旁白', '芷萱慢慢放下戴著戒指的手。窗邊那兩張課桌中間，還隔著一條走道。', 'aisle', '兩張桌子之間', 18]],
+  ['coat', ['endings3', '旁白', '冰箱上還貼著一張食譜。甜醬油那三個字，拉蒂用紅筆圈了兩遍。', 'recipe', '甜醬油', 0]],
+  ['meet', ['routes0', '旁白', '紀念冊裡夾著一支沒蓋好的筆。江同學低頭看了看指尖，笑著把那點藍墨水擦掉。', 'bookmark', '指尖的藍墨水', 0]],
+  ['wronghand', ['windfall2', '芷萱', '另一隻手啦！', 'hand', '另一隻手', 10]],
+])
+
 const scenes = {
   reunion: {
     title: '靠窗的位子',
@@ -99,10 +135,45 @@ try { save = JSON.parse(localStorage.getItem(storageKey)) || {} } catch {}
 let voiced = save?.voiced !== false
 let soundtrack = save?.soundtrack !== false
 const unlocked = new Set(Array.isArray(save.unlocked) ? save.unlocked.filter(id => endings.some(e => e[0] === id)) : [])
+// Older saves used an index into the film-only script. Resolve the recording
+// before inserting pages so that loading never moves the player to a new line.
 let current = save.current
 if (!current || !Object.hasOwn(scenes, current.id) || !Number.isInteger(current.index) ||
-    current.index < 0 || current.index >= scenes[current.id].lines.length) current = null
+    current.index < 0) current = null
 
+const resumeKey = current && (current.key || scenes[current.id].lines[current.index]?.[3])
+const pages = new Map()
+for (const scene of Object.values(scenes)) {
+  const lines = []
+  for (let line of scene.lines) {
+    lines.push(line)
+    while (memories.has(line[3])) {
+      line = memories.get(line[3])
+      pages.set(line[3], line)
+      lines.push(line)
+    }
+  }
+  scene.lines = lines
+}
+if (current) {
+  const index = scenes[current.id].lines.findIndex(line => line[3] === resumeKey)
+  current = index < 0 ? null : { id: current.id, index, key: resumeKey }
+}
+
+// One memory can appear on two different routes. Return to the one the
+// player actually visited, even if the other route has never been unlocked.
+const collected = new Map()
+for (const entry of Array.isArray(save.pages) ? save.pages : []) {
+  if (!Array.isArray(entry)) continue
+  const [key, id] = entry
+  if (pages.has(key) && Object.hasOwn(scenes, id) && scenes[id].lines.includes(pages.get(key)))
+    collected.set(key, id)
+}
+const journal = $('journal')
+const journalAudio = new Audio()
+journalAudio.preload = 'none'
+const notebook = $('notebook')
+let bookmark = save.bookmark
 let timer
 function notify(message) {
   $('notice').textContent = message
@@ -112,7 +183,7 @@ function notify(message) {
 
 let warned = false
 function persist() {
-  try { localStorage.setItem(storageKey, JSON.stringify({ current, voiced, soundtrack, unlocked: [...unlocked] })) }
+  try { localStorage.setItem(storageKey, JSON.stringify({ current, voiced, soundtrack, pages: [...collected], bookmark, unlocked: [...unlocked] })) }
   catch {
     if (!warned) notify('無法儲存，進度只會保留到關閉此頁。')
     warned = true
@@ -129,7 +200,7 @@ let request = 0
 
 function scheduleNext() {
   clearTimeout(advanceTimer)
-  if (!automatic || reading || document.hidden || $('story').hidden || $('next').hidden) return
+  if (!automatic || reading || journal.open || document.hidden || $('story').hidden || $('next').hidden) return
   const silentDelay = Math.max(3000, 1000 + $('line').textContent.length * 180)
   advanceTimer = setTimeout(next, played ? 900 : silentDelay)
 }
@@ -144,10 +215,10 @@ function setAuto(enabled) {
 }
 
 function playVoice() {
-  if (!reading || document.hidden || $('gallery').open) return
+  if (!reading || document.hidden || journal.open || $('gallery').open) return
   const id = request
   speech.play().catch(() => {
-    if (id !== request || document.hidden || $('gallery').open) return
+    if (id !== request || document.hidden || journal.open || $('gallery').open) return
     reading = false
     notify('語音載入失敗，請點重播再試一次。')
     scheduleNext()
@@ -190,6 +261,7 @@ $('repeat').onclick = () => speak(clip)
 $('auto').onclick = () => setAuto(!automatic)
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
+    journalAudio.pause()
     music.pause()
     clearTimeout(advanceTimer)
     speech.pause()
@@ -210,6 +282,11 @@ function art(frame) {
 let previousFrame
 function show(screen, title = '', frame) {
   $('game').dataset.screen = screen
+  $('game').dataset.weather = frame?.startsWith('rain') || frame === 'family1' || frame === 'endings2'
+    ? 'rain' : frame?.startsWith('rewind') ? 'rewind' : ''
+  notebook.hidden = !collected.size
+  $('novel').hidden = screen !== 'home' || !!collected.size
+  notebook.classList.toggle('marked', screen === 'story' && pages.has(current.key))
   for (const id of ['menu', 'theater', 'credit']) $(id).hidden = screen !== 'home'
   $('home').hidden = screen === 'home'
   $('chapter').textContent = title
@@ -241,7 +318,11 @@ function read(id, index = 0) {
   const scene = scenes[id]
   const [frame, name, line, recording] = scene.lines[index]
   const options = index === scene.lines.length - 1 && scene.choices
-  current = { id, index }
+  current = { id, index, key: recording }
+  if (pages.has(recording)) {
+    collected.set(recording, id)
+    bookmark = recording
+  }
   persist()
   show('story', scene.title, frame)
   playMusic()
@@ -303,6 +384,61 @@ function back() {
   decision(parent)
 }
 
+// The notebook only exposes scenes already read. Browsing or replaying a
+// memory must not overwrite a route in progress or advance the story clock.
+function turnPage(key) {
+  journalAudio.pause()
+  const id = collected.get(key)
+  const [frame, who, text, recording, title, chapter] = pages.get(key)
+  const { src, position } = art(frame)
+  const keys = [...collected.keys()]
+  const index = keys.indexOf(key)
+  $('memoryArt').style.backgroundImage = 'url("' + src + '")'
+  $('memoryArt').style.backgroundPosition = position
+  $('memoryChapter').textContent = scenes[id].title
+  $('memoryTitle').textContent = title
+  $('memoryText').textContent = text
+  $('folio').textContent = (index + 1) + ' / ' + keys.length
+  $('earlier').disabled = !index
+  $('later').disabled = index === keys.length - 1
+  $('earlier').onclick = () => turnPage(keys[index - 1])
+  $('later').onclick = () => turnPage(keys[index + 1])
+  $('source').hidden = !chapter
+  $('source').href = 'theater.html?version=novel&lang=zh-TW&page=' + chapter + '#engagement'
+  $('source').textContent = '讀小說第 ' + chapter + ' 章 ↗'
+  $('listen').hidden = !voiced
+  $('readerName').textContent = '重聽' + who
+  journalAudio.src = 'galgame/voice/' + recording + '.mp3'
+  $('returnHere').onclick = () => {
+    setAuto(false)
+    journalAudio.pause()
+    journal.close()
+    read(id, scenes[id].lines.indexOf(pages.get(key)))
+  }
+}
+notebook.onclick = () => {
+  clearTimeout(advanceTimer)
+  speech.pause()
+  turnPage(collected.has(bookmark) ? bookmark : [...collected.keys()].at(-1))
+  journal.showModal()
+}
+$('listen').onclick = () => {
+  journalAudio.currentTime = 0
+  journalAudio.play().catch(error => {
+    if (error.name !== 'AbortError') $('readerName').textContent = '載入失敗，點此重試'
+  })
+}
+$('closeJournal').onclick = () => journal.close()
+journal.onclose = () => {
+  journalAudio.pause()
+  if (speech.paused) playVoice()
+  scheduleNext()
+}
+journal.onkeydown = e => {
+  if (e.key === 'ArrowLeft') $('earlier').click()
+  if (e.key === 'ArrowRight') $('later').click()
+}
+
 function gallery() {
   speech.pause()
   $('photos').replaceChildren()
@@ -336,7 +472,8 @@ $('album').onclick = $('collection').onclick = gallery
 $('dismiss').onclick = () => $('gallery').close()
 $('gallery').onclose = () => { if (speech.paused) playVoice() }
 document.addEventListener('keydown', e => {
-  if (e.altKey || e.metaKey || e.ctrlKey || $('gallery').open) return
+  if (e.altKey || e.metaKey || e.ctrlKey || journal.open || $('gallery').open) return
+  if (e.key.toLowerCase() === 'm' && !e.repeat && !notebook.hidden) return notebook.click()
   if (e.key === 'Escape') return home()
   if ($('story').hidden) return
   if (e.key.toLowerCase() === 'a' && !e.repeat) return setAuto(!automatic)

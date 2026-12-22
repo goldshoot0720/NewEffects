@@ -22,6 +22,7 @@ enum Act { Sing, Wave, Point, Guitar, Jump, Bow, Strings, Cheer, Hold, Present }
 struct Cast {
   Draw &d;
   float t, beat, level;
+  bool reunion = false;
   static constexpr Color skin = 0xffdfc0, salmon = 0xff9a7f;
   // A tapered two-sided lock with an ink contour.
   void lock(P a, P b, P c, float width, Color color) {
@@ -70,7 +71,7 @@ struct Cast {
     const Color hues[] = {0x393044, 0x342837, 0x466ad2, 0x513044, 0xff7637, White,    0xe3d7ff, 0xd74338,
                           White,    0x27263a, 0x433145, 0x703a32, 0x938699, 0xd4b6aa, 0x665769, 0x96686c};
     Color hair = hues[id], lit = mix(hair, White, .22), dark = mix(hair, Ink, .4), face = cat ? White : skin;
-    if (!man && !cat && !red && !hood && id != Penguin) {
+    if (!man && !cat && !red && !hood && id != Penguin && !(reunion && (id == Sun || id == Dragon || id == Whale))) {
       d.box(0, 30, 176, 212, dark, 83, 5, Ink, hair);
       for (float s : {-1.f, 1.f})
         lock({s * 61, -17}, {s * (110 + 6 * wave), 74}, {s * 70, 153 + 5 * wave}, 21, hair);
@@ -162,6 +163,13 @@ struct Cast {
       d.curve({-5, -86}, {-36, -141}, {17, -133}, 4, hair);
       d.curve({17, -133}, {33, -123}, {18, -106}, 4, hair);
     }
+    if (reunion && id == Sun) {
+      ribbon(81, -36, .95f, 0x39233a, .45f);
+      for (float x : {81.f, 88.f}) {
+        d.seg({x, -37}, {x + wave * 3, 21}, 2, Gold);
+        d.disc(x + wave * 3, 22, 4, Gold, 1);
+      }
+    }
     if (id == Sun || id == Dragon) {
       for (int j = 0; j < 10; j++)
         d.disc(66 + std::cos(j * tau / 10) * 14, -46 + std::sin(j * tau / 10) * 14, 8,
@@ -247,6 +255,7 @@ struct Cast {
                                      : id == Yuru   ? 0x25395f
                                      : id == Dragon ? 0x9360ef
                                                     : Gold;
+    if (reunion && id == Sun) coat = 0x382837;
     Color trousers = girl || cat || id == Penguin ? 0x302a43 : 0x335580, hand = cat ? White : skin;
     float wave = std::sin(beat * .5f + phase + id * .54f), sway = std::cos(beat * .5f + phase + id * .54f),
           pulse = std::cos(beat + phase);
@@ -277,6 +286,8 @@ struct Cast {
               col, 3);
         }
     }
+    if (reunion && (id == Sun || id == Dragon || id == Whale))
+      d.box(0, 67, 174, 221, id == Sun ? 0xdb5822 : id == Dragon ? 0xc2adf2 : 0x486cbf, 78, 4);
     if (id == Whale || id == Dragon || id == Sun)
       for (float s : {-1.f, 1.f})
         for (int i = 0; i < 3; i++)
@@ -324,7 +335,12 @@ struct Cast {
       d.box(0, 136, 23, 16, Gold, 3);
       d.box(0, 136, 15, 9, Ink);
       d.poly({{-42, 69}, {0, 105}, {42, 69}}, White);
-      ribbon(0, 81, .76, accent);
+      if (reunion && id == Sun) {
+        for (int i = -4; i <= 4; ++i)
+          d.disc(11 * i, 96 - 6 * abs(i), 9, 0xffedd7, 1);
+        ribbon(0, 89, .72, Ink);
+        d.disc(0, 89, 8, Gold, 2);
+      } else ribbon(0, 81, .76, accent);
       d.disc(0, 110, 4, Gold);
       d.disc(0, 124, 4, Gold);
     } else if (id == Feng) {
@@ -404,7 +420,7 @@ struct Cast {
           d.box(0, 0, 17, 17, 0x505873, 4, 3);
         d.pop();
       }
-      if (mic) {
+      if (mic && !reunion) {
         d.push(wrist.x, wrist.y, 1, -s * .39f);
         d.box(0, 1, 15, 68, 0x59607a, 7, 3, Ink, 0x252538);
         d.oval(0, -32, 15, 19, 0xf7f0df, 3, Ink, 0x6b6882);

@@ -47,7 +47,8 @@
     art: ['圖片', (id) => editionUrl(id, 'illustrated')],
     metal: ['Metal', movie],
   }
-  const poster = (id) => 'theater/metal/' + id + '.webp'
+  const poster = (id) => 'theater/metal/' + id + '.webp' +
+    (theaterFilms[id].stageCast && location.protocol !== 'file:' ? '?v=' + theaterFilms[id].release : '')
   // Save the stable film IDs, so reordering the playlist won't change a selection.
   const preference = 'lyricfx:theater:'
   function saved(name) {
@@ -131,13 +132,13 @@
     const separate = captions && film.withLanguage && !film.spokenOnly && media === audio && (screen.clientWidth < 665 || landscape.matches)
     mobileCaption.hidden = !separate
     if (media === audio && render) {
-      if (film.credits && f >= film.credits.start) {
+      if (version === 'art' && film.credits && f >= film.credits.start) {
         images.album(frame, f)
       } else {
         render(t === 0 && media.paused && film.preview ? film.preview : t, captions && !separate)
         if (version === 'code') drawTheaterDetails(frame, film, t)
         drawVoiceCredit(frame, film, t)
-        if (film.credits && f >= film.credits.start - film.fps) images.prepareAlbum()
+        if (version === 'art' && film.credits && f >= film.credits.start - film.fps) images.prepareAlbum()
       }
     }
     const current = Math.max(
@@ -363,7 +364,7 @@
     }
     if (useVideo) return
     if (reading) return paint(true)
-    if ((version === 'art' || film.credits) && !images) images = storyboard(key)
+    if (version === 'art' && !images) images = storyboard(key)
     const picture = version === 'art' ? images : null
     render = picture && film.createScene
       ? film.createScene(frame, film, picture)

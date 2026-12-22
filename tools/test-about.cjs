@@ -23,7 +23,7 @@ async function check(page) {
       return video.currentTime>.02 && !video.paused && video.readyState>=2;
     },id,{timeout:15000});
     const [seconds,url,portrait] = await page.locator('#'+id).evaluate(el=>[el.duration,el.currentSrc,el.videoHeight>el.videoWidth]);
-    const expected = id==='film' ? 90 : {cinema:60,tv:30,dvd:15,promo:30,walkthrough:1012}[key.split('-')[1]];
+    const expected = id==='film' ? 90 : {cinema:60,tv:30,dvd:15,promo:30,walkthrough:1340}[key.split('-')[1]];
     assert.ok(Math.abs(seconds-expected)<.05,key+' length '+seconds);
     if (id==='trailer') {
       const time=page.locator('[data-trailer="'+key+'"] time');
@@ -111,9 +111,9 @@ async function check(page) {
     assert.equal(await page.locator('#routes').isVisible(),key==='galgame-walkthrough');
     if (key==='galgame-walkthrough') {
       const buttons=page.locator('#routes button');
-      assert.deepEqual(await buttons.locator('span').allTextContents(),['結局 4 0:00', '結局 3 2:37', '結局 1 6:26', '結局 2 11:27']);
+      assert.deepEqual(await buttons.locator('span').allTextContents(),['結局 4 0:00', '結局 3 3:08', '結局 1 7:51', '結局 2 15:00']);
       assert.deepEqual(await buttons.locator('small').allTextContents(),['婉拒芷萱 → 去咖啡館', '婉拒芷萱 → 去九班', '選擇芷萱 → 守七年之約', '選擇芷萱 → 轉動戒指']);
-      for (const [i,t] of [0, 157, 386, 687].entries()) {
+      for (const [i,t] of [0, 188, 471, 900].entries()) {
         await buttons.nth(i).click();
         await page.waitForFunction(t=>{
           const v=document.querySelector('#trailer');

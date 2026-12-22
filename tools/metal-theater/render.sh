@@ -47,7 +47,10 @@ render() {
   local bitrate=8500k
   local suffix=
   if [[ ( "$id" == engagement || "$id" == exam || "$id" == duet ) && -n "${DUB:-}" && "${DUB:-}" != zh-TW ]]; then suffix="-$DUB"; fi
-  if [[ -n "$suffix" || "$id" == duet ]]; then
+  if [[ "$id" == engagement ]]; then
+    sound=(-i "${audio:-theater/$id/sound.m4a}" -c:a copy)
+    bitrate=4200k
+  elif [[ -n "$suffix" || "$id" == duet ]]; then
     sound=(-i "$audio" -c:a copy)
   elif [[ -n "$audio" ]]; then
     sound=(-i "$audio" -c:a aac -b:a 224k)

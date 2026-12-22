@@ -21,7 +21,7 @@ if (process.env.DUB) {
   }
 }
 
-function createStage(id, paintings = null, album = paintings) {
+function createStage(id, paintings = null) {
   if (!Object.hasOwn(films, id)) throw Error('Unknown film ' + id)
   const film = films[id]
   if (process.env.DUB && film.withLanguage && film.language !== process.env.DUB) {
@@ -35,7 +35,7 @@ function createStage(id, paintings = null, album = paintings) {
   const audio = path.resolve(root, film.audio || 'theater/' + id + '/sound.m4a')
   const count = Math.ceil(film.seconds * film.fps)
   function draw(frame) {
-    if (film.credits && frame >= film.credits.start) return film.drawCredits(canvas, frame, album.sheet)
+    if (paintings && film.credits && frame >= film.credits.start) return film.drawCredits(canvas, frame, paintings.sheet)
     const t = frame / film.fps
     render(t, true)
     if (!paintings) drawTheaterDetails(canvas, film, t)
@@ -61,8 +61,7 @@ async function loadPanels(id) {
 async function renderFilm(id, dir) {
   const paintings = process.env.EDITION === 'art' ? await loadPanels(id) : null
   const edition = paintings ? 'illustrated' : 'code'
-  const album = paintings || (films[id].credits ? await loadPanels(id) : null)
-  const { canvas, draw, count, audio } = createStage(id, paintings, album)
+  const { canvas, draw, count, audio } = createStage(id, paintings)
   const { fps, title } = films[id]
   fs.mkdirSync(dir, { recursive: true })
   const suffix = films[id].language && films[id].language !== 'zh-TW' ? '-' + films[id].language : ''

@@ -8,14 +8,15 @@
   <meta name="description" content="二十年後的同學會，你還會替芷萱留位子嗎？扮演鋒兄，在《退婚流》文字冒險遊戲中走出四種結局。">
   <meta property="og:image" content="https://neweffects.vercel.app/galgame/hero.webp">
   <link rel="preload" as="image" href="galgame/hero.webp">
-  <link rel="stylesheet" href="galgame/game.css?v=4">
+  <link rel="stylesheet" href="galgame/game.css?v=5">
   <script>const theaterFilms = {}</script>
-  <script defer src="theater/engagement.js?v=20261222-feng-2"></script>
-  <script defer src="galgame/game.js?v=4"></script>
+  <script defer src="theater/engagement.js?v=20261222-3"></script>
+  <script defer src="galgame/game.js?v=5"></script>
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6q-4-3-10-2v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15M16 5v7l1.6-1.8L19 11V4"/></symbol>
     <symbol id="albums" viewBox="0 0 24 24"><rect x="6" y="3" width="15" height="15" rx="2"/><path d="M3 7v12q0 2 2 2h12M6 15l5-5 5 5 2-2 3 3"/><circle cx="16.5" cy="7.5" r="1"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
     <symbol id="collapse" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
@@ -35,6 +36,12 @@
       <a id="theater" href="theater.html?version=art#engagement"><svg class="reverse"><use href="#arrow"/></svg>鋒兄劇場</a>
       <button id="home" hidden><svg class="reverse"><use href="#arrow"/></svg>主畫面</button>
       <span id="chapter"></span>
+      <a id="novel" aria-label="閱讀原著小說" title="閱讀原著小說" href="theater.html?version=novel&amp;lang=zh-TW&amp;page=1#engagement" target="_blank" rel="noopener" hidden>
+        <svg><use href="#book"/></svg><span>原著小說</span>
+      </a>
+      <button id="notebook" aria-keyshortcuts="M" title="回憶手帳 (M)" aria-label="回憶手帳" aria-haspopup="dialog" hidden>
+        <svg><use href="#book"/></svg><span>回憶手帳</span>
+      </button>
       <button class="icon" id="voice" aria-label="關閉國語配音" title="關閉國語配音" aria-pressed="true">
         <svg><use href="#speaker"/><use id="waves" href="#soundOn"/></svg>
       </button>
@@ -93,6 +100,32 @@
     <div id="notice" role="status"></div>
     <noscript>請開啟 JavaScript 來遊玩《退婚流》。</noscript>
   </main>
+  <dialog id="journal" aria-labelledby="journalTitle">
+    <div class="bar">
+      <h2 id="journalTitle">回憶手帳</h2>
+      <button id="closeJournal" class="icon" aria-label="關閉手帳" autofocus><svg><use href="#close"/></svg></button>
+    </div>
+    <div class="spread">
+      <div class="print">
+        <div class="photo" id="memoryArt"></div>
+        <div id="memoryChapter"></div>
+      </div>
+      <div class="entry" aria-live="polite">
+        <h3 id="memoryTitle"></h3>
+        <p id="memoryText"></p>
+        <div class="links">
+          <button id="listen"><svg><use href="#speaker"/><use href="#soundOn"/></svg><span id="readerName"></span></button>
+          <a id="source" target="_blank" rel="noopener"></a>
+        </div>
+      </div>
+    </div>
+    <div class="pages">
+      <button id="earlier" aria-label="上一頁"><svg class="reverse"><use href="#arrow"/></svg></button>
+      <span id="folio"></span>
+      <button id="later" aria-label="下一頁"><svg><use href="#arrow"/></svg></button>
+      <button id="returnHere">從這裡繼續</button>
+    </div>
+  </dialog>
   <dialog id="gallery" aria-labelledby="albumTitle">
     <div class="bar"><h2 id="albumTitle">結局相簿</h2><button id="dismiss" aria-label="關閉相簿" class="icon"><svg><use href="#close"/></svg></button></div>
     <div id="photos"></div>

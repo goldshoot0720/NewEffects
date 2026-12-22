@@ -19,7 +19,7 @@ async function capture() {
   let time = 0
   try {
     const page = await browser.newPage({viewport: {width: 1600, height: 900}, reducedMotion: 'reduce'})
-    page.setDefaultTimeout(6000)
+    page.setDefaultTimeout(15000)
     await page.goto(url)
     await page.addStyleTag({content: `
       #choices button.chosen { background: #ffe1ac; border-color: #fff4db; color: #301b24; }
@@ -43,7 +43,7 @@ async function capture() {
         await document.fonts.ready
       })
       await page.screenshot({path: join(dir, file + '.jpg'), quality: 96})
-      const key = await page.evaluate(() => document.querySelector('#gallery').open ? '' : clip)
+      const key = await page.evaluate(() => document.querySelector('dialog[open]') ? '' : clip)
       const voice = file.endsWith('-choice') ? '' : key
       if (voice) {
         samples.set(voice, file)
@@ -81,6 +81,9 @@ async function capture() {
 
     await page.click('#dismiss')
     await page.click('#home')
+    await page.click('#notebook')
+    await snap('journal', 4)
+    await page.click('#closeJournal')
     await page.evaluate(() => {
       document.querySelector('#menu p').textContent = '兩次選擇，四個結局。換你決定。'
       document.querySelector('.actions').textContent = 'neweffects.vercel.app/galgame.html'
@@ -89,7 +92,7 @@ async function capture() {
     console.log({chapters, time})
     const teaser = [{file: 'route4-home', duration: 2}]
     let remaining = 28
-    for (const voice of ['film-2','film-4','film-5','confession','film-30','film-98','film-43','film-103']) {
+    for (const voice of ['film-2','film-4','film-5','confession','film-30','droplet','film-98','film-43']) {
       const duration = Math.ceil(decode(voice).length / 48000 * 5 + 2) / 5
       assert.ok(samples.has(voice))
       teaser.push({file: samples.get(voice), voice, duration})

@@ -47,6 +47,39 @@ void sceneSet(Show &s, const Scene &p, float drift) {
   float t = s.t;
   const auto &bg = p.setting;
   bool night = bg == "night", civic = bg == "civic", garden = bg == "garden", school = bg == "school";
+  if (school && s.reunion) {
+    // Low sun across the desks. The window and lamps move at different depths.
+    d.box(640, 360, 1280, 720, 0x9a4a3f, 0, 0, Ink, 0x2c1c31);
+    d.box(778, 254, 883, 379, 0x315359, 6, 16, 0xc88352, 0x1d283b);
+    d.box(778, 446, 924, 12, 0xffb870);
+    for (int j = 0; j < 6; ++j)
+      d.seg({406, 150 + j * 41.f}, {1150, 150 + j * 41.f}, 1, White, .11);
+    d.push(drift * .22f, 0);
+    d.box(132, 223, 345, 489, 0xab6c90, 0, 0, Ink, 0xffcf88);
+    d.disc(98, 242, 55, 0xffe4a4);
+    for (int i = 0; i < 14; ++i)
+      d.box(i * 26, 406, 30, 111 + 123 * rnd(i + 31), 0x86506a);
+    for (int i = 0; i < 4; ++i) d.box(6 + 99 * i, 234, 12, 480, 0x52283b);
+    d.box(139, 132, 338, 12, 0x52283b);
+    d.box(139, 469, 338, 16, 0xffbf79);
+    d.glow(98, 242, 354, 341, 0xffb65e, .72);
+    for (int i = 0; i < 4; ++i)
+      d.curve({271 + 15.f*i, -50}, {326 + 10.f*i, 210}, {244 + 21.f*i + 10*sin(t), 451}, 24, i%2 ? 0xffd0a4 : 0xffe7bf);
+    d.pop();
+    for (int i = 0; i < 16; ++i) {
+      float x = 80.f*i, y = 5 + 76*std::abs(sin(i*Pi/8));
+      d.seg({x, y}, {x+80, 5+76*std::abs(sin((i+1)*Pi/8))}, 3, 0x4a2634);
+      d.seg({x, y}, {x, y+13}, 3, 0x4a2634);
+      d.glow(x, y+16, 47, 47, 0xffae39, .55f+.14f*sin(t*2+i));
+      d.disc(x, y+16, 7, 0xffecb0);
+    }
+    for (int i = 0; i < 5; ++i) {
+      const float x = 84 + 282*i + drift*.55f;
+      d.box(x, 569, 238, 142, 0x6d3541, 7, 3, Ink, 0x291929);
+      d.box(x, 499, 259, 21, 0xffb46c, 6, 3, Ink, 0x994730);
+    }
+    return;
+  }
   if (bg == "stage" || bg == "studio") {
     s.marquee(bg == "studio" ? 2 : 1);
     for (int i = 0; i < 5; i++) {
@@ -85,14 +118,16 @@ void sceneSet(Show &s, const Scene &p, float drift) {
         d.pop();
       }
     } else if (s.f.backing.empty()) {
-      float x = night ? 987 : 219;
-      d.seg({x, 36}, {x, 346}, 6, Aqua);
-      for (int j = 0; j < 8; j++) {
-        float y = 96 + j * 43, w = 52 + j * 6;
-        d.poly({{x - w, y}, {x + w, y}, {x + w - 9, y + 42}, {x - w + 9, y + 42}},
-               j % 2 ? 0x2c798f : 0x326686, 3, 0x98eae1);
-        for (int k = -2; k <= 2; k++)
-          d.seg({x + 12 * k, y + 6}, {x + 12 * k, y + 34}, 3, night ? Gold : Aqua, .67);
+      if (!s.reunion) {
+        float x = night ? 987 : 219;
+        d.seg({x, 36}, {x, 346}, 6, Aqua);
+        for (int j = 0; j < 8; j++) {
+          float y = 96 + j * 43, w = 52 + j * 6;
+          d.poly({{x - w, y}, {x + w, y}, {x + w - 9, y + 42}, {x - w + 9, y + 42}},
+                 j % 2 ? 0x2c798f : 0x326686, 3, 0x98eae1);
+          for (int k = -2; k <= 2; k++)
+            d.seg({x + 12 * k, y + 6}, {x + 12 * k, y + 34}, 3, night ? Gold : Aqua, .67);
+        }
       }
       if (civic) {
         for (int i = -2; i <= 2; i++) {
@@ -289,6 +324,13 @@ void objectOfStory(Show &s, const Scene &p, float x, float y, float z, float tur
     d.arc(0, 0, 171, 48, -.75f, Pi + .75f, 11, Gold, 48);
     d.spark(171 * cos(t * 1.8f), 48 * sin(t * 1.8f), 23, White, t);
     d.pop();
+  } else if (o == "suitcase") {
+    for (float x : {-52.f, 52.f}) d.disc(x, 103, 13, Ink);
+    d.box(0, -91, 64, 64, 0x473042, 5, 8, White);
+    d.box(0, 16, 166, 163, 0xf4b46e, 17, 6, Ink, 0x995037);
+    for (float x : {-51.f, 51.f}) d.box(x, 16, 13, 159, 0x633542, 3);
+    d.box(0, 11, 76, 48, White, 5, 3);
+    d.box(0, 0, 72, 22, 0xe6424a);
   } else if (o == "shoes") {
     for (float side : {-1.f, 1.f}) {
       d.push(side * 82, 5, 1, side * (.12f + .03f * sin(b)));
@@ -491,16 +533,21 @@ void objectOfStory(Show &s, const Scene &p, float x, float y, float z, float tur
   d.pop();
 }
 void Show::episode() {
-  const auto &p = f.scenes[chapter];
-  const int n = int(p.cast.size());
   const int idx = int(std::upper_bound(f.panels.begin(), f.panels.end(), frame) - f.panels.begin()) - 1;
+  Scene p = f.scenes[chapter];
+  if (reunion && (idx == 16 || idx == 17)) {
+    p.cast = "FW";
+    p.prop = idx == 16 ? "shoes" : "suitcase";
+    if (idx == 17) p.setting = "night";
+  }
+  const int n = int(p.cast.size());
   const int first = f.panels[idx];
   const int next = idx + 1 < int(f.panels.size()) ? f.panels[idx + 1] : int(f.length * f.fps);
   const float progress = sat((frame - first) / float(max(1, next - first)));
   age = (frame - first) / float(f.fps);
   const bool title = (f.openingEnd ? frame < f.openingEnd : t < 3.1f) || (f.cards.empty() && t > f.length - 5 && !lyric);
   int angle = title ? 0 : (idx + 2 * chapter) % 5;
-  if (n > 2 || p.cast.find('J') != string::npos)
+  if (n > 2 || p.cast.find('J') != string::npos || (reunion && (idx == 16 || idx == 17)))
     angle = 0;
   const bool portrait = angle == 1 || angle == 3;
   const bool insert = angle == 4;
@@ -534,10 +581,17 @@ void Show::episode() {
     objectY = n > 2 ? 211 : 350;
     if (n > 2) objectSize = .5f;
   }
+  const bool gathering = reunion && (chapter == 0 || chapter == 17) && !portrait;
+  if (gathering) player(Kitty, 1174, 319, .78f, Wave, false, -1);
   for (int j = 0; j < n; j++) {
     if (portrait && j != speaking)
       continue;
     int member = role(p.cast[j]);
+    if (reunion) {
+      if (p.cast[j] == 'Z') member = Sun;
+      if (p.cast[j] == 'W') member = Dragon;
+      if (p.cast[j] == 'J') member = Whale;
+    }
     bool solo = j == speaking;
     float x = n > 2      ? 640 + (j - (n - 1) * .5f) * (n == 3 ? 357 : 278)
               : portrait ? (left ? 343 : 937)
@@ -556,6 +610,10 @@ void Show::episode() {
     }
     if (f.id == "engagement") {
       scale = (n > 2 ? .93f : portrait ? 1.38f : insert ? .94f : 1.12f) * (member == Penguin ? .79f : 1.f);
+      if (gathering) {
+        x = j ? 957 : 249;
+        scale = 1.38f;
+      }
       y = 581 - scale * 268;
     }
     if (insert)
@@ -574,6 +632,7 @@ void Show::episode() {
     else if (!solo && angle == 4)
       motion = Cheer;
     if (!f.backing.empty() && n > 2) motion = solo ? Sing : Wave;
+    if (gathering || (reunion && (idx == 16 || idx == 17))) motion = Hold;
     if (member == Bubu && p.prop == "crown")
       motion = Wave;
     if (!singing() && t > f.length - 3)
@@ -586,6 +645,16 @@ void Show::episode() {
   d.pop();
   if (!f.backing.empty()) {
     if (p.setting == "stage") lights(28, Gold, true);
+    return;
+  }
+  if (reunion) {
+    if ((idx >= 12 && idx <= 15) || idx == 17) {
+      for (int i = 0; i < 92; ++i) {
+        float x = rnd(9*i+4)*1320, y = fmod(rnd(i+38)*758 + t*735, 758.f)-35;
+        d.seg({x,y}, {x-6,y+29}, 1.6, 0xcbeaff, .32f);
+      }
+    }
+    if (p.setting == "school" || p.setting == "garden") lights(30, Gold, false);
     return;
   }
   if (frame < f.openingEnd) return;

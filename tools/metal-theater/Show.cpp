@@ -22,7 +22,7 @@ struct Show : Cast {
   float W, X, v = 0, age = 0, pulse, local;
   const Cue *lyric = nullptr;
   Show(Draw &draw, const Film &film, int i)
-      : Cast{draw, i / float(film.fps), 0, 0}, f(film), frame(i), W(f.width), X(W * .5f) {
+      : Cast{draw, i / float(film.fps), 0, 0, film.id == "engagement"}, f(film), frame(i), W(f.width), X(W * .5f) {
     float bpm = f.id == "duet"         ? 130
                 : f.id == "third-year" ? 101
                 : f.id == "gemini"     ? 96
@@ -354,6 +354,13 @@ struct Show : Cast {
         d.txt(f.albumSubtitle[j], X, 111 + j * 41, 32, 0xffe3bd, W - 110);
     d.txt(f.albumTitle, X, titleY, 56, 0xfff2d9, 700);
     for (int side : {-1, 1}) d.box(X + side * (f.wideTitle ? 475 : 273), titleY, f.wideTitle ? 190 : 250, 1.5f, 0xcc9671);
+    if (f.album.empty()) {
+      const int cast[] = {Kitty, Whale, Feng, Sun, Penguin, Dragon};
+      for (int j = 0; j < 6; ++j) {
+        float scale = cast[j] == Penguin ? .68f : .85f;
+        player(cast[j], 135 + 202*j, 512 - 268*scale, scale, Hold, false, j < 3 ? 1 : -1, false, j*.8f);
+      }
+    }
     for (int j = 0; j < count; ++j) {
       const auto &photo = f.album.at(first + j);
       (j ? d.secondPaintingIndex : d.paintingIndex) = photo.index;
@@ -375,7 +382,7 @@ struct Show : Cast {
     d.box(X, 360, W, 720, 0x110f20, 0, 0, Ink, 0, 1 - sat(edge));
   }
   void run() {
-    if (!f.album.empty() && frame >= f.albumStart) {
+    if (f.albumStep > 0 && frame >= f.albumStart) {
       album();
       return;
     }

@@ -12,19 +12,22 @@ if (!Object.hasOwn(films, id)) throw new Error('Unknown film ' + id)
 const film = films[id].withLanguage?.(process.env.DUB) ?? films[id]
 if (process.env.DUB && film.withLanguage && film.language !== process.env.DUB) throw Error('Unknown dub: ' + process.env.DUB)
 if (id === 'engagement') {
-  film.sheets = film.art.names
+  // Stage credits use the animated cast, never the picture edition sheets.
+  if (process.env.EDITION !== 'art') film.credits.images = []
   film.credits.castLine = film.credits.cast.join('　　')
   film.continueText = film.cues.find(c => c[5] === 'continue')[2]
   film.cues = film.cues.map(([a, b, text, aside, who]) => [a, b, text, aside || film.speakers[who], who])
 }
 if (process.env.EDITION === 'art') {
-  film.camera = film.art.camera
-  film.sheets = film.art.names
-  film.panels = film.art.frames
+  const picture = film.movieArt || film.art
+  film.camera = picture.camera
+  film.sheets = picture.names
+  film.panels = picture.frames
   delete film.details
   film.pictureMovie = true
 }
 delete film.art
+delete film.movieArt
 if (film.songCaptions) {
   // Preserve sub-frame timing of fast syllables in milliseconds.
   film.songCaptions = film.songCaptions.map(([a, b, jp, zh, times]) =>

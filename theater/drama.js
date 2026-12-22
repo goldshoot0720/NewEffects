@@ -29,6 +29,7 @@ function paintTheaterPanel(c, film, sheet, frame, i) {
 function createDramaRenderer(data, getSheet, tools) {
   const { c, actor, push, pop, panel, rect, oval, dot, path, line, grad, glow, star, label, flower } = tools
   const roles = { F: 1, T: 9, B: 8, K: 5, Z: 7, P: 0, Y: 7, W: 3, J: 3, H: 2, S: 4, D: 6 }
+  Object.assign(roles, data.stageCast)
   const { cos, sin, PI, max, min } = Math
   const ink = '#211738',
     paper = '#fff9e6',
@@ -54,7 +55,46 @@ function createDramaRenderer(data, getSheet, tools) {
     c.lineWidth = width
     c.stroke()
   }
+  function classroom(t) {
+    rect(0, 0, 1280, 720, grad(0, 0, 0, 720, '#a55639', '#2e1930'))
+    panel(335, 54, 895, 395, 9, grad(0, 60, 0, 445, '#375756', '#192739'), '#b8764d', 15)
+    for (let j = 0; j < 6; j++) line([390, 152 + j * 42, 1170, 152 + j * 42], '#fff9ed1a', 2)
+    rect(313, 445, 930, 11, '#ffc080')
+    rect(0, 0, 315, 450, grad(0, 0, 0, 360, '#965780', '#ff9c6e', '#ffe7aa'))
+    dot(90, 236, 56, '#ffefb9')
+    for (let j = 0; j < 13; j++) {
+      const y = 326 + 55 * sin(j * 5.2)
+      rect(j * 25, y, 27, 450 - y, '#834864')
+      for (let i = 0; i < 3; i++) rect(j * 25 + 6, y + 13 + 18 * i, 7, 9, '#ffc26e')
+    }
+    for (let j = 0; j < 4; j++) rect(j * 100, 0, 12, 451, '#572d38')
+    rect(0, 128, 315, 13, '#572d38')
+    rect(0, 449, 332, 16, '#f5a764')
+    glow(95, 235, 340, '#ffbc5cc9')
+    for (let i = 0; i < 4; i++) {
+      const x = 255 + 19 * i
+      line([x, -30, [x + 47, 253, x - 16 + 14 * sin(t), 432]], i % 2 ? '#ffe2bf' : '#edb587', 24)
+    }
+    for (let j = 0; j < 2; j++) {
+      const x = j * 640
+      line([x, 0, [x + 320, 150, x + 640, 0]], '#472537', 4)
+      for (let i = 0; i < 8; i++) {
+        const bx = x + 80 * i, y = 300 * (i / 8) * (1 - i / 8)
+        line([bx, y, bx, y + 14], '#512439', 3)
+        glow(bx, y + 18, 42 + 5 * cos(t * 2 + i), '#ffad48bf')
+        dot(bx, y + 18, 7, '#ffefbd')
+      }
+    }
+    for (let i = 0; i < 5; i++) {
+      const x = i * 282 - 43
+      panel(x + 8, 505, 240, 140, 6, '#612d31', ink, 4)
+      panel(x, 489, 256, 23, 6, grad(0, 489, 0, 512, '#ffb271', '#8f4233'), ink, 3)
+    }
+    for (let j = 0; j < 30; j++)
+      dot(630 + 615 * sin(26 * j + t * .08), (266 * j + 710 - (t * 15) % 710) % 710, 1 + j % 3, '#ffdc9180')
+  }
   function set(stage, t, beat) {
+    if (data.stageCast && stage === 'school') return classroom(t)
     const [top, sky, base] = palettes[stage]
     rect(0, 0, 1280, 720, grad(0, 0, 0, 545, top, sky))
     glow(640, 323, 520, '#ffcf9399')
@@ -93,7 +133,7 @@ function createDramaRenderer(data, getSheet, tools) {
         for (let j = 0; j < 12; j++) panel(370 + j * 46, 280, 25, 250, 11, paper)
         rect(330, 207, 620, 57, '#8d3d4e')
         rect(330, 207, 620, 6, yellow)
-      } else {
+      } else if (!data.stageCast) {
         line([786, 39, 786, 220], ink, 6)
         for (let j = 0; j < 8; j++) {
           const y = 101 + j * 56,
@@ -259,6 +299,13 @@ function createDramaRenderer(data, getSheet, tools) {
       line([-110, -28, [-264, 46, 264, 46, 110, -28]], yellow, 11)
       star(171 * cos(t * 1.8), 55 * sin(t * 1.8), 23, paper, t)
       pop()
+    } else if (name === 'suitcase') {
+      for (const x of [-52, 52]) dot(x, 103, 13, ink)
+      line([-31, -55, -31, -124, 31, -124, 31, -55], paper, 9)
+      panel(-83, -65, 166, 163, 17, grad(-83, 0, 83, 0, '#ca824b', '#f4b46e', '#995037'), ink, 6)
+      for (const x of [-51, 51]) line([x, -63, x, 95], '#633542', 13)
+      panel(-38, -13, 76, 48, 5, paper, ink, 3)
+      rect(-36, -11, 72, 22, '#e6424a')
     } else if (name === 'shoes') {
       for (const side of [-1, 1]) {
         push(side * 82, 5, 1, side * (.12 + .03 * sin(beat)))
@@ -452,11 +499,25 @@ function createDramaRenderer(data, getSheet, tools) {
       0,
       data.chapters.findLastIndex(([s]) => s <= t),
     )
-    const [, title, , stage, cast, object, detail] = data.chapters[sceneIdx]
+    let [, title, , stage, cast, object, detail] = data.chapters[sceneIdx]
     const shot = max(
       0,
       data.panels.findLastIndex((start) => start <= frame),
     )
+    if (!getSheet && data.credits && frame >= data.credits.start) {
+      return data.drawCredits(c.canvas, frame, null, () => {
+        const cast = 'KJFZPW'
+        for (let i = 0; i < cast.length; i++) {
+          const x = 135 + i * 202
+          actor(roles[cast[i]], x, 512, cast[i] === 'P' ? .65 : .86, 'wait', .8 * i, x < 640 ? 1 : -1)
+        }
+      })
+    }
+    if (data.stageCast && (shot === 16 || shot === 17)) {
+      cast = 'FW'
+      object = shot === 16 ? 'shoes' : 'suitcase'
+      if (shot === 17) stage = 'night'
+    }
     if (getSheet) {
       if (!getSheet(c, t)) return
       if (data.drawDialogue) return data.drawDialogue(c, t, frame, shot, cc, true)
@@ -486,7 +547,7 @@ function createDramaRenderer(data, getSheet, tools) {
       const n = cast.length,
         wide = n > 2,
         hero = shot % n
-      const focus = n === 1 || (!wide && shot % 3 === 1 && !cast.includes('J'))
+      const focus = n === 1 || (!wide && !(data.stageCast && shot === 16) && shot % 3 === 1 && !cast.includes('J'))
       const dialogue = data.speakers && data.cues.findLast(([start]) => start <= frame)
       const thinking = dialogue?.[4] === 'N' || (dialogue?.[3] && frame < dialogue[1])
       const lead = data.speakers
@@ -494,9 +555,11 @@ function createDramaRenderer(data, getSheet, tools) {
         : { 54: 'B', 58: 'T', 70: 'T', 74: 'F' }[data.track]
       const who = cast.includes(lead) ? cast.indexOf(lead) : hero
       const left = n === 1 ? shot % 4 !== 3 : who === 0
+      const gathering = data.stageCast && (sceneIdx === 0 || sceneIdx === 17) && !focus
+      if (gathering) actor(5, 1171, 533, .81, 'wait', 1, -1)
       for (let i = 0; i < n; i++) {
         if (focus && i !== who) continue
-        const x = wide
+        const x = gathering ? (i ? 948 : 243) : wide
           ? 640 + (i - (n - 1) / 2) * (n === 4 ? 275 : 349)
           : focus
             ? left
@@ -522,7 +585,7 @@ function createDramaRenderer(data, getSheet, tools) {
           roles[cast[i]],
           x,
           data.songCaptions ? 568 : wide ? 582 : focus ? 665 : 565,
-          data.speakers ? (wide ? .94 : focus ? 1.33 : 1.17) * (cast[i] === 'P' ? .77 : 1) : size,
+          gathering ? 1.45 : data.speakers ? (wide ? .94 : focus ? 1.33 : 1.17) * (cast[i] === 'P' ? .77 : 1) : size,
           data.speakers ? (i !== who || thinking ? 'wait' : 'speak') : pose,
           i * 0.81,
           x < 640 ? 1 : -1,
@@ -546,6 +609,7 @@ function createDramaRenderer(data, getSheet, tools) {
         drawStoryText(c, data, t, cc)
         return
       }
+      if (data.stageCast) return data.drawDialogue(c, t, frame, shot, cc, false)
       const width = min(970, max(460, detail.length * 32 + title.length * 27 + 130))
       panel(640 - width / 2, 22, width, 62, 31, ink, yellow, 3)
       label(title + '   /   ' + detail, 640, 53, 31, paper, null, 0, width - 48)

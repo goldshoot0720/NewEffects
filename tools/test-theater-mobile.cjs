@@ -95,6 +95,38 @@ async function test(browser) {
   assert.equal(await where('art').getAttribute('aria-pressed'), 'true')
   assert.match(await where('mobileCaption').innerText(), /難道要等到 2027 年，我才能當他的未婚妻/)
   await page.unroute('**/theater/engagement/sigh.webp*')
+  // Even with the artwork cached, the stage must draw its own scenes and curtain call.
+  await where('code').tap()
+  const drawn = await page.evaluate(() => {
+    const ctx = document.getElementById('frame').getContext('2d')
+    const original = ctx.drawImage
+    const seek = document.getElementById('seek')
+    const painted = []
+    ctx.drawImage = function (...args) {
+      painted.push(seek.value)
+      return original.apply(this, args)
+    }
+    try {
+      const { panels, fps, credits } = theaterFilms.engagement
+      for (const t of [...panels.map(f => (f + 1) / fps), 121, 127, credits.start / fps + 1, 516]) {
+        seek.value = t
+        seek.dispatchEvent(new Event('input'))
+      }
+    } finally {
+      ctx.drawImage = original
+    }
+    return painted
+  })
+  assert.deepEqual(drawn, [])
+  assert.match(await where('clock').innerText(), /^8:36 /)
+  assert.match(await where('downloadMetal').getAttribute('href'), /feng-engagement-code\.mp4$/)
+  // A missing video must never enter the illustrated edition.
+  await page.route('**/feng-engagement-metal.mp4', route => route.abort())
+  await where('metal').tap()
+  await page.waitForSelector('#code[aria-pressed="true"]')
+  assert.equal(await where('art').getAttribute('aria-pressed'), 'false')
+  assert.match(await where('clock').innerText(), /^8:36 /)
+  await page.unroute('**/feng-engagement-metal.mp4')
   await page.goto(base + '/theater.html?version=art&lang=zh-TW&t=466#engagement')
   await where('mobileCaption').waitFor({ state: 'visible' })
   await page.waitForFunction(() => document.getElementById('mobileCaption').textContent.includes('自說自話'))

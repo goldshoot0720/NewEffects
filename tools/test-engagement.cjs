@@ -1,6 +1,8 @@
-// Run from the repository root with Node and ffprobe.
+// Run from the repository root with Node, FFmpeg and ffprobe.
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
+const os = require('node:os')
+const path = require('node:path')
 const vm = require('node:vm')
 const { execFileSync } = require('node:child_process')
 
@@ -23,13 +25,41 @@ assert.equal(art.camera.length, art.frames.length)
 // The film can cut to the guests without shifting a single narrated comic panel.
 const movie = film.movieArt
 assert.equal(movie.frames.length, movie.camera.length)
+assert.deepEqual({ ...film.stageCast }, { Z: 4, W: 6, J: 2 })
 assert(movie.frames.every((frame, i) => frame > (movie.frames[i - 1] ?? -1)))
 art.frames.forEach((frame, i) => assert.deepEqual(movie.camera[movie.frames.indexOf(frame)], art.camera[i]))
 const guests = movie.camera.filter(([sheet]) => movie.names[sheet] === 'guests')
 assert.deepEqual(Array.from(guests, shot => (shot[5] > .5 ? 1 : 0) + (shot[6] > .5 ? 2 : 0)), [0, 1, 2, 3])
+// Verify the actual inputs consumed by the native renderer, including its credits.
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'engagement-'))
+try {
+  const out = path.join(temp, 'episode.json')
+  for (const edition of ['metal', 'art']) {
+    execFileSync(process.execPath, ['tools/metal-theater/prepare.cjs', 'engagement', out], {
+      env: { ...process.env, EDITION: edition, DUB: 'zh-TW' },
+    })
+    const stage = JSON.parse(fs.readFileSync(out, 'utf8'))
+    assert.equal(stage.credits.start, credits.start)
+    if (edition === 'metal') {
+      assert.equal(stage.sheets, undefined)
+      assert.equal(stage.camera, undefined)
+      assert.equal(stage.movieArt, undefined)
+      assert.equal(stage.credits.images.length, 0)
+      assert.deepEqual(stage.panels, Array.from(panels))
+    } else {
+      assert.deepEqual(stage.sheets, Array.from(movie.names))
+      assert.equal(stage.camera.length, movie.frames.length)
+      assert.equal(stage.credits.images.length, credits.images.length)
+    }
+  }
+} finally {
+  fs.rmSync(temp, { recursive: true, force: true })
+}
 for (const lang of ['zh-TW', 'nan', 'hak', 'en', 'ja', 'yue']) {
   const dubbed = film.withLanguage(lang)
   assert.equal(dubbed.illustratedRelease, 'pv-feng-engagement-art-2026-12-22')
+  assert.notEqual(dubbed.release, dubbed.illustratedRelease)
+  assert.deepEqual(dubbed.stageCast, film.stageCast)
   assert.deepEqual(dubbed.movieArt.frames, movie.frames)
 }
 assert.equal(cues.length, 132)

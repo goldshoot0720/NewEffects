@@ -278,7 +278,7 @@
   chapters.push([credits.start / fps, '片尾曲', '〈幫妳留了位子〉　編劇　鋒兄。使用 GPT-6.3 Astra 製作影片。', 'school', 'Z', 'rings', '幫妳留了位子'])
 
   // Canvas playback and both offline Canvas editions use the same album clock.
-  function drawCredits(canvas, frame, read) {
+  function drawCredits(canvas, frame, read, curtainCall) {
     const { credits } = this
     const { start, step, images, title, writer, production } = credits
     const elapsed = Math.min(frames - 1, frame) - start
@@ -315,7 +315,8 @@
       c.font = '500 32px "PingFang TC", sans-serif'
       credits.subtitle.forEach((line, i) => c.fillText(line, 640, 111 + i * 41, 1170))
     }
-    pair.forEach(([sheet, left, top, w, h], i) => {
+    if (curtainCall) curtainCall()
+    else pair.forEach(([sheet, left, top, w, h], i) => {
       const image = read(sheet)
       if (!image?.naturalWidth) return
       const x = pair.length === 1 ? 640 : i ? 938 : 342
@@ -390,14 +391,14 @@
     const opening = frame < openingEnd
     const title = opening || card
     c.save()
-    if (illustrated && shot >= 12 && shot <= 15) {
+    if ((shot >= 12 && shot <= 15) || (!illustrated && shot === 17)) {
       c.strokeStyle = '#cae5ff44'
       c.lineWidth = 1.6
       c.beginPath()
       for (let i = 0; i < 115; i++) {
         const y = (t * (590 + i % 5 * 136) + i * 137.5) % 810 - 45
         const x = (i * 743.8) % 1480 - y * .22
-        if (shot !== 15 && x > 270 && x < 1010) continue
+        if (shot < 15 && x > 270 && x < 1010) continue
         c.moveTo(x, y)
         c.lineTo(x - 4, y + 18)
       }
@@ -501,13 +502,15 @@
     subtitle: '本篇與兩段平行時空　國語配音',
     description: '本篇中，鋒兄與芷萱在訂婚第七年退婚。後來，鋒兄和一位印尼籍女子有了小企鵝。女兒還沒滿周歲，生母便獨自回到了印尼。第一次穿越回 2027 年，兩人從同學會一路走到訂婚，這回芷萱生下了小企鵝。第二次穿越，芷萱回到 2007 年的畢業前夕，在九班教室向江同學亮出戒指，卻被趕來的鋒兄撞見。',
     welcomeTitle: '歡迎收看　鋒兄劇場',
-    release: 'pv-feng-engagement-2026-12-19-v7',
+    release: 'pv-feng-engagement-stage-2026-12-22',
     illustratedRelease: 'pv-feng-engagement-art-2026-12-22',
     audioRevision: '20261222-feng-2',
     poster: ['reunion', 2],
     preview: 1.5,
     seconds: frames / fps,
     fps, bpm: 108, introFrames, openingEnd, panels: panels.map(fromStart), chapters, cues: timeline, speakers, cards, credits, drawCredits, drawDialogue,
+    // The stage editions use their own actors, sets and props, including the credits.
+    stageCast: { Z: 4, W: 6, J: 2 },
     art, movieArt,
   }
 })()
