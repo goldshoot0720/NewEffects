@@ -31,7 +31,7 @@ for sdk in iphonesimulator iphoneos; do
   test -s "$bundle/PrivacyInfo.xcprivacy"
   xcrun vtool -show-build "$bundle/NewEffects"
   if [[ "$sdk" = iphonesimulator ]]; then
-    xcrun lipo -verify_arch arm64 x86_64 "$bundle/NewEffects"
+    xcrun lipo "$bundle/NewEffects" -verify_arch arm64 x86_64
     codesign --force --sign - "$bundle"
     codesign --verify --strict "$bundle"
     ditto -c -k --keepParent --norsrc --noextattr "$bundle" "$out/NewEffects-ios-simulator-arm64.zip"
