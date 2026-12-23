@@ -504,7 +504,7 @@
     description: '本篇中，鋒兄與芷萱在訂婚第七年退婚。後來，鋒兄和一位印尼籍女子有了小企鵝。女兒還沒滿周歲，生母便獨自回到了印尼。第一次穿越回 2027 年，兩人從同學會一路走到訂婚，這回芷萱生下了小企鵝。第二次穿越，芷萱回到 2007 年的畢業前夕，在九班教室向江同學亮出戒指，卻被趕來的鋒兄撞見。',
     welcomeTitle: '歡迎收看　鋒兄劇場',
     release: 'pv-feng-engagement-stage-2026-12-22',
-    illustratedRelease: 'pv-feng-engagement-art-2026-12-22',
+    illustratedRelease: 'pv-feng-engagement-art-2026-12-24',
     audioRevision: '20261222-feng-2',
     poster: ['reunion', 2],
     preview: 1.5,
