@@ -998,7 +998,7 @@ function createConcertScene(canvas, data, paintings = null) {
       '#76943e',
       '#693e25',
     ]
-    function actor(id, x, y, z, pose = 'sing', phase = 0, dir = 1, expression = 'happy', energy = 1) {
+    function actor(id, x, y, z, pose = 'sing', phase = 0, dir = 1, expression = 'happy', energy = 1, reach = null) {
       const cat = id === 5 || id === 8,
         man = id === 1 || id === 9,
         hood = id === 0,
@@ -1016,11 +1016,11 @@ function createConcertScene(canvas, data, paintings = null) {
         idle = pose === 'wait',
         solo = ['sing', 'dance', 'jump', 'belt'].includes(pose),
         amp = energy * (idle ? 0.34 : 1),
-        hip = sin(rhythm * 0.5) * 8 * amp
-      const breathe = amp * (lift * 10 + 3 * sin(t * 2.5 + phase)),
+        hip = reach ? 0 : sin(rhythm * 0.5) * 8 * amp
+      const breathe = reach ? 42 - 12 * reach.pull : amp * (lift * 10 + 3 * sin(t * 2.5 + phase)),
         torso = man ? 1.12 : 1
       const nod = sin(rhythm * 0.5 + 0.45) * 0.068 * amp + (idle ? -0.115 : run ? 0.13 : 0),
-        tilt = run ? 0.2 : sin(rhythm * 0.5) * 0.057 * amp
+        tilt = reach ? .62 - .21 * reach.pull : run ? 0.2 : sin(rhythm * 0.5) * 0.057 * amp
       const headY = man ? -266 : -240,
         motion = sin(rhythm * 0.5 - 1.2) * amp
       push(x, y, z)
@@ -1063,6 +1063,12 @@ function createConcertScene(canvas, data, paintings = null) {
             (run ? max(0, d * bob) * 42 : jump ? (d === 1 ? 30 : 6) : max(0, d * sin(rhythm * 0.5)) * 12 * amp)
         let knee = (sx + tx) / 2 + 13 + 9 * lift,
           ky = (sy + ty) / 2 - abs(tx - sx) * 0.11
+        if (reach) {
+          tx = d * 42
+          ty = -13
+          knee = sx + 53 - 9 * reach.pull
+          ky = sy + d * 13
+        }
         let col = man ? '#476db2' : cat ? '#303149' : skin
         let leg = [sx, sy, knee, ky, tx, ty]
         line(leg, black, man || cat ? 39 : 28)
@@ -1406,6 +1412,13 @@ function createConcertScene(canvas, data, paintings = null) {
           wx = 83 + 12 * bob
           wy = -244 + 5 * cos(rhythm)
         }
+        if (reach) {
+          // Rotate the hand target back into the leaning torso's coordinates.
+          const dx = d > 0 ? (reach.x - x) / z : 35
+          const dy = d > 0 ? (reach.y - y) / z + 112 - breathe : 0
+          wx = dx * cos(tilt) + dy * sin(tilt)
+          wy = dy * cos(tilt) - dx * sin(tilt) - 108
+        }
         if (holder) {
           wx = -35
           wy = headY + 83 + 3 * bob
@@ -1416,7 +1429,10 @@ function createConcertScene(canvas, data, paintings = null) {
           bend = sqrt(max(0, 51 * 51 - len * len * 0.25))
         let ex = (sx + wx) * 0.5 - (dy * bend * d) / max(1, len),
           ey = (sy + wy) * 0.5 + (dx * bend * d) / max(1, len)
-        if (holder) {
+        if (reach && d < 0) {
+          ex = -65
+          ey = -132
+        } else if (holder) {
           ex = -73
           ey = -128
         } else if (idle) {

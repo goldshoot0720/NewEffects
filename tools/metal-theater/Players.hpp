@@ -242,8 +242,9 @@ struct Cast {
       d.seg({-64, 3.f * i}, {164, 3.f * i}, 1, White);
     d.pop();
   }
+  struct Reach { P hand; float pull; };
   void player(int id, float x, float y, float z, Act act = Sing, bool talking = true, float look = 0,
-              bool mad = false, float phase = 0) {
+              bool mad = false, float phase = 0, const Reach *reach = nullptr) {
     bool girl = id == Zhixuan || id == Sun || id == Dragon || id == Whale || id == Yuru || id == San ||
                 id == Aunt || id == Mother;
     bool cat = id == Kitty || id == Bubu;
@@ -261,6 +262,8 @@ struct Cast {
           pulse = std::cos(beat + phase);
     float jump = act == Jump ? std::pow(max(0.f, pulse), 2) * 40 : 0, bow = act == Bow ? .9f + .1f * wave : 0;
     float sign = look < 0 ? -1 : 1;
+    const float dip = reach ? 42 - 12 * reach->pull : 0;
+    const float lean = reach ? .62f - .21f * reach->pull : 0;
     d.oval(x, y + z * 270, 98 * z, 13 * z, 0x110922, 0, Ink, 0, .37);
     d.push(x, y - jump, z);
     if (id == Whale || id == Dragon) {
@@ -312,6 +315,11 @@ struct Cast {
       float step = (act == Jump ? 13 : 5) * wave * s;
       P knee = {s * 32 + step, 210.f + 3 * pulse}, foot = {s * 39, 251.f + min(0.f, step) * .6f};
       P hip = {s * 24 + wave * 5, 159};
+      if (reach) {
+        hip = {s * 24, 159 + dip};
+        knee = {hip.x + 53 - 9 * reach->pull, hip.y + s * 13};
+        foot = {s * 42, 251};
+      }
       for (int pass = 0; pass < 2; pass++) {
         float w = (girl ? 24 : 33) - 7 * pass;
         d.seg(hip, knee, w, pass ? (girl ? skin : trousers) : Ink);
@@ -324,7 +332,10 @@ struct Cast {
             girl ? 0x271e39 : 0xc8c4d4);
       d.seg({foot.x - 10, foot.y + 14}, {foot.x + 10, foot.y + 14}, 3, id == Penguin ? Gold : Ink);
     }
-    d.push(wave * 6, 4 * pulse + bow * 15, 1, .036f * wave + .08f * sign * bow);
+    if (reach)
+      d.push(159 * std::sin(lean), dip + 159 * (1 - std::cos(lean)), 1, lean);
+    else
+      d.push(wave * 6, 4 * pulse + bow * 15, 1, .036f * wave + .08f * sign * bow);
     d.box(0, 116, 118, 129, coat, 27, 4.5, Ink, mix(coat, Ink, .2));
     if (girl) {
       d.poly({{-48, 129}, {48, 129}, {79, 191}, {32, 200}, {-32, 200}, {-79, 191}}, coat, 4);
@@ -385,7 +396,7 @@ struct Cast {
     }
     float mouth = talking ? sat(.24f + .55f * level + .24f * std::sin(t * 31) + .12f * std::cos(43 * t)) : 0;
     bool blink = fract(t * .37f + id * .189f + phase) < .036f || act == Bow;
-    d.push(3 * wave, 2 * sway + bow * 35, 1, .065 * wave + look * .06f + bow * sign * .25f);
+    d.push(3 * wave, 2 * sway + bow * 35, 1, .065 * wave + look * .06f + bow * sign * .25f - .54f * lean);
     head(id, mouth, look, blink, mad, wave);
     d.pop();
     for (float s : {-1.f, 1.f}) {
@@ -403,9 +414,16 @@ struct Cast {
         wrist = {s * (118 + 11 * sway), 95 + wave * 40};
       if (act == Guitar)
         wrist = s > 0 ? P{100 + wave * 8, 130} : P{-42, 166 + 19 * std::sin(beat)};
+      if (reach) {
+        // Convert the book edge to torso space so the hand stays on the cover.
+        float dx = s > 0 ? (reach->hand.x - x) / z : 35;
+        float dy = s > 0 ? (reach->hand.y - y) / z - 159 - dip : 0;
+        wrist = {dx * std::cos(lean) + dy * std::sin(lean), 159 + dy * std::cos(lean) - dx * std::sin(lean)};
+      }
       P mid = (shoulder + wrist) * .5f;
       float bend = std::sqrt(max(0.f, 55 * 55 - (wrist - shoulder).len() * (wrist - shoulder).len() * .25f));
       P elbow = mid + P{.5f * s, .83f} * bend;
+      if (reach && s < 0) elbow = {-65, 135};
       for (int pass = 0; pass < 2; pass++) {
         d.seg(shoulder, elbow, 36 - 8 * pass, pass ? coat : Ink);
         d.seg(elbow, wrist, (girl || id == Tu ? 25 : 32) - 7 * pass,

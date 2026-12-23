@@ -9,8 +9,10 @@ const {films, bookPages} = vm.runInNewContext(program+'\n;({films:theaterFilms, 
 const entries = []
 for (const lang of ['zh-TW','en','ja','yue']) {
   for (const format of ['novel','comic']) {
-    for (const id of ['exam','engagement']) {
-      const pages=bookPages(id,films[id].withLanguage(lang)).map(page=>{
+    const titles = ['exam', 'engagement', 'yearbook-talk']
+    for (const id of titles) {
+      const edition = lang === 'zh-TW' ? {language: lang} : films[id].withLanguage(lang)
+      const pages=bookPages(id,edition).map(page=>{
         // Only the prefix before › is a speaker label. Keep names within the dialogue.
         const lines = format==='novel' ? page.prose.split('\n')
           : page.panels.map(p=>p.slice(p.indexOf('›')+1))

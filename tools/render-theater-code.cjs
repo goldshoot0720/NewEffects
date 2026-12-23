@@ -8,7 +8,7 @@ const { once } = require('node:events')
 const { createCanvas, loadImage } = require('@napi-rs/canvas')
 const root = path.resolve(__dirname, '..')
 const scripts = ['catalog', 'episodes', 'storyboards', 'details', 'drama', 'stories', 'music', 'concert',
-  'lyric-story', 'tori', 'ika', 'rap', 'arcade', 'engagement', 'engagement-languages', 'exam-languages']
+  'lyric-story', 'tori', 'ika', 'rap', 'arcade', 'engagement', 'engagement-languages', 'exam-languages', 'yearbook-talk', 'yearbook-talk-languages']
 const source = scripts.map((name) => fs.readFileSync(path.join(root, 'theater', name + '.js'), 'utf8')).join('\n')
 const { films, paintTheaterPanel, createConcertScene, createMusicScene, createStoryScene, drawTheaterDetails, drawVoiceCredit } = Function(
   source + '\nreturn { films: theaterFilms, paintTheaterPanel, createConcertScene, createMusicScene, createStoryScene, drawTheaterDetails, drawVoiceCredit }',
@@ -33,7 +33,7 @@ function createStage(id, paintings = null) {
     ? createConcertScene(canvas, film, paintings)
     : scene(canvas, film.scene, film.cues, paintings)
   const audio = path.resolve(root, film.audio || 'theater/' + id + '/sound.m4a')
-  const count = Math.ceil(film.seconds * film.fps)
+  const count = film.frameCount ?? Math.ceil(film.seconds * film.fps)
   function draw(frame) {
     if (paintings && film.credits && frame >= film.credits.start) return film.drawCredits(canvas, frame, paintings.sheet)
     const t = frame / film.fps

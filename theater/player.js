@@ -14,7 +14,7 @@
   function pathFor(id, asset) {
     const key = id + '/' + asset
     if (window.theaterMedia?.[key]) return window.theaterMedia[key]
-    const revision = asset.endsWith('.webp') && theaterFilms[id]?.illustratedRelease
+    const revision = asset.endsWith('.webp') && (theaterFilms[id]?.illustratedRelease || theaterFilms[id]?.artRevision)
     const query = revision && location.protocol !== 'file:' ? '?v=' + encodeURIComponent(revision) : ''
     return 'theater/' + key + query
   }
@@ -30,16 +30,17 @@
   // The soundtrack keeps its filename across releases. Refresh it with the film.
   function audioUrl(id) {
     const src = film.audio || pathFor(id, 'sound.m4a')
-    if (!film.release || !src.startsWith('theater/') || location.protocol === 'file:') return src
+    if (!(film.release || film.audioRevision) || !src.startsWith('theater/') || location.protocol === 'file:') return src
     return src + '?v=' + encodeURIComponent(film.audioRevision || film.illustratedRelease || film.release)
   }
   const collection = release + 'pv-feng-theater-2026-12-14-v2/'
   const codeCollection = release + 'pv-feng-theater-code-2026-12-14/'
   const editionUrl = (id, type) => {
     const tag = type === 'illustrated' ? film.illustratedRelease || film.release : film.release
-    const base = tag ? release + tag + '/' : type === 'code' ? codeCollection : collection
+    const base = tag ? release + tag + '/' : film.movieDirectory || (type === 'code' ? codeCollection : collection)
     const suffix = film.language && film.language !== 'zh-TW' ? '-' + film.language : ''
-    return base + 'feng-' + id + '-' + type + suffix + '.mp4'
+    const revision = film.movieDirectory && !tag && film.audioRevision ? '?v=' + encodeURIComponent(film.audioRevision) : ''
+    return base + 'feng-' + id + '-' + type + suffix + '.mp4' + revision
   }
   const movie = (id) => editionUrl(id, 'metal')
   const downloads = {
@@ -78,6 +79,14 @@
   const videoPreference = saved('video')
   const requested = new URLSearchParams(location.search).get('version') ?? (isBook(videoPreference) ? 'art' : videoPreference)
   const clock = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')
+  // Local productions have a timed script before they have a release URL.
+  function localSubtitles(film) {
+    const stamp = frame => new Date(Math.round(frame * 1000 / film.fps)).toISOString().slice(11, 23).replace('.', ',')
+    const srt = film.cues.map(([start, end, line, , role], index) =>
+      [index + 1, stamp(start) + ' --> ' + stamp(end), film.speakers[role] + '　' + line].join('\r\n')
+    ).join('\r\n\r\n')
+    return 'data:text/plain;charset=utf-8,' + encodeURIComponent('\uFEFF' + srt + '\r\n')
+  }
   const reader = createTheaterReader($('reader'), pathFor, changePage, playFrom, clock)
   const textOf = (film, row, lineBreak = film.language === 'en' ? ' ' : '') => {
     const name = film.speakers && (row[3] || film.speakers[row[4]])
@@ -129,7 +138,8 @@
       if (!media.paused && !pending) reader.follow(t)
       return
     }
-    const separate = captions && film.withLanguage && !film.spokenOnly && media === audio && (screen.clientWidth < 665 || landscape.matches)
+    const titleCard = film.titleEnd && (f < film.titleEnd || f >= film.credits.start)
+    const separate = captions && !titleCard && (film.withLanguage || film.speakers) && !film.spokenOnly && media === audio && (screen.clientWidth < 665 || landscape.matches)
     mobileCaption.hidden = !separate
     if (media === audio && render) {
       if (version === 'art' && film.credits && f >= film.credits.start) {
@@ -227,7 +237,7 @@
   // Decode only the current and next shots, or the current and next pairs in the credits.
   function storyboard(id) {
     const cache = new Map()
-    const { movieArt, art, fps } = theaterFilms[id]
+    const { movieArt, art, fps } = film
     const { names, frames, camera } = movieArt || art
     let current = -1, albumSheets = null
     function read(index) {
@@ -272,7 +282,7 @@
       read(next)
       const sheet = cache.get(index)
       if (!sheet?.naturalWidth || !sheet.complete) return null
-      return paintTheaterPanel(c, theaterFilms[id], sheet, frame, i)
+      return paintTheaterPanel(c, film, sheet, frame, i)
     }
     selectSheet.prepareAlbum = () => {
       for (const [sheet] of film.credits.images.slice(0, 2)) read(sheet)
@@ -293,6 +303,11 @@
     const available = Object.hasOwn(theaterBooks, key)
     $('novel').hidden = $('comic').hidden = !available
     if (isBook(next) && !available) next = 'art'
+    // Local previews can use rendered MP4s before a public release is available.
+    const localOnly = film.movieDirectory && !film.release
+    const preview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) || location.protocol === 'file:'
+    $('metal').hidden = !!localOnly && !preview
+    if (next === 'metal' && $('metal').hidden) next = 'code'
     const reading = isBook(next), fromBook = isBook(version)
     const url = new URL(location.href)
     const page = resume?.page ?? Number(url.searchParams.get('page'))
@@ -325,6 +340,7 @@
       const [edition, getDownload] = downloads[version]
       const download = $('downloadMetal')
       download.href = getDownload(key)
+      download.hidden = !!localOnly && !preview
       $('downloadLabel').textContent = edition + ' MP4'
       download.title = '下載含字幕的' + edition + '版 MP4'
       download.setAttribute('aria-label', '下載《' + film.title + '》' + edition + '版 MP4')
@@ -382,7 +398,7 @@
       const useVideo = (version === 'metal' || (version === 'code' && !!theaterFilms[id].panels))
       const src = useVideo ? poster(id) : pathFor(id, sheet + '.webp')
       if (img.getAttribute('src') === src) continue
-      img.classList.toggle('metalPoster', useVideo || !!theaterFilms[id].track)
+      img.classList.toggle('metalPoster', useVideo || !!theaterFilms[id].track || !!theaterFilms[id].fullPoster)
       img.classList.toggle('studioPoster', !useVideo && theaterFilms[id].grid === 3)
       if (useVideo) delete img.dataset.panel
       else img.dataset.panel = panel
@@ -433,7 +449,9 @@
       const base = 'feng-' + key + '-' + film.language
       $('downloadAudio').href = audioUrl(key)
       $('downloadAudio').download = base + '.m4a'
-      $('downloadCaptions').href = release + (film.illustratedRelease || film.release) + '/' + base + '.srt'
+      const tag = film.illustratedRelease || film.release
+      $('downloadCaptions').download = base + '.srt'
+      $('downloadCaptions').href = tag ? release + tag + '/' + base + '.srt' : localSubtitles(film)
     }
     $('program').textContent = section
     const lyrics = $('songLyrics')
@@ -594,7 +612,9 @@
     }
     if (url.href !== location.href) history.replaceState(history.state, '', url)
     if (key === id && film.language === next.language && version === mode) return
-    language.replaceChildren(...languageOptions.filter(option => !recordings || Object.hasOwn(recordings, option.value) || option.value === 'zh-TW'))
+    language.replaceChildren(...languageOptions.filter(option =>
+      (!original.languages || original.languages.includes(option.value)) &&
+      (!recordings || Object.hasOwn(recordings, option.value) || option.value === 'zh-TW')))
     const section = original.story ? 'story' : 'music'
     remember(section, id)
     remember('section', section)
@@ -603,6 +623,9 @@
     let resume = key === id ? pending || { time: media.currentTime, playing: !media.paused } : null
     if (resume && isBook(version)) {
       resume = { page: reader.page, time: reader.filmTime, playing: resume.playing }
+    }
+    if (resume && film.language !== next.language && next.translateTime) {
+      resume = { ...resume, time: next.translateTime(film, resume.time) }
     }
     if (!key) {
       resume = { time: offset > 0 && offset < next.seconds ? offset : 0, playing: autoplay }

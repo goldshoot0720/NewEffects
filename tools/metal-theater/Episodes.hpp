@@ -364,8 +364,53 @@ void objectOfStory(Show &s, const Scene &p, float x, float y, float z, float tur
     d.box(0, 80, 359, 40, 0xa03748, 16, 6, Ink, Rose);
     for (int i = -4; i <= 4; i++)
       d.disc(i * 37, 80, 7, i % 2 ? Gold : White);
+  } else if (o == "portrait23" || o == "rainPortrait") {
+    const Color hair = 0xf6f2ff, lilac = 0xc7baec, edge = 0x544570, skin = 0xffdfd9;
+    d.box(0, 0, 278, 320, White, 8, 6, Ink);
+    d.box(0, -22, 252, 250, 0x204766, 4, 0, Ink, 0x67acaf);
+    for (float side : {-1.f, 1.f}) {
+      d.push(0, 0, 1, 0, 1, side);
+      d.poly({{0, -60}, {64, -56}, {89, 13}, {97, 66}, {115, 96}, {0, 96}}, lilac, 3, edge);
+      d.poly({{24, -79}, {60, -99}, {70, -116}, {63, -138}, {81, -118}, {79, -93}, {51, -66}}, hair, 3, edge);
+      d.seg({62, -103}, {78, -98}, 4, lilac);
+      d.poly({{52, -45}, {104, -64}, {74, -31}, {45, -25}}, skin, 3, edge);
+      d.pop();
+    }
+    d.poly({{-76, 96}, {-61, 61}, {0, 34}, {61, 61}, {76, 96}}, hair, 3, edge);
+    d.oval(0, -36, 75, 79, hair, 4, edge);
+    d.oval(0, -25, 60, 60, skin, 3, edge);
+    for (float side : {-1.f, 1.f}) {
+      float x = 26 * side;
+      d.oval(x, -25, 11, 15, 0x8263c0, 2, Ink);
+      d.disc(x - 3, -30, 4, White);
+      d.seg({x - 12, -37}, {x, -41}, 4, Ink);
+      d.seg({x, -41}, {x + 12, -37}, 4, Ink);
+      d.poly({{3 * side, -83}, {46 * side, -90}, {70 * side, -45}, {62 * side, 32},
+              {50 * side, -36}}, hair, 2, lilac);
+      d.seg({0, 75}, {25 * side, 52}, 3, edge);
+    }
+    d.poly({{-39, -82}, {0, -102}, {31, -86}, {4, -43}, {-12, -65}, {-26, -48}}, hair, 2, lilac);
+    d.seg({-7, 7}, {7, 7}, 2, 0xa66070);
+    d.seg({68, -61}, {68, 3}, 3, edge);
+    for (int j = 0; j < 6; j++) d.oval(68 + 8 * cos(j * Pi / 3), -62 + 8 * sin(j * Pi / 3), 6, 6, White, 2, edge);
+    d.spark(68, 4, 10, hair);
+    d.spark(0, 75, 13, lilac);
+    d.txt("5 班 23 號", 0, 129, 31, Ink, 244, White);
+    if (o == "rainPortrait") {
+      d.push(131, 11, 1, -.21f);
+      for (int width : {16, 9}) {
+        Color color = width == 16 ? Ink : Gold;
+        d.arc(19, -97, 19, 19, Pi, 2 * Pi, width, color);
+        d.seg({0, -97}, {0, 132}, width, color);
+      }
+      d.poly({{0,-66},{-42,-47},{-31,24},{0,116},{31,24},{42,-47}}, 0xf44a91, 5, Ink);
+      d.poly({{0,-66},{-17,-43},{0,116},{15,-43}}, 0xffacca, 3, 0xc32a71);
+      d.box(0, 12, 68, 17, 0xff80b6, 6, 4, Ink);
+      d.disc(10, 12, 4, Gold);
+      d.pop();
+    }
   } else if (o == "book" || o == "grid") {
-    d.box(0, 4, 346, 226, s.f.id == "yearbook" ? 0x19665b : 0xad4938, 18, 7);
+    d.box(0, 4, 346, 226, (s.f.id == "yearbook" || s.f.id == "yearbook-talk") ? 0x19665b : 0xad4938, 18, 7);
     for (float side : {-1.f, 1.f}) {
       d.push(side * 3, 0, 1, side * .035 * sin(t * 2));
       d.box(78 * side, -4, 153, 201, White, 9, 2, 0x875d45, 0xffd797);
@@ -532,9 +577,41 @@ void objectOfStory(Show &s, const Scene &p, float x, float y, float z, float tur
   }
   d.pop();
 }
+void Show::yearbookCast() {
+  player(Feng, 420, 262, .92f, Hold, false, 1, false, 0);
+  objectOfStory(*this, {"room", "F", "book", ""}, 820, 357 + 7 * sin(t * 2), .92f, .036f * sin(t * 2.4f));
+}
+static void lowerShelf(Show &s, float progress) {
+  auto &d = s.d;
+  const float u = sat((progress - .12f) * 1.6f);
+  const float pull = u * u * (3 - 2 * u);
+  const Cast::Reach reach{{660 - 64 * pull, 448 - 36 * pull}, pull};
+  d.box(916, 278, 592, 520, 0x432436, 10, 6);
+  constexpr Color covers[] = {0xb05742, 0x3b6880, 0x95653d, 0x896074, 0x8b413d};
+  for (int row = 0; row < 3; ++row) {
+    float base = 191 + 165 * row;
+    for (int i = row == 2 ? 4 : 0; i < 14; ++i) {
+      float h = 113 + (19 * i + row * 13) % 38, x = 657 + i * 40;
+      d.box(x, base - h / 2, 39, h, covers[(row + i) % 5], 5, 3);
+      d.box(x, base - h + 18, 31, 4, Gold);
+      d.box(x, base - 20, 19, 3, Gold);
+    }
+    d.box(917, base + 8, 598, 17, 0xb9744f, 4, 3);
+  }
+  d.push(reach.hand.x, reach.hand.y, 1, .06f + .15f * pull);
+  d.box(54, -12, 126, 150, 0x19665b, 6, 5);
+  d.box(55, -13, 100, 126, 0x19665b, 3, 2, Gold);
+  d.spark(55, -13, 19, Gold);
+  d.poly({{12,59},{28,59},{28,89},{20,81},{12,89}}, 0xd43946, 2);
+  d.pop();
+  s.player(Feng, 410, 143, 1.5f, Hold, s.singing(), 1, false, 0, &reach);
+}
 void Show::episode() {
   const int idx = int(std::upper_bound(f.panels.begin(), f.panels.end(), frame) - f.panels.begin()) - 1;
   Scene p = f.scenes[chapter];
+  if (f.id == "yearbook-talk" && idx == 25) p.prop = "rainPortrait";
+  if (f.id == "yearbook-talk" && idx == 32) p.prop = "portrait23";
+  if (f.id == "yearbook-talk" && idx == 38) p.prop = "house";
   if (reunion && (idx == 16 || idx == 17)) {
     p.cast = "FW";
     p.prop = idx == 16 ? "shoes" : "suitcase";
@@ -553,6 +630,7 @@ void Show::episode() {
   const bool insert = angle == 4;
   float shift = (progress - .5f) * (idx % 2 ? 1 : -1);
   sceneSet(*this, p, shift * 105);
+  if (f.id == "yearbook-talk" && idx == 2) return lowerShelf(*this, progress);
   float zoom = 1.005f + (idx % 2 ? 1 - progress : progress) * .061f;
   d.push(X, 335, zoom);
   d.push(-X, -335);
@@ -637,7 +715,7 @@ void Show::episode() {
       motion = Wave;
     if (!singing() && t > f.length - 3)
       motion = Bow;
-    player(member, x + shift * 18, y, scale, motion, solo && singing() && lyric->who != "N", x < X ? 1 : -1, false, .7f * j);
+    player(member, x + shift * 18, y, scale, motion, solo && singing() && lyric->who != "N" && (f.id != "yearbook-talk" || lyric->who == "F"), x < X ? 1 : -1, false, .7f * j);
   }
   if (frame >= f.openingEnd)
     objectOfStory(*this, p, objectX, objectY + 7 * sin(t * 2), objectSize, .039 * sin(t * 2.1));
@@ -658,6 +736,7 @@ void Show::episode() {
     return;
   }
   if (frame < f.openingEnd) return;
+  if (f.id == "yearbook-talk") return;
   if (!title || lyric) {
     sign(X, 56, p.label, min(780.f, max(365.f, float(p.label.length()) * 13 + 75)),
          f.illustration ? Aqua : Gold, 32);

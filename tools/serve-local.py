@@ -10,7 +10,7 @@ class Preview(SimpleHTTPRequestHandler):
     def send_head(self):
         self.remaining = None
         path = Path(self.translate_path(self.path))
-        if not path.is_file() or path.suffix.lower() not in ('.webm', '.mp3', '.m4a'):
+        if not path.is_file() or path.suffix.lower() not in ('.webm', '.mp4', '.mp3', '.m4a'):
             return super().send_head()
         match = re.fullmatch(r'bytes=(\d+)-(\d*)', self.headers.get('Range', ''))
         if not match:

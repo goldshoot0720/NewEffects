@@ -11,6 +11,106 @@ const program = src.slice(0, src.indexOf('theater/player.js')).map(f => fs.readF
 const { films, books, bookPages } = vm.runInNewContext(program +
   '\n;({films:theaterFilms, books:theaterBooks, bookPages:theaterBookPages})')
 const soundtracks = new Set()
+{
+  const id = 'yearbook-talk'
+  const film = films[id]
+  const { art, cues, chapters, credits, fps, seconds } = film
+  const book = bookPages(id, film)
+  assert.equal(book.length, 10)
+  assert.equal(chapters.length, book.length + 1)
+  let cut = 0
+  for (const [i, page] of book.entries()) {
+    assert.equal(page.title, chapters[i][1])
+    assert.equal(art.frames[cut] / fps, chapters[i][0])
+    assert.ok(page.prose && page.panels.every(line => line.trim()))
+    cut += page.panels.length
+  }
+  assert.equal(cut, 45)
+  assert.equal(art.frames.length, cut)
+  assert.equal(art.camera.length, cut)
+  for (const [sheet] of [...art.camera, ...credits.images]) {
+    const path = 'theater/' + id + '/' + art.names[sheet] + '.webp'
+    assert.ok(fs.existsSync(path), path)
+  }
+  const [opening, birthday] = cues
+  assert.equal(opening[2], '歡迎收看鋒兄劇場。' + film.title + '。')
+  assert.match(book[0].panels[0], /^歡迎收看鋒兄劇場/)
+  assert.match(book[0].prose, /書架最下層.*彎下腰/)
+  assert.match(chapters[0][2], /書架最下層/)
+  assert.ok(cues.some(row => row[4] === 'B' && row[2].includes('書架底層') && book[1].prose.includes(row[2])))
+  assert.equal(opening[4], 'N')
+  assert.equal(film.titleEnd, birthday[0])
+  assert.doesNotMatch([film.subtitle, film.welcomeTitle, ...chapters[0].slice(1, 3)].join(''), /2021|33 歲/)
+  assert.equal(art.frames[1], birthday[0])
+  assert.match(birthday[2], /2021 年.*33 歲/)
+  const lines = cues.filter(row => !row[5]).map(row => row[2])
+  assert.ok(lines.includes('12 班，小毛的班，剛好 33 位學生！'))
+  assert.ok(lines.includes('5 班配 12 班，和 12 班配 5 班，是同一組。'))
+  assert.ok(lines.includes('小毛老師。'))
+  assert.equal(lines[55], '可以，你想要多少都可以。上千萬、上億都可以。')
+  assert.match(lines.at(-3), /2027 年，我就 39 歲了/)
+  assert.equal(lines.at(-1), '12 班，小毛的班。')
+  for (const [i, [a, b, text, , speaker]] of cues.entries()) {
+    assert.ok(a < b && b <= (cues[i + 1]?.[0] ?? film.frameCount), text)
+    assert.ok(text && film.speakers[speaker])
+  }
+  assert.equal(credits.start / fps, chapters.at(-1)[0])
+  assert.deepEqual([...credits.cast], ['鋒兄', '國中畢業紀念冊', '旁白'])
+  assert.equal(credits.subtitle.length, 0)
+  assert.equal(credits.production, '使用 GPT-6.3 Astra 製作影片')
+  assert.equal(film.props[2], 'lowerShelf')
+  assert.equal(film.props[25], 'rainPortrait')
+  assert.equal(film.curtainProp, 'book')
+  assert.equal(credits.images.length % 4, 0)
+  const end = credits.start + credits.step * credits.images.length / 2
+  assert.equal(credits.castEnd, (credits.start + end) / 2)
+  assert.equal(end, Math.round(seconds * fps))
+  const actual = Number(execFileSync('ffprobe', [
+    '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', 'theater/' + id + '/sound.m4a',
+  ]))
+  assert.ok(Math.abs(actual - seconds) < 1 / fps)
+  const umbrellas = { 'zh-TW': '粉紅色的雨傘', en: 'pink umbrella', ja: 'ピンクの傘',
+    yue: '粉紅色遮', nan: '粉紅色的雨傘', hak: '粉紅色个遮仔' }
+  assert.deepEqual([...film.languages], Object.keys(umbrellas))
+  for (const [lang, umbrella] of Object.entries(umbrellas)) {
+    const dub = film.withLanguage(lang)
+    assert.equal(dub.language, lang)
+    assert.equal(dub.cues.length, 74)
+    assert.equal(dub.cues[42][0], dub.art.frames[25])
+    assert.ok(dub.cues[42][2].includes(umbrella), lang)
+    assert.equal(dub.titleEnd, dub.cues[1][0])
+    assert.equal(dub.credits.cast.length, 3)
+    assert.deepEqual(Array.from(dub.cues.slice(-4), c => c[5]),
+      ['creditTitle', 'creditCast', 'creditWriter', 'creditProduction'])
+    assert.match(dub.credits.production, /GPT-6\.3 Astra/)
+    assert.equal(dub.art.frames.length, 45)
+    assert.equal(dub.chapters.length, 11)
+    dub.cues.forEach(([a, b, text, , who], i) => {
+      assert.equal(who, cues[i][4])
+      assert.ok(text.trim() && a < b && b <= (dub.cues[i + 1]?.[0] ?? dub.frameCount), lang + ' ' + i)
+      const mid = (cues[i][0] + cues[i][1]) / (2 * fps)
+      const translated = dub.translateTime(film, mid)
+      if (i < lines.length) assert.ok(Math.abs(translated * fps - (a + b) / 2) < .001)
+      assert.ok(Math.abs(film.translateTime(dub, translated) - mid) < .001)
+    })
+    if (lang === 'nan' || lang === 'hak') {
+      assert.match(dub.voiceCredit, /優聲學/)
+      assert.ok(dub.cues.at(-1)[2].includes(dub.voiceCredit))
+    } else {
+      const pages = bookPages(id, dub)
+      assert.equal(pages.length, 10)
+      assert.equal(pages.flatMap(p => p.panels).length, 45)
+      assert.ok(pages[6].panels.at(-1).includes(umbrella))
+      for (const index of [6, 8]) assert.ok(pages[index].prose.includes(umbrella), lang + ' ' + index)
+    }
+    if (lang === 'zh-TW') continue
+    const duration = Number(execFileSync('ffprobe', [
+      '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', dub.audio,
+    ]))
+    assert.ok(Math.abs(duration - dub.seconds) < 1 / fps)
+  }
+  console.log(id, book.length, 'chapters,', cut, 'panels,', cues.length, 'cues,', credits.images.length / 2, 'credit pairs')
+}
 for (const [id, pages, lines] of [['exam', 16, 25], ['engagement', 18, 148]]) {
   const original = films[id]
   assert.deepEqual(bookPages(id, original), books[id])

@@ -176,6 +176,18 @@ async function test(browser) {
   assert.ok(await where('audio').evaluate(a=>!a.paused && a.currentTime>=94))
   await page.reload()
   assert.equal(await toggle.getAttribute('aria-expanded'),'false')
+  // The illustrated title and credits already contain their own lettering.
+  await page.setViewportSize({width:390, height:844})
+  await page.goto(base + '/theater.html?version=art&lang=zh-TW&t=1#yearbook-talk')
+  await page.waitForSelector('#play:enabled')
+  assert.ok(await where('mobileCaption').isHidden())
+  await where('toggleLines').tap()
+  await page.locator('#lines button').filter({hasText:'2021 年，鋒兄過 33 歲生日。'}).tap()
+  await where('mobileCaption').waitFor({state:'visible'})
+  assert.match(await where('mobileCaption').innerText(), /2021 年，鋒兄過 33 歲生日。/)
+  await where('chapters').selectOption({index:10})
+  await where('mobileCaption').waitFor({state:'hidden'})
+  assert.equal(await where('sceneTitle').innerText(), '片尾')
   assert.deepEqual(errors, [])
   console.log('OK', sizes.length, 'viewports, fullscreen fallback, captions, swipe, format and title changes')
 }

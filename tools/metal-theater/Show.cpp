@@ -193,6 +193,22 @@ struct Show : Cast {
     if (frame >= credits) finale(f.endTitle, f.credit, 576, sat((frame - credits) / 15.f));
   }
   void captions() {
+    if (f.id == "yearbook-talk" && frame < f.cues.at(1).a) {
+      d.put(7, {X, 433}, X, 287, 0x100c26);
+      d.txt(f.welcome, X, 383, 26, Gold, 600);
+      d.txt(f.title, X, 478, 83, White, 1110);
+      for (float side : {-1.f, 1.f}) {
+        auto cord = [side, this](float u) {
+          return P{X + side * (26 + 300 * u), 569 + 11 * sin(u * tau) + 10 * u};
+        };
+        for (int j = 0; j < 32; j++) d.seg(cord(j / 32.f), cord((j + 1) / 32.f), 3, 0xff796b);
+        d.push(X + side * 13, 569, 1, -.14f * side);
+        d.box(0, 0, 26, 28, 0x382133, 3, 3, Gold);
+        d.pop();
+      }
+      d.box(X + 13, 562, 5, 18, 0xff796b);
+      return;
+    }
     if (frame < f.openingEnd) {
       d.put(7, {X, 447}, X, 273, 0x100c26);
       d.txt(f.welcome, X, 295, 28, Gold, W - 130);
@@ -217,7 +233,7 @@ struct Show : Cast {
     if (!lyric)
       return;
     const auto &c = *lyric;
-    if (f.id == "engagement") {
+    if (f.id == "engagement" || f.id == "yearbook-talk") {
       const auto rows = lines(c.line);
       const bool two = rows.size() == 2;
       d.put(7, {X, 602}, X, 118, 0x100c26);
@@ -280,6 +296,7 @@ struct Show : Cast {
   void penguin();
   void exam();
   void episode();
+  void yearbookCast();
   // Stage coordinates and absolute timing match drawTheaterDetails in the web player.
   void details() {
     for (const auto &event : f.details) {
@@ -348,13 +365,15 @@ struct Show : Cast {
       d.oval((353 * j + 24) % 1280, fmod(271 * j + 1440 - elapsed * (.13f + (j % 5) * .08f), 720.f),
              1.6f, 1.6f, Gold, 0, Ink, 0, .33f);
     const bool showCast = frame < f.castEnd;
-    const float titleY = showCast ? 53 : 88;
+    const float titleY = showCast && !f.albumSubtitle.empty() ? 53 : 88;
     if (showCast)
       for (int j = 0; j < int(f.albumSubtitle.size()); ++j)
         d.txt(f.albumSubtitle[j], X, 111 + j * 41, 32, 0xffe3bd, W - 110);
     d.txt(f.albumTitle, X, titleY, 56, 0xfff2d9, 700);
     for (int side : {-1, 1}) d.box(X + side * (f.wideTitle ? 475 : 273), titleY, f.wideTitle ? 190 : 250, 1.5f, 0xcc9671);
-    if (f.album.empty()) {
+    if (f.album.empty() && f.id == "yearbook-talk") {
+      yearbookCast();
+    } else if (f.album.empty()) {
       const int cast[] = {Kitty, Whale, Feng, Sun, Penguin, Dragon};
       for (int j = 0; j < 6; ++j) {
         float scale = cast[j] == Penguin ? .68f : .85f;
@@ -380,6 +399,43 @@ struct Show : Cast {
     if (showVoice) d.txt(f.voiceCredit, X, 675, 31, 0xf6cca8, W - 110);
     const float edge = min(elapsed, int(f.length * f.fps) - frame) / 10.f;
     d.box(X, 360, W, 720, 0x110f20, 0, 0, Ink, 0, 1 - sat(edge));
+  }
+  void yearbookNotes() {
+    // Same theatre curtain and golden star as the live Canvas player.
+    d.push(33, 29, frame < f.cues.at(1).a ? 1.f : .78f);
+    d.box(32, 30, 64, 60, 0x25101e, 13, 2, 0xffdb89);
+    for (float side : {-1.f, 1.f}) {
+      d.push(32, 0, 1, 0, 1, side);
+      d.poly({{1, 4}, {22, 5}, {28, 11}, {28, 56}, {15, 56}, {22, 38}, {9, 24}}, 0xc33849);
+      d.box(24, 38, 10, 3, 0xffdb89);
+      d.pop();
+    }
+    d.spark(32, 32, 14, 0xffdb89);
+    d.txt("鋒兄劇場", 162, 27, 40, 0xfff5da, 164);
+    d.box(162, 53, 162, 2, 0xffdb89);
+    d.pop();
+    if (chapter != 3 && chapter != 4) return;
+    // Keep the selected pairs on screen during the pauses between speakers.
+    int line = -1;
+    for (const auto &row : f.cues) {
+      if (row.a > frame) break;
+      if (row.a >= f.panels.at(14)) ++line;
+    }
+    if (line < 0) return;
+    if (line < 3) {
+      sign(X, 55, "{5, 12} = {12, 5}", 536, Gold, 33);
+      return;
+    }
+    sign(X, 55, "C(4, 2) = 6", 334, Gold, 36);
+    const char *pairs[] = {"5，12", "5，18", "5，23", "12，18", "12，23", "18，23"};
+    const int count = line == 3 ? 0 : line == 4 ? 3 : line == 5 ? 5 : 6;
+    for (int i = 0; i < count; ++i) {
+      float x = X + (i - 2.5f) * 170;
+      bool crossed = (i == 1 && line >= 8) || (i == 4 && line >= 9);
+      d.box(x, 132, 158, 60, crossed ? 0xd3c2b7 : 0xfff2ce, 6, 2);
+      d.txt(pairs[i], x, 132, 32, Ink, 138, 0xfff2ce);
+      if (crossed) d.seg({x - 62, 147}, {x + 62, 117}, 5, 0xb33439);
+    }
   }
   void run() {
     if (f.albumStep > 0 && frame >= f.albumStart) {
@@ -416,6 +472,7 @@ struct Show : Cast {
     details();
     auto &filter = d.put(6, {X, 360}, X, 360, 0);
     filter.u = t;
+    if (f.id == "yearbook-talk") yearbookNotes();
     if (!f.backing.empty()) storyCaptions();
     else if (!f.illustration) captions();
     if (!f.voiceCredit.empty() && !f.cues.empty()) {

@@ -9,10 +9,17 @@ VOICES = {'zh-TW':'zh-TW-HsiaoChenNeural', 'ja':'ja-JP-NanamiNeural',
 BOOKS = json.loads(subprocess.check_output(['node','tools/book-script.cjs']))
 
 def spoken(lang, text):
+    if lang == 'zh-TW':
+        return (text.replace('C(4, 2) = 6', '四選二等於六')
+                .replace('祢', '你').replace('祂', '他'))
     # Use the same Japanese name readings as the original cast.
     if lang == 'ja':
         return (text.replace('鋒兄','フォン').replace('芷萱','ジーシュエン')
-                .replace('江さん','ジャンさん').replace('高一','高校一年'))
+                .replace('小毛','シャオマオ').replace('江さん','ジャンさん').replace('高一','高校一年'))
+    if lang == 'yue':
+        return text.replace('祢','你').replace('祂','佢')
+    if lang == 'en':
+        return re.sub(r'\bNTU\b', 'N T U', text)
     return text
 
 def clip(lang, text):
@@ -53,7 +60,8 @@ async def synthesize_page(book, number):
     name = stem(book)+'-'+str(number)
     for attempt in range(4):
         try:
-            await asyncio.wait_for(generate(book['lang'],book['pages'][number-1],name),60)
+            timeout = 210 if book['format'] == 'novel' else 60
+            await asyncio.wait_for(generate(book['lang'],book['pages'][number-1],name),timeout)
             return
         except Exception as exc:
             if attempt == 3:

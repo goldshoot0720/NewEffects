@@ -6,7 +6,9 @@ const path = require('node:path')
 const input = ['catalog', 'episodes', 'storyboards', 'engagement', 'books', 'exam-languages', 'engagement-languages']
 const script = input.map(name => fs.readFileSync(path.join(__dirname, '../theater', name + '.js'), 'utf8')).join('\n')
 const { films, books } = vm.runInNewContext(script + '\n;({films:theaterFilms,books:theaterBooks})')
-const data = Object.entries(books).map(([id, chapters]) => {
+// Local theater previews do not ship with the offline readers.
+const published = ['exam', 'engagement']
+const data = Object.entries(books).filter(([id]) => published.includes(id)).map(([id, chapters]) => {
   const film = films[id]
   let i = 0
   const pages = chapters.map(page => {
@@ -28,7 +30,7 @@ fs.writeFileSync(out, JSON.stringify(data))
 if (process.argv.includes('--native')) {
   const root = path.join(__dirname, 'native/Library')
   fs.mkdirSync(root, {recursive: true})
-  const sorted = ['exam','engagement'].map(id => data.find(book => book.id === id))
+  const sorted = published.map(id => data.find(book => book.id === id))
   for (const book of sorted) {
     // Match the illustrated edition published by the theater, including each dub's cut.
     book.movies = {}

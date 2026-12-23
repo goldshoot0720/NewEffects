@@ -197,6 +197,30 @@ function createDramaRenderer(data, getSheet, tools) {
       star(x, y, 3 + 6 * (0.5 + 0.5 * sin(j + t * 3)), paper, j + t * 0.3)
     }
   }
+  function lowerShelf(frame, shot) {
+    const u = min(1, max(0, ((frame - data.panels[shot]) / (data.panels[shot + 1] - data.panels[shot]) - .12) * 1.6))
+    const pull = u * u * (3 - 2 * u)
+    const x = 660 - 64 * pull, y = 448 - 36 * pull
+    panel(620, 18, 592, 520, 10, '#432436', ink, 6)
+    const covers = ['#b05742', '#3b6880', '#95653d', '#896074', '#8b413d']
+    for (let row = 0; row < 3; row++) {
+      const base = 191 + 165 * row
+      for (let i = row === 2 ? 4 : 0; i < 14; i++) {
+        const h = 113 + (19 * i + row * 13) % 38, left = 638 + i * 40
+        panel(left, base - h, 39, h, 5, covers[(row + i) % covers.length], ink)
+        rect(left + 4, base - h + 16, 31, 4, '#ffdc92')
+        rect(left + 10, base - 21, 19, 3, '#ffdc92')
+      }
+      panel(618, base, 598, 17, 4, '#b9744f', ink)
+    }
+    push(x, y, 1, .06 + .15 * pull)
+    panel(-9, -87, 126, 150, 6, data.bookColor, ink, 5)
+    panel(5, -76, 100, 126, 3, null, yellow, 2)
+    star(55, -13, 19, yellow, 0)
+    path([12, 59, 28, 59, 28, 89, 20, 81, 12, 89], '#d43946', ink, 2)
+    pop()
+    actor(roles.F, 410, 548, 1.5, 'speak', 0, 1, 'happy', .5, { x, y, pull })
+  }
   function prop(name, x, y, z, t, beat, frame) {
     push(x, y + 8 * sin(t * 2), z, 0.036 * sin(t * 2.4))
     glow(0, 0, 212, '#ffb68499')
@@ -333,9 +357,51 @@ function createDramaRenderer(data, getSheet, tools) {
       }
       panel(-173, 52, 346, 45, 20, red, ink, 6)
       for (let i = -4; i <= 4; i++) dot(i * 35, 74, 7, paper)
+    } else if (name === 'portrait23' || name === 'rainPortrait') {
+      const hair = '#f6f2ff', lavender = '#c7baec', edge = '#544570', skin = '#ffdfd9'
+      panel(-139, -160, 278, 320, 8, paper, ink, 6)
+      panel(-126, -147, 252, 250, 4, grad(0, -135, 0, 103, '#204766', '#67acaf'))
+      for (const side of [-1, 1]) {
+        const x = side * 63
+        path([x, -56, [x * 1.52, 9, x * 1.27, 49, x * 1.82, 96], 0, 96, 0, -60], lavender, edge, 3)
+        path([x * .35, -92, [x * 1.35, -88, x * 1.2, -112, x, -138], [x * 1.78, -82, x, -71, x * .5, -61]], hair, edge, 3)
+        line([x * .91, -99, x * 1.23, -94], lavender, 4)
+        path([x * .82, -45, x * 1.64, -64, x * 1.17, -31, x * .73, -25], skin, edge, 3)
+      }
+      path([-76, 96, [-66, 41, -20, 59, -20, 23], 20, 23, [20, 59, 66, 41, 76, 96]], hair, edge, 3)
+      oval(0, -36, 75, 79, hair, edge, 4)
+      oval(0, -25, 60, 60, skin, edge, 3)
+      for (const side of [-1, 1]) {
+        const x = 26 * side
+        oval(x, -25, 11, 15, '#8263c0', ink, 2)
+        dot(x - 3, -30, 4, paper)
+        line([x - 12, -37, x, -41, x + 12, -37], ink, 4)
+        path([side * 3, -83, [x, -112, x * 3.75, -73, x * 2.35, 32], [x * 2, -33, x, -36, side * 3, -83]], hair, lavender, 2)
+        line([0, 75, side * 25, 52], edge, 3)
+      }
+      path([-39, -82, [4, -128, 39, -86, 4, -43], -12, -65, -26, -48], hair, lavender, 2)
+      line([-7, 7, 7, 7], '#a66070', 2)
+      line([68, -61, 68, 3], edge, 3)
+      for (let j = 0; j < 6; j++) dot(68 + 8 * cos(j * PI / 3), -62 + 8 * sin(j * PI / 3), 6, paper, edge, 2)
+      star(68, 4, 10, hair)
+      star(0, 75, 13, lavender, 0, 4, .47, edge, 2)
+      label('5 班 23 號', 0, 129, 31, ink)
+      if (name === 'rainPortrait') {
+        // A folded umbrella leans against the edge of the photograph.
+        push(131, 11, 1, -.21)
+        for (const [color, width] of [[ink, 16], [yellow, 9]]) {
+          arc(19, -97, 19, PI, 2 * PI, color, width)
+          line([0, -97, 0, 132], color, width)
+        }
+        path([0, -66, -42, -47, -31, 24, 0, 116, 31, 24, 42, -47], '#f44a91', ink, 5)
+        path([0, -66, -17, -43, 0, 116, 15, -43], '#ffacca', '#c32a71', 3)
+        panel(-34, 4, 68, 17, 6, '#ff80b6', ink, 4)
+        dot(10, 12, 4, yellow)
+        pop()
+      }
     } else if (name === 'book' || name === 'grid') {
       const page = name === 'grid' && data.pages.findLast((p) => p[0] <= frame)
-      panel(-179, -104, 358, 240, 22, data.track === 66 ? '#19665b' : '#c45047', ink, 7)
+      panel(-179, -104, 358, 240, 22, data.bookColor || (data.track === 66 ? '#19665b' : '#c45047'), ink, 7)
       for (const side of [-1, 1]) {
         push(82 * side, 0, 1, side * 0.05 * sin(t * 3))
         panel(-81, -116, 162, 231, 9, paper, '#a27459')
@@ -506,6 +572,11 @@ function createDramaRenderer(data, getSheet, tools) {
     )
     if (!getSheet && data.credits && frame >= data.credits.start) {
       return data.drawCredits(c.canvas, frame, null, () => {
+        if (data.curtainProp) {
+          actor(roles.F, 420, 510, .92, 'wait', 0, 1)
+          prop(data.curtainProp, 820, 357, .92, t, 0, frame)
+          return
+        }
         const cast = 'KJFZPW'
         for (let i = 0; i < cast.length; i++) {
           const x = 135 + i * 202
@@ -518,6 +589,7 @@ function createDramaRenderer(data, getSheet, tools) {
       object = shot === 16 ? 'shoes' : 'suitcase'
       if (shot === 17) stage = 'night'
     }
+    if (data.props?.[shot]) object = data.props[shot]
     if (getSheet) {
       if (!getSheet(c, t)) return
       if (data.drawDialogue) return data.drawDialogue(c, t, frame, shot, cc, true)
@@ -544,12 +616,16 @@ function createDramaRenderer(data, getSheet, tools) {
     } else {
       const beat = t * PI * ((data.bpm || 108) / 30)
       set(stage, t, beat)
+      if (object === 'lowerShelf') {
+        lowerShelf(frame, shot)
+        return data.drawDialogue(c, t, frame, shot, cc, false)
+      }
       const n = cast.length,
         wide = n > 2,
         hero = shot % n
       const focus = n === 1 || (!wide && !(data.stageCast && shot === 16) && shot % 3 === 1 && !cast.includes('J'))
       const dialogue = data.speakers && data.cues.findLast(([start]) => start <= frame)
-      const thinking = dialogue?.[4] === 'N' || (dialogue?.[3] && frame < dialogue[1])
+      const thinking = dialogue?.[4] === 'N' || (data.speakers && !data.stageCast && (!dialogue || frame >= dialogue[1] || !cast.includes(dialogue[4]))) || (dialogue?.[3] && frame < dialogue[1])
       const lead = data.speakers
         ? dialogue?.[4]
         : { 54: 'B', 58: 'T', 70: 'T', 74: 'F' }[data.track]
@@ -609,7 +685,7 @@ function createDramaRenderer(data, getSheet, tools) {
         drawStoryText(c, data, t, cc)
         return
       }
-      if (data.stageCast) return data.drawDialogue(c, t, frame, shot, cc, false)
+      if (data.drawDialogue) return data.drawDialogue(c, t, frame, shot, cc, false)
       const width = min(970, max(460, detail.length * 32 + title.length * 27 + 130))
       panel(640 - width / 2, 22, width, 62, 31, ink, yellow, 3)
       label(title + '   /   ' + detail, 640, 53, 31, paper, null, 0, width - 48)

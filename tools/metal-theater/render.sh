@@ -46,7 +46,7 @@ render() {
   local sound=(-i "theater/$id/sound.m4a" -c:a copy)
   local bitrate=8500k
   local suffix=
-  if [[ ( "$id" == engagement || "$id" == exam || "$id" == duet ) && -n "${DUB:-}" && "${DUB:-}" != zh-TW ]]; then suffix="-$DUB"; fi
+  if [[ ( "$id" == engagement || "$id" == yearbook-talk || "$id" == exam || "$id" == duet ) && -n "${DUB:-}" && "${DUB:-}" != zh-TW ]]; then suffix="-$DUB"; fi
   if [[ "$id" == engagement ]]; then
     sound=(-i "${audio:-theater/$id/sound.m4a}" -c:a copy)
     bitrate=4200k
@@ -73,7 +73,7 @@ render() {
 }
 
 if [[ ${1:-all} == all ]]; then
-  for id in third-year gemini minimax agi duet lottery taipei penguin exam tori ika rap arcade engagement wedding evolution bubu plumbing century yearbook prince legend; do render "$id"; done
+  for id in third-year gemini minimax agi duet lottery taipei penguin exam tori ika rap arcade engagement yearbook-talk wedding evolution bubu plumbing century yearbook prince legend; do render "$id"; done
 else
   render "$@"
 fi

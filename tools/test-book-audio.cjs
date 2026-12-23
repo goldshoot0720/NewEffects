@@ -58,7 +58,7 @@ async function verify(page, original, index) {
   assert.equal(info.paused,true)
   assert.equal(info.position,0)
   assert.ok(original.pages[index].startsWith(info.title),name)
-  assert.deepEqual(info.options,languages)
+  assert.deepEqual(info.options, languages)
   assert.ok(Math.abs(clip.duration-info.seconds)<.1,name+' seconds')
   // Start from a clicked picture (comic) or spoken sentence (novel), not the play button.
   const pictures = page.locator('#bookPage .illustration')
@@ -81,8 +81,9 @@ async function verify(page, original, index) {
     context.on('weberror', error=>errors.push(error.error().message))
     for (const lang of languages) {
       const editions = scripts.filter(s=>s.lang===lang)
+      const titles = ['exam','engagement','yearbook-talk']
       assert.deepEqual(editions.map(b=>b.format+'/'+b.id),
-        ['novel/exam','novel/engagement','comic/exam','comic/engagement'])
+        ['novel','comic'].flatMap(format => titles.map(title => format+'/'+title)))
       const tabs = await Promise.all(editions.map(()=>context.newPage()))
       const pages = Math.max(...editions.map(b=>b.pages.length))
       for (let i=0; i<pages; i++) {

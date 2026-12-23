@@ -42,6 +42,11 @@ function createTheaterReader(root, pathFor, changePage, playFrom, clock) {
   }
   function chapterLabel(novel) {
     const n = current + 1
+    if (key === 'yearbook-talk') {
+      if (body.lang === 'en') return 'Feng Theater / ' + (novel ? 'Chapter ' : 'Page ') + n
+      if (body.lang === 'ja') return '鋒兄劇場　／　' + (novel ? '第' + n + '章' : n + 'ページ')
+      return '鋒兄劇場　／　第 ' + n + (novel ? ' 章' : ' 頁')
+    }
     const part = current < 13 ? 'Ⅰ' : 'Ⅱ'
     if (body.lang === 'en') {
       const phase = key === 'exam' ? 'Cross-country rally' : current < 8 ? 'Main story' : 'Parallel timeline ' + part

@@ -157,6 +157,7 @@
 
 // The credit is part of the picture even when the viewer turns captions off.
 function theaterVoiceCredit(film) {
+  if (film.voiceCredit) return film.voiceCredit
   return film.language === 'nan' || film.language === 'hak' ? '語音使用　優聲學　銀質會員' : ''
 }
 

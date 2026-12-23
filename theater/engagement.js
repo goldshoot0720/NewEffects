@@ -280,6 +280,7 @@
   // Canvas playback and both offline Canvas editions use the same album clock.
   function drawCredits(canvas, frame, read, curtainCall) {
     const { credits } = this
+    const frames = Math.round(this.seconds * this.fps)
     const { start, step, images, title, writer, production } = credits
     const elapsed = Math.min(frames - 1, frame) - start
     const page = Math.floor(elapsed / step)
@@ -304,7 +305,7 @@
     c.fillStyle = '#fff2d9'
     c.font = 'bold 56px "Songti TC", "PingFang TC", serif'
     const showCast = frame < credits.castEnd
-    const titleY = showCast ? 53 : 88
+    const titleY = showCast && credits.subtitle.length ? 53 : 88
     const wide = title.length > 6
     c.fillText(title, 640, titleY, 700)
     c.fillStyle = '#cc9671'

@@ -6,6 +6,7 @@ function theaterBookPages(id, film) {
   const space = lang === 'en' ? ' ' : ''
   const line = (...indices) => indices.map(i => film.cues[i][2].replace(/[|\n]/g, space)).join(space)
   const quote = words => lang === 'en' ? '“' + words + '”' : '「' + words + '」'
+  if (id === 'yearbook-talk') return yearbookPages(film, line, quote)
   if (id === 'exam') return rallyBookPages(lang, line, quote)
   if (id !== 'engagement') return theaterBooks[id]
 
@@ -490,4 +491,235 @@ const rallyEditions = {
         '日頭落山，三儕个名共下喊出來。', '林三花›換你彈，莫搶拍喔！', 24],
     ],
   },
+}
+
+// Each panel keeps its Mandarin shot. Numbered lines share the film translation.
+function yearbookPages(film, line, quote) {
+  const say = (...indices) => quote(line(...indices))
+  const balloon = (...indices) => film.speakers[film.cues[indices[0]][4]] + '›' + line(...indices)
+  const panels = [
+    [line(0), line(1), balloon(2), balloon(3)],
+    [balloon(4, 5), balloon(7), balloon(8), balloon(9), balloon(10)],
+    [balloon(13), balloon(14), balloon(15), balloon(16, 17)],
+    [balloon(20, 21), balloon(22), balloon(25), line(26, 27, 28)],
+    [balloon(29), balloon(30, 31), balloon(32)],
+    [balloon(34), balloon(36), balloon(38)],
+    [balloon(39), balloon(41), balloon(42)],
+    [balloon(44), balloon(45), balloon(46), balloon(48), balloon(49)],
+    [balloon(50), balloon(51), balloon(52), balloon(53), balloon(54), balloon(55), balloon(57), balloon(58, 59)],
+    [balloon(60), balloon(61), balloon(62), balloon(63), balloon(64, 66), balloon(67)],
+  ]
+  const prose = yearbookPassages[film.language](line, say)
+  return panels.map((shots, i) => ({
+    title: film.chapters[i][1], panels: shots, prose: prose[i].join("\n"),
+    ending: i === panels.length - 1 ? say(68) + '　' + say(69) : '',
+  }))
+}
+
+const yearbookPassages = {
+  en: (line, say) => [
+    [
+      "It was 2021, and Feng had just turned thirty-three. As he blew out the candles, he heard his class monitor's voice from junior high.",
+      '“Roll call, sir! Thirty-three on the register, thirty-three present.”',
+      'He chuckled. Before he could cut the cake, he spotted the end of a red ribbon on the bottom shelf. He bent down and slid a green hardback out from between his old textbooks.',
+      say(2),
+      'He carried it to the table and wiped the dust off the cover. His own class photo flashed by.',
+      "“Let me find Teacher Mao's class first.”",
+      'He pinched a stack of pages and let them flick past his thumb.',
+      '“Class twelve... got it!”',
+    ],
+    [
+      'Feng held a ruler under the first row of portraits, sliding it down as he counted. There were only three faces in the last row.',
+      say(4), 'He glanced at the cake on the edge of the table.', say(5, 6), say(7),
+      'Feng spun around. The door was shut. He even ducked down to look under the table.',
+      say(9),
+      'Something tickled his palm. He lifted his hand. A little curve of gold on the green cover broke into a grin.',
+      say(10), say(11),
+    ],
+    [
+      say(13),
+      'As Feng flipped back to the front, the red ribbon slipped between the pages all by itself, marking class twelve.',
+      'He counted class five, then turned ahead to class eighteen. Each time he finished a count, he wrote a class number on a slip of paper. At the back cover, he had only three slips.',
+      say(15), 'Two corners had stuck together. He teased them apart with a fingernail.', say(16),
+      'He lined up the four slips in order. Classes five, twelve, eighteen and twenty-three. Exactly thirty-three students in each.',
+    ],
+    [
+      'Pairing up the slips reminded Feng of his math teacher. One day she had put four different colored magnets on the board. How many ways could you pick two?',
+      say(20, 21),
+      'The yearbook nudged two slips together with its ribbon. “Five and twelve.” A flick of the ribbon reversed them. “Twelve and five. Same pair.”',
+      say(23), say(24),
+      'Four choices for the first slip, three for the second. That counted every pair twice, so he had to divide by two. Feng wrote down the answer. Four choose two equals six.',
+      say(26, 27, 28),
+    ],
+    [
+      say(29),
+      'The pencil drew a line through the second pair. The tip hopped over two more pairs and crossed out the fifth.',
+      say(30, 31), say(32), say(33),
+      'Feng tapped the eraser on the table. He was the one who had called the numbers meaningless. Now that two pairs were gone, he wanted them back.',
+    ],
+    [
+      'The yearbook laid its ribbon over the word “class” on both slips.', say(35),
+      'Feng tried adding a few words in the blank spaces.', say(36), say(37),
+      'His pencil had traveled from five to twelve in an instant. How long would that take in the civil service? After a moment he slid the slips a full handspan apart.', say(38),
+    ],
+    [
+      say(39), 'Feng wrote “class” on the first slip. Before he could touch the second, the ribbon curled around his pencil.', say(40),
+      'He turned back to class five and followed the seat numbers. Twenty-one, twenty-two... A pair of white dragon horns appeared under the magnifying glass. White hair fell to her shoulders. A silver knot nestled beside one pointed ear. Her eyes were pale violet.',
+      say(41),
+      'The sky was clear, yet he could hear rain pattering on the tin roof over the school corridor. The last bell rang. In the classroom doorway she shook out her umbrella.',
+      say(42),
+      'He had rushed past this page when he was counting heads. This time the yearbook waited a long while before speaking.',
+    ],
+    [
+      say(44), 'Feng picked up the thread.', say(45),
+      'He could almost see a microphone in front of him. He cleared his throat and nearly said, “My fellow citizens!”',
+      say(46), say(47),
+      'The yearbook drew twelve aside, left eighteen in place and slid twenty-three next to it.', say(48), say(49),
+      "Feng put the pencil down in a hurry. Another minute and he'd have a campaign slogan.",
+    ],
+    [
+      'Feng leaned back in his chair.', say(50),
+      'The twenty-three on the slip made him think of the pink umbrella again.', say(51), say(52),
+      'He had been about to close the book. Now he loosened his grip.', say(53),
+      'Feng looked at the talking yearbook and scooted his chair a little closer to the table.', say(54), say(55),
+      line(56) + ' Before he could settle on an amount, the ribbon was already pointing to the letters NTU.',
+      say(57), 'He felt in his pocket. Two keys clinked together.', say(58),
+      'He held up the keys and waited for the curious red ribbon to stand on end.', say(59),
+    ],
+    [
+      '“So that’s why you brought me here!” The yearbook laughed until its pages fluttered. When they settled, the class twelve photograph lay open.',
+      say(60), say(61), "He didn't need to read the tiny print under the photo to answer that one.",
+      say(62),
+      'He fished the slip marked twelve out from under the six pairs, wrote the name down and drew a star above it.', say(63),
+      'Only then did he notice where the red ribbon lay. It had kept his place on the very first page he had looked for, all along.',
+      say(64), say(65), say(66), 'He tucked the slip beside the ribbon.', say(67),
+      'When he closed the yearbook, just the star peeked out. Through the cover came one last question.',
+    ],
+  ],
+  ja: (line, say) => [
+    [
+      '2021年、鋒兄は33歳になった。ろうそくを吹き消した瞬間、なぜか中学の学級委員の声がよみがえった。',
+      '「先生、在籍33名、出席33名です！」',
+      '思わず笑った。まだケーキにナイフも入れていないのに、本棚の一番下からのぞく赤いしおりに目が留まった。腰をかがめ、古い教科書の間から緑の表紙の厚い本を引き出した。',
+      say(2), '机に運び、表紙のほこりを払った。自分のクラスの集合写真がちらりと見えた。',
+      '「まずは小毛先生のクラスだ。」',
+      'ページの束をつまみ、親指の腹で一枚ずつはじいていった。', '「12組……あった！」',
+    ],
+    [
+      '鋒兄は一列目の写真の下に定規を当て、一列数えるごとに少しずつ下へずらした。最後の列には写真が三枚だけ。', say(4),
+      '机の端のケーキに目をやった。', say(5, 6), say(7),
+      'はっとして振り返った。ドアは閉まっている。かがんで机の下までのぞいた。', say(9),
+      '手のひらがくすぐったい。手を離すと、緑の表紙に箔押しされた金の曲線が、にっと笑った。', say(10), say(11),
+    ],
+    [
+      say(13), '前のほうへ戻ると、赤いしおりがひとりでに12組のページに滑り込んだ。',
+      '5組を数え、今度は先へ進んで18組を数えた。数え終えるたび、紙切れに組の番号を一つ書いた。最後のページまで来ても、机の上には三枚しかない。',
+      say(15), '二枚の紙の角がくっついていた。爪でそっとはがした。', say(16),
+      '四枚を小さい順に並べた。5組、12組、18組、23組。どのクラスも生徒がちょうど33人だ。',
+    ],
+    [
+      '紙切れを二枚ずつ並べていて、中学の数学の先生を思い出した。先生は色の違う磁石を四つ黒板に貼り、二つ選ぶ方法は何通りあるかと聞いたのだ。', say(20, 21),
+      'アルバムがしおりで紙切れを二枚寄せた。「5組と12組。」ひと振りで位置が入れ替わった。「12組と5組。同じ組み合わせだよ。」',
+      say(23), say(24), '一枚目の選び方は四通り。次は三通り。どの組も二度ずつ数えたから、二で割る。鋒兄は紙に、四つから二つ選ぶと六通り、と書いた。',
+      say(26, 27, 28),
+    ],
+    [
+      say(29), '言い終えたとたん、鉛筆が二組目に線を引いた。続いてぴょんと跳ね、五組目にも一本。', say(30, 31), say(32), say(33),
+      '鋒兄は消しゴムで机をとんとんたたいた。意味がないと言ったのは自分なのに、いざ消されると惜しくなった。',
+    ],
+    [
+      'アルバムがしおりで二つの「組」の字を隠した。', say(35), '鋒兄は紙の余白に何文字か書き足してみた。', say(36), say(37),
+      '鉛筆の先なら五から十二まで一瞬だ。実際に昇進するならどうだろう。しばらく見つめ、紙と紙の間を手のひら一つ分ほど広げた。', say(38),
+    ],
+    [
+      say(39), '五の後ろに「組」と書いた。二枚目に移ろうとしたとき、しおりが鉛筆に巻きついた。', say(40),
+      '5組に戻り、出席番号を追った。21、22……虫眼鏡の下に、まず白い竜の角が二本現れた。肩にかかる白い髪。とがった耳のそばには銀の飾り結び。瞳は淡い紫色だった。',
+      say(41),
+      '外は晴れているのに、渡り廊下のトタン屋根を打つ雨音が聞こえた気がした。終業のベルが鳴り、教室の戸口で彼女が傘をひと振りした。', say(42),
+      'さっき人数を数えたときは、あっという間にめくったページだ。今度はアルバムも長いこと黙って待っていた。',
+    ],
+    [
+      say(44), '鋒兄はアルバムの言葉に続けた。', say(45),
+      '目の前にマイクが現れたようだ。ひとつせき払いして、危うく「市民の皆さん、こんにちは」と言いかけた。', say(46), say(47),
+      'アルバムは十二を抜き、十八を残して、隣に二十三を押しやった。', say(48), say(49),
+      '鋒兄は慌てて鉛筆を置いた。これ以上続けたら、選挙のスローガンまで思いつきそうだ。',
+    ],
+    [
+      '鋒兄は背もたれに身を預けた。', say(50), '紙に書いた二十三を見て、またあのピンクの傘を思い出した。', say(51), say(52),
+      'アルバムを閉じかけた手が緩んだ。', say(53), 'しゃべるアルバムをちらりと見て、椅子を少し机に寄せた。', say(54), say(55),
+      line(56) + 'いくら頼もうかと考える前に、赤いしおりはもう「台湾大学」の文字を指していた。',
+      say(57), 'ポケットに手をやると、二本の鍵がちりんと鳴った。', say(58),
+      '鍵をつまんでアルバムの前に持ち上げた。赤いしおりが興味津々でぴんと立つのを待って、続きを言った。', say(59),
+    ],
+    [
+      '「だから私をここに連れてきたんだね。」アルバムが笑うとページが次々に震えた。静まったとき、ちょうど12組の集合写真が開いていた。', say(60), say(61),
+      '写真の下の小さな文字を読むまでもなかった。', say(62),
+      '六組の数字の下から12組の紙を引き出し、名前を書いて、その上に星を一つ描いた。', say(63),
+      'そこでようやく気づいた。赤いしおりは、最初に探したページに挟まったまま、一度もそこを離れていなかった。',
+      say(64), say(65), say(66), 'しおりの隣に紙切れを挟んだ。', say(67),
+      'アルバムを閉じると、星だけがちょうど外にのぞいた。表紙の向こうから、もう一つ質問が聞こえた。',
+    ],
+  ],
+  yue: (line, say) => [
+    [
+      '2021年，鋒兄三十三歲。吹熄蠟燭嗰一刻，佢個腦入面竟然響起初中班長把聲。',
+      '「報告老師，應到三十三，實到三十三！」',
+      '佢忍唔住笑咗。蛋糕都未切，就見到書架最底嗰層露出一截紅書籤。佢彎低身，喺一排舊課本中間抽出一本綠色硬皮書。',
+      say(2), '佢攞本書返埋枱，抹走封面啲塵。自己班張合照一閃而過。',
+      '「搵咗小毛嗰班先。」', '佢捏住一疊書頁，用手指公逐張放開。', '「十二班……搵到喇！」',
+    ],
+    [
+      '鋒兄攞把間尺壓住第一行相下面，數完一行就將把尺移低一格。最尾一行得返三張相。', say(4),
+      '佢望咗一眼枱邊個蛋糕。', say(5, 6), say(7),
+      '鋒兄擰轉頭。道門閂得好實。佢彎低身，連枱底都睇埋。', say(9),
+      '手掌心痕痕哋。佢一縮手，綠色封面上面條燙金弧線就擘大個嘴對住佢笑。', say(10), say(11),
+    ],
+    [
+      say(13), '鋒兄一揭返去前面，條紅書籤就自己滑入十二班嗰頁。',
+      '佢返轉頭數五班，再揭到十八班。每數完一次，就喺紙仔寫低一個班號。揭到最尾，枱上面得三張紙仔。',
+      say(15), '原來有兩頁紙嘅角黐埋咗。佢用指甲輕輕一挑。', say(16),
+      '佢由細到大排好四張紙仔。五班、十二班、十八班、二十三班。每班啱啱好三十三個學生。',
+    ],
+    [
+      '鋒兄將啲紙仔兩張兩張拍埋一齊，忽然諗起初中個數學老師。嗰陣老師將四粒唔同顏色嘅磁石貼上黑板，問大家兩粒一組有幾多種揀法。', say(20, 21),
+      '紀念冊用書籤撥埋兩張紙仔。「五班配十二班。」書籤一掃，兩張紙仔調轉咗。「十二班配五班，都係同一組。」',
+      say(23), say(24), '第一張有四個揀法，第二張剩返三個。每一對都數咗兩次，所以要除二。鋒兄寫低，四揀二等於六。', say(26, 27, 28),
+    ],
+    [
+      say(29), '佢一講完，支鉛筆就喺第二組上面劃咗一劃。筆尖一跳，喺第五組又劃多一劃。', say(30, 31), say(32), say(33),
+      '鋒兄攞住嚿擦膠敲枱。明明話冇意思嗰個係自己，到真係畀人劃走咗，佢又有啲唔捨得。',
+    ],
+    [
+      '紀念冊用書籤遮住兩個「班」字。', say(35), '鋒兄試吓喺兩張紙仔嘅空位加幾個字。', say(36), say(37),
+      '筆尖由五去到十二，一下就滑過去。真係要升職又點呢？鋒兄低頭望咗一陣，拉開兩張紙仔，中間隔咗成隻手掌咁闊。', say(38),
+    ],
+    [
+      say(39), '鋒兄喺五字後面加個「班」字，啱啱想郁第二張紙仔，條書籤就纏住咗支筆。', say(40),
+      '佢揭返去五班，跟住學號搵。二十一、二十二……放大鏡下面先見到兩隻白色龍角。佢一頭白髮垂落膊頭，尖耳仔邊別住個銀色繩結，對眼係淡紫色嘅。',
+      say(41), '出面明明冇落雨，佢偏偏好似聽見雨點打落走廊鐵皮頂嘅聲。放學鐘響，佢企喺課室門口，揈咗揈手上把遮。', say(42),
+      '頭先數人頭嗰陣，呢一頁佢揭得幾快呀。今次，紀念冊等咗好耐先至出聲。',
+    ],
+    [
+      say(44), '鋒兄順住紀念冊嘅話接落去。', say(45),
+      '眼前好似多咗支咪。佢清一清喉嚨，差啲就講咗句「各位市民大家好」。', say(46), say(47),
+      '紀念冊抽走十二，留低十八，再推張二十三埋去。', say(48), say(49),
+      '鋒兄嗱嗱聲放低支筆。再讀落去，驚怕連競選口號都諗埋。',
+    ],
+    [
+      '鋒兄挨落椅背。', say(50), '紙仔上面個二十三，令佢又諗起嗰把粉紅色遮。', say(51), say(52),
+      '鋒兄啱啱想閂埋本書，一聽到呢句，又鬆開咗隻手。', say(53),
+      '佢望咗望嗰本識講嘢嘅紀念冊，忽然將張凳移近張枱。', say(54), say(55),
+      line(56) + '仲未諗好開口要幾多，條紅書籤已經指住紙上面「台大」兩個字。',
+      say(57), '鋒兄摸吓個袋。叮一聲，兩條鎖匙撞埋一齊。', say(58),
+      '佢拎起鎖匙擺喺紀念冊面前，等條紅書籤好奇噉豎起先至繼續講。', say(59),
+    ],
+    [
+      '「唔怪得你搬咗我嚟呢度啦。」紀念冊笑到啲書頁逐張震。停低嗰陣，啱啱好揭到十二班張合照。', say(60), say(61),
+      '呢條問題，連相下面嗰行細字都唔使睇。', say(62),
+      '鋒兄喺六組數字下面抽出十二班嗰張紙仔，寫低個名，又喺上面畫咗粒星。', say(63),
+      '到呢一刻佢先發現，條紅書籤一路夾住最先搵到嗰頁，由頭到尾都冇郁過。',
+      say(64), say(65), say(66), '佢將張紙仔夾喺書籤隔籬。', say(67),
+      '閂埋本書，粒星啱啱好露咗出嚟。祂隔住封面又問多句。',
+    ],
+  ],
 }
