@@ -18,15 +18,20 @@ rm -f "$spec"
 trap 'rm -rf "$work"' EXIT
 for sdk in iphonesimulator iphoneos; do
   destination="generic/platform=iOS"
-  if [[ "$sdk" = iphonesimulator ]]; then destination+=" Simulator"; fi
+  archs=arm64
+  if [[ "$sdk" = iphonesimulator ]]; then
+    destination+=" Simulator"
+    archs="arm64 x86_64"
+  fi
   xcodebuild -quiet -project NewEffects.xcodeproj -scheme NewEffects \
     -configuration Release -derivedDataPath "$work" -sdk "$sdk" -destination "$destination" \
-    ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build
+    ARCHS="$archs" ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build
   bundle="$work/Build/Products/Release-$sdk/NewEffects.app"
   test -s "$bundle/Library/library.json"
   test -s "$bundle/PrivacyInfo.xcprivacy"
   xcrun vtool -show-build "$bundle/NewEffects"
   if [[ "$sdk" = iphonesimulator ]]; then
+    xcrun lipo -verify_arch arm64 x86_64 "$bundle/NewEffects"
     codesign --force --sign - "$bundle"
     codesign --verify --strict "$bundle"
     ditto -c -k --keepParent --norsrc --noextattr "$bundle" "$out/NewEffects-ios-simulator-arm64.zip"
