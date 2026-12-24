@@ -24,7 +24,7 @@
 
 ## NewEffects CLI
 
-在 macOS、Linux、Windows CMD 或 PowerShell 播放 349 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
+在 macOS、Linux、Windows CMD 或 PowerShell 播放 351 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
 
 **1.0.5 安裝與更新**　Windows 可下載 [install.cmd](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/install.cmd) 後雙擊執行。macOS 與 Linux 可下載 [install.sh](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/install.sh) 後執行 `sh install.sh`。安裝後請重新啟動播放器。
 
@@ -1294,6 +1294,16 @@ D-POP 版封面是 2022 年重新設計的造型，官方沒有公開可切圖�
 - 人物：沿用 `assets/ref/cast/cast.json` 的 `hasunosora` 第 1 位乙宗梢、第 4 位夕霧綴理、第 7 位藤島慈（皆為 `intact: true` 的整張官方立繪），主唱設為索引 0 的乙宗梢，名牌用官方日文寫法（乙宗梢、夕霧綴理、藤島慈）。PV 舞台與播放器封面使用官方影片封面 `assets/ref/diamond-happy/cover.jpg`（粉紅邊框、三人偶像服與曲名標準字），臉部座標 `[[640, 205], [180, 290], [1010, 280]]`（依 cast 順序：乙宗梢、夕霧綴理、藤島慈）。
 - 播放清單：`pv.js` 新增 `ARTS.diamondHappy`、`THEMES.diamondHappy`（粉紅偶像舞台、薄荷綠與檸檬金，粒子 `spark`）與 `SONGS` 一條；`v2.html` 的 `DEFAULT_SONGS` 一條（id `diamond-happy`，本機 MP3，cast `diamondHappy`、lead 0）與 `dance-sprites.js` 的 `diamondHappy`（`hasunosora` 索引 `[1, 4, 7]`）也一併補上。分類為遊戲／蓮ノ空女学院スクールアイドルクラブ，`kicker` 為 `カバー`。
 - 重跑流程：`python3 tools/build-diamond-happy-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
+
+### 常夏☆サンシャイン：みらくらぱーく！ カバー · 蓮ノ空女学院スクールアイドルクラブ
+
+〈常夏☆サンシャイン〉原是《ラブライブ！スーパースター!!》Liella!（澁谷かのん、唐 可可、嵐 千砂都、平安名すみれ）的單曲主打曲（作詞：宮嶋淳子、作曲：EFFY）；此版本為《ラブライブ！蓮ノ空女学院スクールアイドルクラブ》みらくらぱーく！（大沢瑠璃乃、藤島慈、安養寺姫芽）的「歌ってみた」翻唱，音檔 122.13 秒（2:02 短版，唱到第一次副歌結束，最後 121 秒的口白「ご視聴ありがとうございました」不列歌詞卡）。PV 收錄於遊戲／蓮ノ空女学院スクールアイドルクラブ分類，排在〈ダイヤモンドハッピー〉之後，播放器曲號 324。
+
+- 歌詞原文與繁體中文翻譯在 `assets/ref/manatsu-sunshine/lyrics-ja.txt`／`lyrics-zh.txt`，逐字填色時間軸在 `assets/ref/timings/manatsu-sunshine.json`，日中雙語字幕在 `subtitles/manatsu-sunshine.srt`，共 18 句（短版只唱到第一次副歌「感じてフォーリン・ライブ」）。日文原文依使用者貼文；`☆`、`&`、`・`、全角空格與標點不計入填色字。
+- 對時：Demucs 分離人聲（`.zwork/manatsu-sunshine/demucs/htdemucs/manatsu-sunshine/vocals.wav`），faster-whisper large-v3-turbo 取詞級時間（`.zwork/manatsu-sunshine/asr-vocals.json`）；ASR 聽錯的「パッションなYou&Me」「Shake it up」「常夏」「Kiss」「いっぱい」「フォーリン・ライブ」依實際音節與人聲能量重排，人聲 0.80 秒才進歌、第 2 句「くれた」長音持續到 16.95 秒、第 17 句 85.90 秒起音皆依人聲包絡校正。重建指令為 `python3 tools/build-manatsu-sunshine-subtitles.py`（錨點寫在腳本內）。0–0.80 秒前奏、16.95–28.66 秒間奏、65.30–66.42 秒過門、94.46–122.13 秒尾奏不列歌詞卡；歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。
+- 人物：沿用 `assets/ref/cast/cast.json` 的 `hasunosora` 第 6 位大沢瑠璃乃、第 7 位藤島慈、第 8 位安養寺姫芽（皆為 `intact: true` 的整張官方立繪），主唱設為索引 0 的大沢瑠璃乃，名牌用官方日文寫法。PV 舞台使用 `tools/build-manatsu-sunshine-art.py` 以三位全身立繪合成的盛夏海灘主視覺 `assets/ref/manatsu-sunshine/group.png`（臉部座標依 cast 順序 `[[864, 336], [1603, 339], [304, 344]]`）；播放器封面 `assets/ref/manatsu-sunshine/cover.jpg` 取自使用者提供的官方影片截圖（裁去底部播放列）。
+- 播放清單：`pv.js` 新增 `ARTS.manatsuSunshine`、`THEMES.manatsuSunshine`（盛夏晴空、碧海與沙灘的亮藍金黃，粒子 `spark`）與 `SONGS` 一條；`v2.html` 的 `DEFAULT_SONGS` 一條（id `manatsu-sunshine`，本機 MP3，cast `mirapa`、lead 0，沿用 `dance-sprites.js` 既有的 `mirapa` 精靈）。分類為遊戲／蓮ノ空女学院スクールアイドルクラブ，`kicker` 為 `カバー`。
+- 重跑流程：`python3 tools/build-manatsu-sunshine-art.py` → `python3 tools/build-manatsu-sunshine-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
 
 ### 夏色えがおで1,2,Jump!：μ's カバー · 蓮ノ空女学院スクールアイドルクラブ
 
