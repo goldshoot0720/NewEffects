@@ -1,40 +1,40 @@
 {
-  "tracks": 333,
-  "duration": "21:20:00",
-  "files": 548,
-  "code": 71653,
+  "tracks": 336,
+  "duration": "21:32:02",
+  "files": 558,
+  "code": 75360,
   "languages": [
     {
       "name": "JavaScript",
-      "lines": 44770
+      "lines": 47477
     },
     {
       "name": "Python",
-      "lines": 13291
+      "lines": 13305
     },
     {
       "name": "HTML",
-      "lines": 5896
+      "lines": 6073
     },
     {
       "name": "CSS",
-      "lines": 2774
+      "lines": 3123
     },
     {
       "name": "C/C++ Header",
-      "lines": 2300
-    },
-    {
-      "name": "C++",
-      "lines": 511
+      "lines": 2480
     },
     {
       "name": "Java",
-      "lines": 480
+      "lines": 689
+    },
+    {
+      "name": "C++",
+      "lines": 573
     },
     {
       "name": "Shell",
-      "lines": 477
+      "lines": 486
     },
     {
       "name": "Swift",

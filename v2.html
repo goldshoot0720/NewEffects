@@ -48,6 +48,7 @@ header .pv-link+.pv-link{margin-left:0}
 #cover .bg{position:absolute;inset:-10%;background:var(--img) center/cover;filter:blur(38px) brightness(.55) saturate(1.3)}
 #cover .art{position:absolute;left:50%;top:44%;height:74%;aspect-ratio:1;translate:-50% -50%;border-radius:1.2cqw;background:var(--img) center/cover;box-shadow:0 2cqw 5cqw rgba(0,0,0,.55);animation:breathe 6s ease-in-out infinite}
 @keyframes breathe{50%{scale:1.025}}
+#srcSeg[hidden]{display:none}
 #srcSeg button{padding:4px 10px;font-size:12.5px}
 #dim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(12,4,20,.78) 0%,rgba(12,4,20,.3) 42%,rgba(12,4,20,0) 68%);transition:opacity .4s}
 #dim.off{opacity:0}
@@ -830,6 +831,9 @@ const DEFAULT_SONGS = [
   {"id":"fYHvCryTS_U","title":"全部ホントで全部ウソ [シルフィー カバー]","audio":"zenbu-honto-sylphy.mp3","subs":"zenbu-honto-sylphy.srt","fill":"assets/ref/timings/zenbu-honto-sylphy.json","cover":"assets/ref/cast/sylphy-0.png","lead":0,"cast":"sylphy","category":{"kind":"artist","label":"シルフィー"},"originalArtist":"ナナヲアカリ"},
   {"id":"IEEJA1ZeQaI","title":"恋愛脳 [ナナヲアカリ]","audio":"renai-nou.mp3","subs":"renai-nou.srt","fill":"assets/ref/timings/renai-nou.json","cover":"assets/ref/cast/engageKiss-0.png","lead":0,"cast":"engageKiss","category":{"kind":"anime","label":"Engage Kiss"},"originalArtist":"ナナヲアカリ"},
   {"id":"U_JYNK8JsZw","title":"誰彼スクランブル [halca]","audio":"darekare-scramble.mp3","subs":"darekare-scramble.srt","fill":"assets/ref/timings/darekare-scramble.json","cover":"assets/ref/cast/engageKiss-0.png","lead":0,"cast":"engageKiss","category":{"kind":"anime","label":"Engage Kiss"},"originalArtist":"halca"},
+  {"id":"love-shitai","localOnly":true,"title":"恋愛したいっ! [藤女生徒会執行部]","audio":"love-shitai.mp3","subs":"love-shitai.srt","fill":"assets/ref/timings/love-shitai.json","cover":"assets/ref/loveLab/cover.png","lead":0,"cast":"loveLab","category":{"kind":"anime","label":"恋愛ラボ"},"originalArtist":"藤女生徒会執行部"},
+  {"id":"best-friends","localOnly":true,"title":"Best FriendS [藤女生徒会執行部]","audio":"best-friends.mp3","subs":"best-friends.srt","fill":"assets/ref/timings/best-friends.json","cover":"assets/ref/loveLab/cover.png","lead":0,"cast":"loveLab","category":{"kind":"anime","label":"恋愛ラボ"},"originalArtist":"藤女生徒会執行部"},
+  {"id":"juke-in-the-box","localOnly":true,"title":"ジューク・イン・ザ・ボックス！ [みらくらぱーく！]","audio":"juke-in-the-box.mp3","subs":"juke-in-the-box.srt","fill":"assets/ref/timings/juke-in-the-box.json","cover":"assets/ref/juke-in-the-box.png","lead":0,"cast":"mirapa","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"originalArtist":"みらくらぱーく！"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -935,7 +939,10 @@ $('#songs').addEventListener('click', e => {
   playSong(id);
 });
 let curSong = null, pendingYt = null;
-const srcOf = id => cfgOf(id).audio && (prefs.src?.[id] ?? 'mp3') === 'mp3' ? 'mp3' : 'yt';
+const srcOf = id => {
+  const song = cfgOf(id);
+  return song.audio && (song.localOnly || (prefs.src?.[id] ?? 'mp3') === 'mp3') ? 'mp3' : 'yt';
+};
 function applySource(id, autoplay, at = 0){
   pendingYt = null;
   const ytEl = document.getElementById('yt');
@@ -956,6 +963,11 @@ function applySource(id, autoplay, at = 0){
         if(curSong!==id || media.kind!=='file' || vid._song!==id) return;
         if(!url){
           delete audioUrls[id];
+          if(cfgOf(id).localOnly){
+            vid._song = null;
+            showMsg('找不到本機 MP3，請確認音檔後重新選曲。');
+            return;
+          }
           prefs.src = {...(prefs.src || {}), [id]:'yt'}; savePrefs();
           applySource(id, autoplay, at);
           showMsg('找不到本機 MP3，已切換到 YouTube 音源。');
@@ -973,10 +985,10 @@ function applySource(id, autoplay, at = 0){
     // Suno 生成曲沒有 YouTube 影片，id 不是 11 碼時不呼叫播放器，避免「Invalid video id」
     if(!/^[\w-]{11}$/.test(id)) showMsg('這首歌沒有 YouTube 影片，請確認本機 MP3 是否存在。');
     else if(media.ready) autoplay ? media.yt.loadVideoById({videoId: id, startSeconds: at}) : media.yt.cueVideoById({videoId: id, startSeconds: at});
-    else pendingYt = {id, autoplay, at};
+    else { pendingYt = {id, autoplay, at}; loadYouTubeApi(); }
   }
   const seg = $('#srcSeg');
-  seg.hidden = !cfgOf(id).audio;
+  seg.hidden = !cfgOf(id).audio || cfgOf(id).localOnly;
   seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.src === srcOf(id)));
 }
 const audioUrls = {};
@@ -1009,6 +1021,7 @@ const LEAD_NAMES = {
   feathers: ["常盤カズミ","明神川アリス"],
   rise: ["小日向理瀬","前原純華","葉山陽和","小鷹咲希","橘雪乃"],
   helloHero: ["御社智","桜井羽月","ティーナ・メルキース","末宗祐里子","本田千尋"],
+  loveLab:["倉橋莉子","真木夏緒","棚橋鈴音","榎本結子","水嶋沙依里"],
   engageKiss:["キサラ","緒方シュウ","夕桐アヤノ","シャロン・ホーリーグレイル"],
   sylphy:["シルフィー","ツインテール","ミントパーカー","お団子ヘア","ゴーグル犬","袴スタイル","リボン制服"],
   c3bu:["初瀬カリラ","陸奥ほのか","霧島れんと","鹿島そのら","大和ゆら","日向八千代"],
@@ -1871,11 +1884,18 @@ const firstId = [linkedSong?.id, prefs.lastSong].find(id => songs.some(s => s.id
 mediaKey = 'yt:' + firstId;
 preloadFiles().then(() => playSong(firstId, false));
 if(location.protocol === 'file:') showMsg('YouTube 需要透過網址開啟本頁，請在這個資料夾執行：<br><code>python3 -m http.server 8765</code><br>再打開 http://localhost:8765');
-const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+function loadYouTubeApi(){
+  if(document.getElementById('youtubeApi')) return;
+  const s = document.createElement('script');
+  s.id = 'youtubeApi';
+  s.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(s);
+}
+if(!cfgOf(firstId).localOnly) loadYouTubeApi();
 requestAnimationFrame(frame);
 </script>
 <script src="dance-rig.js"></script>
-<script src="dance-sprites.js"></script>
+<script src="dance-sprites.js?v=20261224"></script>
 <script src="dance.js"></script>
 </body>
 </html>

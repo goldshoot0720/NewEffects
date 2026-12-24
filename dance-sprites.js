@@ -16,6 +16,7 @@
     feathers: {"sheet":"feathers","idx":[0,1]},
     rise: {"sheet":"idol","idx":[0,1,2,3,4]},
     helloHero: {"sheet":"casual","idx":[8,7,11,9,10]},
+    loveLab: {"sheet":"loveLab","idx":[0,1,2,3,4]},
     engageKiss: {"sheet":"engageKiss","idx":[0,1,2,3]},
     sylphy: {"sheet":"sylphy","idx":[0,1,2,3,4,5,6]},
     c3bu: {"sheet":"c3bu","idx":[0,1,2,3,4,5]},

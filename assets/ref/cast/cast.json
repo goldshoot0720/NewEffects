@@ -16148,5 +16148,82 @@
    "sheet": "cast/fishFest-0-full.png",
    "portrait": 1033
   }
+ ],
+ "loveLab": [
+  {
+   "file": "loveLab-0.png",
+   "name": "倉橋莉子",
+   "w": 286,
+   "h": 827,
+   "headX": 174,
+   "headY": 112,
+   "intact": true,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/loveLab-0.png",
+   "portrait": 1034
+  },
+  {
+   "file": "loveLab-1.png",
+   "name": "真木夏緒",
+   "w": 238,
+   "h": 828,
+   "headX": 105,
+   "headY": 109,
+   "intact": true,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/loveLab-1.png",
+   "portrait": 1035
+  },
+  {
+   "file": "loveLab-2.png",
+   "name": "棚橋鈴音",
+   "w": 203,
+   "h": 769,
+   "headX": 108,
+   "headY": 101,
+   "intact": true,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/loveLab-2.png",
+   "portrait": 1036
+  },
+  {
+   "file": "loveLab-3.png",
+   "name": "榎本結子",
+   "w": 306,
+   "h": 811,
+   "headX": 131,
+   "headY": 113,
+   "intact": true,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/loveLab-3.png",
+   "portrait": 1037
+  },
+  {
+   "file": "loveLab-4.png",
+   "name": "水嶋沙依里",
+   "w": 292,
+   "h": 837,
+   "headX": 141,
+   "headY": 110,
+   "intact": true,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "cast/loveLab-4.png",
+   "portrait": 1038
+  }
  ]
 }

@@ -24,7 +24,7 @@
 
 ## NewEffects CLI
 
-在 macOS、Linux、Windows CMD 或 PowerShell 播放 333 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
+在 macOS、Linux、Windows CMD 或 PowerShell 播放 336 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
 
 **1.0.5 安裝與更新**　Windows 可下載 [install.cmd](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/install.cmd) 後雙擊執行。macOS 與 Linux 可下載 [install.sh](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/install.sh) 後執行 `sh install.sh`。安裝後請重新啟動播放器。
 
@@ -178,7 +178,7 @@ neweffects
 
 ## 歌曲清單
 
-**共 333 個可播放版本，涵蓋 332 個不同曲名，總時長 21:20:00。** 各版本按播放器的分類與曲目順序編為 01–333，點選歌名即可播放。
+**共 336 個可播放版本，涵蓋 335 個不同曲名，總時長 21:32:02。** 各版本按播放器的分類與曲目順序編為 01–336，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -497,25 +497,28 @@ neweffects
 | 312 | [ミラクルショッピング ～ドン・キホーテのテーマ～](https://neweffects.vercel.app/pv.html?track=312) | みらくらぱーく！ |
 | 313 | [Snow halation](https://neweffects.vercel.app/pv.html?track=313) | 蓮ノ空女学院スクールアイドルクラブ |
 | 314 | [始まりは君の空](https://neweffects.vercel.app/pv.html?track=314) | DOLLCHESTRA |
-| 315 | [changes](https://neweffects.vercel.app/pv.html?track=315) | Base Ball Bear |
-| 316 | [ムリムリ進化論](https://neweffects.vercel.app/pv.html?track=316) | ナナヲアカリ |
-| 317 | [不完全燃焼](https://neweffects.vercel.app/pv.html?track=317) | 凪原涼菜 カバー |
-| 318 | [ぐろーりーぐろーいん☆DAYS](https://neweffects.vercel.app/pv.html?track=318) | ミルキィホームズ |
-| 319 | [ミルキィ A GO GO](https://neweffects.vercel.app/pv.html?track=319) | ミルキィホームズ |
-| 320 | [セイシュンビギナー！](https://neweffects.vercel.app/pv.html?track=320) | フェザーズ |
-| 321 | [Whodunit night](https://neweffects.vercel.app/pv.html?track=321) | ミルキィホームズ |
-| 322 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=322) | 千歳茉莉花（CV：内田真礼） |
-| 323 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=323) | Orange blossom（青柳柑奈・藁園文花） |
-| 324 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=324) | かぴ |
-| 325 | [ミギヒダリ](https://neweffects.vercel.app/pv.html?track=325) | 長瀬有花 |
-| 326 | [ぴてぃぱてぃサバイバード](https://neweffects.vercel.app/pv.html?track=326) | ゲスかわ☆ガールズ |
-| 327 | [添い遂げYO-YO!!](https://neweffects.vercel.app/pv.html?track=327) | 正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子） |
-| 328 | [トリセツ](https://neweffects.vercel.app/pv.html?track=328) | 桜沢花音 カバー |
-| 329 | [魚心くんソング](https://neweffects.vercel.app/pv.html?track=329) | ゆきのかばん |
-| 330 | [弾けろ！しーきゅーぶ！](https://neweffects.vercel.app/pv.html?track=330) | ステラ女学院高等科C3部 |
-| 331 | [全部ホントで全部ウソ](https://neweffects.vercel.app/pv.html?track=331) | シルフィー カバー |
-| 332 | [恋愛脳](https://neweffects.vercel.app/pv.html?track=332) | ナナヲアカリ |
-| 333 | [誰彼スクランブル](https://neweffects.vercel.app/pv.html?track=333) | halca |
+| 315 | [ジューク・イン・ザ・ボックス！](https://neweffects.vercel.app/pv.html?track=315) | みらくらぱーく！ |
+| 316 | [changes](https://neweffects.vercel.app/pv.html?track=316) | Base Ball Bear |
+| 317 | [ムリムリ進化論](https://neweffects.vercel.app/pv.html?track=317) | ナナヲアカリ |
+| 318 | [不完全燃焼](https://neweffects.vercel.app/pv.html?track=318) | 凪原涼菜 カバー |
+| 319 | [ぐろーりーぐろーいん☆DAYS](https://neweffects.vercel.app/pv.html?track=319) | ミルキィホームズ |
+| 320 | [ミルキィ A GO GO](https://neweffects.vercel.app/pv.html?track=320) | ミルキィホームズ |
+| 321 | [セイシュンビギナー！](https://neweffects.vercel.app/pv.html?track=321) | フェザーズ |
+| 322 | [Whodunit night](https://neweffects.vercel.app/pv.html?track=322) | ミルキィホームズ |
+| 323 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=323) | 千歳茉莉花（CV：内田真礼） |
+| 324 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=324) | Orange blossom（青柳柑奈・藁園文花） |
+| 325 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=325) | かぴ |
+| 326 | [ミギヒダリ](https://neweffects.vercel.app/pv.html?track=326) | 長瀬有花 |
+| 327 | [ぴてぃぱてぃサバイバード](https://neweffects.vercel.app/pv.html?track=327) | ゲスかわ☆ガールズ |
+| 328 | [添い遂げYO-YO!!](https://neweffects.vercel.app/pv.html?track=328) | 正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子） |
+| 329 | [トリセツ](https://neweffects.vercel.app/pv.html?track=329) | 桜沢花音 カバー |
+| 330 | [魚心くんソング](https://neweffects.vercel.app/pv.html?track=330) | ゆきのかばん |
+| 331 | [弾けろ！しーきゅーぶ！](https://neweffects.vercel.app/pv.html?track=331) | ステラ女学院高等科C3部 |
+| 332 | [全部ホントで全部ウソ](https://neweffects.vercel.app/pv.html?track=332) | シルフィー カバー |
+| 333 | [恋愛脳](https://neweffects.vercel.app/pv.html?track=333) | ナナヲアカリ |
+| 334 | [誰彼スクランブル](https://neweffects.vercel.app/pv.html?track=334) | halca |
+| 335 | [恋愛したいっ!](https://neweffects.vercel.app/pv.html?track=335) | 藤女生徒会執行部 |
+| 336 | [Best FriendS](https://neweffects.vercel.app/pv.html?track=336) | 藤女生徒会執行部 |
 
 ```bash
 ./serve.sh
