@@ -372,7 +372,7 @@ const ARTS = {
     faces: [[340, 295], [667, 272], [931, 245], [1259, 265], [1620, 269], [165, 380], [595, 369], [937, 381], [1332, 326], [1717, 339]]},
   // Silent Stella／SH1ON from いきづらい部！（佐々木翔音）：午夜藍星空、軌道環與月牙行星的個人曲主視覺（tools/build-silent-stella-art.py）
   silentStella: {src: 'assets/ref/silent-stella/group.png', crop: [0, 0, 1920, 1080],
-};
+    faces: [[624, 176]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
