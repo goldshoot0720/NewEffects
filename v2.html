@@ -837,6 +837,14 @@ const DEFAULT_SONGS = [
   {"id":"daydream-mermaid","localOnly":true,"title":"Daydream Mermaid [近江彼方（CV：鬼頭明里）]","audio":"daydream-mermaid.mp3","subs":"daydream-mermaid.srt","fill":"assets/ref/timings/daydream-mermaid.json","cover":"assets/ref/nijigasaki/cover.jpg","lead":5,"cast":"nijigasaki","category":{"kind":"anime","label":"ラブライブ！虹ヶ咲学園スクールアイドル同好会"}},
   {"id":"IKPeENn9C_Y","title":"死んだ！ [泥棒建設 カバー]","audio":"shinda.mp3","subs":"shinda.srt","fill":"assets/ref/timings/shinda.json","cover":"assets/ref/shinda/cover.jpg","lead":0,"cast":"shinda","category":{"kind":"artist","label":"泥棒建設"},"originalArtist":"オーイシマサヨシ"},
   {"id":"shape-my-story","localOnly":true,"title":"Shape My Story [やのあんな]","audio":"shape-my-story.mp3","subs":"shape-my-story.srt","fill":"assets/ref/timings/shape-my-story.json","cover":"assets/ref/shape-my-story/cover.jpg","lead":4,"cast":"c3bu","category":{"kind":"anime","label":"ステラ女学院高等科C3部"},"originalArtist":"やのあんな"},
+  {"id":"oideyo-kameari","localOnly":true,"title":"おいでよ亀有 [両津勘吉とこち亀うぃ～ん少年合唱団]","audio":"oideyo-kameari.mp3","subs":"oideyo-kameari.srt","fill":"assets/ref/timings/oideyo-kameari.json","cover":"assets/ref/nagisa/cover.jpg","lead":0,"cast":"kochikame","category":{"kind":"anime","label":"こちら葛飾区亀有公園前派出所"},"originalArtist":"両津勘吉とこち亀うぃ～ん少年合唱団"},
+  {"id":"everybody-can-do","localOnly":true,"title":"Everybody Can Do! [TOKIO]","audio":"everybody-can-do.mp3","subs":"everybody-can-do.srt","fill":"assets/ref/timings/everybody-can-do.json","cover":"assets/ref/everybody-can-do/cover.jpg","lead":0,"cast":"kochikame","category":{"kind":"anime","label":"こちら葛飾区亀有公園前派出所"},"originalArtist":"TOKIO"},
+  {"id":"smile","localOnly":true,"title":"スマイル [森七菜]","audio":"smile.mp3","subs":"smile.srt","fill":"assets/ref/timings/smile.json","cover":"assets/ref/nagisa/cover.jpg","lead":2,"cast":"kochikame","category":{"kind":"artist","label":"森七菜"},"originalArtist":"ホフディラン"},
+  {"id":"lady-kaleidoscope","localOnly":true,"title":"淑女の夢は万華鏡 [奥菜恵]","audio":"lady-kaleidoscope.mp3","subs":"lady-kaleidoscope.srt","fill":"assets/ref/timings/lady-kaleidoscope.json","cover":"assets/ref/lady-kaleidoscope/cover.jpg","lead":2,"cast":"kochikame","category":{"kind":"anime","label":"こちら葛飾区亀有公園前派出所"},"originalArtist":"奥菜恵"},
+  {"id":"ii-koto-aru-sa","localOnly":true,"title":"いいことあるさ [THE COLLECTORS]","audio":"ii-koto-aru-sa.mp3","subs":"ii-koto-aru-sa.srt","fill":"assets/ref/timings/ii-koto-aru-sa.json","cover":"assets/ref/ii-koto-aru-sa/group.png","lead":0,"cast":"kochikame","category":{"kind":"anime","label":"こちら葛飾区亀有公園前派出所"},"originalArtist":"THE COLLECTORS"},
+  {"id":"nagisa-no-joousama","localOnly":true,"title":"渚の女王様 [8cm lover 〜男性 VOCAL〜]","audio":"nagisa-no-joousama.mp3","subs":"nagisa.srt","fill":"assets/ref/timings/nagisa.json","cover":"assets/ref/nagisa/cover.jpg","lead":0,"cast":"kochikame","category":{"kind":"artist","label":"8cm lover 〜男性 VOCAL〜"},"originalArtist":"8cm lover 〜男性 VOCAL〜"},
+  {"id":"buwee-no-biyabiya","localOnly":true,"title":"ブウェーのビヤビヤ [所ジョージ]","audio":"buwee-no-biyabiya.mp3","subs":"buwee-no-biyabiya.srt","fill":"assets/ref/timings/buwee-no-biyabiya.json","cover":"assets/ref/buwee-no-biyabiya/cover.jpg","lead":0,"cast":"kochikame","category":{"kind":"anime","label":"こちら葛飾区亀有公園前派出所"},"originalArtist":"所ジョージ"},
+  {"id":"jugeum","localOnly":true,"title":"ジュゲム（こち亀バージョン） [両津勘吉and大江戸台風族]","audio":"jugeum.mp3","subs":"jugeum.srt","fill":"assets/ref/timings/jugeum.json","cover":"assets/ref/jugeum/group.png","lead":0,"cast":"kochikame","category":{"kind":"anime","label":"こちら葛飾区亀有公園前派出所"},"originalArtist":"両津勘吉and大江戸台風族"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -1030,6 +1038,7 @@ const LEAD_NAMES = {
   engageKiss:["キサラ","緒方シュウ","夕桐アヤノ","シャロン・ホーリーグレイル"],
   sylphy:["シルフィー","ツインテール","ミントパーカー","お団子ヘア","ゴーグル犬","袴スタイル","リボン制服"],
   c3bu:["初瀬カリラ","陸奥ほのか","霧島れんと","鹿島そのら","大和ゆら","日向八千代"],
+  kochikame:["両津勘吉","中川圭一","秋本・カトリーヌ・麗子","大原大次郎"],
   dollchestra:["村野さやか","夕霧綴理","徒町小鈴"],
   nemu:["封面少女"],
   sabagebu:["園川モモカ","鳳美煌","春日野うらら","経堂麻耶","豪徳寺かよ","カモ","園川かず江","佐倉江那","羽黒露世理亜","石動やよい","からあげ☆レモン","ヤミー"],
@@ -1164,7 +1173,7 @@ const LEAD_NAMES = {
   goddess:['粕壁隼','小野白菊','月島流星','鶴河秋水','鳳凰寺紅葉','幕澤桜花','粕壁幸子','高崎舞乙','千代田莉々歌','宗谷萌美','吉野碧流','ヴァレンティーナ吾妻'],
   makeine:['八奈見杏菜','焼塩檸檬','小鞠知花'],
   loveflops:['和泉沢愛生','アメリア・アーヴィング','イリーナ・イリューヒナ','バイ・モンファ','カリン・イステル'],
-  girlfriend:['椎名心実','櫻井明音','村上文緒','クロエ・ルメール','望月エレナ']
+  girlfriend:['椎名心実','櫻井明音','村上文緒','クロエ・ルメール','望月エレナ'],
 };
 function syncLeadMenu(id){
   const names = LEAD_NAMES[cfgOf(id).cast] || LEAD_NAMES.best4u;
@@ -1900,7 +1909,7 @@ if(!cfgOf(firstId).localOnly) loadYouTubeApi();
 requestAnimationFrame(frame);
 </script>
 <script src="dance-rig.js"></script>
-<script src="dance-sprites.js?v=20261224-4"></script>
+<script src="dance-sprites.js?v=20261224-8"></script>
 <script src="dance.js"></script>
 </body>
 </html>

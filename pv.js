@@ -310,7 +310,28 @@ const ARTS = {
     faces: [[199, 387], [593, 313], [963, 294], [1332, 298], [1683, 326]]},
   // Shape My Story／やのあんな：單曲封面上的大和ゆら與鹿島そのら
   shapeMyStory: {src: 'assets/ref/shape-my-story/cover.jpg', crop: [0, 0, 730, 720],
-    faces: [[190, 325], [585, 115]]}
+    faces: [[190, 325], [585, 115]]},
+  // おいでよ亀有／両津勘吉とこち亀うぃ～ん少年合唱団：四位巡查的夏日海灘合圖
+  oideyoKameari: {src: 'assets/ref/nagisa/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[200, 240], [698, 225], [1130, 212], [1620, 268]]},
+  // Everybody Can Do!／TOKIO：四位巡查的晴空高架公路合圖（tools/build-everybody-can-do-art.py）
+  everybodyCanDo: {src: 'assets/ref/everybody-can-do/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[200, 329], [694, 313], [1145, 303], [1626, 361]]},
+  // 淑女の夢は万華鏡／奥菜恵：單曲封面上的両津勘吉、中川圭一與秋本麗子
+  ladyKaleidoscope: {src: 'assets/ref/lady-kaleidoscope/cover.jpg', crop: [0, 0, 300, 581],
+    faces: [[187, 122], [55, 125], [120, 212]]},
+  // いいことあるさ／THE COLLECTORS：四位巡查的晴朗藍天與亀有公園前草地（tools/build-ii-koto-aru-sa-group.py）
+  iiKotoAruSa: {src: 'assets/ref/ii-koto-aru-sa/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[227, 241], [1609, 274], [1150, 285], [697, 319]]},
+  // 渚の女王様／8cm lover 〜男性 VOCAL〜：四位巡查的盛夏海灘合圖（tools/cutout-kochikame.py）
+  nagisa: {src: 'assets/ref/nagisa/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[200, 270], [698, 253], [1127, 243], [1617, 303]]},
+  // ブウェーのビヤビヤ／所ジョージ：四位巡查的漫畫爆走風放射線合圖（tools/build-buwee-no-biyabiya-art.py）
+  buweeNoBiyabiya: {src: 'assets/ref/buwee-no-biyabiya/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[470, 258], [905, 304], [1290, 298], [1655, 324]]},
+  // ジュゲム（こち亀バージョン）／両津勘吉and大江戸台風族：四位巡查的大江戶夜祭與兩津颱風（tools/build-jugeum-art.py）
+  jugeum: {src: 'assets/ref/jugeum/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[198, 348], [698, 349], [1102, 344], [1593, 351]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1259,6 +1280,14 @@ const SONGS = [
   {"title":"Daydream Mermaid","ver":"近江彼方（CV：鬼頭明里）","file":"daydream-mermaid","audio":"daydream-mermaid.mp3","subs":"daydream-mermaid.srt","fill":"assets/ref/timings/daydream-mermaid.json","theme":"jelly","art":"kanataMermaid","lead":5,"centers":[5],"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ラブライブ！虹ヶ咲学園スクールアイドル同好会","kicker":"映画「ラブライブ！虹ヶ咲学園スクールアイドル同好会 完結編 第1章」挿入歌","category":{"kind":"anime","label":"ラブライブ！虹ヶ咲学園スクールアイドル同好会"},"cast":[["nijigasaki",0,"上原歩夢","#f4a6c0"],["nijigasaki",1,"中須かすみ","#f6c453"],["nijigasaki",2,"桜坂しずく","#8fb8e8"],["nijigasaki",3,"朝香果林","#5b7fd4"],["nijigasaki",4,"宮下愛","#f29a4b"],["nijigasaki",5,"近江彼方","#b58ed6"],["nijigasaki",6,"優木せつ菜","#e05a6a"],["nijigasaki",7,"エマ・ヴェルデ","#7fbf8a"],["nijigasaki",8,"天王寺璃奈","#f2a0b8"],["nijigasaki",9,"三船栞子","#4fae8c"],["nijigasaki",10,"鐘嵐珠","#e8a0b8"],["nijigasaki",11,"ミア・テイラー","#c0c6d4"]]},
   {"title":"死んだ！","originalArtist":"オーイシマサヨシ","ver":"泥棒建設 カバー","file":"shinda","audio":"shinda.mp3","subs":"shinda.srt","fill":"assets/ref/timings/shinda.json","theme":"shinda","art":"shinda","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"泥棒建設","kicker":"歌ってみた","category":{"kind":"artist","label":"泥棒建設"},"cast":[["shinda",0,"ラプラス・ダークネス","#a56bff"],["shinda",1,"白上フブキ","#54d6e8"],["shinda",2,"猫又おかゆ","#b878e6"],["shinda",3,"鷹嶺ルイ","#ff6b9e"],["shinda",4,"大神ミオ","#e8485c"]]},
   {"title":"Shape My Story","originalArtist":"やのあんな","ver":"やのあんな","file":"shape-my-story","audio":"shape-my-story.mp3","subs":"shape-my-story.srt","fill":"assets/ref/timings/shape-my-story.json","theme":"shapeMyStory","art":"shapeMyStory","lead":4,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ステラ女学院高等科C3部","tv":"ステラ女学院高等科C3部","kicker":"ED","category":{"kind":"anime","label":"ステラ女学院高等科C3部"},"cast":[["c3bu",0,"初瀬カリラ","#4c60ae"],["c3bu",1,"陸奥ほのか","#dd5375"],["c3bu",2,"霧島れんと","#307183"],["c3bu",3,"鹿島そのら","#b8822c"],["c3bu",4,"大和ゆら","#9250b4"],["c3bu",5,"日向八千代","#47755d"]]},
+  {"title":"おいでよ亀有","originalArtist":"両津勘吉とこち亀うぃ～ん少年合唱団","ver":"両津勘吉とこち亀うぃ～ん少年合唱団","file":"oideyo-kameari","audio":"oideyo-kameari.mp3","subs":"oideyo-kameari.srt","fill":"assets/ref/timings/oideyo-kameari.json","theme":"oideyoKameari","art":"oideyoKameari","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"こちら葛飾区亀有公園前派出所","tv":"こちら葛飾区亀有公園前派出所","kicker":"イメージソング","category":{"kind":"anime","label":"こちら葛飾区亀有公園前派出所"},"cast":[["kochikame",0,"両津勘吉","#2b62b8"],["kochikame",1,"中川圭一","#e5a11f"],["kochikame",2,"秋本・カトリーヌ・麗子","#e84f8c"],["kochikame",3,"大原大次郎","#2c4f9e"]]},
+  {"title":"Everybody Can Do!","originalArtist":"TOKIO","ver":"TOKIO","file":"everybody-can-do","audio":"everybody-can-do.mp3","subs":"everybody-can-do.srt","fill":"assets/ref/timings/everybody-can-do.json","theme":"everybodyCanDo","art":"everybodyCanDo","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"こちら葛飾区亀有公園前派出所","tv":"こちら葛飾区亀有公園前派出所","kicker":"OP2","category":{"kind":"anime","label":"こちら葛飾区亀有公園前派出所"},"cast":[["kochikame",0,"両津勘吉","#2b62b8"],["kochikame",1,"中川圭一","#e5a11f"],["kochikame",2,"秋本・カトリーヌ・麗子","#e84f8c"],["kochikame",3,"大原大次郎","#2c4f9e"]]},
+  {"title":"淑女の夢は万華鏡","originalArtist":"奥菜恵","ver":"奥菜恵","file":"lady-kaleidoscope","audio":"lady-kaleidoscope.mp3","subs":"lady-kaleidoscope.srt","fill":"assets/ref/timings/lady-kaleidoscope.json","theme":"ladyKaleidoscope","art":"ladyKaleidoscope","lead":2,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"こちら葛飾区亀有公園前派出所","tv":"こちら葛飾区亀有公園前派出所","kicker":"ED3","category":{"kind":"anime","label":"こちら葛飾区亀有公園前派出所"},"cast":[["kochikame",0,"両津勘吉","#2b62b8"],["kochikame",1,"中川圭一","#e5a11f"],["kochikame",2,"秋本・カトリーヌ・麗子","#e84f8c"],["kochikame",3,"大原大次郎","#2c4f9e"]]},
+  {"title":"スマイル","originalArtist":"ホフディラン","ver":"森七菜","file":"smile","audio":"smile.mp3","subs":"smile.srt","fill":"assets/ref/timings/smile.json","theme":"smile","art":"oideyoKameari","lead":2,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"森七菜","kicker":"カバー","category":{"kind":"artist","label":"森七菜"},"cast":[["kochikame",0,"両津勘吉","#2b62b8"],["kochikame",1,"中川圭一","#e5a11f"],["kochikame",2,"秋本・カトリーヌ・麗子","#e84f8c"],["kochikame",3,"大原大次郎","#2c4f9e"]]},
+  {"title":"いいことあるさ","originalArtist":"THE COLLECTORS","ver":"THE COLLECTORS","file":"ii-koto-aru-sa","audio":"ii-koto-aru-sa.mp3","subs":"ii-koto-aru-sa.srt","fill":"assets/ref/timings/ii-koto-aru-sa.json","theme":"iiKotoAruSa","art":"iiKotoAruSa","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"こちら葛飾区亀有公園前派出所","tv":"こちら葛飾区亀有公園前派出所","kicker":"ED2","category":{"kind":"anime","label":"こちら葛飾区亀有公園前派出所"},"cast":[["kochikame",0,"両津勘吉","#2b62b8"],["kochikame",1,"中川圭一","#e5a11f"],["kochikame",2,"秋本・カトリーヌ・麗子","#e84f8c"],["kochikame",3,"大原大次郎","#2c4f9e"]]},
+  {"title":"渚の女王様","originalArtist":"8cm lover 〜男性 VOCAL〜","ver":"8cm lover 〜男性 VOCAL〜","file":"nagisa","audio":"nagisa-no-joousama.mp3","subs":"nagisa.srt","fill":"assets/ref/timings/nagisa.json","theme":"nagisa","art":"nagisa","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"こちら葛飾区亀有公園前派出所","tv":"こちら葛飾区亀有公園前派出所","kicker":"OP","category":{"kind":"artist","label":"8cm lover 〜男性 VOCAL〜"},"cast":[["kochikame",0,"両津勘吉","#2b62b8"],["kochikame",1,"中川圭一","#e5a11f"],["kochikame",2,"秋本・カトリーヌ・麗子","#e84f8c"],["kochikame",3,"大原大次郎","#2c4f9e"]]},
+  {"title":"ブウェーのビヤビヤ","originalArtist":"所ジョージ","ver":"所ジョージ","file":"buwee-no-biyabiya","audio":"buwee-no-biyabiya.mp3","subs":"buwee-no-biyabiya.srt","fill":"assets/ref/timings/buwee-no-biyabiya.json","theme":"buweeNoBiyabiya","art":"buweeNoBiyabiya","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"こちら葛飾区亀有公園前派出所","tv":"こちら葛飾区亀有公園前派出所","kicker":"OP","category":{"kind":"anime","label":"こちら葛飾区亀有公園前派出所"},"cast":[["kochikame",0,"両津勘吉","#2b62b8"],["kochikame",1,"中川圭一","#e5a11f"],["kochikame",2,"秋本・カトリーヌ・麗子","#e84f8c"],["kochikame",3,"大原大次郎","#2c4f9e"]]},
+  {"title":"ジュゲム（こち亀バージョン）","originalArtist":"両津勘吉and大江戸台風族","ver":"両津勘吉and大江戸台風族","file":"jugeum","audio":"jugeum.mp3","subs":"jugeum.srt","fill":"assets/ref/timings/jugeum.json","theme":"jugeum","art":"jugeum","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"こちら葛飾区亀有公園前派出所","tv":"こちら葛飾区亀有公園前派出所","kicker":"ED","category":{"kind":"anime","label":"こちら葛飾区亀有公園前派出所"},"cast":[["kochikame",0,"両津勘吉","#2b62b8"],["kochikame",1,"中川圭一","#e5a11f"],["kochikame",2,"秋本・カトリーヌ・麗子","#e84f8c"],["kochikame",3,"大原大次郎","#2c4f9e"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1413,7 +1442,23 @@ const THEMES = {
   // 死んだ！／泥棒建設：深夜紫到洋紅的萬聖夜舞台，滿月金黃與霓虹粉
   shinda: {sky: ['#0a0722', '#3b1560', '#c42f6c'], pastel: ['#fff2fb', '#ffe3ef'], accent: '#ffd447', accent2: '#ff3d81', cool: '#7ef0ff', deep: '#120826', particle: 'star'},
   // Shape My Story／ステラ女学院高等科C3部：森林迷霧的深綠與天光，搭配 Pink × Blue 的青春色彩
-  shapeMyStory: {sky: ['#0e1f1d', '#33554c', '#c9dbd2'], pastel: ['#f2f7f4', '#e8f1fb'], accent: '#f28fa8', accent2: '#5aa6e8', cool: '#a8e0cf', deep: '#0b1715', particle: 'wind'}
+  shapeMyStory: {sky: ['#0e1f1d', '#33554c', '#c9dbd2'], pastel: ['#f2f7f4', '#e8f1fb'], accent: '#f28fa8', accent2: '#5aa6e8', cool: '#a8e0cf', deep: '#0b1715', particle: 'wind'},
+  // スマイル／森七菜：晴空藍、草地新綠與向日葵金，輕快的午後微風
+  smile: {sky: ['#3f8fc9', '#9fd8f5', '#fff3cf'], pastel: ['#f7fcff', '#fff9e6'], accent: '#ffd23f', accent2: '#ff8a5c', cool: '#8fe0b8', deep: '#17415e', particle: 'petal'},
+  // おいでよ亀有／こちら葛飾区亀有公園前派出所：雨後午後與商店街的晴空、海風和金色夕照
+  oideyoKameari: {sky: ['#185a9e', '#4daee8', '#ffe6ad'], pastel: ['#f4fbff', '#fff2dc'], accent: '#ffd166', accent2: '#ff7f6b', cool: '#8de0e0', deep: '#123a63', particle: 'spark'},
+  // Everybody Can Do!／こちら葛飾区亀有公園前派出所：晴空藍、太陽金與疾走紅，對應高架公路上的夏日疾馳
+  everybodyCanDo: {sky: ['#0f4fb8', '#3fa9f5', '#ffe08a'], pastel: ['#f5fbff', '#fff3d6'], accent: '#ffd23f', accent2: '#ff5f5f', cool: '#7fe3ff', deep: '#0f2f63', particle: 'spark'},
+  // 淑女の夢は万華鏡／奥菜恵：萬華鏡般轉動的洋紅、靛紫與土耳其藍，配上金色星芒
+  ladyKaleidoscope: {sky: ['#2a0f4a', '#a82a8f', '#ffd3a6'], pastel: ['#fff4fb', '#e8f7ff'], accent: '#ffd166', accent2: '#ff4f9a', cool: '#5fe0d0', deep: '#1e0b3a', particle: 'spark'},
+  // いいことあるさ／THE COLLECTORS：雨過天晴的天空、暖陽金與草地新綠
+  iiKotoAruSa: {sky: ['#266cb4', '#5ea8e8', '#fff2cf'], pastel: ['#f5fbff', '#fff9e8'], accent: '#ffd166', accent2: '#ff8a5c', cool: '#8fe0b8', deep: '#123a63', particle: 'petal'},
+  // 渚の女王様／8cm lover 〜男性 VOCAL〜：盛夏晴空、碧海、沙灘與太陽金
+  nagisa: {sky: ['#0f6fc0', '#48b6f0', '#fff0c2'], pastel: ['#f4fbff', '#fff6e0'], accent: '#ffd23f', accent2: '#ff5f8a', cool: '#7fe7e0', deep: '#0d3a63', particle: 'spark'},
+  // ブウェーのビヤビヤ／所ジョージ：蔚藍天空、爆發的奶油黃速度線與朱紅動作星芒
+  buweeNoBiyabiya: {sky: ['#0b3d8c', '#2f8fe0', '#ffe27a'], pastel: ['#fffbe8', '#e6f4ff'], accent: '#ffd23f', accent2: '#ff5a4f', cool: '#7ef0ff', deep: '#0a2a5e', particle: 'spark'},
+  // ジュゲム（こち亀バージョン）：大江戶夜祭的深靛夜空翻成朱紅夕照，燈籠金與落雷黃
+  jugeum: {sky: ['#120a2e', '#5b1e5e', '#ff8a4c'], pastel: ['#fff3e6', '#ffe1ef'], accent: '#ffd166', accent2: '#ff5a4f', cool: '#9fd8ff', deep: '#140a26', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

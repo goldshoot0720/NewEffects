@@ -16496,5 +16496,71 @@
    ],
    "portrait": 1055
   }
+ ],
+ "kochikame": [
+  {
+   "name": "両津勘吉",
+   "sheet": "kochikame/src/raw-01.png",
+   "file": "kochikame-0.png",
+   "intact": true,
+   "w": 612,
+   "h": 1248,
+   "headX": 204,
+   "headY": 127,
+   "source": [
+    1,
+    -12
+   ],
+   "color": "#2b62b8",
+   "portrait": 1056
+  },
+  {
+   "name": "中川圭一",
+   "sheet": "kochikame/src/raw-02.png",
+   "file": "kochikame-1.png",
+   "intact": true,
+   "w": 413,
+   "h": 1254,
+   "headX": 190,
+   "headY": 127,
+   "source": [
+    95,
+    -12
+   ],
+   "color": "#e5a11f",
+   "portrait": 1057
+  },
+  {
+   "name": "秋本・カトリーヌ・麗子",
+   "sheet": "kochikame/src/raw-03.png",
+   "file": "kochikame-2.png",
+   "intact": true,
+   "w": 379,
+   "h": 1252,
+   "headX": 115,
+   "headY": 135,
+   "source": [
+    110,
+    -10
+   ],
+   "color": "#e84f8c",
+   "portrait": 1058
+  },
+  {
+   "name": "大原大次郎",
+   "sheet": "kochikame/src/raw-04.png",
+   "file": "kochikame-3.png",
+   "intact": true,
+   "w": 550,
+   "h": 1254,
+   "headX": 270,
+   "headY": 177,
+   "source": [
+    30,
+    -12
+   ],
+   "color": "#2c4f9e",
+   "portrait": 1059
+  }
  ]
 }

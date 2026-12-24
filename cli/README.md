@@ -1,6 +1,6 @@
 # NewEffects CLI
 
-在 macOS、Linux、Windows CMD 或 PowerShell 播放 339 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
+在 macOS、Linux、Windows CMD 或 PowerShell 播放 347 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
 
 請先準備 Node.js 20.3 以上版本、npm 和含 `ffplay` 的 FFmpeg，確認 `node --version` 與 `ffplay -version` 都能執行。
 
@@ -57,7 +57,7 @@ neweffects
 
 選「歌詞 PV」後，依序選主分類、次分類和歌曲。例如「動畫 → 01–04 Extreme Hearts → 02 HELLO HERO」。選「全部分類」可以瀏覽整份歌單，選「全部動畫」可以跨作品連播。也可以直接輸入曲號、歌名、歌手或作品名稱。
 
-輸入曲號（如 `299` 或 `２９９`）會跳到該曲，連播時沿用原本的清單。用文字搜尋時，P、N 和自動連播只在搜尋結果中切換。播放時按 Esc 回到搜尋結果，再按一次清除搜尋。
+輸入曲號（如 `305` 或 `３０５`）會跳到該曲，連播時沿用原本的清單。用文字搜尋時，P、N 和自動連播只在搜尋結果中切換。播放時按 Esc 回到搜尋結果，再按一次清除搜尋。
 
 若載入音檔失敗，修復網路或檔案後按 Enter 重試，也可以按 Esc 返回選單或按 Q 離開。
 
@@ -99,10 +99,10 @@ neweffects about pptx "我的簡介.pptx"
 
 ```sh
 neweffects list
-neweffects search 299
+neweffects search 305
 neweffects search "Dannie May"
-neweffects play 169
-neweffects play 299 --from 1:53 --volume 25 --next
+neweffects play 175
+neweffects play 305 --from 1:53 --volume 25 --next
 neweffects music 1
 neweffects story engagement
 neweffects music duet --lang nan
