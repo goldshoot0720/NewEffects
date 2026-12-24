@@ -39,8 +39,8 @@ const durations=Array.from(playback,SongOrder.durationOf);
 // 曲號會隨新增曲目移動，累加時間改用歌名當錨點，避免每加一首歌就要重算索引。
 const at=title=>playback.findIndex(s=>s.title===title);
 assert.equal(SongOrder.formatDuration(durations[at('純情エモーショナル')]),'4:05');
-assert.equal(SongOrder.formatDuration(durations.slice(0,at('ふしぎなきみ')).reduce((a,b)=>a+b,0)),'8:39:46');
-assert.equal(SongOrder.formatDuration(durations.slice(0,at('黄昏ラビリンス')).reduce((a,b)=>a+b,0)),'10:48:13');
+assert.equal(SongOrder.formatDuration(durations.slice(0,at('ふしぎなきみ')).reduce((a,b)=>a+b,0)),'8:39:37');
+assert.equal(SongOrder.formatDuration(durations.slice(0,at('黄昏ラビリンス')).reduce((a,b)=>a+b,0)),'10:48:04');
 const konin=at('未完成婚姻論');
 assert.ok(konin>0);
 assert.equal(playback[konin].ver,'Dannie May');
@@ -48,7 +48,7 @@ assert.equal(groups.find(g=>g.items.includes(playback[konin])).label,'Dannie May
 assert.equal(playback[konin].cast.length,7);
 assert.equal(playback[konin].tv,undefined);
 assert.equal(SongOrder.formatDuration(durations[konin]),'3:10');
-assert.equal(SongOrder.formatDuration(durations.slice(0,konin).reduce((a,b)=>a+b,0)),'11:02:27');
+assert.equal(SongOrder.formatDuration(durations.slice(0,konin).reduce((a,b)=>a+b,0)),'11:02:19');
 assert.deepEqual(Array.from(v2Playback,SongOrder.durationOf),durations);
 assert.equal(SongOrder.durationOf({id:'custom'}),undefined);
 assert.equal(SongOrder.formatDuration(undefined),'—');
