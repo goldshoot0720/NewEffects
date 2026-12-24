@@ -343,7 +343,10 @@ const ARTS = {
     faces: [[864, 336], [1603, 339], [304, 344]]},
   // 夏色えがおで1,2,Jump!／蓮ノ空女学院スクールアイドルクラブ：盛夏海灘的九人合圖（tools/build-natsuiro-egao-art.py）
   natsuiroEgao: {src: 'assets/ref/natsuiro-egao/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[1013, 382], [455, 234], [250, 384], [717, 235], [1189, 219], [1495, 249], [524, 434], [1328, 389], [1613, 427]]}
+    faces: [[1013, 382], [455, 234], [250, 384], [717, 235], [1189, 219], [1495, 249], [524, 434], [1328, 389], [1613, 427]]},
+  // Welcome!／乙宗 梢：金澤 GAMERS 書店看板娘的官方主視覺（橘色圍裙、書架與 Welcome! 標誌）
+  welcome: {src: 'assets/ref/welcome/cover.jpg', crop: [0, 0, 1280, 720],
+    faces: [[552, 148]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1304,6 +1307,7 @@ const SONGS = [
   {"title":"ダイヤモンドハッピー","originalArtist":"わか・ふうり・すなお from STAR☆ANIS","ver":"乙宗 梢・夕霧 綴理・藤島 慈（蓮ノ空女学院スクールアイドルクラブ）","file":"diamond-happy","audio":"diamond-happy.mp3","subs":"diamond-happy.srt","fill":"assets/ref/timings/diamond-happy.json","theme":"diamondHappy","art":"diamondHappy","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"蓮ノ空女学院スクールアイドルクラブ","kicker":"カバー","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"cast":[["hasunosora",1,"乙宗梢","#4c60ae"],["hasunosora",4,"夕霧綴理","#dd5375"],["hasunosora",7,"藤島慈","#307183"]]},
   {"title":"常夏☆サンシャイン","originalArtist":"澁谷かのん、唐 可可、嵐 千砂都、平安名すみれ","ver":"みらくらぱーく！","file":"manatsu-sunshine","audio":"manatsu-sunshine.mp3","subs":"manatsu-sunshine.srt","fill":"assets/ref/timings/manatsu-sunshine.json","theme":"manatsuSunshine","art":"manatsuSunshine","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"蓮ノ空女学院スクールアイドルクラブ","kicker":"カバー","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"cast":[["hasunosora",6,"大沢瑠璃乃","#4c60ae"],["hasunosora",7,"藤島慈","#dd5375"],["hasunosora",8,"安養寺姫芽","#307183"]]},
   {"title":"夏色えがおで1,2,Jump!","originalArtist":"μ's","ver":"蓮ノ空女学院スクールアイドルクラブ","file":"natsuiro-egao","audio":"natsuiro-egao.mp3","subs":"natsuiro-egao.srt","fill":"assets/ref/timings/natsuiro-egao.json","theme":"natsuiroEgao","art":"natsuiroEgao","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"蓮ノ空女学院スクールアイドルクラブ","kicker":"カバー","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"cast":[["hasunosora",0,"日野下花帆","#4c60ae"],["hasunosora",1,"乙宗梢","#dd5375"],["hasunosora",2,"百生吟子","#307183"],["hasunosora",3,"村野さやか","#b8822c"],["hasunosora",4,"夕霧綴理","#9250b4"],["hasunosora",5,"徒町小鈴","#47755d"],["hasunosora",6,"大沢瑠璃乃","#4c60ae"],["hasunosora",7,"藤島慈","#dd5375"],["hasunosora",8,"安養寺姫芽","#307183"]]},
+  {"title":"Welcome!","originalArtist":"真田アサミ&かとうひろこ","ver":"乙宗 梢（蓮ノ空女学院スクールアイドルクラブ）","file":"welcome","audio":"welcome.mp3","subs":"welcome.srt","fill":"assets/ref/timings/welcome.json","theme":"welcome","art":"welcome","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"蓮ノ空女学院スクールアイドルクラブ","kicker":"ゲーマーズCMソング","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"cast":[["hasunosora",1,"乙宗梢","#dd5375"]]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1482,7 +1486,9 @@ const THEMES = {
   // 常夏☆サンシャイン／みらくらぱーく！：盛夏晴空、碧海與沙灘的亮藍金黃，陽光粒一路閃耀
   manatsuSunshine: {sky: ['#0a4f9a', '#3fb0ee', '#ffe9a8'], pastel: ['#fffdf2', '#e6f7ff'], accent: '#ffd23f', accent2: '#ff6b6b', cool: '#7fe7e0', deep: '#08305f', particle: 'spark'},
   // 夏色えがおで1,2,Jump!／蓮ノ空女学院スクールアイドルクラブ：盛夏晴空、碧海沙灘與夏色粉黃
-  natsuiroEgao: {sky: ['#0a6fd0', '#48bdf5', '#fff2c0'], pastel: ['#f5fcff', '#fff9e6'], accent: '#ffd23f', accent2: '#ff5f8a', cool: '#7fe7e0', deep: '#0d3a66', particle: 'spark'}
+  natsuiroEgao: {sky: ['#0a6fd0', '#48bdf5', '#fff2c0'], pastel: ['#f5fcff', '#fff9e6'], accent: '#ffd23f', accent2: '#ff5f8a', cool: '#7fe7e0', deep: '#0d3a66', particle: 'spark'},
+  // Welcome!／乙宗 梢：GAMERS 書店的薰衣草紫書架、薄荷綠 Welcome! 字樣、檸檬黃與橘色圍裙
+  welcome: {sky: ['#6c5bc9', '#b8a6f0', '#ffe9a8'], pastel: ['#fffaf0', '#eefbf0'], accent: '#ffd23f', accent2: '#ff8a3c', cool: '#9be88a', deep: '#2e2460', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

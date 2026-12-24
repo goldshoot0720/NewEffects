@@ -29,6 +29,8 @@
     mirapa: {"sheet":"hasunosora","idx":[6,7,8]},
     koe: {"sheet":"koe","idx":[0,1,2]},
     bouquet: {"sheet":"hasunosora","idx":[0,1,2]},
+    // Welcome!／乙宗 梢：GAMERS 金澤看板娘的個人曲，單人舞步
+    welcome: {"sheet":"hasunosora","idx":[1]},
     marikowa: {"sheet":"marikowa","idx":[0,1,2,3,4]},
     kamisama: {"sheet":"kamisama","idx":[0,1,2,3,4,5,6,7]},
     watanare: {"sheet":"watanare","idx":[0,1,2,3,4]},

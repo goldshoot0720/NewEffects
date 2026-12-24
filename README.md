@@ -178,7 +178,7 @@ neweffects
 
 ## 歌曲清單
 
-**共 351 個可播放版本，涵蓋 350 個不同曲名，總時長 22:32:27。** 各版本按播放器的分類與曲目順序編為 01–351，點選歌名即可播放。
+**共 352 個可播放版本，涵蓋 351 個不同曲名，總時長 22:36:58。** 各版本按播放器的分類與曲目順序編為 01–352，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -508,32 +508,33 @@ neweffects
 | 323 | [ダイヤモンドハッピー](https://neweffects.vercel.app/pv.html?track=323) | 乙宗 梢・夕霧 綴理・藤島 慈（蓮ノ空女学院スクールアイドルクラブ） |
 | 324 | [常夏☆サンシャイン](https://neweffects.vercel.app/pv.html?track=324) | みらくらぱーく！ |
 | 325 | [夏色えがおで1,2,Jump!](https://neweffects.vercel.app/pv.html?track=325) | 蓮ノ空女学院スクールアイドルクラブ |
-| 326 | [changes](https://neweffects.vercel.app/pv.html?track=326) | Base Ball Bear |
-| 327 | [ムリムリ進化論](https://neweffects.vercel.app/pv.html?track=327) | ナナヲアカリ |
-| 328 | [不完全燃焼](https://neweffects.vercel.app/pv.html?track=328) | 凪原涼菜 カバー |
-| 329 | [ぐろーりーぐろーいん☆DAYS](https://neweffects.vercel.app/pv.html?track=329) | ミルキィホームズ |
-| 330 | [ミルキィ A GO GO](https://neweffects.vercel.app/pv.html?track=330) | ミルキィホームズ |
-| 331 | [セイシュンビギナー！](https://neweffects.vercel.app/pv.html?track=331) | フェザーズ |
-| 332 | [Whodunit night](https://neweffects.vercel.app/pv.html?track=332) | ミルキィホームズ |
-| 333 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=333) | 千歳茉莉花（CV：内田真礼） |
-| 334 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=334) | Orange blossom（青柳柑奈・藁園文花） |
-| 335 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=335) | かぴ |
-| 336 | [ミギヒダリ](https://neweffects.vercel.app/pv.html?track=336) | 長瀬有花 |
-| 337 | [ぴてぃぱてぃサバイバード](https://neweffects.vercel.app/pv.html?track=337) | ゲスかわ☆ガールズ |
-| 338 | [添い遂げYO-YO!!](https://neweffects.vercel.app/pv.html?track=338) | 正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子） |
-| 339 | [トリセツ](https://neweffects.vercel.app/pv.html?track=339) | 桜沢花音 カバー |
-| 340 | [魚心くんソング](https://neweffects.vercel.app/pv.html?track=340) | ゆきのかばん |
-| 341 | [弾けろ！しーきゅーぶ！](https://neweffects.vercel.app/pv.html?track=341) | ステラ女学院高等科C3部 |
-| 342 | [Shape My Story](https://neweffects.vercel.app/pv.html?track=342) | やのあんな |
-| 343 | [全部ホントで全部ウソ](https://neweffects.vercel.app/pv.html?track=343) | シルフィー カバー |
-| 344 | [恋愛脳](https://neweffects.vercel.app/pv.html?track=344) | ナナヲアカリ |
-| 345 | [誰彼スクランブル](https://neweffects.vercel.app/pv.html?track=345) | halca |
-| 346 | [恋愛したいっ!](https://neweffects.vercel.app/pv.html?track=346) | 藤女生徒会執行部 |
-| 347 | [Best FriendS](https://neweffects.vercel.app/pv.html?track=347) | 藤女生徒会執行部 |
-| 348 | [Daydream Mermaid](https://neweffects.vercel.app/pv.html?track=348) | 近江彼方（CV：鬼頭明里） |
-| 349 | [死んだ！](https://neweffects.vercel.app/pv.html?track=349) | 泥棒建設 カバー |
-| 350 | [スマイル](https://neweffects.vercel.app/pv.html?track=350) | 森七菜 |
-| 351 | [渚の女王様](https://neweffects.vercel.app/pv.html?track=351) | 8cm lover 〜男性 VOCAL〜 |
+| 326 | [Welcome!](https://neweffects.vercel.app/pv.html?track=326) | 乙宗 梢（蓮ノ空女学院スクールアイドルクラブ） |
+| 327 | [changes](https://neweffects.vercel.app/pv.html?track=327) | Base Ball Bear |
+| 328 | [ムリムリ進化論](https://neweffects.vercel.app/pv.html?track=328) | ナナヲアカリ |
+| 329 | [不完全燃焼](https://neweffects.vercel.app/pv.html?track=329) | 凪原涼菜 カバー |
+| 330 | [ぐろーりーぐろーいん☆DAYS](https://neweffects.vercel.app/pv.html?track=330) | ミルキィホームズ |
+| 331 | [ミルキィ A GO GO](https://neweffects.vercel.app/pv.html?track=331) | ミルキィホームズ |
+| 332 | [セイシュンビギナー！](https://neweffects.vercel.app/pv.html?track=332) | フェザーズ |
+| 333 | [Whodunit night](https://neweffects.vercel.app/pv.html?track=333) | ミルキィホームズ |
+| 334 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=334) | 千歳茉莉花（CV：内田真礼） |
+| 335 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=335) | Orange blossom（青柳柑奈・藁園文花） |
+| 336 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=336) | かぴ |
+| 337 | [ミギヒダリ](https://neweffects.vercel.app/pv.html?track=337) | 長瀬有花 |
+| 338 | [ぴてぃぱてぃサバイバード](https://neweffects.vercel.app/pv.html?track=338) | ゲスかわ☆ガールズ |
+| 339 | [添い遂げYO-YO!!](https://neweffects.vercel.app/pv.html?track=339) | 正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子） |
+| 340 | [トリセツ](https://neweffects.vercel.app/pv.html?track=340) | 桜沢花音 カバー |
+| 341 | [魚心くんソング](https://neweffects.vercel.app/pv.html?track=341) | ゆきのかばん |
+| 342 | [弾けろ！しーきゅーぶ！](https://neweffects.vercel.app/pv.html?track=342) | ステラ女学院高等科C3部 |
+| 343 | [Shape My Story](https://neweffects.vercel.app/pv.html?track=343) | やのあんな |
+| 344 | [全部ホントで全部ウソ](https://neweffects.vercel.app/pv.html?track=344) | シルフィー カバー |
+| 345 | [恋愛脳](https://neweffects.vercel.app/pv.html?track=345) | ナナヲアカリ |
+| 346 | [誰彼スクランブル](https://neweffects.vercel.app/pv.html?track=346) | halca |
+| 347 | [恋愛したいっ!](https://neweffects.vercel.app/pv.html?track=347) | 藤女生徒会執行部 |
+| 348 | [Best FriendS](https://neweffects.vercel.app/pv.html?track=348) | 藤女生徒会執行部 |
+| 349 | [Daydream Mermaid](https://neweffects.vercel.app/pv.html?track=349) | 近江彼方（CV：鬼頭明里） |
+| 350 | [死んだ！](https://neweffects.vercel.app/pv.html?track=350) | 泥棒建設 カバー |
+| 351 | [スマイル](https://neweffects.vercel.app/pv.html?track=351) | 森七菜 |
+| 352 | [渚の女王様](https://neweffects.vercel.app/pv.html?track=352) | 8cm lover 〜男性 VOCAL〜 |
 
 ```bash
 ./serve.sh
@@ -1314,6 +1315,17 @@ D-POP 版封面是 2022 年重新設計的造型，官方沒有公開可切圖�
 - 人物：沿用 `assets/ref/cast/cast.json` 的 `hasunosora` 九位（日野下花帆、乙宗梢、百生吟子、村野さやか、夕霧綴理、徒町小鈴、大沢瑠璃乃、藤島慈、安養寺姫芽，皆為 `intact: true` 的整張官方立繪），主唱設為索引 0 的日野下花帆，名牌用官方日文寫法。PV 舞台與播放器封面使用盛夏海灘九人合圖 `assets/ref/natsuiro-egao/group.png`（`tools/build-natsuiro-egao-art.py` 合成，前排五人、後排四人）與 `cover.jpg`。
 - 播放清單：`pv.js` 新增 `ARTS.natsuiroEgao`（九人臉部座標 `[[1013, 382], [455, 234], [250, 384], [717, 235], [1189, 219], [1495, 249], [524, 434], [1328, 389], [1613, 427]]`）、`THEMES.natsuiroEgao`（盛夏晴空、碧海沙灘與夏色粉黃，粒子 `spark`）與 `SONGS` 一條；`v2.html` 的 `DEFAULT_SONGS` 一條（id `natsuiro-egao`，本機 MP3，cast `hasunosora`、lead 0）也一併補上。分類為遊戲／蓮ノ空女学院スクールアイドルクラブ，`kicker` 為 `カバー`。
 - 重跑流程：`python3 tools/build-natsuiro-egao-art.py` → `python3 tools/build-natsuiro-egao-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
+
+### Welcome!：ゲーマーズCMソング · 乙宗 梢（蓮ノ空女学院スクールアイドルクラブ）
+
+〈Welcome!〉原是 1998 年 GAMERS（ゲーマーズ）電視 CM 曲，由 真田アサミ（でじこ）與 かとうひろこ（ゲーマ）演唱（作詞：コゲどんぼ、作曲・編曲：坂本裕介）；此版本為《蓮ノ空女学院スクールアイドルクラブ》乙宗 梢（CV.花宮初奈）翻唱的「金澤 GAMERS 看板娘」版本（官方 Lyric Video，YouTube `9eGkn0jhS8A`），音檔 270.98 秒（4:31）。PV 收錄於遊戲／蓮ノ空女学院スクールアイドルクラブ分類，排在〈夏色えがおで1,2,Jump!〉之後，播放器曲號 326（後續新增曲目會再順移）。
+
+- 歌詞原文與繁體中文翻譯在 `assets/ref/welcome/lyrics-ja.txt`／`lyrics-zh.txt`，逐字填色時間軸在 `assets/ref/timings/welcome.json`，日中雙語字幕在 `subtitles/welcome.srt`，共 45 句。使用者貼文的「(で)」「(か)」是原唱（でじこ／かとうひろこ）的演唱者標記，歌詞卡不顯示。主歌與三次副歌照使用者貼文排成 30 句；最後一次副歌依實際演唱與官方影片只唱一句「待ってるにょ」，尾聲的「待ってるにょ」應和另立 8 句。
+- 172.40–196.64 秒是官方影片的 Q 版「看板娘活動」段落，使用者貼文沒有這段：依影片畫面（`9eGkn0jhS8A` 1080p 逐格核對）補上 7 句「足音パタパタ おそうじピカピカ／夕日はユラユラ 子猫はフワフワ／つまらないこと 気にしないにょ／ミスっちゃっても転んじゃっても／過ぎちゃったこと 振り返らないにょ／失敗しちゃっても恥ずかしくっても／落ち込まないで 戦闘モードにょ」。0–1.00 秒、16.44–30.94 秒為前奏，69.48–73.80／99.72–104.48／142.66–147.02／167.86–172.40／196.64–200.96 秒為間奏，242.35–270.98 秒為尾奏（265 秒的「ご視聴ありがとうございました」是口白，不列歌詞卡）。
+- 對時：faster-whisper large-v3-turbo 取詞級時間（`.zwork/welcome/asr.json`，並以帶歌詞提示的分段轉錄校正「にょ」「ドジな」「足音」等誤聽），「Welcome to my house／heart」與尾聲應和以官方影片畫面、人聲包絡與互相關（同一人聲取樣每 4.8 秒重複一輪）核對。重建指令為 `python3 tools/build-welcome-subtitles.py`（錨點寫在腳本內）。歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。
+- 人物：沿用 `assets/ref/cast/cast.json` 的 `hasunosora` 索引 1 乙宗 梢（`intact: true` 的整張官方立繪），單人卡司、主唱索引 0，名牌用官方日文寫法。PV 舞台與播放器封面使用官方 Lyric Video 主視覺 `assets/ref/welcome/cover.jpg`（橘色圍裙、書架與 Welcome! 標誌）。
+- 播放清單：`pv.js` 新增 `ARTS.welcome`（主視覺臉部座標 `[[552, 148]]`）、`THEMES.welcome`（GAMERS 書店的薰衣草紫、薄荷綠、檸檬黃與圍裙橘，粒子 `spark`）與 `SONGS` 一條；`v2.html` 的 `DEFAULT_SONGS` 一條（id `welcome`，本機 MP3，cast `welcome`、lead 0）、`LEAD_NAMES.welcome` 與 `dance-sprites.js` 的 `SETS.welcome`（`hasunosora` 索引 1 單人）也一併補上。分類為遊戲／蓮ノ空女学院スクールアイドルクラブ，`kicker` 為 `ゲーマーズCMソング`。
+- 重跑流程：`python3 tools/build-welcome-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
 
 ## 人物動畫 PV
 ![人物動畫 PV 預覽](assets/ref/character-pv-preview.png)
