@@ -24,6 +24,8 @@
     sylphy: {"sheet":"sylphy","idx":[0,1,2,3,4,5,6]},
     c3bu: {"sheet":"c3bu","idx":[0,1,2,3,4,5]},
     diamondHappy: {"sheet":"hasunosora","idx":[1,4,7]},
+    // 僕らのLIVE 君とのLIFE／蓮ノ空女学院スクールアイドルクラブ：初期六人（花帆、梢、さやか、綴理、瑠璃乃、慈）
+    bokuraNoLive: {"sheet":"hasunosora","idx":[0,1,3,4,6,7]},
     dollchestra: {"sheet":"hasunosora","idx":[3,4,5]},
     sabagebu: {"sheet":"sabagebu","idx":[0,1,2,3,4,5,6,7,8,9,10,11]},
     mirapa: {"sheet":"hasunosora","idx":[6,7,8]},
@@ -31,6 +33,12 @@
     bouquet: {"sheet":"hasunosora","idx":[0,1,2]},
     // Welcome!／乙宗 梢：GAMERS 金澤看板娘的個人曲，單人舞步
     welcome: {"sheet":"hasunosora","idx":[1]},
+    // 浅草Guilty Girlの歌／高橋ポルカ：いきづらい部！的個人曲，單人舞步
+    asakusaGuiltyGirl: {"sheet":"ikizurai","idx":[0]},
+    // What is my LIFE?／いきづらい部！：十位成員全員（高橋ポルカ領銜）
+    whatIsMyLife: {"sheet":"ikizurai","idx":[0,1,2,3,4,5,6,7,8,9]},
+    // Dou-Da？ DOING！／いきづらい部！：十位成員全員（高橋ポルカ領銜）
+    douDaDoing: {"sheet":"ikizurai","idx":[0,1,2,3,4,5,6,7,8,9]},
     marikowa: {"sheet":"marikowa","idx":[0,1,2,3,4]},
     kamisama: {"sheet":"kamisama","idx":[0,1,2,3,4,5,6,7]},
     watanare: {"sheet":"watanare","idx":[0,1,2,3,4]},

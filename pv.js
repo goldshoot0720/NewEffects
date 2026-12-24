@@ -344,9 +344,21 @@ const ARTS = {
   // 夏色えがおで1,2,Jump!／蓮ノ空女学院スクールアイドルクラブ：盛夏海灘的九人合圖（tools/build-natsuiro-egao-art.py）
   natsuiroEgao: {src: 'assets/ref/natsuiro-egao/group.png', crop: [0, 0, 1920, 1080],
     faces: [[1013, 382], [455, 234], [250, 384], [717, 235], [1189, 219], [1495, 249], [524, 434], [1328, 389], [1613, 427]]},
+  // 僕らのLIVE 君とのLIFE／蓮ノ空女学院スクールアイドルクラブ：春日校園舞台的六人合圖（tools/build-bokura-no-live-art.py）
+  bokuraNoLive: {src: 'assets/ref/bokura-no-live/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[1013, 377], [436, 224], [1486, 217], [991, 187], [242, 423], [1598, 393]]},
   // Welcome!／乙宗 梢：金澤 GAMERS 書店看板娘的官方主視覺（橘色圍裙、書架與 Welcome! 標誌）
   welcome: {src: 'assets/ref/welcome/cover.jpg', crop: [0, 0, 1280, 720],
-    faces: [[552, 148]]}
+    faces: [[552, 148]]},
+  // 浅草Guilty Girlの歌／高橋ポルカ：淺草雷門與五重塔剪影的檸檬黃斜紋主視覺（tools/build-asakusa-guilty-girl-art.py）
+  asakusaGuiltyGirl: {src: 'assets/ref/asakusa-guilty-girl/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[1003, 214]]},
+  // What is my LIFE?／いきづらい部！：晴空放射光芒舞台上十位成員的兩排全身合圖（tools/build-what-is-my-life-art.py）
+  whatIsMyLife: {src: 'assets/ref/what-is-my-life/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[332, 270], [658, 254], [931, 236], [1269, 248], [1630, 242], [164, 354], [596, 351], [937, 365], [1331, 307], [1718, 312]]},
+  // Dou-Da？ DOING！／いきづらい部！：藍天金框二階舞台上十位成員的兩排全身合圖（tools/cutout-ikizurai.py）
+  douDaDoing: {src: 'assets/ref/dou-da-doing/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[984, 608], [244, 611], [577, 132], [587, 606], [1333, 607], [1675, 130], [239, 119], [947, 142], [1685, 578], [1317, 106]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1307,7 +1319,11 @@ const SONGS = [
   {"title":"ダイヤモンドハッピー","originalArtist":"わか・ふうり・すなお from STAR☆ANIS","ver":"乙宗 梢・夕霧 綴理・藤島 慈（蓮ノ空女学院スクールアイドルクラブ）","file":"diamond-happy","audio":"diamond-happy.mp3","subs":"diamond-happy.srt","fill":"assets/ref/timings/diamond-happy.json","theme":"diamondHappy","art":"diamondHappy","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"蓮ノ空女学院スクールアイドルクラブ","kicker":"カバー","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"cast":[["hasunosora",1,"乙宗梢","#4c60ae"],["hasunosora",4,"夕霧綴理","#dd5375"],["hasunosora",7,"藤島慈","#307183"]]},
   {"title":"常夏☆サンシャイン","originalArtist":"澁谷かのん、唐 可可、嵐 千砂都、平安名すみれ","ver":"みらくらぱーく！","file":"manatsu-sunshine","audio":"manatsu-sunshine.mp3","subs":"manatsu-sunshine.srt","fill":"assets/ref/timings/manatsu-sunshine.json","theme":"manatsuSunshine","art":"manatsuSunshine","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"蓮ノ空女学院スクールアイドルクラブ","kicker":"カバー","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"cast":[["hasunosora",6,"大沢瑠璃乃","#4c60ae"],["hasunosora",7,"藤島慈","#dd5375"],["hasunosora",8,"安養寺姫芽","#307183"]]},
   {"title":"夏色えがおで1,2,Jump!","originalArtist":"μ's","ver":"蓮ノ空女学院スクールアイドルクラブ","file":"natsuiro-egao","audio":"natsuiro-egao.mp3","subs":"natsuiro-egao.srt","fill":"assets/ref/timings/natsuiro-egao.json","theme":"natsuiroEgao","art":"natsuiroEgao","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"蓮ノ空女学院スクールアイドルクラブ","kicker":"カバー","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"cast":[["hasunosora",0,"日野下花帆","#4c60ae"],["hasunosora",1,"乙宗梢","#dd5375"],["hasunosora",2,"百生吟子","#307183"],["hasunosora",3,"村野さやか","#b8822c"],["hasunosora",4,"夕霧綴理","#9250b4"],["hasunosora",5,"徒町小鈴","#47755d"],["hasunosora",6,"大沢瑠璃乃","#4c60ae"],["hasunosora",7,"藤島慈","#dd5375"],["hasunosora",8,"安養寺姫芽","#307183"]]},
-  {"title":"Welcome!","originalArtist":"真田アサミ&かとうひろこ","ver":"乙宗 梢（蓮ノ空女学院スクールアイドルクラブ）","file":"welcome","audio":"welcome.mp3","subs":"welcome.srt","fill":"assets/ref/timings/welcome.json","theme":"welcome","art":"welcome","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"蓮ノ空女学院スクールアイドルクラブ","kicker":"ゲーマーズCMソング","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"cast":[["hasunosora",1,"乙宗梢","#dd5375"]]}
+  {"title":"僕らのLIVE 君とのLIFE","originalArtist":"μ's","ver":"蓮ノ空女学院スクールアイドルクラブ","file":"bokura-no-live","audio":"bokura-no-live.mp3","subs":"bokura-no-live.srt","fill":"assets/ref/timings/bokura-no-live.json","theme":"bokuraNoLive","art":"bokuraNoLive","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"蓮ノ空女学院スクールアイドルクラブ","kicker":"カバー","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"cast":[["hasunosora",0,"日野下花帆","#4c60ae"],["hasunosora",1,"乙宗梢","#dd5375"],["hasunosora",3,"村野さやか","#b8822c"],["hasunosora",4,"夕霧綴理","#9250b4"],["hasunosora",6,"大沢瑠璃乃","#4c60ae"],["hasunosora",7,"藤島慈","#dd5375"]]},
+  {"title":"Welcome!","originalArtist":"真田アサミ&かとうひろこ","ver":"乙宗 梢（蓮ノ空女学院スクールアイドルクラブ）","file":"welcome","audio":"welcome.mp3","subs":"welcome.srt","fill":"assets/ref/timings/welcome.json","theme":"welcome","art":"welcome","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"蓮ノ空女学院スクールアイドルクラブ","kicker":"ゲーマーズCMソング","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"cast":[["hasunosora",1,"乙宗梢","#dd5375"]]},
+  {"title":"浅草Guilty Girlの歌","originalArtist":"高橋ポルカ(CV.綾咲穂音) from いきづらい部！","ver":"高橋ポルカ（CV.綾咲穂音）","file":"asakusa-guilty-girl","audio":"asakusa-guilty-girl.mp3","subs":"asakusa-guilty-girl.srt","fill":"assets/ref/timings/asakusa-guilty-girl.json","theme":"asakusaGuiltyGirl","art":"asakusaGuiltyGirl","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"イキヅライブ！ LOVELIVE! BLUEBIRD","kicker":"ソロ曲","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"cast":[["ikizurai",0,"高橋ポルカ","#f58b3c"]]},
+  {"title":"What is my LIFE?","originalArtist":"いきづらい部！","ver":"いきづらい部！","file":"what-is-my-life","audio":"what-is-my-life.mp3","subs":"what-is-my-life.srt","fill":"assets/ref/timings/what-is-my-life.json","theme":"whatIsMyLife","art":"whatIsMyLife","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"イキヅライブ！ LOVELIVE! BLUEBIRD","kicker":"1st Single","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"cast":[["ikizurai",0,"高橋ポルカ","#f58b3c"],["ikizurai",1,"麻布麻衣","#3a4f9a"],["ikizurai",2,"五桐 玲","#b8446a"],["ikizurai",3,"駒形花火","#2f3b78"],["ikizurai",4,"金澤奇跡","#f06fa4"],["ikizurai",5,"調布のりこ","#7a5bb5"],["ikizurai",6,"春宮ゆくり","#c98a5a"],["ikizurai",7,"此花輝夜","#e8b93c"],["ikizurai",8,"山田真緑","#2f9a6e"],["ikizurai",9,"佐々木翔音","#d76a86"]]},
+  {"title":"Dou-Da？ DOING！","originalArtist":"いきづらい部！","ver":"いきづらい部！","file":"dou-da-doing","audio":"dou-da-doing.mp3","subs":"dou-da-doing.srt","fill":"assets/ref/timings/dou-da-doing.json","theme":"douDaDoing","art":"douDaDoing","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"イキヅライブ！ LOVELIVE! BLUEBIRD","kicker":"2nd Single","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"cast":[["ikizurai",0,"高橋ポルカ","#f58b3c"],["ikizurai",1,"麻布麻衣","#3a4f9a"],["ikizurai",2,"五桐 玲","#b8446a"],["ikizurai",3,"駒形花火","#2f3b78"],["ikizurai",4,"金澤奇跡","#f06fa4"],["ikizurai",5,"調布のりこ","#7a5bb5"],["ikizurai",6,"春宮ゆくり","#c98a5a"],["ikizurai",7,"此花輝夜","#e8b93c"],["ikizurai",8,"山田真緑","#2f9a6e"],["ikizurai",9,"佐々木翔音","#d76a86"]]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1487,8 +1503,16 @@ const THEMES = {
   manatsuSunshine: {sky: ['#0a4f9a', '#3fb0ee', '#ffe9a8'], pastel: ['#fffdf2', '#e6f7ff'], accent: '#ffd23f', accent2: '#ff6b6b', cool: '#7fe7e0', deep: '#08305f', particle: 'spark'},
   // 夏色えがおで1,2,Jump!／蓮ノ空女学院スクールアイドルクラブ：盛夏晴空、碧海沙灘與夏色粉黃
   natsuiroEgao: {sky: ['#0a6fd0', '#48bdf5', '#fff2c0'], pastel: ['#f5fcff', '#fff9e6'], accent: '#ffd23f', accent2: '#ff5f8a', cool: '#7fe7e0', deep: '#0d3a66', particle: 'spark'},
+  // 僕らのLIVE 君とのLIFE／蓮ノ空女学院スクールアイドルクラブ：封面六色格紋的粉紅、檸檬黃與晴空春日配色
+  bokuraNoLive: {sky: ['#ff9ecb', '#ffd98a', '#bfe8ff'], pastel: ['#fff7fb', '#fffbea'], accent: '#ffd23f', accent2: '#ff6fa8', cool: '#7fe0e6', deep: '#7a2b52', particle: 'spark'},
   // Welcome!／乙宗 梢：GAMERS 書店的薰衣草紫書架、薄荷綠 Welcome! 字樣、檸檬黃與橘色圍裙
-  welcome: {sky: ['#6c5bc9', '#b8a6f0', '#ffe9a8'], pastel: ['#fffaf0', '#eefbf0'], accent: '#ffd23f', accent2: '#ff8a3c', cool: '#9be88a', deep: '#2e2460', particle: 'spark'}
+  welcome: {sky: ['#6c5bc9', '#b8a6f0', '#ffe9a8'], pastel: ['#fffaf0', '#eefbf0'], accent: '#ffd23f', accent2: '#ff8a3c', cool: '#9be88a', deep: '#2e2460', particle: 'spark'},
+  // 浅草Guilty Girlの歌／高橋ポルカ：歌詞影片縮圖的檸檬黃斜紋、青綠水玉與淺草朱紅
+  asakusaGuiltyGirl: {sky: ['#ffb300', '#ffe066', '#fff6c2'], pastel: ['#fffbe6', '#e6fbff'], accent: '#ffd23f', accent2: '#ff4f6d', cool: '#22c3e6', deep: '#7a3a00', particle: 'spark'},
+  // What is my LIFE?／いきづらい部！：晴空放射光芒、檸檬黃舞台與粉紅紙吹雪，呼應歌詞影片縮圖的亮藍外框
+  whatIsMyLife: {sky: ['#1c78d8', '#7fd0ff', '#fff3a8'], pastel: ['#f7fcff', '#fffbe8'], accent: '#ffd23f', accent2: '#ff5f8a', cool: '#7fe7e0', deep: '#0d3a66', particle: 'spark'},
+  // Dou-Da？ DOING！／いきづらい部！：湛藍晴空、金色拱框舞台與粉黃彩紙，呼應 MV 的金色舞台
+  douDaDoing: {sky: ['#0a5fc4', '#3ea8ee', '#fff2c8'], pastel: ['#fffdf2', '#e6f5ff'], accent: '#f5b942', accent2: '#ff7fa8', cool: '#5fd4f0', deep: '#08306b', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];
@@ -1831,10 +1855,11 @@ const PUNCT = '、。・「」『』…,.';
 const SKIP_FILL = /[\s\p{P}\p{S}]/u;
 function tokenize(text){
   const out = []; let bk = false;
-  const re = /([一-鿿々〆ヶ]+|[A-Za-z]+(?: +[A-Za-z]+)*)[(（]([ぁ-ゟ゠-ヿ]+)[)）]|[A-Za-z0-9'’!?！？\-_~]+|./gsu;
+  const re = /([一-鿿々〆ヶ]+|[A-Za-z]+(?: +[A-Za-z]+)*)[(（]([ぁ-ゟ゠-ヿ]+)[)）]|(?<![一-鿿々〆ヶぁ-ゟァ-ヺー])([ァ-ヺー]+)[(（]([ぁ-ゟ][ぁ-ゟ一-鿿々〆ヶ]*)[)）]|[A-Za-z0-9'’!?！？\-_~]+|./gsu;
   for(const m of text.matchAll(re)){
     const c = m[0];
-    if(m[1]){ out.push({t: m[1], ruby: m[2], bk, w: m[1].length + .3}); continue; }
+    const base = m[1] || m[3];
+    if(base){ out.push({t: base, ruby: m[2] || m[4], bk, w: base.length + .3}); continue; }
     if(c==='(' && text.startsWith('o(＞＜ = ＞＜)o',m.index-1) || c===')' && text.slice(0,m.index+2).endsWith('o(＞＜ = ＞＜)o')){
       out.push({t:c,bk,w:.4});
       continue;

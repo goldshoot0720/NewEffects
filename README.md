@@ -24,7 +24,7 @@
 
 ## NewEffects CLI
 
-在 macOS、Linux、Windows CMD 或 PowerShell 播放 351 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
+在 macOS、Linux、Windows CMD 或 PowerShell 播放 356 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
 
 **1.0.5 安裝與更新**　Windows 可下載 [install.cmd](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/install.cmd) 後雙擊執行。macOS 與 Linux 可下載 [install.sh](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/install.sh) 後執行 `sh install.sh`。安裝後請重新啟動播放器。
 
@@ -178,7 +178,7 @@ neweffects
 
 ## 歌曲清單
 
-**共 352 個可播放版本，涵蓋 351 個不同曲名，總時長 22:36:58。** 各版本按播放器的分類與曲目順序編為 01–352，點選歌名即可播放。
+**共 356 個可播放版本，涵蓋 355 個不同曲名，總時長 22:52:29。** 各版本按播放器的分類與曲目順序編為 01–356，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -508,33 +508,37 @@ neweffects
 | 323 | [ダイヤモンドハッピー](https://neweffects.vercel.app/pv.html?track=323) | 乙宗 梢・夕霧 綴理・藤島 慈（蓮ノ空女学院スクールアイドルクラブ） |
 | 324 | [常夏☆サンシャイン](https://neweffects.vercel.app/pv.html?track=324) | みらくらぱーく！ |
 | 325 | [夏色えがおで1,2,Jump!](https://neweffects.vercel.app/pv.html?track=325) | 蓮ノ空女学院スクールアイドルクラブ |
-| 326 | [Welcome!](https://neweffects.vercel.app/pv.html?track=326) | 乙宗 梢（蓮ノ空女学院スクールアイドルクラブ） |
-| 327 | [changes](https://neweffects.vercel.app/pv.html?track=327) | Base Ball Bear |
-| 328 | [ムリムリ進化論](https://neweffects.vercel.app/pv.html?track=328) | ナナヲアカリ |
-| 329 | [不完全燃焼](https://neweffects.vercel.app/pv.html?track=329) | 凪原涼菜 カバー |
-| 330 | [ぐろーりーぐろーいん☆DAYS](https://neweffects.vercel.app/pv.html?track=330) | ミルキィホームズ |
-| 331 | [ミルキィ A GO GO](https://neweffects.vercel.app/pv.html?track=331) | ミルキィホームズ |
-| 332 | [セイシュンビギナー！](https://neweffects.vercel.app/pv.html?track=332) | フェザーズ |
-| 333 | [Whodunit night](https://neweffects.vercel.app/pv.html?track=333) | ミルキィホームズ |
-| 334 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=334) | 千歳茉莉花（CV：内田真礼） |
-| 335 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=335) | Orange blossom（青柳柑奈・藁園文花） |
-| 336 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=336) | かぴ |
-| 337 | [ミギヒダリ](https://neweffects.vercel.app/pv.html?track=337) | 長瀬有花 |
-| 338 | [ぴてぃぱてぃサバイバード](https://neweffects.vercel.app/pv.html?track=338) | ゲスかわ☆ガールズ |
-| 339 | [添い遂げYO-YO!!](https://neweffects.vercel.app/pv.html?track=339) | 正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子） |
-| 340 | [トリセツ](https://neweffects.vercel.app/pv.html?track=340) | 桜沢花音 カバー |
-| 341 | [魚心くんソング](https://neweffects.vercel.app/pv.html?track=341) | ゆきのかばん |
-| 342 | [弾けろ！しーきゅーぶ！](https://neweffects.vercel.app/pv.html?track=342) | ステラ女学院高等科C3部 |
-| 343 | [Shape My Story](https://neweffects.vercel.app/pv.html?track=343) | やのあんな |
-| 344 | [全部ホントで全部ウソ](https://neweffects.vercel.app/pv.html?track=344) | シルフィー カバー |
-| 345 | [恋愛脳](https://neweffects.vercel.app/pv.html?track=345) | ナナヲアカリ |
-| 346 | [誰彼スクランブル](https://neweffects.vercel.app/pv.html?track=346) | halca |
-| 347 | [恋愛したいっ!](https://neweffects.vercel.app/pv.html?track=347) | 藤女生徒会執行部 |
-| 348 | [Best FriendS](https://neweffects.vercel.app/pv.html?track=348) | 藤女生徒会執行部 |
-| 349 | [Daydream Mermaid](https://neweffects.vercel.app/pv.html?track=349) | 近江彼方（CV：鬼頭明里） |
-| 350 | [死んだ！](https://neweffects.vercel.app/pv.html?track=350) | 泥棒建設 カバー |
-| 351 | [スマイル](https://neweffects.vercel.app/pv.html?track=351) | 森七菜 |
-| 352 | [渚の女王様](https://neweffects.vercel.app/pv.html?track=352) | 8cm lover 〜男性 VOCAL〜 |
+| 326 | [僕らのLIVE 君とのLIFE](https://neweffects.vercel.app/pv.html?track=326) | 蓮ノ空女学院スクールアイドルクラブ |
+| 327 | [Welcome!](https://neweffects.vercel.app/pv.html?track=327) | 乙宗 梢（蓮ノ空女学院スクールアイドルクラブ） |
+| 328 | [changes](https://neweffects.vercel.app/pv.html?track=328) | Base Ball Bear |
+| 329 | [ムリムリ進化論](https://neweffects.vercel.app/pv.html?track=329) | ナナヲアカリ |
+| 330 | [不完全燃焼](https://neweffects.vercel.app/pv.html?track=330) | 凪原涼菜 カバー |
+| 331 | [ぐろーりーぐろーいん☆DAYS](https://neweffects.vercel.app/pv.html?track=331) | ミルキィホームズ |
+| 332 | [ミルキィ A GO GO](https://neweffects.vercel.app/pv.html?track=332) | ミルキィホームズ |
+| 333 | [セイシュンビギナー！](https://neweffects.vercel.app/pv.html?track=333) | フェザーズ |
+| 334 | [Whodunit night](https://neweffects.vercel.app/pv.html?track=334) | ミルキィホームズ |
+| 335 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=335) | 千歳茉莉花（CV：内田真礼） |
+| 336 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=336) | Orange blossom（青柳柑奈・藁園文花） |
+| 337 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=337) | かぴ |
+| 338 | [ミギヒダリ](https://neweffects.vercel.app/pv.html?track=338) | 長瀬有花 |
+| 339 | [ぴてぃぱてぃサバイバード](https://neweffects.vercel.app/pv.html?track=339) | ゲスかわ☆ガールズ |
+| 340 | [添い遂げYO-YO!!](https://neweffects.vercel.app/pv.html?track=340) | 正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子） |
+| 341 | [トリセツ](https://neweffects.vercel.app/pv.html?track=341) | 桜沢花音 カバー |
+| 342 | [魚心くんソング](https://neweffects.vercel.app/pv.html?track=342) | ゆきのかばん |
+| 343 | [弾けろ！しーきゅーぶ！](https://neweffects.vercel.app/pv.html?track=343) | ステラ女学院高等科C3部 |
+| 344 | [Shape My Story](https://neweffects.vercel.app/pv.html?track=344) | やのあんな |
+| 345 | [全部ホントで全部ウソ](https://neweffects.vercel.app/pv.html?track=345) | シルフィー カバー |
+| 346 | [恋愛脳](https://neweffects.vercel.app/pv.html?track=346) | ナナヲアカリ |
+| 347 | [誰彼スクランブル](https://neweffects.vercel.app/pv.html?track=347) | halca |
+| 348 | [恋愛したいっ!](https://neweffects.vercel.app/pv.html?track=348) | 藤女生徒会執行部 |
+| 349 | [Best FriendS](https://neweffects.vercel.app/pv.html?track=349) | 藤女生徒会執行部 |
+| 350 | [Daydream Mermaid](https://neweffects.vercel.app/pv.html?track=350) | 近江彼方（CV：鬼頭明里） |
+| 351 | [死んだ！](https://neweffects.vercel.app/pv.html?track=351) | 泥棒建設 カバー |
+| 352 | [スマイル](https://neweffects.vercel.app/pv.html?track=352) | 森七菜 |
+| 353 | [渚の女王様](https://neweffects.vercel.app/pv.html?track=353) | 8cm lover 〜男性 VOCAL〜 |
+| 354 | [浅草Guilty Girlの歌](https://neweffects.vercel.app/pv.html?track=354) | 高橋ポルカ（CV.綾咲穂音） |
+| 355 | [What is my LIFE?](https://neweffects.vercel.app/pv.html?track=355) | いきづらい部！ |
+| 356 | [Dou-Da？ DOING！](https://neweffects.vercel.app/pv.html?track=356) | いきづらい部！ |
 
 ```bash
 ./serve.sh
@@ -1316,9 +1320,19 @@ D-POP 版封面是 2022 年重新設計的造型，官方沒有公開可切圖�
 - 播放清單：`pv.js` 新增 `ARTS.natsuiroEgao`（九人臉部座標 `[[1013, 382], [455, 234], [250, 384], [717, 235], [1189, 219], [1495, 249], [524, 434], [1328, 389], [1613, 427]]`）、`THEMES.natsuiroEgao`（盛夏晴空、碧海沙灘與夏色粉黃，粒子 `spark`）與 `SONGS` 一條；`v2.html` 的 `DEFAULT_SONGS` 一條（id `natsuiro-egao`，本機 MP3，cast `hasunosora`、lead 0）也一併補上。分類為遊戲／蓮ノ空女学院スクールアイドルクラブ，`kicker` 為 `カバー`。
 - 重跑流程：`python3 tools/build-natsuiro-egao-art.py` → `python3 tools/build-natsuiro-egao-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
 
+### 僕らのLIVE 君とのLIFE：μ's カバー · 蓮ノ空女学院スクールアイドルクラブ
+
+〈僕らのLIVE 君とのLIFE〉原是 μ's 的首張單曲主打曲（作詞：畑亜貴、作曲：田代智一、編曲：高田暁，2010 年 12 月 Lantis 發行）；此版本為《蓮ノ空女学院スクールアイドルクラブ》初期六人（日野下花帆、乙宗梢、村野さやか、夕霧綴理、大沢瑠璃乃、藤島慈）的「全員で歌ってみた」翻唱，音檔 165.42 秒（2:45 短版，只唱第一段主歌與第一次副歌，117.4 秒之後為純伴奏尾奏）。PV 收錄於遊戲／蓮ノ空女学院スクールアイドルクラブ分類，排在〈夏色えがおで1,2,Jump!〉之後，播放器曲號 326。
+
+- 歌詞原文與繁體中文翻譯在 `assets/ref/bokura-no-live/lyrics-ja.txt`／`lyrics-zh.txt`，逐字填色時間軸在 `assets/ref/timings/bokura-no-live.json`，日中雙語字幕在 `subtitles/bokura-no-live.srt`，共 16 句。使用者貼文為完整版 32 句，此短版音檔只唱前 15 句（「確かな今よりも…」到「ゆずらない瞳がだいすき…」），隔 3.65 秒伴奏後再唱「ダイスキ!」，另立第 16 句歌詞卡；後半 16 句（第二段主歌與第二次副歌）不在此音檔中，不收錄。`O.K.` 的句點、全角空格與標點不計入填色字。
+- 對時：Demucs 分離人聲（`.zwork/bokura-no-live/demucs/htdemucs/bokura-no-live/vocals.wav`），faster-whisper large-v3-turbo 取詞級時間（`.zwork/bokura-no-live/asr.json`）；ASR 把句首「確かな」標到 26.98 秒（人聲 28.00 秒才起音）、「大胆に」標到 35.34 秒（36.85 秒起音）等處，依人聲 RMS 包絡的實際起音重寫整句錨點，「望みは大きくね」「背のびだってば」「まぶしいあした…」「全部叶えよう」「そうだよ…」的起訖同樣依包絡修正。重建指令為 `python3 tools/build-bokura-no-live-subtitles.py`（錨點寫在腳本內）。0–28.00 秒前奏、43.35–46.30／54.25–55.15 等句間空隙、117.30–165.42 秒尾奏不列歌詞卡；歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。
+- 人物：沿用 `assets/ref/cast/cast.json` 的 `hasunosora` 第 0 位日野下花帆、第 1 位乙宗梢、第 3 位村野さやか、第 4 位夕霧綴理、第 6 位大沢瑠璃乃、第 7 位藤島慈（皆為 `intact: true` 的整張官方立繪），主唱設為索引 0 的日野下花帆，名牌用官方日文寫法。PV 舞台使用 `tools/build-bokura-no-live-art.py` 以六位全身立繪合成的春日校園主視覺 `assets/ref/bokura-no-live/group.png`（後排梢、綴理、さやか，前排瑠璃乃、花帆、慈；臉部座標依 cast 順序 `[[1013, 377], [436, 224], [1486, 217], [991, 187], [242, 423], [1598, 393]]`）；播放器封面 `assets/ref/bokura-no-live/cover.jpg` 取自使用者提供的官方影片截圖。
+- 播放清單：`pv.js` 新增 `ARTS.bokuraNoLive`、`THEMES.bokuraNoLive`（粉紅、檸檬黃與晴空的春日校園配色，粒子 `spark`）與 `SONGS` 一條；`v2.html` 的 `DEFAULT_SONGS` 一條（id `bokura-no-live`，本機 MP3，cast `bokuraNoLive`、lead 0）、`LEAD_NAMES.bokuraNoLive` 六人名單，以及 `dance-sprites.js` 的 `SETS.bokuraNoLive`（hasunosora 精靈 `[0, 1, 3, 4, 6, 7]`）。分類為遊戲／蓮ノ空女学院スクールアイドルクラブ，`kicker` 為 `カバー`。
+- 重跑流程：`python3 tools/build-bokura-no-live-art.py` → `python3 tools/build-bokura-no-live-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
+
 ### Welcome!：ゲーマーズCMソング · 乙宗 梢（蓮ノ空女学院スクールアイドルクラブ）
 
-〈Welcome!〉原是 1998 年 GAMERS（ゲーマーズ）電視 CM 曲，由 真田アサミ（でじこ）與 かとうひろこ（ゲーマ）演唱（作詞：コゲどんぼ、作曲・編曲：坂本裕介）；此版本為《蓮ノ空女学院スクールアイドルクラブ》乙宗 梢（CV.花宮初奈）翻唱的「金澤 GAMERS 看板娘」版本（官方 Lyric Video，YouTube `9eGkn0jhS8A`），音檔 270.98 秒（4:31）。PV 收錄於遊戲／蓮ノ空女学院スクールアイドルクラブ分類，排在〈夏色えがおで1,2,Jump!〉之後，播放器曲號 326（後續新增曲目會再順移）。
+〈Welcome!〉原是 1998 年 GAMERS（ゲーマーズ）電視 CM 曲，由 真田アサミ（でじこ）與 かとうひろこ（ゲーマ）演唱（作詞：コゲどんぼ、作曲・編曲：坂本裕介）；此版本為《蓮ノ空女学院スクールアイドルクラブ》乙宗 梢（CV.花宮初奈）翻唱的「金澤 GAMERS 看板娘」版本（官方 Lyric Video，YouTube `9eGkn0jhS8A`），音檔 270.98 秒（4:31）。PV 收錄於遊戲／蓮ノ空女学院スクールアイドルクラブ分類，排在〈僕らのLIVE 君とのLIFE〉之後，播放器曲號 327（後續新增曲目會再順移）。
 
 - 歌詞原文與繁體中文翻譯在 `assets/ref/welcome/lyrics-ja.txt`／`lyrics-zh.txt`，逐字填色時間軸在 `assets/ref/timings/welcome.json`，日中雙語字幕在 `subtitles/welcome.srt`，共 45 句。使用者貼文的「(で)」「(か)」是原唱（でじこ／かとうひろこ）的演唱者標記，歌詞卡不顯示。主歌與三次副歌照使用者貼文排成 30 句；最後一次副歌依實際演唱與官方影片只唱一句「待ってるにょ」，尾聲的「待ってるにょ」應和另立 8 句。
 - 172.40–196.64 秒是官方影片的 Q 版「看板娘活動」段落，使用者貼文沒有這段：依影片畫面（`9eGkn0jhS8A` 1080p 逐格核對）補上 7 句「足音パタパタ おそうじピカピカ／夕日はユラユラ 子猫はフワフワ／つまらないこと 気にしないにょ／ミスっちゃっても転んじゃっても／過ぎちゃったこと 振り返らないにょ／失敗しちゃっても恥ずかしくっても／落ち込まないで 戦闘モードにょ」。0–1.00 秒、16.44–30.94 秒為前奏，69.48–73.80／99.72–104.48／142.66–147.02／167.86–172.40／196.64–200.96 秒為間奏，242.35–270.98 秒為尾奏（265 秒的「ご視聴ありがとうございました」是口白，不列歌詞卡）。
@@ -1326,6 +1340,36 @@ D-POP 版封面是 2022 年重新設計的造型，官方沒有公開可切圖�
 - 人物：沿用 `assets/ref/cast/cast.json` 的 `hasunosora` 索引 1 乙宗 梢（`intact: true` 的整張官方立繪），單人卡司、主唱索引 0，名牌用官方日文寫法。PV 舞台與播放器封面使用官方 Lyric Video 主視覺 `assets/ref/welcome/cover.jpg`（橘色圍裙、書架與 Welcome! 標誌）。
 - 播放清單：`pv.js` 新增 `ARTS.welcome`（主視覺臉部座標 `[[552, 148]]`）、`THEMES.welcome`（GAMERS 書店的薰衣草紫、薄荷綠、檸檬黃與圍裙橘，粒子 `spark`）與 `SONGS` 一條；`v2.html` 的 `DEFAULT_SONGS` 一條（id `welcome`，本機 MP3，cast `welcome`、lead 0）、`LEAD_NAMES.welcome` 與 `dance-sprites.js` 的 `SETS.welcome`（`hasunosora` 索引 1 單人）也一併補上。分類為遊戲／蓮ノ空女学院スクールアイドルクラブ，`kicker` 為 `ゲーマーズCMソング`。
 - 重跑流程：`python3 tools/build-welcome-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
+
+### 浅草Guilty Girlの歌：いきづらい部！ 高橋ポルカ 1st Solo Single（イキヅライブ！ LOVELIVE! BLUEBIRD）
+
+〈浅草Guilty Girlの歌〉是《イキヅライブ！ LOVELIVE! BLUEBIRD》（いきづらい部！）高橋ポルカ（CV.綾咲穂音）的個人單曲，作詞：公野櫻子、作曲・編曲：田村優太，2025 年 8 月 27 日發行，官方 Lyric Video 為 YouTube `04t_L8Okvbg`；音檔 224.55 秒（3:44），以使用者提供的原檔存 `audio/asakusa-guilty-girl.mp3`。PV 收錄於動畫／イキヅライブ！ LOVELIVE! BLUEBIRD 分類，排在既有曲目之後（新增曲目會順移曲號）。
+
+- 歌詞原文與繁體中文翻譯在 `assets/ref/asakusa-guilty-girl/lyrics-ja.txt`／`lyrics-zh.txt`，逐字填色時間軸在 `assets/ref/timings/asakusa-guilty-girl.json`，日中雙語字幕在 `subtitles/asakusa-guilty-girl.srt`，共 29 句，與歌ネット（song 378007）官方歌詞逐字一致。`宿題(ゾンビ)`、`テスト(お化け)` 以讀音標註呈現（主詞填色、讀音小字在上）；`忘れ物(魑魅魍魎)` 的讀音是漢字，播放器不當讀音標註，歌詞卡顯示為「忘れ物魑魅魍魎」並逐字填色。
+- 對時：Demucs 分離人聲後以 faster-whisper large-v3-turbo（帶歌詞提示）取詞級時間（`.zwork/asakusa/asr.json`），重建指令為 `python3 tools/build-asakusa-guilty-girl-subtitles.py`（錨點寫在腳本內）；ASR 聽錯處依實際演唱修正（ぎゅっとずっと、損した、晴天、暗転、千円ぽっきり得だね）。0–24.24 秒開場不列歌詞卡：2.86–13.42 秒是高橋ポルカ的自我介紹口白（「はじめまして 私 高橋ポルカ 数学が大の苦手…」），15.66–21.66 秒是「よいしょ そりそりそりそり よいしょ」的吆喝；73.14–84.14／133.54–154.32 秒間奏、161.34–164.84 秒過門、205.92–224.55 秒尾奏（イエーイ／よいしょ／それそれそれそれ 等應和口號）也不列卡。歌詞卡比人聲早 0.2 秒上卡。
+- 人物與畫面：沿用 `assets/ref/cast/cast.json` 的 `ikizurai` 第 0 位高橋ポルカ（`intact: true` 的官方全身立繪，來源為官方角色頁 `img/character/01_polka.png`），單人卡司、主唱索引 0，名牌用官方日文「高橋ポルカ」。`tools/build-asakusa-guilty-girl-art.py` 以官方立繪合成 1920×1080 主視覺 `assets/ref/asakusa-guilty-girl/group.png`：歌詞影片縮圖的檸檬黃斜紋與青綠白格紋邊、水玉點點、金色紙吹雪、淺草雷門燈籠與五重塔剪影（臉部座標 `[[1003, 214]]`）；播放器封面 `assets/ref/asakusa-guilty-girl/cover.jpg` 取自官方 Lyric Video 縮圖。
+- 播放清單：`pv.js` 新增 `ARTS.asakusaGuiltyGirl`、`THEMES.asakusaGuiltyGirl`（檸檬黃斜紋、青綠水玉與淺草朱紅，粒子 `spark`）與 `SONGS` 一條；`v2.html` 的 `DEFAULT_SONGS` 一條（id `asakusa-guilty-girl`，本機 MP3，cast `asakusaGuiltyGirl`、lead 0）、`LEAD_NAMES.asakusaGuiltyGirl` 與 `dance-sprites.js` 的 `SETS.asakusaGuiltyGirl`（`ikizurai` 索引 0 單人）。`lyric-text.js`／`pv.js`／`v2.html` 的讀音標註規則新增「片假名主詞＋平假名起頭的讀音」（`テスト(お化け)`），不影響其他歌曲的解析。
+- 重跑流程：`python3 tools/build-asakusa-guilty-girl-art.py` → `python3 tools/build-asakusa-guilty-girl-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
+
+### Dou-Da？ DOING！：いきづらい部！ 2nd Single（イキヅライブ！ LOVELIVE! BLUEBIRD）
+
+〈Dou-Da？ DOING！〉是《イキヅライブ！ LOVELIVE! BLUEBIRD》（いきづらい部！）第二張單曲《Dou-Da? DOING! / REGAIN AGAIN LLLLOVE》主打歌，作詞：畑亜貴、作曲・編曲：光増ハジメ（FirstCall），2026 年 6 月 10 日發行，官方動畫 MV 為 YouTube `1rh28c5sVZ4`（6:29）；音檔 229.07 秒（3:49），以使用者提供的原檔存 `audio/dou-da-doing.mp3`。PV 收錄於動畫／イキヅライブ！ LOVELIVE! BLUEBIRD 分類，排在曲庫末尾（曲號 356，後續新增曲目會順移）。
+
+- 歌詞原文與繁體中文翻譯在 `assets/ref/dou-da-doing/lyrics-ja.txt`／`lyrics-zh.txt`（各 57 句），逐字填色時間軸在 `assets/ref/timings/dou-da-doing.json`，日中雙語字幕在 `subtitles/dou-da-doing.srt`，重建指令為 `python3 tools/build-dou-da-doing-subtitles.py`（錨點寫在腳本內）。`Lan lan lan(わくわく)`、`Dan dan dan(きらきら)` 的括號和聲依播放器的讀音規則不列入填色字。
+- 對時：Demucs 分離人聲後以 faster-whisper large-v3-turbo 取詞級時間（`.zwork/dou-da-doing/asr-vocals.json`、`asr-full.json`），再依人聲能量包絡修正 ASR 漏聽或誤聽的段落（失敗Time＝経験Time、Dou-Da？ どうだ？ All right！！、実験Piece→冒険Piece、エールは空へ Dan dan dan、Keep Dou-Da？ DOING！、それ以上にね）。0–3.48 秒前奏、19.20–26.30／96.45–103.35 秒間奏、222.40–229.07 秒尾奏不列歌詞卡；第一段副歌後的「Dou-Da？ DOING！」單獨落在 93.45–96.45 秒。歌詞卡比人聲早 0.2 秒上卡。
+- 人物與畫面：`assets/ref/cast/cast.json` 新增 `ikizurai` 群十位（高橋ポルカ・麻布麻衣・五桐 玲・駒形花火・金澤奇跡・調布のりこ・春宮ゆくり・此花輝夜・山田真緑・佐々木翔音，`intact: true` 的官方全身立繪，來源為官方角色頁 `img/character/01_polka.png` … `10_shion.png`，原圖存 `assets/ref/ikizurai/src/`）。`tools/cutout-ikizurai.py` 切出 `assets/ref/cast/ikizurai-0..9.png`、追加 `portraits.webp` 頭像 1060–1069，並合成 1920×1080 主視覺 `assets/ref/dou-da-doing/group.png`（藍天、白雲、金色拱框與二階舞台，高橋ポルカ置於下排中央，臉部座標依 cast 順序 `[[984,608],[244,611],[577,132],[587,606],[1333,607],[1675,130],[239,119],[947,142],[1685,578],[1317,106]]`）；播放器封面 `assets/ref/dou-da-doing/cover.jpg` 取自官方 MV 縮圖。`cast.html` 圖鑑新增「イキヅライブ！ LOVELIVE! BLUEBIRD · いきづらい部！」分組。
+- 播放清單：`pv.js` 新增 `ARTS.douDaDoing`、`THEMES.douDaDoing`（湛藍晴空、金色拱框舞台與粉黃彩紙，粒子 `spark`）與 `SONGS` 一條（lead 0、kicker 2nd Single）；`v2.html` 的 `DEFAULT_SONGS` 一條（id `dou-da-doing`，本機 MP3，cast `douDaDoing`、lead 0）、`LEAD_NAMES.douDaDoing` 與 `dance-sprites.js` 的 `SETS.douDaDoing`（`ikizurai` 索引 0–9 十人）。
+- 重跑流程：`python3 tools/cutout-ikizurai.py` → `python3 tools/build-dou-da-doing-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
+
+### What is my LIFE?：いきづらい部！ 1st Single（イキヅライブ！ LOVELIVE! BLUEBIRD）
+
+〈What is my LIFE?〉是《イキヅライブ！ LOVELIVE! BLUEBIRD》（いきづらい部！）的出道單曲，作詞：畑亜貴、作曲：光増ハジメ，官方 Lyric Video 為 YouTube `XUa9d7E081A`（2025 年 5 月 12 日公開）；音檔 311.66 秒（5:12），以使用者提供的原檔存 `audio/what-is-my-life.mp3`。PV 收錄於動畫／イキヅライブ！ LOVELIVE! BLUEBIRD 分類，排在〈浅草Guilty Girlの歌〉之後（新增曲目會順移曲號）。
+
+- 歌詞原文與繁體中文翻譯在 `assets/ref/what-is-my-life/lyrics-ja.txt`／`lyrics-zh.txt`，逐字填色時間軸在 `assets/ref/timings/what-is-my-life.json`，日中雙語字幕在 `subtitles/what-is-my-life.srt`，共 63 句。
+- 對時：Demucs 分離人聲後以 faster-whisper large-v3-turbo（帶歌詞提示）取詞級時間（`.zwork/what-is-my-life/asr.json`、`prompted.json`），重建指令為 `python3 tools/build-what-is-my-life-subtitles.py`（錨點寫在腳本內）。括號中的應和（(何それ？知らん？らん！)、(とんでとんで、とんでっちゃえ！)、(今日は今日がだいじです！)、(みんなみんな、みんなで！)、(なーい！)、(だけど？)）與主旋律同時或緊接唱出，依人聲包絡放在主句尾端之後。0–5.24 秒前奏、8.06–13.76 秒前奏、102.16–117.32／211.80–229.30 秒間奏、292.64–311.66 秒尾奏（309 秒的「ご視聴ありがとうございました」是口白）不列歌詞卡。歌詞卡比人聲早 0.2 秒上卡。
+- 人物與畫面：使用 `assets/ref/cast/cast.json` 的 `ikizurai` 0–9（高橋ポルカ、麻布麻衣、五桐 玲、駒形花火、金澤奇跡、調布のりこ、春宮ゆくり、此花輝夜、山田真緑、佐々木翔音，`intact: true` 的官方全身立繪），十人卡司、主唱索引 0，名牌用官方日文寫法。`tools/build-what-is-my-life-art.py` 以十張立繪合成 1920×1080 主視覺 `assets/ref/what-is-my-life/group.png`：歌詞影片縮圖的亮藍外框、晴空放射光芒、白雲、紙吹雪與兩排成員（臉部座標 `[[332, 270], [658, 254], [931, 236], [1269, 248], [1630, 242], [164, 354], [596, 351], [937, 365], [1331, 307], [1718, 312]]`）；播放器封面 `assets/ref/what-is-my-life/cover.jpg` 取自官方 Lyric Video 縮圖。
+- 播放清單：`pv.js` 新增 `ARTS.whatIsMyLife`、`THEMES.whatIsMyLife`（晴空放射光芒、檸檬黃舞台與粉紅紙吹雪，粒子 `spark`）與 `SONGS` 一條；`v2.html` 的 `DEFAULT_SONGS` 一條（id `what-is-my-life`，本機 MP3，cast `whatIsMyLife`、lead 0）、`LEAD_NAMES.whatIsMyLife` 與 `dance-sprites.js` 的 `SETS.whatIsMyLife`（`ikizurai` 索引 0–9）。
+- 重跑流程：`python3 tools/build-what-is-my-life-art.py` → `python3 tools/build-what-is-my-life-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
 
 ## 人物動畫 PV
 ![人物動畫 PV 預覽](assets/ref/character-pv-preview.png)

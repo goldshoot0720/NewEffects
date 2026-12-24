@@ -16562,5 +16562,167 @@
    "color": "#2c4f9e",
    "portrait": 1059
   }
+ ],
+ "ikizurai": [
+  {
+   "name": "高橋ポルカ",
+   "sheet": "ikizurai/src/01_polka.png",
+   "file": "ikizurai-0.png",
+   "intact": true,
+   "w": 682,
+   "h": 1068,
+   "headX": 388,
+   "headY": 175,
+   "source": [
+    59,
+    36
+   ],
+   "color": "#f58b3c",
+   "portrait": 1060
+  },
+  {
+   "name": "麻布麻衣",
+   "sheet": "ikizurai/src/02_mai.png",
+   "file": "ikizurai-1.png",
+   "intact": true,
+   "w": 348,
+   "h": 1024,
+   "headX": 200,
+   "headY": 138,
+   "source": [
+    219,
+    80
+   ],
+   "color": "#3a4f9a",
+   "portrait": 1061
+  },
+  {
+   "name": "五桐 玲",
+   "sheet": "ikizurai/src/03_akira.png",
+   "file": "ikizurai-2.png",
+   "intact": true,
+   "w": 288,
+   "h": 1071,
+   "headX": 103,
+   "headY": 164,
+   "source": [
+    259,
+    38
+   ],
+   "color": "#b8446a",
+   "portrait": 1062
+  },
+  {
+   "name": "駒形花火",
+   "sheet": "ikizurai/src/04_hanabi.png",
+   "file": "ikizurai-3.png",
+   "intact": true,
+   "w": 581,
+   "h": 1014,
+   "headX": 274,
+   "headY": 127,
+   "source": [
+    115,
+    88
+   ],
+   "color": "#2f3b78",
+   "portrait": 1063
+  },
+  {
+   "name": "金澤奇跡",
+   "sheet": "ikizurai/src/05_miracle.png",
+   "file": "ikizurai-4.png",
+   "intact": true,
+   "w": 372,
+   "h": 972,
+   "headX": 200,
+   "headY": 123,
+   "source": [
+    208,
+    123
+   ],
+   "color": "#f06fa4",
+   "portrait": 1064
+  },
+  {
+   "name": "調布のりこ",
+   "sheet": "ikizurai/src/06_noriko.png",
+   "file": "ikizurai-5.png",
+   "intact": true,
+   "w": 389,
+   "h": 990,
+   "headX": 163,
+   "headY": 148,
+   "source": [
+    216,
+    95
+   ],
+   "color": "#7a5bb5",
+   "portrait": 1065
+  },
+  {
+   "name": "春宮ゆくり",
+   "sheet": "ikizurai/src/07_yukuri.png",
+   "file": "ikizurai-6.png",
+   "intact": true,
+   "w": 337,
+   "h": 1045,
+   "headX": 189,
+   "headY": 132,
+   "source": [
+    221,
+    66
+   ],
+   "color": "#c98a5a",
+   "portrait": 1066
+  },
+  {
+   "name": "此花輝夜",
+   "sheet": "ikizurai/src/08_aurora.png",
+   "file": "ikizurai-7.png",
+   "intact": true,
+   "w": 560,
+   "h": 1099,
+   "headX": 250,
+   "headY": 198,
+   "source": [
+    154,
+    12
+   ],
+   "color": "#e8b93c",
+   "portrait": 1067
+  },
+  {
+   "name": "山田真緑",
+   "sheet": "ikizurai/src/09_midori.png",
+   "file": "ikizurai-8.png",
+   "intact": true,
+   "w": 338,
+   "h": 968,
+   "headX": 159,
+   "headY": 69,
+   "source": [
+    219,
+    111
+   ],
+   "color": "#2f9a6e",
+   "portrait": 1068
+  },
+  {
+   "name": "佐々木翔音",
+   "sheet": "ikizurai/src/10_shion.png",
+   "file": "ikizurai-9.png",
+   "intact": true,
+   "w": 356,
+   "h": 1036,
+   "headX": 162,
+   "headY": 102,
+   "source": [
+    224,
+    60
+   ],
+   "color": "#d76a86",
+   "portrait": 1069
+  }
  ]
 }

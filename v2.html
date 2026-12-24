@@ -849,7 +849,11 @@ const DEFAULT_SONGS = [
   {"id":"diamond-happy","localOnly":true,"title":"ダイヤモンドハッピー [乙宗 梢、夕霧 綴理、藤島 慈（蓮ノ空女学院スクールアイドルクラブ）]","audio":"diamond-happy.mp3","subs":"diamond-happy.srt","fill":"assets/ref/timings/diamond-happy.json","cover":"assets/ref/diamond-happy/cover.jpg","lead":0,"cast":"diamondHappy","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"originalArtist":"わか・ふうり・すなお from STAR☆ANIS"},
   {"id":"manatsu-sunshine","localOnly":true,"title":"常夏☆サンシャイン [みらくらぱーく！]","audio":"manatsu-sunshine.mp3","subs":"manatsu-sunshine.srt","fill":"assets/ref/timings/manatsu-sunshine.json","cover":"assets/ref/manatsu-sunshine/cover.jpg","lead":0,"cast":"mirapa","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"originalArtist":"澁谷かのん、唐 可可、嵐 千砂都、平安名すみれ"},
   {"id":"natsuiro-egao","localOnly":true,"title":"夏色えがおで1,2,Jump! [蓮ノ空女学院スクールアイドルクラブ]","audio":"natsuiro-egao.mp3","subs":"natsuiro-egao.srt","fill":"assets/ref/timings/natsuiro-egao.json","cover":"assets/ref/natsuiro-egao/cover.jpg","lead":0,"cast":"hasunosora","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"originalArtist":"μ's"},
+  {"id":"bokura-no-live","localOnly":true,"title":"僕らのLIVE 君とのLIFE [蓮ノ空女学院スクールアイドルクラブ]","audio":"bokura-no-live.mp3","subs":"bokura-no-live.srt","fill":"assets/ref/timings/bokura-no-live.json","cover":"assets/ref/bokura-no-live/cover.jpg","lead":0,"cast":"bokuraNoLive","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"originalArtist":"μ's"},
   {"id":"welcome","localOnly":true,"title":"Welcome! [乙宗 梢（蓮ノ空女学院スクールアイドルクラブ）]","audio":"welcome.mp3","subs":"welcome.srt","fill":"assets/ref/timings/welcome.json","cover":"assets/ref/welcome/cover.jpg","lead":0,"cast":"welcome","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"originalArtist":"真田アサミ&かとうひろこ"},
+  {"id":"asakusa-guilty-girl","localOnly":true,"title":"浅草Guilty Girlの歌 [高橋ポルカ（CV.綾咲穂音）]","audio":"asakusa-guilty-girl.mp3","subs":"asakusa-guilty-girl.srt","fill":"assets/ref/timings/asakusa-guilty-girl.json","cover":"assets/ref/asakusa-guilty-girl/cover.jpg","lead":0,"cast":"asakusaGuiltyGirl","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"originalArtist":"高橋ポルカ(CV.綾咲穂音) from いきづらい部！"},
+  {"id":"what-is-my-life","localOnly":true,"title":"What is my LIFE? [いきづらい部！]","audio":"what-is-my-life.mp3","subs":"what-is-my-life.srt","fill":"assets/ref/timings/what-is-my-life.json","cover":"assets/ref/what-is-my-life/cover.jpg","lead":0,"cast":"whatIsMyLife","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"originalArtist":"いきづらい部！"},
+  {"id":"dou-da-doing","localOnly":true,"title":"Dou-Da？ DOING！ [いきづらい部！]","audio":"dou-da-doing.mp3","subs":"dou-da-doing.srt","fill":"assets/ref/timings/dou-da-doing.json","cover":"assets/ref/dou-da-doing/cover.jpg","lead":0,"cast":"douDaDoing","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"originalArtist":"いきづらい部！"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -1051,11 +1055,15 @@ const LEAD_NAMES = {
   koe:["青柳柑奈","牧野小鳥","能家葉月"],
   bouquet:["日野下花帆","乙宗梢","百生吟子"],
   welcome:["乙宗梢"],
+  asakusaGuiltyGirl:["高橋ポルカ"],
+  whatIsMyLife:["高橋ポルカ","麻布麻衣","五桐 玲","駒形花火","金澤奇跡","調布のりこ","春宮ゆくり","此花輝夜","山田真緑","佐々木翔音"],
+  douDaDoing:["高橋ポルカ","麻布麻衣","五桐 玲","駒形花火","金澤奇跡","調布のりこ","春宮ゆくり","此花輝夜","山田真緑","佐々木翔音"],
   marikowa:["北見彼方","千歳茉莉花","豊富紗雪","三笠心菜","日高新乃"],
   kamisama:["枸雅匡平","枸雅詩緒","史場日々乃","枸雅阿幾","日向勾司朗","桐生","空張久羽子","日向まひる"],
   watanare:["甘織れな子","王塚真唯","瀬名紫陽花","琴紗月","小柳香穂"],
   toshokan:["笠原郁","柴崎麻子","玄田竜助","小牧幹久","堂上篤","手塚光"],
   diamondHappy:["乙宗梢","夕霧綴理","藤島慈"],
+  bokuraNoLive:["日野下花帆","乙宗梢","村野さやか","夕霧綴理","大沢瑠璃乃","藤島慈"],
   hasunosora:["日野下花帆","乙宗梢","百生吟子","村野さやか","夕霧綴理","徒町小鈴","大沢瑠璃乃","藤島慈","安養寺姫芽"],
   makeineAnna:["八奈見杏菜"],
   zlsFlag:["源さくら","二階堂サキ","巽幸太郎","水野愛","紺野純子","ゆうぎり","星川リリィ"],
@@ -1464,7 +1472,7 @@ function lineSpan(L){
 function tokenize(text){
   const units = [];
   let bk = false;
-  const re = /([\u4e00-\u9fff々〆ヶ]+|[A-Za-z]+(?: +[A-Za-z]+)*)[(（]([\u3041-\u309f\u30a0-\u30ff]+)[)）]|./gsu;
+  const re = /([\u4e00-\u9fff々〆ヶ]+|[A-Za-z]+(?: +[A-Za-z]+)*)[(（]([\u3041-\u309f\u30a0-\u30ff]+)[)）]|(?<![\u4e00-\u9fff々〆ヶ\u3041-\u309f\u30a1-\u30fa\u30fc])([\u30a1-\u30fa\u30fc]+)[(（]([\u3041-\u309f][\u3041-\u309f\u4e00-\u9fff々〆ヶ]*)[)）]|./gsu;
   for(const m of text.matchAll(re)){
     const c = m[0];
     if(c==='(' && text.startsWith('o(＞＜ = ＞＜)o',m.index-1) || c===')' && text.slice(0,m.index+2).endsWith('o(＞＜ = ＞＜)o')){
@@ -1473,7 +1481,8 @@ function tokenize(text){
     }
     if('［《[(（'.includes(c)){ bk = true; continue; }
     if('］》])）'.includes(c)){ bk = false; continue; }
-    units.push(m[1] ? {base: m[1], ruby: m[2], bk} : {base: c, bk});
+    const base = m[1] || m[3];
+    units.push(base ? {base, ruby: m[2] || m[4], bk} : {base: c, bk});
   }
   return units;
 }
@@ -1916,7 +1925,7 @@ if(!cfgOf(firstId).localOnly) loadYouTubeApi();
 requestAnimationFrame(frame);
 </script>
 <script src="dance-rig.js"></script>
-<script src="dance-sprites.js?v=20261224-10"></script>
+<script src="dance-sprites.js?v=20261224-13"></script>
 <script src="dance.js"></script>
 </body>
 </html>
