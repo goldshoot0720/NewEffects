@@ -24,7 +24,7 @@
 
 ## NewEffects CLI
 
-在 macOS、Linux、Windows CMD 或 PowerShell 播放 338 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
+在 macOS、Linux、Windows CMD 或 PowerShell 播放 339 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
 
 **1.0.5 安裝與更新**　Windows 可下載 [install.cmd](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/install.cmd) 後雙擊執行。macOS 與 Linux 可下載 [install.sh](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/install.sh) 後執行 `sh install.sh`。安裝後請重新啟動播放器。
 
@@ -178,7 +178,7 @@ neweffects
 
 ## 歌曲清單
 
-**共 338 個可播放版本，涵蓋 337 個不同曲名，總時長 21:39:54。** 各版本按播放器的分類與曲目順序編為 01–338，點選歌名即可播放。
+**共 339 個可播放版本，涵蓋 338 個不同曲名，總時長 21:44:07。** 各版本按播放器的分類與曲目順序編為 01–339，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -514,13 +514,14 @@ neweffects
 | 329 | [トリセツ](https://neweffects.vercel.app/pv.html?track=329) | 桜沢花音 カバー |
 | 330 | [魚心くんソング](https://neweffects.vercel.app/pv.html?track=330) | ゆきのかばん |
 | 331 | [弾けろ！しーきゅーぶ！](https://neweffects.vercel.app/pv.html?track=331) | ステラ女学院高等科C3部 |
-| 332 | [全部ホントで全部ウソ](https://neweffects.vercel.app/pv.html?track=332) | シルフィー カバー |
-| 333 | [恋愛脳](https://neweffects.vercel.app/pv.html?track=333) | ナナヲアカリ |
-| 334 | [誰彼スクランブル](https://neweffects.vercel.app/pv.html?track=334) | halca |
-| 335 | [恋愛したいっ!](https://neweffects.vercel.app/pv.html?track=335) | 藤女生徒会執行部 |
-| 336 | [Best FriendS](https://neweffects.vercel.app/pv.html?track=336) | 藤女生徒会執行部 |
-| 337 | [Daydream Mermaid](https://neweffects.vercel.app/pv.html?track=337) | 近江彼方（CV：鬼頭明里） |
-| 338 | [死んだ！](https://neweffects.vercel.app/pv.html?track=338) | 泥棒建設 カバー |
+| 332 | [Shape My Story](https://neweffects.vercel.app/pv.html?track=332) | やのあんな |
+| 333 | [全部ホントで全部ウソ](https://neweffects.vercel.app/pv.html?track=333) | シルフィー カバー |
+| 334 | [恋愛脳](https://neweffects.vercel.app/pv.html?track=334) | ナナヲアカリ |
+| 335 | [誰彼スクランブル](https://neweffects.vercel.app/pv.html?track=335) | halca |
+| 336 | [恋愛したいっ!](https://neweffects.vercel.app/pv.html?track=336) | 藤女生徒会執行部 |
+| 337 | [Best FriendS](https://neweffects.vercel.app/pv.html?track=337) | 藤女生徒会執行部 |
+| 338 | [Daydream Mermaid](https://neweffects.vercel.app/pv.html?track=338) | 近江彼方（CV：鬼頭明里） |
+| 339 | [死んだ！](https://neweffects.vercel.app/pv.html?track=339) | 泥棒建設 カバー |
 
 ```bash
 ./serve.sh
@@ -1201,6 +1202,16 @@ D-POP 版封面是 2022 年重新設計的造型，官方沒有公開可切圖�
 - 人物：五位成員使用 hololive 官方角色頁的透明全身立繪（`assets/ref/shinda/src/raw-0-laplus.png`、`raw-1-fubuki.webp`、`raw-2-okayu.webp`、`raw-3-lui.webp`、`raw-4-mio.webp`，皆為 `bg_*_01` 完整姿勢），順序照封面縮圖由左至右。`python3 tools/cutout-shinda.py` 裁切、依角色自訂頭部錨點（有角與獸耳不能套通用公式）、輸出 `assets/ref/cast/shinda-0..4.png`（`intact: true`）、合成 1920×1080 主視覺 `assets/ref/shinda/group.png`（深夜紫→洋紅的萬聖夜舞台、滿月、星芒與施工警示斜紋），並把五張 96×96 頭像追加到 `assets/ref/cast/portraits.webp` 末尾（索引 1051–1055）。播放器封面使用官方縮圖 `assets/ref/shinda/cover.jpg`。
 - 播放清單：`pv.js` 新增 `ARTS.shinda`（臉部座標 `[[199,387],[593,313],[963,294],[1332,298],[1683,326]]`）、`THEMES.shinda`（深夜紫到洋紅、滿月金黃與霓虹粉，粒子 `star`）與 `SONGS` 一條；`v2.html` 的 `DEFAULT_SONGS`（id `IKPeENn9C_Y`，預設播放本機 MP3，可切換 YouTube 音源）與 `LEAD_NAMES.shinda`、`dance-sprites.js` 的 `shinda` 精靈設定、`cast.html` 的圖庫分組也一併補上。分類為歌手／泥棒建設，主唱預設為索引 0 的ラプラス・ダークネス，名牌用官方日文寫法。
 - 重跑流程：`python3 tools/cutout-shinda.py` → `python3 tools/build-shinda-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
+
+### Shape My Story：ステラ女学院高等科C³部 ED · やのあんな
+
+〈Shape My Story〉是 TV 動畫《ステラ女学院高等科C3部》的片尾曲，由やのあんな演唱；音檔 253.10 秒（4:13）。PV 收錄索引 332，播放器曲號 332。
+
+- 歌詞原文與繁體中文翻譯在 `assets/ref/shape-my-story/lyrics-ja.txt`／`lyrics-zh.txt`，逐字填色時間軸在 `assets/ref/timings/shape-my-story.json`，日中雙語字幕在 `subtitles/shape-my-story.srt`，共 43 句。日文原文保留全部句子，並以官方讀音標註 `鈍色(にびいろ)`、`躓(つまず)`、`歪(いびつ)`。
+- 對時：faster-whisper large-v3-turbo 取詞級時間（`tools/asr.py`），再以 `tools/align-lyrics.py` 的 Levenshtein 對齊把 43 行歌詞對到 ASR 詞序列，補齊未對上的字並依 ASR 起音校回句首；重建指令為 `python3 tools/build-shape-my-story-subtitles.py`（錨點寫在腳本內）。0–14.66 秒前奏、75.42–87.58／148.18–155.68 秒間奏、234.44–253.10 秒尾奏不列歌詞卡；歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。
+- 人物：沿用《ステラ女学院高等科C3部》已擺好姿勢的六張整張立繪（`assets/ref/cast/cast.json` 的 `c3bu` 第 0–5 位，`intact: true`），封面上的鹿島そのら與大和ゆら也在其中；主唱設為封面左側的大和ゆら（索引 4），與〈弾けろ！しーきゅーぶ！〉一致。播放器封面使用單曲封面 `assets/ref/shape-my-story/cover.jpg`。
+- 播放清單：`pv.js` 新增 `ARTS.shapeMyStory`（封面上兩位角色臉部座標 `[[190, 325], [585, 115]]`）、`THEMES.shapeMyStory`（森林迷霧的深綠與天光、櫻粉與天藍，粒子 `wind`）與 `SONGS` 一條；`v2.html` 的 `DEFAULT_SONGS` 一條（id `shape-my-story`，本機 MP3）也一併補上。分類為動畫／ステラ女学院高等科C3部，名牌用官方日文寫法。
+- 重跑流程：`python3 tools/build-shape-my-story-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
 
 ## 人物動畫 PV
 ![人物動畫 PV 預覽](assets/ref/character-pv-preview.png)

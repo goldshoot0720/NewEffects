@@ -307,7 +307,10 @@ const ARTS = {
     faces: [[150, 192], [255, 182], [378, 160], [505, 162], [650, 182]]},
   // 死んだ！／泥棒建設：五位成員的官方全身立繪，合成深夜紫→洋紅的萬聖夜舞台（tools/cutout-shinda.py）
   shinda: {src: 'assets/ref/shinda/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[199, 387], [593, 313], [963, 294], [1332, 298], [1683, 326]]}
+    faces: [[199, 387], [593, 313], [963, 294], [1332, 298], [1683, 326]]},
+  // Shape My Story／やのあんな：單曲封面上的大和ゆら與鹿島そのら
+  shapeMyStory: {src: 'assets/ref/shape-my-story/cover.jpg', crop: [0, 0, 730, 720],
+    faces: [[190, 325], [585, 115]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1255,6 +1258,7 @@ const SONGS = [
   {"title":"ジューク・イン・ザ・ボックス！","originalArtist":"みらくらぱーく！","ver":"みらくらぱーく！","file":"juke-in-the-box","audio":"juke-in-the-box.mp3","subs":"juke-in-the-box.srt","fill":"assets/ref/timings/juke-in-the-box.json","theme":"sharara","art":"mirapa","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"蓮ノ空女学院スクールアイドルクラブ","kicker":"みらくらぱーく！","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"cast":[["hasunosora",6,"大沢瑠璃乃","#4c60ae"],["hasunosora",7,"藤島慈","#dd5375"],["hasunosora",8,"安養寺姫芽","#307183"]]},
   {"title":"Daydream Mermaid","ver":"近江彼方（CV：鬼頭明里）","file":"daydream-mermaid","audio":"daydream-mermaid.mp3","subs":"daydream-mermaid.srt","fill":"assets/ref/timings/daydream-mermaid.json","theme":"jelly","art":"kanataMermaid","lead":5,"centers":[5],"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ラブライブ！虹ヶ咲学園スクールアイドル同好会","kicker":"映画「ラブライブ！虹ヶ咲学園スクールアイドル同好会 完結編 第1章」挿入歌","category":{"kind":"anime","label":"ラブライブ！虹ヶ咲学園スクールアイドル同好会"},"cast":[["nijigasaki",0,"上原歩夢","#f4a6c0"],["nijigasaki",1,"中須かすみ","#f6c453"],["nijigasaki",2,"桜坂しずく","#8fb8e8"],["nijigasaki",3,"朝香果林","#5b7fd4"],["nijigasaki",4,"宮下愛","#f29a4b"],["nijigasaki",5,"近江彼方","#b58ed6"],["nijigasaki",6,"優木せつ菜","#e05a6a"],["nijigasaki",7,"エマ・ヴェルデ","#7fbf8a"],["nijigasaki",8,"天王寺璃奈","#f2a0b8"],["nijigasaki",9,"三船栞子","#4fae8c"],["nijigasaki",10,"鐘嵐珠","#e8a0b8"],["nijigasaki",11,"ミア・テイラー","#c0c6d4"]]},
   {"title":"死んだ！","originalArtist":"オーイシマサヨシ","ver":"泥棒建設 カバー","file":"shinda","audio":"shinda.mp3","subs":"shinda.srt","fill":"assets/ref/timings/shinda.json","theme":"shinda","art":"shinda","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"泥棒建設","kicker":"歌ってみた","category":{"kind":"artist","label":"泥棒建設"},"cast":[["shinda",0,"ラプラス・ダークネス","#a56bff"],["shinda",1,"白上フブキ","#54d6e8"],["shinda",2,"猫又おかゆ","#b878e6"],["shinda",3,"鷹嶺ルイ","#ff6b9e"],["shinda",4,"大神ミオ","#e8485c"]]},
+  {"title":"Shape My Story","originalArtist":"やのあんな","ver":"やのあんな","file":"shape-my-story","audio":"shape-my-story.mp3","subs":"shape-my-story.srt","fill":"assets/ref/timings/shape-my-story.json","theme":"shapeMyStory","art":"shapeMyStory","lead":4,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ステラ女学院高等科C3部","tv":"ステラ女学院高等科C3部","kicker":"ED","category":{"kind":"anime","label":"ステラ女学院高等科C3部"},"cast":[["c3bu",0,"初瀬カリラ","#4c60ae"],["c3bu",1,"陸奥ほのか","#dd5375"],["c3bu",2,"霧島れんと","#307183"],["c3bu",3,"鹿島そのら","#b8822c"],["c3bu",4,"大和ゆら","#9250b4"],["c3bu",5,"日向八千代","#47755d"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1407,7 +1411,9 @@ const THEMES = {
   girlfriendHare: {sky: ['#3a6fb0', '#9fd8ff', '#fff4d6'], pastel: ['#f6fbff', '#fff1f6'], accent: '#ffd166', accent2: '#ff8fb8', cool: '#9fe0ff', deep: '#17335c', particle: 'petal'}
 ,
   // 死んだ！／泥棒建設：深夜紫到洋紅的萬聖夜舞台，滿月金黃與霓虹粉
-  shinda: {sky: ['#0a0722', '#3b1560', '#c42f6c'], pastel: ['#fff2fb', '#ffe3ef'], accent: '#ffd447', accent2: '#ff3d81', cool: '#7ef0ff', deep: '#120826', particle: 'star'}
+  shinda: {sky: ['#0a0722', '#3b1560', '#c42f6c'], pastel: ['#fff2fb', '#ffe3ef'], accent: '#ffd447', accent2: '#ff3d81', cool: '#7ef0ff', deep: '#120826', particle: 'star'},
+  // Shape My Story／ステラ女学院高等科C3部：森林迷霧的深綠與天光，搭配 Pink × Blue 的青春色彩
+  shapeMyStory: {sky: ['#0e1f1d', '#33554c', '#c9dbd2'], pastel: ['#f2f7f4', '#e8f1fb'], accent: '#f28fa8', accent2: '#5aa6e8', cool: '#a8e0cf', deep: '#0b1715', particle: 'wind'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

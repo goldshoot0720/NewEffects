@@ -836,6 +836,7 @@ const DEFAULT_SONGS = [
   {"id":"juke-in-the-box","localOnly":true,"title":"ジューク・イン・ザ・ボックス！ [みらくらぱーく！]","audio":"juke-in-the-box.mp3","subs":"juke-in-the-box.srt","fill":"assets/ref/timings/juke-in-the-box.json","cover":"assets/ref/juke-in-the-box.png","lead":0,"cast":"mirapa","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"originalArtist":"みらくらぱーく！"},
   {"id":"daydream-mermaid","localOnly":true,"title":"Daydream Mermaid [近江彼方（CV：鬼頭明里）]","audio":"daydream-mermaid.mp3","subs":"daydream-mermaid.srt","fill":"assets/ref/timings/daydream-mermaid.json","cover":"assets/ref/nijigasaki/cover.jpg","lead":5,"cast":"nijigasaki","category":{"kind":"anime","label":"ラブライブ！虹ヶ咲学園スクールアイドル同好会"}},
   {"id":"IKPeENn9C_Y","title":"死んだ！ [泥棒建設 カバー]","audio":"shinda.mp3","subs":"shinda.srt","fill":"assets/ref/timings/shinda.json","cover":"assets/ref/shinda/cover.jpg","lead":0,"cast":"shinda","category":{"kind":"artist","label":"泥棒建設"},"originalArtist":"オーイシマサヨシ"},
+  {"id":"shape-my-story","localOnly":true,"title":"Shape My Story [やのあんな]","audio":"shape-my-story.mp3","subs":"shape-my-story.srt","fill":"assets/ref/timings/shape-my-story.json","cover":"assets/ref/shape-my-story/cover.jpg","lead":4,"cast":"c3bu","category":{"kind":"anime","label":"ステラ女学院高等科C3部"},"originalArtist":"やのあんな"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -1899,7 +1900,7 @@ if(!cfgOf(firstId).localOnly) loadYouTubeApi();
 requestAnimationFrame(frame);
 </script>
 <script src="dance-rig.js"></script>
-<script src="dance-sprites.js?v=20261224-3"></script>
+<script src="dance-sprites.js?v=20261224-4"></script>
 <script src="dance.js"></script>
 </body>
 </html>
