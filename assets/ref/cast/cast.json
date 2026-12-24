@@ -16806,5 +16806,23 @@
    "color": "#9a8fd0",
    "portrait": 1074
   }
+ ],
+ "tsukino": [
+  {
+   "name": "月ノ美兎",
+   "sheet": "tsukino/src/full-body.webp",
+   "file": "tsukino-0.png",
+   "intact": true,
+   "w": 800,
+   "h": 2675,
+   "headX": 400,
+   "headY": 320,
+   "source": [
+    0,
+    0
+   ],
+   "color": "#d94f7e",
+   "portrait": 1075
+  }
  ]
 }
