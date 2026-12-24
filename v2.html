@@ -1435,7 +1435,8 @@ $('#exportSrtBtn').onclick = () => {
     const end = sourceCue(l)?.end;
     const stop = end > l.t ? Math.min(end, nx?.t ?? end) : Math.max(l.t + .5, (nx ? nx.t : l.t + 4) - .05);
     out.push(String(i + 1), `${srtTime(l.t)} --> ${srtTime(stop)}`, LyricText.plain(l.text));
-    if(zhMap[l.text]) out.push(LyricText.plain(zhMap[l.text]));
+    const z = sourceCue(l)?.zh || zhMap[l.text];
+    if(z) out.push(LyricText.plain(z));
     out.push('');
   });
   const a = document.createElement('a');
@@ -1625,7 +1626,9 @@ function showLine(L){
     el._dur = lineSpan(L);
     el._times = unitTimes(units, sourceCue(L)?.fill);
     wrap.appendChild(el);
-    const zh = zhMap[L.text];
+    // 同一句歌詞重複出現（如副歌的「My New LIFE 始まりたい」）時，翻譯要跟著該句的原始字幕，
+    // 不能只靠文字查表，否則後面的句子會蓋掉前面的翻譯。
+    const zh = sourceCue(L)?.zh || zhMap[L.text];
     if(zh){
       const z = document.createElement('div');
       z.className = 'zhline';
@@ -1778,7 +1781,7 @@ function frame(ts){
   let nt = '', ntz = '';
   if(prefs.next){
     const k = L ? timed.indexOf(L) + 1 : 0, nx = timed[k];
-    if(nx && nx.text && (L || now > nx.t - 4)){ nt = plainText(nx.text); ntz = zhMap[nx.text] || ''; }
+    if(nx && nx.text && (L || now > nx.t - 4)){ nt = plainText(nx.text); ntz = sourceCue(nx)?.zh || zhMap[nx.text] || ''; }
   }
   const nextChanged = nt !== nextText || ntz !== nextZhText;
   if(nt !== nextText){ nextText = nt; nextEl.textContent = nt || ' '; nextEl.classList.toggle('off', !nt); fitLyricText(nextEl, 'preview'); }
