@@ -42,7 +42,7 @@ test('catalog and captions cover every recording, with a 250 ms pre-roll and no 
   assert.equal(sungText(currentCue(lines,11.50), 11.50), '光が');
   assert.equal(currentCue(lines,12.07).text, '光が走った');
   assert.equal(currentCue(lines,12.09).text, '始まりの合図だったの');
-  assert.equal(songs.length, 358);
+  assert.equal(songs.length, 359);
   let total = 0;
   for (const [i, song] of songs.entries()) {
     assert.equal(song.number, i + 1);
@@ -54,7 +54,7 @@ test('catalog and captions cover every recording, with a 250 ms pre-roll and no 
       assert.ok(cue.starts.length > 0);
     }
   }
-  assert.equal(total, 15764);
+  assert.equal(total, 15842);
 });
 
 test('running without a terminal gives usable help, list works without audio hardware', () => {
@@ -107,7 +107,7 @@ test('PV menu drills into the five main categories, their works and the original
   const {selectSong, categories} = await import('./menu.mjs');
   const kinds = categories(songs);
   assert.deepEqual(kinds.map(k => [k.title, k.items.length, k.children.length]), [
-    ['動畫',245,92], ['遊戲',22,5], ['廣播',1,1], ['歌手',54,27], ['獨立歌曲',36,9]
+    ['動畫',246,92], ['遊戲',22,5], ['廣播',1,1], ['歌手',54,27], ['獨立歌曲',36,9]
   ]);
   const numbers = kinds.flatMap(k => k.children.flatMap(work => work.items.map(s => s.number)));
   assert.deepEqual(numbers.sort((a,b) => a-b), Array.from(songs, s => s.number));
@@ -140,7 +140,7 @@ test('PV menu drills into the five main categories, their works and the original
   const allAnime = selectSong(sections, null, input, output);
   input.write('\r\r\x1b[A\r' + down.repeat(4) + '\r');
   const anime = await allAnime;
-  assert.equal(anime.items.length, 245);
+  assert.equal(anime.items.length, 246);
   assert.equal(anime.song.number, 6); // #5 is a game, not an anime.
 
   const searched = selectSong(sections, null, input, output);
@@ -216,7 +216,7 @@ test('Esc goes up one level, Q exits from any screen', async () => {
   assert.equal(input.isRaw, false);
 });
 
-test('wraps 1 ↔ 358, 1 ↔ 18, and filtered results without changing track numbers', async () => {
+test('wraps 1 ↔ 359, 1 ↔ 18, and filtered results without changing track numbers', async () => {
   const {PassThrough} = await import('node:stream');
   const {buildSections, selectSong, selectLanguage} = await import('./menu.mjs');
   const lib = await import('./source.mjs');
@@ -227,9 +227,9 @@ test('wraps 1 ↔ 358, 1 ↔ 18, and filtered results without changing track num
   const sections = buildSections(lib), up='\x1b[A', down='\x1b[B';
   const songs = selectSong(sections, null, input, output);
   input.write('\r'+up+'\r'+up);
-  assert.match(screen, /358 \/ 358.*› 358.*恋するフォーチュンクッキー/s);
+  assert.match(screen, /359 \/ 359.*› 359.*大胆! Party time!/s);
   input.write(down);
-  assert.match(screen, /1 \/ 358.*› +1 +4:57 +SUNRISE/s);
+  assert.match(screen, /1 \/ 359.*› +1 +4:57 +SUNRISE/s);
   input.write('34'+up);
   assert.match(screen, /› 349 +4:32 +Best FriendS/);
   input.write(down+'\r');
@@ -342,7 +342,7 @@ test('text search keeps its playback queue and selection, number jumps keep the 
   input.write('３０６\r');
   const jump = await resume;
   assert.equal(jump.song.number, 306);
-  assert.equal(jump.items.length, 358);
+  assert.equal(jump.items.length, 359);
 });
 
 test('playback failures support retry, back and quit without leaving stale key listeners', async () => {

@@ -24,7 +24,7 @@
 
 ## NewEffects CLI
 
-在 macOS、Linux、Windows CMD 或 PowerShell 播放 357 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
+在 macOS、Linux、Windows CMD 或 PowerShell 播放 359 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
 
 **1.0.5 安裝與更新**　Windows 可下載 [install.cmd](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/install.cmd) 後雙擊執行。macOS 與 Linux 可下載 [install.sh](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/install.sh) 後執行 `sh install.sh`。安裝後請重新啟動播放器。
 
@@ -178,7 +178,7 @@ neweffects
 
 ## 歌曲清單
 
-**共 358 個可播放版本，涵蓋 357 個不同曲名，總時長 23:01:04。** 各版本按播放器的分類與曲目順序編為 01–358，點選歌名即可播放。
+**共 359 個可播放版本，涵蓋 358 個不同曲名，總時長 23:05:21。** 各版本按播放器的分類與曲目順序編為 01–359，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -541,6 +541,7 @@ neweffects
 | 356 | [Dou-Da？ DOING！](https://neweffects.vercel.app/pv.html?track=356) | いきづらい部！ |
 | 357 | [君じゃなきゃダメみたい](https://neweffects.vercel.app/pv.html?track=357) | Plumina（いきづらい部！） |
 | 358 | [恋するフォーチュンクッキー](https://neweffects.vercel.app/pv.html?track=358) | いきづらい部！ |
+| 359 | [大胆! Party time!](https://neweffects.vercel.app/pv.html?track=359) | Plumina（いきづらい部！） |
 
 ```bash
 ./serve.sh
@@ -1382,6 +1383,16 @@ D-POP 版封面是 2022 年重新設計的造型，官方沒有公開可切圖�
 - 人物與畫面：沿用 `assets/ref/cast/cast.json` 的 `ikizurai` 第 6–8 位（春宮ゆくり、此花輝夜、山田真緑，`intact: true` 的官方全身立繪），主唱索引 1（此花輝夜置中）。`tools/build-kimi-ja-nakya-art.py` 合成 1920×1080 主視覺 `assets/ref/kimi-ja-nakya/group.png`：水藍白格紋、斜向白色緞帶與成員名（YUKURI／AURORA／MIDORI）、粉彩「会いたい」對話泡泡與亮藍圓角外框（臉部座標 `[[468, 314], [934, 293], [1460, 280]]`）；播放器封面 `assets/ref/kimi-ja-nakya/cover.jpg` 取自官方 Lyric Video 縮圖置中裁切。
 - 播放清單：`pv.js` 新增 `ARTS.kimiJaNakya`、`THEMES.kimiJaNakya`（水藍晴空、粉彩粉紅泡泡與檸檬黃，粒子 `spark`）與 `SONGS` 一條（lead 1、kicker カバー）；`v2.html` 的 `DEFAULT_SONGS` 一條（id `kimi-ja-nakya`，本機 MP3，cast `plumina`、lead 1）、`LEAD_NAMES.plumina` 與 `dance-sprites.js` 的 `SETS.plumina`（`ikizurai` 索引 6–8 三人）。
 - 重跑流程：`python3 tools/build-kimi-ja-nakya-art.py` → `python3 tools/build-kimi-ja-nakya-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
+
+### 大胆! Party time!：Plumina（いきづらい部！）ユニット曲（イキヅライブ！ LOVELIVE! BLUEBIRD）
+
+〈大胆! Party time!〉是《イキヅライブ！ LOVELIVE! BLUEBIRD》（いきづらい部！）的三人小隊 Plumina（春宮ゆくり、此花輝夜、山田真緑）原創曲，作詞・作曲：佐野仁美，編曲：中村純一，2026 年 3 月 15 日數位發行（Lantis，品番 LZC-3437），官方 Lyric Video 縮圖為「Plumina from いきづらい部！『Daitan Party Time』リリックビデオ」；音檔 257.68 秒（4:18），以使用者提供的原檔存 `audio/daitan-party-time.mp3`。PV 收錄於動畫／イキヅライブ！ LOVELIVE! BLUEBIRD 分類，排在曲庫末尾（曲號 359，後續新增曲目會順移）。
+
+- 歌詞原文與繁體中文翻譯在 `assets/ref/daitan-party-time/lyrics-ja.txt`／`lyrics-zh.txt`（各 78 句），逐字填色時間軸在 `assets/ref/timings/daitan-party-time.json`，日中雙語字幕在 `subtitles/daitan-party-time.srt`，重建指令為 `python3 tools/build-daitan-party-time-subtitles.py`（錨點寫在腳本內）。
+- 對時：Demucs 分離人聲後以 faster-whisper large-v3-turbo（帶歌詞提示）取詞級時間（`.zwork/daitan-party-time/asr-vocals.json`、`asr-full.json`），括號中的應和（(Yeah)、(足るわけない!)、(キミといたい!)、(my love!)、(Hey!)、(hey!)、(Fu!)、(one more time!)）依人聲能量包絡接在主句之後。0–2.76 秒前奏、5.2–11.9 秒純器樂 hook、21.9–24.7／68.0–69.46／180.04–184.66 秒間奏、220.2–221.22 秒休止、253.4–257.68 秒尾奏不列歌詞卡；歌詞卡比人聲早 0.2 秒上卡。
+- 人物與畫面：沿用 `assets/ref/cast/cast.json` 的 `ikizurai` 第 6–8 位（春宮ゆくり、此花輝夜、山田真緑，`intact: true` 的官方全身立繪），主唱索引 1（此花輝夜置中）。`tools/build-daitan-party-time-art.py` 合成 1920×1080 主視覺 `assets/ref/daitan-party-time/group.png`：官方歌詞影片縮圖的亮藍圓角外框、粉紅／檸檬黃／薄荷綠斜紋、水玉圓點、三角旗、氣球與紙吹雪，三人由左至右為山田真緑、此花輝夜、春宮ゆくり（臉部座標依 cast 順序 `[[1578, 294], [934, 308], [351, 226]]`）；播放器封面 `assets/ref/daitan-party-time/cover.jpg` 取自官方 Lyric Video 縮圖。
+- 播放清單：`pv.js` 新增 `ARTS.daitanPartyTime`、`THEMES.daitanPartyTime`（亮藍外框、粉紅與檸檬黃斜紋、薄荷綠水玉，粒子 `spark`）與 `SONGS` 一條（lead 1、kicker ユニット曲）；`v2.html` 的 `DEFAULT_SONGS` 一條（id `daitan-party-time`，本機 MP3，cast `plumina`、lead 1），沿用既有的 `LEAD_NAMES.plumina` 與 `dance-sprites.js` 的 `SETS.plumina`（`ikizurai` 索引 6–8 三人）。
+- 重跑流程：`python3 tools/build-daitan-party-time-art.py` → `python3 tools/build-daitan-party-time-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
 
 ### What is my LIFE?：いきづらい部！ 1st Single（イキヅライブ！ LOVELIVE! BLUEBIRD）
 

@@ -67,6 +67,7 @@ window.TrackSeconds = Object.freeze({
   "chikyu-kokuhaku.mp3": 267.178667,
   "climax-jump.mp3": 243.240979,
   "crazy-for-you.mp3": 243.441688,
+  "daitan-party-time.mp3": 257.683458,
   "dancehall-only.mp3": 202.002,
   "dangerholic.mp3": 229.15775,
   "darekare-scramble.mp3": 266.402542,
