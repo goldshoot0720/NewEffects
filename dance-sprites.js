@@ -23,6 +23,7 @@
     engageKiss: {"sheet":"engageKiss","idx":[0,1,2,3]},
     sylphy: {"sheet":"sylphy","idx":[0,1,2,3,4,5,6]},
     c3bu: {"sheet":"c3bu","idx":[0,1,2,3,4,5]},
+    diamondHappy: {"sheet":"hasunosora","idx":[1,4,7]},
     dollchestra: {"sheet":"hasunosora","idx":[3,4,5]},
     sabagebu: {"sheet":"sabagebu","idx":[0,1,2,3,4,5,6,7,8,9,10,11]},
     mirapa: {"sheet":"hasunosora","idx":[6,7,8]},

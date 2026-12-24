@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 347 個不同曲名、348 個可播放版本，總時長 22:21:05。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 350 個不同曲名、351 個可播放版本，總時長 22:32:27。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -325,29 +325,32 @@
 | 320 | [Snow halation](https://neweffects.vercel.app/pv.html?track=320) | 蓮ノ空女学院スクールアイドルクラブ |
 | 321 | [始まりは君の空](https://neweffects.vercel.app/pv.html?track=321) | DOLLCHESTRA |
 | 322 | [ジューク・イン・ザ・ボックス！](https://neweffects.vercel.app/pv.html?track=322) | みらくらぱーく！ |
-| 323 | [changes](https://neweffects.vercel.app/pv.html?track=323) | Base Ball Bear |
-| 324 | [ムリムリ進化論](https://neweffects.vercel.app/pv.html?track=324) | ナナヲアカリ |
-| 325 | [不完全燃焼](https://neweffects.vercel.app/pv.html?track=325) | 凪原涼菜 カバー |
-| 326 | [ぐろーりーぐろーいん☆DAYS](https://neweffects.vercel.app/pv.html?track=326) | ミルキィホームズ |
-| 327 | [ミルキィ A GO GO](https://neweffects.vercel.app/pv.html?track=327) | ミルキィホームズ |
-| 328 | [セイシュンビギナー！](https://neweffects.vercel.app/pv.html?track=328) | フェザーズ |
-| 329 | [Whodunit night](https://neweffects.vercel.app/pv.html?track=329) | ミルキィホームズ |
-| 330 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=330) | 千歳茉莉花（CV：内田真礼） |
-| 331 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=331) | Orange blossom（青柳柑奈・藁園文花） |
-| 332 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=332) | かぴ |
-| 333 | [ミギヒダリ](https://neweffects.vercel.app/pv.html?track=333) | 長瀬有花 |
-| 334 | [ぴてぃぱてぃサバイバード](https://neweffects.vercel.app/pv.html?track=334) | ゲスかわ☆ガールズ |
-| 335 | [添い遂げYO-YO!!](https://neweffects.vercel.app/pv.html?track=335) | 正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子） |
-| 336 | [トリセツ](https://neweffects.vercel.app/pv.html?track=336) | 桜沢花音 カバー |
-| 337 | [魚心くんソング](https://neweffects.vercel.app/pv.html?track=337) | ゆきのかばん |
-| 338 | [弾けろ！しーきゅーぶ！](https://neweffects.vercel.app/pv.html?track=338) | ステラ女学院高等科C3部 |
-| 339 | [Shape My Story](https://neweffects.vercel.app/pv.html?track=339) | やのあんな |
-| 340 | [全部ホントで全部ウソ](https://neweffects.vercel.app/pv.html?track=340) | シルフィー カバー |
-| 341 | [恋愛脳](https://neweffects.vercel.app/pv.html?track=341) | ナナヲアカリ |
-| 342 | [誰彼スクランブル](https://neweffects.vercel.app/pv.html?track=342) | halca |
-| 343 | [恋愛したいっ!](https://neweffects.vercel.app/pv.html?track=343) | 藤女生徒会執行部 |
-| 344 | [Best FriendS](https://neweffects.vercel.app/pv.html?track=344) | 藤女生徒会執行部 |
-| 345 | [Daydream Mermaid](https://neweffects.vercel.app/pv.html?track=345) | 近江彼方（CV：鬼頭明里） |
-| 346 | [死んだ！](https://neweffects.vercel.app/pv.html?track=346) | 泥棒建設 カバー |
-| 347 | [スマイル](https://neweffects.vercel.app/pv.html?track=347) | 森七菜 |
-| 348 | [渚の女王様](https://neweffects.vercel.app/pv.html?track=348) | 8cm lover 〜男性 VOCAL〜 |
+| 323 | [ダイヤモンドハッピー](https://neweffects.vercel.app/pv.html?track=323) | 乙宗 梢・夕霧 綴理・藤島 慈（蓮ノ空女学院スクールアイドルクラブ） |
+| 324 | [常夏☆サンシャイン](https://neweffects.vercel.app/pv.html?track=324) | みらくらぱーく！ |
+| 325 | [夏色えがおで1,2,Jump!](https://neweffects.vercel.app/pv.html?track=325) | 蓮ノ空女学院スクールアイドルクラブ |
+| 326 | [changes](https://neweffects.vercel.app/pv.html?track=326) | Base Ball Bear |
+| 327 | [ムリムリ進化論](https://neweffects.vercel.app/pv.html?track=327) | ナナヲアカリ |
+| 328 | [不完全燃焼](https://neweffects.vercel.app/pv.html?track=328) | 凪原涼菜 カバー |
+| 329 | [ぐろーりーぐろーいん☆DAYS](https://neweffects.vercel.app/pv.html?track=329) | ミルキィホームズ |
+| 330 | [ミルキィ A GO GO](https://neweffects.vercel.app/pv.html?track=330) | ミルキィホームズ |
+| 331 | [セイシュンビギナー！](https://neweffects.vercel.app/pv.html?track=331) | フェザーズ |
+| 332 | [Whodunit night](https://neweffects.vercel.app/pv.html?track=332) | ミルキィホームズ |
+| 333 | [はかりたい好感度](https://neweffects.vercel.app/pv.html?track=333) | 千歳茉莉花（CV：内田真礼） |
+| 334 | [恋の魔法](https://neweffects.vercel.app/pv.html?track=334) | Orange blossom（青柳柑奈・藁園文花） |
+| 335 | [コンビニバイト feat.かぴ](https://neweffects.vercel.app/pv.html?track=335) | かぴ |
+| 336 | [ミギヒダリ](https://neweffects.vercel.app/pv.html?track=336) | 長瀬有花 |
+| 337 | [ぴてぃぱてぃサバイバード](https://neweffects.vercel.app/pv.html?track=337) | ゲスかわ☆ガールズ |
+| 338 | [添い遂げYO-YO!!](https://neweffects.vercel.app/pv.html?track=338) | 正蔵（CV：三木眞一郎）＆イネ（CV：能登麻美子） |
+| 339 | [トリセツ](https://neweffects.vercel.app/pv.html?track=339) | 桜沢花音 カバー |
+| 340 | [魚心くんソング](https://neweffects.vercel.app/pv.html?track=340) | ゆきのかばん |
+| 341 | [弾けろ！しーきゅーぶ！](https://neweffects.vercel.app/pv.html?track=341) | ステラ女学院高等科C3部 |
+| 342 | [Shape My Story](https://neweffects.vercel.app/pv.html?track=342) | やのあんな |
+| 343 | [全部ホントで全部ウソ](https://neweffects.vercel.app/pv.html?track=343) | シルフィー カバー |
+| 344 | [恋愛脳](https://neweffects.vercel.app/pv.html?track=344) | ナナヲアカリ |
+| 345 | [誰彼スクランブル](https://neweffects.vercel.app/pv.html?track=345) | halca |
+| 346 | [恋愛したいっ!](https://neweffects.vercel.app/pv.html?track=346) | 藤女生徒会執行部 |
+| 347 | [Best FriendS](https://neweffects.vercel.app/pv.html?track=347) | 藤女生徒会執行部 |
+| 348 | [Daydream Mermaid](https://neweffects.vercel.app/pv.html?track=348) | 近江彼方（CV：鬼頭明里） |
+| 349 | [死んだ！](https://neweffects.vercel.app/pv.html?track=349) | 泥棒建設 カバー |
+| 350 | [スマイル](https://neweffects.vercel.app/pv.html?track=350) | 森七菜 |
+| 351 | [渚の女王様](https://neweffects.vercel.app/pv.html?track=351) | 8cm lover 〜男性 VOCAL〜 |

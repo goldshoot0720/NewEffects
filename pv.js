@@ -334,7 +334,16 @@ const ARTS = {
     faces: [[198, 348], [698, 349], [1102, 344], [1593, 351]]},
   // ナイスな心意気／嵐：四位巡查的夏日海灘合圖（こちら葛飾区亀有公園前派出所 ED9）
   naisuNaKokoroiki: {src: 'assets/ref/naisu-na-kokoroiki/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[200, 270], [698, 253], [1127, 243], [1617, 303]]}
+    faces: [[200, 270], [698, 253], [1127, 243], [1617, 303]]},
+  // ダイヤモンドハッピー／乙宗 梢、夕霧 綴理、藤島 慈：官方影片封面（粉紅邊框與三人偶像服）
+  diamondHappy: {src: 'assets/ref/diamond-happy/cover.jpg', crop: [0, 0, 1280, 720],
+    faces: [[640, 205], [180, 290], [1010, 280]]},
+  // 常夏☆サンシャイン／みらくらぱーく！：盛夏海灘的三人全身立繪（大沢瑠璃乃置中）
+  manatsuSunshine: {src: 'assets/ref/manatsu-sunshine/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[864, 336], [1603, 339], [304, 344]]},
+  // 夏色えがおで1,2,Jump!／蓮ノ空女学院スクールアイドルクラブ：盛夏海灘的九人合圖（tools/build-natsuiro-egao-art.py）
+  natsuiroEgao: {src: 'assets/ref/natsuiro-egao/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[1013, 382], [455, 234], [250, 384], [717, 235], [1189, 219], [1495, 249], [524, 434], [1328, 389], [1613, 427]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1292,6 +1301,9 @@ const SONGS = [
   {"title":"ブウェーのビヤビヤ","originalArtist":"所ジョージ","ver":"所ジョージ","file":"buwee-no-biyabiya","audio":"buwee-no-biyabiya.mp3","subs":"buwee-no-biyabiya.srt","fill":"assets/ref/timings/buwee-no-biyabiya.json","theme":"buweeNoBiyabiya","art":"buweeNoBiyabiya","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"こちら葛飾区亀有公園前派出所","tv":"こちら葛飾区亀有公園前派出所","kicker":"OP","category":{"kind":"anime","label":"こちら葛飾区亀有公園前派出所"},"cast":[["kochikame",0,"両津勘吉","#2b62b8"],["kochikame",1,"中川圭一","#e5a11f"],["kochikame",2,"秋本・カトリーヌ・麗子","#e84f8c"],["kochikame",3,"大原大次郎","#2c4f9e"]]},
   {"title":"ジュゲム（こち亀バージョン）","originalArtist":"両津勘吉and大江戸台風族","ver":"両津勘吉and大江戸台風族","file":"jugeum","audio":"jugeum.mp3","subs":"jugeum.srt","fill":"assets/ref/timings/jugeum.json","theme":"jugeum","art":"jugeum","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"こちら葛飾区亀有公園前派出所","tv":"こちら葛飾区亀有公園前派出所","kicker":"ED","category":{"kind":"anime","label":"こちら葛飾区亀有公園前派出所"},"cast":[["kochikame",0,"両津勘吉","#2b62b8"],["kochikame",1,"中川圭一","#e5a11f"],["kochikame",2,"秋本・カトリーヌ・麗子","#e84f8c"],["kochikame",3,"大原大次郎","#2c4f9e"]]},
   {"title":"ナイスな心意気","originalArtist":"嵐","ver":"嵐","file":"naisu-na-kokoroiki","audio":"naisu-na-kokoroiki.mp3","subs":"naisu-na-kokoroiki.srt","fill":"assets/ref/timings/naisu-na-kokoroiki.json","theme":"naisuNaKokoroiki","art":"naisuNaKokoroiki","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"こちら葛飾区亀有公園前派出所","tv":"こちら葛飾区亀有公園前派出所","kicker":"ED9","category":{"kind":"anime","label":"こちら葛飾区亀有公園前派出所"},"cast":[["kochikame",0,"両津勘吉","#2b62b8"],["kochikame",1,"中川圭一","#e5a11f"],["kochikame",2,"秋本・カトリーヌ・麗子","#e84f8c"],["kochikame",3,"大原大次郎","#2c4f9e"]]},
+  {"title":"ダイヤモンドハッピー","originalArtist":"わか・ふうり・すなお from STAR☆ANIS","ver":"乙宗 梢・夕霧 綴理・藤島 慈（蓮ノ空女学院スクールアイドルクラブ）","file":"diamond-happy","audio":"diamond-happy.mp3","subs":"diamond-happy.srt","fill":"assets/ref/timings/diamond-happy.json","theme":"diamondHappy","art":"diamondHappy","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"蓮ノ空女学院スクールアイドルクラブ","kicker":"カバー","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"cast":[["hasunosora",1,"乙宗梢","#4c60ae"],["hasunosora",4,"夕霧綴理","#dd5375"],["hasunosora",7,"藤島慈","#307183"]]},
+  {"title":"常夏☆サンシャイン","originalArtist":"澁谷かのん、唐 可可、嵐 千砂都、平安名すみれ","ver":"みらくらぱーく！","file":"manatsu-sunshine","audio":"manatsu-sunshine.mp3","subs":"manatsu-sunshine.srt","fill":"assets/ref/timings/manatsu-sunshine.json","theme":"manatsuSunshine","art":"manatsuSunshine","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"蓮ノ空女学院スクールアイドルクラブ","kicker":"カバー","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"cast":[["hasunosora",6,"大沢瑠璃乃","#4c60ae"],["hasunosora",7,"藤島慈","#dd5375"],["hasunosora",8,"安養寺姫芽","#307183"]]},
+  {"title":"夏色えがおで1,2,Jump!","originalArtist":"μ's","ver":"蓮ノ空女学院スクールアイドルクラブ","file":"natsuiro-egao","audio":"natsuiro-egao.mp3","subs":"natsuiro-egao.srt","fill":"assets/ref/timings/natsuiro-egao.json","theme":"natsuiroEgao","art":"natsuiroEgao","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"蓮ノ空女学院スクールアイドルクラブ","kicker":"カバー","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"cast":[["hasunosora",0,"日野下花帆","#4c60ae"],["hasunosora",1,"乙宗梢","#dd5375"],["hasunosora",2,"百生吟子","#307183"],["hasunosora",3,"村野さやか","#b8822c"],["hasunosora",4,"夕霧綴理","#9250b4"],["hasunosora",5,"徒町小鈴","#47755d"],["hasunosora",6,"大沢瑠璃乃","#4c60ae"],["hasunosora",7,"藤島慈","#dd5375"],["hasunosora",8,"安養寺姫芽","#307183"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1464,7 +1476,13 @@ const THEMES = {
   // ジュゲム（こち亀バージョン）：大江戶夜祭的深靛夜空翻成朱紅夕照，燈籠金與落雷黃
   jugeum: {sky: ['#120a2e', '#5b1e5e', '#ff8a4c'], pastel: ['#fff3e6', '#ffe1ef'], accent: '#ffd166', accent2: '#ff5a4f', cool: '#9fd8ff', deep: '#140a26', particle: 'spark'},
   // ナイスな心意気／嵐：盛夏晴空、檸檬黃與朱橙的元氣配色，呼應單曲封面的明亮黃底
-  naisuNaKokoroiki: {sky: ['#1b78c8', '#5fc4f2', '#ffe98a'], pastel: ['#fffdf2', '#eef9ff'], accent: '#ffd23f', accent2: '#ff6b4a', cool: '#7fe7e0', deep: '#123a63', particle: 'spark'}
+  naisuNaKokoroiki: {sky: ['#1b78c8', '#5fc4f2', '#ffe98a'], pastel: ['#fffdf2', '#eef9ff'], accent: '#ffd23f', accent2: '#ff6b4a', cool: '#7fe7e0', deep: '#123a63', particle: 'spark'},
+  // ダイヤモンドハッピー／蓮ノ空女学院スクールアイドルクラブ：粉紅偶像舞台、薄荷綠與檸檬金，閃耀鑽石光
+  diamondHappy: {sky: ['#c2185b', '#ff7eb0', '#ffe9b0'], pastel: ['#fff5fa', '#eefcf6'], accent: '#ffd23f', accent2: '#ff5f9e', cool: '#6fe6c8', deep: '#4a1030', particle: 'spark'},
+  // 常夏☆サンシャイン／みらくらぱーく！：盛夏晴空、碧海與沙灘的亮藍金黃，陽光粒一路閃耀
+  manatsuSunshine: {sky: ['#0a4f9a', '#3fb0ee', '#ffe9a8'], pastel: ['#fffdf2', '#e6f7ff'], accent: '#ffd23f', accent2: '#ff6b6b', cool: '#7fe7e0', deep: '#08305f', particle: 'spark'},
+  // 夏色えがおで1,2,Jump!／蓮ノ空女学院スクールアイドルクラブ：盛夏晴空、碧海沙灘與夏色粉黃
+  natsuiroEgao: {sky: ['#0a6fd0', '#48bdf5', '#fff2c0'], pastel: ['#f5fcff', '#fff9e6'], accent: '#ffd23f', accent2: '#ff5f8a', cool: '#7fe7e0', deep: '#0d3a66', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];
