@@ -178,7 +178,7 @@ neweffects
 
 ## 歌曲清單
 
-**共 357 個可播放版本，涵蓋 356 個不同曲名，總時長 22:56:20。** 各版本按播放器的分類與曲目順序編為 01–357，點選歌名即可播放。
+**共 358 個可播放版本，涵蓋 357 個不同曲名，總時長 23:01:04。** 各版本按播放器的分類與曲目順序編為 01–358，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -540,6 +540,7 @@ neweffects
 | 355 | [What is my LIFE?](https://neweffects.vercel.app/pv.html?track=355) | いきづらい部！ |
 | 356 | [Dou-Da？ DOING！](https://neweffects.vercel.app/pv.html?track=356) | いきづらい部！ |
 | 357 | [君じゃなきゃダメみたい](https://neweffects.vercel.app/pv.html?track=357) | Plumina（いきづらい部！） |
+| 358 | [恋するフォーチュンクッキー](https://neweffects.vercel.app/pv.html?track=358) | いきづらい部！ |
 
 ```bash
 ./serve.sh
@@ -1361,6 +1362,16 @@ D-POP 版封面是 2022 年重新設計的造型，官方沒有公開可切圖�
 - 人物與畫面：`assets/ref/cast/cast.json` 新增 `ikizurai` 群十位（高橋ポルカ・麻布麻衣・五桐 玲・駒形花火・金澤奇跡・調布のりこ・春宮ゆくり・此花輝夜・山田真緑・佐々木翔音，`intact: true` 的官方全身立繪，來源為官方角色頁 `img/character/01_polka.png` … `10_shion.png`，原圖存 `assets/ref/ikizurai/src/`）。`tools/cutout-ikizurai.py` 切出 `assets/ref/cast/ikizurai-0..9.png`、追加 `portraits.webp` 頭像 1060–1069，並合成 1920×1080 主視覺 `assets/ref/dou-da-doing/group.png`（藍天、白雲、金色拱框與二階舞台，高橋ポルカ置於下排中央，臉部座標依 cast 順序 `[[984,608],[244,611],[577,132],[587,606],[1333,607],[1675,130],[239,119],[947,142],[1685,578],[1317,106]]`）；播放器封面 `assets/ref/dou-da-doing/cover.jpg` 取自官方 MV 縮圖。`cast.html` 圖鑑新增「イキヅライブ！ LOVELIVE! BLUEBIRD · いきづらい部！」分組。
 - 播放清單：`pv.js` 新增 `ARTS.douDaDoing`、`THEMES.douDaDoing`（湛藍晴空、金色拱框舞台與粉黃彩紙，粒子 `spark`）與 `SONGS` 一條（lead 0、kicker 2nd Single）；`v2.html` 的 `DEFAULT_SONGS` 一條（id `dou-da-doing`，本機 MP3，cast `douDaDoing`、lead 0）、`LEAD_NAMES.douDaDoing` 與 `dance-sprites.js` 的 `SETS.douDaDoing`（`ikizurai` 索引 0–9 十人）。
 - 重跑流程：`python3 tools/cutout-ikizurai.py` → `python3 tools/build-dou-da-doing-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
+
+### 恋するフォーチュンクッキー：いきづらい部！ カバー（イキヅライブ！ LOVELIVE! BLUEBIRD）
+
+〈恋するフォーチュンクッキー〉是 AKB48 2013 年 8 月 21 日發行的第 32 張單曲，作詞：秋元康、作曲：島崎貴光、編曲：増田武史；本曲由いきづらい部！的 CHAKI！ 翻唱（高橋ポルカ、麻布麻衣、五桐 玲、駒形花火），音檔 284.07 秒（4:44），以使用者提供的原檔存 `audio/koi-suru-fortune-cookie.mp3`。PV 收錄於動畫／イキヅライブ！ LOVELIVE! BLUEBIRD 分類，排在曲庫末尾（曲號 358，後續新增曲目會順移）。
+
+- 歌詞原文與繁體中文翻譯在 `assets/ref/koi-suru-fortune-cookie/lyrics-ja.txt`／`lyrics-zh.txt`（各 57 句），逐字填色時間軸在 `assets/ref/timings/koi-suru-fortune-cookie.json`，日中雙語字幕在 `subtitles/koi-suru-fortune-cookie.srt`，重建指令為 `python3 tools/build-koi-suru-fortune-cookie-subtitles.py`（錨點寫在腳本內）。
+- 對時：Demucs 分離人聲後以 faster-whisper large-v3-turbo（帶歌詞提示、分段辨識）取詞級時間（`.zwork/koi-suru-fortune-cookie/asr-vocals.json`、`jobs.json`），再依人聲能量包絡（0.02 秒框）修正行首；「Yeah!」「Hey!」連續應和逐次定位（如第 22 句 104.10–108.46 秒、第 42 句 192.60–196.98 秒、第 54 句 251.62–255.94 秒）。0–24.18 秒前奏（16.56–19.86 秒的「ご視聴ありがとうございました」為口白）、122.80–128.44 秒間奏、211.28–223.10 秒間奏（217.3–220.5 秒口白）、269.05–284.07 秒尾奏（279.2–280.8 秒口白）不列歌詞卡；歌詞卡比人聲早 0.2 秒上卡。
+- 人物與畫面：使用 `assets/ref/cast/cast.json` 的 `ikizurai` 第 0–3 位（高橋ポルカ、麻布麻衣、五桐 玲、駒形花火，`intact: true` 的官方全身立繪），主唱索引 0（高橋ポルカ置中偏左）。`tools/build-koi-suru-fortune-cookie-art.py` 合成 1920×1080 主視覺 `assets/ref/koi-suru-fortune-cookie/group.png`：粉紅→檸檬黃→薄荷綠晴空、32 道放射光芒、彩帶圓點、手繪幸運餅乾與愛心、白色舞台地板與紙吹雪（臉部座標 `[[839, 309], [1232, 305], [259, 333], [1627, 310]]`）；播放器封面 `assets/ref/koi-suru-fortune-cookie/cover.jpg` 取自使用者提供的封面截圖。
+- 播放清單：`pv.js` 新增 `ARTS.koiSuruFortuneCookie`、`THEMES.koiSuruFortuneCookie`（粉紅晴空、檸檬黃與薄荷綠，粒子 `spark`）與 `SONGS` 一條（lead 0、kicker カバー）；`v2.html` 的 `DEFAULT_SONGS` 一條（id `koi-suru-fortune-cookie`，本機 MP3，cast `koiSuruFortuneCookie`、lead 0）、`LEAD_NAMES.koiSuruFortuneCookie` 與 `dance-sprites.js` 的 `SETS.koiSuruFortuneCookie`（`ikizurai` 索引 0–3 四人）。
+- 重跑流程：`python3 tools/build-koi-suru-fortune-cookie-art.py` → `python3 tools/build-koi-suru-fortune-cookie-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
 
 ### 君じゃなきゃダメみたい：Plumina（いきづらい部！）カバー（イキヅライブ！ LOVELIVE! BLUEBIRD）
 

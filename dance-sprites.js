@@ -41,6 +41,8 @@
     douDaDoing: {"sheet":"ikizurai","idx":[0,1,2,3,4,5,6,7,8,9]},
     // 君じゃなきゃダメみたい／Plumina：いきづらい部！的三人小隊（春宮ゆくり、此花輝夜、山田真緑）
     plumina: {"sheet":"ikizurai","idx":[6,7,8]},
+    // 恋するフォーチュンクッキー／いきづらい部！：封面截圖的四人（高橋ポルカ、麻布麻衣、五桐 玲、駒形花火）
+    koiSuruFortuneCookie: {"sheet":"ikizurai","idx":[0,1,2,3]},
     marikowa: {"sheet":"marikowa","idx":[0,1,2,3,4]},
     kamisama: {"sheet":"kamisama","idx":[0,1,2,3,4,5,6,7]},
     watanare: {"sheet":"watanare","idx":[0,1,2,3,4]},
