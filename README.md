@@ -178,7 +178,7 @@ neweffects
 
 ## 歌曲清單
 
-**共 359 個可播放版本，涵蓋 358 個不同曲名，總時長 23:05:21。** 各版本按播放器的分類與曲目順序編為 01–359，點選歌名即可播放。
+**共 360 個可播放版本，涵蓋 359 個不同曲名，總時長 23:07:11。** 各版本按播放器的分類與曲目順序編為 01–360，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -542,6 +542,7 @@ neweffects
 | 357 | [君じゃなきゃダメみたい](https://neweffects.vercel.app/pv.html?track=357) | Plumina（いきづらい部！） |
 | 358 | [恋するフォーチュンクッキー](https://neweffects.vercel.app/pv.html?track=358) | いきづらい部！ |
 | 359 | [大胆! Party time!](https://neweffects.vercel.app/pv.html?track=359) | Plumina（いきづらい部！） |
+| 360 | [REGAIN AGAIN LLLLOVE](https://neweffects.vercel.app/pv.html?track=360) | いきづらい部！ |
 
 ```bash
 ./serve.sh
@@ -1393,6 +1394,16 @@ D-POP 版封面是 2022 年重新設計的造型，官方沒有公開可切圖�
 - 人物與畫面：沿用 `assets/ref/cast/cast.json` 的 `ikizurai` 第 6–8 位（春宮ゆくり、此花輝夜、山田真緑，`intact: true` 的官方全身立繪），主唱索引 1（此花輝夜置中）。`tools/build-daitan-party-time-art.py` 合成 1920×1080 主視覺 `assets/ref/daitan-party-time/group.png`：官方歌詞影片縮圖的亮藍圓角外框、粉紅／檸檬黃／薄荷綠斜紋、水玉圓點、三角旗、氣球與紙吹雪，三人由左至右為山田真緑、此花輝夜、春宮ゆくり（臉部座標依 cast 順序 `[[1578, 294], [934, 308], [351, 226]]`）；播放器封面 `assets/ref/daitan-party-time/cover.jpg` 取自官方 Lyric Video 縮圖。
 - 播放清單：`pv.js` 新增 `ARTS.daitanPartyTime`、`THEMES.daitanPartyTime`（亮藍外框、粉紅與檸檬黃斜紋、薄荷綠水玉，粒子 `spark`）與 `SONGS` 一條（lead 1、kicker ユニット曲）；`v2.html` 的 `DEFAULT_SONGS` 一條（id `daitan-party-time`，本機 MP3，cast `plumina`、lead 1），沿用既有的 `LEAD_NAMES.plumina` 與 `dance-sprites.js` 的 `SETS.plumina`（`ikizurai` 索引 6–8 三人）。
 - 重跑流程：`python3 tools/build-daitan-party-time-art.py` → `python3 tools/build-daitan-party-time-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
+
+### REGAIN AGAIN LLLLOVE：いきづらい部！ 2nd Single（イキヅライブ！ LOVELIVE! BLUEBIRD）
+
+〈REGAIN AGAIN LLLLOVE〉是《イキヅライブ！ LOVELIVE! BLUEBIRD》（いきづらい部！）第二張單曲《Dou-Da? DOING! / REGAIN AGAIN LLLLOVE》的另一首主打歌，歌：いきづらい部！、作詞：畑亜貴、作曲・編曲：佐々倉有吾，官方 Lyric Video 為 YouTube `UfPLXW8cpT8`（4:58）；音檔 109.85 秒（1:50），以使用者提供的試聽動畫音檔（YouTube `cGHHadk6bP0`）存 `audio/regain-again.mp3`。PV 收錄於動畫／イキヅライブ！ LOVELIVE! BLUEBIRD 分類，排在曲庫末尾（曲號 360，後續新增曲目會順移）。
+
+- 歌詞原文與繁體中文翻譯在 `assets/ref/regain-again/lyrics-ja.txt`／`lyrics-zh.txt`（各 34 句，對應試聽版實際唱到的段落），逐字填色時間軸在 `assets/ref/timings/regain-again.json`，日中雙語字幕在 `subtitles/regain-again.srt`，重建指令為 `python3 tools/build-regain-again-subtitles.py`（錨點寫在腳本內）。
+- 對時：試聽版是重新編曲的 1:49.85 版本，前奏、尾奏與完整 Lyric Video 不同，因此全部時間以 `audio/regain-again.mp3` 本身為準。Demucs 分離人聲後以 faster-whisper large-v3-turbo／large-v3（帶歌詞提示）取詞級時間（`.zwork/regain-again/asr*.json`），ASR 誤聽的英文與擬聲詞（Wow wow lost love なんで?、l-l-l-love、hoo、go!）依人聲能量包絡與頻譜通量起始點修正；0–0.68 秒前奏、2.40–7.84 秒無歌詞人聲和聲、21.00–21.30 秒換氣、62.1–62.5 秒換氣與 109.16–109.85 秒尾奏不列歌詞卡。第一段與尾段副歌（7.84–21.00 秒、96.00–109.16 秒）旋律相同，逐句對齊同一組字。歌詞卡比人聲早 0.2 秒上卡。
+- 人物與畫面：沿用 `assets/ref/cast/cast.json` 的 `ikizurai` 0–9（高橋ポルカ、麻布麻衣、五桐 玲、駒形花火、金澤奇跡、調布のりこ、春宮ゆくり、此花輝夜、山田真緑、佐々木翔音，`intact: true` 的官方全身立繪），十人卡司、主唱索引 0。`tools/build-regain-again-art.py` 合成 1920×1080 主視覺 `assets/ref/regain-again/group.png`：靛紫到洋紅霓虹漸層、發光愛心、放射光芒、青粉雙色光框與兩排成員（臉部座標 `[[340, 295], [667, 272], [931, 245], [1259, 265], [1620, 269], [165, 380], [595, 369], [937, 381], [1332, 326], [1717, 339]]`）；播放器封面 `assets/ref/regain-again/cover.jpg` 取自官方 Lyric Video 縮圖。
+- 播放清單：`pv.js` 新增 `ARTS.regainAgain`、`THEMES.regainAgain`（霓虹靛紫夜空、洋紅與青色光框，粒子 `spark`）與 `SONGS` 一條（lead 0、kicker 2nd Single）；`v2.html` 的 `DEFAULT_SONGS` 一條（id `regain-again`，本機 MP3，cast `regainAgain`、lead 0）、`LEAD_NAMES.regainAgain` 與 `dance-sprites.js` 的 `SETS.regainAgain`（`ikizurai` 索引 0–9 十人）。
+- 重跑流程：`python3 tools/build-regain-again-art.py` → `python3 tools/build-regain-again-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
 
 ### What is my LIFE?：いきづらい部！ 1st Single（イキヅライブ！ LOVELIVE! BLUEBIRD）
 

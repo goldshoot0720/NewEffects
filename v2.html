@@ -857,6 +857,7 @@ const DEFAULT_SONGS = [
   {"id":"kimi-ja-nakya","localOnly":true,"title":"君じゃなきゃダメみたい [Plumina（いきづらい部！）]","audio":"kimi-ja-nakya-dame-mitai.mp3","subs":"kimi-ja-nakya.srt","fill":"assets/ref/timings/kimi-ja-nakya.json","cover":"assets/ref/kimi-ja-nakya/cover.jpg","lead":1,"cast":"plumina","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"originalArtist":"オーイシマサヨシ"},
   {"id":"koi-suru-fortune-cookie","localOnly":true,"title":"恋するフォーチュンクッキー [いきづらい部！]","audio":"koi-suru-fortune-cookie.mp3","subs":"koi-suru-fortune-cookie.srt","fill":"assets/ref/timings/koi-suru-fortune-cookie.json","cover":"assets/ref/koi-suru-fortune-cookie/cover.jpg","lead":0,"cast":"koiSuruFortuneCookie","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"originalArtist":"AKB48"},
   {"id":"daitan-party-time","localOnly":true,"title":"大胆! Party time! [Plumina（いきづらい部！）]","audio":"daitan-party-time.mp3","subs":"daitan-party-time.srt","fill":"assets/ref/timings/daitan-party-time.json","cover":"assets/ref/daitan-party-time/cover.jpg","lead":1,"cast":"plumina","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"originalArtist":"Plumina（春宮ゆくり・此花輝夜・山田真緑）from いきづらい部！"},
+  {"id":"regain-again","localOnly":true,"title":"REGAIN AGAIN LLLLOVE [いきづらい部！]","audio":"regain-again.mp3","subs":"regain-again.srt","fill":"assets/ref/timings/regain-again.json","cover":"assets/ref/regain-again/cover.jpg","lead":0,"cast":"regainAgain","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"originalArtist":"いきづらい部！"}
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -1062,6 +1063,7 @@ const LEAD_NAMES = {
   whatIsMyLife:["高橋ポルカ","麻布麻衣","五桐 玲","駒形花火","金澤奇跡","調布のりこ","春宮ゆくり","此花輝夜","山田真緑","佐々木翔音"],
   douDaDoing:["高橋ポルカ","麻布麻衣","五桐 玲","駒形花火","金澤奇跡","調布のりこ","春宮ゆくり","此花輝夜","山田真緑","佐々木翔音"],
   plumina:["春宮ゆくり","此花輝夜","山田真緑"],
+  regainAgain:["高橋ポルカ","麻布麻衣","五桐 玲","駒形花火","金澤奇跡","調布のりこ","春宮ゆくり","此花輝夜","山田真緑","佐々木翔音"],
   koiSuruFortuneCookie:["高橋ポルカ","麻布麻衣","五桐 玲","駒形花火"],
   marikowa:["北見彼方","千歳茉莉花","豊富紗雪","三笠心菜","日高新乃"],
   kamisama:["枸雅匡平","枸雅詩緒","史場日々乃","枸雅阿幾","日向勾司朗","桐生","空張久羽子","日向まひる"],
@@ -1933,7 +1935,7 @@ if(!cfgOf(firstId).localOnly) loadYouTubeApi();
 requestAnimationFrame(frame);
 </script>
 <script src="dance-rig.js"></script>
-<script src="dance-sprites.js?v=20261225-02"></script>
+<script src="dance-sprites.js?v=20261225-03"></script>
 <script src="dance.js"></script>
 </body>
 </html>

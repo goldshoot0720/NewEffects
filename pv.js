@@ -366,7 +366,10 @@ const ARTS = {
     faces: [[839, 309], [1232, 305], [259, 333], [1627, 310]]},
   // 大胆! Party time!／Plumina（いきづらい部！）：粉黃斜紋、水玉、三角旗與氣球的派對舞台三人合圖（tools/build-daitan-party-time-art.py）
   daitanPartyTime: {src: 'assets/ref/daitan-party-time/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[1578, 294], [934, 308], [351, 226]]}
+    faces: [[1578, 294], [934, 308], [351, 226]]},
+  // REGAIN AGAIN LLLLOVE／いきづらい部！：霓虹靛紫與洋紅舞台、發光愛心與十位成員的雙排站位（tools/build-regain-again-art.py）
+  regainAgain: {src: 'assets/ref/regain-again/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[340, 295], [667, 272], [931, 245], [1259, 265], [1620, 269], [165, 380], [595, 369], [937, 381], [1332, 326], [1717, 339]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1335,6 +1338,7 @@ const SONGS = [
   {"title":"君じゃなきゃダメみたい","originalArtist":"オーイシマサヨシ","ver":"Plumina（いきづらい部！）","file":"kimi-ja-nakya","audio":"kimi-ja-nakya-dame-mitai.mp3","subs":"kimi-ja-nakya.srt","fill":"assets/ref/timings/kimi-ja-nakya.json","theme":"kimiJaNakya","art":"kimiJaNakya","lead":1,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"イキヅライブ！ LOVELIVE! BLUEBIRD","kicker":"カバー","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"cast":[["ikizurai",6,"春宮ゆくり","#c98a5a"],["ikizurai",7,"此花輝夜","#e8b93c"],["ikizurai",8,"山田真緑","#2f9a6e"]]},
   {"title":"恋するフォーチュンクッキー","originalArtist":"AKB48","ver":"いきづらい部！","file":"koi-suru-fortune-cookie","audio":"koi-suru-fortune-cookie.mp3","subs":"koi-suru-fortune-cookie.srt","fill":"assets/ref/timings/koi-suru-fortune-cookie.json","theme":"koiSuruFortuneCookie","art":"koiSuruFortuneCookie","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"イキヅライブ！ LOVELIVE! BLUEBIRD","kicker":"カバー","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"cast":[["ikizurai",0,"高橋ポルカ","#f58b3c"],["ikizurai",1,"麻布麻衣","#3a4f9a"],["ikizurai",2,"五桐 玲","#b8446a"],["ikizurai",3,"駒形花火","#2f3b78"]]},
   {"title":"大胆! Party time!","originalArtist":"Plumina（春宮ゆくり・此花輝夜・山田真緑）from いきづらい部！","ver":"Plumina（いきづらい部！）","file":"daitan-party-time","audio":"daitan-party-time.mp3","subs":"daitan-party-time.srt","fill":"assets/ref/timings/daitan-party-time.json","theme":"daitanPartyTime","art":"daitanPartyTime","lead":1,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"イキヅライブ！ LOVELIVE! BLUEBIRD","kicker":"ユニット曲","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"cast":[["ikizurai",6,"春宮ゆくり","#c98a5a"],["ikizurai",7,"此花輝夜","#e8b93c"],["ikizurai",8,"山田真緑","#2f9a6e"]]},
+  {"title":"REGAIN AGAIN LLLLOVE","originalArtist":"いきづらい部！","ver":"いきづらい部！","file":"regain-again","audio":"regain-again.mp3","subs":"regain-again.srt","fill":"assets/ref/timings/regain-again.json","theme":"regainAgain","art":"regainAgain","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"イキヅライブ！ LOVELIVE! BLUEBIRD","kicker":"2nd Single","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"cast":[["ikizurai",0,"高橋ポルカ","#f58b3c"],["ikizurai",1,"麻布麻衣","#3a4f9a"],["ikizurai",2,"五桐 玲","#b8446a"],["ikizurai",3,"駒形花火","#2f3b78"],["ikizurai",4,"金澤奇跡","#f06fa4"],["ikizurai",5,"調布のりこ","#7a5bb5"],["ikizurai",6,"春宮ゆくり","#c98a5a"],["ikizurai",7,"此花輝夜","#e8b93c"],["ikizurai",8,"山田真緑","#2f9a6e"],["ikizurai",9,"佐々木翔音","#d76a86"]]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1528,7 +1532,9 @@ const THEMES = {
   kimiJaNakya: {sky: ['#1ba8e0', '#8fe3f5', '#fff6c8'], pastel: ['#f4fdff', '#fff9e6'], accent: '#ffd23f', accent2: '#ff7fb0', cool: '#7fe7e0', deep: '#0b4a6e', particle: 'spark'},
   koiSuruFortuneCookie: {sky: ['#ffb2d0', '#ffe8aa', '#cef4d6'], pastel: ['#fff5f9', '#f4fff6'], accent: '#ff5c80', accent2: '#ffcc40', cool: '#8fd8f4', deep: '#7a2b4a', particle: 'spark'},
   // 大胆! Party time!／Plumina（いきづらい部！）：亮藍外框、粉紅與檸檬黃斜紋、薄荷綠水玉，呼應官方 Lyric Video 的派對配色
-  daitanPartyTime: {sky: ['#1a8ee0', '#7fd4ff', '#ffe08a'], pastel: ['#fff5fb', '#fffbe6'], accent: '#ffd23f', accent2: '#ff6fa8', cool: '#7fe7c4', deep: '#7a2b52', particle: 'spark'}
+  daitanPartyTime: {sky: ['#1a8ee0', '#7fd4ff', '#ffe08a'], pastel: ['#fff5fb', '#fffbe6'], accent: '#ffd23f', accent2: '#ff6fa8', cool: '#7fe7c4', deep: '#7a2b52', particle: 'spark'},
+  // REGAIN AGAIN LLLLOVE／いきづらい部！：霓虹靛紫夜空、洋紅與青色光框，呼應舞台主視覺
+  regainAgain: {sky: ['#24145c', '#6a2aa8', '#ff5fa8'], pastel: ['#fff0f8', '#e9dcff'], accent: '#ff5fa8', accent2: '#48e0e8', cool: '#48e0e8', deep: '#1a0b45', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];
