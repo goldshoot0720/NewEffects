@@ -198,6 +198,7 @@ window.TrackSeconds = Object.freeze({
   "shake-shake.mp3": 248.767,
   "shigeki.mp3": 200.109917,
   "shikisai.mp3": 195.210167,
+  "shinda.mp3": 223.213438,
   "shinka-kei-girl.mp3": 237.992938,
   "shitsumon.mp3": 183.669854,
   "show-puniru.mp3": 190.726667,

@@ -24,7 +24,7 @@
 
 ## NewEffects CLI
 
-在 macOS、Linux、Windows CMD 或 PowerShell 播放 337 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
+在 macOS、Linux、Windows CMD 或 PowerShell 播放 338 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
 
 **1.0.5 安裝與更新**　Windows 可下載 [install.cmd](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/install.cmd) 後雙擊執行。macOS 與 Linux 可下載 [install.sh](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/install.sh) 後執行 `sh install.sh`。安裝後請重新啟動播放器。
 
@@ -178,7 +178,7 @@ neweffects
 
 ## 歌曲清單
 
-**共 337 個可播放版本，涵蓋 336 個不同曲名，總時長 21:36:10。** 各版本按播放器的分類與曲目順序編為 01–337，點選歌名即可播放。
+**共 338 個可播放版本，涵蓋 337 個不同曲名，總時長 21:39:54。** 各版本按播放器的分類與曲目順序編為 01–338，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -520,6 +520,7 @@ neweffects
 | 335 | [恋愛したいっ!](https://neweffects.vercel.app/pv.html?track=335) | 藤女生徒会執行部 |
 | 336 | [Best FriendS](https://neweffects.vercel.app/pv.html?track=336) | 藤女生徒会執行部 |
 | 337 | [Daydream Mermaid](https://neweffects.vercel.app/pv.html?track=337) | 近江彼方（CV：鬼頭明里） |
+| 338 | [死んだ！](https://neweffects.vercel.app/pv.html?track=338) | 泥棒建設 カバー |
 
 ```bash
 ./serve.sh
@@ -1189,6 +1190,17 @@ D-POP 版封面是 2022 年重新設計的造型，官方沒有公開可切圖�
 - 主視覺與配色：楽しきトキメキ與 はれるかなぁ 用 `girlfriend`（粉紅波點與奶油黃，粒子 `spark`）與 `girlfriendHare`（晴天午後的粉藍與奶油黃，粒子 `petal`），主視覺是 `group.png`；進化系Girl 用 `girlfriendShinka`（舞台洋紅與鈷藍燈光，粒子 `star`），主視覺改用官方單曲封面 `assets/ref/girlfriend/cover-shinka.jpg`（`ARTS.girlfriendShinka`，750×421）。`ARTS.girlfriend` 的臉部座標是 `[[285,286],[672,303],[993,266],[1381,281],[1666,291]]`，`CHARACTER_GROUPS` 走 `song.cast[0][0] === 'girlfriend'` 分支（五位女主角、`solo: true`、`lineup: true`）。
 - 播放清單：`pv.js` 的 `SONGS` 三條與 `v2.html` 的 `DEFAULT_SONGS` 三條（id `TanoshikiTokimekiGirlfriend`、`ShinkaKeiGirlGirlfriend`、`HareruKanaaGirlfriend`）都歸在 `category: {kind:"anime", label:"ガールフレンド（仮）"}`；`v2.html` 的 `LEAD_NAMES`、`cast.html` 的圖庫分組、`dance-sprites.js` 的 `girlfriend` 精靈設定也一併補上。
 - 重跑流程：`python3 tools/cutout-girlfriend.py` → 三個 `patch-*-fill.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs`。
+
+### 死んだ！：勇者が死んだ！ OP · 泥棒建設 カバー
+
+〈死んだ！〉是オーイシマサヨシ（大石昌良）作詞、作曲、編曲（與 RINZO 共同編曲）的 2023 年 4 月 7 日單曲，也是 TV 動畫《勇者が死んだ！》的 OP。這個版本是 hololive「泥棒建設」在 2023 年 10 月 31 日於大神ミオ頻道公開的翻唱（YouTube `IKPeENn9C_Y`，3:43，音檔 223.21 秒），成員為猫又おかゆ、鷹嶺ルイ、大神ミオ、白上フブキ、ラプラス・ダークネス（戌神ころね未參加）；Illust ごろー＊、Sound Misato Ono、Mix 快晴P、Movie たいすけ。PV 收錄索引 337、播放器曲號 338。
+
+- 歌詞原文與繁體中文翻譯在 `assets/ref/shinda/lyrics-ja.txt`／`lyrics-zh.txt`，逐字填色時間軸在 `assets/ref/timings/shinda.json`，日中雙語字幕在 `subtitles/shinda.srt`，共 57 句。日文原文保留使用者提供的全部句子，另補上原曲與音檔都有、開頭單獨拉長的「死んだ」（1.58–5.94 秒），並以官方讀音標註 `屍術師(ネクロマンサー)`、`丑三(うしみつ)`。
+- 對時：Demucs 分離人聲後，以 faster-whisper large-v3-turbo 取詞級時間，再對照人聲 RMS 包絡的起音、換氣與句尾衰減逐句定框；重建指令為 `python3 tools/build-shinda-subtitles.py`（錨點寫在腳本內）。這首的重唱與喊聲讓 whisper.cpp 的 DTW token 時間明顯漂移（`tools/probe-asr.mjs shinda .zwork/shinda/vocals16.wav` 僅作交叉檢查），「踊れ!」「騒げ!」與拉長尾音（「切ろうか」「乗ろうか」的かーーー、「でしょ?」）都依包絡定位。歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。
+- 段落：0–1.56 秒是前奏；1.58–5.94 秒是開場長吼「死んだ」；14.5–21.4、89.7–98.1、148.3–165.0 秒是純伴奏間奏；87.0–89.7 秒與 216.9–219.5 秒是無歌詞的「おー」和聲，不列歌詞卡；尾奏淡出至 223.21 秒。
+- 人物：五位成員使用 hololive 官方角色頁的透明全身立繪（`assets/ref/shinda/src/raw-0-laplus.png`、`raw-1-fubuki.webp`、`raw-2-okayu.webp`、`raw-3-lui.webp`、`raw-4-mio.webp`，皆為 `bg_*_01` 完整姿勢），順序照封面縮圖由左至右。`python3 tools/cutout-shinda.py` 裁切、依角色自訂頭部錨點（有角與獸耳不能套通用公式）、輸出 `assets/ref/cast/shinda-0..4.png`（`intact: true`）、合成 1920×1080 主視覺 `assets/ref/shinda/group.png`（深夜紫→洋紅的萬聖夜舞台、滿月、星芒與施工警示斜紋），並把五張 96×96 頭像追加到 `assets/ref/cast/portraits.webp` 末尾（索引 1051–1055）。播放器封面使用官方縮圖 `assets/ref/shinda/cover.jpg`。
+- 播放清單：`pv.js` 新增 `ARTS.shinda`（臉部座標 `[[199,387],[593,313],[963,294],[1332,298],[1683,326]]`）、`THEMES.shinda`（深夜紫到洋紅、滿月金黃與霓虹粉，粒子 `star`）與 `SONGS` 一條；`v2.html` 的 `DEFAULT_SONGS`（id `IKPeENn9C_Y`，預設播放本機 MP3，可切換 YouTube 音源）與 `LEAD_NAMES.shinda`、`dance-sprites.js` 的 `shinda` 精靈設定、`cast.html` 的圖庫分組也一併補上。分類為歌手／泥棒建設，主唱預設為索引 0 的ラプラス・ダークネス，名牌用官方日文寫法。
+- 重跑流程：`python3 tools/cutout-shinda.py` → `python3 tools/build-shinda-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
 
 ## 人物動畫 PV
 ![人物動畫 PV 預覽](assets/ref/character-pv-preview.png)

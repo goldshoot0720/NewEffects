@@ -304,7 +304,10 @@ const ARTS = {
     faces: [[285, 286], [672, 303], [993, 266], [1381, 281], [1666, 291]]},
   // 進化系Girl：單曲封面（五位少女的樂團演出）
   girlfriendShinka: {src: 'assets/ref/girlfriend/cover-shinka.jpg', crop: [0, 0, 750, 421],
-    faces: [[150, 192], [255, 182], [378, 160], [505, 162], [650, 182]]}
+    faces: [[150, 192], [255, 182], [378, 160], [505, 162], [650, 182]]},
+  // 死んだ！／泥棒建設：五位成員的官方全身立繪，合成深夜紫→洋紅的萬聖夜舞台（tools/cutout-shinda.py）
+  shinda: {src: 'assets/ref/shinda/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[199, 387], [593, 313], [963, 294], [1332, 298], [1683, 326]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1251,6 +1254,7 @@ const SONGS = [
   {"title":"Best FriendS","originalArtist":"藤女生徒会執行部","ver":"藤女生徒会執行部","file":"best-friends","audio":"best-friends.mp3","subs":"best-friends.srt","fill":"assets/ref/timings/best-friends.json","theme":"sharara","art":"loveLab","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"恋愛ラボ","tv":"恋愛ラボ","kicker":"ED","category":{"kind":"anime","label":"恋愛ラボ"},"cast":[["loveLab",0,"倉橋莉子","#ce653f"],["loveLab",1,"真木夏緒","#42548a"],["loveLab",2,"棚橋鈴音","#996449"],["loveLab",3,"榎本結子","#bc375a"],["loveLab",4,"水嶋沙依里","#247469"]]},
   {"title":"ジューク・イン・ザ・ボックス！","originalArtist":"みらくらぱーく！","ver":"みらくらぱーく！","file":"juke-in-the-box","audio":"juke-in-the-box.mp3","subs":"juke-in-the-box.srt","fill":"assets/ref/timings/juke-in-the-box.json","theme":"sharara","art":"mirapa","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"蓮ノ空女学院スクールアイドルクラブ","kicker":"みらくらぱーく！","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"cast":[["hasunosora",6,"大沢瑠璃乃","#4c60ae"],["hasunosora",7,"藤島慈","#dd5375"],["hasunosora",8,"安養寺姫芽","#307183"]]},
   {"title":"Daydream Mermaid","ver":"近江彼方（CV：鬼頭明里）","file":"daydream-mermaid","audio":"daydream-mermaid.mp3","subs":"daydream-mermaid.srt","fill":"assets/ref/timings/daydream-mermaid.json","theme":"jelly","art":"kanataMermaid","lead":5,"centers":[5],"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ラブライブ！虹ヶ咲学園スクールアイドル同好会","kicker":"映画「ラブライブ！虹ヶ咲学園スクールアイドル同好会 完結編 第1章」挿入歌","category":{"kind":"anime","label":"ラブライブ！虹ヶ咲学園スクールアイドル同好会"},"cast":[["nijigasaki",0,"上原歩夢","#f4a6c0"],["nijigasaki",1,"中須かすみ","#f6c453"],["nijigasaki",2,"桜坂しずく","#8fb8e8"],["nijigasaki",3,"朝香果林","#5b7fd4"],["nijigasaki",4,"宮下愛","#f29a4b"],["nijigasaki",5,"近江彼方","#b58ed6"],["nijigasaki",6,"優木せつ菜","#e05a6a"],["nijigasaki",7,"エマ・ヴェルデ","#7fbf8a"],["nijigasaki",8,"天王寺璃奈","#f2a0b8"],["nijigasaki",9,"三船栞子","#4fae8c"],["nijigasaki",10,"鐘嵐珠","#e8a0b8"],["nijigasaki",11,"ミア・テイラー","#c0c6d4"]]},
+  {"title":"死んだ！","originalArtist":"オーイシマサヨシ","ver":"泥棒建設 カバー","file":"shinda","audio":"shinda.mp3","subs":"shinda.srt","fill":"assets/ref/timings/shinda.json","theme":"shinda","art":"shinda","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"泥棒建設","kicker":"歌ってみた","category":{"kind":"artist","label":"泥棒建設"},"cast":[["shinda",0,"ラプラス・ダークネス","#a56bff"],["shinda",1,"白上フブキ","#54d6e8"],["shinda",2,"猫又おかゆ","#b878e6"],["shinda",3,"鷹嶺ルイ","#ff6b9e"],["shinda",4,"大神ミオ","#e8485c"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1401,6 +1405,9 @@ const THEMES = {
   girlfriendShinka: {sky: ['#120a2e', '#7a2a8f', '#ff8fc0'], pastel: ['#fff3fb', '#e6f2ff'], accent: '#ffd166', accent2: '#4fd6ff', cool: '#9fe0ff', deep: '#0d0820', particle: 'star'},
   // はれるかなぁ：晴天午後的粉藍與奶油黃
   girlfriendHare: {sky: ['#3a6fb0', '#9fd8ff', '#fff4d6'], pastel: ['#f6fbff', '#fff1f6'], accent: '#ffd166', accent2: '#ff8fb8', cool: '#9fe0ff', deep: '#17335c', particle: 'petal'}
+,
+  // 死んだ！／泥棒建設：深夜紫到洋紅的萬聖夜舞台，滿月金黃與霓虹粉
+  shinda: {sky: ['#0a0722', '#3b1560', '#c42f6c'], pastel: ['#fff2fb', '#ffe3ef'], accent: '#ffd447', accent2: '#ff3d81', cool: '#7ef0ff', deep: '#120826', particle: 'star'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

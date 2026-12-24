@@ -16419,5 +16419,82 @@
    "intact": true,
    "portrait": 1050
   }
+ ],
+ "shinda": [
+  {
+   "name": "ラプラス・ダークネス",
+   "sheet": "shinda/src/raw-0-laplus.png",
+   "file": "shinda-0.png",
+   "intact": true,
+   "w": 946,
+   "h": 1555,
+   "headX": 324,
+   "headY": 354,
+   "source": [
+    37,
+    2
+   ],
+   "portrait": 1051
+  },
+  {
+   "name": "白上フブキ",
+   "sheet": "shinda/src/raw-1-fubuki.webp",
+   "file": "shinda-1.png",
+   "intact": true,
+   "w": 616,
+   "h": 1552,
+   "headX": 294,
+   "headY": 229,
+   "source": [
+    203,
+    0
+   ],
+   "portrait": 1052
+  },
+  {
+   "name": "猫又おかゆ",
+   "sheet": "shinda/src/raw-2-okayu.webp",
+   "file": "shinda-2.png",
+   "intact": true,
+   "w": 585,
+   "h": 1525,
+   "headX": 296,
+   "headY": 244,
+   "source": [
+    224,
+    30
+   ],
+   "portrait": 1053
+  },
+  {
+   "name": "鷹嶺ルイ",
+   "sheet": "shinda/src/raw-3-lui.webp",
+   "file": "shinda-3.png",
+   "intact": true,
+   "w": 780,
+   "h": 1568,
+   "headX": 394,
+   "headY": 219,
+   "source": [
+    114,
+    1
+   ],
+   "portrait": 1054
+  },
+  {
+   "name": "大神ミオ",
+   "sheet": "shinda/src/raw-4-mio.webp",
+   "file": "shinda-4.png",
+   "intact": true,
+   "w": 613,
+   "h": 1568,
+   "headX": 349,
+   "headY": 259,
+   "source": [
+    127,
+    -13
+   ],
+   "portrait": 1055
+  }
  ]
 }
