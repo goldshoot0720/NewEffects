@@ -57,7 +57,7 @@ try {
 }
 for (const lang of ['zh-TW', 'nan', 'hak', 'en', 'ja', 'yue']) {
   const dubbed = film.withLanguage(lang)
-  assert.equal(dubbed.illustratedRelease, 'pv-feng-engagement-art-2026-12-24')
+  assert.equal(dubbed.illustratedRelease, 'pv-feng-engagement-art-2026-12-22')
   assert.notEqual(dubbed.release, dubbed.illustratedRelease)
   assert.deepEqual(dubbed.stageCast, film.stageCast)
   assert.deepEqual(dubbed.movieArt.frames, movie.frames)
