@@ -16225,5 +16225,199 @@
    "sheet": "cast/loveLab-4.png",
    "portrait": 1038
   }
+ ],
+ "nijigasaki": [
+  {
+   "file": "nijigasaki-0.png",
+   "name": "上原歩夢",
+   "cv": "大西亜玖璃",
+   "w": 385,
+   "h": 1268,
+   "headX": 202,
+   "headY": 145,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "live/redrawn-nijigasaki-0.png",
+   "intact": true,
+   "portrait": 1039
+  },
+  {
+   "file": "nijigasaki-1.png",
+   "name": "中須かすみ",
+   "cv": "相良茉優",
+   "w": 658,
+   "h": 1229,
+   "headX": 304,
+   "headY": 115,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "live/redrawn-nijigasaki-1.png",
+   "intact": true,
+   "portrait": 1040
+  },
+  {
+   "file": "nijigasaki-2.png",
+   "name": "桜坂しずく",
+   "cv": "前田佳織里",
+   "w": 490,
+   "h": 1291,
+   "headX": 225,
+   "headY": 169,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "live/redrawn-nijigasaki-2.png",
+   "intact": true,
+   "portrait": 1041
+  },
+  {
+   "file": "nijigasaki-3.png",
+   "name": "朝香果林",
+   "cv": "久保田未夢",
+   "w": 487,
+   "h": 1561,
+   "headX": 347,
+   "headY": 106,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "live/redrawn-nijigasaki-3.png",
+   "intact": true,
+   "portrait": 1042
+  },
+  {
+   "file": "nijigasaki-4.png",
+   "name": "宮下愛",
+   "cv": "村上奈津実",
+   "w": 697,
+   "h": 1332,
+   "headX": 350,
+   "headY": 147,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "live/redrawn-nijigasaki-4.png",
+   "intact": true,
+   "portrait": 1043
+  },
+  {
+   "file": "nijigasaki-5.png",
+   "name": "近江彼方",
+   "cv": "鬼頭明里",
+   "w": 652,
+   "h": 1568,
+   "headX": 376,
+   "headY": 113,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "live/redrawn-nijigasaki-5.png",
+   "intact": true,
+   "portrait": 1044
+  },
+  {
+   "file": "nijigasaki-6.png",
+   "name": "優木せつ菜",
+   "cv": "林鼓子",
+   "w": 567,
+   "h": 1387,
+   "headX": 306,
+   "headY": 205,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "live/redrawn-nijigasaki-6.png",
+   "intact": true,
+   "portrait": 1045
+  },
+  {
+   "file": "nijigasaki-7.png",
+   "name": "エマ・ヴェルデ",
+   "cv": "指出毬亜",
+   "w": 372,
+   "h": 1333,
+   "headX": 171,
+   "headY": 182,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "live/redrawn-nijigasaki-7.png",
+   "intact": true,
+   "portrait": 1046
+  },
+  {
+   "file": "nijigasaki-8.png",
+   "name": "天王寺璃奈",
+   "cv": "田中ちえ美",
+   "w": 404,
+   "h": 1430,
+   "headX": 184,
+   "headY": 143,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "live/redrawn-nijigasaki-8.png",
+   "intact": true,
+   "portrait": 1047
+  },
+  {
+   "file": "nijigasaki-9.png",
+   "name": "三船栞子",
+   "cv": "小泉萌香",
+   "w": 595,
+   "h": 1767,
+   "headX": 286,
+   "headY": 166,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "live/redrawn-nijigasaki-9.png",
+   "intact": true,
+   "portrait": 1048
+  },
+  {
+   "file": "nijigasaki-10.png",
+   "name": "鐘嵐珠",
+   "cv": "法元明菜",
+   "w": 824,
+   "h": 1516,
+   "headX": 409,
+   "headY": 150,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "live/redrawn-nijigasaki-10.png",
+   "intact": true,
+   "portrait": 1049
+  },
+  {
+   "file": "nijigasaki-11.png",
+   "name": "ミア・テイラー",
+   "cv": "内田秀",
+   "w": 700,
+   "h": 1516,
+   "headX": 327,
+   "headY": 158,
+   "source": [
+    0,
+    0
+   ],
+   "sheet": "live/redrawn-nijigasaki-11.png",
+   "intact": true,
+   "portrait": 1050
+  }
  ]
 }

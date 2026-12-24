@@ -24,7 +24,7 @@
 
 ## NewEffects CLI
 
-在 macOS、Linux、Windows CMD 或 PowerShell 播放 336 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
+在 macOS、Linux、Windows CMD 或 PowerShell 播放 337 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
 
 **1.0.5 安裝與更新**　Windows 可下載 [install.cmd](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/install.cmd) 後雙擊執行。macOS 與 Linux 可下載 [install.sh](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/install.sh) 後執行 `sh install.sh`。安裝後請重新啟動播放器。
 
@@ -178,7 +178,7 @@ neweffects
 
 ## 歌曲清單
 
-**共 336 個可播放版本，涵蓋 335 個不同曲名，總時長 21:32:02。** 各版本按播放器的分類與曲目順序編為 01–336，點選歌名即可播放。
+**共 337 個可播放版本，涵蓋 336 個不同曲名，總時長 21:36:10。** 各版本按播放器的分類與曲目順序編為 01–337，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -519,6 +519,7 @@ neweffects
 | 334 | [誰彼スクランブル](https://neweffects.vercel.app/pv.html?track=334) | halca |
 | 335 | [恋愛したいっ!](https://neweffects.vercel.app/pv.html?track=335) | 藤女生徒会執行部 |
 | 336 | [Best FriendS](https://neweffects.vercel.app/pv.html?track=336) | 藤女生徒会執行部 |
+| 337 | [Daydream Mermaid](https://neweffects.vercel.app/pv.html?track=337) | 近江彼方（CV：鬼頭明里） |
 
 ```bash
 ./serve.sh

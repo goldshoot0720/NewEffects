@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 335 個不同曲名、336 個可播放版本，總時長 21:32:02。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 336 個不同曲名、337 個可播放版本，總時長 21:36:10。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -339,3 +339,4 @@
 | 334 | [誰彼スクランブル](https://neweffects.vercel.app/pv.html?track=334) | halca |
 | 335 | [恋愛したいっ!](https://neweffects.vercel.app/pv.html?track=335) | 藤女生徒会執行部 |
 | 336 | [Best FriendS](https://neweffects.vercel.app/pv.html?track=336) | 藤女生徒会執行部 |
+| 337 | [Daydream Mermaid](https://neweffects.vercel.app/pv.html?track=337) | 近江彼方（CV：鬼頭明里） |

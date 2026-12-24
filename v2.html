@@ -834,6 +834,7 @@ const DEFAULT_SONGS = [
   {"id":"love-shitai","localOnly":true,"title":"恋愛したいっ! [藤女生徒会執行部]","audio":"love-shitai.mp3","subs":"love-shitai.srt","fill":"assets/ref/timings/love-shitai.json","cover":"assets/ref/loveLab/cover.png","lead":0,"cast":"loveLab","category":{"kind":"anime","label":"恋愛ラボ"},"originalArtist":"藤女生徒会執行部"},
   {"id":"best-friends","localOnly":true,"title":"Best FriendS [藤女生徒会執行部]","audio":"best-friends.mp3","subs":"best-friends.srt","fill":"assets/ref/timings/best-friends.json","cover":"assets/ref/loveLab/cover.png","lead":0,"cast":"loveLab","category":{"kind":"anime","label":"恋愛ラボ"},"originalArtist":"藤女生徒会執行部"},
   {"id":"juke-in-the-box","localOnly":true,"title":"ジューク・イン・ザ・ボックス！ [みらくらぱーく！]","audio":"juke-in-the-box.mp3","subs":"juke-in-the-box.srt","fill":"assets/ref/timings/juke-in-the-box.json","cover":"assets/ref/juke-in-the-box.png","lead":0,"cast":"mirapa","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"originalArtist":"みらくらぱーく！"},
+  {"id":"daydream-mermaid","localOnly":true,"title":"Daydream Mermaid [近江彼方（CV：鬼頭明里）]","audio":"daydream-mermaid.mp3","subs":"daydream-mermaid.srt","fill":"assets/ref/timings/daydream-mermaid.json","cover":"assets/ref/nijigasaki/cover.jpg","lead":5,"cast":"nijigasaki","category":{"kind":"anime","label":"ラブライブ！虹ヶ咲学園スクールアイドル同好会"}},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -1022,6 +1023,7 @@ const LEAD_NAMES = {
   rise: ["小日向理瀬","前原純華","葉山陽和","小鷹咲希","橘雪乃"],
   helloHero: ["御社智","桜井羽月","ティーナ・メルキース","末宗祐里子","本田千尋"],
   loveLab:["倉橋莉子","真木夏緒","棚橋鈴音","榎本結子","水嶋沙依里"],
+  nijigasaki:["上原歩夢","中須かすみ","桜坂しずく","朝香果林","宮下愛","近江彼方","優木せつ菜","エマ・ヴェルデ","天王寺璃奈","三船栞子","鐘嵐珠","ミア・テイラー"],
   engageKiss:["キサラ","緒方シュウ","夕桐アヤノ","シャロン・ホーリーグレイル"],
   sylphy:["シルフィー","ツインテール","ミントパーカー","お団子ヘア","ゴーグル犬","袴スタイル","リボン制服"],
   c3bu:["初瀬カリラ","陸奥ほのか","霧島れんと","鹿島そのら","大和ゆら","日向八千代"],
@@ -1895,7 +1897,7 @@ if(!cfgOf(firstId).localOnly) loadYouTubeApi();
 requestAnimationFrame(frame);
 </script>
 <script src="dance-rig.js"></script>
-<script src="dance-sprites.js?v=20261224"></script>
+<script src="dance-sprites.js?v=20261224-2"></script>
 <script src="dance.js"></script>
 </body>
 </html>
