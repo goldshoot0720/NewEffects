@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 360 個不同曲名、361 個可播放版本，總時長 23:10:46。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 361 個不同曲名、362 個可播放版本，總時長 23:14:31。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -364,3 +364,4 @@
 | 359 | [大胆! Party time!](https://neweffects.vercel.app/pv.html?track=359) | Plumina（いきづらい部！） |
 | 360 | [REGAIN AGAIN LLLLOVE](https://neweffects.vercel.app/pv.html?track=360) | いきづらい部！ |
 | 361 | [Silent Stella](https://neweffects.vercel.app/pv.html?track=361) | SH1ON（佐々木翔音） |
+| 362 | [大大大大大好きな君へ♡](https://neweffects.vercel.app/pv.html?track=362) | 月ノ美兎×星川サラ×文野環×周央サンゴ×ソフィア・ヴァレンタイン |

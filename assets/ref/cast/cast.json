@@ -16724,5 +16724,87 @@
    "color": "#d76a86",
    "portrait": 1069
   }
+ ],
+ "nijisanji5": [
+  {
+   "name": "月ノ美兎",
+   "sheet": "nijifive/src/01_mito.png",
+   "file": "nijisanji5-0.png",
+   "intact": true,
+   "w": 896,
+   "h": 2874,
+   "headX": 446,
+   "headY": 361,
+   "source": [
+    -26,
+    -26
+   ],
+   "color": "#7b4fd6",
+   "portrait": 1070
+  },
+  {
+   "name": "星川サラ",
+   "sheet": "nijifive/src/02_sara.png",
+   "file": "nijisanji5-1.png",
+   "intact": true,
+   "w": 878,
+   "h": 1867,
+   "headX": 427,
+   "headY": 292,
+   "source": [
+    -17,
+    -17
+   ],
+   "color": "#f0a93c",
+   "portrait": 1071
+  },
+  {
+   "name": "文野環",
+   "sheet": "nijifive/src/03_tamaki.png",
+   "file": "nijisanji5-2.png",
+   "intact": true,
+   "w": 896,
+   "h": 2904,
+   "headX": 416,
+   "headY": 345,
+   "source": [
+    -26,
+    -25
+   ],
+   "color": "#3f8f6b",
+   "portrait": 1072
+  },
+  {
+   "name": "周央サンゴ",
+   "sheet": "nijifive/src/04_sango.png",
+   "file": "nijisanji5-3.png",
+   "intact": true,
+   "w": 522,
+   "h": 1141,
+   "headX": 261,
+   "headY": 151,
+   "source": [
+    -11,
+    -11
+   ],
+   "color": "#f0709e",
+   "portrait": 1073
+  },
+  {
+   "name": "ソフィア・ヴァレンタイン",
+   "sheet": "nijifive/src/05_sophia.png",
+   "file": "nijisanji5-4.png",
+   "intact": true,
+   "w": 520,
+   "h": 1116,
+   "headX": 235,
+   "headY": 130,
+   "source": [
+    -10,
+    -10
+   ],
+   "color": "#9a8fd0",
+   "portrait": 1074
+  }
  ]
 }

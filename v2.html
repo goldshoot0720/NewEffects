@@ -859,6 +859,7 @@ const DEFAULT_SONGS = [
   {"id":"daitan-party-time","localOnly":true,"title":"大胆! Party time! [Plumina（いきづらい部！）]","audio":"daitan-party-time.mp3","subs":"daitan-party-time.srt","fill":"assets/ref/timings/daitan-party-time.json","cover":"assets/ref/daitan-party-time/cover.jpg","lead":1,"cast":"plumina","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"originalArtist":"Plumina（春宮ゆくり・此花輝夜・山田真緑）from いきづらい部！"},
   {"id":"regain-again","localOnly":true,"title":"REGAIN AGAIN LLLLOVE [いきづらい部！]","audio":"regain-again.mp3","subs":"regain-again.srt","fill":"assets/ref/timings/regain-again.json","cover":"assets/ref/regain-again/cover.jpg","lead":0,"cast":"regainAgain","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"originalArtist":"いきづらい部！"},
   {"id":"silent-stella","localOnly":true,"title":"Silent Stella [SH1ON from いきづらい部！（佐々木翔音）]","audio":"silent-stella.mp3","subs":"silent-stella.srt","fill":"assets/ref/timings/silent-stella.json","cover":"assets/ref/silent-stella/cover.jpg","lead":0,"cast":"silentStella","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"originalArtist":"SH1ON from いきづらい部！（佐々木翔音）"},
+  {"id":"daisuki-na-kimi-he","localOnly":true,"title":"大大大大大好きな君へ♡ [月ノ美兎×星川サラ×文野環×周央サンゴ×ソフィア・ヴァレンタイン]","audio":"daisuki-na-kimi-he.mp3","subs":"daisuki-na-kimi-he.srt","fill":"assets/ref/timings/daisuki-na-kimi-he.json","cover":"assets/ref/daisuki-na-kimi-he/cover.jpg","lead":0,"cast":"nijisanji5","category":{"kind":"anime","label":"君のことが大大大大大好きな100人の彼女"},"originalArtist":"本渡楓・富田美憂・長縄まりあ・瀬戸麻沙美・朝井彩加"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -1198,6 +1199,7 @@ const LEAD_NAMES = {
   loveflops:['和泉沢愛生','アメリア・アーヴィング','イリーナ・イリューヒナ','バイ・モンファ','カリン・イステル'],
   girlfriend:['椎名心実','櫻井明音','村上文緒','クロエ・ルメール','望月エレナ'],
   silentStella:["佐々木翔音"],
+  nijisanji5:["月ノ美兎","星川サラ","文野環","周央サンゴ","ソフィア・ヴァレンタイン"],
 };
 function syncLeadMenu(id){
   const names = LEAD_NAMES[cfgOf(id).cast] || LEAD_NAMES.best4u;

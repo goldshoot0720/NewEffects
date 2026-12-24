@@ -178,7 +178,7 @@ neweffects
 
 ## 歌曲清單
 
-**共 361 個可播放版本，涵蓋 360 個不同曲名，總時長 23:10:46。** 各版本按播放器的分類與曲目順序編為 01–361，點選歌名即可播放。
+**共 362 個可播放版本，涵蓋 361 個不同曲名，總時長 23:14:31。** 各版本按播放器的分類與曲目順序編為 01–362，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -544,6 +544,7 @@ neweffects
 | 359 | [大胆! Party time!](https://neweffects.vercel.app/pv.html?track=359) | Plumina（いきづらい部！） |
 | 360 | [REGAIN AGAIN LLLLOVE](https://neweffects.vercel.app/pv.html?track=360) | いきづらい部！ |
 | 361 | [Silent Stella](https://neweffects.vercel.app/pv.html?track=361) | SH1ON（佐々木翔音） |
+| 362 | [大大大大大好きな君へ♡](https://neweffects.vercel.app/pv.html?track=362) | 月ノ美兎×星川サラ×文野環×周央サンゴ×ソフィア・ヴァレンタイン |
 
 ```bash
 ./serve.sh
@@ -1415,6 +1416,16 @@ D-POP 版封面是 2022 年重新設計的造型，官方沒有公開可切圖�
 - 人物與畫面：使用 `assets/ref/cast/cast.json` 的 `ikizurai` 第 9 位（佐々木翔音，`intact: true` 的官方全身立繪），單人卡司、主唱索引 0。`tools/build-silent-stella-art.py` 合成 1920×1080 主視覺 `assets/ref/silent-stella/group.png`：官方 Lyric Video 的午夜藍（#191970）星空、軌道環、月牙行星與星點（臉部座標 `[[624, 176]]`）；播放器封面 `assets/ref/silent-stella/cover.jpg` 取自官方 Lyric Video 縮圖。
 - 播放清單：`pv.js` 新增 `ARTS.silentStella`、`THEMES.silentStella`（午夜藍星空 `#191970`、淡藍星光與翔音粉，粒子 `star`，深色字墨與角色底色）與 `SONGS` 一條（lead 0、kicker ソロ曲）；`v2.html` 的 `DEFAULT_SONGS` 一條（id `silent-stella`，本機 MP3，cast `silentStella`、lead 0）、`LEAD_NAMES.silentStella` 與 `dance-sprites.js` 的 `SETS.silentStella`（`ikizurai` 索引 9）。
 - 重跑流程：`python3 tools/build-silent-stella-art.py` → `python3 tools/build-silent-stella-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
+
+### 大大大大大好きな君へ♡：月ノ美兎×星川サラ×文野環×周央サンゴ×ソフィア・ヴァレンタイン カバー（君のことが大大大大大好きな100人の彼女）
+
+〈大大大大大好きな君へ♡〉是 TV 動畫《君のことが大大大大大好きな100人の彼女》的 OP，由五位女主角聲優本渡楓・富田美憂・長縄まりあ・瀬戸麻沙美・朝井彩加演唱（原曲 YouTube `cBhaKIqvUrQ`）；本曲由にじさんじ的月ノ美兎、星川サラ、文野環、周央サンゴ、ソフィア・ヴァレンタイン翻唱，作詞：安藤紗々，作曲・編曲：田淵智也、睦月周平、滝澤俊輔（TRYTONELABO）、eba，官方翻唱影片為 YouTube `Dn5BzHwm-GM`（3:45）；音檔 225.38 秒（3:45），以使用者提供的原檔存 `audio/daisuki-na-kimi-he.mp3`。PV 收錄於動畫／君のことが大大大大大好きな100人の彼女 分類，排在曲庫末尾（曲號 362，後續新增曲目會順移）。
+
+- 歌詞原文與繁體中文翻譯在 `assets/ref/daisuki-na-kimi-he/lyrics-ja.txt`／`lyrics-zh.txt`（各 50 句），逐字填色時間軸在 `assets/ref/timings/daisuki-na-kimi-he.json`，日中雙語字幕在 `subtitles/daisuki-na-kimi-he.srt`，重建指令為 `python3 tools/build-daisuki-na-kimi-he-subtitles.py`（錨點寫在腳本內）。「彼氏(ひと)」的讀音標註不列入填色字，「×」「＝」「＆」與標點只顯示不填色。
+- 對時：Demucs 分離人聲後以 faster-whisper large-v3-turbo（帶歌詞提示與分段探測）取詞級時間（`.zwork/daisuki/asr-prompt.json`、`probe.py`、`probes.log`、`probes2.log`、`jobs3/jobs4.json`），再依人聲能量包絡（0.04–0.05 秒框）修正行首與快速副歌（第 29–30、42–43 句的「だいだいだい だい好きな彼氏」）。括號中的應和（(ほんと！)、(ぎゅっ)、(なんだって君のためなら)ねっ、(いっぱい！)、(ちゅっ)、(あーん)、(んだからねっ)）緊接主句；第 38 句的 (んだからねっ) 是 159.28–159.46 秒的輕聲耳語。16.15–25.62 秒前奏、87.0–97.70 秒間奏、122.0–124.26 秒墊音（不列歌詞卡）、150.72–152.83 秒過門、201.44 秒之後尾奏不列歌詞卡；歌詞卡比人聲早 0.2 秒上卡。
+- 人物與畫面：`assets/ref/cast/cast.json` 新增 `nijisanji5` 群五位（月ノ美兎、星川サラ、文野環、周央サンゴ、ソフィア・ヴァレンタイン，`intact: true` 的官方全身立繪，來源為官方角色頁 `nijisanji.jp/talents` 的 full-body PNG，原圖存 `assets/ref/nijifive/src/`）。`tools/cutout-nijisanji5.py` 切出 `assets/ref/cast/nijisanji5-0..4.png`、追加 `portraits.webp` 的 96×96 頭像、登錄 `cast.json`，並合成 1920×1080 主視覺 `assets/ref/daisuki-na-kimi-he/group.png`：官方翻唱縮圖的紅粉格紋與圓角白框、水玉、大愛心與星芒，五人由左至右為周央サンゴ、ソフィア・ヴァレンタイン、月ノ美兎（主唱置中）、星川サラ、文野環（臉部座標 `[[959, 191], [1365, 259], [1683, 232], [237, 245], [534, 221]]`）；播放器封面 `assets/ref/daisuki-na-kimi-he/cover.jpg` 取自官方翻唱影片縮圖。
+- 播放清單：`pv.js` 新增 `ARTS.daisukiNaKimiHe`、`THEMES.daisukiNaKimiHe`（深紅到草莓粉格紋、水玉與愛心，粒子 `spark`）與 `SONGS` 一條（lead 0、kicker カバー）；`v2.html` 的 `DEFAULT_SONGS` 一條（id `daisuki-na-kimi-he`，本機 MP3，cast `nijisanji5`、lead 0）、`LEAD_NAMES.nijisanji5` 與 `dance-sprites.js` 的 `SETS.nijisanji5`（`nijisanji5` 索引 0–4 五人）；`cast.html` 圖庫新增 `nijisanji5` 群。
+- 重跑流程：`python3 tools/cutout-nijisanji5.py` → `python3 tools/build-daisuki-na-kimi-he-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
 
 ### What is my LIFE?：いきづらい部！ 1st Single（イキヅライブ！ LOVELIVE! BLUEBIRD）
 

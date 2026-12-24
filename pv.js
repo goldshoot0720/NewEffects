@@ -372,7 +372,10 @@ const ARTS = {
     faces: [[340, 295], [667, 272], [931, 245], [1259, 265], [1620, 269], [165, 380], [595, 369], [937, 381], [1332, 326], [1717, 339]]},
   // Silent Stella／SH1ON from いきづらい部！（佐々木翔音）：午夜藍星空、軌道環與月牙行星的個人曲主視覺（tools/build-silent-stella-art.py）
   silentStella: {src: 'assets/ref/silent-stella/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[624, 176]]}
+    faces: [[624, 176]]},
+  // 大大大大大好きな君へ♡／にじさんじ五人（月ノ美兎×星川サラ×文野環×周央サンゴ×ソフィア・ヴァレンタイン）：紅粉格紋、水玉與愛心的五人合圖（tools/cutout-nijisanji5.py）
+  daisukiNaKimiHe: {src: 'assets/ref/daisuki-na-kimi-he/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[959, 191], [1365, 259], [1683, 232], [237, 245], [534, 221]]},
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1343,6 +1346,7 @@ const SONGS = [
   {"title":"大胆! Party time!","originalArtist":"Plumina（春宮ゆくり・此花輝夜・山田真緑）from いきづらい部！","ver":"Plumina（いきづらい部！）","file":"daitan-party-time","audio":"daitan-party-time.mp3","subs":"daitan-party-time.srt","fill":"assets/ref/timings/daitan-party-time.json","theme":"daitanPartyTime","art":"daitanPartyTime","lead":1,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"イキヅライブ！ LOVELIVE! BLUEBIRD","kicker":"ユニット曲","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"cast":[["ikizurai",6,"春宮ゆくり","#c98a5a"],["ikizurai",7,"此花輝夜","#e8b93c"],["ikizurai",8,"山田真緑","#2f9a6e"]]},
   {"title":"REGAIN AGAIN LLLLOVE","originalArtist":"いきづらい部！","ver":"いきづらい部！","file":"regain-again","audio":"regain-again.mp3","subs":"regain-again.srt","fill":"assets/ref/timings/regain-again.json","theme":"regainAgain","art":"regainAgain","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"イキヅライブ！ LOVELIVE! BLUEBIRD","kicker":"2nd Single","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"cast":[["ikizurai",0,"高橋ポルカ","#f58b3c"],["ikizurai",1,"麻布麻衣","#3a4f9a"],["ikizurai",2,"五桐 玲","#b8446a"],["ikizurai",3,"駒形花火","#2f3b78"],["ikizurai",4,"金澤奇跡","#f06fa4"],["ikizurai",5,"調布のりこ","#7a5bb5"],["ikizurai",6,"春宮ゆくり","#c98a5a"],["ikizurai",7,"此花輝夜","#e8b93c"],["ikizurai",8,"山田真緑","#2f9a6e"],["ikizurai",9,"佐々木翔音","#d76a86"]]},
   {"title":"Silent Stella","originalArtist":"SH1ON from いきづらい部！（佐々木翔音）","ver":"SH1ON（佐々木翔音）","file":"silent-stella","audio":"silent-stella.mp3","subs":"silent-stella.srt","fill":"assets/ref/timings/silent-stella.json","theme":"silentStella","art":"silentStella","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"イキヅライブ！ LOVELIVE! BLUEBIRD","kicker":"ソロ曲","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"cast":[["ikizurai",9,"佐々木翔音","#d76a86"]]},
+  {"title":"大大大大大好きな君へ♡","originalArtist":"本渡楓・富田美憂・長縄まりあ・瀬戸麻沙美・朝井彩加","ver":"月ノ美兎×星川サラ×文野環×周央サンゴ×ソフィア・ヴァレンタイン","file":"daisuki-na-kimi-he","audio":"daisuki-na-kimi-he.mp3","subs":"daisuki-na-kimi-he.srt","fill":"assets/ref/timings/daisuki-na-kimi-he.json","theme":"daisukiNaKimiHe","art":"daisukiNaKimiHe","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"君のことが大大大大大好きな100人の彼女","kicker":"カバー","category":{"kind":"anime","label":"君のことが大大大大大好きな100人の彼女"},"cast":[["nijisanji5",0,"月ノ美兎","#7b4fd6"],["nijisanji5",1,"星川サラ","#f0a93c"],["nijisanji5",2,"文野環","#3f8f6b"],["nijisanji5",3,"周央サンゴ","#f0709e"],["nijisanji5",4,"ソフィア・ヴァレンタイン","#9a8fd0"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1541,7 +1545,9 @@ const THEMES = {
   regainAgain: {sky: ['#24145c', '#6a2aa8', '#ff5fa8'], pastel: ['#fff0f8', '#e9dcff'], accent: '#ff5fa8', accent2: '#48e0e8', cool: '#48e0e8', deep: '#1a0b45', particle: 'spark'},
   // Silent Stella／SH1ON from いきづらい部！（佐々木翔音）：午夜藍（#191970）星空、淡藍星光與翔音粉，呼應官方 Lyric Video 的深夜色調
   silentStella: {sky: ['#08082a', '#191970', '#3f3fa0'], pastel: ['#eef0ff', '#dfe3ff'], accent: '#a9c6ff', accent2: '#ff9fc4', cool: '#8fe0ff', deep: '#0a0a2e', particle: 'star',
-             ink: '10,10,44', shade: '5,5,22', starInk: '#dfe6ff', bkInk: '#e6ecff', charTint: '10,12,44', charFloor: '12,16,56'}
+             ink: '10,10,44', shade: '5,5,22', starInk: '#dfe6ff', bkInk: '#e6ecff', charTint: '10,12,44', charFloor: '12,16,56'},
+  // 大大大大大好きな君へ♡／にじさんじ五人：深紅到草莓粉的格紋舞台、水玉與愛心，呼應官方翻唱縮圖
+  daisukiNaKimiHe: {sky: ['#c41e42', '#e23660', '#f76c92'], pastel: ['#fff0f5', '#ffe0ea'], accent: '#ff4d7d', accent2: '#ffd0dd', cool: '#ff8fb0', deep: '#7a1030', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];
