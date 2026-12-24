@@ -24,7 +24,7 @@
 
 ## NewEffects CLI
 
-在 macOS、Linux、Windows CMD 或 PowerShell 播放 359 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
+在 macOS、Linux、Windows CMD 或 PowerShell 播放 361 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
 
 **1.0.5 安裝與更新**　Windows 可下載 [install.cmd](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/install.cmd) 後雙擊執行。macOS 與 Linux 可下載 [install.sh](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/install.sh) 後執行 `sh install.sh`。安裝後請重新啟動播放器。
 
@@ -178,7 +178,7 @@ neweffects
 
 ## 歌曲清單
 
-**共 360 個可播放版本，涵蓋 359 個不同曲名，總時長 23:07:11。** 各版本按播放器的分類與曲目順序編為 01–360，點選歌名即可播放。
+**共 361 個可播放版本，涵蓋 360 個不同曲名，總時長 23:10:46。** 各版本按播放器的分類與曲目順序編為 01–361，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -543,6 +543,7 @@ neweffects
 | 358 | [恋するフォーチュンクッキー](https://neweffects.vercel.app/pv.html?track=358) | いきづらい部！ |
 | 359 | [大胆! Party time!](https://neweffects.vercel.app/pv.html?track=359) | Plumina（いきづらい部！） |
 | 360 | [REGAIN AGAIN LLLLOVE](https://neweffects.vercel.app/pv.html?track=360) | いきづらい部！ |
+| 361 | [Silent Stella](https://neweffects.vercel.app/pv.html?track=361) | SH1ON（佐々木翔音） |
 
 ```bash
 ./serve.sh
@@ -1404,6 +1405,16 @@ D-POP 版封面是 2022 年重新設計的造型，官方沒有公開可切圖�
 - 人物與畫面：沿用 `assets/ref/cast/cast.json` 的 `ikizurai` 0–9（高橋ポルカ、麻布麻衣、五桐 玲、駒形花火、金澤奇跡、調布のりこ、春宮ゆくり、此花輝夜、山田真緑、佐々木翔音，`intact: true` 的官方全身立繪），十人卡司、主唱索引 0。`tools/build-regain-again-art.py` 合成 1920×1080 主視覺 `assets/ref/regain-again/group.png`：靛紫到洋紅霓虹漸層、發光愛心、放射光芒、青粉雙色光框與兩排成員（臉部座標 `[[340, 295], [667, 272], [931, 245], [1259, 265], [1620, 269], [165, 380], [595, 369], [937, 381], [1332, 326], [1717, 339]]`）；播放器封面 `assets/ref/regain-again/cover.jpg` 取自官方 Lyric Video 縮圖。
 - 播放清單：`pv.js` 新增 `ARTS.regainAgain`、`THEMES.regainAgain`（霓虹靛紫夜空、洋紅與青色光框，粒子 `spark`）與 `SONGS` 一條（lead 0、kicker 2nd Single）；`v2.html` 的 `DEFAULT_SONGS` 一條（id `regain-again`，本機 MP3，cast `regainAgain`、lead 0）、`LEAD_NAMES.regainAgain` 與 `dance-sprites.js` 的 `SETS.regainAgain`（`ikizurai` 索引 0–9 十人）。
 - 重跑流程：`python3 tools/build-regain-again-art.py` → `python3 tools/build-regain-again-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
+
+### Silent Stella：SH1ON from いきづらい部！（佐々木翔音）ソロ曲（イキヅライブ！ LOVELIVE! BLUEBIRD）
+
+〈Silent Stella〉是《イキヅライブ！ LOVELIVE! BLUEBIRD》（いきづらい部！）中 SH1ON（佐々木翔音，CV.涼ノ瀬葵音）的個人曲，作詞：吸血亭 賛美，作曲・編曲：Yuta Sakai，2026 年 3 月 15 日數位發行（Lantis，品番 LZC-3439），官方 Lyric Video 為 YouTube `S0qI04wA4Is`（「SH1ON from いきづらい部！『Silent Stella』リリックビデオ」）；音檔 214.61 秒（3:35），以使用者提供的原檔存 `audio/silent-stella.mp3`。PV 收錄於動畫／イキヅライブ！ LOVELIVE! BLUEBIRD 分類，排在曲庫末尾（曲號 361，後續新增曲目會順移）。
+
+- 歌詞原文與繁體中文翻譯在 `assets/ref/silent-stella/lyrics-ja.txt`／`lyrics-zh.txt`（各 56 句），逐字填色時間軸在 `assets/ref/timings/silent-stella.json`，日中雙語字幕在 `subtitles/silent-stella.srt`，重建指令為 `python3 tools/build-silent-stella-subtitles.py`（錨點寫在腳本內）。
+- 對時：Demucs 分離人聲後以 faster-whisper large-v3-turbo（帶歌詞提示）取詞級時間（`.zwork/silent-stella/prompted.json`、`asr.json`），再依人聲能量包絡與官方 Lyric Video 畫面逐句校正錨點。括號中的低聲應和［今更］（44.6–45.7 秒）、［さよなら］（112.0–112.5 秒）與「(True lit in a light)」（70.30–70.98 秒）都照原曲時序接在主句之後。0–7.76 秒前奏、118.64–136.36 秒間奏、210.95–214.61 秒尾奏不列歌詞卡；歌詞卡比人聲早 0.2 秒上卡。
+- 人物與畫面：使用 `assets/ref/cast/cast.json` 的 `ikizurai` 第 9 位（佐々木翔音，`intact: true` 的官方全身立繪），單人卡司、主唱索引 0。`tools/build-silent-stella-art.py` 合成 1920×1080 主視覺 `assets/ref/silent-stella/group.png`：官方 Lyric Video 的午夜藍（#191970）星空、軌道環、月牙行星與星點（臉部座標 `[[624, 176]]`）；播放器封面 `assets/ref/silent-stella/cover.jpg` 取自官方 Lyric Video 縮圖。
+- 播放清單：`pv.js` 新增 `ARTS.silentStella`、`THEMES.silentStella`（午夜藍星空 `#191970`、淡藍星光與翔音粉，粒子 `star`，深色字墨與角色底色）與 `SONGS` 一條（lead 0、kicker ソロ曲）；`v2.html` 的 `DEFAULT_SONGS` 一條（id `silent-stella`，本機 MP3，cast `silentStella`、lead 0）、`LEAD_NAMES.silentStella` 與 `dance-sprites.js` 的 `SETS.silentStella`（`ikizurai` 索引 9）。
+- 重跑流程：`python3 tools/build-silent-stella-art.py` → `python3 tools/build-silent-stella-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
 
 ### What is my LIFE?：いきづらい部！ 1st Single（イキヅライブ！ LOVELIVE! BLUEBIRD）
 

@@ -857,7 +857,8 @@ const DEFAULT_SONGS = [
   {"id":"kimi-ja-nakya","localOnly":true,"title":"君じゃなきゃダメみたい [Plumina（いきづらい部！）]","audio":"kimi-ja-nakya-dame-mitai.mp3","subs":"kimi-ja-nakya.srt","fill":"assets/ref/timings/kimi-ja-nakya.json","cover":"assets/ref/kimi-ja-nakya/cover.jpg","lead":1,"cast":"plumina","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"originalArtist":"オーイシマサヨシ"},
   {"id":"koi-suru-fortune-cookie","localOnly":true,"title":"恋するフォーチュンクッキー [いきづらい部！]","audio":"koi-suru-fortune-cookie.mp3","subs":"koi-suru-fortune-cookie.srt","fill":"assets/ref/timings/koi-suru-fortune-cookie.json","cover":"assets/ref/koi-suru-fortune-cookie/cover.jpg","lead":0,"cast":"koiSuruFortuneCookie","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"originalArtist":"AKB48"},
   {"id":"daitan-party-time","localOnly":true,"title":"大胆! Party time! [Plumina（いきづらい部！）]","audio":"daitan-party-time.mp3","subs":"daitan-party-time.srt","fill":"assets/ref/timings/daitan-party-time.json","cover":"assets/ref/daitan-party-time/cover.jpg","lead":1,"cast":"plumina","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"originalArtist":"Plumina（春宮ゆくり・此花輝夜・山田真緑）from いきづらい部！"},
-  {"id":"regain-again","localOnly":true,"title":"REGAIN AGAIN LLLLOVE [いきづらい部！]","audio":"regain-again.mp3","subs":"regain-again.srt","fill":"assets/ref/timings/regain-again.json","cover":"assets/ref/regain-again/cover.jpg","lead":0,"cast":"regainAgain","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"originalArtist":"いきづらい部！"}
+  {"id":"regain-again","localOnly":true,"title":"REGAIN AGAIN LLLLOVE [いきづらい部！]","audio":"regain-again.mp3","subs":"regain-again.srt","fill":"assets/ref/timings/regain-again.json","cover":"assets/ref/regain-again/cover.jpg","lead":0,"cast":"regainAgain","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"originalArtist":"いきづらい部！"},
+  {"id":"silent-stella","localOnly":true,"title":"Silent Stella [SH1ON from いきづらい部！（佐々木翔音）]","audio":"silent-stella.mp3","subs":"silent-stella.srt","fill":"assets/ref/timings/silent-stella.json","cover":"assets/ref/silent-stella/cover.jpg","lead":0,"cast":"silentStella","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"originalArtist":"SH1ON from いきづらい部！（佐々木翔音）"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -1196,6 +1197,7 @@ const LEAD_NAMES = {
   makeine:['八奈見杏菜','焼塩檸檬','小鞠知花'],
   loveflops:['和泉沢愛生','アメリア・アーヴィング','イリーナ・イリューヒナ','バイ・モンファ','カリン・イステル'],
   girlfriend:['椎名心実','櫻井明音','村上文緒','クロエ・ルメール','望月エレナ'],
+  silentStella:["佐々木翔音"],
 };
 function syncLeadMenu(id){
   const names = LEAD_NAMES[cfgOf(id).cast] || LEAD_NAMES.best4u;

@@ -43,6 +43,8 @@
     plumina: {"sheet":"ikizurai","idx":[6,7,8]},
     // REGAIN AGAIN LLLLOVE／いきづらい部！：十位成員全員（高橋ポルカ領銜）
     regainAgain: {"sheet":"ikizurai","idx":[0,1,2,3,4,5,6,7,8,9]},
+    // Silent Stella／SH1ON：佐々木翔音的個人曲，單人舞步
+    silentStella: {"sheet":"ikizurai","idx":[9]},
     // 恋するフォーチュンクッキー／いきづらい部！：封面截圖的四人（高橋ポルカ、麻布麻衣、五桐 玲、駒形花火）
     koiSuruFortuneCookie: {"sheet":"ikizurai","idx":[0,1,2,3]},
     marikowa: {"sheet":"marikowa","idx":[0,1,2,3,4]},
