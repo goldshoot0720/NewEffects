@@ -331,7 +331,10 @@ const ARTS = {
     faces: [[470, 258], [905, 304], [1290, 298], [1655, 324]]},
   // ジュゲム（こち亀バージョン）／両津勘吉and大江戸台風族：四位巡查的大江戶夜祭與兩津颱風（tools/build-jugeum-art.py）
   jugeum: {src: 'assets/ref/jugeum/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[198, 348], [698, 349], [1102, 344], [1593, 351]]}
+    faces: [[198, 348], [698, 349], [1102, 344], [1593, 351]]},
+  // ナイスな心意気／嵐：四位巡查的夏日海灘合圖（こちら葛飾区亀有公園前派出所 ED9）
+  naisuNaKokoroiki: {src: 'assets/ref/naisu-na-kokoroiki/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[200, 270], [698, 253], [1127, 243], [1617, 303]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1288,6 +1291,7 @@ const SONGS = [
   {"title":"渚の女王様","originalArtist":"8cm lover 〜男性 VOCAL〜","ver":"8cm lover 〜男性 VOCAL〜","file":"nagisa","audio":"nagisa-no-joousama.mp3","subs":"nagisa.srt","fill":"assets/ref/timings/nagisa.json","theme":"nagisa","art":"nagisa","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"こちら葛飾区亀有公園前派出所","tv":"こちら葛飾区亀有公園前派出所","kicker":"OP","category":{"kind":"artist","label":"8cm lover 〜男性 VOCAL〜"},"cast":[["kochikame",0,"両津勘吉","#2b62b8"],["kochikame",1,"中川圭一","#e5a11f"],["kochikame",2,"秋本・カトリーヌ・麗子","#e84f8c"],["kochikame",3,"大原大次郎","#2c4f9e"]]},
   {"title":"ブウェーのビヤビヤ","originalArtist":"所ジョージ","ver":"所ジョージ","file":"buwee-no-biyabiya","audio":"buwee-no-biyabiya.mp3","subs":"buwee-no-biyabiya.srt","fill":"assets/ref/timings/buwee-no-biyabiya.json","theme":"buweeNoBiyabiya","art":"buweeNoBiyabiya","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"こちら葛飾区亀有公園前派出所","tv":"こちら葛飾区亀有公園前派出所","kicker":"OP","category":{"kind":"anime","label":"こちら葛飾区亀有公園前派出所"},"cast":[["kochikame",0,"両津勘吉","#2b62b8"],["kochikame",1,"中川圭一","#e5a11f"],["kochikame",2,"秋本・カトリーヌ・麗子","#e84f8c"],["kochikame",3,"大原大次郎","#2c4f9e"]]},
   {"title":"ジュゲム（こち亀バージョン）","originalArtist":"両津勘吉and大江戸台風族","ver":"両津勘吉and大江戸台風族","file":"jugeum","audio":"jugeum.mp3","subs":"jugeum.srt","fill":"assets/ref/timings/jugeum.json","theme":"jugeum","art":"jugeum","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"こちら葛飾区亀有公園前派出所","tv":"こちら葛飾区亀有公園前派出所","kicker":"ED","category":{"kind":"anime","label":"こちら葛飾区亀有公園前派出所"},"cast":[["kochikame",0,"両津勘吉","#2b62b8"],["kochikame",1,"中川圭一","#e5a11f"],["kochikame",2,"秋本・カトリーヌ・麗子","#e84f8c"],["kochikame",3,"大原大次郎","#2c4f9e"]]},
+  {"title":"ナイスな心意気","originalArtist":"嵐","ver":"嵐","file":"naisu-na-kokoroiki","audio":"naisu-na-kokoroiki.mp3","subs":"naisu-na-kokoroiki.srt","fill":"assets/ref/timings/naisu-na-kokoroiki.json","theme":"naisuNaKokoroiki","art":"naisuNaKokoroiki","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"こちら葛飾区亀有公園前派出所","tv":"こちら葛飾区亀有公園前派出所","kicker":"ED9","category":{"kind":"anime","label":"こちら葛飾区亀有公園前派出所"},"cast":[["kochikame",0,"両津勘吉","#2b62b8"],["kochikame",1,"中川圭一","#e5a11f"],["kochikame",2,"秋本・カトリーヌ・麗子","#e84f8c"],["kochikame",3,"大原大次郎","#2c4f9e"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1458,7 +1462,9 @@ const THEMES = {
   // ブウェーのビヤビヤ／所ジョージ：蔚藍天空、爆發的奶油黃速度線與朱紅動作星芒
   buweeNoBiyabiya: {sky: ['#0b3d8c', '#2f8fe0', '#ffe27a'], pastel: ['#fffbe8', '#e6f4ff'], accent: '#ffd23f', accent2: '#ff5a4f', cool: '#7ef0ff', deep: '#0a2a5e', particle: 'spark'},
   // ジュゲム（こち亀バージョン）：大江戶夜祭的深靛夜空翻成朱紅夕照，燈籠金與落雷黃
-  jugeum: {sky: ['#120a2e', '#5b1e5e', '#ff8a4c'], pastel: ['#fff3e6', '#ffe1ef'], accent: '#ffd166', accent2: '#ff5a4f', cool: '#9fd8ff', deep: '#140a26', particle: 'spark'}
+  jugeum: {sky: ['#120a2e', '#5b1e5e', '#ff8a4c'], pastel: ['#fff3e6', '#ffe1ef'], accent: '#ffd166', accent2: '#ff5a4f', cool: '#9fd8ff', deep: '#140a26', particle: 'spark'},
+  // ナイスな心意気／嵐：盛夏晴空、檸檬黃與朱橙的元氣配色，呼應單曲封面的明亮黃底
+  naisuNaKokoroiki: {sky: ['#1b78c8', '#5fc4f2', '#ffe98a'], pastel: ['#fffdf2', '#eef9ff'], accent: '#ffd23f', accent2: '#ff6b4a', cool: '#7fe7e0', deep: '#123a63', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];
