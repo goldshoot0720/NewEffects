@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 355 個不同曲名、356 個可播放版本，總時長 22:52:29。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 356 個不同曲名、357 個可播放版本，總時長 22:56:20。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -359,3 +359,4 @@
 | 354 | [浅草Guilty Girlの歌](https://neweffects.vercel.app/pv.html?track=354) | 高橋ポルカ（CV.綾咲穂音） |
 | 355 | [What is my LIFE?](https://neweffects.vercel.app/pv.html?track=355) | いきづらい部！ |
 | 356 | [Dou-Da？ DOING！](https://neweffects.vercel.app/pv.html?track=356) | いきづらい部！ |
+| 357 | [君じゃなきゃダメみたい](https://neweffects.vercel.app/pv.html?track=357) | Plumina（いきづらい部！） |

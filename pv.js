@@ -358,7 +358,10 @@ const ARTS = {
     faces: [[332, 270], [658, 254], [931, 236], [1269, 248], [1630, 242], [164, 354], [596, 351], [937, 365], [1331, 307], [1718, 312]]},
   // Dou-Da？ DOING！／いきづらい部！：藍天金框二階舞台上十位成員的兩排全身合圖（tools/cutout-ikizurai.py）
   douDaDoing: {src: 'assets/ref/dou-da-doing/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[984, 608], [244, 611], [577, 132], [587, 606], [1333, 607], [1675, 130], [239, 119], [947, 142], [1685, 578], [1317, 106]]}
+    faces: [[984, 608], [244, 611], [577, 132], [587, 606], [1333, 607], [1675, 130], [239, 119], [947, 142], [1685, 578], [1317, 106]]},
+  // 君じゃなきゃダメみたい／Plumina（いきづらい部！）：水藍格紋、粉彩「会いたい」泡泡與三人的官方 Lyric Video 風格主視覺（tools/build-kimi-ja-nakya-art.py）
+  kimiJaNakya: {src: 'assets/ref/kimi-ja-nakya/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[468, 314], [934, 293], [1460, 280]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1323,7 +1326,8 @@ const SONGS = [
   {"title":"Welcome!","originalArtist":"真田アサミ&かとうひろこ","ver":"乙宗 梢（蓮ノ空女学院スクールアイドルクラブ）","file":"welcome","audio":"welcome.mp3","subs":"welcome.srt","fill":"assets/ref/timings/welcome.json","theme":"welcome","art":"welcome","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"蓮ノ空女学院スクールアイドルクラブ","kicker":"ゲーマーズCMソング","category":{"kind":"game","label":"蓮ノ空女学院スクールアイドルクラブ"},"cast":[["hasunosora",1,"乙宗梢","#dd5375"]]},
   {"title":"浅草Guilty Girlの歌","originalArtist":"高橋ポルカ(CV.綾咲穂音) from いきづらい部！","ver":"高橋ポルカ（CV.綾咲穂音）","file":"asakusa-guilty-girl","audio":"asakusa-guilty-girl.mp3","subs":"asakusa-guilty-girl.srt","fill":"assets/ref/timings/asakusa-guilty-girl.json","theme":"asakusaGuiltyGirl","art":"asakusaGuiltyGirl","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"イキヅライブ！ LOVELIVE! BLUEBIRD","kicker":"ソロ曲","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"cast":[["ikizurai",0,"高橋ポルカ","#f58b3c"]]},
   {"title":"What is my LIFE?","originalArtist":"いきづらい部！","ver":"いきづらい部！","file":"what-is-my-life","audio":"what-is-my-life.mp3","subs":"what-is-my-life.srt","fill":"assets/ref/timings/what-is-my-life.json","theme":"whatIsMyLife","art":"whatIsMyLife","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"イキヅライブ！ LOVELIVE! BLUEBIRD","kicker":"1st Single","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"cast":[["ikizurai",0,"高橋ポルカ","#f58b3c"],["ikizurai",1,"麻布麻衣","#3a4f9a"],["ikizurai",2,"五桐 玲","#b8446a"],["ikizurai",3,"駒形花火","#2f3b78"],["ikizurai",4,"金澤奇跡","#f06fa4"],["ikizurai",5,"調布のりこ","#7a5bb5"],["ikizurai",6,"春宮ゆくり","#c98a5a"],["ikizurai",7,"此花輝夜","#e8b93c"],["ikizurai",8,"山田真緑","#2f9a6e"],["ikizurai",9,"佐々木翔音","#d76a86"]]},
-  {"title":"Dou-Da？ DOING！","originalArtist":"いきづらい部！","ver":"いきづらい部！","file":"dou-da-doing","audio":"dou-da-doing.mp3","subs":"dou-da-doing.srt","fill":"assets/ref/timings/dou-da-doing.json","theme":"douDaDoing","art":"douDaDoing","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"イキヅライブ！ LOVELIVE! BLUEBIRD","kicker":"2nd Single","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"cast":[["ikizurai",0,"高橋ポルカ","#f58b3c"],["ikizurai",1,"麻布麻衣","#3a4f9a"],["ikizurai",2,"五桐 玲","#b8446a"],["ikizurai",3,"駒形花火","#2f3b78"],["ikizurai",4,"金澤奇跡","#f06fa4"],["ikizurai",5,"調布のりこ","#7a5bb5"],["ikizurai",6,"春宮ゆくり","#c98a5a"],["ikizurai",7,"此花輝夜","#e8b93c"],["ikizurai",8,"山田真緑","#2f9a6e"],["ikizurai",9,"佐々木翔音","#d76a86"]]}
+  {"title":"Dou-Da？ DOING！","originalArtist":"いきづらい部！","ver":"いきづらい部！","file":"dou-da-doing","audio":"dou-da-doing.mp3","subs":"dou-da-doing.srt","fill":"assets/ref/timings/dou-da-doing.json","theme":"douDaDoing","art":"douDaDoing","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"イキヅライブ！ LOVELIVE! BLUEBIRD","kicker":"2nd Single","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"cast":[["ikizurai",0,"高橋ポルカ","#f58b3c"],["ikizurai",1,"麻布麻衣","#3a4f9a"],["ikizurai",2,"五桐 玲","#b8446a"],["ikizurai",3,"駒形花火","#2f3b78"],["ikizurai",4,"金澤奇跡","#f06fa4"],["ikizurai",5,"調布のりこ","#7a5bb5"],["ikizurai",6,"春宮ゆくり","#c98a5a"],["ikizurai",7,"此花輝夜","#e8b93c"],["ikizurai",8,"山田真緑","#2f9a6e"],["ikizurai",9,"佐々木翔音","#d76a86"]]},
+  {"title":"君じゃなきゃダメみたい","originalArtist":"オーイシマサヨシ","ver":"Plumina（いきづらい部！）","file":"kimi-ja-nakya","audio":"kimi-ja-nakya-dame-mitai.mp3","subs":"kimi-ja-nakya.srt","fill":"assets/ref/timings/kimi-ja-nakya.json","theme":"kimiJaNakya","art":"kimiJaNakya","lead":1,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"イキヅライブ！ LOVELIVE! BLUEBIRD","kicker":"カバー","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"cast":[["ikizurai",6,"春宮ゆくり","#c98a5a"],["ikizurai",7,"此花輝夜","#e8b93c"],["ikizurai",8,"山田真緑","#2f9a6e"]]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1512,7 +1516,9 @@ const THEMES = {
   // What is my LIFE?／いきづらい部！：晴空放射光芒、檸檬黃舞台與粉紅紙吹雪，呼應歌詞影片縮圖的亮藍外框
   whatIsMyLife: {sky: ['#1c78d8', '#7fd0ff', '#fff3a8'], pastel: ['#f7fcff', '#fffbe8'], accent: '#ffd23f', accent2: '#ff5f8a', cool: '#7fe7e0', deep: '#0d3a66', particle: 'spark'},
   // Dou-Da？ DOING！／いきづらい部！：湛藍晴空、金色拱框舞台與粉黃彩紙，呼應 MV 的金色舞台
-  douDaDoing: {sky: ['#0a5fc4', '#3ea8ee', '#fff2c8'], pastel: ['#fffdf2', '#e6f5ff'], accent: '#f5b942', accent2: '#ff7fa8', cool: '#5fd4f0', deep: '#08306b', particle: 'spark'}
+  douDaDoing: {sky: ['#0a5fc4', '#3ea8ee', '#fff2c8'], pastel: ['#fffdf2', '#e6f5ff'], accent: '#f5b942', accent2: '#ff7fa8', cool: '#5fd4f0', deep: '#08306b', particle: 'spark'},
+  // 君じゃなきゃダメみたい／Plumina（いきづらい部！）：水藍晴空、粉彩粉紅泡泡與檸檬黃，呼應官方 Lyric Video 的亮藍外框
+  kimiJaNakya: {sky: ['#1ba8e0', '#8fe3f5', '#fff6c8'], pastel: ['#f4fdff', '#fff9e6'], accent: '#ffd23f', accent2: '#ff7fb0', cool: '#7fe7e0', deep: '#0b4a6e', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

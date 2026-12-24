@@ -24,7 +24,7 @@
 
 ## NewEffects CLI
 
-在 macOS、Linux、Windows CMD 或 PowerShell 播放 356 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
+在 macOS、Linux、Windows CMD 或 PowerShell 播放 357 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
 
 **1.0.5 安裝與更新**　Windows 可下載 [install.cmd](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/install.cmd) 後雙擊執行。macOS 與 Linux 可下載 [install.sh](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/install.sh) 後執行 `sh install.sh`。安裝後請重新啟動播放器。
 
@@ -178,7 +178,7 @@ neweffects
 
 ## 歌曲清單
 
-**共 356 個可播放版本，涵蓋 355 個不同曲名，總時長 22:52:29。** 各版本按播放器的分類與曲目順序編為 01–356，點選歌名即可播放。
+**共 357 個可播放版本，涵蓋 356 個不同曲名，總時長 22:56:20。** 各版本按播放器的分類與曲目順序編為 01–357，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -539,6 +539,7 @@ neweffects
 | 354 | [浅草Guilty Girlの歌](https://neweffects.vercel.app/pv.html?track=354) | 高橋ポルカ（CV.綾咲穂音） |
 | 355 | [What is my LIFE?](https://neweffects.vercel.app/pv.html?track=355) | いきづらい部！ |
 | 356 | [Dou-Da？ DOING！](https://neweffects.vercel.app/pv.html?track=356) | いきづらい部！ |
+| 357 | [君じゃなきゃダメみたい](https://neweffects.vercel.app/pv.html?track=357) | Plumina（いきづらい部！） |
 
 ```bash
 ./serve.sh
@@ -1360,6 +1361,16 @@ D-POP 版封面是 2022 年重新設計的造型，官方沒有公開可切圖�
 - 人物與畫面：`assets/ref/cast/cast.json` 新增 `ikizurai` 群十位（高橋ポルカ・麻布麻衣・五桐 玲・駒形花火・金澤奇跡・調布のりこ・春宮ゆくり・此花輝夜・山田真緑・佐々木翔音，`intact: true` 的官方全身立繪，來源為官方角色頁 `img/character/01_polka.png` … `10_shion.png`，原圖存 `assets/ref/ikizurai/src/`）。`tools/cutout-ikizurai.py` 切出 `assets/ref/cast/ikizurai-0..9.png`、追加 `portraits.webp` 頭像 1060–1069，並合成 1920×1080 主視覺 `assets/ref/dou-da-doing/group.png`（藍天、白雲、金色拱框與二階舞台，高橋ポルカ置於下排中央，臉部座標依 cast 順序 `[[984,608],[244,611],[577,132],[587,606],[1333,607],[1675,130],[239,119],[947,142],[1685,578],[1317,106]]`）；播放器封面 `assets/ref/dou-da-doing/cover.jpg` 取自官方 MV 縮圖。`cast.html` 圖鑑新增「イキヅライブ！ LOVELIVE! BLUEBIRD · いきづらい部！」分組。
 - 播放清單：`pv.js` 新增 `ARTS.douDaDoing`、`THEMES.douDaDoing`（湛藍晴空、金色拱框舞台與粉黃彩紙，粒子 `spark`）與 `SONGS` 一條（lead 0、kicker 2nd Single）；`v2.html` 的 `DEFAULT_SONGS` 一條（id `dou-da-doing`，本機 MP3，cast `douDaDoing`、lead 0）、`LEAD_NAMES.douDaDoing` 與 `dance-sprites.js` 的 `SETS.douDaDoing`（`ikizurai` 索引 0–9 十人）。
 - 重跑流程：`python3 tools/cutout-ikizurai.py` → `python3 tools/build-dou-da-doing-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
+
+### 君じゃなきゃダメみたい：Plumina（いきづらい部！）カバー（イキヅライブ！ LOVELIVE! BLUEBIRD）
+
+〈君じゃなきゃダメみたい〉是オーイシマサヨシ（大石昌良）2014 年為 TV 動畫《月刊少女野崎くん》演唱的 OP，由いきづらい部！的三人小隊 Plumina（春宮ゆくり、此花輝夜、山田真緑）翻唱，編曲：牧野太洋，官方 Lyric Video 為 YouTube `2ETR6ohPveg`；音檔 231.05 秒（3:51），以使用者提供的原檔存 `audio/kimi-ja-nakya-dame-mitai.mp3`。PV 收錄於動畫／イキヅライブ！ LOVELIVE! BLUEBIRD 分類，排在曲庫末尾（曲號 357，後續新增曲目會順移）。
+
+- 歌詞原文與繁體中文翻譯在 `assets/ref/kimi-ja-nakya/lyrics-ja.txt`／`lyrics-zh.txt`（各 38 句），逐字填色時間軸在 `assets/ref/timings/kimi-ja-nakya.json`，日中雙語字幕在 `subtitles/kimi-ja-nakya.srt`，重建指令為 `python3 tools/build-kimi-ja-nakya-subtitles.py`（錨點寫在腳本內）。
+- 對時：Demucs 分離人聲後以 faster-whisper large-v3-turbo（帶歌詞提示）取詞級時間（`.zwork/kimi-ja-nakya/asr.json`、`probe.py`、`probe2.py`），括號中的應和「(君じゃなきゃダメみたい)」「(君じゃなきゃ意味がない)」緊接主句之後；第 14 句的「oh」、第 25 句 154.40–157.80 秒的長音「Ah」、第 31 句「そう」在 179.65–180.25 秒後休止到 182.42 秒，以及第 38 句結尾的「hoo」都依人聲能量包絡定位。0–14.74 秒前奏、74.00–80.62 秒間奏、140.45–154.40 秒間奏、158.40–161.42 秒過門、212.50–216.98 秒休止、219.90–231.05 秒尾奏不列歌詞卡；歌詞卡比人聲早 0.2 秒上卡。
+- 人物與畫面：沿用 `assets/ref/cast/cast.json` 的 `ikizurai` 第 6–8 位（春宮ゆくり、此花輝夜、山田真緑，`intact: true` 的官方全身立繪），主唱索引 1（此花輝夜置中）。`tools/build-kimi-ja-nakya-art.py` 合成 1920×1080 主視覺 `assets/ref/kimi-ja-nakya/group.png`：水藍白格紋、斜向白色緞帶與成員名（YUKURI／AURORA／MIDORI）、粉彩「会いたい」對話泡泡與亮藍圓角外框（臉部座標 `[[468, 314], [934, 293], [1460, 280]]`）；播放器封面 `assets/ref/kimi-ja-nakya/cover.jpg` 取自官方 Lyric Video 縮圖置中裁切。
+- 播放清單：`pv.js` 新增 `ARTS.kimiJaNakya`、`THEMES.kimiJaNakya`（水藍晴空、粉彩粉紅泡泡與檸檬黃，粒子 `spark`）與 `SONGS` 一條（lead 1、kicker カバー）；`v2.html` 的 `DEFAULT_SONGS` 一條（id `kimi-ja-nakya`，本機 MP3，cast `plumina`、lead 1）、`LEAD_NAMES.plumina` 與 `dance-sprites.js` 的 `SETS.plumina`（`ikizurai` 索引 6–8 三人）。
+- 重跑流程：`python3 tools/build-kimi-ja-nakya-art.py` → `python3 tools/build-kimi-ja-nakya-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
 
 ### What is my LIFE?：いきづらい部！ 1st Single（イキヅライブ！ LOVELIVE! BLUEBIRD）
 
