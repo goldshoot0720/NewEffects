@@ -17195,5 +17195,37 @@
    ],
    "portrait": 1098
   }
+ ],
+ "kerotto": [
+  {
+   "name": "るる",
+   "sheet": "kerotto-march/art.jpg",
+   "file": "kerotto-0.png",
+   "intact": true,
+   "w": 250,
+   "h": 376,
+   "headX": 100,
+   "headY": 110,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 1099
+  },
+  {
+   "name": "フリモメン",
+   "sheet": "kerotto-march/art.jpg",
+   "file": "kerotto-1.png",
+   "intact": true,
+   "w": 250,
+   "h": 376,
+   "headX": 140,
+   "headY": 110,
+   "source": [
+    500,
+    0
+   ],
+   "portrait": 1100
+  }
  ]
 }
