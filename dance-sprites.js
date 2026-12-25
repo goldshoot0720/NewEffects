@@ -49,6 +49,8 @@
     nijisanji5: {"sheet":"nijisanji5","idx":[0,1,2,3,4]},
     // それゆけ！学級委員長／月ノ美兎（にじさんじ）：月ノ美兎的個人曲，單人舞步
     tsukino: {"sheet":"tsukino","idx":[0]},
+    // キラッとアイズ／根羽清ココロ（ロート製薬公式Vtuber）：單人舞步
+    nebasei: {"sheet":"nebasei","idx":[0]},
     // 恋するフォーチュンクッキー／いきづらい部！：封面截圖的四人（高橋ポルカ、麻布麻衣、五桐 玲、駒形花火）
     koiSuruFortuneCookie: {"sheet":"ikizurai","idx":[0,1,2,3]},
     marikowa: {"sheet":"marikowa","idx":[0,1,2,3,4]},

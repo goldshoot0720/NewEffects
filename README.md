@@ -24,7 +24,7 @@
 
 ## NewEffects CLI
 
-在 macOS、Linux、Windows CMD 或 PowerShell 播放 363 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
+在 macOS、Linux、Windows CMD 或 PowerShell 播放 364 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
 
 **1.0.5 安裝與更新**　Windows 可下載 [install.cmd](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/install.cmd) 後雙擊執行。macOS 與 Linux 可下載 [install.sh](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/install.sh) 後執行 `sh install.sh`。安裝後請重新啟動播放器。
 
@@ -178,7 +178,7 @@ neweffects
 
 ## 歌曲清單
 
-**共 363 個可播放版本，涵蓋 362 個不同曲名，總時長 23:19:02。** 各版本按播放器的分類與曲目順序編為 01–363，點選歌名即可播放。
+**共 364 個可播放版本，涵蓋 363 個不同曲名，總時長 23:22:58。** 各版本按播放器的分類與曲目順序編為 01–364，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -546,6 +546,7 @@ neweffects
 | 361 | [REGAIN AGAIN LLLLOVE](https://neweffects.vercel.app/pv.html?track=361) | いきづらい部！ |
 | 362 | [Silent Stella](https://neweffects.vercel.app/pv.html?track=362) | SH1ON（佐々木翔音） |
 | 363 | [大大大大大好きな君へ♡](https://neweffects.vercel.app/pv.html?track=363) | 月ノ美兎×星川サラ×文野環×周央サンゴ×ソフィア・ヴァレンタイン |
+| 364 | [キラッとアイズ](https://neweffects.vercel.app/pv.html?track=364) | 根羽清ココロ |
 
 ```bash
 ./serve.sh
@@ -1447,6 +1448,16 @@ D-POP 版封面是 2022 年重新設計的造型，官方沒有公開可切圖�
 - 人物與畫面：`assets/ref/cast/cast.json` 新增 `tsukino` 一組（月ノ美兎，官方全身立繪 `assets/ref/cast/tsukino-0.png`，800×2675，`intact: true`，頭像加入 `portraits.webp`，`cast.html` 群組清單同步加入）。`tools/build-gakkyu-iinchou-art.py` 合成 1920×1080 主視覺 `assets/ref/gakkyu-iinchou/group.png`：黑板綠板面與木框、粉筆手寫歌名及「GAKKYU-IINCHOU」、板擦與粉筆，月ノ美兎立於右側（臉部座標 `[[1400, 157]]`）；播放器封面 `assets/ref/gakkyu-iinchou/cover.jpg` 取自官方 MV 縮圖。
 - 播放清單：`pv.js` 新增 `ARTS.gakkyuIinchou`、`THEMES.gakkyuIinchou`（黑板綠、粉筆黃與粉紅，粒子 `spark`）與 `SONGS` 一條（lead 0、kicker 1st Single、category 歌手／にじさんじ，`noBike`、`featureVocals`、`outroMontage`）；`v2.html` 的 `DEFAULT_SONGS` 一條（id `gakkyu-iinchou`，本機 MP3，cast `tsukino`、lead 0）、`LEAD_NAMES.tsukino` 與 `dance-sprites.js` 的 `SETS.tsukino`（`tsukino` 索引 0）。
 - 重跑流程：`python3 tools/build-gakkyu-iinchou-art.py` → `python3 tools/build-gakkyu-iinchou-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
+
+### キラッとアイズ：根羽清ココロ 1st Original Song（ロート製薬公式Vtuber）
+
+〈キラッとアイズ〉是ロート製薬公式Vtuber 根羽清ココロ（ねばせいココロ）的 1st Original Song，作詞：TOPHAMHAT-KYO，作曲・編曲：TAKAROT，2022 年 10 月公開，官方 MV 為 YouTube `SaxvkjytuyM`（「【Official MV】キラッとアイズ／根羽清ココロ【ロート製薬公式Vtuber】」）；音檔 235.28 秒（3:55），以使用者提供的原檔存 `audio/kiratto-eyes.mp3`。PV 收錄於歌手／根羽清ココロ分類，排在曲庫末尾（曲號 364，後續新增曲目會順移）。
+
+- 歌詞原文與繁體中文翻譯在 `assets/ref/kiratto-eyes/lyrics-ja.txt`／`lyrics-zh.txt`（各 85 句），逐字填色時間軸在 `assets/ref/timings/kiratto-eyes.json`，日中雙語字幕在 `subtitles/kiratto-eyes.srt`（85 句），重建指令為 `python3 tools/build-kiratto-eyes-subtitles.py`（錨點寫在腳本內）。
+- 對時：Demucs 分離人聲後以 faster-whisper large-v3-turbo（帶歌詞提示）取詞級時間（`.zwork/kiratto/asr.json`、`probe2.py`），再以人聲 RMS 能量包絡修訂英文應和與句間空隙。0.42 秒人聲起唱；「Never, never, never say never」「Peace, peace, peace, yeay!」在副歌與結尾各自成句；229.70 秒後口白「ご視聴ありがとうございました」與尾奏不列歌詞卡；歌詞卡比人聲早 0.2 秒上卡。
+- 人物與畫面：`assets/ref/cast/cast.json` 新增 `nebasei` 一組（根羽清ココロ，官方全身立繪 `assets/ref/cast/nebasei-0.png`，716×1700，`intact: true`，頭像加入 `portraits.webp`，`cast.html` 群組清單同步加入）。`tools/cutout-kokoro.py` 以 rembg 的 `isnet-anime` 與 `birefnet-general-lite` 兩張遮罩取交集，清除官方立繪的背板與白色光暈，再切出全身透明立繪。`tools/build-kiratto-eyes-art.py` 合成 1920×1080 主視覺 `assets/ref/kiratto-eyes/group.png`：官方 MV 的亮青蜂巢格、檸檬黃放射與粉紅點綴、藍框歌詞卡（「キラキラ パチパチ ウルルル」「推せ推せ いっせーのーせで合図」「ぱっちり瞳で Eye love you」），根羽清ココロ立於右側（臉部座標 `[[1410, 156]]`）；播放器封面 `assets/ref/kiratto-eyes/cover.jpg` 取自官方 MV 縮圖。
+- 播放清單：`pv.js` 新增 `ARTS.kirattoEyes`、`THEMES.kirattoEyes`（亮青、檸檬黃與粉紅，粒子 `spark`）與 `SONGS` 一條（lead 0、kicker 1stオリジナル曲、category 歌手／根羽清ココロ，`noBike`、`featureVocals`、`outroMontage`）；`v2.html` 的 `DEFAULT_SONGS` 一條（id `kiratto-eyes`，本機 MP3，cast `nebasei`、lead 0）、`LEAD_NAMES.nebasei` 與 `dance-sprites.js` 的 `SETS.nebasei`（`nebasei` 索引 0）。
+- 重跑流程：`python3 tools/build-kiratto-eyes-art.py` → `python3 tools/build-kiratto-eyes-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
 
 ## 人物動畫 PV
 ![人物動畫 PV 預覽](assets/ref/character-pv-preview.png)
