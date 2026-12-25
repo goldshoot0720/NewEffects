@@ -861,7 +861,8 @@ const DEFAULT_SONGS = [
   {"id":"silent-stella","localOnly":true,"title":"Silent Stella [SH1ON from いきづらい部！（佐々木翔音）]","audio":"silent-stella.mp3","subs":"silent-stella.srt","fill":"assets/ref/timings/silent-stella.json","cover":"assets/ref/silent-stella/cover.jpg","lead":0,"cast":"silentStella","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"originalArtist":"SH1ON from いきづらい部！（佐々木翔音）"},
   {"id":"daisuki-na-kimi-he","localOnly":true,"title":"大大大大大好きな君へ♡ [月ノ美兎×星川サラ×文野環×周央サンゴ×ソフィア・ヴァレンタイン]","audio":"daisuki-na-kimi-he.mp3","subs":"daisuki-na-kimi-he.srt","fill":"assets/ref/timings/daisuki-na-kimi-he.json","cover":"assets/ref/daisuki-na-kimi-he/cover.jpg","lead":0,"cast":"nijisanji5","category":{"kind":"anime","label":"君のことが大大大大大好きな100人の彼女"},"originalArtist":"本渡楓・富田美憂・長縄まりあ・瀬戸麻沙美・朝井彩加"},
   {"id":"gakkyu-iinchou","localOnly":true,"title":"それゆけ！学級委員長 [月ノ美兎]","audio":"gakkyu-iinchou.mp3","subs":"gakkyu-iinchou.srt","fill":"assets/ref/timings/gakkyu-iinchou.json","cover":"assets/ref/gakkyu-iinchou/cover.jpg","lead":0,"cast":"tsukino","category":{"kind":"artist","label":"にじさんじ"},"originalArtist":"月ノ美兎"},
-  {"id":"kiratto-eyes","localOnly":true,"title":"キラッとアイズ [根羽清ココロ]","audio":"kiratto-eyes.mp3","subs":"kiratto-eyes.srt","fill":"assets/ref/timings/kiratto-eyes.json","cover":"assets/ref/kiratto-eyes/cover.jpg","lead":0,"cast":"nebasei","category":{"kind":"artist","label":"根羽清ココロ"},"originalArtist":"根羽清ココロ（ロート製薬公式Vtuber）"}
+  {"id":"kiratto-eyes","localOnly":true,"title":"キラッとアイズ [根羽清ココロ]","audio":"kiratto-eyes.mp3","subs":"kiratto-eyes.srt","fill":"assets/ref/timings/kiratto-eyes.json","cover":"assets/ref/kiratto-eyes/cover.jpg","lead":0,"cast":"nebasei","category":{"kind":"artist","label":"根羽清ココロ"},"originalArtist":"根羽清ココロ（ロート製薬公式Vtuber）"},
+  {"id":"ilove-me","localOnly":true,"title":"I LOVE MEでいられるように [ナナヲアカリ feat. 湊あくあ]","audio":"ilove-me.mp3","subs":"ilove-me.srt","fill":"assets/ref/timings/ilove-me.json","cover":"assets/ref/ilove-me/cover.jpg","lead":0,"cast":"nanoraAqua","category":{"kind":"artist","label":"ナナヲアカリ"},"originalArtist":"ナナヲアカリ"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -1204,6 +1205,7 @@ const LEAD_NAMES = {
   nijisanji5:["月ノ美兎","星川サラ","文野環","周央サンゴ","ソフィア・ヴァレンタイン"],
   tsukino:["月ノ美兎"],
   nebasei:["根羽清ココロ"],
+  nanoraAqua:["ナナヲアカリ","湊あくあ"],
 };
 function syncLeadMenu(id){
   const names = LEAD_NAMES[cfgOf(id).cast] || LEAD_NAMES.best4u;
@@ -1943,7 +1945,7 @@ if(!cfgOf(firstId).localOnly) loadYouTubeApi();
 requestAnimationFrame(frame);
 </script>
 <script src="dance-rig.js"></script>
-<script src="dance-sprites.js?v=20261225-05"></script>
+<script src="dance-sprites.js?v=20261225-06"></script>
 <script src="dance.js"></script>
 </body>
 </html>

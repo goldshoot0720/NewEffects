@@ -381,7 +381,10 @@ const ARTS = {
     faces: [[959, 191], [1365, 259], [1683, 232], [237, 245], [534, 221]]},
   // キラッとアイズ／根羽清ココロ（ロート製薬公式Vtuber）：亮青蜂巢格、檸檬黃與粉紅、藍框字卡的官方 MV 風格主視覺（tools/build-kiratto-eyes-art.py）
   kirattoEyes: {src: 'assets/ref/kiratto-eyes/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[1410, 156]]}
+    faces: [[1410, 156]]},
+  // I LOVE MEでいられるように／ナナヲアカリ feat. 湊あくあ：粉紅格紋、放射光芒與「I LOVE ME!」大字，兩位角色立繪（tools/build-ilove-me-art.py）
+  iloveMe: {src: 'assets/ref/ilove-me/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[530, 600], [1349, 575]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1354,7 +1357,8 @@ const SONGS = [
   {"title":"Silent Stella","originalArtist":"SH1ON from いきづらい部！（佐々木翔音）","ver":"SH1ON（佐々木翔音）","file":"silent-stella","audio":"silent-stella.mp3","subs":"silent-stella.srt","fill":"assets/ref/timings/silent-stella.json","theme":"silentStella","art":"silentStella","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"イキヅライブ！ LOVELIVE! BLUEBIRD","kicker":"ソロ曲","category":{"kind":"anime","label":"イキヅライブ！ LOVELIVE! BLUEBIRD"},"cast":[["ikizurai",9,"佐々木翔音","#d76a86"]]},
   {"title":"大大大大大好きな君へ♡","originalArtist":"本渡楓・富田美憂・長縄まりあ・瀬戸麻沙美・朝井彩加","ver":"月ノ美兎×星川サラ×文野環×周央サンゴ×ソフィア・ヴァレンタイン","file":"daisuki-na-kimi-he","audio":"daisuki-na-kimi-he.mp3","subs":"daisuki-na-kimi-he.srt","fill":"assets/ref/timings/daisuki-na-kimi-he.json","theme":"daisukiNaKimiHe","art":"daisukiNaKimiHe","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"君のことが大大大大大好きな100人の彼女","kicker":"カバー","category":{"kind":"anime","label":"君のことが大大大大大好きな100人の彼女"},"cast":[["nijisanji5",0,"月ノ美兎","#7b4fd6"],["nijisanji5",1,"星川サラ","#f0a93c"],["nijisanji5",2,"文野環","#3f8f6b"],["nijisanji5",3,"周央サンゴ","#f0709e"],["nijisanji5",4,"ソフィア・ヴァレンタイン","#9a8fd0"]]},
   {"title":"それゆけ！学級委員長","originalArtist":"月ノ美兎","ver":"月ノ美兎","file":"gakkyu-iinchou","audio":"gakkyu-iinchou.mp3","subs":"gakkyu-iinchou.srt","fill":"assets/ref/timings/gakkyu-iinchou.json","theme":"gakkyuIinchou","art":"gakkyuIinchou","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"にじさんじ","kicker":"1st Single","category":{"kind":"artist","label":"にじさんじ"},"cast":[["tsukino",0,"月ノ美兎","#d94f7e"]]},
-  {"title":"キラッとアイズ","originalArtist":"根羽清ココロ（ロート製薬公式Vtuber）","ver":"根羽清ココロ","file":"kiratto-eyes","audio":"kiratto-eyes.mp3","subs":"kiratto-eyes.srt","fill":"assets/ref/timings/kiratto-eyes.json","theme":"kirattoEyes","art":"kirattoEyes","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"根羽清ココロ（ロート製薬公式Vtuber）","kicker":"1stオリジナル曲","category":{"kind":"artist","label":"根羽清ココロ"},"cast":[["nebasei",0,"根羽清ココロ","#2f7fd8"]]}
+  {"title":"キラッとアイズ","originalArtist":"根羽清ココロ（ロート製薬公式Vtuber）","ver":"根羽清ココロ","file":"kiratto-eyes","audio":"kiratto-eyes.mp3","subs":"kiratto-eyes.srt","fill":"assets/ref/timings/kiratto-eyes.json","theme":"kirattoEyes","art":"kirattoEyes","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"根羽清ココロ（ロート製薬公式Vtuber）","kicker":"1stオリジナル曲","category":{"kind":"artist","label":"根羽清ココロ"},"cast":[["nebasei",0,"根羽清ココロ","#2f7fd8"]]},
+  {"title":"I LOVE MEでいられるように","originalArtist":"ナナヲアカリ","ver":"ナナヲアカリ feat. 湊あくあ","file":"ilove-me","audio":"ilove-me.mp3","subs":"ilove-me.srt","fill":"assets/ref/timings/ilove-me.json","theme":"iloveMe","art":"iloveMe","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ナナヲアカリ","kicker":"feat. 湊あくあ","category":{"kind":"artist","label":"ナナヲアカリ"},"cast":[["nanoraAqua",0,"ナナヲアカリ","#ff5f9e"],["nanoraAqua",1,"湊あくあ","#6f8cf5"]]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1559,7 +1563,9 @@ const THEMES = {
   // それゆけ！学級委員長／月ノ美兎（にじさんじ）：黑板墨綠、粉筆白與粉紅蝴蝶結，粒子 spark
   gakkyuIinchou: {sky: ['#1c4a3a', '#2f7a5e', '#f5e6b8'], pastel: ['#f7f4e8', '#e3f3ea'], accent: '#ffd23f', accent2: '#ff7fb0', cool: '#7fe7c4', deep: '#14382c', particle: 'spark'},
   // キラッとアイズ／根羽清ココロ（ロート製薬公式Vtuber）：亮青、檸檬黃與粉紅，呼應官方 MV 的蜂巢格與藍框
-  kirattoEyes: {sky: ['#38b6ff', '#9fe8ff', '#fff3a8'], pastel: ['#f2fdff', '#fffbe0'], accent: '#ffd23f', accent2: '#ff6fa8', cool: '#7fe7e0', deep: '#0b4a8e', particle: 'spark'}
+  kirattoEyes: {sky: ['#38b6ff', '#9fe8ff', '#fff3a8'], pastel: ['#f2fdff', '#fffbe0'], accent: '#ffd23f', accent2: '#ff6fa8', cool: '#7fe7e0', deep: '#0b4a8e', particle: 'spark'},
+  // I LOVE MEでいられるように／ナナヲアカリ feat. 湊あくあ：桃紅到粉白的放射舞台、桃紅與藍紫點綴，粒子 spark
+  iloveMe: {sky: ['#ff4d94', '#ff8fc0', '#ffd3e8'], pastel: ['#fff4fa', '#ffe1ee'], accent: '#ff2d8a', accent2: '#8f7bff', cool: '#7fd6ff', deep: '#a3105a', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

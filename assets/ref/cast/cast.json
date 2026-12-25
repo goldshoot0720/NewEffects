@@ -16842,5 +16842,39 @@
    "color": "#2f7fd8",
    "portrait": 1076
   }
+ ],
+ "nanoraAqua": [
+  {
+   "name": "ナナヲアカリ",
+   "sheet": "ilove-me/src/nanora.png",
+   "file": "nanoraAqua-0.png",
+   "intact": true,
+   "w": 994,
+   "h": 823,
+   "headX": 480,
+   "headY": 231,
+   "source": [
+    8,
+    65
+   ],
+   "color": "#ff5f9e",
+   "portrait": 1077
+  },
+  {
+   "name": "湊あくあ",
+   "sheet": "ilove-me/src/aqua.png",
+   "file": "nanoraAqua-1.png",
+   "intact": true,
+   "w": 597,
+   "h": 888,
+   "headX": 269,
+   "headY": 278,
+   "source": [
+    -7,
+    40
+   ],
+   "color": "#6f8cf5",
+   "portrait": 1078
+  }
  ]
 }
