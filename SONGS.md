@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 365 個不同曲名、366 個可播放版本，總時長 23:30:22。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 366 個不同曲名、367 個可播放版本，總時長 23:35:17。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -369,3 +369,4 @@
 | 364 | [大大大大大好きな君へ♡](https://neweffects.vercel.app/pv.html?track=364) | 月ノ美兎×星川サラ×文野環×周央サンゴ×ソフィア・ヴァレンタイン |
 | 365 | [キラッとアイズ](https://neweffects.vercel.app/pv.html?track=365) | 根羽清ココロ |
 | 366 | [I LOVE MEでいられるように](https://neweffects.vercel.app/pv.html?track=366) | ナナヲアカリ feat. 湊あくあ |
+| 367 | [Music S.T.A.R.T!!](https://neweffects.vercel.app/pv.html?track=367) | μ's |

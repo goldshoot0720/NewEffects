@@ -24,7 +24,7 @@
 
 ## NewEffects CLI
 
-在 macOS、Linux、Windows CMD 或 PowerShell 播放 366 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
+在 macOS、Linux、Windows CMD 或 PowerShell 播放 367 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
 
 **1.0.5 安裝與更新**　Windows 可下載 [install.cmd](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/install.cmd) 後雙擊執行。macOS 與 Linux 可下載 [install.sh](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/install.sh) 後執行 `sh install.sh`。安裝後請重新啟動播放器。
 
@@ -178,7 +178,7 @@ neweffects
 
 ## 歌曲清單
 
-**共 366 個可播放版本，涵蓋 365 個不同曲名，總時長 23:30:22。** 各版本按播放器的分類與曲目順序編為 01–366，點選歌名即可播放。
+**共 367 個可播放版本，涵蓋 366 個不同曲名，總時長 23:35:17。** 各版本按播放器的分類與曲目順序編為 01–367，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -549,6 +549,7 @@ neweffects
 | 364 | [大大大大大好きな君へ♡](https://neweffects.vercel.app/pv.html?track=364) | 月ノ美兎×星川サラ×文野環×周央サンゴ×ソフィア・ヴァレンタイン |
 | 365 | [キラッとアイズ](https://neweffects.vercel.app/pv.html?track=365) | 根羽清ココロ |
 | 366 | [I LOVE MEでいられるように](https://neweffects.vercel.app/pv.html?track=366) | ナナヲアカリ feat. 湊あくあ |
+| 367 | [Music S.T.A.R.T!!](https://neweffects.vercel.app/pv.html?track=367) | μ's |
 
 ```bash
 ./serve.sh
@@ -1460,6 +1461,16 @@ D-POP 版封面是 2022 年重新設計的造型，官方沒有公開可切圖�
 - 人物與畫面：`assets/ref/cast/cast.json` 新增 `nebasei` 一組（根羽清ココロ，官方全身立繪 `assets/ref/cast/nebasei-0.png`，716×1700，`intact: true`，頭像加入 `portraits.webp`，`cast.html` 群組清單同步加入）。`tools/cutout-kokoro.py` 以 rembg 的 `isnet-anime` 與 `birefnet-general-lite` 兩張遮罩取交集，清除官方立繪的背板與白色光暈，再切出全身透明立繪。`tools/build-kiratto-eyes-art.py` 合成 1920×1080 主視覺 `assets/ref/kiratto-eyes/group.png`：官方 MV 的亮青蜂巢格、檸檬黃放射與粉紅點綴、藍框歌詞卡（「キラキラ パチパチ ウルルル」「推せ推せ いっせーのーせで合図」「ぱっちり瞳で Eye love you」），根羽清ココロ立於右側（臉部座標 `[[1410, 156]]`）；播放器封面 `assets/ref/kiratto-eyes/cover.jpg` 取自官方 MV 縮圖。
 - 播放清單：`pv.js` 新增 `ARTS.kirattoEyes`、`THEMES.kirattoEyes`（亮青、檸檬黃與粉紅，粒子 `spark`）與 `SONGS` 一條（lead 0、kicker 1stオリジナル曲、category 歌手／根羽清ココロ，`noBike`、`featureVocals`、`outroMontage`）；`v2.html` 的 `DEFAULT_SONGS` 一條（id `kiratto-eyes`，本機 MP3，cast `nebasei`、lead 0）、`LEAD_NAMES.nebasei` 與 `dance-sprites.js` 的 `SETS.nebasei`（`nebasei` 索引 0）。
 - 重跑流程：`python3 tools/build-kiratto-eyes-art.py` → `python3 tools/build-kiratto-eyes-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
+
+### Music S.T.A.R.T!!：μ's 6th Single（ラブライブ！）
+
+〈Music S.T.A.R.T!!〉是 μ's 的 6th Single，作詞：畑亜貴，作曲・編曲：山口朗彦，2013 年 11 月 27 日由 Lantis 發行，中心成員為西木野真姫；音檔 294.52 秒（4:55），以使用者提供的原檔存 `audio/music-start.mp3`。PV 收錄於歌手／μ's 分類，排在曲庫末尾（曲號 367，後續新增曲目會順移）。
+
+- 歌詞原文與繁體中文翻譯在 `assets/ref/music-start/lyrics-ja.txt`／`lyrics-zh.txt`（各 50 句），逐字填色時間軸在 `assets/ref/timings/music-start.json`，日中雙語字幕在 `subtitles/music-start.srt`（50 句），重建指令為 `python3 tools/build-music-start-subtitles.py`（錨點寫在腳本內）。
+- 對時：Demucs 分離人聲後以 faster-whisper large-v3-turbo（帶歌詞提示）取詞級時間（`.zwork/music-start/asr-prompt.json`），再以 wav2vec2 CTC（`jonatasgrosman/wav2vec2-large-xlsr-53-japanese`）逐句對齊（`.zwork/music-start/ctc-lines.json`）交叉核對，句首被 ASR 提前處依 CTC 與人聲 RMS 包絡修正；英文詞（Welcome song、Never ending stage、La la la LoveLive、Music、Let's go、miracle、maxim）依實際唱出的區間平均分配字母，括號應和（(聴いてね)、(どうする?)、(君と)、(踊る)、(とまらないみんな)、(踊ろう)）依 CTC 與包絡定位。0–1.36 秒前奏、13.52–29.95 秒、90.14–101.00 秒、174.42–200.20 秒、215–218.9 秒間奏與 272.82 秒後尾奏不列歌詞卡；歌詞卡比人聲早 0.2 秒上卡，填色從第一個字真正唱到的那一格開始。
+- 人物與畫面：卡司沿用 `assets/ref/cast/cast.json` 的 `mus` 群九人（高坂穂乃果、絢瀬絵里、南ことり、園田海未、星空凛、西木野真姫、東條希、小泉花陽、矢澤にこ，與〈これからのSomeday〉共用同一組 μ's 立繪與頭像，主唱索引 5 為西木野真姫）。主視覺 `assets/ref/music-start/group.png` 使用官方《SIF2 MIRACLE LIVE!》840×1200 透明立繪（存 `assets/ref/music-start/src/`），由 `tools/cutout-muse.py` 切成暫存立繪後合成：晴空放射光芒、九色三角旗、彩虹標題「Music S.T.A.R.T!!」與「μ's · Welcome song! ひとつになる心」標籤，西木野真姫置中，其餘八人左右排開（臉部座標 `[[434, 582], [1418, 581], [166, 603], [1751, 592], [311, 526], [963, 469], [697, 517], [1571, 535], [1223, 512]]`）；播放器封面 `assets/ref/music-start/cover.jpg` 取自使用者提供的單曲封面。原曲歌詞未使用官方歌詞頁，依使用者貼文排成 50 行。
+- 播放清單：`pv.js` 新增 `ARTS.muse`、`THEMES.muse`（晴空藍到檸檬黃的放射舞台、桃紅與星芒，粒子 `star`）與 `SONGS` 一條（lead 5、kicker 6th Single、category 歌手／μ's，`noBike`、`featureVocals`、`outroMontage`）；`v2.html` 的 `DEFAULT_SONGS` 一條（id `music-start`，本機 MP3，cast `mus`、lead 5），`LEAD_NAMES.mus` 與 `dance-sprites.js` 的 `SETS.mus` 沿用既有 μ's 設定。
+- 重跑流程：`python3 tools/cutout-muse.py` → `python3 tools/build-music-start-subtitles.py` → `node tools/build-track-durations.mjs` → `node tools/build-song-tables.mjs` → `node tools/build-about-stats.mjs`。
 
 ## 人物動畫 PV
 ![人物動畫 PV 預覽](assets/ref/character-pv-preview.png)

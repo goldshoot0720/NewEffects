@@ -864,6 +864,7 @@ const DEFAULT_SONGS = [
   {"id":"kiratto-eyes","localOnly":true,"title":"キラッとアイズ [根羽清ココロ]","audio":"kiratto-eyes.mp3","subs":"kiratto-eyes.srt","fill":"assets/ref/timings/kiratto-eyes.json","cover":"assets/ref/kiratto-eyes/cover.jpg","lead":0,"cast":"nebasei","category":{"kind":"artist","label":"根羽清ココロ"},"originalArtist":"根羽清ココロ（ロート製薬公式Vtuber）"},
   {"id":"ilove-me","localOnly":true,"title":"I LOVE MEでいられるように [ナナヲアカリ feat. 湊あくあ]","audio":"ilove-me.mp3","subs":"ilove-me.srt","fill":"assets/ref/timings/ilove-me.json","cover":"assets/ref/ilove-me/cover.jpg","lead":0,"cast":"nanoraAqua","category":{"kind":"artist","label":"ナナヲアカリ"},"originalArtist":"ナナヲアカリ"},
   {"id":"korekara-no-someday","localOnly":true,"title":"これからのSomeday [μ's]","audio":"korekara-no-someday.mp3","subs":"korekara-no-someday.srt","fill":"assets/ref/timings/korekara-no-someday.json","cover":"assets/ref/korekara-no-someday/cover.jpg","lead":0,"cast":"mus","category":{"kind":"anime","label":"ラブライブ！"},"originalArtist":"μ's"},
+  {"id":"music-start","localOnly":true,"title":"Music S.T.A.R.T!! [μ's]","audio":"music-start.mp3","subs":"music-start.srt","fill":"assets/ref/timings/music-start.json","cover":"assets/ref/music-start/cover.jpg","lead":5,"cast":"mus","category":{"kind":"artist","label":"μ's"},"originalArtist":"μ's"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -1947,7 +1948,7 @@ if(!cfgOf(firstId).localOnly) loadYouTubeApi();
 requestAnimationFrame(frame);
 </script>
 <script src="dance-rig.js"></script>
-<script src="dance-sprites.js?v=20261225-07"></script>
+<script src="dance-sprites.js?v=20261225-08"></script>
 <script src="dance.js"></script>
 </body>
 </html>

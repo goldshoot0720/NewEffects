@@ -387,7 +387,10 @@ const ARTS = {
     faces: [[530, 600], [1349, 575]]},
   // これからのSomeday／μ's：天空藍放射、校園格紋與標題，九位成員學生服立繪（tools/build-korekara-no-someday-art.py）
   korekaraSomeday: {src: 'assets/ref/korekara-no-someday/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[737, 514], [297, 439], [379, 560], [1169, 548], [1561, 542], [927, 384], [627, 429], [1240, 412], [1630, 439]]}
+    faces: [[737, 514], [297, 439], [379, 560], [1169, 548], [1561, 542], [927, 384], [627, 429], [1240, 412], [1630, 439]]},
+  // Music S.T.A.R.T!!／μ's：晴空放射光芒、九色三角旗與彩虹標題，九位成員圍繞中央的西木野真姫（tools/cutout-muse.py）
+  muse: {src: 'assets/ref/music-start/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[434, 582], [1418, 581], [166, 603], [1751, 592], [311, 526], [963, 469], [697, 517], [1571, 535], [1223, 512]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1362,7 +1365,8 @@ const SONGS = [
   {"title":"それゆけ！学級委員長","originalArtist":"月ノ美兎","ver":"月ノ美兎","file":"gakkyu-iinchou","audio":"gakkyu-iinchou.mp3","subs":"gakkyu-iinchou.srt","fill":"assets/ref/timings/gakkyu-iinchou.json","theme":"gakkyuIinchou","art":"gakkyuIinchou","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"にじさんじ","kicker":"1st Single","category":{"kind":"artist","label":"にじさんじ"},"cast":[["tsukino",0,"月ノ美兎","#d94f7e"]]},
   {"title":"キラッとアイズ","originalArtist":"根羽清ココロ（ロート製薬公式Vtuber）","ver":"根羽清ココロ","file":"kiratto-eyes","audio":"kiratto-eyes.mp3","subs":"kiratto-eyes.srt","fill":"assets/ref/timings/kiratto-eyes.json","theme":"kirattoEyes","art":"kirattoEyes","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"根羽清ココロ（ロート製薬公式Vtuber）","kicker":"1stオリジナル曲","category":{"kind":"artist","label":"根羽清ココロ"},"cast":[["nebasei",0,"根羽清ココロ","#2f7fd8"]]},
   {"title":"I LOVE MEでいられるように","originalArtist":"ナナヲアカリ","ver":"ナナヲアカリ feat. 湊あくあ","file":"ilove-me","audio":"ilove-me.mp3","subs":"ilove-me.srt","fill":"assets/ref/timings/ilove-me.json","theme":"iloveMe","art":"iloveMe","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ナナヲアカリ","kicker":"feat. 湊あくあ","category":{"kind":"artist","label":"ナナヲアカリ"},"cast":[["nanoraAqua",0,"ナナヲアカリ","#ff5f9e"],["nanoraAqua",1,"湊あくあ","#6f8cf5"]]},
-  {"title":"これからのSomeday","originalArtist":"μ's","ver":"μ's","file":"korekara-no-someday","audio":"korekara-no-someday.mp3","subs":"korekara-no-someday.srt","fill":"assets/ref/timings/korekara-no-someday.json","theme":"korekaraSomeday","art":"korekaraSomeday","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ラブライブ！","kicker":"シングル「Wonder zone」カップリング","category":{"kind":"anime","label":"ラブライブ！"},"cast":[["mus",0,"高坂穂乃果","#f08300"],["mus",1,"絢瀬絵里","#6fc3e8"],["mus",2,"南ことり","#a9b0b8"],["mus",3,"園田海未","#1f4e9c"],["mus",4,"星空凛","#f5c400"],["mus",5,"西木野真姫","#d71940"],["mus",6,"東條希","#7e3f9e"],["mus",7,"小泉花陽","#22a35a"],["mus",8,"矢澤にこ","#f05a9e"]]}
+  {"title":"これからのSomeday","originalArtist":"μ's","ver":"μ's","file":"korekara-no-someday","audio":"korekara-no-someday.mp3","subs":"korekara-no-someday.srt","fill":"assets/ref/timings/korekara-no-someday.json","theme":"korekaraSomeday","art":"korekaraSomeday","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ラブライブ！","kicker":"シングル「Wonder zone」カップリング","category":{"kind":"anime","label":"ラブライブ！"},"cast":[["mus",0,"高坂穂乃果","#f08300"],["mus",1,"絢瀬絵里","#6fc3e8"],["mus",2,"南ことり","#a9b0b8"],["mus",3,"園田海未","#1f4e9c"],["mus",4,"星空凛","#f5c400"],["mus",5,"西木野真姫","#d71940"],["mus",6,"東條希","#7e3f9e"],["mus",7,"小泉花陽","#22a35a"],["mus",8,"矢澤にこ","#f05a9e"]]},
+  {"title":"Music S.T.A.R.T!!","originalArtist":"μ's","ver":"μ's","file":"music-start","audio":"music-start.mp3","subs":"music-start.srt","fill":"assets/ref/timings/music-start.json","theme":"muse","art":"muse","lead":5,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ラブライブ！","kicker":"6th Single","category":{"kind":"artist","label":"μ's"},"cast":[["mus",0,"高坂穂乃果","#f08300"],["mus",1,"絢瀬絵里","#6fc3e8"],["mus",2,"南ことり","#a9b0b8"],["mus",3,"園田海未","#1f4e9c"],["mus",4,"星空凛","#f5c400"],["mus",5,"西木野真姫","#d71940"],["mus",6,"東條希","#7e3f9e"],["mus",7,"小泉花陽","#22a35a"],["mus",8,"矢澤にこ","#f05a9e"]]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1571,7 +1575,9 @@ const THEMES = {
   // I LOVE MEでいられるように／ナナヲアカリ feat. 湊あくあ：桃紅到粉白的放射舞台、桃紅與藍紫點綴，粒子 spark
   iloveMe: {sky: ['#ff4d94', '#ff8fc0', '#ffd3e8'], pastel: ['#fff4fa', '#ffe1ee'], accent: '#ff2d8a', accent2: '#8f7bff', cool: '#7fd6ff', deep: '#a3105a', particle: 'spark'},
   // これからのSomeday／μ's：天空藍到暖白的晴天放射、制服深藍與檸檬黃點綴，粒子 spark
-  korekaraSomeday: {sky: ['#7ec8f6', '#b6e2fc', '#fff3d6'], pastel: ['#f4fbff', '#fff9e8'], accent: '#ffd23f', accent2: '#f05a9e', cool: '#6fc3e8', deep: '#1f3d8c', particle: 'spark'}
+  korekaraSomeday: {sky: ['#7ec8f6', '#b6e2fc', '#fff3d6'], pastel: ['#f4fbff', '#fff9e8'], accent: '#ffd23f', accent2: '#f05a9e', cool: '#6fc3e8', deep: '#1f3d8c', particle: 'spark'},
+  // Music S.T.A.R.T!!／μ's：晴空藍到檸檬黃的放射舞台、桃紅與星芒，呼應主視覺的彩旗與彩虹標題
+  muse: {sky: ['#2f9fe8', '#7fd2ff', '#ffe27a'], pastel: ['#fffbe8', '#ffe3f1'], accent: '#ff5f9e', accent2: '#ffd23f', cool: '#3fb6f0', deep: '#1b4f9c', particle: 'star'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

@@ -117,6 +117,7 @@ window.TrackSeconds = Object.freeze({
   "ii-koto-aru-sa.mp3": 257.770667,
   "ika-no-tamashii.mp3": 92.373333,
   "ilove-me.mp3": 179.409,
+  "music-start.mp3": 294.519667,
   "jellyfish.mp3": 281.8,
   "judgement.mp3": 245.260792,
   "jugeum.mp3": 307.01425,
