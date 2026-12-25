@@ -24,7 +24,7 @@
 
 ## NewEffects CLI
 
-在 macOS、Linux、Windows CMD 或 PowerShell 播放 368 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
+在 macOS、Linux、Windows CMD 或 PowerShell 播放 369 首歌曲，跟著音樂看逐字歌詞和翻譯。也可以聽 16 部鋒兄音樂劇場和 6 部鋒兄劇場的音軌，同步看歌詞或台詞。
 
 **1.0.5 安裝與更新**　Windows 可下載 [install.cmd](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/install.cmd) 後雙擊執行。macOS 與 Linux 可下載 [install.sh](https://raw.githubusercontent.com/goldshoot0720/NewEffects/main/cli/install.sh) 後執行 `sh install.sh`。安裝後請重新啟動播放器。
 
@@ -178,7 +178,7 @@ neweffects
 
 ## 歌曲清單
 
-**共 368 個可播放版本，涵蓋 367 個不同曲名，總時長 23:39:46。** 各版本按播放器的分類與曲目順序編為 01–368，點選歌名即可播放。
+**共 369 個可播放版本，涵蓋 368 個不同曲名，總時長 23:43:48。** 各版本按播放器的分類與曲目順序編為 01–369，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -551,6 +551,7 @@ neweffects
 | 366 | [I LOVE MEでいられるように](https://neweffects.vercel.app/pv.html?track=366) | ナナヲアカリ feat. 湊あくあ |
 | 367 | [Music S.T.A.R.T!!](https://neweffects.vercel.app/pv.html?track=367) | μ's |
 | 368 | [Drive Your Heart](https://neweffects.vercel.app/pv.html?track=368) | Poppin'Party |
+| 369 | [恋するMODE](https://neweffects.vercel.app/pv.html?track=369) | Rin'ca |
 
 ```bash
 ./serve.sh

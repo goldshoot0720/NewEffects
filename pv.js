@@ -393,7 +393,10 @@ const ARTS = {
     faces: [[434, 582], [1418, 581], [166, 603], [1751, 592], [311, 526], [963, 469], [697, 517], [1571, 535], [1223, 512]]},
   // Drive Your Heart：使用者提供的單曲封面（720×720，五位團員）；立繪由 tools/register-drive-heart-cast.py 從封面切出
   driveHeart: {src: 'assets/ref/drive-your-heart/cover.jpg', crop: [0, 0, 720, 720],
-    faces: [[68, 178], [222, 200], [370, 168], [505, 142], [648, 188]]}
+    faces: [[68, 178], [222, 200], [370, 168], [505, 142], [648, 188]]},
+  // 恋するMODE／Rin'ca：使用者提供的 D.C.4 Vocalsongs 封面（354×363）；立繪由 tools/register-koisuru-mode-cast.py 從封面切出
+  koisuruMode: {src: 'assets/ref/koisuru-mode/cover.jpg', crop: [0, 0, 354, 363],
+    faces: [[160, 186], [190, 62], [60, 262], [283, 275], [45, 38]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1371,6 +1374,7 @@ const SONGS = [
   {"title":"これからのSomeday","originalArtist":"μ's","ver":"μ's","file":"korekara-no-someday","audio":"korekara-no-someday.mp3","subs":"korekara-no-someday.srt","fill":"assets/ref/timings/korekara-no-someday.json","theme":"korekaraSomeday","art":"korekaraSomeday","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ラブライブ！","kicker":"シングル「Wonder zone」カップリング","category":{"kind":"anime","label":"ラブライブ！"},"cast":[["mus",0,"高坂穂乃果","#f08300"],["mus",1,"絢瀬絵里","#6fc3e8"],["mus",2,"南ことり","#a9b0b8"],["mus",3,"園田海未","#1f4e9c"],["mus",4,"星空凛","#f5c400"],["mus",5,"西木野真姫","#d71940"],["mus",6,"東條希","#7e3f9e"],["mus",7,"小泉花陽","#22a35a"],["mus",8,"矢澤にこ","#f05a9e"]]},
   {"title":"Music S.T.A.R.T!!","originalArtist":"μ's","ver":"μ's","file":"music-start","audio":"music-start.mp3","subs":"music-start.srt","fill":"assets/ref/timings/music-start.json","theme":"muse","art":"muse","lead":5,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ラブライブ！","kicker":"6th Single","category":{"kind":"artist","label":"μ's"},"cast":[["mus",0,"高坂穂乃果","#f08300"],["mus",1,"絢瀬絵里","#6fc3e8"],["mus",2,"南ことり","#a9b0b8"],["mus",3,"園田海未","#1f4e9c"],["mus",4,"星空凛","#f5c400"],["mus",5,"西木野真姫","#d71940"],["mus",6,"東條希","#7e3f9e"],["mus",7,"小泉花陽","#22a35a"],["mus",8,"矢澤にこ","#f05a9e"]]},
   {"title":"Drive Your Heart","originalArtist":"Poppin'Party","ver":"Poppin'Party","file":"drive-your-heart","audio":"drive-your-heart.mp3","subs":"drive-your-heart.srt","fill":"assets/ref/timings/drive-your-heart.json","theme":"growup","art":"driveHeart","lead":2,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"Poppin'Party","kicker":"21st Single","category":{"kind":"artist","label":"Poppin'Party"},"cast":[["driveHeart",0,"花園たえ","#8f93a8"],["driveHeart",1,"牛込りみ","#f08ab0"],["driveHeart",2,"戸山香澄","#e8455a"],["driveHeart",3,"市ヶ谷有咲","#e8b23a"],["driveHeart",4,"山吹沙綾","#c98a4b"]]},
+  {"title":"恋するMODE","originalArtist":"Rin'ca","ver":"Rin'ca","file":"koisuru-mode","audio":"koisuru-mode.mp3","subs":"koisuru-mode.srt","fill":"assets/ref/timings/koisuru-mode.json","theme":"romantic","art":"koisuruMode","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"D.C.4 ～ダ・カーポ4～","kicker":"Plus Harmony OP2","category":{"kind":"game","label":"D.C.4 ～ダ・カーポ4～"},"cast":[["koisuruMode",0,"","#f4a6c0"],["koisuruMode",1,"","#f6c453"],["koisuruMode",2,"","#f29a4b"],["koisuruMode",3,"","#8f7fd8"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風

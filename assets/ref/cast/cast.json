@@ -17099,5 +17099,67 @@
    ],
    "portrait": 1092
   }
+ ],
+ "koisuruMode": [
+  {
+   "name": "",
+   "sheet": "koisuru-mode/cover.jpg",
+   "file": "koisuruMode-0.png",
+   "intact": true,
+   "w": 147,
+   "h": 234,
+   "headX": 52,
+   "headY": 31,
+   "source": [
+    97,
+    137
+   ],
+   "portrait": 1093
+  },
+  {
+   "name": "",
+   "sheet": "koisuru-mode/cover.jpg",
+   "file": "koisuruMode-1.png",
+   "intact": true,
+   "w": 132,
+   "h": 168,
+   "headX": 75,
+   "headY": 24,
+   "source": [
+    113,
+    16
+   ],
+   "portrait": 1094
+  },
+  {
+   "name": "",
+   "sheet": "koisuru-mode/cover.jpg",
+   "file": "koisuruMode-2.png",
+   "intact": true,
+   "w": 131,
+   "h": 155,
+   "headX": 51,
+   "headY": 23,
+   "source": [
+    -8,
+    216
+   ],
+   "portrait": 1095
+  },
+  {
+   "name": "",
+   "sheet": "koisuru-mode/cover.jpg",
+   "file": "koisuruMode-3.png",
+   "intact": true,
+   "w": 146,
+   "h": 139,
+   "headX": 79,
+   "headY": 21,
+   "source": [
+    216,
+    232
+   ],
+   "portrait": 1096
+  }
  ]
 }
