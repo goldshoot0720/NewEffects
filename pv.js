@@ -396,7 +396,13 @@ const ARTS = {
     faces: [[68, 178], [222, 200], [370, 168], [505, 142], [648, 188]]},
   // 恋するMODE／Rin'ca：使用者提供的 D.C.4 Vocalsongs 封面（354×363）；立繪由 tools/register-koisuru-mode-cast.py 從封面切出
   koisuruMode: {src: 'assets/ref/koisuru-mode/cover.jpg', crop: [0, 0, 354, 363],
-    faces: [[160, 186], [190, 62], [60, 262], [283, 275], [45, 38]]}
+    faces: [[160, 186], [190, 62], [60, 262], [283, 275], [45, 38]]},
+  // メグリメグル世界／yozuca*：使用者提供的 D.C.5 單曲封面（720×720 單人特寫）；立繪由 tools/register-megurimeguru-cast.py 做成圓角卡片
+  meguri: {src: 'assets/ref/megurimeguru/cover.jpg', crop: [0, 0, 720, 720],
+    faces: [[110, 240]]},
+  // 影響力∞アイドル／MARUMOCHI from HoneyWorks × ハコニワリリィ：使用者提供的單曲封面（567×567 魔女半身）；立繪由 tools/register-influence-idol-cast.py 以 Vision 去背
+  influenceIdol: {src: 'assets/ref/influence-idol/cover.jpg', crop: [0, 0, 567, 567],
+    faces: [[360, 195]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1375,6 +1381,8 @@ const SONGS = [
   {"title":"Music S.T.A.R.T!!","originalArtist":"μ's","ver":"μ's","file":"music-start","audio":"music-start.mp3","subs":"music-start.srt","fill":"assets/ref/timings/music-start.json","theme":"muse","art":"muse","lead":5,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ラブライブ！","kicker":"6th Single","category":{"kind":"artist","label":"μ's"},"cast":[["mus",0,"高坂穂乃果","#f08300"],["mus",1,"絢瀬絵里","#6fc3e8"],["mus",2,"南ことり","#a9b0b8"],["mus",3,"園田海未","#1f4e9c"],["mus",4,"星空凛","#f5c400"],["mus",5,"西木野真姫","#d71940"],["mus",6,"東條希","#7e3f9e"],["mus",7,"小泉花陽","#22a35a"],["mus",8,"矢澤にこ","#f05a9e"]]},
   {"title":"Drive Your Heart","originalArtist":"Poppin'Party","ver":"Poppin'Party","file":"drive-your-heart","audio":"drive-your-heart.mp3","subs":"drive-your-heart.srt","fill":"assets/ref/timings/drive-your-heart.json","theme":"growup","art":"driveHeart","lead":2,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"Poppin'Party","kicker":"21st Single","category":{"kind":"artist","label":"Poppin'Party"},"cast":[["driveHeart",0,"花園たえ","#8f93a8"],["driveHeart",1,"牛込りみ","#f08ab0"],["driveHeart",2,"戸山香澄","#e8455a"],["driveHeart",3,"市ヶ谷有咲","#e8b23a"],["driveHeart",4,"山吹沙綾","#c98a4b"]]},
   {"title":"恋するMODE","originalArtist":"Rin'ca","ver":"Rin'ca","file":"koisuru-mode","audio":"koisuru-mode.mp3","subs":"koisuru-mode.srt","fill":"assets/ref/timings/koisuru-mode.json","theme":"romantic","art":"koisuruMode","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"D.C.4 ～ダ・カーポ4～","kicker":"Plus Harmony OP2","category":{"kind":"game","label":"D.C.4 ～ダ・カーポ4～"},"cast":[["koisuruMode",0,"","#f4a6c0"],["koisuruMode",1,"","#f6c453"],["koisuruMode",2,"","#f29a4b"],["koisuruMode",3,"","#8f7fd8"]]},
+  {"title":"メグリメグル世界","originalArtist":"yozuca*","ver":"yozuca*","file":"megurimeguru","audio":"megurimeguru.mp3","subs":"megurimeguru.srt","fill":"assets/ref/timings/megurimeguru.json","theme":"hana","art":"meguri","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"D.C.5 〜ダ・カーポ5〜","tv":"D.C.5 〜ダ・カーポ5〜","kicker":"OP","category":{"kind":"game","label":"D.C.5 〜ダ・カーポ5〜"},"cast":[["meguri",0,"","#f4a6c0"]]},
+  {"title":"影響力∞アイドル","originalArtist":"MARUMOCHI from HoneyWorks × ハコニワリリィ","ver":"MARUMOCHI from HoneyWorks × ハコニワリリィ","file":"influence-idol","audio":"influence-idol.mp3","subs":"influence-idol.srt","fill":"assets/ref/timings/influence-idol.json","theme":"pit","art":"influenceIdol","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"世界最強の魔女、始めました","tv":"世界最強の魔女、始めました","kicker":"OP","category":{"kind":"anime","label":"世界最強の魔女、始めました"},"cast":[["influenceIdol",0,"ローナ","#f4a6c0"]]}
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風

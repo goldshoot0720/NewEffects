@@ -17161,5 +17161,39 @@
    ],
    "portrait": 1096
   }
+ ],
+ "meguri": [
+  {
+   "name": "",
+   "sheet": "megurimeguru/cover.jpg",
+   "file": "meguri-0.png",
+   "intact": true,
+   "w": 720,
+   "h": 720,
+   "headX": 110,
+   "headY": 240,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 1097
+  }
+ ],
+ "influenceIdol": [
+  {
+   "name": "ローナ",
+   "sheet": "influence-idol/cover.jpg",
+   "file": "influenceIdol-0.png",
+   "intact": true,
+   "w": 557,
+   "h": 583,
+   "headX": 278,
+   "headY": 68,
+   "source": [
+    -8,
+    -8
+   ],
+   "portrait": 1098
+  }
  ]
 }
