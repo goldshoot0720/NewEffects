@@ -16876,5 +16876,151 @@
    "color": "#6f8cf5",
    "portrait": 1078
   }
+ ],
+ "mus": [
+  {
+   "name": "高坂穂乃果",
+   "sheet": "korekara-no-someday/src/honoka.png",
+   "file": "mus-0.png",
+   "intact": true,
+   "w": 533,
+   "h": 831,
+   "headX": 205,
+   "headY": 120,
+   "source": [
+    264,
+    203
+   ],
+   "color": "#f08300",
+   "portrait": 1079
+  },
+  {
+   "name": "絢瀬絵里",
+   "sheet": "korekara-no-someday/src/eli.png",
+   "file": "mus-1.png",
+   "intact": true,
+   "w": 439,
+   "h": 842,
+   "headX": 215,
+   "headY": 142,
+   "source": [
+    317,
+    192
+   ],
+   "color": "#6fc3e8",
+   "portrait": 1080
+  },
+  {
+   "name": "南ことり",
+   "sheet": "korekara-no-someday/src/kotori.png",
+   "file": "mus-2.png",
+   "intact": true,
+   "w": 479,
+   "h": 836,
+   "headX": 281,
+   "headY": 167,
+   "source": [
+    240,
+    198
+   ],
+   "color": "#a9b0b8",
+   "portrait": 1081
+  },
+  {
+   "name": "園田海未",
+   "sheet": "korekara-no-someday/src/umi.png",
+   "file": "mus-3.png",
+   "intact": true,
+   "w": 406,
+   "h": 839,
+   "headX": 250,
+   "headY": 153,
+   "source": [
+    268,
+    195
+   ],
+   "color": "#1f4e9c",
+   "portrait": 1082
+  },
+  {
+   "name": "星空凛",
+   "sheet": "korekara-no-someday/src/rin.png",
+   "file": "mus-4.png",
+   "intact": true,
+   "w": 501,
+   "h": 842,
+   "headX": 251,
+   "headY": 147,
+   "source": [
+    245,
+    192
+   ],
+   "color": "#f5c400",
+   "portrait": 1083
+  },
+  {
+   "name": "西木野真姫",
+   "sheet": "korekara-no-someday/src/maki.png",
+   "file": "mus-5.png",
+   "intact": true,
+   "w": 346,
+   "h": 826,
+   "headX": 127,
+   "headY": 145,
+   "source": [
+    355,
+    208
+   ],
+   "color": "#d71940",
+   "portrait": 1084
+  },
+  {
+   "name": "東條希",
+   "sheet": "korekara-no-someday/src/nozomi.png",
+   "file": "mus-6.png",
+   "intact": true,
+   "w": 551,
+   "h": 840,
+   "headX": 257,
+   "headY": 163,
+   "source": [
+    251,
+    194
+   ],
+   "color": "#7e3f9e",
+   "portrait": 1085
+  },
+  {
+   "name": "小泉花陽",
+   "sheet": "korekara-no-someday/src/hanayo.png",
+   "file": "mus-7.png",
+   "intact": true,
+   "w": 431,
+   "h": 826,
+   "headX": 156,
+   "headY": 128,
+   "source": [
+    316,
+    208
+   ],
+   "color": "#22a35a",
+   "portrait": 1086
+  },
+  {
+   "name": "矢澤にこ",
+   "sheet": "korekara-no-someday/src/nico.png",
+   "file": "mus-8.png",
+   "intact": true,
+   "w": 511,
+   "h": 812,
+   "headX": 269,
+   "headY": 137,
+   "source": [
+    240,
+    222
+   ],
+   "color": "#f05a9e",
+   "portrait": 1087
+  }
  ]
 }

@@ -53,6 +53,8 @@
     nebasei: {"sheet":"nebasei","idx":[0]},
     // I LOVE MEでいられるように／ナナヲアカリ feat. 湊あくあ：ナナヲアカリ與湊あくあ的雙人舞步
     nanoraAqua: {"sheet":"nanoraAqua","idx":[0,1]},
+    // これからのSomeday／μ's：九位成員（高坂穂乃果、絢瀬絵里、南ことり、園田海未、星空凛、西木野真姫、東條希、小泉花陽、矢澤にこ）的九人舞步
+    mus: {"sheet":"mus","idx":[0,1,2,3,4,5,6,7,8]},
     // 恋するフォーチュンクッキー／いきづらい部！：封面截圖的四人（高橋ポルカ、麻布麻衣、五桐 玲、駒形花火）
     koiSuruFortuneCookie: {"sheet":"ikizurai","idx":[0,1,2,3]},
     marikowa: {"sheet":"marikowa","idx":[0,1,2,3,4]},
