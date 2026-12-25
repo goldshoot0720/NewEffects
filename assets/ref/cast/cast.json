@@ -17022,5 +17022,82 @@
    "color": "#f05a9e",
    "portrait": 1087
   }
+ ],
+ "driveHeart": [
+  {
+   "name": "花園たえ",
+   "sheet": "drive-your-heart/cover.jpg",
+   "file": "driveHeart-0.png",
+   "intact": true,
+   "w": 172,
+   "h": 608,
+   "headX": 87,
+   "headY": 70,
+   "source": [
+    -8,
+    120
+   ],
+   "portrait": 1088
+  },
+  {
+   "name": "牛込りみ",
+   "sheet": "drive-your-heart/cover.jpg",
+   "file": "driveHeart-1.png",
+   "intact": true,
+   "w": 176,
+   "h": 591,
+   "headX": 91,
+   "headY": 68,
+   "source": [
+    138,
+    137
+   ],
+   "portrait": 1089
+  },
+  {
+   "name": "戸山香澄",
+   "sheet": "drive-your-heart/cover.jpg",
+   "file": "driveHeart-2.png",
+   "intact": true,
+   "w": 163,
+   "h": 601,
+   "headX": 72,
+   "headY": 69,
+   "source": [
+    298,
+    103
+   ],
+   "portrait": 1090
+  },
+  {
+   "name": "市ヶ谷有咲",
+   "sheet": "drive-your-heart/cover.jpg",
+   "file": "driveHeart-3.png",
+   "intact": true,
+   "w": 155,
+   "h": 652,
+   "headX": 66,
+   "headY": 75,
+   "source": [
+    436,
+    76
+   ],
+   "portrait": 1091
+  },
+  {
+   "name": "山吹沙綾",
+   "sheet": "drive-your-heart/cover.jpg",
+   "file": "driveHeart-4.png",
+   "intact": true,
+   "w": 153,
+   "h": 618,
+   "headX": 77,
+   "headY": 71,
+   "source": [
+    575,
+    110
+   ],
+   "portrait": 1092
+  }
  ]
 }

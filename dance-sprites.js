@@ -17,6 +17,7 @@
     rise: {"sheet":"idol","idx":[0,1,2,3,4]},
     helloHero: {"sheet":"casual","idx":[8,7,11,9,10]},
     loveLab: {"sheet":"loveLab","idx":[0,1,2,3,4]},
+    driveHeart: {"sheet":"driveHeart","idx":[0,1,2,3,4]},
     nijigasaki: {"sheet":"nijigasaki","idx":[0,1,2,3,4,5,6,7,8,9,10,11]},
     shinda: {"sheet":"shinda","idx":[0,1,2,3,4]},
     kochikame: {"sheet":"kochikame","idx":[0,1,2,3]},

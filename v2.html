@@ -865,6 +865,7 @@ const DEFAULT_SONGS = [
   {"id":"ilove-me","localOnly":true,"title":"I LOVE MEでいられるように [ナナヲアカリ feat. 湊あくあ]","audio":"ilove-me.mp3","subs":"ilove-me.srt","fill":"assets/ref/timings/ilove-me.json","cover":"assets/ref/ilove-me/cover.jpg","lead":0,"cast":"nanoraAqua","category":{"kind":"artist","label":"ナナヲアカリ"},"originalArtist":"ナナヲアカリ"},
   {"id":"korekara-no-someday","localOnly":true,"title":"これからのSomeday [μ's]","audio":"korekara-no-someday.mp3","subs":"korekara-no-someday.srt","fill":"assets/ref/timings/korekara-no-someday.json","cover":"assets/ref/korekara-no-someday/cover.jpg","lead":0,"cast":"mus","category":{"kind":"anime","label":"ラブライブ！"},"originalArtist":"μ's"},
   {"id":"music-start","localOnly":true,"title":"Music S.T.A.R.T!! [μ's]","audio":"music-start.mp3","subs":"music-start.srt","fill":"assets/ref/timings/music-start.json","cover":"assets/ref/music-start/cover.jpg","lead":5,"cast":"mus","category":{"kind":"artist","label":"μ's"},"originalArtist":"μ's"},
+  {"id":"drive-your-heart","localOnly":true,"title":"Drive Your Heart [Poppin'Party]","audio":"drive-your-heart.mp3","subs":"drive-your-heart.srt","fill":"assets/ref/timings/drive-your-heart.json","cover":"assets/ref/drive-your-heart/cover.jpg","lead":2,"cast":"driveHeart","category":{"kind":"artist","label":"Poppin'Party"},"originalArtist":"Poppin'Party"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -1053,6 +1054,7 @@ const LEAD_NAMES = {
   rise: ["小日向理瀬","前原純華","葉山陽和","小鷹咲希","橘雪乃"],
   helloHero: ["御社智","桜井羽月","ティーナ・メルキース","末宗祐里子","本田千尋"],
   loveLab:["倉橋莉子","真木夏緒","棚橋鈴音","榎本結子","水嶋沙依里"],
+  driveHeart:["花園たえ","牛込りみ","戸山香澄","市ヶ谷有咲","山吹沙綾"],
   nijigasaki:["上原歩夢","中須かすみ","桜坂しずく","朝香果林","宮下愛","近江彼方","優木せつ菜","エマ・ヴェルデ","天王寺璃奈","三船栞子","鐘嵐珠","ミア・テイラー"],
   shinda:["ラプラス・ダークネス","白上フブキ","猫又おかゆ","鷹嶺ルイ","大神ミオ"],
   engageKiss:["キサラ","緒方シュウ","夕桐アヤノ","シャロン・ホーリーグレイル"],
@@ -1948,7 +1950,7 @@ if(!cfgOf(firstId).localOnly) loadYouTubeApi();
 requestAnimationFrame(frame);
 </script>
 <script src="dance-rig.js"></script>
-<script src="dance-sprites.js?v=20261225-08"></script>
+<script src="dance-sprites.js?v=20261226"></script>
 <script src="dance.js"></script>
 </body>
 </html>
