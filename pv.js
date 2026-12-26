@@ -426,7 +426,10 @@ const ARTS = {
     faces: [[202, 110], [155, 320], [75, 108], [288, 125], [35, 300], [275, 330], [28, 187], [62, 238], [116, 262]]},
   // identity crisis／CaYOCO：新世紀GPXサイバーフォーミュラ SAGA 354×513 九人封面（與 Winners 同圖）；立繪沿用 cyberFormula 群組
   identityCrisis: {src: 'assets/ref/identity-crisis/cover.jpg', crop: [0, 0, 354, 513],
-    faces: [[202, 110], [155, 320], [75, 108], [288, 125], [35, 300], [275, 330], [28, 187], [62, 238], [116, 262]]}
+    faces: [[202, 110], [155, 320], [75, 108], [288, 125], [35, 300], [275, 330], [28, 187], [62, 238], [116, 262]]},
+  // I'll Come／G・GRIP：新世紀GPXサイバーフォーミュラ OP 354×513 八人封面（與 Pray 同圖）；立繪沿用 cyberFormula 群組
+  illCome: {src: 'assets/ref/ill-come/cover.jpg', crop: [0, 0, 354, 513],
+    faces: [[195, 105], [155, 310], [75, 100], [275, 118], [45, 285], [268, 320], [25, 185], [70, 220], [118, 250]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1409,6 +1412,7 @@ const SONGS = [
   {"title":"Winners","originalArtist":"G・GRIP","ver":"G・GRIP","file":"winners","audio":"winners.mp3","subs":"winners.srt","fill":"assets/ref/timings/winners.json","theme":"cyberFormula","art":"cyberFormula","lead":0,"noBike":true,"photoAspect":0.69,"featureVocals":true,"outroMontage":true,"series":"新世紀GPXサイバーフォーミュラ11","kicker":"ED","category":{"kind":"anime","label":"新世紀GPXサイバーフォーミュラ11"},"cast":[["cyberFormula",0,"","#ffd15c"],["cyberFormula",1,"","#ff8fb8"],["cyberFormula",2,"","#ffe08a"],["cyberFormula",3,"","#ff4d3d"],["cyberFormula",4,"","#ff9f43"],["cyberFormula",5,"","#35d6ff"],["cyberFormula",6,"","#7fe0c4"],["cyberFormula",7,"","#b79cf0"],["cyberFormula",8,"","#9fd8ff"]]},
   {"title":"Pray","originalArtist":"LAZY","ver":"LAZY","file":"pray","audio":"pray.mp3","subs":"pray.srt","fill":"assets/ref/timings/pray.json","theme":"cyberFormulaSin","art":"cyberFormula","lead":0,"noBike":true,"photoAspect":0.69,"featureVocals":true,"outroMontage":true,"series":"新世紀GPXサイバーフォーミュラ SIN","kicker":"OP","category":{"kind":"anime","label":"新世紀GPXサイバーフォーミュラ SIN"},"cast":[["cyberFormula",0,"","#6ea8ff"],["cyberFormula",1,"","#35e0c2"],["cyberFormula",2,"","#ffc857"],["cyberFormula",3,"","#ff4d6d"],["cyberFormula",4,"","#58dcff"],["cyberFormula",5,"","#ff9a4d"],["cyberFormula",6,"","#7c8cff"],["cyberFormula",7,"","#b9c6e8"],["cyberFormula",8,"","#ffd166"]]},
   {"title":"identity crisis","originalArtist":"CaYOCO","ver":"CaYOCO","file":"identity-crisis","audio":"identity-crisis.mp3","subs":"identity-crisis.srt","fill":"assets/ref/timings/identity-crisis.json","theme":"cyberFormula","art":"identityCrisis","lead":0,"noBike":true,"photoAspect":0.69,"featureVocals":true,"outroMontage":true,"series":"新世紀GPXサイバーフォーミュラ SAGA","kicker":"OP","category":{"kind":"anime","label":"新世紀GPXサイバーフォーミュラ SAGA"},"cast":[["cyberFormula",0,"","#ffd15c"],["cyberFormula",1,"","#ff8fb8"],["cyberFormula",2,"","#ffe08a"],["cyberFormula",3,"","#ff4d3d"],["cyberFormula",4,"","#ff9f43"],["cyberFormula",5,"","#35d6ff"],["cyberFormula",6,"","#7fe0c4"],["cyberFormula",7,"","#b79cf0"],["cyberFormula",8,"","#9fd8ff"]]},
+  {"title":"I'll Come","originalArtist":"G・GRIP","ver":"G・GRIP","file":"ill-come","audio":"ill-come.mp3","subs":"ill-come.srt","fill":"assets/ref/timings/ill-come.json","theme":"cyberFormula","art":"illCome","lead":0,"noBike":true,"photoAspect":0.69,"featureVocals":true,"outroMontage":true,"series":"新世紀GPXサイバーフォーミュラ","kicker":"OP","category":{"kind":"anime","label":"新世紀GPXサイバーフォーミュラ"},"cast":[["cyberFormula",0,"","#ffd15c"],["cyberFormula",1,"","#ff8fb8"],["cyberFormula",2,"","#ffe08a"],["cyberFormula",3,"","#ff4d3d"],["cyberFormula",4,"","#ff9f43"],["cyberFormula",5,"","#35d6ff"],["cyberFormula",6,"","#7fe0c4"],["cyberFormula",7,"","#b79cf0"],["cyberFormula",8,"","#9fd8ff"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
