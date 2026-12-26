@@ -17520,5 +17520,142 @@
    ],
    "portrait": 1119
   }
+ ],
+ "galaxyKickoff": [
+  {
+   "name": "",
+   "sheet": "across-my-world/cover.jpg",
+   "file": "galaxyKickoff-0.png",
+   "intact": true,
+   "w": 78,
+   "h": 138,
+   "headX": 38,
+   "headY": 36,
+   "source": [
+    18,
+    122
+   ],
+   "portrait": 1120
+  },
+  {
+   "name": "",
+   "sheet": "across-my-world/cover.jpg",
+   "file": "galaxyKickoff-1.png",
+   "intact": true,
+   "w": 80,
+   "h": 138,
+   "headX": 37,
+   "headY": 38,
+   "source": [
+    88,
+    162
+   ],
+   "portrait": 1121
+  },
+  {
+   "name": "",
+   "sheet": "across-my-world/cover.jpg",
+   "file": "galaxyKickoff-2.png",
+   "intact": true,
+   "w": 80,
+   "h": 135,
+   "headX": 37,
+   "headY": 38,
+   "source": [
+    188,
+    165
+   ],
+   "portrait": 1122
+  },
+  {
+   "name": "",
+   "sheet": "across-my-world/cover.jpg",
+   "file": "galaxyKickoff-3.png",
+   "intact": true,
+   "w": 80,
+   "h": 150,
+   "headX": 43,
+   "headY": 43,
+   "source": [
+    272,
+    125
+   ],
+   "portrait": 1123
+  },
+  {
+   "name": "",
+   "sheet": "across-my-world/cover.jpg",
+   "file": "galaxyKickoff-4.png",
+   "intact": true,
+   "w": 82,
+   "h": 143,
+   "headX": 32,
+   "headY": 36,
+   "source": [
+    0,
+    222
+   ],
+   "portrait": 1124
+  },
+  {
+   "name": "",
+   "sheet": "across-my-world/cover.jpg",
+   "file": "galaxyKickoff-5.png",
+   "intact": true,
+   "w": 86,
+   "h": 143,
+   "headX": 38,
+   "headY": 33,
+   "source": [
+    262,
+    222
+   ],
+   "portrait": 1125
+  },
+  {
+   "name": "",
+   "sheet": "across-my-world/cover.jpg",
+   "file": "galaxyKickoff-6.png",
+   "intact": true,
+   "w": 120,
+   "h": 218,
+   "headX": 54,
+   "headY": 48,
+   "source": [
+    38,
+    282
+   ],
+   "portrait": 1126
+  },
+  {
+   "name": "",
+   "sheet": "across-my-world/cover.jpg",
+   "file": "galaxyKickoff-7.png",
+   "intact": true,
+   "w": 154,
+   "h": 340,
+   "headX": 72,
+   "headY": 60,
+   "source": [
+    108,
+    215
+   ],
+   "portrait": 1127
+  },
+  {
+   "name": "",
+   "sheet": "across-my-world/cover.jpg",
+   "file": "galaxyKickoff-8.png",
+   "intact": true,
+   "w": 120,
+   "h": 223,
+   "headX": 56,
+   "headY": 48,
+   "source": [
+    232,
+    282
+   ],
+   "portrait": 1128
+  }
  ]
 }

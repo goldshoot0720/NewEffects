@@ -26,6 +26,7 @@
     atarashii: {"sheet":"atarashii","idx":[0,1,2,3,4]},
     partyNight: {"sheet":"partyNight","idx":[0,1,2,3,4]},
     ameNiji: {"sheet":"ameNiji","idx":[0,1,2,3,4,5,6,7]},
+    galaxyKickoff: {"sheet":"galaxyKickoff","idx":[0,1,2,3,4,5,6,7,8]},
     nijigasaki: {"sheet":"nijigasaki","idx":[0,1,2,3,4,5,6,7,8,9,10,11]},
     shinda: {"sheet":"shinda","idx":[0,1,2,3,4]},
     kochikame: {"sheet":"kochikame","idx":[0,1,2,3]},

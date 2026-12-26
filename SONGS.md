@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 376 個不同曲名、377 個可播放版本，總時長 24:16:39。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 377 個不同曲名、378 個可播放版本，總時長 24:21:12。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -380,3 +380,4 @@
 | 375 | [PARTY☆NIGHT](https://neweffects.vercel.app/pv.html?track=375) | D-POP version |
 | 376 | [雨ときどき晴れのち虹](https://neweffects.vercel.app/pv.html?track=376) | 風男塾 |
 | 377 | [人生わははっ！](https://neweffects.vercel.app/pv.html?track=377) | 風男塾 |
+| 378 | [Across my world](https://neweffects.vercel.app/pv.html?track=378) | knotlamp |
