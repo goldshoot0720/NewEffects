@@ -417,6 +417,9 @@ const ARTS = {
     faces: [[300, 468], [205, 160], [110, 362], [450, 165], [580, 372]]},
   // 雨ときどき晴れのち虹／風男塾：使用者提供的 354×445 イナズマイレブン 雷門中八人封面；立繪由 tools/register-ame-nochi-niji-cast.py 裁成圓角卡片
   ameNiji: {src: 'assets/ref/ame-nochi-niji/cover.jpg', crop: [0, 0, 354, 445],
+    faces: [[170, 45], [87, 100], [250, 95], [140, 145], [212, 175], [285, 235], [85, 255], [170, 285]]},
+  // 人生わははっ！／風男塾：使用者提供的 354×445 イナズマイレブン 雷門中八人封面（ED2 形象）；立繪沿用 ameNiji 群組
+  wahaha: {src: 'assets/ref/jinsei-wahaha/cover.jpg', crop: [0, 0, 354, 445],
     faces: [[170, 45], [87, 100], [250, 95], [140, 145], [212, 175], [285, 235], [85, 255], [170, 285]]}
 };
 const SONGS = [
@@ -1403,6 +1406,7 @@ const SONGS = [
   {"title":"D.C.4 ～新しい世界～","originalArtist":"Rin'ca","ver":"Rin'ca","file":"atarashii-sekai","audio":"atarashii-sekai.mp3","subs":"atarashii-sekai.srt","fill":"assets/ref/timings/atarashii-sekai.json","theme":"atarashii","art":"atarashii","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"D.C.4 ～ダ・カーポ4～","kicker":"OP","category":{"kind":"game","label":"D.C.4 ～ダ・カーポ4～"},"cast":[["atarashii",0,"","#b9c6e8"],["atarashii",1,"","#f28fc0"],["atarashii",2,"","#b79cf0"],["atarashii",3,"","#f2905e"],["atarashii",4,"","#7a5fb0"]]},
   {"title":"PARTY☆NIGHT","originalArtist":"真田アサミ・沢城みゆき・氷上恭子・明坂聡美・伊藤彩沙","ver":"D-POP version","file":"party-night","audio":"party-night.mp3","subs":"party-night.srt","fill":"assets/ref/timings/party-night.json","theme":"partyNight","art":"partyNight","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"デ・ジ・キャラット","kicker":"D-POP version","category":{"kind":"anime","label":"デ・ジ・キャラット"},"cast":[["partyNight",0,"でじこ","#4be08c"],["partyNight",1,"ぷちこ","#63e6ff"],["partyNight",2,"うさだ","#ffa64d"],["partyNight",3,"","#b9c6e8"],["partyNight",4,"","#ffb8d0"]]},
   {"title":"雨ときどき晴れのち虹","originalArtist":"風男塾","ver":"風男塾","file":"ame-nochi-niji","audio":"ame-nochi-niji.mp3","subs":"ame-nochi-niji.srt","fill":"assets/ref/timings/ame-nochi-niji.json","theme":"ameNiji","art":"ameNiji","lead":7,"noBike":true,"photoAspect":0.796,"featureVocals":true,"outroMontage":true,"series":"風男塾","kicker":"シングル","category":{"kind":"artist","label":"風男塾"},"cast":[["ameNiji",0,"","#ffd166"],["ameNiji",1,"","#9fd8ff"],["ameNiji",2,"","#ff8fb8"],["ameNiji",3,"","#7fe0c4"],["ameNiji",4,"","#b79cf0"],["ameNiji",5,"","#ffe07a"],["ameNiji",6,"","#ff9f7a"],["ameNiji",7,"","#7fd8ff"]]},
+  {"title":"人生わははっ！","originalArtist":"風男塾","ver":"風男塾","file":"jinsei-wahaha","audio":"jinsei-wahaha.mp3","subs":"jinsei-wahaha.srt","fill":"assets/ref/timings/jinsei-wahaha.json","theme":"wahaha","art":"wahaha","lead":7,"noBike":true,"photoAspect":0.796,"featureVocals":true,"outroMontage":true,"series":"風男塾","kicker":"ED2","category":{"kind":"artist","label":"風男塾"},"cast":[["ameNiji",0,"","#ffd166"],["ameNiji",1,"","#9fd8ff"],["ameNiji",2,"","#ff8fb8"],["ameNiji",3,"","#7fe0c4"],["ameNiji",4,"","#b79cf0"],["ameNiji",5,"","#ffe07a"],["ameNiji",6,"","#ff9f7a"],["ameNiji",7,"","#7fd8ff"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1621,7 +1625,9 @@ const THEMES = {
   // PARTY☆NIGHT (D-POP Version)：午夜派對的霓虹桃紅、電光青與跑馬燈金，呼應封面的粉彩角色與霓虹標題
   partyNight: {sky: ['#ff5fa2', '#4fe3ff', '#ffd166'], pastel: ['#fff2fa', '#fff8e6'], accent: '#ff5fa2', accent2: '#4fe3ff', cool: '#9d7bff', deep: '#2a1260', particle: 'spark'},
   // 雨ときどき晴れのち虹／風男塾：雨雲藍轉為晴空與陽光金，雨滴點點落下後綻放彩虹
-  ameNiji: {sky: ['#1a4a7a', '#6fc3ee', '#ffe6a8'], pastel: ['#f2faff', '#fff4e2'], accent: '#ffb84d', accent2: '#ff7aa8', cool: '#7fd8ff', deep: '#0e2b52', particle: 'dot'}
+  ameNiji: {sky: ['#1a4a7a', '#6fc3ee', '#ffe6a8'], pastel: ['#f2faff', '#fff4e2'], accent: '#ffb84d', accent2: '#ff7aa8', cool: '#7fd8ff', deep: '#0e2b52', particle: 'dot'},
+  // 人生わははっ！／風男塾：球場草坪綠、晴空藍與陽光金，呼應「步いてゆこうぜ」的明亮節奏
+  wahaha: {sky: ['#1d6c9e', '#5ce1ff', '#ffd166'], pastel: ['#f2fbff', '#fff8e6'], accent: '#ffb84d', accent2: '#4be08c', cool: '#5ce1ff', deep: '#0b2b4a', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

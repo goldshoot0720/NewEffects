@@ -178,7 +178,7 @@ neweffects
 
 ## 歌曲清單
 
-**共 376 個可播放版本，涵蓋 375 個不同曲名，總時長 24:12:24。** 各版本按播放器的分類與曲目順序編為 01–376，點選歌名即可播放。
+**共 377 個可播放版本，涵蓋 376 個不同曲名，總時長 24:16:39。** 各版本按播放器的分類與曲目順序編為 01–377，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -559,6 +559,7 @@ neweffects
 | 374 | [恋はア・ラ・モード](https://neweffects.vercel.app/pv.html?track=374) | 尾丸ポルカ カバー |
 | 375 | [PARTY☆NIGHT](https://neweffects.vercel.app/pv.html?track=375) | D-POP version |
 | 376 | [雨ときどき晴れのち虹](https://neweffects.vercel.app/pv.html?track=376) | 風男塾 |
+| 377 | [人生わははっ！](https://neweffects.vercel.app/pv.html?track=377) | 風男塾 |
 
 ```bash
 ./serve.sh
