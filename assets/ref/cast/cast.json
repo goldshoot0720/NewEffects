@@ -17321,5 +17321,82 @@
    ],
    "portrait": 1106
   }
+ ],
+ "partyNight": [
+  {
+   "name": "でじこ",
+   "sheet": "party-night/cover.jpg",
+   "file": "partyNight-0.png",
+   "intact": true,
+   "w": 254,
+   "h": 282,
+   "headX": 68,
+   "headY": 108,
+   "source": [
+    232,
+    360
+   ],
+   "portrait": 1107
+  },
+  {
+   "name": "ぷちこ",
+   "sheet": "party-night/cover.jpg",
+   "file": "partyNight-1.png",
+   "intact": true,
+   "w": 270,
+   "h": 263,
+   "headX": 155,
+   "headY": 88,
+   "source": [
+    50,
+    72
+   ],
+   "portrait": 1108
+  },
+  {
+   "name": "うさだ",
+   "sheet": "party-night/cover.jpg",
+   "file": "partyNight-2.png",
+   "intact": true,
+   "w": 237,
+   "h": 275,
+   "headX": 102,
+   "headY": 77,
+   "source": [
+    8,
+    285
+   ],
+   "portrait": 1109
+  },
+  {
+   "name": "",
+   "sheet": "party-night/cover.jpg",
+   "file": "partyNight-3.png",
+   "intact": true,
+   "w": 192,
+   "h": 250,
+   "headX": 112,
+   "headY": 67,
+   "source": [
+    338,
+    98
+   ],
+   "portrait": 1110
+  },
+  {
+   "name": "",
+   "sheet": "party-night/cover.jpg",
+   "file": "partyNight-4.png",
+   "intact": true,
+   "w": 240,
+   "h": 320,
+   "headX": 100,
+   "headY": 92,
+   "source": [
+    480,
+    280
+   ],
+   "portrait": 1111
+  }
  ]
 }

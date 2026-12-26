@@ -411,7 +411,10 @@ const ARTS = {
     faces: [[440, 230]]},
   // D.C.4 ～新しい世界～／Rin'ca：官方 OP 主視覺（1264×711 五人）；立繪由 tools/register-atarashii-sekai-cast.py 裁成圓角卡片
   atarashii: {src: 'assets/ref/atarashii-sekai/cover.jpg', crop: [0, 0, 1264, 711],
-    faces: [[68, 70], [406, 64], [440, 292], [318, 570], [848, 350]]}
+    faces: [[68, 70], [406, 64], [440, 292], [318, 570], [848, 350]]},
+  // PARTY☆NIGHT (D-POP Version)／真田アサミ・沢城みゆき・氷上恭子・明坂聡美・伊藤彩沙：官方 720×720 五人封面；立繪由 tools/register-party-night-cast.py 裁成圓角卡片
+  partyNight: {src: 'assets/ref/party-night/cover.jpg', crop: [0, 0, 720, 720],
+    faces: [[300, 468], [205, 160], [110, 362], [450, 165], [580, 372]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1395,6 +1398,7 @@ const SONGS = [
   {"title":"ケロッ!とマーチ","originalArtist":"ケロロ小隊","ver":"るる＆フリモメン（SynthV）","file":"kerotto-march","audio":"kerotto-march.mp3","subs":"kerotto-march.srt","fill":"assets/ref/timings/kerotto-march.json","theme":"makeine","art":"kerotto","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ケロロ軍曹","kicker":"OP カバー","category":{"kind":"anime","label":"ケロロ軍曹"},"cast":[["kerotto",0,"るる","#b0a4e8"],["kerotto",1,"フリモメン","#6a6a7a"]]},
   {"title":"恋はア・ラ・モード","originalArtist":"東京ミュウミュウ","ver":"尾丸ポルカ カバー","file":"koi-wa-a-la-mode","audio":"koi-wa-a-la-mode.mp3","subs":"koi-wa-a-la-mode.srt","fill":"assets/ref/timings/koi-wa-a-la-mode.json","theme":"alaMode","art":"alaMode","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"東京ミュウミュウ","kicker":"ED カバー","category":{"kind":"anime","label":"東京ミュウミュウ"},"cast":[["alaMode",0,"尾丸ポルカ","#e8455a"]]},
   {"title":"D.C.4 ～新しい世界～","originalArtist":"Rin'ca","ver":"Rin'ca","file":"atarashii-sekai","audio":"atarashii-sekai.mp3","subs":"atarashii-sekai.srt","fill":"assets/ref/timings/atarashii-sekai.json","theme":"atarashii","art":"atarashii","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"D.C.4 ～ダ・カーポ4～","kicker":"OP","category":{"kind":"game","label":"D.C.4 ～ダ・カーポ4～"},"cast":[["atarashii",0,"","#b9c6e8"],["atarashii",1,"","#f28fc0"],["atarashii",2,"","#b79cf0"],["atarashii",3,"","#f2905e"],["atarashii",4,"","#7a5fb0"]]},
+  {"title":"PARTY☆NIGHT","originalArtist":"真田アサミ・沢城みゆき・氷上恭子・明坂聡美・伊藤彩沙","ver":"D-POP version","file":"party-night","audio":"party-night.mp3","subs":"party-night.srt","fill":"assets/ref/timings/party-night.json","theme":"partyNight","art":"partyNight","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"デ・ジ・キャラット","kicker":"D-POP version","category":{"kind":"anime","label":"デ・ジ・キャラット"},"cast":[["partyNight",0,"でじこ","#4be08c"],["partyNight",1,"ぷちこ","#63e6ff"],["partyNight",2,"うさだ","#ffa64d"],["partyNight",3,"","#b9c6e8"],["partyNight",4,"","#ffb8d0"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1609,7 +1613,9 @@ const THEMES = {
   // 恋はア・ラ・モード／尾丸ポルカ（cover）：草莓鮮奶油與馬戲團紅白的甜點粉，配黑膠的深莓色
   alaMode: {sky: ['#ff9ec4', '#ffd3e2', '#fff3d6'], pastel: ['#fff7fb', '#ffeef4'], accent: '#ff4f7d', accent2: '#ffc247', cool: '#8fe0d0', deep: '#7a1f3d', particle: 'spark'},
   // D.C.4 ～新しい世界～／Rin'ca：初音島的晴空藍與櫻花粉，新世界的嫩芽綠點綴
-  atarashii: {sky: ['#2f8fe0', '#8fd3ff', '#ffd9ec'], pastel: ['#f2fbff', '#fff0f7'], accent: '#ff7fb0', accent2: '#7fe0c4', cool: '#6fc8f0', deep: '#1b3f8c', particle: 'petal'}
+  atarashii: {sky: ['#2f8fe0', '#8fd3ff', '#ffd9ec'], pastel: ['#f2fbff', '#fff0f7'], accent: '#ff7fb0', accent2: '#7fe0c4', cool: '#6fc8f0', deep: '#1b3f8c', particle: 'petal'},
+  // PARTY☆NIGHT (D-POP Version)：午夜派對的霓虹桃紅、電光青與跑馬燈金，呼應封面的粉彩角色與霓虹標題
+  partyNight: {sky: ['#ff5fa2', '#4fe3ff', '#ffd166'], pastel: ['#fff2fa', '#fff8e6'], accent: '#ff5fa2', accent2: '#4fe3ff', cool: '#9d7bff', deep: '#2a1260', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

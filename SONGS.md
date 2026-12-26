@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 373 個不同曲名、374 個可播放版本，總時長 24:02:20。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 374 個不同曲名、375 個可播放版本，總時長 24:07:37。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -377,3 +377,4 @@
 | 372 | [影響力∞アイドル](https://neweffects.vercel.app/pv.html?track=372) | MARUMOCHI from HoneyWorks × ハコニワリリィ |
 | 373 | [ケロッ!とマーチ](https://neweffects.vercel.app/pv.html?track=373) | るる＆フリモメン（SynthV） |
 | 374 | [恋はア・ラ・モード](https://neweffects.vercel.app/pv.html?track=374) | 尾丸ポルカ カバー |
+| 375 | [PARTY☆NIGHT](https://neweffects.vercel.app/pv.html?track=375) | D-POP version |

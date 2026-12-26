@@ -178,7 +178,7 @@ neweffects
 
 ## 歌曲清單
 
-**共 374 個可播放版本，涵蓋 373 個不同曲名，總時長 24:02:20。** 各版本按播放器的分類與曲目順序編為 01–374，點選歌名即可播放。
+**共 375 個可播放版本，涵蓋 374 個不同曲名，總時長 24:07:37。** 各版本按播放器的分類與曲目順序編為 01–375，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -557,6 +557,7 @@ neweffects
 | 372 | [影響力∞アイドル](https://neweffects.vercel.app/pv.html?track=372) | MARUMOCHI from HoneyWorks × ハコニワリリィ |
 | 373 | [ケロッ!とマーチ](https://neweffects.vercel.app/pv.html?track=373) | るる＆フリモメン（SynthV） |
 | 374 | [恋はア・ラ・モード](https://neweffects.vercel.app/pv.html?track=374) | 尾丸ポルカ カバー |
+| 375 | [PARTY☆NIGHT](https://neweffects.vercel.app/pv.html?track=375) | D-POP version |
 
 ```bash
 ./serve.sh
