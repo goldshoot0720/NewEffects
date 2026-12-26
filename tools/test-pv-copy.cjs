@@ -6,7 +6,7 @@ const base = process.argv[2] || 'http://127.0.0.1:18631'
 async function test(browser) {
   const page = await browser.newPage({ permissions: ['clipboard-read', 'clipboard-write'] })
   page.setDefaultTimeout(5000)
-  await page.goto(base + '/pv.html?track=169', { waitUntil: 'domcontentloaded' })
+  await page.goto(base + '/pv.html?track=174', { waitUntil: 'domcontentloaded' })
   const copy = page.getByRole('button', { name: '複製歌名' })
   await copy.press('Enter')
   await page.getByRole('status').filter({ hasText: '已複製歌名' }).waitFor()

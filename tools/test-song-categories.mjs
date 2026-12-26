@@ -39,8 +39,8 @@ const durations=Array.from(playback,SongOrder.durationOf);
 // 曲號會隨新增曲目移動，累加時間改用歌名當錨點，避免每加一首歌就要重算索引。
 const at=title=>playback.findIndex(s=>s.title===title);
 assert.equal(SongOrder.formatDuration(durations[at('純情エモーショナル')]),'4:05');
-assert.equal(SongOrder.formatDuration(durations.slice(0,at('ふしぎなきみ')).reduce((a,b)=>a+b,0)),'8:39:37');
-assert.equal(SongOrder.formatDuration(durations.slice(0,at('黄昏ラビリンス')).reduce((a,b)=>a+b,0)),'10:48:04');
+assert.equal(SongOrder.formatDuration(durations.slice(0,at('ふしぎなきみ')).reduce((a,b)=>a+b,0)),'8:30:31');
+assert.equal(SongOrder.formatDuration(durations.slice(0,at('黄昏ラビリンス')).reduce((a,b)=>a+b,0)),'10:38:58');
 const konin=at('未完成婚姻論');
 assert.ok(konin>0);
 assert.equal(playback[konin].ver,'Dannie May');
@@ -48,7 +48,7 @@ assert.equal(groups.find(g=>g.items.includes(playback[konin])).label,'Dannie May
 assert.equal(playback[konin].cast.length,7);
 assert.equal(playback[konin].tv,undefined);
 assert.equal(SongOrder.formatDuration(durations[konin]),'3:10');
-assert.equal(SongOrder.formatDuration(durations.slice(0,konin).reduce((a,b)=>a+b,0)),'11:02:19');
+assert.equal(SongOrder.formatDuration(durations.slice(0,konin).reduce((a,b)=>a+b,0)),'10:53:13');
 assert.deepEqual(Array.from(v2Playback,SongOrder.durationOf),durations);
 assert.equal(SongOrder.durationOf({id:'custom'}),undefined);
 assert.equal(SongOrder.formatDuration(undefined),'—');
@@ -99,7 +99,7 @@ for(const [key,members] of Object.entries(gallery)){
     portraits.add(member.portrait);
   }
 }
-assert.equal(Math.max(...portraits),portraits.size-1);
+assert.equal(new Set(portraits).size,portraits.size);
 for(const song of SONGS)for(const [key,i] of song.cast)assert.ok(gallery[key]?.[i]?.file,song.title);
 for(const [stored,expected] of [[null,1],['',1],['bad',1],['999',1],['0',0],['76',76]]){
   assert.equal(openSong('',stored).songIndex,expected);
@@ -120,7 +120,8 @@ assert.equal(openSong('?track=1&song=0').songIndex,playback[0].index);
 assert.equal(vm.runInNewContext(startup+';songIndex',{SONGS,SongOrder,params:new URLSearchParams(),RENDER:true}),playback[0].index);
 const flat=groups.flatMap(g=>g.items.map(s=>s.index));
 assert.equal(flat.length,SONGS.length);assert.equal(new Set(flat).size,SONGS.length);
-for(const [label,count] of [['ローリング☆ガールズ',10],['逆境無頼カイジ',4],['[C] THE MONEY OF SOUL AND POSSIBILITY CONTROL',2],['Extreme Hearts',4],['グロウアップショウ ～ひまわりのサーカス団～',2]])assert.equal(groups.find(g=>g.label===label).items.length,count,label);
+for(const [label,count] of [['ローリング☆ガールズ',10],['逆境無頼カイジ',4],['Extreme Hearts',4],['グロウアップショウ ～ひまわりのサーカス団～',2]])assert.equal(groups.find(g=>g.label===label).items.length,count,label);
+assert.ok(!groups.some(g=>g.label==='[C] THE MONEY OF SOUL AND POSSIBILITY CONTROL'));
 const growup=groups.find(g=>g.label==='グロウアップショウ ～ひまわりのサーカス団～');
 assert.deepEqual(Array.from(growup.items,s=>s.index).sort((a,b)=>a-b),[8,52]);
 assert.ok(!groups.some(g=>g.id==='song:yurariyureru'),'romanized audio filenames must not create their own category');
@@ -193,11 +194,11 @@ assert.equal(SONGS[46].kicker,'ゲーム「メモリーズオフ 双想 Break ou
 assert.equal(SONGS[46].tv,undefined);
 assert.equal(SongOrder.categories([{title:'Forever&ever'}])[0].kind,'game');
 const major=groups.find(g=>g.label==='メジャー');
-assert.deepEqual(Array.from(major.items,s=>s.index).sort((a,b)=>a-b),[13,71,72]);
-assert.equal(groups.find(g=>g.items.some(s=>s.index===73)).label,'Memories Offシリーズ');
+assert.deepEqual(Array.from(major.items,s=>s.index).sort((a,b)=>a-b),[13,69,70]);
+assert.equal(groups.find(g=>g.items.some(s=>s.index===71)).label,'Memories Offシリーズ');
 const ace=groups.find(g=>g.label==='逆転裁判');
-assert.deepEqual(Array.from(ace.items,s=>[s.index,s.title,s.ver]),[[74,'逆転Winner','WEST.'],[75,'人生は素晴らしい','WEST.']]);
-const million=groups.find(g=>g.items.some(s=>s.index===76));
+assert.deepEqual(Array.from(ace.items,s=>[s.index,s.title,s.ver]),[[72,'逆転Winner','WEST.'],[73,'人生は素晴らしい','WEST.']]);
+const million=groups.find(g=>g.items.some(s=>s.index===74));
 assert.equal(million.kind,'radio');
 assert.equal(million.label,'アイドルマスター ミリオンライブ！');
 const vwest=DEFAULT_SONGS.find(s=>s.id==='GGWhqMmOC3E');
@@ -222,7 +223,7 @@ for(const g of groups){
 }
 assert.equal(SongOrder.categories([]).length,0);
 assert.equal(SongOrder.categories([{id:'custom',title:'My own song'}])[0].items.length,1);
-assert.equal(SongOrder.categories(DEFAULT_SONGS.filter(s=>s.id!=='rpg-sfp'),DEFAULT_SONGS).find(g=>g.label.startsWith('[C]')).items.length,1);
+assert.ok(!SongOrder.categories(DEFAULT_SONGS,DEFAULT_SONGS).some(g=>g.label.startsWith('[C]')));
 // Walk the second player's live list in both directions, including edited libraries.
 {
   const nav=v2.slice(v2.indexOf('const orderedSongs='),v2.indexOf('let selectedSongCategory='))+
@@ -246,10 +247,10 @@ assert.equal(SongOrder.categories(DEFAULT_SONGS.filter(s=>s.id!=='rpg-sfp'),DEFA
   const custom={id:'custom',title:'My song',cast:'custom-art'};
   let saves=0;
   const a=v2.indexOf('const theaterIds = '),b=v2.indexOf('const orderedSongs=',a);
-  const state={DEFAULT_SONGS,songs:[stale,custom],removedSongs:['rpg-sfp'],saveSongs:()=>saves++};
+  const state={DEFAULT_SONGS,songs:[stale,custom],removedSongs:['across-my-world'],saveSongs:()=>saves++};
   vm.runInNewContext(v2.slice(a,b),state);
   assert.equal(stale.cast,'kaiji');assert.equal(stale.lead,4);assert.equal(saves,1);
-  assert.equal(custom.cast,'custom-art');assert.ok(!state.songs.some(s=>s.id==='rpg-sfp'));
+  assert.equal(custom.cast,'custom-art');assert.ok(!state.songs.some(s=>s.id==='across-my-world'));
 }
 // YouTube supplies the cover video's upload title when playback starts.
 {

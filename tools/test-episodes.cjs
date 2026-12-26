@@ -9,7 +9,7 @@ const films = vm.runInNewContext(
 const episodes = Object.entries(films).filter(([, f]) => f.track)
 assert.deepEqual(
   episodes.map(([, f]) => f.track),
-  [46, 50, 54, 58, 62, 66, 70, 74],
+  [44, 48, 52, 56, 60, 64, 68, 72],
 )
 const at = (s) => s.split(/[:,]/).reduce((t, n, i) => (i === 3 ? t + Number(n) / 1000 : t * 60 + Number(n)), 0)
 for (const [id, film] of episodes) {

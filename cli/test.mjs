@@ -16,11 +16,11 @@ function run(...args) {
 test('search uses public track numbers, titles and artists', () => {
   const result = run('search', 'reason why');
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /308.*Love\? Reason why!!.*鈴木このみ/);
+  assert.match(result.stdout, /306.*Love\? Reason why!!.*鈴木このみ/);
 });
 
 test('a seek plays the two matching bilingual lines in order without replaying the intro', () => {
-  const result = run('play', '308', '--from', '0:11', '--duration', '1.8', '--volume', '0');
+  const result = run('play', '306', '--from', '0:11', '--duration', '1.8', '--volume', '0');
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /光が走った.*一道光閃過.*始まりの合図だったの.*是開始的信號嗎/s);
   assert.doesNotMatch(result.stdout, /稲妻|\x1b/);
@@ -36,13 +36,13 @@ test('CLI rejects invalid numbers, excessive volume and times outside the song b
 test('catalog and captions cover every recording, with a 250 ms pre-roll and no early switch over vocals', async () => {
   const {songs, lyrics} = await import('./source.mjs');
   const {currentCue, sungText} = await import('./view.mjs');
-  const lines = lyrics(songs[307]);
+  const lines = lyrics(songs[305]);
   assert.equal(currentCue(lines,10.8), null);
   assert.equal(sungText(currentCue(lines,11), 11), '光');
   assert.equal(sungText(currentCue(lines,11.50), 11.50), '光が');
   assert.equal(currentCue(lines,12.07).text, '光が走った');
   assert.equal(currentCue(lines,12.09).text, '始まりの合図だったの');
-  assert.equal(songs.length, 378);
+  assert.equal(songs.length, 376);
   let total = 0;
   for (const [i, song] of songs.entries()) {
     assert.equal(song.number, i + 1);
@@ -54,7 +54,7 @@ test('catalog and captions cover every recording, with a 250 ms pre-roll and no 
       assert.ok(cue.starts.length > 0);
     }
   }
-  assert.equal(total, 16760);
+  assert.equal(total, 16684);
 });
 
 test('running without a terminal gives usable help, list works without audio hardware', () => {
@@ -98,7 +98,7 @@ test('arrow keys navigate categories and scroll the list, Enter chooses the high
   assert.equal((await selected).song.id, 'plumbing');
   assert.equal(input.isRaw, false);
   const result = selectSong(sections, null, input, output);
-  input.write('\r308\r');
+  input.write('\r306\r');
   assert.equal((await result).song.title, 'Love? Reason why!!');
 });
 
@@ -107,7 +107,7 @@ test('PV menu drills into the five main categories, their works and the original
   const {selectSong, categories} = await import('./menu.mjs');
   const kinds = categories(songs);
   assert.deepEqual(kinds.map(k => [k.title, k.items.length, k.children.length]), [
-    ['動畫',255,98], ['遊戲',25,7], ['廣播',1,1], ['歌手',61,32], ['獨立歌曲',36,9]
+    ['動畫',253,97], ['遊戲',25,7], ['廣播',1,1], ['歌手',61,32], ['獨立歌曲',36,9]
   ]);
   const numbers = kinds.flatMap(k => k.children.flatMap(work => work.items.map(s => s.number)));
   assert.deepEqual(numbers.sort((a,b) => a-b), Array.from(songs, s => s.number));
@@ -133,21 +133,21 @@ test('PV menu drills into the five main categories, their works and the original
   const next = selectSong(sections, choice, input, output);
   assert.match(screen, /› +2 +4:43 +HELLO HERO/);
   input.write(left + left + down.repeat(3) + '\r' + down.repeat(2) + '\r');
-  assert.match(screen, /Dannie May.*176.*未完成婚姻論/s);
+  assert.match(screen, /Dannie May.*174.*未完成婚姻論/s);
   input.write('\r');
-  assert.equal((await next).song.number, 176);
+  assert.equal((await next).song.number, 174);
 
   const allAnime = selectSong(sections, null, input, output);
   input.write('\r\r\x1b[A\r' + down.repeat(4) + '\r');
   const anime = await allAnime;
-  assert.equal(anime.items.length, 255);
+  assert.equal(anime.items.length, 253);
   assert.equal(anime.song.number, 6); // #5 is a game, not an anime.
 
   const searched = selectSong(sections, null, input, output);
   input.write('\rさばげぶ');
-  assert.match(screen, /341.*ぴてぃぱてぃサバイバード/);
+  assert.match(screen, /339.*ぴてぃぱてぃサバイバード/);
   input.write('\r');
-  assert.equal((await searched).song.number, 341);
+  assert.equal((await searched).song.number, 339);
 });
 
 test('a raw Esc returns from the theater before the next arrow key', async () => {
@@ -216,7 +216,7 @@ test('Esc goes up one level, Q exits from any screen', async () => {
   assert.equal(input.isRaw, false);
 });
 
-test('wraps 1 ↔ 378, 1 ↔ 18, and filtered results without changing track numbers', async () => {
+test('wraps 1 ↔ 376, 1 ↔ 18, and filtered results without changing track numbers', async () => {
   const {PassThrough} = await import('node:stream');
   const {buildSections, selectSong, selectLanguage} = await import('./menu.mjs');
   const lib = await import('./source.mjs');
@@ -227,11 +227,11 @@ test('wraps 1 ↔ 378, 1 ↔ 18, and filtered results without changing track num
   const sections = buildSections(lib), up='\x1b[A', down='\x1b[B';
   const songs = selectSong(sections, null, input, output);
   input.write('\r'+up+'\r'+up);
-  assert.match(screen, /378 \/ 378.*› 378.*Across my world/s);
+  assert.match(screen, /376 \/ 376.*› 376.*Across my world/s);
   input.write(down);
-  assert.match(screen, /1 \/ 378.*› +1 +4:57 +SUNRISE/s);
+  assert.match(screen, /1 \/ 376.*› +1 +4:57 +SUNRISE/s);
   input.write('34'+up);
-  assert.match(screen, /› 349 +4:26 +誰彼スクランブル/);
+  assert.match(screen, /› 349 +4:32 +Best FriendS/);
   input.write(down+'\r');
   assert.equal((await songs).song.number, 34);
   const novel = selectSong(sections, null, input, output);
@@ -315,11 +315,11 @@ test('full-width numbers work for direct playback and reading as well as search'
 });
 
 test('search accepts public numbers, full-width input and spacing variations', () => {
-  for (const value of ['308', '３０８', 'love?reasonwhy!!']) {
-    assert.match(run('search', value).stdout, /^ *308 +3:57 +Love\? Reason why!!/);
+  for (const value of ['306', '３０６', 'love?reasonwhy!!']) {
+    assert.match(run('search', value).stdout, /^ *306 +3:57 +Love\? Reason why!!/);
   }
-  assert.match(run('search','DannieMay').stdout, /176.*未完成婚姻論/);
-  assert.match(run('search','65535').stdout, /151.*65535/);
+  assert.match(run('search','DannieMay').stdout, /174.*未完成婚姻論/);
+  assert.match(run('search','65535').stdout, /149.*65535/);
 });
 
 test('text search keeps its playback queue and selection, number jumps keep the full queue', async () => {
@@ -333,16 +333,16 @@ test('text search keeps its playback queue and selection, number jumps keep the 
   const selection = selectSong(sections, null, input, output);
   input.write('\r水電' + '\x1b[B'.repeat(3) + '\r');
   const choice = await selection;
-  assert.equal(choice.song.number, 61);
-  assert.deepEqual(Array.from(choice.items, s=>s.number), [58,59,60,61,70,71,72,73]);
+  assert.equal(choice.song.number, 59);
+  assert.deepEqual(Array.from(choice.items, s=>s.number), [56,57,58,59,68,69,70,71]);
   const resume = selectSong(sections, {...choice, song:choice.items[4]}, input, output);
-  assert.match(screen, /5 \/ 8.*搜尋  水電.*› +70 /s);
+  assert.match(screen, /5 \/ 8.*搜尋  水電.*› +68 /s);
   input.emit('keypress', '\x1b', {name:'escape'});
   assert.match(screen, /主分類/);
-  input.write('３０８\r');
+  input.write('３０６\r');
   const jump = await resume;
-  assert.equal(jump.song.number, 308);
-  assert.equal(jump.items.length, 378);
+  assert.equal(jump.song.number, 306);
+  assert.equal(jump.items.length, 376);
 });
 
 test('playback failures support retry, back and quit without leaving stale key listeners', async () => {

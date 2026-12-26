@@ -278,9 +278,6 @@ const ARTS = {
   // 逆境無頼カイジ：白底八人立繪由 tools/cutout-kaiji.py 去背並拼成群像
   kaiji: {src: 'assets/ref/kaiji-group.png', crop: [0, 0, 1920, 1080],
     faces: [[114, 282], [332, 284], [535, 287], [762, 287], [990, 291], [1212, 290], [1434, 285], [1733, 291]]},
-  // マトリョーシカ：黑底九人立繪由 tools/cutout-matryoshka.py 去背並拼成群像
-  matryoshka: {src: 'assets/ref/matryoshka-group.png', crop: [0, 0, 1920, 1080],
-    faces: [[300, 300], [530, 300], [740, 300], [960, 300], [1180, 300], [1390, 300], [1570, 300], [1740, 300]]},
   // INSIDE IDENTITY：使用者提供的封面（紅底撕紙邊），四人立繪由 tools/cutout-inside.py 從透明人物圖切出
   inside: {src: 'assets/ref/inside-identity/cover.jpg', crop: [0, 0, 1279, 720],
     faces: [[293, 147], [521, 146], [758, 79], [1013, 130]]},
@@ -670,14 +667,6 @@ const SONGS = [
   {title:'CからはじまるABC', ver:'忘れらんねえよ', file:'CからはじまるABC', subs:'CからはじまるABC.srt', fill:'assets/ref/timings/c-kara-hajimaru-abc.json', theme:'abc', art:'kaiji', lead:0, noBike:true,
    series:'忘れらんねえよ',
    cast:[['kaiji',4,'伊藤開司','#5c8fd6'],['kaiji',0,'船井','#7a8ab0'],['kaiji',1,'遠藤勇次','#8a8070'],['kaiji',2,'古畑','#3f5fa0'],['kaiji',3,'北見','#5a8a4a'],['kaiji',5,'石田','#b04a4a'],['kaiji',6,'大槻','#8a4a8a'],['kaiji',7,'兵藤和尊','#2a5aa8']]},
-  {title:'マトリョーシカ', ver:'NICO Touches the Walls', file:'マトリョーシカ', subs:'マトリョーシカ.srt', fill:'assets/ref/timings/matryoshka.json', theme:'matryoshka', art:'matryoshka', lead:0, noBike:true,
-   series:'[C]', tv:'[C] - THE MONEY OF SOUL AND POSSIBILITY CONTROL', kicker:'OPテーマ',
-   cast:[['matryoshka',3,'余賀公磨','#5c8fd6'],['matryoshka',0,'井稲田','#8a7a5a'],['matryoshka',1,'真坂本','#c04a6a'],['matryoshka',2,'真朱','#d63a3a'],
-         ['matryoshka',4,'三國壮一郎','#3a3a5a'],['matryoshka',5,'Q','#7ad0c0'],['matryoshka',6,'生田羽奈日','#b8a0d8'],['matryoshka',7,'ジェニファー','#d8d0a8'],['matryoshka',8,'竹田崎重臣','#7a9a4a']]},
-  {title:'RPG', ver:'School Food Punishment', file:'RPG', subs:'RPG.srt', fill:'assets/ref/timings/rpg-sfp.json', theme:'rpg', art:'matryoshka', lead:0, noBike:true,
-   series:'[C]', tv:'[C] - THE MONEY OF SOUL AND POSSIBILITY CONTROL', kicker:'EDテーマ',
-   cast:[['matryoshka',3,'余賀公磨','#5c8fd6'],['matryoshka',0,'井稲田','#8a7a5a'],['matryoshka',1,'真坂本','#c04a6a'],['matryoshka',2,'真朱','#d63a3a'],
-         ['matryoshka',4,'三國壮一郎','#3a3a5a'],['matryoshka',5,'Q','#7ad0c0'],['matryoshka',6,'生田羽奈日','#b8a0d8'],['matryoshka',7,'ジェニファー','#d8d0a8'],['matryoshka',8,'竹田崎重臣','#7a9a4a']]},
   {title:'月の爆撃機', ver:'THE ROLLING GIRLS', file:'月の爆撃機', subs:'月の爆撃機.srt', fill:'assets/ref/timings/tsuki-bakugeki.json', theme:'bakugeki', art:'rolling', lead:0, noBike:true,
    series:'ローリング☆ガールズ', tv:'ローリング☆ガールズ', kicker:'挿入歌',
    cast:[['rolling',0,'森友望未','#9db06a'],['rolling',3,'御園千綾','#f0a8c0'],['rolling',2,'響逢衣','#e08a5a'],['rolling',1,'小坂結季奈','#9fb8c8']]},
@@ -1455,9 +1444,7 @@ const THEMES = {
   chase:    {sky: ['#03040e', '#102a63', '#41d8ff'], pastel: ['#eaf8ff', '#c9e6ff'], accent: '#41e0ff', accent2: '#ff3d9a', cool: '#8b6bff', deep: '#02030a', particle: 'spark'},
   // CからはじまるABC：日式搖滾的晴天色，奶油黃到橙紅，配青綠點綴
   abc:      {sky: ['#1d2a52', '#f0a03a', '#ffe9a8'], pastel: ['#fffdf3', '#ffe6b8'], accent: '#ff8a2b', accent2: '#e8402f', cool: '#3fc7b4', deep: '#231a12', particle: 'spark'},
-  // マトリョーシカ：俄羅斯娃娃的深紫與暗紅，一層層剝開的冷光
-  matryoshka: {sky: ['#07060e', '#2a1038', '#8e1f3a'], pastel: ['#f3e9f0', '#d8bfd4'], accent: '#e0447a', accent2: '#8f6bff', cool: '#6fd0e0', deep: '#050409', particle: 'star'},
-  // RPG：遊戲畫面的深藍到霓虹青，配洋紅的箭頭與血條
+  // 遊戲畫面的深藍到霓虹青，配洋紅的箭頭與血條
   rpg:      {sky: ['#050a1e', '#123a6e', '#5ff0e0'], pastel: ['#eafcff', '#c8e8ff'], accent: '#3ff0c8', accent2: '#ff4fa8', cool: '#7d8cff', deep: '#03061a', particle: 'spark'},
   // 月の爆撃機：深夜的鈷藍與銀白月光，配警示紅
   bakugeki: {sky: ['#03040f', '#12244a', '#cfd8ea'], pastel: ['#eef2fa', '#cfd8e8'], accent: '#dfe8f5', accent2: '#d8323a', cool: '#6f8fd8', deep: '#02030a', particle: 'star'},
@@ -1866,9 +1853,6 @@ const CHARACTER_GROUPS = tinyCastGroups() || (song.cast[0][0] === 'anaru'
   // Chase the Light!／CからはじまるABC：原本沿用那張九人合圖，人物在圖裡本來就互相重疊，
   // 人物 PV 只看得到中間擠成一團（還被標成 1 MEMBERS）。改用カイジ那組已切好的八張精靈排排站。
   ? [{sheet:'kaiji', title:'逆境無頼カイジ · 八人', src:'assets/ref/kaiji-group.png', colors:['#1a1a22','#e8b45a'], count:8, solo:true, lineup:true}]
-  : song.cast[0][0] === 'matryoshka'
-  // マトリョーシカ：黑底九人立繪已切成九張獨立精靈
-  ? [{sheet:'matryoshka', title:'マトリョーシカ · 九人', src:'assets/ref/matryoshka-group.png', colors:['#1a0a1e','#e0447a'], count:9, solo:true, lineup:true}]
   : song.cast[0][0] === 'kaiji'
   // 逆境無頼カイジ：OP/ED 共用同一組八人官方立繪
   ? [{sheet:'kaiji', title:'逆境無頼カイジ · 八人', src:'assets/ref/kaiji-group.png', colors:['#1a1a22','#e8b45a'], count:8, solo:true, lineup:true}]

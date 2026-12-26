@@ -13,7 +13,7 @@ args=ap.parse_args()
 js="""const fs=require('fs'),vm=require('vm');const read=(file,key)=>{const s=fs.readFileSync(file,'utf8'),a=s.indexOf('const '+key+' = ['),b=s.indexOf('\\n];',a);return vm.runInNewContext(s.slice(a,b+3)+';'+key)};console.log(JSON.stringify({pv:read('pv.js','SONGS'),v2:read('v2.html','DEFAULT_SONGS')}));"""
 R=json.loads(subprocess.check_output(['node','-e',js],text=True))
 ADDED=set(subprocess.check_output(['git','-c','core.quotepath=false','log','--since='+args.since,'--diff-filter=A','--format=','--name-only'],text=True).splitlines())
-REF=['rolling','mirai','makeinu','chase','abc','matryoshka','rpg','bakugeki','英雄にあこがれて','1000のバイオリン','脳天気','TRAIN-TRAIN','シャララ','STONES','夕暮れ','終わらない歌']
+REF=['rolling','mirai','makeinu','chase','abc','bakugeki','英雄にあこがれて','1000のバイオリン','脳天気','TRAIN-TRAIN','シャララ','STONES','夕暮れ','終わらない歌']
 def norm(t):
  t=re.sub(r'([一-鿿々]+)[(（]([ぁ-ヿ]+)[)）]',r'\1',t)
  t=unicodedata.normalize('NFKC',t).lower()

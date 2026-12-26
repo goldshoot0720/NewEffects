@@ -401,7 +401,7 @@ function createDramaRenderer(data, getSheet, tools) {
       }
     } else if (name === 'book' || name === 'grid') {
       const page = name === 'grid' && data.pages.findLast((p) => p[0] <= frame)
-      panel(-179, -104, 358, 240, 22, data.bookColor || (data.track === 66 ? '#19665b' : '#c45047'), ink, 7)
+      panel(-179, -104, 358, 240, 22, data.bookColor || (data.track === 64 ? '#19665b' : '#c45047'), ink, 7)
       for (const side of [-1, 1]) {
         push(82 * side, 0, 1, side * 0.05 * sin(t * 3))
         panel(-81, -116, 162, 231, 9, paper, '#a27459')
@@ -628,7 +628,7 @@ function createDramaRenderer(data, getSheet, tools) {
       const thinking = dialogue?.[4] === 'N' || (data.speakers && !data.stageCast && (!dialogue || frame >= dialogue[1] || !cast.includes(dialogue[4]))) || (dialogue?.[3] && frame < dialogue[1])
       const lead = data.speakers
         ? dialogue?.[4]
-        : { 54: 'B', 58: 'T', 70: 'T', 74: 'F' }[data.track]
+        : { 52: 'B', 56: 'T', 68: 'T', 72: 'F' }[data.track]
       const who = cast.includes(lead) ? cast.indexOf(lead) : hero
       const left = n === 1 ? shot % 4 !== 3 : who === 0
       const gathering = data.stageCast && (sceneIdx === 0 || sceneIdx === 17) && !focus
