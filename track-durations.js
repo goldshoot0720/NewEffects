@@ -116,6 +116,7 @@ window.TrackSeconds = Object.freeze({
   "houkigumo.mp3": 268.910313,
   "howto-sekai.mp3": 216.618958,
   "humming-bird.mp3": 292.026667,
+  "identity-crisis.mp3": 272.149479,
   "identity.mp3": 253.202,
   "ii-koto-aru-sa.mp3": 257.770667,
   "ika-no-tamashii.mp3": 92.373333,
