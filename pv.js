@@ -405,7 +405,10 @@ const ARTS = {
     faces: [[360, 195]]},
   // ケロッ!とマーチ／るる＆フリモメン（SynthV）：使用者提供的翻唱 MV 縮圖（750×376，已去掉時長標籤）；立繪由 tools/register-kerotto-march-cast.py 做成圓角卡片
   kerotto: {src: 'assets/ref/kerotto-march/art.jpg', crop: [0, 0, 750, 376],
-    faces: [[85, 95], [620, 90]]}
+    faces: [[85, 95], [620, 90]]},
+  // 恋はア・ラ・モード／尾丸ポルカ（cover）：官方 MV 封面（1280×720，尾丸ポルカ與馬戲團小狗、黑膠唱片）；立繪由 tools/register-koi-wa-a-la-mode-cast.py 裁成圓角卡片
+  alaMode: {src: 'assets/ref/koi-wa-a-la-mode/art.jpg', crop: [0, 0, 1280, 720],
+    faces: [[440, 230]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1387,6 +1390,7 @@ const SONGS = [
   {"title":"メグリメグル世界","originalArtist":"yozuca*","ver":"yozuca*","file":"megurimeguru","audio":"megurimeguru.mp3","subs":"megurimeguru.srt","fill":"assets/ref/timings/megurimeguru.json","theme":"hana","art":"meguri","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"D.C.5 〜ダ・カーポ5〜","tv":"D.C.5 〜ダ・カーポ5〜","kicker":"OP","category":{"kind":"game","label":"D.C.5 〜ダ・カーポ5〜"},"cast":[["meguri",0,"","#f4a6c0"]]},
   {"title":"影響力∞アイドル","originalArtist":"MARUMOCHI from HoneyWorks × ハコニワリリィ","ver":"MARUMOCHI from HoneyWorks × ハコニワリリィ","file":"influence-idol","audio":"influence-idol.mp3","subs":"influence-idol.srt","fill":"assets/ref/timings/influence-idol.json","theme":"pit","art":"influenceIdol","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"世界最強の魔女、始めました","tv":"世界最強の魔女、始めました","kicker":"OP","category":{"kind":"anime","label":"世界最強の魔女、始めました"},"cast":[["influenceIdol",0,"ローナ","#f4a6c0"]]},
   {"title":"ケロッ!とマーチ","originalArtist":"ケロロ小隊","ver":"るる＆フリモメン（SynthV）","file":"kerotto-march","audio":"kerotto-march.mp3","subs":"kerotto-march.srt","fill":"assets/ref/timings/kerotto-march.json","theme":"makeine","art":"kerotto","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ケロロ軍曹","kicker":"OP カバー","category":{"kind":"anime","label":"ケロロ軍曹"},"cast":[["kerotto",0,"るる","#b0a4e8"],["kerotto",1,"フリモメン","#6a6a7a"]]},
+  {"title":"恋はア・ラ・モード","originalArtist":"東京ミュウミュウ","ver":"尾丸ポルカ カバー","file":"koi-wa-a-la-mode","audio":"koi-wa-a-la-mode.mp3","subs":"koi-wa-a-la-mode.srt","fill":"assets/ref/timings/koi-wa-a-la-mode.json","theme":"alaMode","art":"alaMode","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"東京ミュウミュウ","kicker":"ED カバー","category":{"kind":"anime","label":"東京ミュウミュウ"},"cast":[["alaMode",0,"尾丸ポルカ","#e8455a"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1597,7 +1601,9 @@ const THEMES = {
   // これからのSomeday／μ's：天空藍到暖白的晴天放射、制服深藍與檸檬黃點綴，粒子 spark
   korekaraSomeday: {sky: ['#7ec8f6', '#b6e2fc', '#fff3d6'], pastel: ['#f4fbff', '#fff9e8'], accent: '#ffd23f', accent2: '#f05a9e', cool: '#6fc3e8', deep: '#1f3d8c', particle: 'spark'},
   // Music S.T.A.R.T!!／μ's：晴空藍到檸檬黃的放射舞台、桃紅與星芒，呼應主視覺的彩旗與彩虹標題
-  muse: {sky: ['#2f9fe8', '#7fd2ff', '#ffe27a'], pastel: ['#fffbe8', '#ffe3f1'], accent: '#ff5f9e', accent2: '#ffd23f', cool: '#3fb6f0', deep: '#1b4f9c', particle: 'star'}
+  muse: {sky: ['#2f9fe8', '#7fd2ff', '#ffe27a'], pastel: ['#fffbe8', '#ffe3f1'], accent: '#ff5f9e', accent2: '#ffd23f', cool: '#3fb6f0', deep: '#1b4f9c', particle: 'star'},
+  // 恋はア・ラ・モード／尾丸ポルカ（cover）：草莓鮮奶油與馬戲團紅白的甜點粉，配黑膠的深莓色
+  alaMode: {sky: ['#ff9ec4', '#ffd3e2', '#fff3d6'], pastel: ['#fff7fb', '#ffeef4'], accent: '#ff4f7d', accent2: '#ffc247', cool: '#8fe0d0', deep: '#7a1f3d', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

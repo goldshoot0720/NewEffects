@@ -22,6 +22,7 @@
     meguri: {"sheet":"meguri","idx":[0]},
     influenceIdol: {"sheet":"influenceIdol","idx":[0]},
     kerotto: {"sheet":"kerotto","idx":[0,1]},
+    alaMode: {"sheet":"alaMode","idx":[0]},
     nijigasaki: {"sheet":"nijigasaki","idx":[0,1,2,3,4,5,6,7,8,9,10,11]},
     shinda: {"sheet":"shinda","idx":[0,1,2,3,4]},
     kochikame: {"sheet":"kochikame","idx":[0,1,2,3]},

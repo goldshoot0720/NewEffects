@@ -870,6 +870,7 @@ const DEFAULT_SONGS = [
   {"id":"megurimeguru","localOnly":true,"title":"メグリメグル世界 [yozuca*]","audio":"megurimeguru.mp3","subs":"megurimeguru.srt","fill":"assets/ref/timings/megurimeguru.json","cover":"assets/ref/megurimeguru/cover.jpg","lead":0,"cast":"meguri","category":{"kind":"game","label":"D.C.5 〜ダ・カーポ5〜"},"originalArtist":"yozuca*"},
   {"id":"influence-idol","localOnly":true,"title":"影響力∞アイドル [MARUMOCHI from HoneyWorks × ハコニワリリィ]","audio":"influence-idol.mp3","subs":"influence-idol.srt","fill":"assets/ref/timings/influence-idol.json","cover":"assets/ref/influence-idol/cover.jpg","lead":0,"cast":"influenceIdol","category":{"kind":"anime","label":"世界最強の魔女、始めました"},"originalArtist":"MARUMOCHI from HoneyWorks × ハコニワリリィ"},
   {"id":"kerotto-march","localOnly":true,"title":"ケロッ!とマーチ [るる＆フリモメン（SynthV）]","audio":"kerotto-march.mp3","subs":"kerotto-march.srt","fill":"assets/ref/timings/kerotto-march.json","cover":"assets/ref/kerotto-march/cover.jpg","lead":0,"cast":"kerotto","category":{"kind":"anime","label":"ケロロ軍曹"},"originalArtist":"ケロロ小隊"},
+  {"id":"koi-wa-a-la-mode","localOnly":true,"title":"恋はア・ラ・モード [尾丸ポルカ カバー]","audio":"koi-wa-a-la-mode.mp3","subs":"koi-wa-a-la-mode.srt","fill":"assets/ref/timings/koi-wa-a-la-mode.json","cover":"assets/ref/koi-wa-a-la-mode/cover.jpg","lead":0,"cast":"alaMode","category":{"kind":"anime","label":"東京ミュウミュウ"},"originalArtist":"東京ミュウミュウ"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -1063,6 +1064,7 @@ const LEAD_NAMES = {
   meguri:["No.01"],
   influenceIdol:["ローナ"],
   kerotto:["るる","フリモメン"],
+  alaMode:["尾丸ポルカ"],
   nijigasaki:["上原歩夢","中須かすみ","桜坂しずく","朝香果林","宮下愛","近江彼方","優木せつ菜","エマ・ヴェルデ","天王寺璃奈","三船栞子","鐘嵐珠","ミア・テイラー"],
   shinda:["ラプラス・ダークネス","白上フブキ","猫又おかゆ","鷹嶺ルイ","大神ミオ"],
   engageKiss:["キサラ","緒方シュウ","夕桐アヤノ","シャロン・ホーリーグレイル"],
@@ -1958,7 +1960,7 @@ if(!cfgOf(firstId).localOnly) loadYouTubeApi();
 requestAnimationFrame(frame);
 </script>
 <script src="dance-rig.js"></script>
-<script src="dance-sprites.js?v=20261226-4"></script>
+<script src="dance-sprites.js?v=20261226-5"></script>
 <script src="dance.js"></script>
 </body>
 </html>

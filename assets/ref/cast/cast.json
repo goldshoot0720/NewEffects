@@ -17227,5 +17227,22 @@
    ],
    "portrait": 1100
   }
+ ],
+ "alaMode": [
+  {
+   "name": "尾丸ポルカ",
+   "sheet": "koi-wa-a-la-mode/art.jpg",
+   "file": "alaMode-0.png",
+   "intact": true,
+   "w": 720,
+   "h": 720,
+   "headX": 400,
+   "headY": 230,
+   "source": [
+    40,
+    0
+   ],
+   "portrait": 1101
+  }
  ]
 }
