@@ -17398,5 +17398,127 @@
    ],
    "portrait": 1111
   }
+ ],
+ "ameNiji": [
+  {
+   "name": "",
+   "sheet": "ame-nochi-niji/cover.jpg",
+   "file": "ameNiji-0.png",
+   "intact": true,
+   "w": 100,
+   "h": 160,
+   "headX": 45,
+   "headY": 40,
+   "source": [
+    125,
+    5
+   ],
+   "portrait": 1112
+  },
+  {
+   "name": "",
+   "sheet": "ame-nochi-niji/cover.jpg",
+   "file": "ameNiji-1.png",
+   "intact": true,
+   "w": 100,
+   "h": 140,
+   "headX": 49,
+   "headY": 35,
+   "source": [
+    38,
+    65
+   ],
+   "portrait": 1113
+  },
+  {
+   "name": "",
+   "sheet": "ame-nochi-niji/cover.jpg",
+   "file": "ameNiji-2.png",
+   "intact": true,
+   "w": 120,
+   "h": 152,
+   "headX": 45,
+   "headY": 27,
+   "source": [
+    205,
+    68
+   ],
+   "portrait": 1114
+  },
+  {
+   "name": "",
+   "sheet": "ame-nochi-niji/cover.jpg",
+   "file": "ameNiji-3.png",
+   "intact": true,
+   "w": 95,
+   "h": 140,
+   "headX": 40,
+   "headY": 40,
+   "source": [
+    100,
+    105
+   ],
+   "portrait": 1115
+  },
+  {
+   "name": "",
+   "sheet": "ame-nochi-niji/cover.jpg",
+   "file": "ameNiji-4.png",
+   "intact": true,
+   "w": 93,
+   "h": 145,
+   "headX": 40,
+   "headY": 45,
+   "source": [
+    172,
+    130
+   ],
+   "portrait": 1116
+  },
+  {
+   "name": "",
+   "sheet": "ame-nochi-niji/cover.jpg",
+   "file": "ameNiji-5.png",
+   "intact": true,
+   "w": 119,
+   "h": 145,
+   "headX": 50,
+   "headY": 40,
+   "source": [
+    235,
+    195
+   ],
+   "portrait": 1117
+  },
+  {
+   "name": "",
+   "sheet": "ame-nochi-niji/cover.jpg",
+   "file": "ameNiji-6.png",
+   "intact": true,
+   "w": 110,
+   "h": 155,
+   "headX": 50,
+   "headY": 45,
+   "source": [
+    35,
+    210
+   ],
+   "portrait": 1118
+  },
+  {
+   "name": "",
+   "sheet": "ame-nochi-niji/cover.jpg",
+   "file": "ameNiji-7.png",
+   "intact": true,
+   "w": 130,
+   "h": 205,
+   "headX": 60,
+   "headY": 45,
+   "source": [
+    110,
+    240
+   ],
+   "portrait": 1119
+  }
  ]
 }
