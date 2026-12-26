@@ -17244,5 +17244,82 @@
    ],
    "portrait": 1101
   }
+ ],
+ "atarashii": [
+  {
+   "name": "",
+   "sheet": "atarashii-sekai/cover.jpg",
+   "file": "atarashii-0.png",
+   "intact": true,
+   "w": 336,
+   "h": 286,
+   "headX": 60,
+   "headY": 78,
+   "source": [
+    28,
+    32
+   ],
+   "portrait": 1102
+  },
+  {
+   "name": "",
+   "sheet": "atarashii-sekai/cover.jpg",
+   "file": "atarashii-1.png",
+   "intact": true,
+   "w": 310,
+   "h": 254,
+   "headX": 98,
+   "headY": 64,
+   "source": [
+    328,
+    0
+   ],
+   "portrait": 1103
+  },
+  {
+   "name": "",
+   "sheet": "atarashii-sekai/cover.jpg",
+   "file": "atarashii-2.png",
+   "intact": true,
+   "w": 348,
+   "h": 394,
+   "headX": 92,
+   "headY": 104,
+   "source": [
+    348,
+    188
+   ],
+   "portrait": 1104
+  },
+  {
+   "name": "",
+   "sheet": "atarashii-sekai/cover.jpg",
+   "file": "atarashii-3.png",
+   "intact": true,
+   "w": 318,
+   "h": 266,
+   "headX": 158,
+   "headY": 180,
+   "source": [
+    160,
+    390
+   ],
+   "portrait": 1105
+  },
+  {
+   "name": "",
+   "sheet": "atarashii-sekai/cover.jpg",
+   "file": "atarashii-4.png",
+   "intact": true,
+   "w": 332,
+   "h": 382,
+   "headX": 172,
+   "headY": 130,
+   "source": [
+    676,
+    220
+   ],
+   "portrait": 1106
+  }
  ]
 }

@@ -44,6 +44,7 @@ window.TrackSeconds = Object.freeze({
   "ashita-oraf.mp3": 291.305958,
   "ashitadeiikara-happy-clover.mp3": 290.386667,
   "ashitamo.mp3": 368.693333,
+  "atarashii-sekai.mp3": 218.6275,
   "atsuku-nare.mp3": 278.128625,
   "bad-end.mp3": 252.266667,
   "bad-surprise.mp3": 232.092396,
