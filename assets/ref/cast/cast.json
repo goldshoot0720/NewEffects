@@ -17520,5 +17520,142 @@
    ],
    "portrait": 1128
   }
+ ],
+ "cyberFormula": [
+  {
+   "name": "",
+   "sheet": "winners/cover.jpg",
+   "file": "cyberFormula-0.png",
+   "intact": true,
+   "w": 147,
+   "h": 282,
+   "headX": 67,
+   "headY": 92,
+   "source": [
+    135,
+    18
+   ],
+   "portrait": 1129
+  },
+  {
+   "name": "",
+   "sheet": "winners/cover.jpg",
+   "file": "cyberFormula-1.png",
+   "intact": true,
+   "w": 128,
+   "h": 170,
+   "headX": 55,
+   "headY": 42,
+   "source": [
+    100,
+    278
+   ],
+   "portrait": 1130
+  },
+  {
+   "name": "",
+   "sheet": "winners/cover.jpg",
+   "file": "cyberFormula-2.png",
+   "intact": true,
+   "w": 108,
+   "h": 168,
+   "headX": 67,
+   "headY": 76,
+   "source": [
+    8,
+    32
+   ],
+   "portrait": 1131
+  },
+  {
+   "name": "",
+   "sheet": "winners/cover.jpg",
+   "file": "cyberFormula-3.png",
+   "intact": true,
+   "w": 106,
+   "h": 220,
+   "headX": 40,
+   "headY": 75,
+   "source": [
+    248,
+    50
+   ],
+   "portrait": 1132
+  },
+  {
+   "name": "",
+   "sheet": "winners/cover.jpg",
+   "file": "cyberFormula-4.png",
+   "intact": true,
+   "w": 106,
+   "h": 156,
+   "headX": 35,
+   "headY": 38,
+   "source": [
+    0,
+    262
+   ],
+   "portrait": 1133
+  },
+  {
+   "name": "",
+   "sheet": "winners/cover.jpg",
+   "file": "cyberFormula-5.png",
+   "intact": true,
+   "w": 142,
+   "h": 170,
+   "headX": 63,
+   "headY": 45,
+   "source": [
+    212,
+    285
+   ],
+   "portrait": 1134
+  },
+  {
+   "name": "",
+   "sheet": "winners/cover.jpg",
+   "file": "cyberFormula-6.png",
+   "intact": true,
+   "w": 80,
+   "h": 128,
+   "headX": 28,
+   "headY": 27,
+   "source": [
+    0,
+    160
+   ],
+   "portrait": 1135
+  },
+  {
+   "name": "",
+   "sheet": "winners/cover.jpg",
+   "file": "cyberFormula-7.png",
+   "intact": true,
+   "w": 82,
+   "h": 93,
+   "headX": 38,
+   "headY": 33,
+   "source": [
+    24,
+    205
+   ],
+   "portrait": 1136
+  },
+  {
+   "name": "",
+   "sheet": "winners/cover.jpg",
+   "file": "cyberFormula-8.png",
+   "intact": true,
+   "w": 76,
+   "h": 97,
+   "headX": 34,
+   "headY": 37,
+   "source": [
+    82,
+    225
+   ],
+   "portrait": 1137
+  }
  ]
 }

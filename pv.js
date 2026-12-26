@@ -420,7 +420,10 @@ const ARTS = {
     faces: [[170, 45], [87, 100], [250, 95], [140, 145], [212, 175], [285, 235], [85, 255], [170, 285]]},
   // Across my world／knotlamp：銀河へキックオフ!! 3 完結編 354×565 九人封面；立繪由 tools/register-across-my-world-cast.py 裁成圓角卡片
   galaxyKickoff: {src: 'assets/ref/across-my-world/cover.jpg', crop: [0, 0, 354, 565],
-    faces: [[56, 158], [125, 200], [225, 203], [315, 168], [32, 258], [300, 255], [92, 330], [180, 275], [288, 330]]}
+    faces: [[56, 158], [125, 200], [225, 203], [315, 168], [32, 258], [300, 255], [92, 330], [180, 275], [288, 330]]},
+  // Winners／G・GRIP：新世紀GPXサイバーフォーミュラ11 354×513 九人封面；立繪由 tools/register-winners-cast.py 裁成圓角卡片
+  cyberFormula: {src: 'assets/ref/winners/cover.jpg', crop: [0, 0, 354, 513],
+    faces: [[202, 110], [155, 320], [75, 108], [288, 125], [35, 300], [275, 330], [28, 187], [62, 238], [116, 262]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1400,6 +1403,7 @@ const SONGS = [
   {"title":"雨ときどき晴れのち虹","originalArtist":"風男塾","ver":"風男塾","file":"ame-nochi-niji","audio":"ame-nochi-niji.mp3","subs":"ame-nochi-niji.srt","fill":"assets/ref/timings/ame-nochi-niji.json","theme":"ameNiji","art":"ameNiji","lead":7,"noBike":true,"photoAspect":0.796,"featureVocals":true,"outroMontage":true,"series":"風男塾","kicker":"シングル","category":{"kind":"artist","label":"風男塾"},"cast":[["ameNiji",0,"","#ffd166"],["ameNiji",1,"","#9fd8ff"],["ameNiji",2,"","#ff8fb8"],["ameNiji",3,"","#7fe0c4"],["ameNiji",4,"","#b79cf0"],["ameNiji",5,"","#ffe07a"],["ameNiji",6,"","#ff9f7a"],["ameNiji",7,"","#7fd8ff"]]},
   {"title":"人生わははっ！","originalArtist":"風男塾","ver":"風男塾","file":"jinsei-wahaha","audio":"jinsei-wahaha.mp3","subs":"jinsei-wahaha.srt","fill":"assets/ref/timings/jinsei-wahaha.json","theme":"wahaha","art":"wahaha","lead":7,"noBike":true,"photoAspect":0.796,"featureVocals":true,"outroMontage":true,"series":"風男塾","kicker":"ED2","category":{"kind":"artist","label":"風男塾"},"cast":[["ameNiji",0,"","#ffd166"],["ameNiji",1,"","#9fd8ff"],["ameNiji",2,"","#ff8fb8"],["ameNiji",3,"","#7fe0c4"],["ameNiji",4,"","#b79cf0"],["ameNiji",5,"","#ffe07a"],["ameNiji",6,"","#ff9f7a"],["ameNiji",7,"","#7fd8ff"]]},
   {"title":"Across my world","originalArtist":"knotlamp","ver":"knotlamp","file":"across-my-world","audio":"across-my-world.mp3","subs":"across-my-world.srt","fill":"assets/ref/timings/across-my-world.json","theme":"galaxyKickoff","art":"galaxyKickoff","lead":0,"noBike":true,"photoAspect":0.627,"featureVocals":true,"outroMontage":true,"series":"銀河へキックオフ!!","kicker":"OP","category":{"kind":"anime","label":"銀河へキックオフ!!"},"cast":[["galaxyKickoff",0,"","#ffd166"],["galaxyKickoff",1,"","#38bdf8"],["galaxyKickoff",2,"","#ff8a3d"],["galaxyKickoff",3,"","#4be08c"],["galaxyKickoff",4,"","#a78bfa"],["galaxyKickoff",5,"","#f472b6"],["galaxyKickoff",6,"","#fb923c"],["galaxyKickoff",7,"","#22d3ee"],["galaxyKickoff",8,"","#fde047"]]},
+  {"title":"Winners","originalArtist":"G・GRIP","ver":"G・GRIP","file":"winners","audio":"winners.mp3","subs":"winners.srt","fill":"assets/ref/timings/winners.json","theme":"cyberFormula","art":"cyberFormula","lead":0,"noBike":true,"photoAspect":0.69,"featureVocals":true,"outroMontage":true,"series":"新世紀GPXサイバーフォーミュラ11","kicker":"ED","category":{"kind":"anime","label":"新世紀GPXサイバーフォーミュラ11"},"cast":[["cyberFormula",0,"","#ffd15c"],["cyberFormula",1,"","#ff8fb8"],["cyberFormula",2,"","#ffe08a"],["cyberFormula",3,"","#ff4d3d"],["cyberFormula",4,"","#ff9f43"],["cyberFormula",5,"","#35d6ff"],["cyberFormula",6,"","#7fe0c4"],["cyberFormula",7,"","#b79cf0"],["cyberFormula",8,"","#9fd8ff"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1620,7 +1624,9 @@ const THEMES = {
   // 人生わははっ！／風男塾：球場草坪綠、晴空藍與陽光金，呼應「步いてゆこうぜ」的明亮節奏
   wahaha: {sky: ['#1d6c9e', '#5ce1ff', '#ffd166'], pastel: ['#f2fbff', '#fff8e6'], accent: '#ffb84d', accent2: '#4be08c', cool: '#5ce1ff', deep: '#0b2b4a', particle: 'spark'},
   // Across my world／knotlamp：銀河へキックオフ!! 夜間球場的草坪綠、晴空藍與封面橙金
-  galaxyKickoff: {sky: ['#0b3d5c', '#38bdf8', '#ffd166'], pastel: ['#effbff', '#fff7e6'], accent: '#ff8a3d', accent2: '#4be08c', cool: '#38bdf8', deep: '#06223b', particle: 'spark'}
+  galaxyKickoff: {sky: ['#0b3d5c', '#38bdf8', '#ffd166'], pastel: ['#effbff', '#fff7e6'], accent: '#ff8a3d', accent2: '#4be08c', cool: '#38bdf8', deep: '#06223b', particle: 'spark'},
+  // Winners／G・GRIP：新世紀GPXサイバーフォーミュラ11 的深海軍藍、賽車紅、閃電青與冠軍金
+  cyberFormula: {sky: ['#071633', '#1b4b9c', '#ff4d3d'], pastel: ['#f2f8ff', '#fff3e0'], accent: '#ffd15c', accent2: '#35d6ff', cool: '#35d6ff', deep: '#07142e', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

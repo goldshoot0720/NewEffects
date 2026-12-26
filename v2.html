@@ -874,6 +874,7 @@ const DEFAULT_SONGS = [
   {"id":"ame-nochi-niji","localOnly":true,"title":"雨ときどき晴れのち虹 [風男塾]","audio":"ame-nochi-niji.mp3","subs":"ame-nochi-niji.srt","fill":"assets/ref/timings/ame-nochi-niji.json","cover":"assets/ref/ame-nochi-niji/cover.jpg","lead":7,"cast":"ameNiji","category":{"kind":"artist","label":"風男塾"},"originalArtist":"風男塾"},
   {"id":"jinsei-wahaha","localOnly":true,"title":"人生わははっ！ [風男塾]","audio":"jinsei-wahaha.mp3","subs":"jinsei-wahaha.srt","fill":"assets/ref/timings/jinsei-wahaha.json","cover":"assets/ref/jinsei-wahaha/cover.jpg","lead":7,"cast":"ameNiji","category":{"kind":"artist","label":"風男塾"},"originalArtist":"風男塾"},
   {"id":"across-my-world","localOnly":true,"title":"Across my world [knotlamp]","audio":"across-my-world.mp3","subs":"across-my-world.srt","fill":"assets/ref/timings/across-my-world.json","cover":"assets/ref/across-my-world/cover.jpg","lead":0,"cast":"galaxyKickoff","category":{"kind":"anime","label":"銀河へキックオフ!!"},"originalArtist":"knotlamp"},
+  {"id":"winners","localOnly":true,"title":"Winners [G・GRIP]","audio":"winners.mp3","subs":"winners.srt","fill":"assets/ref/timings/winners.json","cover":"assets/ref/winners/cover.jpg","lead":0,"cast":"cyberFormula","category":{"kind":"anime","label":"新世紀GPXサイバーフォーミュラ11"},"originalArtist":"G・GRIP"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -1077,6 +1078,7 @@ const LEAD_NAMES = {
   partyNight:["でじこ","ぷちこ","うさだ","No.04","No.05"],
   ameNiji:["No.01","No.02","No.03","No.04","No.05","No.06","No.07","No.08"],
   galaxyKickoff:["No.01","No.02","No.03","No.04","No.05","No.06","No.07","No.08","No.09"],
+  cyberFormula:["No.01","No.02","No.03","No.04","No.05","No.06","No.07","No.08","No.09"],
   nijigasaki:["上原歩夢","中須かすみ","桜坂しずく","朝香果林","宮下愛","近江彼方","優木せつ菜","エマ・ヴェルデ","天王寺璃奈","三船栞子","鐘嵐珠","ミア・テイラー"],
   shinda:["ラプラス・ダークネス","白上フブキ","猫又おかゆ","鷹嶺ルイ","大神ミオ"],
   engageKiss:["キサラ","緒方シュウ","夕桐アヤノ","シャロン・ホーリーグレイル"],
@@ -1971,7 +1973,7 @@ if(!cfgOf(firstId).localOnly) loadYouTubeApi();
 requestAnimationFrame(frame);
 </script>
 <script src="dance-rig.js"></script>
-<script src="dance-sprites.js?v=20261226-11"></script>
+<script src="dance-sprites.js?v=20261226-12"></script>
 <script src="dance.js"></script>
 </body>
 </html>
