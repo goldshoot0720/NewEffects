@@ -875,6 +875,7 @@ const DEFAULT_SONGS = [
   {"id":"jinsei-wahaha","localOnly":true,"title":"人生わははっ！ [風男塾]","audio":"jinsei-wahaha.mp3","subs":"jinsei-wahaha.srt","fill":"assets/ref/timings/jinsei-wahaha.json","cover":"assets/ref/jinsei-wahaha/cover.jpg","lead":7,"cast":"ameNiji","category":{"kind":"artist","label":"風男塾"},"originalArtist":"風男塾"},
   {"id":"across-my-world","localOnly":true,"title":"Across my world [knotlamp]","audio":"across-my-world.mp3","subs":"across-my-world.srt","fill":"assets/ref/timings/across-my-world.json","cover":"assets/ref/across-my-world/cover.jpg","lead":0,"cast":"galaxyKickoff","category":{"kind":"anime","label":"銀河へキックオフ!!"},"originalArtist":"knotlamp"},
   {"id":"winners","localOnly":true,"title":"Winners [G・GRIP]","audio":"winners.mp3","subs":"winners.srt","fill":"assets/ref/timings/winners.json","cover":"assets/ref/winners/cover.jpg","lead":0,"cast":"cyberFormula","category":{"kind":"anime","label":"新世紀GPXサイバーフォーミュラ11"},"originalArtist":"G・GRIP"},
+  {"id":"pray","localOnly":true,"title":"Pray [LAZY]","audio":"pray.mp3","subs":"pray.srt","fill":"assets/ref/timings/pray.json","cover":"assets/ref/pray/cover.jpg","lead":0,"cast":"cyberFormula","category":{"kind":"anime","label":"新世紀GPXサイバーフォーミュラ SIN"},"originalArtist":"LAZY"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -1973,7 +1974,7 @@ if(!cfgOf(firstId).localOnly) loadYouTubeApi();
 requestAnimationFrame(frame);
 </script>
 <script src="dance-rig.js"></script>
-<script src="dance-sprites.js?v=20261226-12"></script>
+<script src="dance-sprites.js?v=20261226-13"></script>
 <script src="dance.js"></script>
 </body>
 </html>
