@@ -878,6 +878,7 @@ const DEFAULT_SONGS = [
   {"id":"pray","localOnly":true,"title":"Pray [LAZY]","audio":"pray.mp3","subs":"pray.srt","fill":"assets/ref/timings/pray.json","cover":"assets/ref/pray/cover.jpg","lead":0,"cast":"cyberFormula","category":{"kind":"anime","label":"新世紀GPXサイバーフォーミュラ SIN"},"originalArtist":"LAZY"},
   {"id":"identity-crisis","localOnly":true,"title":"identity crisis [CaYOCO]","audio":"identity-crisis.mp3","subs":"identity-crisis.srt","fill":"assets/ref/timings/identity-crisis.json","cover":"assets/ref/identity-crisis/cover.jpg","lead":0,"cast":"cyberFormula","category":{"kind":"anime","label":"新世紀GPXサイバーフォーミュラ SAGA"},"originalArtist":"CaYOCO"},
   {"id":"ill-come","localOnly":true,"title":"I'll Come [G・GRIP]","audio":"ill-come.mp3","subs":"ill-come.srt","fill":"assets/ref/timings/ill-come.json","cover":"assets/ref/ill-come/cover.jpg","lead":0,"cast":"cyberFormula","category":{"kind":"anime","label":"新世紀GPXサイバーフォーミュラ"},"originalArtist":"G・GRIP"},
+  {"id":"get-up","localOnly":true,"title":"Get Up! [木下ゆみ]","audio":"get-up.mp3","subs":"get-up.srt","fill":"assets/ref/timings/get-up.json","cover":"assets/ref/get-up/cover.jpg","lead":0,"cast":"cyberFormula","category":{"kind":"anime","label":"新世紀GPXサイバーフォーミュラ ZERO"},"originalArtist":"木下ゆみ"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -1976,7 +1977,7 @@ if(!cfgOf(firstId).localOnly) loadYouTubeApi();
 requestAnimationFrame(frame);
 </script>
 <script src="dance-rig.js"></script>
-<script src="dance-sprites.js?v=20261226-14"></script>
+<script src="dance-sprites.js?v=20261226-15"></script>
 <script src="dance.js"></script>
 </body>
 </html>

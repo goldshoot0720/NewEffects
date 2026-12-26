@@ -178,7 +178,7 @@ neweffects
 
 ## 歌曲清單
 
-**共 380 個可播放版本，涵蓋 379 個不同曲名，總時長 24:30:01。** 各版本按播放器的分類與曲目順序編為 01–380，點選歌名即可播放。
+**共 381 個可播放版本，涵蓋 380 個不同曲名，總時長 24:34:13。** 各版本按播放器的分類與曲目順序編為 01–381，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -563,6 +563,7 @@ neweffects
 | 378 | [Pray](https://neweffects.vercel.app/pv.html?track=378) | LAZY |
 | 379 | [identity crisis](https://neweffects.vercel.app/pv.html?track=379) | CaYOCO |
 | 380 | [I'll Come](https://neweffects.vercel.app/pv.html?track=380) | G・GRIP |
+| 381 | [Get Up!](https://neweffects.vercel.app/pv.html?track=381) | 木下ゆみ |
 
 ```bash
 ./serve.sh

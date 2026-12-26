@@ -429,7 +429,10 @@ const ARTS = {
     faces: [[202, 110], [155, 320], [75, 108], [288, 125], [35, 300], [275, 330], [28, 187], [62, 238], [116, 262]]},
   // I'll Come／G・GRIP：新世紀GPXサイバーフォーミュラ OP 354×513 八人封面（與 Pray 同圖）；立繪沿用 cyberFormula 群組
   illCome: {src: 'assets/ref/ill-come/cover.jpg', crop: [0, 0, 354, 513],
-    faces: [[195, 105], [155, 310], [75, 100], [275, 118], [45, 285], [268, 320], [25, 185], [70, 220], [118, 250]]}
+    faces: [[195, 105], [155, 310], [75, 100], [275, 118], [45, 285], [268, 320], [25, 185], [70, 220], [118, 250]]},
+  // Get Up!／木下ゆみ：新世紀GPXサイバーフォーミュラ ZERO 354×513 九人封面（與 Winners／identity crisis 同圖）；立繪沿用 cyberFormula 群組
+  getUp: {src: 'assets/ref/get-up/cover.jpg', crop: [0, 0, 354, 513],
+    faces: [[202, 110], [155, 320], [75, 108], [288, 125], [35, 300], [275, 330], [28, 187], [62, 238], [116, 262]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1413,6 +1416,7 @@ const SONGS = [
   {"title":"Pray","originalArtist":"LAZY","ver":"LAZY","file":"pray","audio":"pray.mp3","subs":"pray.srt","fill":"assets/ref/timings/pray.json","theme":"cyberFormulaSin","art":"cyberFormula","lead":0,"noBike":true,"photoAspect":0.69,"featureVocals":true,"outroMontage":true,"series":"新世紀GPXサイバーフォーミュラ SIN","kicker":"OP","category":{"kind":"anime","label":"新世紀GPXサイバーフォーミュラ SIN"},"cast":[["cyberFormula",0,"","#6ea8ff"],["cyberFormula",1,"","#35e0c2"],["cyberFormula",2,"","#ffc857"],["cyberFormula",3,"","#ff4d6d"],["cyberFormula",4,"","#58dcff"],["cyberFormula",5,"","#ff9a4d"],["cyberFormula",6,"","#7c8cff"],["cyberFormula",7,"","#b9c6e8"],["cyberFormula",8,"","#ffd166"]]},
   {"title":"identity crisis","originalArtist":"CaYOCO","ver":"CaYOCO","file":"identity-crisis","audio":"identity-crisis.mp3","subs":"identity-crisis.srt","fill":"assets/ref/timings/identity-crisis.json","theme":"cyberFormula","art":"identityCrisis","lead":0,"noBike":true,"photoAspect":0.69,"featureVocals":true,"outroMontage":true,"series":"新世紀GPXサイバーフォーミュラ SAGA","kicker":"OP","category":{"kind":"anime","label":"新世紀GPXサイバーフォーミュラ SAGA"},"cast":[["cyberFormula",0,"","#ffd15c"],["cyberFormula",1,"","#ff8fb8"],["cyberFormula",2,"","#ffe08a"],["cyberFormula",3,"","#ff4d3d"],["cyberFormula",4,"","#ff9f43"],["cyberFormula",5,"","#35d6ff"],["cyberFormula",6,"","#7fe0c4"],["cyberFormula",7,"","#b79cf0"],["cyberFormula",8,"","#9fd8ff"]]},
   {"title":"I'll Come","originalArtist":"G・GRIP","ver":"G・GRIP","file":"ill-come","audio":"ill-come.mp3","subs":"ill-come.srt","fill":"assets/ref/timings/ill-come.json","theme":"cyberFormula","art":"illCome","lead":0,"noBike":true,"photoAspect":0.69,"featureVocals":true,"outroMontage":true,"series":"新世紀GPXサイバーフォーミュラ","kicker":"OP","category":{"kind":"anime","label":"新世紀GPXサイバーフォーミュラ"},"cast":[["cyberFormula",0,"","#ffd15c"],["cyberFormula",1,"","#ff8fb8"],["cyberFormula",2,"","#ffe08a"],["cyberFormula",3,"","#ff4d3d"],["cyberFormula",4,"","#ff9f43"],["cyberFormula",5,"","#35d6ff"],["cyberFormula",6,"","#7fe0c4"],["cyberFormula",7,"","#b79cf0"],["cyberFormula",8,"","#9fd8ff"]]},
+  {"title":"Get Up!","originalArtist":"木下ゆみ","ver":"木下ゆみ","file":"get-up","audio":"get-up.mp3","subs":"get-up.srt","fill":"assets/ref/timings/get-up.json","theme":"getUp","art":"getUp","lead":0,"noBike":true,"photoAspect":0.69,"featureVocals":true,"outroMontage":true,"series":"新世紀GPXサイバーフォーミュラ ZERO","kicker":"ED","category":{"kind":"anime","label":"新世紀GPXサイバーフォーミュラ ZERO"},"cast":[["cyberFormula",0,"","#ffd15c"],["cyberFormula",1,"","#ff8fb8"],["cyberFormula",2,"","#ffe08a"],["cyberFormula",3,"","#ff4d3d"],["cyberFormula",4,"","#ff9f43"],["cyberFormula",5,"","#35d6ff"],["cyberFormula",6,"","#7fe0c4"],["cyberFormula",7,"","#b79cf0"],["cyberFormula",8,"","#9fd8ff"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1637,7 +1641,9 @@ const THEMES = {
   // Winners／G・GRIP：新世紀GPXサイバーフォーミュラ11 的深海軍藍、賽車紅、閃電青與冠軍金
   cyberFormula: {sky: ['#071633', '#1b4b9c', '#ff4d3d'], pastel: ['#f2f8ff', '#fff3e0'], accent: '#ffd15c', accent2: '#35d6ff', cool: '#35d6ff', deep: '#07142e', particle: 'spark'},
   // Pray／LAZY：新世紀GPXサイバーフォーミュラ SIN 的星海深夜藍、赤紅疾速、電光青與祈願金
-  cyberFormulaSin: {sky: ['#081430', '#1b4b9c', '#ff4d6d'], pastel: ['#f2f8ff', '#fff3e0'], accent: '#ffc857', accent2: '#58dcff', cool: '#58dcff', deep: '#030712', particle: 'spark'}
+  cyberFormulaSin: {sky: ['#081430', '#1b4b9c', '#ff4d6d'], pastel: ['#f2f8ff', '#fff3e0'], accent: '#ffc857', accent2: '#58dcff', cool: '#58dcff', deep: '#030712', particle: 'spark'},
+  // Get Up!／木下ゆみ：新世紀GPXサイバーフォーミュラ ZERO 的暗夜賽車紅、冠軍金與電光青
+  getUp: {sky: ['#1b0710', '#ff2e4c', '#ffd23f'], pastel: ['#fff4f0', '#fff8e2'], accent: '#ffd23f', accent2: '#22e6ff', cool: '#22e6ff', deep: '#12060c', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];
