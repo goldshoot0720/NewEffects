@@ -444,7 +444,10 @@ const ARTS = {
     faces: [[225, 285], [475, 295], [730, 305], [1025, 295]]},
   // 3年目の浮気／かなえ先生＆犬山たまき：960×720 封面
   sannenmeUwaki: {src: 'assets/ref/sannenme-no-uwaki/cover.jpg', crop: [0, 0, 960, 720],
-    faces: [[250, 180], [720, 290]]}
+    faces: [[250, 180], [720, 290]]},
+  // Wishing Umbrella／しぐれうい：公式 1280×720 封面；立繪由 tools/register-wishing-umbrella-cast.py 裁成圓角卡片
+  shigureUi: {src: 'assets/ref/wishing-umbrella/cover.jpg', crop: [0, 0, 1280, 720],
+    faces: [[410, 430]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1435,6 +1438,7 @@ const SONGS = [
   {"title":"ゲゲゲの鬼太郎","originalArtist":"氷川きよし","ver":"氷川きよし","file":"gegege-no-kitaro","audio":"gegege-no-kitaro.mp3","subs":"gegege-no-kitaro.srt","fill":"assets/ref/timings/gegege-no-kitaro.json","theme":"gegegeKitaro","art":"gegegeKitaro","lead":0,"noBike":true,"photoAspect":0.69,"featureVocals":true,"outroMontage":true,"series":"ゲゲゲの鬼太郎（第6期）","kicker":"OP","category":{"kind":"anime","label":"ゲゲゲの鬼太郎（第6期）"},"cast":[["gegegeKitaro",0,"鬼太郎","#f5c542"],["gegegeKitaro",1,"目玉おやじ","#e8455a"],["gegegeKitaro",2,"ねこ娘","#d84a6f"],["gegegeKitaro",3,"ねずみ男","#8b9a9c"],["gegegeKitaro",4,"犬山まな","#7ad0b8"],["gegegeKitaro",5,"砂かけばばあ","#9f86c0"],["gegegeKitaro",6,"子泣きじじい","#d4a359"],["gegegeKitaro",7,"一反もめん","#dce8f0"],["gegegeKitaro",8,"ぬりかべ","#7a8b94"]]},
   {"title":"ぱーてぃー☆はっぴー大混線","originalArtist":"よついろ放課後","ver":"よついろ放課後","file":"party-happy-daikonsen","audio":"party-happy-daikonsen.mp3","subs":"party-happy-daikonsen.srt","fill":"assets/ref/timings/party-happy-daikonsen.json","theme":"partyHappy","art":"yotsuiroHoukago","lead":0,"noBike":true,"photoAspect":1.78,"featureVocals":true,"outroMontage":true,"series":"よついろ放課後","kicker":"MV","category":{"kind":"artist","label":"よついろ放課後"},"cast":[["yotsuiroHoukago",0,"こはる","#f5c542"],["yotsuiroHoukago",1,"ひより","#ff6b8a"],["yotsuiroHoukago",2,"こむぎ","#5ec8f2"],["yotsuiroHoukago",3,"しずく","#a78bfa"]]},
   {"title":"3年目の浮気","originalArtist":"ヒロシ＆キーボー","ver":"かなえ先生＆犬山たまき","file":"sannenme-no-uwaki","audio":"sannenme-no-uwaki.mp3","subs":"sannenme-no-uwaki.srt","fill":"assets/ref/timings/sannenme-no-uwaki.json","theme":"sannenmeUwaki","art":"sannenmeUwaki","lead":0,"noBike":true,"photoAspect":1.33,"featureVocals":true,"series":"かなえ先生＆犬山たまき","kicker":"DUET COVER","category":{"kind":"artist","label":"かなえ先生＆犬山たまき"},"cast":[["sannenmeUwaki",0,"かなえ先生","#4d7cff"],["sannenmeUwaki",1,"犬山たまき","#f04f6b"]]},
+  {"title":"Wishing Umbrella","originalArtist":"しぐれうい","ver":"しぐれうい","file":"wishing-umbrella","audio":"wishing-umbrella.mp3","subs":"wishing-umbrella.srt","fill":"assets/ref/timings/wishing-umbrella.json","theme":"wishingUmbrella","art":"shigureUi","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"しぐれうい","kicker":"オリジナル楽曲","category":{"kind":"artist","label":"しぐれうい"},"cast":[["shigureUi",0,"しぐれうい","#ff5474"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1669,7 +1673,9 @@ const THEMES = {
   // ぱーてぃー☆はっぴー大混線／よついろ放課後：糖果天空藍、舞台緞布紅與四色放課後馬卡龍
   partyHappy: {sky: ['#1e3a5f', '#ff6b8a', '#f5c542'], pastel: ['#fff9f0', '#eef8ff'], accent: '#f5c542', accent2: '#ff6b8a', cool: '#5ec8f2', deep: '#17152e', particle: 'spark'},
   // 3年目の浮気／かなえ先生＆犬山たまき：皇家藍舞台西裝、聚光燈金黃與緋紅領帶
-  sannenmeUwaki: {sky: ['#070c1b', '#1d2e68', '#f6c453'], pastel: ['#f7f8fc', '#fff6df'], accent: '#f6c453', accent2: '#f04f6b', cool: '#4d7cff', deep: '#03060f', particle: 'spark'}
+  sannenmeUwaki: {sky: ['#070c1b', '#1d2e68', '#f6c453'], pastel: ['#f7f8fc', '#fff6df'], accent: '#f6c453', accent2: '#f04f6b', cool: '#4d7cff', deep: '#03060f', particle: 'spark'},
+  // Wishing Umbrella／しぐれうい：天鵝絨紫紅夜空、櫻桃紅、藍色緞帶與蜜桃金星光
+  wishingUmbrella: {sky: ['#120a1c', '#2a122e', '#ff8aa1'], pastel: ['#fff7f2', '#eef6ff'], accent: '#ff5474', accent2: '#5ea3ff', cool: '#ffd966', deep: '#0c1430', particle: 'dot'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

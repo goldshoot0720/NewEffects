@@ -885,6 +885,7 @@ const DEFAULT_SONGS = [
   {"id":"gegege-no-kitaro","localOnly":true,"title":"ゲゲゲの鬼太郎 [氷川きよし]","audio":"gegege-no-kitaro.mp3","subs":"gegege-no-kitaro.srt","fill":"assets/ref/timings/gegege-no-kitaro.json","cover":"assets/ref/gegege-no-kitaro/cover.jpg","lead":0,"cast":"gegegeKitaro","category":{"kind":"anime","label":"ゲゲゲの鬼太郎（第6期）"},"originalArtist":"氷川きよし"},
   {"id":"party-happy-daikonsen","localOnly":true,"title":"ぱーてぃー☆はっぴー大混線 [よついろ放課後]","audio":"party-happy-daikonsen.mp3","subs":"party-happy-daikonsen.srt","fill":"assets/ref/timings/party-happy-daikonsen.json","cover":"assets/ref/party-happy-daikonsen/cover.jpg","lead":0,"cast":"yotsuiroHoukago","category":{"kind":"artist","label":"よついろ放課後"},"originalArtist":"よついろ放課後"},
   {"id":"sannenme-no-uwaki","localOnly":true,"title":"3年目の浮気 [かなえ先生＆犬山たまき]","audio":"sannenme-no-uwaki.mp3","subs":"sannenme-no-uwaki.srt","fill":"assets/ref/timings/sannenme-no-uwaki.json","cover":"assets/ref/sannenme-no-uwaki/cover.jpg","lead":0,"cast":"sannenmeUwaki","category":{"kind":"artist","label":"かなえ先生＆犬山たまき"},"originalArtist":"ヒロシ＆キーボー"},
+  {"id":"wishing-umbrella","localOnly":true,"title":"Wishing Umbrella [しぐれうい]","audio":"wishing-umbrella.mp3","subs":"wishing-umbrella.srt","fill":"assets/ref/timings/wishing-umbrella.json","cover":"assets/ref/wishing-umbrella/cover.jpg","lead":0,"cast":"shigureUi","category":{"kind":"artist","label":"しぐれうい"},"originalArtist":"しぐれうい"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -1090,6 +1091,7 @@ const LEAD_NAMES = {
   galaxyKickoff:["No.01","No.02","No.03","No.04","No.05","No.06","No.07","No.08","No.09"],
   cyberFormula:["No.01","No.02","No.03","No.04","No.05","No.06","No.07","No.08","No.09"],
   discotheque:["七瀬すず菜"],
+  shigureUi:["しぐれうい"],
   gegegeKitaro:["鬼太郎","目玉おやじ","ねこ娘","ねずみ男","犬山まな","砂かけばばあ","子泣きじじい","一反もめん","ぬりかべ"],
   nijigasaki:["上原歩夢","中須かすみ","桜坂しずく","朝香果林","宮下愛","近江彼方","優木せつ菜","エマ・ヴェルデ","天王寺璃奈","三船栞子","鐘嵐珠","ミア・テイラー"],
   shinda:["ラプラス・ダークネス","白上フブキ","猫又おかゆ","鷹嶺ルイ","大神ミオ"],
@@ -1985,7 +1987,7 @@ if(!cfgOf(firstId).localOnly) loadYouTubeApi();
 requestAnimationFrame(frame);
 </script>
 <script src="dance-rig.js"></script>
-<script src="dance-sprites.js?v=20261227-4"></script>
+<script src="dance-sprites.js?v=20261228-1"></script>
 <script src="dance.js"></script>
 </body>
 </html>

@@ -287,6 +287,7 @@ window.TrackSeconds = Object.freeze({
   "what-is-my-life.mp3": 311.65825,
   "whodunit-night.mp3": 220.009083,
   "winners.mp3": 248.32,
+  "wishing-umbrella.mp3": 218.511396,
   "with-you.mp3": 259.916229,
   "yasashisa-no-riyuu.mp3": 260.394667,
   "yes-we-are.mp3": 248.586667,

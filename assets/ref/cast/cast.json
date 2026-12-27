@@ -17917,5 +17917,22 @@
    ],
    "portrait": 1153
   }
+ ],
+ "shigureUi": [
+  {
+   "name": "しぐれうい",
+   "sheet": "wishing-umbrella/cover.jpg",
+   "file": "shigureUi-0.png",
+   "intact": true,
+   "w": 614,
+   "h": 720,
+   "headX": 410,
+   "headY": 430,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 1154
+  }
  ]
 }
