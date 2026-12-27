@@ -17881,5 +17881,41 @@
    ],
    "portrait": 1151
   }
+ ],
+ "sannenmeUwaki": [
+  {
+   "name": "かなえ先生",
+   "sheet": "sannenme-no-uwaki/cover.jpg",
+   "file": "sannenmeUwaki-0.png",
+   "intact": true,
+   "w": 395,
+   "h": 453,
+   "headX": 225,
+   "headY": 120,
+   "box": [
+    0,
+    0,
+    395,
+    453
+   ],
+   "portrait": 1152
+  },
+  {
+   "name": "犬山たまき",
+   "sheet": "sannenme-no-uwaki/cover.jpg",
+   "file": "sannenmeUwaki-1.png",
+   "intact": true,
+   "w": 359,
+   "h": 304,
+   "headX": 195,
+   "headY": 115,
+   "box": [
+    0,
+    0,
+    359,
+    304
+   ],
+   "portrait": 1153
+  }
  ]
 }
