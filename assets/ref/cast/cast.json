@@ -17935,6 +17935,23 @@
    "portrait": 1154
   }
  ],
+ "kashikomari": [
+  {
+   "name": "かしこまり",
+   "sheet": "everyday-kachusha/cover.jpg",
+   "file": "kashikomari-0.png",
+   "intact": true,
+   "w": 465,
+   "h": 720,
+   "headX": 245,
+   "headY": 235,
+   "source": [
+    815,
+    0
+   ],
+   "portrait": 1155
+  }
+ ],
  "chikaiKyun": [
   {
    "name": "マリーア",
@@ -17950,6 +17967,23 @@
     0
    ],
    "portrait": 1156
+  }
+ ],
+ "kashikomariPokemon": [
+  {
+   "name": "かしこまり",
+   "sheet": "mezase-pokemon-master/cover.jpg",
+   "file": "kashikomariPokemon-0.png",
+   "intact": true,
+   "w": 528,
+   "h": 720,
+   "headX": 278,
+   "headY": 330,
+   "source": [
+    600,
+    0
+   ],
+   "portrait": 1157
   }
  ]
 }

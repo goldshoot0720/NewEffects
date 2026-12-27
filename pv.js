@@ -450,7 +450,10 @@ const ARTS = {
     faces: [[410, 430]]},
   // 誓いはキュンと。／HoneyWorks feat. 鈴木愛理：500×500 單曲封面；立繪由 tools/register-chikai-wa-kyun-cast.py 裁成圓角卡片
   chikaiKyun: {src: 'assets/ref/chikai-wa-kyun/cover.jpg', crop: [0, 0, 500, 500],
-    faces: [[255, 170]]}
+    faces: [[255, 170]]},
+  // Everyday、カチューシャ／かしこまり（AKB48 カバー）：公式 1280×720 封面；立繪由 tools/register-everyday-kachusha-cast.py 裁成圓角卡片
+  kashikomari: {src: 'assets/ref/everyday-kachusha/cover.jpg', crop: [0, 0, 1280, 720],
+    faces: [[1060, 235]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1442,7 +1445,8 @@ const SONGS = [
   {"title":"ぱーてぃー☆はっぴー大混線","originalArtist":"よついろ放課後","ver":"よついろ放課後","file":"party-happy-daikonsen","audio":"party-happy-daikonsen.mp3","subs":"party-happy-daikonsen.srt","fill":"assets/ref/timings/party-happy-daikonsen.json","theme":"partyHappy","art":"yotsuiroHoukago","lead":0,"noBike":true,"photoAspect":1.78,"featureVocals":true,"outroMontage":true,"series":"よついろ放課後","kicker":"MV","category":{"kind":"artist","label":"よついろ放課後"},"cast":[["yotsuiroHoukago",0,"こはる","#f5c542"],["yotsuiroHoukago",1,"ひより","#ff6b8a"],["yotsuiroHoukago",2,"こむぎ","#5ec8f2"],["yotsuiroHoukago",3,"しずく","#a78bfa"]]},
   {"title":"3年目の浮気","originalArtist":"ヒロシ＆キーボー","ver":"かなえ先生＆犬山たまき","file":"sannenme-no-uwaki","audio":"sannenme-no-uwaki.mp3","subs":"sannenme-no-uwaki.srt","fill":"assets/ref/timings/sannenme-no-uwaki.json","theme":"sannenmeUwaki","art":"sannenmeUwaki","lead":0,"noBike":true,"photoAspect":1.33,"featureVocals":true,"series":"かなえ先生＆犬山たまき","kicker":"DUET COVER","category":{"kind":"artist","label":"かなえ先生＆犬山たまき"},"cast":[["sannenmeUwaki",0,"かなえ先生","#4d7cff"],["sannenmeUwaki",1,"犬山たまき","#f04f6b"]]},
   {"title":"Wishing Umbrella","originalArtist":"しぐれうい","ver":"しぐれうい","file":"wishing-umbrella","audio":"wishing-umbrella.mp3","subs":"wishing-umbrella.srt","fill":"assets/ref/timings/wishing-umbrella.json","theme":"wishingUmbrella","art":"shigureUi","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"しぐれうい","kicker":"オリジナル楽曲","category":{"kind":"artist","label":"しぐれうい"},"cast":[["shigureUi",0,"しぐれうい","#ff5474"]]},
-  {"title":"誓いはキュンと。","originalArtist":"HoneyWorks feat. 鈴木愛理","ver":"HoneyWorks feat. 鈴木愛理","file":"chikai-wa-kyun","audio":"chikai-wa-kyun.mp3","subs":"chikai-wa-kyun.srt","fill":"assets/ref/timings/chikai-wa-kyun.json","theme":"chikaiKyun","art":"chikaiKyun","lead":0,"noBike":true,"photoAspect":1,"featureVocals":true,"outroMontage":true,"series":"逃がした魚は大きかったが釣りあげた魚が大きすぎた件","kicker":"OP","category":{"kind":"anime","label":"逃がした魚は大きかったが釣りあげた魚が大きすぎた件"},"cast":[["chikaiKyun",0,"マリーア","#9bd8ff"]]}
+  {"title":"誓いはキュンと。","originalArtist":"HoneyWorks feat. 鈴木愛理","ver":"HoneyWorks feat. 鈴木愛理","file":"chikai-wa-kyun","audio":"chikai-wa-kyun.mp3","subs":"chikai-wa-kyun.srt","fill":"assets/ref/timings/chikai-wa-kyun.json","theme":"chikaiKyun","art":"chikaiKyun","lead":0,"noBike":true,"photoAspect":1,"featureVocals":true,"outroMontage":true,"series":"逃がした魚は大きかったが釣りあげた魚が大きすぎた件","kicker":"OP","category":{"kind":"anime","label":"逃がした魚は大きかったが釣りあげた魚が大きすぎた件"},"cast":[["chikaiKyun",0,"マリーア","#9bd8ff"]]},
+  {"title":"Everyday、カチューシャ","originalArtist":"AKB48","ver":"かしこまり","file":"everyday-kachusha","audio":"everyday-kachusha.mp3","subs":"everyday-kachusha.srt","fill":"assets/ref/timings/everyday-kachusha.json","theme":"everydayKachusha","art":"kashikomari","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"かしこまり","kicker":"COVER","category":{"kind":"artist","label":"かしこまり"},"cast":[["kashikomari",0,"かしこまり","#ff4f7d"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1681,7 +1685,9 @@ const THEMES = {
   // Wishing Umbrella／しぐれうい：天鵝絨紫紅夜空、櫻桃紅、藍色緞帶與蜜桃金星光
   wishingUmbrella: {sky: ['#120a1c', '#2a122e', '#ff8aa1'], pastel: ['#fff7f2', '#eef6ff'], accent: '#ff5474', accent2: '#5ea3ff', cool: '#ffd966', deep: '#0c1430', particle: 'dot'},
   // 誓いはキュンと。／HoneyWorks feat. 鈴木愛理：皇家藍玻璃花房、香檳金與玫瑰粉
-  chikaiKyun: {sky: ['#071226', '#1b4da3', '#ffd98a'], pastel: ['#fffaf2', '#eaf6ff'], accent: '#ffd98a', accent2: '#ff8fb0', cool: '#9bd8ff', deep: '#030915', particle: 'spark'}
+  chikaiKyun: {sky: ['#071226', '#1b4da3', '#ffd98a'], pastel: ['#fffaf2', '#eaf6ff'], accent: '#ffd98a', accent2: '#ff8fb0', cool: '#9bd8ff', deep: '#030915', particle: 'spark'},
+  // Everyday、カチューシャ／かしこまり：夏日晴空藍、向日葵黃、珊瑚橙與發箍莓紅
+  everydayKachusha: {sky: ['#0e5ea6', '#5fbdf5', '#ffc93c'], pastel: ['#f6fcff', '#fff8e1'], accent: '#ffc93c', accent2: '#ff4f7d', cool: '#1f9be0', deep: '#0b3f78', particle: 'dot'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];
