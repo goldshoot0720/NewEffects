@@ -131,6 +131,7 @@ window.TrackSeconds = Object.freeze({
   "jugeum.mp3": 307.01425,
   "juke-in-the-box.mp3": 218.6,
   "junjou-emotional.mp3": 244.778667,
+  "kagami-no-naka-kara.mp3": 315.989333,
   "kanade.mp3": 303.978667,
   "kanon100.mp3": 261.24,
   "kataomoi-haru.mp3": 203.766729,

@@ -17674,5 +17674,142 @@
    ],
    "portrait": 1138
   }
+ ],
+ "gegegeKitaro": [
+  {
+   "name": "鬼太郎",
+   "sheet": "kagami-no-naka-kara/cover.jpg",
+   "file": "gegegeKitaro-0.png",
+   "intact": true,
+   "w": 138,
+   "h": 246,
+   "headX": 67,
+   "headY": 82,
+   "source": [
+    108,
+    222
+   ],
+   "portrait": 1139
+  },
+  {
+   "name": "目玉おやじ",
+   "sheet": "kagami-no-naka-kara/cover.jpg",
+   "file": "gegegeKitaro-1.png",
+   "intact": true,
+   "w": 76,
+   "h": 68,
+   "headX": 38,
+   "headY": 30,
+   "source": [
+    136,
+    40
+   ],
+   "portrait": 1140
+  },
+  {
+   "name": "ねこ娘",
+   "sheet": "kagami-no-naka-kara/cover.jpg",
+   "file": "gegegeKitaro-2.png",
+   "intact": true,
+   "w": 140,
+   "h": 190,
+   "headX": 88,
+   "headY": 52,
+   "source": [
+    214,
+    152
+   ],
+   "portrait": 1141
+  },
+  {
+   "name": "ねずみ男",
+   "sheet": "kagami-no-naka-kara/cover.jpg",
+   "file": "gegegeKitaro-3.png",
+   "intact": true,
+   "w": 114,
+   "h": 224,
+   "headX": 62,
+   "headY": 62,
+   "source": [
+    20,
+    188
+   ],
+   "portrait": 1142
+  },
+  {
+   "name": "犬山まな",
+   "sheet": "kagami-no-naka-kara/cover.jpg",
+   "file": "gegegeKitaro-4.png",
+   "intact": true,
+   "w": 94,
+   "h": 132,
+   "headX": 44,
+   "headY": 42,
+   "source": [
+    128,
+    100
+   ],
+   "portrait": 1143
+  },
+  {
+   "name": "砂かけばばあ",
+   "sheet": "kagami-no-naka-kara/cover.jpg",
+   "file": "gegegeKitaro-5.png",
+   "intact": true,
+   "w": 114,
+   "h": 104,
+   "headX": 60,
+   "headY": 44,
+   "source": [
+    32,
+    104
+   ],
+   "portrait": 1144
+  },
+  {
+   "name": "子泣きじじい",
+   "sheet": "kagami-no-naka-kara/cover.jpg",
+   "file": "gegegeKitaro-6.png",
+   "intact": true,
+   "w": 124,
+   "h": 102,
+   "headX": 52,
+   "headY": 46,
+   "source": [
+    200,
+    96
+   ],
+   "portrait": 1145
+  },
+  {
+   "name": "一反もめん",
+   "sheet": "kagami-no-naka-kara/cover.jpg",
+   "file": "gegegeKitaro-7.png",
+   "intact": true,
+   "w": 102,
+   "h": 96,
+   "headX": 56,
+   "headY": 38,
+   "source": [
+    194,
+    18
+   ],
+   "portrait": 1146
+  },
+  {
+   "name": "ぬりかべ",
+   "sheet": "kagami-no-naka-kara/cover.jpg",
+   "file": "gegegeKitaro-8.png",
+   "intact": true,
+   "w": 112,
+   "h": 122,
+   "headX": 58,
+   "headY": 52,
+   "source": [
+    24,
+    10
+   ],
+   "portrait": 1147
+  }
  ]
 }

@@ -880,6 +880,7 @@ const DEFAULT_SONGS = [
   {"id":"ill-come","localOnly":true,"title":"I'll Come [G・GRIP]","audio":"ill-come.mp3","subs":"ill-come.srt","fill":"assets/ref/timings/ill-come.json","cover":"assets/ref/ill-come/cover.jpg","lead":0,"cast":"cyberFormula","category":{"kind":"anime","label":"新世紀GPXサイバーフォーミュラ"},"originalArtist":"G・GRIP"},
   {"id":"get-up","localOnly":true,"title":"Get Up! [木下ゆみ]","audio":"get-up.mp3","subs":"get-up.srt","fill":"assets/ref/timings/get-up.json","cover":"assets/ref/get-up/cover.jpg","lead":0,"cast":"cyberFormula","category":{"kind":"anime","label":"新世紀GPXサイバーフォーミュラ ZERO"},"originalArtist":"木下ゆみ"},
   {"id":"discotheque","localOnly":true,"title":"DISCOTHEQUE [七瀬すず菜 カバー]","audio":"discotheque.mp3","subs":"discotheque.srt","fill":"assets/ref/timings/discotheque.json","cover":"assets/ref/discotheque/cover.jpg","lead":0,"cast":"discotheque","category":{"kind":"anime","label":"ロザリオとバンパイア CAPU2"},"originalArtist":"水樹奈々"},
+  {"id":"kagami-no-naka-kara","localOnly":true,"title":"鏡の中から [まねきケチャ]","audio":"kagami-no-naka-kara.mp3","subs":"kagami-no-naka-kara.srt","fill":"assets/ref/timings/kagami-no-naka-kara.json","cover":"assets/ref/kagami-no-naka-kara/cover.jpg","lead":0,"cast":"gegegeKitaro","category":{"kind":"anime","label":"ゲゲゲの鬼太郎（第6期）"},"originalArtist":"まねきケチャ"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -1085,6 +1086,7 @@ const LEAD_NAMES = {
   galaxyKickoff:["No.01","No.02","No.03","No.04","No.05","No.06","No.07","No.08","No.09"],
   cyberFormula:["No.01","No.02","No.03","No.04","No.05","No.06","No.07","No.08","No.09"],
   discotheque:["七瀬すず菜"],
+  gegegeKitaro:["鬼太郎","目玉おやじ","ねこ娘","ねずみ男","犬山まな","砂かけばばあ","子泣きじじい","一反もめん","ぬりかべ"],
   nijigasaki:["上原歩夢","中須かすみ","桜坂しずく","朝香果林","宮下愛","近江彼方","優木せつ菜","エマ・ヴェルデ","天王寺璃奈","三船栞子","鐘嵐珠","ミア・テイラー"],
   shinda:["ラプラス・ダークネス","白上フブキ","猫又おかゆ","鷹嶺ルイ","大神ミオ"],
   engageKiss:["キサラ","緒方シュウ","夕桐アヤノ","シャロン・ホーリーグレイル"],
@@ -1979,7 +1981,7 @@ if(!cfgOf(firstId).localOnly) loadYouTubeApi();
 requestAnimationFrame(frame);
 </script>
 <script src="dance-rig.js"></script>
-<script src="dance-sprites.js?v=20261227-1"></script>
+<script src="dance-sprites.js?v=20261227-2"></script>
 <script src="dance.js"></script>
 </body>
 </html>

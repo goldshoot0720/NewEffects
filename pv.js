@@ -435,7 +435,10 @@ const ARTS = {
     faces: [[202, 110], [155, 320], [75, 108], [288, 125], [35, 300], [275, 330], [28, 187], [62, 238], [116, 262]]},
   // DISCOTHEQUE／七瀬すず菜 カバー（原唱：水樹奈々）：公式 MV 封面（1280×720）；立繪由 tools/register-discotheque-cast.py 裁成圓角卡片
   discotheque: {src: 'assets/ref/discotheque/cover.jpg', crop: [0, 0, 1280, 720],
-    faces: [[530, 260]]}
+    faces: [[530, 260]]},
+  // 鏡の中から／まねきケチャ：TVアニメ「ゲゲゲの鬼太郎」第6期 ED 354×513 主視覺；立繪由 tools/register-kagami-cast.py 裁成 9 張圓角卡片
+  gegegeKitaro: {src: 'assets/ref/kagami-no-naka-kara/cover.jpg', crop: [0, 0, 354, 513],
+    faces: [[175, 290], [174, 70], [302, 195], [88, 250], [172, 138], [92, 148], [250, 140], [238, 60], [80, 62]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1421,6 +1424,7 @@ const SONGS = [
   {"title":"I'll Come","originalArtist":"G・GRIP","ver":"G・GRIP","file":"ill-come","audio":"ill-come.mp3","subs":"ill-come.srt","fill":"assets/ref/timings/ill-come.json","theme":"cyberFormula","art":"illCome","lead":0,"noBike":true,"photoAspect":0.69,"featureVocals":true,"outroMontage":true,"series":"新世紀GPXサイバーフォーミュラ","kicker":"OP","category":{"kind":"anime","label":"新世紀GPXサイバーフォーミュラ"},"cast":[["cyberFormula",0,"","#ffd15c"],["cyberFormula",1,"","#ff8fb8"],["cyberFormula",2,"","#ffe08a"],["cyberFormula",3,"","#ff4d3d"],["cyberFormula",4,"","#ff9f43"],["cyberFormula",5,"","#35d6ff"],["cyberFormula",6,"","#7fe0c4"],["cyberFormula",7,"","#b79cf0"],["cyberFormula",8,"","#9fd8ff"]]},
   {"title":"Get Up!","originalArtist":"木下ゆみ","ver":"木下ゆみ","file":"get-up","audio":"get-up.mp3","subs":"get-up.srt","fill":"assets/ref/timings/get-up.json","theme":"getUp","art":"getUp","lead":0,"noBike":true,"photoAspect":0.69,"featureVocals":true,"outroMontage":true,"series":"新世紀GPXサイバーフォーミュラ ZERO","kicker":"ED","category":{"kind":"anime","label":"新世紀GPXサイバーフォーミュラ ZERO"},"cast":[["cyberFormula",0,"","#ffd15c"],["cyberFormula",1,"","#ff8fb8"],["cyberFormula",2,"","#ffe08a"],["cyberFormula",3,"","#ff4d3d"],["cyberFormula",4,"","#ff9f43"],["cyberFormula",5,"","#35d6ff"],["cyberFormula",6,"","#7fe0c4"],["cyberFormula",7,"","#b79cf0"],["cyberFormula",8,"","#9fd8ff"]]},
   {"title":"DISCOTHEQUE","originalArtist":"水樹奈々","ver":"七瀬すず菜 カバー","file":"discotheque","audio":"discotheque.mp3","subs":"discotheque.srt","fill":"assets/ref/timings/discotheque.json","theme":"discotheque","art":"discotheque","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"ロザリオとバンパイア CAPU2","kicker":"OP カバー","category":{"kind":"anime","label":"ロザリオとバンパイア CAPU2"},"cast":[["discotheque",0,"七瀬すず菜","#9dd9b9"]]},
+  {"title":"鏡の中から","originalArtist":"まねきケチャ","ver":"まねきケチャ","file":"kagami-no-naka-kara","audio":"kagami-no-naka-kara.mp3","subs":"kagami-no-naka-kara.srt","fill":"assets/ref/timings/kagami-no-naka-kara.json","theme":"gegegeKitaro","art":"gegegeKitaro","lead":0,"noBike":true,"photoAspect":0.69,"featureVocals":true,"outroMontage":true,"series":"ゲゲゲの鬼太郎（第6期）","kicker":"ED","category":{"kind":"anime","label":"ゲゲゲの鬼太郎（第6期）"},"cast":[["gegegeKitaro",0,"鬼太郎","#f5c542"],["gegegeKitaro",1,"目玉おやじ","#e8455a"],["gegegeKitaro",2,"ねこ娘","#d84a6f"],["gegegeKitaro",3,"ねずみ男","#8b9a9c"],["gegegeKitaro",4,"犬山まな","#7ad0b8"],["gegegeKitaro",5,"砂かけばばあ","#9f86c0"],["gegegeKitaro",6,"子泣きじじい","#d4a359"],["gegegeKitaro",7,"一反もめん","#dce8f0"],["gegegeKitaro",8,"ぬりかべ","#7a8b94"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1649,7 +1653,9 @@ const THEMES = {
   // Get Up!／木下ゆみ：新世紀GPXサイバーフォーミュラ ZERO 的暗夜賽車紅、冠軍金與電光青
   getUp: {sky: ['#1b0710', '#ff2e4c', '#ffd23f'], pastel: ['#fff4f0', '#fff8e2'], accent: '#ffd23f', accent2: '#22e6ff', cool: '#22e6ff', deep: '#12060c', particle: 'spark'},
   // DISCOTHEQUE／七瀬すず菜 カバー：翡翠鏡球綠（官方主色 #9DD9B9）、珊瑚粉（#EA6969）與迪斯可粉紫霓虹
-  discotheque: {sky: ['#07191a', '#165f44', '#d13d95'], pastel: ['#effff7', '#fff0fa'], accent: '#9dd9b9', accent2: '#ea6969', cool: '#ff52a8', deep: '#060c11', particle: 'spark'}
+  discotheque: {sky: ['#07191a', '#165f44', '#d13d95'], pastel: ['#effff7', '#fff0fa'], accent: '#9dd9b9', accent2: '#ea6969', cool: '#ff52a8', deep: '#060c11', particle: 'spark'},
+  // 鏡の中から／まねきケチャ：ゲゲゲの鬼太郎（第6期）月夜霧青、滿月金黃與ねこ娘緋紅
+  gegegeKitaro: {sky: ['#061116', '#215450', '#f5c542'], pastel: ['#f3faf7', '#fff6d8'], accent: '#f5c542', accent2: '#84d9c8', cool: '#e8455a', deep: '#04090d', particle: 'dot'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];
