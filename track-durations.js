@@ -77,6 +77,7 @@ window.TrackSeconds = Object.freeze({
   "daydream-mermaid.mp3": 248.786667,
   "dead-or-rap.mp3": 145.008979,
   "diamond-happy.mp3": 274.018688,
+  "discotheque.mp3": 240.001458,
   "dont-think-smile.mp3": 284.893333,
   "dou-da-doing.mp3": 229.066667,
   "dramatic.mp3": 271.744,

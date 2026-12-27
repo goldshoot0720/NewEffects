@@ -17657,5 +17657,22 @@
    ],
    "portrait": 1137
   }
+ ],
+ "discotheque": [
+  {
+   "name": "七瀬すず菜",
+   "sheet": "discotheque/cover.jpg",
+   "file": "discotheque-0.png",
+   "intact": true,
+   "w": 600,
+   "h": 510,
+   "headX": 265,
+   "headY": 220,
+   "source": [
+    280,
+    0
+   ],
+   "portrait": 1138
+  }
  ]
 }

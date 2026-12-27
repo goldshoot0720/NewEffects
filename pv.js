@@ -432,7 +432,10 @@ const ARTS = {
     faces: [[195, 105], [155, 310], [75, 100], [275, 118], [45, 285], [268, 320], [25, 185], [70, 220], [118, 250]]},
   // Get Up!／木下ゆみ：新世紀GPXサイバーフォーミュラ ZERO 354×513 九人封面（與 Winners／identity crisis 同圖）；立繪沿用 cyberFormula 群組
   getUp: {src: 'assets/ref/get-up/cover.jpg', crop: [0, 0, 354, 513],
-    faces: [[202, 110], [155, 320], [75, 108], [288, 125], [35, 300], [275, 330], [28, 187], [62, 238], [116, 262]]}
+    faces: [[202, 110], [155, 320], [75, 108], [288, 125], [35, 300], [275, 330], [28, 187], [62, 238], [116, 262]]},
+  // DISCOTHEQUE／七瀬すず菜 カバー（原唱：水樹奈々）：公式 MV 封面（1280×720）；立繪由 tools/register-discotheque-cast.py 裁成圓角卡片
+  discotheque: {src: 'assets/ref/discotheque/cover.jpg', crop: [0, 0, 1280, 720],
+    faces: [[530, 260]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1417,6 +1420,7 @@ const SONGS = [
   {"title":"identity crisis","originalArtist":"CaYOCO","ver":"CaYOCO","file":"identity-crisis","audio":"identity-crisis.mp3","subs":"identity-crisis.srt","fill":"assets/ref/timings/identity-crisis.json","theme":"cyberFormula","art":"identityCrisis","lead":0,"noBike":true,"photoAspect":0.69,"featureVocals":true,"outroMontage":true,"series":"新世紀GPXサイバーフォーミュラ SAGA","kicker":"OP","category":{"kind":"anime","label":"新世紀GPXサイバーフォーミュラ SAGA"},"cast":[["cyberFormula",0,"","#ffd15c"],["cyberFormula",1,"","#ff8fb8"],["cyberFormula",2,"","#ffe08a"],["cyberFormula",3,"","#ff4d3d"],["cyberFormula",4,"","#ff9f43"],["cyberFormula",5,"","#35d6ff"],["cyberFormula",6,"","#7fe0c4"],["cyberFormula",7,"","#b79cf0"],["cyberFormula",8,"","#9fd8ff"]]},
   {"title":"I'll Come","originalArtist":"G・GRIP","ver":"G・GRIP","file":"ill-come","audio":"ill-come.mp3","subs":"ill-come.srt","fill":"assets/ref/timings/ill-come.json","theme":"cyberFormula","art":"illCome","lead":0,"noBike":true,"photoAspect":0.69,"featureVocals":true,"outroMontage":true,"series":"新世紀GPXサイバーフォーミュラ","kicker":"OP","category":{"kind":"anime","label":"新世紀GPXサイバーフォーミュラ"},"cast":[["cyberFormula",0,"","#ffd15c"],["cyberFormula",1,"","#ff8fb8"],["cyberFormula",2,"","#ffe08a"],["cyberFormula",3,"","#ff4d3d"],["cyberFormula",4,"","#ff9f43"],["cyberFormula",5,"","#35d6ff"],["cyberFormula",6,"","#7fe0c4"],["cyberFormula",7,"","#b79cf0"],["cyberFormula",8,"","#9fd8ff"]]},
   {"title":"Get Up!","originalArtist":"木下ゆみ","ver":"木下ゆみ","file":"get-up","audio":"get-up.mp3","subs":"get-up.srt","fill":"assets/ref/timings/get-up.json","theme":"getUp","art":"getUp","lead":0,"noBike":true,"photoAspect":0.69,"featureVocals":true,"outroMontage":true,"series":"新世紀GPXサイバーフォーミュラ ZERO","kicker":"ED","category":{"kind":"anime","label":"新世紀GPXサイバーフォーミュラ ZERO"},"cast":[["cyberFormula",0,"","#ffd15c"],["cyberFormula",1,"","#ff8fb8"],["cyberFormula",2,"","#ffe08a"],["cyberFormula",3,"","#ff4d3d"],["cyberFormula",4,"","#ff9f43"],["cyberFormula",5,"","#35d6ff"],["cyberFormula",6,"","#7fe0c4"],["cyberFormula",7,"","#b79cf0"],["cyberFormula",8,"","#9fd8ff"]]},
+  {"title":"DISCOTHEQUE","originalArtist":"水樹奈々","ver":"七瀬すず菜 カバー","file":"discotheque","audio":"discotheque.mp3","subs":"discotheque.srt","fill":"assets/ref/timings/discotheque.json","theme":"discotheque","art":"discotheque","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"ロザリオとバンパイア CAPU2","kicker":"OP カバー","category":{"kind":"anime","label":"ロザリオとバンパイア CAPU2"},"cast":[["discotheque",0,"七瀬すず菜","#9dd9b9"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1643,7 +1647,9 @@ const THEMES = {
   // Pray／LAZY：新世紀GPXサイバーフォーミュラ SIN 的星海深夜藍、赤紅疾速、電光青與祈願金
   cyberFormulaSin: {sky: ['#081430', '#1b4b9c', '#ff4d6d'], pastel: ['#f2f8ff', '#fff3e0'], accent: '#ffc857', accent2: '#58dcff', cool: '#58dcff', deep: '#030712', particle: 'spark'},
   // Get Up!／木下ゆみ：新世紀GPXサイバーフォーミュラ ZERO 的暗夜賽車紅、冠軍金與電光青
-  getUp: {sky: ['#1b0710', '#ff2e4c', '#ffd23f'], pastel: ['#fff4f0', '#fff8e2'], accent: '#ffd23f', accent2: '#22e6ff', cool: '#22e6ff', deep: '#12060c', particle: 'spark'}
+  getUp: {sky: ['#1b0710', '#ff2e4c', '#ffd23f'], pastel: ['#fff4f0', '#fff8e2'], accent: '#ffd23f', accent2: '#22e6ff', cool: '#22e6ff', deep: '#12060c', particle: 'spark'},
+  // DISCOTHEQUE／七瀬すず菜 カバー：翡翠鏡球綠（官方主色 #9DD9B9）、珊瑚粉（#EA6969）與迪斯可粉紫霓虹
+  discotheque: {sky: ['#07191a', '#165f44', '#d13d95'], pastel: ['#effff7', '#fff0fa'], accent: '#9dd9b9', accent2: '#ea6969', cool: '#ff52a8', deep: '#060c11', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

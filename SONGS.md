@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 380 個不同曲名、381 個可播放版本，總時長 24:34:13。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 381 個不同曲名、382 個可播放版本，總時長 24:38:13。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -384,3 +384,4 @@
 | 379 | [identity crisis](https://neweffects.vercel.app/pv.html?track=379) | CaYOCO |
 | 380 | [I'll Come](https://neweffects.vercel.app/pv.html?track=380) | G・GRIP |
 | 381 | [Get Up!](https://neweffects.vercel.app/pv.html?track=381) | 木下ゆみ |
+| 382 | [DISCOTHEQUE](https://neweffects.vercel.app/pv.html?track=382) | 七瀬すず菜 カバー |
