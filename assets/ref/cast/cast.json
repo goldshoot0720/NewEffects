@@ -17934,5 +17934,22 @@
    ],
    "portrait": 1154
   }
+ ],
+ "chikaiKyun": [
+  {
+   "name": "マリーア",
+   "sheet": "chikai-wa-kyun/cover.jpg",
+   "file": "chikaiKyun-0.png",
+   "intact": true,
+   "w": 500,
+   "h": 500,
+   "headX": 255,
+   "headY": 170,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 1156
+  }
  ]
 }
