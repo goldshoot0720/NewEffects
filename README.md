@@ -178,7 +178,7 @@ neweffects
 
 ## 歌曲清單
 
-**共 385 個可播放版本，涵蓋 384 個不同曲名，總時長 24:50:28。** 各版本按播放器的分類與曲目順序編為 01–385，點選歌名即可播放。
+**共 386 個可播放版本，涵蓋 385 個不同曲名，總時長 24:54:31。** 各版本按播放器的分類與曲目順序編為 01–386，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -568,6 +568,7 @@ neweffects
 | 383 | [鏡の中から](https://neweffects.vercel.app/pv.html?track=383) | まねきケチャ |
 | 384 | [あるわけないのその奥に](https://neweffects.vercel.app/pv.html?track=384) | まねきケチャ |
 | 385 | [ゲゲゲの鬼太郎](https://neweffects.vercel.app/pv.html?track=385) | 氷川きよし |
+| 386 | [ぱーてぃー☆はっぴー大混線](https://neweffects.vercel.app/pv.html?track=386) | よついろ放課後 |
 
 ```bash
 ./serve.sh

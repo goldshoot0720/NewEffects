@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 384 個不同曲名、385 個可播放版本，總時長 24:50:28。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 385 個不同曲名、386 個可播放版本，總時長 24:54:31。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -388,3 +388,4 @@
 | 383 | [鏡の中から](https://neweffects.vercel.app/pv.html?track=383) | まねきケチャ |
 | 384 | [あるわけないのその奥に](https://neweffects.vercel.app/pv.html?track=384) | まねきケチャ |
 | 385 | [ゲゲゲの鬼太郎](https://neweffects.vercel.app/pv.html?track=385) | 氷川きよし |
+| 386 | [ぱーてぃー☆はっぴー大混線](https://neweffects.vercel.app/pv.html?track=386) | よついろ放課後 |

@@ -17811,5 +17811,75 @@
    ],
    "portrait": 1147
   }
+ ],
+ "yotsuiroHoukago": [
+  {
+   "name": "こはる",
+   "sheet": "party-happy-daikonsen/cover.jpg",
+   "file": "yotsuiroHoukago-0.png",
+   "intact": true,
+   "w": 274,
+   "h": 369,
+   "headX": 137,
+   "headY": 92,
+   "box": [
+    0,
+    0,
+    274,
+    369
+   ],
+   "portrait": 1148
+  },
+  {
+   "name": "ひより",
+   "sheet": "party-happy-daikonsen/cover.jpg",
+   "file": "yotsuiroHoukago-1.png",
+   "intact": true,
+   "w": 300,
+   "h": 538,
+   "headX": 150,
+   "headY": 134,
+   "box": [
+    0,
+    0,
+    300,
+    538
+   ],
+   "portrait": 1149
+  },
+  {
+   "name": "こむぎ",
+   "sheet": "party-happy-daikonsen/cover.jpg",
+   "file": "yotsuiroHoukago-2.png",
+   "intact": true,
+   "w": 280,
+   "h": 454,
+   "headX": 140,
+   "headY": 113,
+   "box": [
+    0,
+    0,
+    280,
+    454
+   ],
+   "portrait": 1150
+  },
+  {
+   "name": "しずく",
+   "sheet": "party-happy-daikonsen/cover.jpg",
+   "file": "yotsuiroHoukago-3.png",
+   "intact": true,
+   "w": 283,
+   "h": 426,
+   "headX": 141,
+   "headY": 106,
+   "box": [
+    0,
+    0,
+    283,
+    426
+   ],
+   "portrait": 1151
+  }
  ]
 }

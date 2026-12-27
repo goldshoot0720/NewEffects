@@ -28,6 +28,7 @@
     ameNiji: {"sheet":"ameNiji","idx":[0,1,2,3,4,5,6,7]},
     galaxyKickoff: {"sheet":"galaxyKickoff","idx":[0,1,2,3,4,5,6,7,8]},
     cyberFormula: {"sheet":"cyberFormula","idx":[0,1,2,3,4,5,6,7]},
+    yotsuiroHoukago: {"sheet":"yotsuiroHoukago","idx":[0,1,2,3]},
     discotheque: {"sheet":"discotheque","idx":[0]},
     gegegeKitaro: {"sheet":"gegegeKitaro","idx":[0,1,2,3,4,5,6,7,8]},
     nijigasaki: {"sheet":"nijigasaki","idx":[0,1,2,3,4,5,6,7,8,9,10,11]},

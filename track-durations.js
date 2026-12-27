@@ -206,6 +206,7 @@ window.TrackSeconds = Object.freeze({
   "papillon.mp3": 249.32,
   "paraglider.mp3": 233.871396,
   "parallel-rarura.mp3": 157.994667,
+  "party-happy-daikonsen.mp3": 242.410667,
   "party-night.mp3": 316.333333,
   "perfect-area-complete.mp3": 243.946667,
   "pitipati-survivor.mp3": 245.109854,

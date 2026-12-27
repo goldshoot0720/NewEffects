@@ -438,7 +438,10 @@ const ARTS = {
     faces: [[530, 260]]},
   // 鏡の中から／まねきケチャ：TVアニメ「ゲゲゲの鬼太郎」第6期 ED 354×513 主視覺；立繪由 tools/register-kagami-cast.py 裁成 9 張圓角卡片
   gegegeKitaro: {src: 'assets/ref/kagami-no-naka-kara/cover.jpg', crop: [0, 0, 354, 513],
-    faces: [[175, 290], [174, 70], [302, 195], [88, 250], [172, 138], [92, 148], [250, 140], [238, 60], [80, 62]]}
+    faces: [[175, 290], [174, 70], [302, 195], [88, 250], [172, 138], [92, 148], [250, 140], [238, 60], [80, 62]]},
+  // ぱーてぃー☆はっぴー大混線／よついろ放課後：公式 1280×720 封面；4 人 Q 版透明立繪由 rembg 去背
+  yotsuiroHoukago: {src: 'assets/ref/party-happy-daikonsen/cover.jpg', crop: [0, 0, 1280, 720],
+    faces: [[225, 285], [475, 295], [730, 305], [1025, 295]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1427,6 +1430,7 @@ const SONGS = [
   {"title":"鏡の中から","originalArtist":"まねきケチャ","ver":"まねきケチャ","file":"kagami-no-naka-kara","audio":"kagami-no-naka-kara.mp3","subs":"kagami-no-naka-kara.srt","fill":"assets/ref/timings/kagami-no-naka-kara.json","theme":"gegegeKitaro","art":"gegegeKitaro","lead":0,"noBike":true,"photoAspect":0.69,"featureVocals":true,"outroMontage":true,"series":"ゲゲゲの鬼太郎（第6期）","kicker":"ED","category":{"kind":"anime","label":"ゲゲゲの鬼太郎（第6期）"},"cast":[["gegegeKitaro",0,"鬼太郎","#f5c542"],["gegegeKitaro",1,"目玉おやじ","#e8455a"],["gegegeKitaro",2,"ねこ娘","#d84a6f"],["gegegeKitaro",3,"ねずみ男","#8b9a9c"],["gegegeKitaro",4,"犬山まな","#7ad0b8"],["gegegeKitaro",5,"砂かけばばあ","#9f86c0"],["gegegeKitaro",6,"子泣きじじい","#d4a359"],["gegegeKitaro",7,"一反もめん","#dce8f0"],["gegegeKitaro",8,"ぬりかべ","#7a8b94"]]},
   {"title":"あるわけないのその奥に","originalArtist":"まねきケチャ","ver":"まねきケチャ","file":"aruwakenai-no-sono-oku-ni","audio":"aruwakenai-no-sono-oku-ni.mp3","subs":"aruwakenai-no-sono-oku-ni.srt","fill":"assets/ref/timings/aruwakenai-no-sono-oku-ni.json","theme":"gegegeKitaro","art":"gegegeKitaro","lead":0,"noBike":true,"photoAspect":0.69,"featureVocals":true,"outroMontage":true,"series":"ゲゲゲの鬼太郎（第6期）","kicker":"ED","category":{"kind":"anime","label":"ゲゲゲの鬼太郎（第6期）"},"cast":[["gegegeKitaro",0,"鬼太郎","#f5c542"],["gegegeKitaro",1,"目玉おやじ","#e8455a"],["gegegeKitaro",2,"ねこ娘","#d84a6f"],["gegegeKitaro",3,"ねずみ男","#8b9a9c"],["gegegeKitaro",4,"犬山まな","#7ad0b8"],["gegegeKitaro",5,"砂かけばばあ","#9f86c0"],["gegegeKitaro",6,"子泣きじじい","#d4a359"],["gegegeKitaro",7,"一反もめん","#dce8f0"],["gegegeKitaro",8,"ぬりかべ","#7a8b94"]]},
   {"title":"ゲゲゲの鬼太郎","originalArtist":"氷川きよし","ver":"氷川きよし","file":"gegege-no-kitaro","audio":"gegege-no-kitaro.mp3","subs":"gegege-no-kitaro.srt","fill":"assets/ref/timings/gegege-no-kitaro.json","theme":"gegegeKitaro","art":"gegegeKitaro","lead":0,"noBike":true,"photoAspect":0.69,"featureVocals":true,"outroMontage":true,"series":"ゲゲゲの鬼太郎（第6期）","kicker":"OP","category":{"kind":"anime","label":"ゲゲゲの鬼太郎（第6期）"},"cast":[["gegegeKitaro",0,"鬼太郎","#f5c542"],["gegegeKitaro",1,"目玉おやじ","#e8455a"],["gegegeKitaro",2,"ねこ娘","#d84a6f"],["gegegeKitaro",3,"ねずみ男","#8b9a9c"],["gegegeKitaro",4,"犬山まな","#7ad0b8"],["gegegeKitaro",5,"砂かけばばあ","#9f86c0"],["gegegeKitaro",6,"子泣きじじい","#d4a359"],["gegegeKitaro",7,"一反もめん","#dce8f0"],["gegegeKitaro",8,"ぬりかべ","#7a8b94"]]},
+  {"title":"ぱーてぃー☆はっぴー大混線","originalArtist":"よついろ放課後","ver":"よついろ放課後","file":"party-happy-daikonsen","audio":"party-happy-daikonsen.mp3","subs":"party-happy-daikonsen.srt","fill":"assets/ref/timings/party-happy-daikonsen.json","theme":"partyHappy","art":"yotsuiroHoukago","lead":0,"noBike":true,"photoAspect":1.78,"featureVocals":true,"outroMontage":true,"series":"よついろ放課後","kicker":"MV","category":{"kind":"artist","label":"よついろ放課後"},"cast":[["yotsuiroHoukago",0,"こはる","#f5c542"],["yotsuiroHoukago",1,"ひより","#ff6b8a"],["yotsuiroHoukago",2,"こむぎ","#5ec8f2"],["yotsuiroHoukago",3,"しずく","#a78bfa"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1657,7 +1661,9 @@ const THEMES = {
   // DISCOTHEQUE／七瀬すず菜 カバー：翡翠鏡球綠（官方主色 #9DD9B9）、珊瑚粉（#EA6969）與迪斯可粉紫霓虹
   discotheque: {sky: ['#07191a', '#165f44', '#d13d95'], pastel: ['#effff7', '#fff0fa'], accent: '#9dd9b9', accent2: '#ea6969', cool: '#ff52a8', deep: '#060c11', particle: 'spark'},
   // 鏡の中から／まねきケチャ：ゲゲゲの鬼太郎（第6期）月夜霧青、滿月金黃與ねこ娘緋紅
-  gegegeKitaro: {sky: ['#061116', '#215450', '#f5c542'], pastel: ['#f3faf7', '#fff6d8'], accent: '#f5c542', accent2: '#84d9c8', cool: '#e8455a', deep: '#04090d', particle: 'dot'}
+  gegegeKitaro: {sky: ['#061116', '#215450', '#f5c542'], pastel: ['#f3faf7', '#fff6d8'], accent: '#f5c542', accent2: '#84d9c8', cool: '#e8455a', deep: '#04090d', particle: 'dot'},
+  // ぱーてぃー☆はっぴー大混線／よついろ放課後：糖果天空藍、舞台緞布紅與四色放課後馬卡龍
+  partyHappy: {sky: ['#1e3a5f', '#ff6b8a', '#f5c542'], pastel: ['#fff9f0', '#eef8ff'], accent: '#f5c542', accent2: '#ff6b8a', cool: '#5ec8f2', deep: '#17152e', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];
