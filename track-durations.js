@@ -229,6 +229,7 @@ window.TrackSeconds = Object.freeze({
   "romantic-flight.mp3": 233.133333,
   "saga-arcade-rap.mp3": 60.746667,
   "saijoukyuuni-kawaiino.mp3": 194.053333,
+  "sannenme-no-uwaki.mp3": 216.003646,
   "saraba.mp3": 266.304,
   "satsubatsu-ron.mp3": 223.933333,
   "sayonara-jinrui.mp3": 324.293333,

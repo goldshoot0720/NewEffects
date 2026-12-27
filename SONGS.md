@@ -389,3 +389,4 @@
 | 384 | [あるわけないのその奥に](https://neweffects.vercel.app/pv.html?track=384) | まねきケチャ |
 | 385 | [ゲゲゲの鬼太郎](https://neweffects.vercel.app/pv.html?track=385) | 氷川きよし |
 | 386 | [ぱーてぃー☆はっぴー大混線](https://neweffects.vercel.app/pv.html?track=386) | よついろ放課後 |
+| 387 | [3年目の浮気](https://neweffects.vercel.app/pv.html?track=387) | かなえ先生＆犬山たまき |
