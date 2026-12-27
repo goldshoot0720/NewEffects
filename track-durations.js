@@ -39,6 +39,7 @@ window.TrackSeconds = Object.freeze({
   "andante.mp3": 232.780063,
   "another-world.mp3": 239.893333,
   "ao-natsu.mp3": 272.432438,
+  "aruwakenai-no-sono-oku-ni.mp3": 273.792,
   "as-one.mp3": 201.119646,
   "asakusa-guilty-girl.mp3": 224.548583,
   "ashita-ni-sachiare.mp3": 216.170667,
