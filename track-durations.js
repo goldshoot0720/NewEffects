@@ -88,6 +88,7 @@ window.TrackSeconds = Object.freeze({
   "drive-your-heart.mp3": 268.866667,
   "egatae.mp3": 239.513833,
   "egoist.mp3": 191.320833,
+  "esoragoto-spiral.mp3": 257.093333,
   "everybody-can-do.mp3": 254.374604,
   "everyday-kachusha.mp3": 313.066667,
   "fai-o-fight.mp3": 218.933333,

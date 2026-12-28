@@ -18308,5 +18308,22 @@
    ],
    "portrait": 1178
   }
+ ],
+ "esoragotoSpiral": [
+  {
+   "name": "御神楽星鎖",
+   "sheet": "esoragoto-spiral/cover.jpg",
+   "file": "esoragotoSpiral-0.png",
+   "intact": true,
+   "w": 440,
+   "h": 400,
+   "headX": 190,
+   "headY": 108,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 1179
+  }
  ]
 }
