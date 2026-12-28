@@ -178,7 +178,7 @@ neweffects
 
 ## 歌曲清單
 
-**共 392 個可播放版本，涵蓋 391 個不同曲名，總時長 25:17:55。** 各版本按播放器的分類與曲目順序編為 01–392，點選歌名即可播放。
+**共 393 個可播放版本，涵蓋 392 個不同曲名，總時長 25:21:51。** 各版本按播放器的分類與曲目順序編為 01–393，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -575,6 +575,7 @@ neweffects
 | 390 | [Everyday、カチューシャ](https://neweffects.vercel.app/pv.html?track=390) | かしこまり |
 | 391 | [放課後革命](https://neweffects.vercel.app/pv.html?track=391) | 放課後楽園部 |
 | 392 | [放課後ストライド](https://neweffects.vercel.app/pv.html?track=392) | 放課後楽園部 |
+| 393 | [赤裸々キャンディ](https://neweffects.vercel.app/pv.html?track=393) | 藤白おとね（CV.小澤亜李） |
 
 ```bash
 ./serve.sh

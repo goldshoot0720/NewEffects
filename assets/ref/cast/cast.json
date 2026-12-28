@@ -18049,5 +18049,22 @@
    ],
    "portrait": 1161
   }
+ ],
+ "sekiraraCandy": [
+  {
+   "name": "藤白おとね",
+   "sheet": "sekirara-candy/cover.jpg",
+   "file": "sekiraraCandy-0.png",
+   "intact": true,
+   "w": 370,
+   "h": 616,
+   "headX": 180,
+   "headY": 128,
+   "source": [
+    356,
+    104
+   ],
+   "portrait": 1162
+  }
  ]
 }

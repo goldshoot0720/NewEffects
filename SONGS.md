@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 391 個不同曲名、392 個可播放版本，總時長 25:17:55。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 392 個不同曲名、393 個可播放版本，總時長 25:21:51。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -395,3 +395,4 @@
 | 390 | [Everyday、カチューシャ](https://neweffects.vercel.app/pv.html?track=390) | かしこまり |
 | 391 | [放課後革命](https://neweffects.vercel.app/pv.html?track=391) | 放課後楽園部 |
 | 392 | [放課後ストライド](https://neweffects.vercel.app/pv.html?track=392) | 放課後楽園部 |
+| 393 | [赤裸々キャンディ](https://neweffects.vercel.app/pv.html?track=393) | 藤白おとね（CV.小澤亜李） |

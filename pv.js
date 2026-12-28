@@ -459,7 +459,10 @@ const ARTS = {
     faces: [[175, 185], [368, 70], [640, 345]]},
   // 放課後ストライド／放課後楽園部（同單曲 C/W）：同一張封面 726×720；三張圓角立繪卡由 tools/register-houkago-stride-cast.py 裁出
   houkagoStride: {src: 'assets/ref/houkago-stride/cover.jpg', crop: [0, 0, 726, 720],
-    faces: [[215, 180], [390, 95], [645, 360]]}
+    faces: [[215, 180], [390, 95], [645, 360]]},
+  // 赤裸々キャンディ／藤白おとね（CV.小澤亜李）：1920×1080 主視覺（「楽園ファンファーレ」單曲封面合成，tools/build-sekirara-candy-art.py）；立繪由 tools/register-sekirara-candy-cast.py 裁成圓角卡片
+  sekiraraCandy: {src: 'assets/ref/sekirara-candy/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[1268, 236], [1709, 375], [1207, 602]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1455,6 +1458,7 @@ const SONGS = [
   {"title":"Everyday、カチューシャ","originalArtist":"AKB48","ver":"かしこまり","file":"everyday-kachusha","audio":"everyday-kachusha.mp3","subs":"everyday-kachusha.srt","fill":"assets/ref/timings/everyday-kachusha.json","theme":"everydayKachusha","art":"kashikomari","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"かしこまり","kicker":"COVER","category":{"kind":"artist","label":"かしこまり"},"cast":[["kashikomari",0,"かしこまり","#ff4f7d"]]},
   {"title":"放課後革命","originalArtist":"放課後楽園部","ver":"放課後楽園部","file":"houkago-kakumei","audio":"houkago-kakumei.mp3","subs":"houkago-kakumei.srt","fill":"assets/ref/timings/houkago-kakumei.json","theme":"houkagoKakumei","art":"houkagoKakumei","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ミカグラ学園組曲","tv":"ミカグラ学園組曲","kicker":"OP","category":{"kind":"anime","label":"ミカグラ学園組曲"},"cast":[["houkagoKakumei",0,"放課後楽園部","#ff5a2e"]]},
   {"title":"放課後ストライド","originalArtist":"Last Note.","ver":"放課後楽園部","file":"houkago-stride","audio":"houkago-stride.mp3","subs":"houkago-stride.srt","fill":"assets/ref/timings/houkago-stride.json","theme":"houkagoStride","art":"houkagoStride","lead":0,"noBike":true,"photoAspect":1.01,"featureVocals":true,"outroMontage":true,"series":"ミカグラ学園組曲","kicker":"OP盤 C/W","category":{"kind":"anime","label":"ミカグラ学園組曲"},"cast":[["houkagoStride",0,"一宮エルナ","#ff9a3c"],["houkagoStride",1,"御神楽星鎖","#b9a7ff"],["houkagoStride",2,"藤白おとね","#ff6f91"]]},
+  {"title":"赤裸々キャンディ","originalArtist":"藤白おとね（CV.小澤亜李）","ver":"藤白おとね（CV.小澤亜李）","file":"sekirara-candy","audio":"sekirara-candy.mp3","subs":"sekirara-candy.srt","fill":"assets/ref/timings/sekirara-candy.json","theme":"sekiraraCandy","art":"sekiraraCandy","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"tv":"ミカグラ学園組曲","series":"ミカグラ学園組曲","kicker":"キャラクターソング","category":{"kind":"anime","label":"ミカグラ学園組曲"},"cast":[["sekiraraCandy",0,"藤白おとね","#ff4f9a"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1699,7 +1703,9 @@ const THEMES = {
   // 放課後革命／放課後楽園部：向日葵黃、珊瑚橙、葡萄紫與晴空藍
   houkagoKakumei: {sky: ['#2a1b4a', '#8b5cf6', '#ffd93b'], pastel: ['#fffbe6', '#ffe9b8'], accent: '#ff5a2e', accent2: '#38bdf8', cool: '#ffd93b', deep: '#2a1b4a', particle: 'star'},
   // 放課後ストライド／放課後楽園部：封面上的檸檬黃格紋、天空藍、珊瑚粉與制服深海藍
-  houkagoStride: {sky: ['#ffcf3f', '#ffd93b', '#ffe98a'], pastel: ['#fffbe8', '#eaf6ff'], accent: '#ff6f91', accent2: '#5aa9e6', cool: '#5aa9e6', deep: '#2a1b4a', particle: 'star'}
+  houkagoStride: {sky: ['#ffcf3f', '#ffd93b', '#ffe98a'], pastel: ['#fffbe8', '#eaf6ff'], accent: '#ff6f91', accent2: '#5aa9e6', cool: '#5aa9e6', deep: '#2a1b4a', particle: 'star'},
+  // 赤裸々キャンディ／藤白おとね：糖果黃格紋、草莓粉、蘇打水藍與深紫墨線
+  sekiraraCandy: {sky: ['#2a0f4d', '#e23f8e', '#ffd23f'], pastel: ['#fff8e6', '#ffe4f1'], accent: '#ffd91a', accent2: '#ff4f9a', cool: '#35d6e8', deep: '#2b1747', particle: 'star'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

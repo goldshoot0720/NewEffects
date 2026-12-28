@@ -242,6 +242,7 @@ window.TrackSeconds = Object.freeze({
   "seishun-line.mp3": 235.333333,
   "seizon.mp3": 234.196479,
   "sekai-de-ichiban-atsui-natsu.mp3": 238.146667,
+  "sekirara-candy.mp3": 235.826667,
   "selfish.mp3": 232.99575,
   "sexy-sexy.mp3": 243.986667,
   "shake-shake.mp3": 248.767,
