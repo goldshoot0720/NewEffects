@@ -453,7 +453,10 @@ const ARTS = {
     faces: [[255, 170]]},
   // Everyday、カチューシャ／かしこまり（AKB48 カバー）：公式 1280×720 封面；立繪由 tools/register-everyday-kachusha-cast.py 裁成圓角卡片
   kashikomari: {src: 'assets/ref/everyday-kachusha/cover.jpg', crop: [0, 0, 1280, 720],
-    faces: [[1060, 235]]}
+    faces: [[1060, 235]]},
+  // 放課後革命／放課後楽園部（ミカグラ学園組曲 OP）：公式封面；立繪由整張封面裁成圓角卡片
+  houkagoKakumei: {src: 'assets/ref/houkago-kakumei/cover.jpg', crop: [0, 0, 726, 720],
+    faces: [[175, 185], [368, 70], [640, 345]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1447,6 +1450,7 @@ const SONGS = [
   {"title":"Wishing Umbrella","originalArtist":"しぐれうい","ver":"しぐれうい","file":"wishing-umbrella","audio":"wishing-umbrella.mp3","subs":"wishing-umbrella.srt","fill":"assets/ref/timings/wishing-umbrella.json","theme":"wishingUmbrella","art":"shigureUi","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"しぐれうい","kicker":"オリジナル楽曲","category":{"kind":"artist","label":"しぐれうい"},"cast":[["shigureUi",0,"しぐれうい","#ff5474"]]},
   {"title":"誓いはキュンと。","originalArtist":"HoneyWorks feat. 鈴木愛理","ver":"HoneyWorks feat. 鈴木愛理","file":"chikai-wa-kyun","audio":"chikai-wa-kyun.mp3","subs":"chikai-wa-kyun.srt","fill":"assets/ref/timings/chikai-wa-kyun.json","theme":"chikaiKyun","art":"chikaiKyun","lead":0,"noBike":true,"photoAspect":1,"featureVocals":true,"outroMontage":true,"series":"逃がした魚は大きかったが釣りあげた魚が大きすぎた件","kicker":"OP","category":{"kind":"anime","label":"逃がした魚は大きかったが釣りあげた魚が大きすぎた件"},"cast":[["chikaiKyun",0,"マリーア","#9bd8ff"]]},
   {"title":"Everyday、カチューシャ","originalArtist":"AKB48","ver":"かしこまり","file":"everyday-kachusha","audio":"everyday-kachusha.mp3","subs":"everyday-kachusha.srt","fill":"assets/ref/timings/everyday-kachusha.json","theme":"everydayKachusha","art":"kashikomari","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"かしこまり","kicker":"COVER","category":{"kind":"artist","label":"かしこまり"},"cast":[["kashikomari",0,"かしこまり","#ff4f7d"]]},
+  {"title":"放課後革命","originalArtist":"放課後楽園部","ver":"放課後楽園部","file":"houkago-kakumei","audio":"houkago-kakumei.mp3","subs":"houkago-kakumei.srt","fill":"assets/ref/timings/houkago-kakumei.json","theme":"houkagoKakumei","art":"houkagoKakumei","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ミカグラ学園組曲","tv":"ミカグラ学園組曲","kicker":"OP","category":{"kind":"anime","label":"ミカグラ学園組曲"},"cast":[["houkagoKakumei",0,"放課後楽園部","#ff5a2e"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1687,7 +1691,9 @@ const THEMES = {
   // 誓いはキュンと。／HoneyWorks feat. 鈴木愛理：皇家藍玻璃花房、香檳金與玫瑰粉
   chikaiKyun: {sky: ['#071226', '#1b4da3', '#ffd98a'], pastel: ['#fffaf2', '#eaf6ff'], accent: '#ffd98a', accent2: '#ff8fb0', cool: '#9bd8ff', deep: '#030915', particle: 'spark'},
   // Everyday、カチューシャ／かしこまり：夏日晴空藍、向日葵黃、珊瑚橙與發箍莓紅
-  everydayKachusha: {sky: ['#0e5ea6', '#5fbdf5', '#ffc93c'], pastel: ['#f6fcff', '#fff8e1'], accent: '#ffc93c', accent2: '#ff4f7d', cool: '#1f9be0', deep: '#0b3f78', particle: 'dot'}
+  everydayKachusha: {sky: ['#0e5ea6', '#5fbdf5', '#ffc93c'], pastel: ['#f6fcff', '#fff8e1'], accent: '#ffc93c', accent2: '#ff4f7d', cool: '#1f9be0', deep: '#0b3f78', particle: 'dot'},
+  // 放課後革命／放課後楽園部：向日葵黃、珊瑚橙、葡萄紫與晴空藍
+  houkagoKakumei: {sky: ['#2a1b4a', '#8b5cf6', '#ffd93b'], pastel: ['#fffbe6', '#ffe9b8'], accent: '#ff5a2e', accent2: '#38bdf8', cool: '#ffd93b', deep: '#2a1b4a', particle: 'star'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

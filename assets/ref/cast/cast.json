@@ -17985,5 +17985,22 @@
    ],
    "portrait": 1157
   }
+ ],
+ "houkagoKakumei": [
+  {
+   "name": "放課後楽園部",
+   "sheet": "houkago-kakumei/cover.jpg",
+   "file": "houkagoKakumei-0.png",
+   "intact": true,
+   "w": 726,
+   "h": 720,
+   "headX": 175,
+   "headY": 185,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 1158
+  }
  ]
 }

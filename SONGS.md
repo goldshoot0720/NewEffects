@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 389 個不同曲名、390 個可播放版本，總時長 25:10:24。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 390 個不同曲名、391 個可播放版本，總時長 25:14:20。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -393,3 +393,4 @@
 | 388 | [Wishing Umbrella](https://neweffects.vercel.app/pv.html?track=388) | しぐれうい |
 | 389 | [誓いはキュンと。](https://neweffects.vercel.app/pv.html?track=389) | HoneyWorks feat. 鈴木愛理 |
 | 390 | [Everyday、カチューシャ](https://neweffects.vercel.app/pv.html?track=390) | かしこまり |
+| 391 | [放課後革命](https://neweffects.vercel.app/pv.html?track=391) | 放課後楽園部 |
