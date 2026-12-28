@@ -18066,5 +18066,247 @@
    ],
    "portrait": 1162
   }
+ ],
+ "busamenGachi": [
+  {
+   "name": "しげる",
+   "sheet": "tempest-myway/cover.jpg",
+   "file": "busamenGachi-0.png",
+   "intact": true,
+   "w": 920,
+   "h": 1400,
+   "headX": 365,
+   "headY": 140,
+   "source": [
+    0,
+    120
+   ],
+   "portrait": 1163
+  },
+  {
+   "name": "さまよえる月影 ジーク・シュナイダー",
+   "sheet": "tempest-myway/cover.jpg",
+   "file": "busamenGachi-1.png",
+   "intact": true,
+   "w": 458,
+   "h": 1350,
+   "headX": 183,
+   "headY": 130,
+   "source": [
+    232,
+    170
+   ],
+   "portrait": 1164
+  },
+  {
+   "name": "聖華",
+   "sheet": "tempest-myway/cover.jpg",
+   "file": "busamenGachi-2.png",
+   "intact": true,
+   "w": 647,
+   "h": 1250,
+   "headX": 289,
+   "headY": 115,
+   "source": [
+    136,
+    270
+   ],
+   "portrait": 1165
+  },
+  {
+   "name": "太陽の聖女 エルカローネ",
+   "sheet": "tempest-myway/cover.jpg",
+   "file": "busamenGachi-3.png",
+   "intact": true,
+   "w": 920,
+   "h": 932,
+   "headX": 460,
+   "headY": 103,
+   "source": [
+    0,
+    352
+   ],
+   "portrait": 1166
+  },
+  {
+   "name": "誠司",
+   "sheet": "tempest-myway/cover.jpg",
+   "file": "busamenGachi-4.png",
+   "intact": true,
+   "w": 656,
+   "h": 1520,
+   "headX": 313,
+   "headY": 110,
+   "source": [
+    132,
+    0
+   ],
+   "portrait": 1167
+  },
+  {
+   "name": "不屈の勇者 アルディーン",
+   "sheet": "tempest-myway/cover.jpg",
+   "file": "busamenGachi-5.png",
+   "intact": true,
+   "w": 908,
+   "h": 1263,
+   "headX": 328,
+   "headY": 161,
+   "source": [
+    2,
+    129
+   ],
+   "portrait": 1168
+  },
+  {
+   "name": "リーズ",
+   "sheet": "tempest-myway/cover.jpg",
+   "file": "busamenGachi-6.png",
+   "intact": true,
+   "w": 529,
+   "h": 1170,
+   "headX": 274,
+   "headY": 130,
+   "source": [
+    196,
+    350
+   ],
+   "portrait": 1169
+  },
+  {
+   "name": "悪魔っ子さん",
+   "sheet": "tempest-myway/cover.jpg",
+   "file": "busamenGachi-7.png",
+   "intact": true,
+   "w": 920,
+   "h": 1181,
+   "headX": 470,
+   "headY": 121,
+   "source": [
+    0,
+    339
+   ],
+   "portrait": 1170
+  },
+  {
+   "name": "恭志郎",
+   "sheet": "tempest-myway/cover.jpg",
+   "file": "busamenGachi-8.png",
+   "intact": true,
+   "w": 508,
+   "h": 1412,
+   "headX": 144,
+   "headY": 172,
+   "source": [
+    206,
+    108
+   ],
+   "portrait": 1171
+  },
+  {
+   "name": "伶亜",
+   "sheet": "tempest-myway/cover.jpg",
+   "file": "busamenGachi-9.png",
+   "intact": true,
+   "w": 397,
+   "h": 1292,
+   "headX": 122,
+   "headY": 102,
+   "source": [
+    263,
+    228
+   ],
+   "portrait": 1172
+  },
+  {
+   "name": "梶田",
+   "sheet": "tempest-myway/cover.jpg",
+   "file": "busamenGachi-10.png",
+   "intact": true,
+   "w": 512,
+   "h": 1434,
+   "headX": 240,
+   "headY": 114,
+   "source": [
+    260,
+    86
+   ],
+   "portrait": 1173
+  },
+  {
+   "name": "加藤",
+   "sheet": "tempest-myway/cover.jpg",
+   "file": "busamenGachi-11.png",
+   "intact": true,
+   "w": 364,
+   "h": 1434,
+   "headX": 192,
+   "headY": 99,
+   "source": [
+    298,
+    86
+   ],
+   "portrait": 1174
+  },
+  {
+   "name": "カリナ",
+   "sheet": "tempest-myway/cover.jpg",
+   "file": "busamenGachi-12.png",
+   "intact": true,
+   "w": 454,
+   "h": 1270,
+   "headX": 141,
+   "headY": 80,
+   "source": [
+    234,
+    250
+   ],
+   "portrait": 1175
+  },
+  {
+   "name": "桜井平蔵",
+   "sheet": "tempest-myway/cover.jpg",
+   "file": "busamenGachi-13.png",
+   "intact": true,
+   "w": 654,
+   "h": 1148,
+   "headX": 361,
+   "headY": 118,
+   "source": [
+    134,
+    372
+   ],
+   "portrait": 1176
+  },
+  {
+   "name": "甲斐よしお",
+   "sheet": "tempest-myway/cover.jpg",
+   "file": "busamenGachi-14.png",
+   "intact": true,
+   "w": 420,
+   "h": 1148,
+   "headX": 245,
+   "headY": 108,
+   "source": [
+    250,
+    372
+   ],
+   "portrait": 1177
+  },
+  {
+   "name": "菊名リア",
+   "sheet": "tempest-myway/cover.jpg",
+   "file": "busamenGachi-15.png",
+   "intact": true,
+   "w": 528,
+   "h": 1254,
+   "headX": 309,
+   "headY": 109,
+   "source": [
+    196,
+    266
+   ],
+   "portrait": 1178
+  }
  ]
 }

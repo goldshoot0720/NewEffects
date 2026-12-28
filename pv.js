@@ -462,7 +462,10 @@ const ARTS = {
     faces: [[215, 180], [390, 95], [645, 360]]},
   // 赤裸々キャンディ／藤白おとね（CV.小澤亜李）：1920×1080 主視覺（「楽園ファンファーレ」單曲封面合成，tools/build-sekirara-candy-art.py）；立繪由 tools/register-sekirara-candy-cast.py 裁成圓角卡片
   sekiraraCandy: {src: 'assets/ref/sekirara-candy/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[1268, 236], [1709, 375], [1207, 602]]}
+    faces: [[1268, 236], [1709, 375], [1207, 602]]},
+  // My Way／TEMPEST（TVアニメ『ブサメンガチファイター』OP）：1920×1080 主視覺（tools/make-cover 合成，16 張官方透明立繪）；立繪由 tools/register-tempest-myway-cast.py 登錄
+  tempestMyWay: {src: 'assets/ref/tempest-myway/cover.jpg', crop: [0, 0, 1920, 1080],
+    faces: [[898, 542], [163, 611], [383, 627], [618, 627], [1185, 603], [1368, 616], [1614, 660], [1794, 669], [86, 446], [334, 427], [595, 428], [838, 423], [1046, 420], [1313, 437], [1553, 434], [1796, 431]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1459,6 +1462,7 @@ const SONGS = [
   {"title":"放課後革命","originalArtist":"放課後楽園部","ver":"放課後楽園部","file":"houkago-kakumei","audio":"houkago-kakumei.mp3","subs":"houkago-kakumei.srt","fill":"assets/ref/timings/houkago-kakumei.json","theme":"houkagoKakumei","art":"houkagoKakumei","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ミカグラ学園組曲","tv":"ミカグラ学園組曲","kicker":"OP","category":{"kind":"anime","label":"ミカグラ学園組曲"},"cast":[["houkagoKakumei",0,"放課後楽園部","#ff5a2e"]]},
   {"title":"放課後ストライド","originalArtist":"Last Note.","ver":"放課後楽園部","file":"houkago-stride","audio":"houkago-stride.mp3","subs":"houkago-stride.srt","fill":"assets/ref/timings/houkago-stride.json","theme":"houkagoStride","art":"houkagoStride","lead":0,"noBike":true,"photoAspect":1.01,"featureVocals":true,"outroMontage":true,"series":"ミカグラ学園組曲","kicker":"OP盤 C/W","category":{"kind":"anime","label":"ミカグラ学園組曲"},"cast":[["houkagoStride",0,"一宮エルナ","#ff9a3c"],["houkagoStride",1,"御神楽星鎖","#b9a7ff"],["houkagoStride",2,"藤白おとね","#ff6f91"]]},
   {"title":"赤裸々キャンディ","originalArtist":"藤白おとね（CV.小澤亜李）","ver":"藤白おとね（CV.小澤亜李）","file":"sekirara-candy","audio":"sekirara-candy.mp3","subs":"sekirara-candy.srt","fill":"assets/ref/timings/sekirara-candy.json","theme":"sekiraraCandy","art":"sekiraraCandy","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"tv":"ミカグラ学園組曲","series":"ミカグラ学園組曲","kicker":"キャラクターソング","category":{"kind":"anime","label":"ミカグラ学園組曲"},"cast":[["sekiraraCandy",0,"藤白おとね","#ff4f9a"]]},
+  {"title":"My Way","originalArtist":"TEMPEST","ver":"TEMPEST","file":"tempest-myway","audio":"tempest-myway.mp3","subs":"tempest-myway.srt","fill":"assets/ref/timings/tempest-myway.json","theme":"tempestMyWay","art":"tempestMyWay","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"ブサメンガチファイター","tv":"ブサメンガチファイター","kicker":"OP","category":{"kind":"anime","label":"ブサメンガチファイター"},"cast":[["busamenGachi",0,"しげる","#ffd23f"],["busamenGachi",1,"さまよえる月影 ジーク・シュナイダー","#8b5cf6"],["busamenGachi",2,"聖華","#38bdf8"],["busamenGachi",3,"太陽の聖女 エルカローネ","#f5f3ff"],["busamenGachi",4,"誠司","#ff8a1e"],["busamenGachi",5,"不屈の勇者 アルディーン","#ff4f6d"],["busamenGachi",6,"リーズ","#ff6f91"],["busamenGachi",7,"悪魔っ子さん","#c084fc"],["busamenGachi",8,"恭志郎","#7dd3fc"],["busamenGachi",9,"伶亜","#f9a8d4"],["busamenGachi",10,"梶田","#facc15"],["busamenGachi",11,"加藤","#60a5fa"],["busamenGachi",12,"カリナ","#fb7185"],["busamenGachi",13,"桜井平蔵","#34d399"],["busamenGachi",14,"甲斐よしお","#f97316"],["busamenGachi",15,"菊名リア","#a78bfa"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1705,7 +1709,9 @@ const THEMES = {
   // 放課後ストライド／放課後楽園部：封面上的檸檬黃格紋、天空藍、珊瑚粉與制服深海藍
   houkagoStride: {sky: ['#ffcf3f', '#ffd93b', '#ffe98a'], pastel: ['#fffbe8', '#eaf6ff'], accent: '#ff6f91', accent2: '#5aa9e6', cool: '#5aa9e6', deep: '#2a1b4a', particle: 'star'},
   // 赤裸々キャンディ／藤白おとね：糖果黃格紋、草莓粉、蘇打水藍與深紫墨線
-  sekiraraCandy: {sky: ['#2a0f4d', '#e23f8e', '#ffd23f'], pastel: ['#fff8e6', '#ffe4f1'], accent: '#ffd91a', accent2: '#ff4f9a', cool: '#35d6e8', deep: '#2b1747', particle: 'star'}
+  sekiraraCandy: {sky: ['#2a0f4d', '#e23f8e', '#ffd23f'], pastel: ['#fff8e6', '#ffe4f1'], accent: '#ffd91a', accent2: '#ff4f9a', cool: '#35d6e8', deep: '#2b1747', particle: 'star'},
+  // My Way／TEMPEST：主視覺的深紫夜空、放射金黃、珊瑚粉與速度感彩虹緞帶
+  tempestMyWay: {sky: ['#150a36', '#3b1680', '#ff4f6d'], pastel: ['#fff4e6', '#ffe3ea'], accent: '#ffe14a', accent2: '#ff4f6d', cool: '#27d7ff', deep: '#150a36', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

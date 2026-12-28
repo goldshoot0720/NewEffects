@@ -280,6 +280,7 @@ window.TrackSeconds = Object.freeze({
   "tasogare-labyrinth.mp3": 189.653333,
   "tasokare.mp3": 237.493708,
   "tatta-ichido-no-kiseki.mp3": 213.573333,
+  "tempest-myway.mp3": 219.126729,
   "tokkou-dance.mp3": 253.329708,
   "torisetsu.mp3": 255.013167,
   "twilight-rib.mp3": 178.004188,

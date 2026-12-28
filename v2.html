@@ -890,6 +890,7 @@ const DEFAULT_SONGS = [
   {"id":"everyday-kachusha","localOnly":true,"title":"Everyday、カチューシャ [かしこまり]","audio":"everyday-kachusha.mp3","subs":"everyday-kachusha.srt","fill":"assets/ref/timings/everyday-kachusha.json","cover":"assets/ref/everyday-kachusha/cover.jpg","lead":0,"cast":"kashikomari","category":{"kind":"artist","label":"かしこまり"},"originalArtist":"AKB48"},
   {"id":"houkago-stride","localOnly":true,"title":"放課後ストライド [放課後楽園部]","audio":"houkago-stride.mp3","subs":"houkago-stride.srt","fill":"assets/ref/timings/houkago-stride.json","cover":"assets/ref/houkago-stride/cover.jpg","lead":0,"cast":"houkagoStride","category":{"kind":"anime","label":"ミカグラ学園組曲"},"originalArtist":"Last Note."}
   {"id":"sekirara-candy","localOnly":true,"title":"赤裸々キャンディ [藤白おとね（CV.小澤亜李）]","audio":"sekirara-candy.mp3","subs":"sekirara-candy.srt","fill":"assets/ref/timings/sekirara-candy.json","cover":"assets/ref/sekirara-candy/cover.jpg","lead":0,"cast":"sekiraraCandy","category":{"kind":"anime","label":"ミカグラ学園組曲"},"originalArtist":"藤白おとね（CV.小澤亜李）"},
+  {"id":"tempest-myway","localOnly":true,"title":"My Way [TEMPEST]","audio":"tempest-myway.mp3","subs":"tempest-myway.srt","fill":"assets/ref/timings/tempest-myway.json","cover":"assets/ref/tempest-myway/cover.jpg","lead":0,"cast":"tempestMyWay","category":{"kind":"anime","label":"ブサメンガチファイター"},"originalArtist":"TEMPEST"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -1100,6 +1101,7 @@ const LEAD_NAMES = {
   kashikomari:["かしこまり"],
   houkagoStride:["一宮エルナ","御神楽星鎖","藤白おとね"],
   sekiraraCandy:["藤白おとね"],
+  tempestMyWay:["しげる","さまよえる月影 ジーク・シュナイダー","聖華","太陽の聖女 エルカローネ","誠司","不屈の勇者 アルディーン","リーズ","悪魔っ子さん","恭志郎","伶亜","梶田","加藤","カリナ","桜井平蔵","甲斐よしお","菊名リア"],
   gegegeKitaro:["鬼太郎","目玉おやじ","ねこ娘","ねずみ男","犬山まな","砂かけばばあ","子泣きじじい","一反もめん","ぬりかべ"],
   nijigasaki:["上原歩夢","中須かすみ","桜坂しずく","朝香果林","宮下愛","近江彼方","優木せつ菜","エマ・ヴェルデ","天王寺璃奈","三船栞子","鐘嵐珠","ミア・テイラー"],
   shinda:["ラプラス・ダークネス","白上フブキ","猫又おかゆ","鷹嶺ルイ","大神ミオ"],
@@ -1995,7 +1997,7 @@ if(!cfgOf(firstId).localOnly) loadYouTubeApi();
 requestAnimationFrame(frame);
 </script>
 <script src="dance-rig.js"></script>
-<script src="dance-sprites.js?v=20261228-5"></script>
+<script src="dance-sprites.js?v=20261228-6"></script>
 <script src="dance.js"></script>
 </body>
 </html>
