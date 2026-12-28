@@ -18002,5 +18002,52 @@
    ],
    "portrait": 1158
   }
+ ],
+ "houkagoStride": [
+  {
+   "name": "一宮エルナ",
+   "sheet": "houkago-stride/cover.jpg",
+   "file": "houkagoStride-0.png",
+   "intact": true,
+   "w": 350,
+   "h": 620,
+   "headX": 215,
+   "headY": 80,
+   "source": [
+    0,
+    100
+   ],
+   "portrait": 1159
+  },
+  {
+   "name": "御神楽星鎖",
+   "sheet": "houkago-stride/cover.jpg",
+   "file": "houkagoStride-1.png",
+   "intact": true,
+   "w": 275,
+   "h": 470,
+   "headX": 135,
+   "headY": 95,
+   "source": [
+    255,
+    0
+   ],
+   "portrait": 1160
+  },
+  {
+   "name": "藤白おとね",
+   "sheet": "houkago-stride/cover.jpg",
+   "file": "houkagoStride-2.png",
+   "intact": true,
+   "w": 296,
+   "h": 450,
+   "headX": 215,
+   "headY": 90,
+   "source": [
+    430,
+    270
+   ],
+   "portrait": 1161
+  }
  ]
 }

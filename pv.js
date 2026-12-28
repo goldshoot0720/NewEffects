@@ -456,7 +456,10 @@ const ARTS = {
     faces: [[1060, 235]]},
   // 放課後革命／放課後楽園部（ミカグラ学園組曲 OP）：公式封面；立繪由整張封面裁成圓角卡片
   houkagoKakumei: {src: 'assets/ref/houkago-kakumei/cover.jpg', crop: [0, 0, 726, 720],
-    faces: [[175, 185], [368, 70], [640, 345]]}
+    faces: [[175, 185], [368, 70], [640, 345]]},
+  // 放課後ストライド／放課後楽園部（同單曲 C/W）：同一張封面 726×720；三張圓角立繪卡由 tools/register-houkago-stride-cast.py 裁出
+  houkagoStride: {src: 'assets/ref/houkago-stride/cover.jpg', crop: [0, 0, 726, 720],
+    faces: [[215, 180], [390, 95], [645, 360]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1451,6 +1454,7 @@ const SONGS = [
   {"title":"誓いはキュンと。","originalArtist":"HoneyWorks feat. 鈴木愛理","ver":"HoneyWorks feat. 鈴木愛理","file":"chikai-wa-kyun","audio":"chikai-wa-kyun.mp3","subs":"chikai-wa-kyun.srt","fill":"assets/ref/timings/chikai-wa-kyun.json","theme":"chikaiKyun","art":"chikaiKyun","lead":0,"noBike":true,"photoAspect":1,"featureVocals":true,"outroMontage":true,"series":"逃がした魚は大きかったが釣りあげた魚が大きすぎた件","kicker":"OP","category":{"kind":"anime","label":"逃がした魚は大きかったが釣りあげた魚が大きすぎた件"},"cast":[["chikaiKyun",0,"マリーア","#9bd8ff"]]},
   {"title":"Everyday、カチューシャ","originalArtist":"AKB48","ver":"かしこまり","file":"everyday-kachusha","audio":"everyday-kachusha.mp3","subs":"everyday-kachusha.srt","fill":"assets/ref/timings/everyday-kachusha.json","theme":"everydayKachusha","art":"kashikomari","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"かしこまり","kicker":"COVER","category":{"kind":"artist","label":"かしこまり"},"cast":[["kashikomari",0,"かしこまり","#ff4f7d"]]},
   {"title":"放課後革命","originalArtist":"放課後楽園部","ver":"放課後楽園部","file":"houkago-kakumei","audio":"houkago-kakumei.mp3","subs":"houkago-kakumei.srt","fill":"assets/ref/timings/houkago-kakumei.json","theme":"houkagoKakumei","art":"houkagoKakumei","lead":0,"noBike":true,"photoAspect":1.36,"featureVocals":true,"outroMontage":true,"series":"ミカグラ学園組曲","tv":"ミカグラ学園組曲","kicker":"OP","category":{"kind":"anime","label":"ミカグラ学園組曲"},"cast":[["houkagoKakumei",0,"放課後楽園部","#ff5a2e"]]},
+  {"title":"放課後ストライド","originalArtist":"Last Note.","ver":"放課後楽園部","file":"houkago-stride","audio":"houkago-stride.mp3","subs":"houkago-stride.srt","fill":"assets/ref/timings/houkago-stride.json","theme":"houkagoStride","art":"houkagoStride","lead":0,"noBike":true,"photoAspect":1.01,"featureVocals":true,"outroMontage":true,"series":"ミカグラ学園組曲","kicker":"OP盤 C/W","category":{"kind":"anime","label":"ミカグラ学園組曲"},"cast":[["houkagoStride",0,"一宮エルナ","#ff9a3c"],["houkagoStride",1,"御神楽星鎖","#b9a7ff"],["houkagoStride",2,"藤白おとね","#ff6f91"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1693,7 +1697,9 @@ const THEMES = {
   // Everyday、カチューシャ／かしこまり：夏日晴空藍、向日葵黃、珊瑚橙與發箍莓紅
   everydayKachusha: {sky: ['#0e5ea6', '#5fbdf5', '#ffc93c'], pastel: ['#f6fcff', '#fff8e1'], accent: '#ffc93c', accent2: '#ff4f7d', cool: '#1f9be0', deep: '#0b3f78', particle: 'dot'},
   // 放課後革命／放課後楽園部：向日葵黃、珊瑚橙、葡萄紫與晴空藍
-  houkagoKakumei: {sky: ['#2a1b4a', '#8b5cf6', '#ffd93b'], pastel: ['#fffbe6', '#ffe9b8'], accent: '#ff5a2e', accent2: '#38bdf8', cool: '#ffd93b', deep: '#2a1b4a', particle: 'star'}
+  houkagoKakumei: {sky: ['#2a1b4a', '#8b5cf6', '#ffd93b'], pastel: ['#fffbe6', '#ffe9b8'], accent: '#ff5a2e', accent2: '#38bdf8', cool: '#ffd93b', deep: '#2a1b4a', particle: 'star'},
+  // 放課後ストライド／放課後楽園部：封面上的檸檬黃格紋、天空藍、珊瑚粉與制服深海藍
+  houkagoStride: {sky: ['#ffcf3f', '#ffd93b', '#ffe98a'], pastel: ['#fffbe8', '#eaf6ff'], accent: '#ff6f91', accent2: '#5aa9e6', cool: '#5aa9e6', deep: '#2a1b4a', particle: 'star'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

@@ -120,6 +120,7 @@ window.TrackSeconds = Object.freeze({
   "himawari.mp3": 171.758021,
   "hoshi-no-kodo.mp3": 232.942604,
   "houkago-kakumei.mp3": 236.413333,
+  "houkago-stride.mp3": 215.013333,
   "houkigumo.mp3": 268.910313,
   "howto-sekai.mp3": 216.618958,
   "humming-bird.mp3": 292.026667,

@@ -1,20 +1,20 @@
 {
-  "tracks": 390,
-  "duration": "25:10:24",
-  "files": 653,
-  "code": 87736,
+  "tracks": 392,
+  "duration": "25:17:55",
+  "files": 664,
+  "code": 87993,
   "languages": [
     {
       "name": "JavaScript",
-      "lines": 47651
+      "lines": 47665
     },
     {
       "name": "Python",
-      "lines": 25385
+      "lines": 25625
     },
     {
       "name": "HTML",
-      "lines": 6195
+      "lines": 6198
     },
     {
       "name": "CSS",

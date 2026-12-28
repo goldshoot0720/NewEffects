@@ -887,7 +887,8 @@ const DEFAULT_SONGS = [
   {"id":"sannenme-no-uwaki","localOnly":true,"title":"3年目の浮気 [かなえ先生＆犬山たまき]","audio":"sannenme-no-uwaki.mp3","subs":"sannenme-no-uwaki.srt","fill":"assets/ref/timings/sannenme-no-uwaki.json","cover":"assets/ref/sannenme-no-uwaki/cover.jpg","lead":0,"cast":"sannenmeUwaki","category":{"kind":"artist","label":"かなえ先生＆犬山たまき"},"originalArtist":"ヒロシ＆キーボー"},
   {"id":"wishing-umbrella","localOnly":true,"title":"Wishing Umbrella [しぐれうい]","audio":"wishing-umbrella.mp3","subs":"wishing-umbrella.srt","fill":"assets/ref/timings/wishing-umbrella.json","cover":"assets/ref/wishing-umbrella/cover.jpg","lead":0,"cast":"shigureUi","category":{"kind":"artist","label":"しぐれうい"},"originalArtist":"しぐれうい"},
   {"id":"chikai-wa-kyun","localOnly":true,"title":"誓いはキュンと。 [HoneyWorks feat. 鈴木愛理]","audio":"chikai-wa-kyun.mp3","subs":"chikai-wa-kyun.srt","fill":"assets/ref/timings/chikai-wa-kyun.json","cover":"assets/ref/chikai-wa-kyun/cover.jpg","lead":0,"cast":"chikaiKyun","category":{"kind":"anime","label":"逃がした魚は大きかったが釣りあげた魚が大きすぎた件"},"originalArtist":"HoneyWorks feat. 鈴木愛理"},
-  {"id":"everyday-kachusha","localOnly":true,"title":"Everyday、カチューシャ [かしこまり]","audio":"everyday-kachusha.mp3","subs":"everyday-kachusha.srt","fill":"assets/ref/timings/everyday-kachusha.json","cover":"assets/ref/everyday-kachusha/cover.jpg","lead":0,"cast":"kashikomari","category":{"kind":"artist","label":"かしこまり"},"originalArtist":"AKB48"}
+  {"id":"everyday-kachusha","localOnly":true,"title":"Everyday、カチューシャ [かしこまり]","audio":"everyday-kachusha.mp3","subs":"everyday-kachusha.srt","fill":"assets/ref/timings/everyday-kachusha.json","cover":"assets/ref/everyday-kachusha/cover.jpg","lead":0,"cast":"kashikomari","category":{"kind":"artist","label":"かしこまり"},"originalArtist":"AKB48"},
+  {"id":"houkago-stride","localOnly":true,"title":"放課後ストライド [放課後楽園部]","audio":"houkago-stride.mp3","subs":"houkago-stride.srt","fill":"assets/ref/timings/houkago-stride.json","cover":"assets/ref/houkago-stride/cover.jpg","lead":0,"cast":"houkagoStride","category":{"kind":"anime","label":"ミカグラ学園組曲"},"originalArtist":"Last Note."}
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -1096,6 +1097,7 @@ const LEAD_NAMES = {
   shigureUi:["しぐれうい"],
   chikaiKyun:["マリーア"],
   kashikomari:["かしこまり"],
+  houkagoStride:["一宮エルナ","御神楽星鎖","藤白おとね"],
   gegegeKitaro:["鬼太郎","目玉おやじ","ねこ娘","ねずみ男","犬山まな","砂かけばばあ","子泣きじじい","一反もめん","ぬりかべ"],
   nijigasaki:["上原歩夢","中須かすみ","桜坂しずく","朝香果林","宮下愛","近江彼方","優木せつ菜","エマ・ヴェルデ","天王寺璃奈","三船栞子","鐘嵐珠","ミア・テイラー"],
   shinda:["ラプラス・ダークネス","白上フブキ","猫又おかゆ","鷹嶺ルイ","大神ミオ"],
@@ -1991,7 +1993,7 @@ if(!cfgOf(firstId).localOnly) loadYouTubeApi();
 requestAnimationFrame(frame);
 </script>
 <script src="dance-rig.js"></script>
-<script src="dance-sprites.js?v=20261228-3"></script>
+<script src="dance-sprites.js?v=20261228-4"></script>
 <script src="dance.js"></script>
 </body>
 </html>
