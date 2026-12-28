@@ -150,6 +150,7 @@ window.TrackSeconds = Object.freeze({
   "kiratto-eyes.mp3": 235.276208,
   "kiseki-umm.mp3": 283.050667,
   "kizudarake.mp3": 283.426667,
+  "kizugusuri.mp3": 254.741375,
   "kizuna.mp3": 242.573333,
   "koi-no-mahou.mp3": 274.666667,
   "koi-no-shirushi.mp3": 259.76,

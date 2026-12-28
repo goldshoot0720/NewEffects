@@ -18325,5 +18325,22 @@
    ],
    "portrait": 1179
   }
+ ],
+ "kizugusuri": [
+  {
+   "name": "ヒロイン",
+   "sheet": "kizugusuri/cover.jpg",
+   "file": "kizugusuri-0.png",
+   "intact": true,
+   "w": 580,
+   "h": 470,
+   "headX": 275,
+   "headY": 220,
+   "source": [
+    300,
+    0
+   ],
+   "portrait": 1180
+  }
  ]
 }
