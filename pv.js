@@ -474,7 +474,10 @@ const ARTS = {
     faces: [[1180, 535]]},
   // スポーツ！スポーツ！スポーツ！／高坂海美（CV：上田麗奈）：1920×1080 主視覺（tools/build-sports-sports-sports-art.py 以官方單曲封面「M@STER SPARKLE 04」合成）；立繪由 tools/register-sports-sports-sports-cast.py 裁成圓角卡片
   sportsSports: {src: 'assets/ref/sports-sports-sports/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[1610, 401]]}
+    faces: [[1610, 401]]},
+  // 不器用に 君のとなり／前島亜美（TVアニメ『不器用な先輩。』ED）：1920×1080 主視覺（tools/build-kimi-no-tonari-art.py 以官方主視覺合成）；四人官方立繪由 tools/register-bukiyou-senpai-cast.py 登錄
+  bukiyouSenpai: {src: 'assets/ref/bukiyou-senpai/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[1562, 508]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1475,6 +1478,7 @@ const SONGS = [
   {"title":"絵空事スパイラル","originalArtist":"御神楽星鎖（CV：大西沙織）","ver":"御神楽星鎖（CV：大西沙織）","file":"esoragoto-spiral","audio":"esoragoto-spiral.mp3","subs":"esoragoto-spiral.srt","fill":"assets/ref/timings/esoragoto-spiral.json","theme":"esoragotoSpiral","art":"esoragotoSpiral","lead":0,"noBike":true,"photoAspect":1.01,"featureVocals":true,"outroMontage":true,"series":"ミカグラ学園組曲","tv":"ミカグラ学園組曲","kicker":"ED2","category":{"kind":"anime","label":"ミカグラ学園組曲"},"cast":[["esoragotoSpiral",0,"御神楽星鎖","#b9a7ff"]]},
   {"title":"絆創膏","originalArtist":"金子みゆ","ver":"金子みゆ","file":"kizugusuri","audio":"kizugusuri.mp3","subs":"kizugusuri.srt","fill":"assets/ref/timings/kizugusuri.json","theme":"kizugusuri","art":"kizugusuri","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"ブサメンガチファイター","tv":"ブサメンガチファイター","kicker":"ED","category":{"kind":"anime","label":"ブサメンガチファイター"},"cast":[["kizugusuri",0,"ヒロイン","#c084fc"]]},
   {"title":"スポーツ！スポーツ！スポーツ！","originalArtist":"高坂海美（CV：上田麗奈）","ver":"高坂海美（CV：上田麗奈）","file":"sports-sports-sports","audio":"sports-sports-sports.mp3","subs":"sports-sports-sports.srt","fill":"assets/ref/timings/sports-sports-sports.json","theme":"sportsSports","art":"sportsSports","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"アイドルマスター ミリオンライブ！ シアターデイズ","kicker":"キャラクターソング","category":{"kind":"game","label":"アイドルマスター ミリオンライブ！ シアターデイズ"},"cast":[["sportsSports",0,"高坂海美","#ff8a1e"]]},
+  {"title":"不器用に 君のとなり","originalArtist":"前島亜美","ver":"前島亜美","file":"kimi-no-tonari","audio":"kimi-no-tonari.mp3","subs":"kimi-no-tonari.srt","fill":"assets/ref/timings/kimi-no-tonari.json","theme":"bukiyouSenpai","art":"bukiyouSenpai","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"不器用な先輩。","tv":"不器用な先輩。","kicker":"ED","category":{"kind":"anime","label":"不器用な先輩。"},"cast":[["bukiyouSenpai",0,"鉄輪梓","#b06cf0"],["bukiyouSenpai",1,"亀川侑","#7fc8f0"],["bukiyouSenpai",2,"堀田美緒","#8fe3d6"],["bukiyouSenpai",3,"観海寺律","#7c8fd6"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1729,7 +1733,9 @@ const THEMES = {
   // 絆創膏／金子みゆ：梅紫夜空、玫瑰粉與蜜桃橘的溫柔暮色
   kizugusuri: {sky: ['#260e34', '#7c285c', '#ffbe96'], pastel: ['#fff2ea', '#ffe0e8'], accent: '#ff5f96', accent2: '#ffd6a8', cool: '#c084fc', deep: '#260e34', particle: 'spark'},
   // スポーツ！スポーツ！スポーツ！／高坂海美：主視覺的晴空藍、向日葵黃、活力橘與桃紅，啞鈴與星星
-  sportsSports: {sky: ['#0d4fb0', '#2aa7ea', '#ffd94a'], pastel: ['#fffbe6', '#e6f7ff'], accent: '#ff7a1e', accent2: '#ff4f8b', cool: '#3ec6ff', deep: '#0d3f8f', particle: 'star'}
+  sportsSports: {sky: ['#0d4fb0', '#2aa7ea', '#ffd94a'], pastel: ['#fffbe6', '#e6f7ff'], accent: '#ff7a1e', accent2: '#ff4f8b', cool: '#3ec6ff', deep: '#0d3f8f', particle: 'star'},
+  // 不器用に 君のとなり／前島亜美：ED 主視覺的深夜褐、暖琥珀光斑、金色星星與蜜桃粉
+  bukiyouSenpai: {sky: ['#120a10', '#4a1e1c', '#e08a55'], pastel: ['#fff3e8', '#ffe1d6'], accent: '#ff8a5c', accent2: '#ffd27a', cool: '#ffb27a', deep: '#140a10', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

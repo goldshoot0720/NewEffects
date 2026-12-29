@@ -18359,5 +18359,67 @@
    ],
    "portrait": 1181
   }
+ ],
+ "bukiyouSenpai": [
+  {
+   "name": "鉄輪梓",
+   "sheet": "bukiyou-senpai/visual.png",
+   "file": "bukiyouSenpai-0.png",
+   "intact": true,
+   "w": 555,
+   "h": 1200,
+   "headX": 251,
+   "headY": 200,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 1182
+  },
+  {
+   "name": "亀川侑",
+   "sheet": "bukiyou-senpai/visual.png",
+   "file": "bukiyouSenpai-1.png",
+   "intact": true,
+   "w": 555,
+   "h": 1200,
+   "headX": 253,
+   "headY": 150,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 1183
+  },
+  {
+   "name": "堀田美緒",
+   "sheet": "bukiyou-senpai/visual.png",
+   "file": "bukiyouSenpai-2.png",
+   "intact": true,
+   "w": 555,
+   "h": 1200,
+   "headX": 263,
+   "headY": 200,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 1184
+  },
+  {
+   "name": "観海寺律",
+   "sheet": "bukiyou-senpai/visual.png",
+   "file": "bukiyouSenpai-3.png",
+   "intact": true,
+   "w": 555,
+   "h": 1200,
+   "headX": 255,
+   "headY": 140,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 1185
+  }
  ]
 }
