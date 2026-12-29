@@ -178,7 +178,7 @@ neweffects
 
 ## 歌曲清單
 
-**共 399 個可播放版本，涵蓋 398 個不同曲名，總時長 25:45:50。** 各版本按播放器的分類與曲目順序編為 01–399，點選歌名即可播放。
+**共 400 個可播放版本，涵蓋 399 個不同曲名，總時長 25:49:53。** 各版本按播放器的分類與曲目順序編為 01–400，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -582,6 +582,7 @@ neweffects
 | 397 | [スポーツ！スポーツ！スポーツ！](https://neweffects.vercel.app/pv.html?track=397) | 高坂海美（CV：上田麗奈） |
 | 398 | [不器用に 君のとなり](https://neweffects.vercel.app/pv.html?track=398) | 前島亜美 |
 | 399 | [不器用なI love you](https://neweffects.vercel.app/pv.html?track=399) | angela |
+| 400 | [セ・キララ](https://neweffects.vercel.app/pv.html?track=400) | 橋本みゆき |
 
 ```bash
 ./serve.sh

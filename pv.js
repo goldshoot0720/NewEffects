@@ -480,7 +480,10 @@ const ARTS = {
     faces: [[1562, 508]]},
   // 不器用なI love you／angela（TVアニメ『不器用な先輩。』OP）：1920×1080 主視覺（tools/build-bukiyou-iloveyou-art.py 以官方封面合成）；立繪由 tools/register-bukiyou-iloveyou-cast.py 裁成圓角卡片
   bukiyouIloveyou: {src: 'assets/ref/bukiyou-iloveyou/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[1383, 371], [1480, 266]]}
+    faces: [[1383, 371], [1480, 266]]},
+  // セ・キララ／橋本みゆき（PCゲーム『se・きらら』OP）：1920×1080 主視覺（tools/build-se-kirara-art.py 以官方封面合成）；五位女主角由 tools/register-se-kirara-cast.py 裁成圓角卡片
+  seKirara: {src: 'assets/ref/se-kirara/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[1256, 367], [1454, 394], [1627, 365], [1233, 651], [1593, 663]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1483,6 +1486,7 @@ const SONGS = [
   {"title":"スポーツ！スポーツ！スポーツ！","originalArtist":"高坂海美（CV：上田麗奈）","ver":"高坂海美（CV：上田麗奈）","file":"sports-sports-sports","audio":"sports-sports-sports.mp3","subs":"sports-sports-sports.srt","fill":"assets/ref/timings/sports-sports-sports.json","theme":"sportsSports","art":"sportsSports","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"アイドルマスター ミリオンライブ！ シアターデイズ","kicker":"キャラクターソング","category":{"kind":"game","label":"アイドルマスター ミリオンライブ！ シアターデイズ"},"cast":[["sportsSports",0,"高坂海美","#ff8a1e"]]},
   {"title":"不器用に 君のとなり","originalArtist":"前島亜美","ver":"前島亜美","file":"kimi-no-tonari","audio":"kimi-no-tonari.mp3","subs":"kimi-no-tonari.srt","fill":"assets/ref/timings/kimi-no-tonari.json","theme":"bukiyouSenpai","art":"bukiyouSenpai","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"不器用な先輩。","tv":"不器用な先輩。","kicker":"ED","category":{"kind":"anime","label":"不器用な先輩。"},"cast":[["bukiyouSenpai",0,"鉄輪梓","#b06cf0"],["bukiyouSenpai",1,"亀川侑","#7fc8f0"],["bukiyouSenpai",2,"堀田美緒","#8fe3d6"],["bukiyouSenpai",3,"観海寺律","#7c8fd6"]]},
   {"title":"不器用なI love you","originalArtist":"angela","ver":"angela","file":"bukiyou-iloveyou","audio":"bukiyou-iloveyou.mp3","subs":"bukiyou-iloveyou.srt","fill":"assets/ref/timings/bukiyou-iloveyou.json","theme":"bukiyouIloveyou","art":"bukiyouIloveyou","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"不器用な先輩。","tv":"不器用な先輩。","kicker":"OP","category":{"kind":"anime","label":"不器用な先輩。"},"cast":[["bukiyouIloveyou",0,"鉄輪梓","#ffd75e"],["bukiyouIloveyou",1,"亀川侑","#8fd3ff"]]},
+  {"title":"セ・キララ","originalArtist":"橋本みゆき","ver":"橋本みゆき","file":"se-kirara","audio":"se-kirara.mp3","subs":"se-kirara.srt","fill":"assets/ref/timings/se-kirara.json","theme":"seKirara","art":"seKirara","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"se・きらら","kicker":"OP","category":{"kind":"game","label":"se・きらら"},"cast":[["seKirara",0,"深雪真奈","#c98a5a"],["seKirara",1,"河村優","#ff8fb3"],["seKirara",2,"神楽亜矢","#ffd75e"],["seKirara",3,"秋山望美","#6fd6c0"],["seKirara",4,"志津野泉","#7fa8ff"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1741,7 +1745,9 @@ const THEMES = {
   // 不器用に 君のとなり／前島亜美：ED 主視覺的深夜褐、暖琥珀光斑、金色星星與蜜桃粉
   bukiyouSenpai: {sky: ['#120a10', '#4a1e1c', '#e08a55'], pastel: ['#fff3e8', '#ffe1d6'], accent: '#ff8a5c', accent2: '#ffd27a', cool: '#ffb27a', deep: '#140a10', particle: 'spark'},
   // 不器用なI love you／angela：主視覺的梅紫夜空、玫瑰粉、蜜桃杏與奶油黃，孔雀羽與星星
-  bukiyouIloveyou: {sky: ['#28104a', '#b04c8a', '#ffcfa4'], pastel: ['#fff6ee', '#ffe3ec'], accent: '#ff68a6', accent2: '#ffe066', cool: '#ffb38a', deep: '#28104a', particle: 'petal'}
+  bukiyouIloveyou: {sky: ['#28104a', '#b04c8a', '#ffcfa4'], pastel: ['#fff6ee', '#ffe3ec'], accent: '#ff68a6', accent2: '#ffe066', cool: '#ffb38a', deep: '#28104a', particle: 'petal'},
+  // セ・キララ／橋本みゆき：主視覺的晴空藍、水藍、玫瑰粉與奶油黃，氣泡與愛心
+  seKirara: {sky: ['#1868d0', '#4aacf0', '#ffe6ee'], pastel: ['#f4fbff', '#ffe9f2'], accent: '#ff609c', accent2: '#ffe066', cool: '#8fe4ff', deep: '#12407e', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

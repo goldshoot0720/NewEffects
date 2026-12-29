@@ -18453,5 +18453,82 @@
    ],
    "portrait": 1187
   }
+ ],
+ "seKirara": [
+  {
+   "name": "深雪真奈",
+   "sheet": "se-kirara/cover.jpg",
+   "file": "seKirara-0.png",
+   "intact": true,
+   "w": 410,
+   "h": 594,
+   "headX": 170,
+   "headY": 294,
+   "source": [
+    0,
+    28
+   ],
+   "portrait": 1188
+  },
+  {
+   "name": "河村優",
+   "sheet": "se-kirara/cover.jpg",
+   "file": "seKirara-1.png",
+   "intact": true,
+   "w": 436,
+   "h": 536,
+   "headX": 206,
+   "headY": 236,
+   "source": [
+    182,
+    72
+   ],
+   "portrait": 1189
+  },
+  {
+   "name": "神楽亜矢",
+   "sheet": "se-kirara/cover.jpg",
+   "file": "seKirara-2.png",
+   "intact": true,
+   "w": 438,
+   "h": 624,
+   "headX": 214,
+   "headY": 300,
+   "source": [
+    348,
+    0
+   ],
+   "portrait": 1190
+  },
+  {
+   "name": "秋山望美",
+   "sheet": "se-kirara/cover.jpg",
+   "file": "seKirara-3.png",
+   "intact": true,
+   "w": 396,
+   "h": 526,
+   "headX": 160,
+   "headY": 336,
+   "source": [
+    0,
+    292
+   ],
+   "portrait": 1191
+  },
+  {
+   "name": "志津野泉",
+   "sheet": "se-kirara/cover.jpg",
+   "file": "seKirara-4.png",
+   "intact": true,
+   "w": 386,
+   "h": 520,
+   "headX": 132,
+   "headY": 300,
+   "source": [
+    374,
+    300
+   ],
+   "portrait": 1192
+  }
  ]
 }
