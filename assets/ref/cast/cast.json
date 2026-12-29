@@ -18342,5 +18342,22 @@
    ],
    "portrait": 1180
   }
+ ],
+ "sportsSports": [
+  {
+   "name": "高坂海美",
+   "sheet": "sports-sports-sports/cover.jpg",
+   "file": "sportsSports-0.png",
+   "intact": true,
+   "w": 528,
+   "h": 572,
+   "headX": 332,
+   "headY": 172,
+   "source": [
+    486,
+    0
+   ],
+   "portrait": 1181
+  }
  ]
 }

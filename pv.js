@@ -471,7 +471,10 @@ const ARTS = {
     faces: [[190, 108]]},
   // 絆創膏／金子みゆ（TVアニメ『ブサメンガチファイター』ED）：1920×1080 主視覺（tools/build-kizugusuri-art.py 以官方影片截圖合成）；立繪由 tools/register-kizugusuri-cast.py 裁成圓角卡片
   kizugusuri: {src: 'assets/ref/kizugusuri/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[1180, 535]]}
+    faces: [[1180, 535]]},
+  // スポーツ！スポーツ！スポーツ！／高坂海美（CV：上田麗奈）：1920×1080 主視覺（tools/build-sports-sports-sports-art.py 以官方單曲封面「M@STER SPARKLE 04」合成）；立繪由 tools/register-sports-sports-sports-cast.py 裁成圓角卡片
+  sportsSports: {src: 'assets/ref/sports-sports-sports/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[1610, 401]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1471,6 +1474,7 @@ const SONGS = [
   {"title":"My Way","originalArtist":"TEMPEST","ver":"TEMPEST","file":"tempest-myway","audio":"tempest-myway.mp3","subs":"tempest-myway.srt","fill":"assets/ref/timings/tempest-myway.json","theme":"tempestMyWay","art":"tempestMyWay","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"ブサメンガチファイター","tv":"ブサメンガチファイター","kicker":"OP","category":{"kind":"anime","label":"ブサメンガチファイター"},"cast":[["busamenGachi",0,"しげる","#ffd23f"],["busamenGachi",1,"さまよえる月影 ジーク・シュナイダー","#8b5cf6"],["busamenGachi",2,"聖華","#38bdf8"],["busamenGachi",3,"太陽の聖女 エルカローネ","#f5f3ff"],["busamenGachi",4,"誠司","#ff8a1e"],["busamenGachi",5,"不屈の勇者 アルディーン","#ff4f6d"],["busamenGachi",6,"リーズ","#ff6f91"],["busamenGachi",7,"悪魔っ子さん","#c084fc"],["busamenGachi",8,"恭志郎","#7dd3fc"],["busamenGachi",9,"伶亜","#f9a8d4"],["busamenGachi",10,"梶田","#facc15"],["busamenGachi",11,"加藤","#60a5fa"],["busamenGachi",12,"カリナ","#fb7185"],["busamenGachi",13,"桜井平蔵","#34d399"],["busamenGachi",14,"甲斐よしお","#f97316"],["busamenGachi",15,"菊名リア","#a78bfa"]]},
   {"title":"絵空事スパイラル","originalArtist":"御神楽星鎖（CV：大西沙織）","ver":"御神楽星鎖（CV：大西沙織）","file":"esoragoto-spiral","audio":"esoragoto-spiral.mp3","subs":"esoragoto-spiral.srt","fill":"assets/ref/timings/esoragoto-spiral.json","theme":"esoragotoSpiral","art":"esoragotoSpiral","lead":0,"noBike":true,"photoAspect":1.01,"featureVocals":true,"outroMontage":true,"series":"ミカグラ学園組曲","tv":"ミカグラ学園組曲","kicker":"ED2","category":{"kind":"anime","label":"ミカグラ学園組曲"},"cast":[["esoragotoSpiral",0,"御神楽星鎖","#b9a7ff"]]},
   {"title":"絆創膏","originalArtist":"金子みゆ","ver":"金子みゆ","file":"kizugusuri","audio":"kizugusuri.mp3","subs":"kizugusuri.srt","fill":"assets/ref/timings/kizugusuri.json","theme":"kizugusuri","art":"kizugusuri","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"ブサメンガチファイター","tv":"ブサメンガチファイター","kicker":"ED","category":{"kind":"anime","label":"ブサメンガチファイター"},"cast":[["kizugusuri",0,"ヒロイン","#c084fc"]]},
+  {"title":"スポーツ！スポーツ！スポーツ！","originalArtist":"高坂海美（CV：上田麗奈）","ver":"高坂海美（CV：上田麗奈）","file":"sports-sports-sports","audio":"sports-sports-sports.mp3","subs":"sports-sports-sports.srt","fill":"assets/ref/timings/sports-sports-sports.json","theme":"sportsSports","art":"sportsSports","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"アイドルマスター ミリオンライブ！ シアターデイズ","kicker":"キャラクターソング","category":{"kind":"game","label":"アイドルマスター ミリオンライブ！ シアターデイズ"},"cast":[["sportsSports",0,"高坂海美","#ff8a1e"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1723,7 +1727,9 @@ const THEMES = {
   // 絵空事スパイラル／御神楽星鎖：封面的葡萄紫雙馬尾、檸檬黃格紋與草莓粉緞帶
   esoragotoSpiral: {sky: ['#1e1145', '#7c3aed', '#ff8fb0'], pastel: ['#fffbe6', '#ffe9f2'], accent: '#ffe14a', accent2: '#ff7fb0', cool: '#5ad1e8', deep: '#22124a', particle: 'spark'},
   // 絆創膏／金子みゆ：梅紫夜空、玫瑰粉與蜜桃橘的溫柔暮色
-  kizugusuri: {sky: ['#260e34', '#7c285c', '#ffbe96'], pastel: ['#fff2ea', '#ffe0e8'], accent: '#ff5f96', accent2: '#ffd6a8', cool: '#c084fc', deep: '#260e34', particle: 'spark'}
+  kizugusuri: {sky: ['#260e34', '#7c285c', '#ffbe96'], pastel: ['#fff2ea', '#ffe0e8'], accent: '#ff5f96', accent2: '#ffd6a8', cool: '#c084fc', deep: '#260e34', particle: 'spark'},
+  // スポーツ！スポーツ！スポーツ！／高坂海美：主視覺的晴空藍、向日葵黃、活力橘與桃紅，啞鈴與星星
+  sportsSports: {sky: ['#0d4fb0', '#2aa7ea', '#ffd94a'], pastel: ['#fffbe6', '#e6f7ff'], accent: '#ff7a1e', accent2: '#ff4f8b', cool: '#3ec6ff', deep: '#0d3f8f', particle: 'star'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];
