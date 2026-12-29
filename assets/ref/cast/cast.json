@@ -18530,5 +18530,37 @@
    ],
    "portrait": 1192
   }
+ ],
+ "fabiniku": [
+  {
+   "name": "橘日向",
+   "sheet": "akatsuki-sarariiman/cover.jpg",
+   "file": "fabiniku-0.png",
+   "intact": true,
+   "w": 660,
+   "h": 880,
+   "headX": 270,
+   "headY": 270,
+   "source": [
+    190,
+    220
+   ],
+   "portrait": 1193
+  },
+  {
+   "name": "神宮寺司",
+   "sheet": "akatsuki-sarariiman/cover.jpg",
+   "file": "fabiniku-1.png",
+   "intact": true,
+   "w": 520,
+   "h": 680,
+   "headX": 290,
+   "headY": 210,
+   "source": [
+    360,
+    85
+   ],
+   "portrait": 1194
+  }
  ]
 }

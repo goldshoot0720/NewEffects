@@ -19,6 +19,7 @@ window.TrackSeconds = Object.freeze({
   "MIRROR.mp3": 225.573333,
   "PLAY THE GAME.mp3": 248.893333,
   "se-kirara.mp3": 242.584125,
+  "akatsuki-sarariiman.mp3": 258.527521,
   "STONES.mp3": 206.36,
   "SUNRISE [小日向理瀬ver.].mp3": 296.626667,
   "TRAIN-TRAIN.mp3": 246.133333,

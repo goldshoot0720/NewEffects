@@ -483,7 +483,10 @@ const ARTS = {
     faces: [[1383, 371], [1480, 266]]},
   // セ・キララ／橋本みゆき（PCゲーム『se・きらら』OP）：1920×1080 主視覺（tools/build-se-kirara-art.py 以官方封面合成）；五位女主角由 tools/register-se-kirara-cast.py 裁成圓角卡片
   seKirara: {src: 'assets/ref/se-kirara/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[1256, 367], [1454, 394], [1627, 365], [1233, 651], [1593, 663]]}
+    faces: [[1256, 367], [1454, 394], [1627, 365], [1233, 651], [1593, 663]]},
+  // 暁のサラリーマン／福山芳樹（TVアニメ『異世界美少女受肉おじさんと』OP）：1920×1080 主視覺（tools/build-akatsuki-sarariiman-art.py 以官方封面合成）；橘日向與神宮寺司由 tools/register-akatsuki-sarariiman-cast.py 裁成圓角卡片
+  fabiniku: {src: 'assets/ref/akatsuki-sarariiman/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[1487, 597], [1674, 413]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1487,6 +1490,7 @@ const SONGS = [
   {"title":"不器用に 君のとなり","originalArtist":"前島亜美","ver":"前島亜美","file":"kimi-no-tonari","audio":"kimi-no-tonari.mp3","subs":"kimi-no-tonari.srt","fill":"assets/ref/timings/kimi-no-tonari.json","theme":"bukiyouSenpai","art":"bukiyouSenpai","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"不器用な先輩。","tv":"不器用な先輩。","kicker":"ED","category":{"kind":"anime","label":"不器用な先輩。"},"cast":[["bukiyouSenpai",0,"鉄輪梓","#b06cf0"],["bukiyouSenpai",1,"亀川侑","#7fc8f0"],["bukiyouSenpai",2,"堀田美緒","#8fe3d6"],["bukiyouSenpai",3,"観海寺律","#7c8fd6"]]},
   {"title":"不器用なI love you","originalArtist":"angela","ver":"angela","file":"bukiyou-iloveyou","audio":"bukiyou-iloveyou.mp3","subs":"bukiyou-iloveyou.srt","fill":"assets/ref/timings/bukiyou-iloveyou.json","theme":"bukiyouIloveyou","art":"bukiyouIloveyou","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"不器用な先輩。","tv":"不器用な先輩。","kicker":"OP","category":{"kind":"anime","label":"不器用な先輩。"},"cast":[["bukiyouIloveyou",0,"鉄輪梓","#ffd75e"],["bukiyouIloveyou",1,"亀川侑","#8fd3ff"]]},
   {"title":"セ・キララ","originalArtist":"橋本みゆき","ver":"橋本みゆき","file":"se-kirara","audio":"se-kirara.mp3","subs":"se-kirara.srt","fill":"assets/ref/timings/se-kirara.json","theme":"seKirara","art":"seKirara","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"se・きらら","kicker":"OP","category":{"kind":"game","label":"se・きらら"},"cast":[["seKirara",0,"深雪真奈","#c98a5a"],["seKirara",1,"河村優","#ff8fb3"],["seKirara",2,"神楽亜矢","#ffd75e"],["seKirara",3,"秋山望美","#6fd6c0"],["seKirara",4,"志津野泉","#7fa8ff"]]},
+  {"title":"暁のサラリーマン","originalArtist":"福山芳樹","ver":"福山芳樹","file":"akatsuki-sarariiman","audio":"akatsuki-sarariiman.mp3","subs":"akatsuki-sarariiman.srt","fill":"assets/ref/timings/akatsuki-sarariiman.json","theme":"fabiniku","art":"fabiniku","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"異世界美少女受肉おじさんと","tv":"異世界美少女受肉おじさんと","kicker":"OP","category":{"kind":"anime","label":"異世界美少女受肉おじさんと"},"cast":[["fabiniku",0,"橘日向","#ff7aa8"],["fabiniku",1,"神宮寺司","#7fb8ff"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1747,7 +1751,9 @@ const THEMES = {
   // 不器用なI love you／angela：主視覺的梅紫夜空、玫瑰粉、蜜桃杏與奶油黃，孔雀羽與星星
   bukiyouIloveyou: {sky: ['#28104a', '#b04c8a', '#ffcfa4'], pastel: ['#fff6ee', '#ffe3ec'], accent: '#ff68a6', accent2: '#ffe066', cool: '#ffb38a', deep: '#28104a', particle: 'petal'},
   // セ・キララ／橋本みゆき：主視覺的晴空藍、水藍、玫瑰粉與奶油黃，氣泡與愛心
-  seKirara: {sky: ['#1868d0', '#4aacf0', '#ffe6ee'], pastel: ['#f4fbff', '#ffe9f2'], accent: '#ff609c', accent2: '#ffe066', cool: '#8fe4ff', deep: '#12407e', particle: 'spark'}
+  seKirara: {sky: ['#1868d0', '#4aacf0', '#ffe6ee'], pastel: ['#f4fbff', '#ffe9f2'], accent: '#ff609c', accent2: '#ffe066', cool: '#8fe4ff', deep: '#12407e', particle: 'spark'},
+  // 暁のサラリーマン／福山芳樹：拂曉紫、玫瑰粉、朝陽杏與城市燈光，晨星與光斑
+  fabiniku: {sky: ['#2a1a4a', '#844074', '#ffbaa0'], pastel: ['#fff3ec', '#ffe2ea'], accent: '#ff7098', accent2: '#ffde84', cool: '#9fc2ff', deep: '#2a1a4a', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];
