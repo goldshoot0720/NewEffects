@@ -895,6 +895,7 @@ const DEFAULT_SONGS = [
   {"id":"kizugusuri","localOnly":true,"title":"絆創膏 [金子みゆ]","audio":"kizugusuri.mp3","subs":"kizugusuri.srt","fill":"assets/ref/timings/kizugusuri.json","cover":"assets/ref/kizugusuri/cover.jpg","lead":0,"cast":"kizugusuri","category":{"kind":"anime","label":"ブサメンガチファイター"},"originalArtist":"金子みゆ"},
   {"id":"sports-sports-sports","localOnly":true,"title":"スポーツ！スポーツ！スポーツ！ [高坂海美（CV：上田麗奈）]","audio":"sports-sports-sports.mp3","subs":"sports-sports-sports.srt","fill":"assets/ref/timings/sports-sports-sports.json","cover":"assets/ref/sports-sports-sports/cover.jpg","lead":0,"cast":"sportsSports","category":{"kind":"game","label":"アイドルマスター ミリオンライブ！ シアターデイズ"},"originalArtist":"高坂海美（CV：上田麗奈）"},
   {"id":"kimi-no-tonari","localOnly":true,"title":"不器用に 君のとなり [前島亜美]","audio":"kimi-no-tonari.mp3","subs":"kimi-no-tonari.srt","fill":"assets/ref/timings/kimi-no-tonari.json","cover":"assets/ref/bukiyou-senpai/cover.jpg","lead":0,"cast":"bukiyouSenpai","category":{"kind":"anime","label":"不器用な先輩。"},"originalArtist":"前島亜美"},
+  {"id":"bukiyou-iloveyou","localOnly":true,"title":"不器用なI love you [angela]","audio":"bukiyou-iloveyou.mp3","subs":"bukiyou-iloveyou.srt","fill":"assets/ref/timings/bukiyou-iloveyou.json","cover":"assets/ref/bukiyou-iloveyou/cover.jpg","lead":0,"cast":"bukiyouIloveyou","category":{"kind":"anime","label":"不器用な先輩。"},"originalArtist":"angela"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -1110,6 +1111,7 @@ const LEAD_NAMES = {
   kizugusuri:["ヒロイン"],
   sportsSports:["高坂海美"],
   bukiyouSenpai:["鉄輪梓","亀川侑","堀田美緒","観海寺律"],
+  bukiyouIloveyou:["鉄輪梓","亀川侑"],
   gegegeKitaro:["鬼太郎","目玉おやじ","ねこ娘","ねずみ男","犬山まな","砂かけばばあ","子泣きじじい","一反もめん","ぬりかべ"],
   nijigasaki:["上原歩夢","中須かすみ","桜坂しずく","朝香果林","宮下愛","近江彼方","優木せつ菜","エマ・ヴェルデ","天王寺璃奈","三船栞子","鐘嵐珠","ミア・テイラー"],
   shinda:["ラプラス・ダークネス","白上フブキ","猫又おかゆ","鷹嶺ルイ","大神ミオ"],

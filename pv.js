@@ -477,7 +477,10 @@ const ARTS = {
     faces: [[1610, 401]]},
   // 不器用に 君のとなり／前島亜美（TVアニメ『不器用な先輩。』ED）：1920×1080 主視覺（tools/build-kimi-no-tonari-art.py 以官方主視覺合成）；四人官方立繪由 tools/register-bukiyou-senpai-cast.py 登錄
   bukiyouSenpai: {src: 'assets/ref/bukiyou-senpai/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[1562, 508]]}
+    faces: [[1562, 508]]},
+  // 不器用なI love you／angela（TVアニメ『不器用な先輩。』OP）：1920×1080 主視覺（tools/build-bukiyou-iloveyou-art.py 以官方封面合成）；立繪由 tools/register-bukiyou-iloveyou-cast.py 裁成圓角卡片
+  bukiyouIloveyou: {src: 'assets/ref/bukiyou-iloveyou/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[1383, 371], [1480, 266]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1479,6 +1482,7 @@ const SONGS = [
   {"title":"絆創膏","originalArtist":"金子みゆ","ver":"金子みゆ","file":"kizugusuri","audio":"kizugusuri.mp3","subs":"kizugusuri.srt","fill":"assets/ref/timings/kizugusuri.json","theme":"kizugusuri","art":"kizugusuri","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"ブサメンガチファイター","tv":"ブサメンガチファイター","kicker":"ED","category":{"kind":"anime","label":"ブサメンガチファイター"},"cast":[["kizugusuri",0,"ヒロイン","#c084fc"]]},
   {"title":"スポーツ！スポーツ！スポーツ！","originalArtist":"高坂海美（CV：上田麗奈）","ver":"高坂海美（CV：上田麗奈）","file":"sports-sports-sports","audio":"sports-sports-sports.mp3","subs":"sports-sports-sports.srt","fill":"assets/ref/timings/sports-sports-sports.json","theme":"sportsSports","art":"sportsSports","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"アイドルマスター ミリオンライブ！ シアターデイズ","kicker":"キャラクターソング","category":{"kind":"game","label":"アイドルマスター ミリオンライブ！ シアターデイズ"},"cast":[["sportsSports",0,"高坂海美","#ff8a1e"]]},
   {"title":"不器用に 君のとなり","originalArtist":"前島亜美","ver":"前島亜美","file":"kimi-no-tonari","audio":"kimi-no-tonari.mp3","subs":"kimi-no-tonari.srt","fill":"assets/ref/timings/kimi-no-tonari.json","theme":"bukiyouSenpai","art":"bukiyouSenpai","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"不器用な先輩。","tv":"不器用な先輩。","kicker":"ED","category":{"kind":"anime","label":"不器用な先輩。"},"cast":[["bukiyouSenpai",0,"鉄輪梓","#b06cf0"],["bukiyouSenpai",1,"亀川侑","#7fc8f0"],["bukiyouSenpai",2,"堀田美緒","#8fe3d6"],["bukiyouSenpai",3,"観海寺律","#7c8fd6"]]},
+  {"title":"不器用なI love you","originalArtist":"angela","ver":"angela","file":"bukiyou-iloveyou","audio":"bukiyou-iloveyou.mp3","subs":"bukiyou-iloveyou.srt","fill":"assets/ref/timings/bukiyou-iloveyou.json","theme":"bukiyouIloveyou","art":"bukiyouIloveyou","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"不器用な先輩。","tv":"不器用な先輩。","kicker":"OP","category":{"kind":"anime","label":"不器用な先輩。"},"cast":[["bukiyouIloveyou",0,"鉄輪梓","#ffd75e"],["bukiyouIloveyou",1,"亀川侑","#8fd3ff"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1735,7 +1739,9 @@ const THEMES = {
   // スポーツ！スポーツ！スポーツ！／高坂海美：主視覺的晴空藍、向日葵黃、活力橘與桃紅，啞鈴與星星
   sportsSports: {sky: ['#0d4fb0', '#2aa7ea', '#ffd94a'], pastel: ['#fffbe6', '#e6f7ff'], accent: '#ff7a1e', accent2: '#ff4f8b', cool: '#3ec6ff', deep: '#0d3f8f', particle: 'star'},
   // 不器用に 君のとなり／前島亜美：ED 主視覺的深夜褐、暖琥珀光斑、金色星星與蜜桃粉
-  bukiyouSenpai: {sky: ['#120a10', '#4a1e1c', '#e08a55'], pastel: ['#fff3e8', '#ffe1d6'], accent: '#ff8a5c', accent2: '#ffd27a', cool: '#ffb27a', deep: '#140a10', particle: 'spark'}
+  bukiyouSenpai: {sky: ['#120a10', '#4a1e1c', '#e08a55'], pastel: ['#fff3e8', '#ffe1d6'], accent: '#ff8a5c', accent2: '#ffd27a', cool: '#ffb27a', deep: '#140a10', particle: 'spark'},
+  // 不器用なI love you／angela：主視覺的梅紫夜空、玫瑰粉、蜜桃杏與奶油黃，孔雀羽與星星
+  bukiyouIloveyou: {sky: ['#28104a', '#b04c8a', '#ffcfa4'], pastel: ['#fff6ee', '#ffe3ec'], accent: '#ff68a6', accent2: '#ffe066', cool: '#ffb38a', deep: '#28104a', particle: 'petal'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

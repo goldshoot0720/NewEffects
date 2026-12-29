@@ -59,6 +59,7 @@ window.TrackSeconds = Object.freeze({
   "breeeeze-girl.mp3": 234.32,
   "brun-brun.mp3": 223.852708,
   "butterfly-effect.mp3": 277.989313,
+  "bukiyou-iloveyou.mp3": 232.037021,
   "buwee-no-biyabiya.mp3": 242.4,
   "bye-bye-yesterday.mp3": 248.8,
   "chance-revenge.mp3": 224.426667,

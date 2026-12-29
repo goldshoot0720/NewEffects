@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 397 個不同曲名、398 個可播放版本，總時長 25:41:58。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 398 個不同曲名、399 個可播放版本，總時長 25:45:50。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -401,3 +401,4 @@
 | 396 | [絆創膏](https://neweffects.vercel.app/pv.html?track=396) | 金子みゆ |
 | 397 | [スポーツ！スポーツ！スポーツ！](https://neweffects.vercel.app/pv.html?track=397) | 高坂海美（CV：上田麗奈） |
 | 398 | [不器用に 君のとなり](https://neweffects.vercel.app/pv.html?track=398) | 前島亜美 |
+| 399 | [不器用なI love you](https://neweffects.vercel.app/pv.html?track=399) | angela |

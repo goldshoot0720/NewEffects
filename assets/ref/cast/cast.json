@@ -18421,5 +18421,37 @@
    ],
    "portrait": 1185
   }
+ ],
+ "bukiyouIloveyou": [
+  {
+   "name": "鉄輪梓",
+   "sheet": "bukiyou-iloveyou/ref.jpg",
+   "file": "bukiyouIloveyou-0.png",
+   "intact": true,
+   "w": 624,
+   "h": 428,
+   "headX": 310,
+   "headY": 200,
+   "source": [
+    438,
+    58
+   ],
+   "portrait": 1186
+  },
+  {
+   "name": "亀川侑",
+   "sheet": "bukiyou-iloveyou/cover.jpg",
+   "file": "bukiyouIloveyou-1.png",
+   "intact": true,
+   "w": 418,
+   "h": 376,
+   "headX": 160,
+   "headY": 160,
+   "source": [
+    145,
+    0
+   ],
+   "portrait": 1187
+  }
  ]
 }

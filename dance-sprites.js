@@ -40,6 +40,7 @@
     kizugusuri: {"sheet":"kizugusuri","idx":[0]},
     sportsSports: {"sheet":"sportsSports","idx":[0]},
     bukiyouSenpai: {"sheet":"bukiyouSenpai","idx":[0,1,2,3]},
+    bukiyouIloveyou: {"sheet":"bukiyouIloveyou","idx":[0,1]},
     discotheque: {"sheet":"discotheque","idx":[0]},
     gegegeKitaro: {"sheet":"gegegeKitaro","idx":[0,1,2,3,4,5,6,7,8]},
     nijigasaki: {"sheet":"nijigasaki","idx":[0,1,2,3,4,5,6,7,8,9,10,11]},
