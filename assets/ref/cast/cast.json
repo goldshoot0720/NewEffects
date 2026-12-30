@@ -18810,5 +18810,22 @@
    ],
    "portrait": 1211
   }
+ ],
+ "garakuta": [
+  {
+   "name": "藤田ことね",
+   "sheet": "garakuta/cover.jpg",
+   "file": "garakuta-0.png",
+   "intact": true,
+   "w": 1000,
+   "h": 1092,
+   "headX": 500,
+   "headY": 430,
+   "source": [
+    400,
+    0
+   ],
+   "portrait": 1212
+  }
  ]
 }

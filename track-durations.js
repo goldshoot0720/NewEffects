@@ -107,6 +107,7 @@ window.TrackSeconds = Object.freeze({
   "fukanzen-nensho.mp3": 244.586667,
   "fushigi-na-kimi.mp3": 184.145854,
   "gakkyu-iinchou.mp3": 271.267125,
+  "garakuta.mp3": 222.737417,
   "gegege-no-kitaro.mp3": 145.106667,
   "genjitsu.mp3": 260.0635,
   "get-up.mp3": 252.608,
