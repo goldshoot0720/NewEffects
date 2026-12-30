@@ -1911,6 +1911,8 @@ trackController = new AbortController();
 const {signal} = trackController;
 wantsPlayback = params.get('autoplay') === '1';
 const position = playback.findIndex(s=>s.index===songIndex);
+// 插播（upnext.js）：輪到的插播歌開始播放就從佇列移除；自己改播別的歌則取消整段插播。
+if(!RENDER) globalThis.PlayerUpNext?.consume(songIndex);
 const song = SONGS[songIndex];
 song.audio ??= song.file + '.mp3';
 // 大型卡司也要在曲終前至少輪完一遍。
@@ -3782,8 +3784,11 @@ function render(t){
 function updateModeLink(){
   $('#modeLink').href = `pv.html?${pvQuery(songIndex, !CHARACTER_PV)}`;
 }
-// 自動下一首要跳的那一首：跟「下一首」按鈕用同一份排序
+// 自動下一首要跳的那一首：跟「下一首」按鈕用同一份排序。
+// 有插播時先播插播的歌，播完再回到插播前的原本下一首。
 function nextSongIndex(){
+  const planned = globalThis.PlayerUpNext?.upcoming?.();
+  if(planned != null && planned !== songIndex && planned < SONGS.length) return planned;
   return playback[(position+1) % playback.length].index;
 }
 async function init(){
@@ -3842,14 +3847,23 @@ async function init(){
   };
   sel.onchange = () => {if(sel.value!=='')changeSong(+sel.value);};
   const prevItem=playback[(position-1+playback.length)%playback.length],nextItem=playback[(position+1)%playback.length];
+  const upNext=globalThis.PlayerUpNext;
+  // 下一首按鈕跟著插播佇列走：有插播時按下去先播插播的歌
+  function syncNextButton(){
+    const planned=upNext?.upcoming?.();
+    const target=(planned!=null && planned!==songIndex && planned<SONGS.length ? playback.find(s=>s.index===planned) : null) || nextItem;
+    const label=(upNext?.queue?.().length ? '插播，下一首：' : '下一首：')+target.title;
+    $('#nextSong').title=label;
+    $('#nextSong').setAttribute('aria-label',label);
+  }
   $('#prevSong').onclick = () => changeSong(prevItem.index);
-  $('#nextSong').onclick = () => changeSong(nextItem.index);
+  $('#nextSong').onclick = () => changeSong(nextSongIndex());
   $('#prevSong').disabled = $('#nextSong').disabled = SONGS.length<2;
   // 滑鼠移到按鈕上就看得到會切到哪一首
   $('#prevSong').title = `上一首：${prevItem.title}`;
-  $('#nextSong').title = `下一首：${nextItem.title}`;
   $('#prevSong').setAttribute('aria-label', $('#prevSong').title);
-  $('#nextSong').setAttribute('aria-label', $('#nextSong').title);
+  syncNextButton();
+  if(upNext?.onChange) signal.addEventListener('abort', upNext.onChange(syncNextButton), {once:true});
   const speed = $('#speed');
   const requestedSpeed = params.get('speed');
   if([...speed.options].some(option => option.value === requestedSpeed)) speed.value = requestedSpeed;
@@ -3889,7 +3903,8 @@ async function init(){
   });
   if(!RENDER) castData.then(cast=>{
     if(signal.aborted) return;
-    selectQueueRow ??= PVControls.drawQueue({groups:songGroups,cast,changeSong});
+    selectQueueRow ??= PVControls.drawQueue({groups:songGroups,cast,changeSong,
+      nextOf: index => { const at = playback.findIndex(s => s.index === index); return playback[(at + 1) % playback.length].index; }});
     selectQueueRow(songIndex);
   });
   const [cover, srt, buf, castJson] = await Promise.all([

@@ -9,7 +9,7 @@
     />
     <meta name="description" content="挑選歌曲，切換同步歌詞與人物演出的音樂 PV。" />
     <title>歌詞 PV · NewEffects</title>
-    <link rel="stylesheet" href="pv.css?v=20261220-2" />
+    <link rel="stylesheet" href="pv.css?v=20261231-1" />
   </head>
   <body>
     <header class="masthead">
@@ -186,6 +186,13 @@
           </svg>
           <input id="filter" type="search" placeholder="搜尋歌曲、歌手或作品" aria-label="搜尋歌曲、歌手或作品"
         /></label>
+        <div id="upnext" class="upnext" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5v6a4 4 0 0 0 4 4h11m0 0-4-4m4 4-4 4" /></svg>
+          <p>
+            <span id="upnextLabel">插播</span><strong id="upnextTitle"></strong><small id="upnextMore"></small>
+          </p>
+          <button id="upnextClear" type="button" title="清除所有插播" aria-label="清除所有插播">清除</button>
+        </div>
         <div id="tracks"></div>
         <p id="empty" hidden>找不到符合的曲目</p>
       </aside>
@@ -202,8 +209,9 @@
     <script src="loop.js"></script>
     <script src="track-durations.js"></script>
     <script src="playlist-order.js"></script>
+    <script src="upnext.js"></script>
     <script src="lyric-text.js"></script>
-    <script src="pv-ui.js?v=20261220-3"></script>
-    <script src="pv.js?v=20261230-7"></script>
+    <script src="pv-ui.js?v=20261231-1"></script>
+    <script src="pv.js?v=20261231-1"></script>
   </body>
 </html>

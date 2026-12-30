@@ -93,7 +93,8 @@
   const filter = $('filter'),
     category = $('queueCategory'),
     list = $('tracks');
-  function drawQueue({ groups, cast, changeSong }) {
+  const upNext = globalThis.PlayerUpNext;
+  function drawQueue({ groups, cast, changeSong, nextOf }) {
     const normal = (s) => s.normalize('NFKC').toLowerCase().replace(/\s/g, '');
     const kinds = { anime: '動畫', game: '遊戲', radio: '廣播', artist: '歌手', song: '獨立歌曲' };
     for (const [kind, label] of Object.entries(kinds)) {
@@ -108,14 +109,23 @@
     const previous = new URLSearchParams(location.search).get('list');
     if (previous) category.value = previous;
     if (category.selectedIndex < 0) category.value = '';
+    const strip = $('upnext'),
+      stripLabel = $('upnextLabel'),
+      stripTitle = $('upnextTitle'),
+      stripMore = $('upnextMore'),
+      stripClear = $('upnextClear');
+    stripClear.onclick = () => upNext?.clear();
     const items = [];
-    let currentRow;
+    let currentRow, currentIndex;
     for (const group of groups)
       for (const [i, s] of group.items.entries()) {
         const track = group.firstNumber + i;
         const [sheet, index, , tint] = s.cast[s.lead || 0];
         const lead = cast[sheet]?.[index];
+        const row = document.createElement('div');
+        row.className = 'track-row';
         const node = document.createElement('button');
+        node.type = 'button';
         node.className = 'track';
         node.innerHTML =
           '<span class="index"><span class="num"></span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="portrait"></span><span class="track-copy"><strong></strong><small></small><span class="track-duration"></span></span>';
@@ -134,25 +144,77 @@
         node.querySelector('.track-duration').textContent = SongOrder.formatDuration(duration);
         node.title = s.title + ' · ' + sub;
         node.onclick = () => node === currentRow ? $('play').click() : changeSong(s.index, undefined, category.value);
-        list.append(node);
+        // 插播：任選一首成為下一首；再按一次取消
+        const insert = document.createElement('button');
+        insert.type = 'button';
+        insert.className = 'track-insert';
+        insert.innerHTML =
+          '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5v6a4 4 0 0 0 4 4h11m0 0-4-4m4 4-4 4" /></svg><span>插播</span>';
+        insert.onclick = () => {
+          if (!upNext || s.index === currentIndex) return;
+          if (upNext.has(s.index)) upNext.remove(s.index);
+          else upNext.insert(s.index, currentIndex, nextOf(currentIndex), nextOf(s.index));
+        };
+        row.append(node, insert);
+        list.append(row);
         const names = s.cast.map(([sheet, index, name]) => (cast[sheet]?.[index]?.name || '') + name);
         items.push({
+          row,
           node,
+          insert,
           index: s.index,
+          track,
+          title: s.title,
           group,
           duration,
           match: normal([track, node.title, s.ver, group.label, s.tv, s.series, ...names].join(' ')),
         });
       }
+    // 插播狀態：列上的按鈕標成「下一首／插播 N」，清單上方顯示接下來要播的插播歌
+    function refresh() {
+      const queue = upNext ? upNext.queue() : [];
+      const resume = upNext ? upNext.resume() : null;
+      const byIndex = new Map(items.map((item) => [item.index, item]));
+      for (const item of items) {
+        const pos = queue.indexOf(item.index);
+        const current = item.index === currentIndex;
+        const queued = pos >= 0 && !current;
+        item.row.classList.toggle('queued', queued);
+        item.insert.disabled = current;
+        item.insert.classList.toggle('on', queued);
+        item.insert.setAttribute('aria-pressed', String(queued));
+        item.insert.querySelector('span').textContent = queued ? (pos === 0 ? '下一首' : '插播 ' + (pos + 1)) : '插播';
+        const hint = current
+          ? item.title + '（播放中）'
+          : (queued ? '取消插播：' : '插播：') + item.title + (queued ? '' : '（設為下一首）');
+        item.insert.title = hint;
+        item.insert.setAttribute('aria-label', hint);
+      }
+      // 佇列空的時候，只有「插播後要回到的那首」和目前歌曲的正常下一首不同，才需要提示
+      const returning = resume != null && resume !== nextOf(currentIndex) ? byIndex.get(resume) : null;
+      const upcoming = queue.length ? byIndex.get(queue[0]) : returning || null;
+      strip.hidden = !upcoming;
+      if (!upcoming) return;
+      stripLabel.textContent = queue.length ? '插播' : '接著回到';
+      stripTitle.textContent = String(upcoming.track).padStart(2, '0') + '　' + upcoming.title;
+      stripMore.textContent = queue.length > 1 ? '＋' + (queue.length - 1) + ' 首' : '';
+      stripClear.hidden = !queue.length;
+      const order = queue.map((i) => byIndex.get(i)).filter(Boolean);
+      const resumeItem = resume != null ? byIndex.get(resume) : null;
+      if (resumeItem && order[order.length - 1] !== resumeItem) order.push(resumeItem);
+      strip.title = queue.length
+        ? '插播順序：' + order.map((item) => item.title).join(' → ')
+        : '插播的歌播完後回到原本的下一首：' + upcoming.title;
+    }
     function update() {
       const q = normal(filter.value);
       const selected = category.value;
       let n = 0;
       let seconds = 0;
-      for (const { node, group, match, duration } of items) {
+      for (const { row, group, match, duration } of items) {
         const included = !selected || selected === group.id || selected === group.kind;
-        node.hidden = !included || !match.includes(q);
-        if (!node.hidden) {
+        row.hidden = !included || !match.includes(q);
+        if (!row.hidden) {
           n++;
           seconds += duration;
         }
@@ -160,16 +222,20 @@
       $('count').textContent = n + ' 首' + (n && Number.isFinite(seconds) ? ' · ' + SongOrder.formatDuration(seconds) : '');
       $('empty').hidden = !!n;
       list.scrollTop =
-        q || currentRow.hidden
+        q || !currentRow || currentRow.parentElement.hidden
           ? 0
           : Math.max(0, currentRow.offsetTop - list.offsetTop - list.clientHeight / 3);
     }
     category.onchange = update;
     filter.oninput = update;
+    upNext?.onChange?.(refresh);
+    refresh();
     return index => {
       currentRow?.removeAttribute('aria-current');
-      currentRow = items.find(item => item.index === index).node;
-      currentRow.setAttribute('aria-current', 'true');
+      currentIndex = index;
+      currentRow = items.find((item) => item.index === index)?.node;
+      currentRow?.setAttribute('aria-current', 'true');
+      refresh();
       update();
     };
   }
