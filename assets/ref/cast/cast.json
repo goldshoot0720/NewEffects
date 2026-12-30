@@ -18562,5 +18562,97 @@
    ],
    "portrait": 1194
   }
+ ],
+ "nagekiBourei": [
+  {
+   "name": "クライ・アンドリヒ",
+   "sheet": "kattou-tomorrow/cover.jpg",
+   "file": "nagekiBourei-0.png",
+   "intact": true,
+   "w": 416,
+   "h": 509,
+   "headX": 205,
+   "headY": 158,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 1195
+  },
+  {
+   "name": "リィズ･スマート",
+   "sheet": "kattou-tomorrow/cover.jpg",
+   "file": "nagekiBourei-1.png",
+   "intact": true,
+   "w": 416,
+   "h": 509,
+   "headX": 205,
+   "headY": 165,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 1196
+  },
+  {
+   "name": "シトリー・スマート",
+   "sheet": "kattou-tomorrow/cover.jpg",
+   "file": "nagekiBourei-2.png",
+   "intact": true,
+   "w": 416,
+   "h": 509,
+   "headX": 205,
+   "headY": 170,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 1197
+  },
+  {
+   "name": "ルーク・サイコル",
+   "sheet": "kattou-tomorrow/cover.jpg",
+   "file": "nagekiBourei-3.png",
+   "intact": true,
+   "w": 416,
+   "h": 509,
+   "headX": 207,
+   "headY": 128,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 1198
+  },
+  {
+   "name": "アンセム・スマート",
+   "sheet": "kattou-tomorrow/cover.jpg",
+   "file": "nagekiBourei-4.png",
+   "intact": true,
+   "w": 416,
+   "h": 509,
+   "headX": 210,
+   "headY": 130,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 1199
+  },
+  {
+   "name": "ティノ・シェイド",
+   "sheet": "kattou-tomorrow/cover.jpg",
+   "file": "nagekiBourei-5.png",
+   "intact": true,
+   "w": 416,
+   "h": 509,
+   "headX": 207,
+   "headY": 162,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 1200
+  }
  ]
 }

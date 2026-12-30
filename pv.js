@@ -489,7 +489,10 @@ const ARTS = {
     faces: [[1487, 597], [1674, 413]]},
   // "FA"NTASYと!／Luce Twinkle Wink☆（TVアニメ『異世界美少女受肉おじさんと』ED）：1920×1080 主視覺（tools/build-fantasy-to-art.py 以官方封面合成）；橘日向與神宮寺司沿用 fabiniku 立繪卡
   fantasyTo: {src: 'assets/ref/fantasy-to/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[1470, 520], [1572, 560]]}
+    faces: [[1470, 520], [1572, 560]]},
+  // 葛藤Tomorrow／Lezel（TVアニメ『嘆きの亡霊は引退したい』OP）：1920×1080 主視覺（tools/build-kattou-tomorrow-art.py 以官方單曲封面合成）；クライ・アンドリヒ等六人立繪卡由 tools/register-nageki-bourei-cast.py 登錄
+  kattouTomorrow: {src: 'assets/ref/kattou-tomorrow/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[1553, 535], [1413, 686]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1495,6 +1498,7 @@ const SONGS = [
   {"title":"セ・キララ","originalArtist":"橋本みゆき","ver":"橋本みゆき","file":"se-kirara","audio":"se-kirara.mp3","subs":"se-kirara.srt","fill":"assets/ref/timings/se-kirara.json","theme":"seKirara","art":"seKirara","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"se・きらら","kicker":"OP","category":{"kind":"game","label":"se・きらら"},"cast":[["seKirara",0,"深雪真奈","#c98a5a"],["seKirara",1,"河村優","#ff8fb3"],["seKirara",2,"神楽亜矢","#ffd75e"],["seKirara",3,"秋山望美","#6fd6c0"],["seKirara",4,"志津野泉","#7fa8ff"]]},
   {"title":"暁のサラリーマン","originalArtist":"福山芳樹","ver":"福山芳樹","file":"akatsuki-sarariiman","audio":"akatsuki-sarariiman.mp3","subs":"akatsuki-sarariiman.srt","fill":"assets/ref/timings/akatsuki-sarariiman.json","theme":"fabiniku","art":"fabiniku","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"異世界美少女受肉おじさんと","tv":"異世界美少女受肉おじさんと","kicker":"OP","category":{"kind":"anime","label":"異世界美少女受肉おじさんと"},"cast":[["fabiniku",0,"橘日向","#ff7aa8"],["fabiniku",1,"神宮寺司","#7fb8ff"]]},
   {"title":"\"FA\"NTASYと!","originalArtist":"Luce Twinkle Wink☆","ver":"Luce Twinkle Wink☆","file":"fantasy-to","audio":"fantasy-to.mp3","subs":"fantasy-to.srt","fill":"assets/ref/timings/fantasy-to.json","theme":"fantasyTo","art":"fantasyTo","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"異世界美少女受肉おじさんと","tv":"異世界美少女受肉おじさんと","kicker":"ED","category":{"kind":"anime","label":"異世界美少女受肉おじさんと"},"cast":[["fabiniku",0,"橘日向","#ff7aa8"],["fabiniku",1,"神宮寺司","#7fb8ff"]]},
+  {"title":"葛藤Tomorrow","originalArtist":"Lezel","ver":"Lezel","file":"kattou-tomorrow","audio":"kattou-tomorrow.mp3","subs":"kattou-tomorrow.srt","fill":"assets/ref/timings/kattou-tomorrow.json","theme":"kattouTomorrow","art":"kattouTomorrow","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"嘆きの亡霊は引退したい","tv":"嘆きの亡霊は引退したい","kicker":"OP","category":{"kind":"anime","label":"嘆きの亡霊は引退したい"},"cast":[["nagekiBourei",0,"クライ・アンドリヒ","#7d8cff"],["nagekiBourei",1,"リィズ･スマート","#ff7fb0"],["nagekiBourei",2,"シトリー・スマート","#ffb3c9"],["nagekiBourei",3,"ルーク・サイコル","#ff5a4d"],["nagekiBourei",4,"アンセム・スマート","#c9a26b"],["nagekiBourei",5,"ティノ・シェイド","#9fd8ff"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1759,7 +1763,9 @@ const THEMES = {
   // 暁のサラリーマン／福山芳樹：拂曉紫、玫瑰粉、朝陽杏與城市燈光，晨星與光斑
   fabiniku: {sky: ['#2a1a4a', '#844074', '#ffbaa0'], pastel: ['#fff3ec', '#ffe2ea'], accent: '#ff7098', accent2: '#ffde84', cool: '#9fc2ff', deep: '#2a1a4a', particle: 'spark'},
   // "FA"NTASYと!／Luce Twinkle Wink☆：主視覺的桃紅、紫、晴空藍、薄荷與奶油黃，紙花與星星
-  fantasyTo: {sky: ['#ff5ca4', '#9660f0', '#ffec96'], pastel: ['#fff4fa', '#eaf8ff'], accent: '#ff4f9a', accent2: '#ffe066', cool: '#5ad6ff', deep: '#4c1a6e', particle: 'spark'}
+  fantasyTo: {sky: ['#ff5ca4', '#9660f0', '#ffec96'], pastel: ['#fff4fa', '#eaf8ff'], accent: '#ff4f9a', accent2: '#ffe066', cool: '#5ad6ff', deep: '#4c1a6e', particle: 'spark'},
+  // 葛藤Tomorrow／Lezel：主視覺的深藍夜空、電光藍、青與琥珀橘，星芒與魔法陣
+  kattouTomorrow: {sky: ['#04091e', '#1436b0', '#6fe0ff'], pastel: ['#eef8ff', '#d8f2ff'], accent: '#ff9a3c', accent2: '#6fe8ff', cool: '#9fe8ff', deep: '#03081c', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];
