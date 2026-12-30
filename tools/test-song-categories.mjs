@@ -122,6 +122,8 @@ const flat=groups.flatMap(g=>g.items.map(s=>s.index));
 assert.equal(flat.length,SONGS.length);assert.equal(new Set(flat).size,SONGS.length);
 for(const [label,count] of [['ローリング☆ガールズ',10],['逆境無頼カイジ',4],['Extreme Hearts',4],['グロウアップショウ ～ひまわりのサーカス団～',2]])assert.equal(groups.find(g=>g.label===label).items.length,count,label);
 assert.ok(!groups.some(g=>g.label==='[C] THE MONEY OF SOUL AND POSSIBILITY CONTROL'));
+assert.ok(!groups.some(g=>g.label==='ウィッチウォッチ'));
+assert.equal(playback.length,404);
 const growup=groups.find(g=>g.label==='グロウアップショウ ～ひまわりのサーカス団～');
 assert.deepEqual(Array.from(growup.items,s=>s.index).sort((a,b)=>a-b),[8,52]);
 assert.ok(!groups.some(g=>g.id==='song:yurariyureru'),'romanized audio filenames must not create their own category');

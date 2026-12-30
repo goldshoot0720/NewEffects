@@ -684,7 +684,6 @@ const DEFAULT_SONGS = [
   {id:"481q8FTwxZQ",title:"ピョコピョコ ウルトラ [モーニング娘。]",audio:'pyoco-ultra.mp3',subs:'pyoco-ultra.srt',fill:'assets/ref/pyoco/pyoco-ultra.json',cover:'assets/ref/cast/pyoco-0.png',lead:0,cast:'pyoco',category:{"kind":"artist","label":"モーニング娘。"}},
   {id:"7a_jzTvR0m0",title:"Shake & Shake [一二三剣司]",audio:'shake-shake.mp3',subs:'shake-shake.srt',fill:'assets/ref/bishonen/shake-shake.json',cover:'assets/ref/cast/bishonen-0.png',lead:0,cast:'bishonen',category:{"kind":"anime","label":"美少年探偵団"}, originalArtist:"sumika"},
   {id:"tcc4AMu3X_Q",title:"カタオモイ [菊花はる]",audio:'kataomoi-haru.mp3',subs:'kataomoi-haru.srt',fill:'assets/ref/haru/kataomoi-haru.json',cover:'assets/ref/cast/haru-0.png',lead:0,cast:'haru',category:{"kind":"artist","label":"菊花はる"}, originalArtist:"Aimer"},
-  {id:"MoQXrOaD-UU",title:"watch me! [花芽なずな]",audio:'watch-me.mp3',subs:'watch-me.srt',fill:'assets/ref/nazuna/watch-me.json',cover:'assets/ref/cast/nazuna-0.png',lead:0,cast:'nazuna',category:{"kind":"anime","label":"ウィッチウォッチ"}, originalArtist:"YOASOBI"},
   {id:"eQ6RE6jKtf0",title:"シャッターチャンス [めいちゃん]",audio:'shutter-chance.mp3',subs:'shutter-chance.srt',fill:'assets/ref/ririsa/shutter-chance.json',cover:'assets/ref/cast/ririsa-0.png',lead:0,cast:'ririsa',category:{"kind":"anime","label":"2.5次元の誘惑"}},
   {id:"whQ9VcK0pIA",title:"Watch Me [天乃リリサ（前田佳織里）・橘美花莉（鬼頭明里）]",audio:'watch-me-ririsa.mp3',subs:'watch-me-ririsa.srt',fill:'assets/ref/ririsa/watch-me-ririsa.json',cover:'assets/ref/cast/ririsa-0.png',lead:0,cast:'ririsa',category:{"kind":"anime","label":"2.5次元の誘惑"}},
   {id:"raMTMjaQ3mc",title:"乱舞のメロディ [シド]",audio:'ranbu.mp3',subs:'ranbu.srt',fill:'assets/ref/bleach/ranbu.json',cover:'assets/ref/cast/bleach-0.png',lead:0,cast:'bleach',category:{"kind":"anime","label":"BLEACH"}},
@@ -945,7 +944,7 @@ let songs = store.get('lyricfx:songs') || [];
 let removedSongs = store.get('lyricfx:removed') || [];
 const saveSongs = () => { store.set('lyricfx:songs', songs); store.set('lyricfx:removed', removedSongs); };
 // 已下架的歌曲也從舊瀏覽器儲存的清單移除，避免重新同步時被補回。
-const retiredIds = new Set(['matryoshka', 'rpg-sfp']);
+const retiredIds = new Set(['matryoshka', 'rpg-sfp', 'MoQXrOaD-UU']);
 const beforeRetire = songs.length;
 songs = songs.filter(s => !retiredIds.has(s.id));
 let metaChanged = songs.length !== beforeRetire;
@@ -1232,7 +1231,6 @@ const LEAD_NAMES = {
   oraf:["おらふくん"],
   bleach:["黒崎一護","石田雨竜","井上織姫","茶渡泰虎","浦原喜助","四楓院夜一","黒崎一心","石田竜弦","黒崎真咲","片桐叶絵","黒崎一勇","京楽春水","伊勢七緒","砕蜂","大前田希千代","鳳橋楼十郎","吉良イヅル","虎徹勇音","平子真子","雛森桃","朽木白哉","阿散井恋次","狛村左陣","射場鉄左衛門","六車拳西","檜佐木修兵","久南白","日番谷冬獅郎","松本乱菊","更木剣八","草鹿やちる","斑目一角","綾瀬川弓親","涅マユリ","阿近","鵯州","朽木ルキア","行木竜ノ介","斑目志乃","志波岩鷲","四楓院夕四郎咲宗","阿散井苺花","藍染惣右介","山本元柳斎重國","雀部長次郎忠息","卯ノ花烈","涅ネム","浮竹十四郎","兵主部一兵衛","二枚屋王悦","麒麟寺天示郎","修多羅千手丸","曳舟桐生","ユーハバッハ","ユーグラム・ハッシュヴァルト","ペルニダ・パルンカジャス","アスキン・ナックルヴァール","ジェラルド・ヴァルキリー","リジェ・バロ","バンビエッタ・バスターバイン","エス・ノト","リルトット・ランパード","バズビー","蒼都","キルゲ・オピー","BG9","ペペ・ワキャブラーダ","ロバート・アキュトロン","ドリスコール・ベルチ","ミニーニャ・マカロン","ベレニケ・ガブリエリ","ジェローム・ギズバット","マスク・ド・マスキュリン","ジェイムズ","キャンディス・キャットニップ","ナナナ・ナジャークープ","グレミィ・トゥミュー","グエナエル・リー","ニャンゾル・ワイゾル","ロイド・ロイド","ジゼル・ジュエル","アズギアロ・イーバーン","リューダース・フリーゲン","ネル・トゥ","グリムジョー・ジャガージャック","ティア・ハリベル","ドルドーニ・アレッサンドロ・デル・ソカッチオ","チルッチ・サンダーウィッチ","シャルロッテ・クールホーン","ルピ・アンテノール","猿柿ひよ里","愛川羅武","矢胴丸リサ","有昭田鉢玄","銀城空吾","月島秀九郎","雪緒・ハンス・フォラルルベルナ","毒ヶ峰リルカ"],
   ririsa:["天乃リリサ","橘美花莉","喜咲アリア","乃愛"],
-  nazuna:["花芽なずな"],
   haru:["菊花はる"],
   bishonen:["瞳島眉美","双頭院学","咲口長広","袋井満","足利飆太","指輪創作","麗","札槻嘘","永久井こわ子","川池湖滝","沃野禁止郎","長縄和菜"],
   pyoco:["たまご","ヘッドホン","ベレー帽"],

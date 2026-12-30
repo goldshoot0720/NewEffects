@@ -300,7 +300,6 @@ window.TrackSeconds = Object.freeze({
   "uogokoro-kun-song.mp3": 253.213625,
   "uwaki.mp3": 206.216438,
   "watch-me-ririsa.mp3": 207.813792,
-  "watch-me.mp3": 189.381958,
   "welcome.mp3": 270.976875,
   "what-is-my-life.mp3": 311.65825,
   "whodunit-night.mp3": 220.009083,
