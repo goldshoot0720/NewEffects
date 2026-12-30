@@ -494,7 +494,10 @@ const ARTS = {
     faces: [[1470, 520], [1572, 560]]},
   // 葛藤Tomorrow／Lezel（TVアニメ『嘆きの亡霊は引退したい』OP）：1920×1080 主視覺（tools/build-kattou-tomorrow-art.py 以官方單曲封面合成）；クライ・アンドリヒ等六人立繪卡由 tools/register-nageki-bourei-cast.py 登錄
   kattouTomorrow: {src: 'assets/ref/kattou-tomorrow/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[1553, 535], [1413, 686]]}
+    faces: [[1553, 535], [1413, 686]]},
+  // すくりぃむ！／P丸様。（TVアニメ『嘆きの亡霊は引退したい』ED）：1920×1080 主視覺（tools/build-sukuriimu-art.py 以官方單曲封面合成）；クライ・アンドリヒ等六人沿用 nagekiBourei 立繪卡
+  sukurimu: {src: 'assets/ref/sukuriimu/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[1567, 459]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1501,6 +1504,7 @@ const SONGS = [
   {"title":"暁のサラリーマン","originalArtist":"福山芳樹","ver":"福山芳樹","file":"akatsuki-sarariiman","audio":"akatsuki-sarariiman.mp3","subs":"akatsuki-sarariiman.srt","fill":"assets/ref/timings/akatsuki-sarariiman.json","theme":"fabiniku","art":"fabiniku","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"異世界美少女受肉おじさんと","tv":"異世界美少女受肉おじさんと","kicker":"OP","category":{"kind":"anime","label":"異世界美少女受肉おじさんと"},"cast":[["fabiniku",0,"橘日向","#ff7aa8"],["fabiniku",1,"神宮寺司","#7fb8ff"]]},
   {"title":"\"FA\"NTASYと!","originalArtist":"Luce Twinkle Wink☆","ver":"Luce Twinkle Wink☆","file":"fantasy-to","audio":"fantasy-to.mp3","subs":"fantasy-to.srt","fill":"assets/ref/timings/fantasy-to.json","theme":"fantasyTo","art":"fantasyTo","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"異世界美少女受肉おじさんと","tv":"異世界美少女受肉おじさんと","kicker":"ED","category":{"kind":"anime","label":"異世界美少女受肉おじさんと"},"cast":[["fabiniku",0,"橘日向","#ff7aa8"],["fabiniku",1,"神宮寺司","#7fb8ff"]]},
   {"title":"葛藤Tomorrow","originalArtist":"Lezel","ver":"Lezel","file":"kattou-tomorrow","audio":"kattou-tomorrow.mp3","subs":"kattou-tomorrow.srt","fill":"assets/ref/timings/kattou-tomorrow.json","theme":"kattouTomorrow","art":"kattouTomorrow","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"嘆きの亡霊は引退したい","tv":"嘆きの亡霊は引退したい","kicker":"OP","category":{"kind":"anime","label":"嘆きの亡霊は引退したい"},"cast":[["nagekiBourei",0,"クライ・アンドリヒ","#7d8cff"],["nagekiBourei",1,"リィズ･スマート","#ff7fb0"],["nagekiBourei",2,"シトリー・スマート","#ffb3c9"],["nagekiBourei",3,"ルーク・サイコル","#ff5a4d"],["nagekiBourei",4,"アンセム・スマート","#c9a26b"],["nagekiBourei",5,"ティノ・シェイド","#9fd8ff"]]},
+  {"title":"すくりぃむ！","originalArtist":"P丸様。","ver":"P丸様。","file":"sukuriimu","audio":"sukuriimu.mp3","subs":"sukuriimu.srt","fill":"assets/ref/timings/sukuriimu.json","theme":"sukurimu","art":"sukurimu","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"嘆きの亡霊は引退したい","tv":"嘆きの亡霊は引退したい","kicker":"ED","category":{"kind":"anime","label":"嘆きの亡霊は引退したい"},"cast":[["nagekiBourei",0,"クライ・アンドリヒ","#7d8cff"],["nagekiBourei",1,"リィズ･スマート","#ff7fb0"],["nagekiBourei",2,"シトリー・スマート","#ffb3c9"],["nagekiBourei",3,"ルーク・サイコル","#ff5a4d"],["nagekiBourei",4,"アンセム・スマート","#c9a26b"],["nagekiBourei",5,"ティノ・シェイド","#9fd8ff"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1767,7 +1771,9 @@ const THEMES = {
   // "FA"NTASYと!／Luce Twinkle Wink☆：主視覺的桃紅、紫、晴空藍、薄荷與奶油黃，紙花與星星
   fantasyTo: {sky: ['#ff5ca4', '#9660f0', '#ffec96'], pastel: ['#fff4fa', '#eaf8ff'], accent: '#ff4f9a', accent2: '#ffe066', cool: '#5ad6ff', deep: '#4c1a6e', particle: 'spark'},
   // 葛藤Tomorrow／Lezel：主視覺的深藍夜空、電光藍、青與琥珀橘，星芒與魔法陣
-  kattouTomorrow: {sky: ['#04091e', '#1436b0', '#6fe0ff'], pastel: ['#eef8ff', '#d8f2ff'], accent: '#ff9a3c', accent2: '#6fe8ff', cool: '#9fe8ff', deep: '#03081c', particle: 'spark'}
+  kattouTomorrow: {sky: ['#04091e', '#1436b0', '#6fe0ff'], pastel: ['#eef8ff', '#d8f2ff'], accent: '#ff9a3c', accent2: '#6fe8ff', cool: '#9fe8ff', deep: '#03081c', particle: 'spark'},
+  // すくりぃむ！／P丸様。：主視覺的深紅、橘紅、琥珀黃與奶油黃，星芒與冰淇淋甜筒
+  sukurimu: {sky: ['#960816', '#e82a18', '#ffc43e'], pastel: ['#fff7e6', '#ffe9c8'], accent: '#ff9a1e', accent2: '#ffe066', cool: '#ffd24a', deep: '#7a0a12', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];
