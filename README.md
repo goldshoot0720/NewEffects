@@ -300,7 +300,7 @@ neweffects
 | 115 | [すーぱーびっぐらぶ！](https://neweffects.vercel.app/pv.html?track=115) | 天狼群 |
 | 116 | [Another World](https://neweffects.vercel.app/pv.html?track=116) | A応P |
 | 117 | [純情エモーショナル](https://neweffects.vercel.app/pv.html?track=117) | 全員歌唱ver. |
-| 118 | [恥ずかしいか青春は](https://neweffects.vercel.app/pv.html?track=118) | 音ノ瀬らこ |
+| 118 | [恥ずかしいか青春は](https://neweffects.vercel.app/pv.html?track=118) | ゆう。 |
 | 119 | [キミに100パーセント](https://neweffects.vercel.app/pv.html?track=119) | 虹深°ぬふ |
 | 120 | [Zzz](https://neweffects.vercel.app/pv.html?track=120) | 虹深°ぬふ |
 | 121 | [ミカヅキ](https://neweffects.vercel.app/pv.html?track=121) | ゆらぎゆら |

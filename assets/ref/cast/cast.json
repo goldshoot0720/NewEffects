@@ -4052,6 +4052,21 @@
     46
    ],
    "portrait": 262
+  },
+  {
+   "file": "mil-12.png",
+   "sheet": "live/mil-12.png",
+   "name": "ゆう。",
+   "intact": true,
+   "w": 590,
+   "h": 1150,
+   "headX": 205,
+   "headY": 135,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 1201
   }
  ],
  "riot": [

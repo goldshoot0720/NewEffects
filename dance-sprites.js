@@ -132,7 +132,7 @@
     lights: {sheet:'lights', idx:[0,1,2,3,4]},
     tenro: {sheet:'tenro', idx:[0,1,2,3]},
     isesuma: {sheet:'isesuma', idx:[0,1,2,3,4,5,6]},
-    mil: {sheet:'mil', idx:[0,1,2,3,4,5,6,7,8,9,10,11]},
+    mil: {sheet:'mil', idx:[0,1,2,3,4,5,6,7,8,9,10,11,12]},
     riot: {sheet:'riot', idx:Array.from({length:13}, (_, i) => i)},
     seika: {sheet:'seika', idx:[0,2,3,4,5,6,7,8]},
     seikaChild: {sheet:'seika', idx:[1,2,3,4,5,6,7,8]},
