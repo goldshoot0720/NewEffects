@@ -279,6 +279,7 @@ window.TrackSeconds = Object.freeze({
   "star-divine-finale.mp3": 248.186667,
   "start-dash.mp3": 235.733333,
   "statice.mp3": 232.704,
+  "suki-yuki-maji-magic.mp3": 201.28,
   "subarashii-hibi.mp3": 210.186667,
   "submarine.mp3": 221.390667,
   "sugar-bitter.mp3": 254.560375,

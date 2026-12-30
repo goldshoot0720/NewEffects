@@ -502,7 +502,10 @@ const ARTS = {
     faces: [[1477, 437]]},
   // ラブホイッスル／Kotoha×めぐ（原曲 CHiCO with HoneyWorks）：1920×1080 主視覺（tools/build-love-whistle-art.py 以使用者提供的封面圖合成）；兩位歌手由 tools/register-love-whistle-cast.py 裁成圓角卡片
   loveWhistle: {src: 'assets/ref/love-whistle/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[1283, 444], [1647, 470]]}
+    faces: [[1283, 444], [1647, 470]]},
+  // 好き！雪！本気マジック／Kotoha（原曲 Mitchie M feat. 初音ミク，SNOW MIKU 2014 テーマソング）：1920×1080 主視覺（tools/build-suki-yuki-maji-magic-art.py 以 Kotoha 翻唱 MV 封面與使用者提供的 MV 截圖合成）；雪ミク由 tools/register-snow-miku-cast.py 裁成圓角卡片
+  sukiYukiMagic: {src: 'assets/ref/suki-yuki-maji-magic/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[1620, 317], [1607, 742]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1509,6 +1512,7 @@ const SONGS = [
   {"title":"すくりぃむ！","originalArtist":"P丸様。","ver":"P丸様。","file":"sukuriimu","audio":"sukuriimu.mp3","subs":"sukuriimu.srt","fill":"assets/ref/timings/sukuriimu.json","theme":"sukurimu","art":"sukurimu","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"嘆きの亡霊は引退したい","tv":"嘆きの亡霊は引退したい","kicker":"ED","category":{"kind":"anime","label":"嘆きの亡霊は引退したい"},"cast":[["nagekiBourei",0,"クライ・アンドリヒ","#7d8cff"],["nagekiBourei",1,"リィズ･スマート","#ff7fb0"],["nagekiBourei",2,"シトリー・スマート","#ffb3c9"],["nagekiBourei",3,"ルーク・サイコル","#ff5a4d"],["nagekiBourei",4,"アンセム・スマート","#c9a26b"],["nagekiBourei",5,"ティノ・シェイド","#9fd8ff"]]},
   {"title":"Heart To Heart","originalArtist":"中山愛梨沙","ver":"朝倉杏子","file":"heart-to-heart","audio":"heart-to-heart.mp3","subs":"heart-to-heart.srt","fill":"assets/ref/timings/heart-to-heart.json","theme":"heartToHeart","art":"heartToHeart","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"ToHeart2","kicker":"OP","category":{"kind":"game","label":"ToHeart2"},"cast":[["toheart2",0,"柚原このみ","#ffcf6b"],["toheart2",1,"姫百合珊瑚","#b79cff"],["toheart2",2,"小牧愛佳","#f29a5c"],["toheart2",3,"向坂環","#ff6fa5"]]},
   {"title":"ラブホイッスル","originalArtist":"CHiCO with HoneyWorks","ver":"Kotoha×めぐ","file":"love-whistle","audio":"love-whistle.mp3","subs":"love-whistle.srt","fill":"assets/ref/timings/love-whistle.json","theme":"loveWhistle","art":"loveWhistle","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"CHiCO with HoneyWorks","kicker":"CHiCO with HoneyWorks","category":{"kind":"artist","label":"CHiCO with HoneyWorks"},"cast":[["loveWhistle",0,"Kotoha","#3cc98a"],["loveWhistle",1,"めぐ","#ff8fa3"]]},
+  {"title":"好き！雪！本気マジック","originalArtist":"Mitchie M","ver":"Kotoha","file":"suki-yuki-maji-magic","audio":"suki-yuki-maji-magic.mp3","subs":"suki-yuki-maji-magic.srt","fill":"assets/ref/timings/suki-yuki-maji-magic.json","theme":"sukiYukiMagic","art":"sukiYukiMagic","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"SNOW MIKU 2014","kicker":"SNOW MIKU 2014 テーマソング","category":{"kind":"artist","label":"Mitchie M"},"cast":[["snowMiku",0,"雪ミク","#5fe0c8"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1781,7 +1785,9 @@ const THEMES = {
   // Heart To Heart／朝倉杏子：主視覺的櫻花粉、蜜桃與晴空藍，櫻花花瓣
   heartToHeart: {sky: ['#ff9ec4', '#ffd9e8', '#bfe6ff'], pastel: ['#fff4f8', '#eef9ff'], accent: '#ff6fa5', accent2: '#6fb8f0', cool: '#9fe0ff', deep: '#7a2a5a', particle: 'petal'},
   // ラブホイッスル／Kotoha×めぐ：主視覺的夜空紫、粉紫、薄荷綠與珊瑚粉，星芒
-  loveWhistle: {sky: ['#1e145c', '#4c30aa', '#e292dc'], pastel: ['#f4f0ff', '#ffe4f4'], accent: '#5fe0a8', accent2: '#ff7fa8', cool: '#b8a8ff', deep: '#1a1048', particle: 'spark'}
+  loveWhistle: {sky: ['#1e145c', '#4c30aa', '#e292dc'], pastel: ['#f4f0ff', '#ffe4f4'], accent: '#5fe0a8', accent2: '#ff7fa8', cool: '#b8a8ff', deep: '#1a1048', particle: 'spark'},
+  // 好き！雪！本気マジック／Kotoha：主視覺的冬夜深藍、寶石藍、極光青與雪白，薄荷綠與粉紅，飄雪
+  sukiYukiMagic: {sky: ['#081242', '#122e84', '#78d0ec'], pastel: ['#eef9ff', '#d8f2ff'], accent: '#7ef0c8', accent2: '#ff8fc8', cool: '#9fe8ff', deep: '#060e36', particle: 'dot'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

@@ -18746,5 +18746,22 @@
    ],
    "portrait": 1207
   }
+ ],
+ "snowMiku": [
+  {
+   "name": "雪ミク",
+   "sheet": "suki-yuki-maji-magic/cover.jpg",
+   "file": "snowMiku-0.png",
+   "intact": true,
+   "w": 1024,
+   "h": 1440,
+   "headX": 304,
+   "headY": 490,
+   "source": [
+    768,
+    0
+   ],
+   "portrait": 1208
+  }
  ]
 }
