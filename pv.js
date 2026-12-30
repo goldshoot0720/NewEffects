@@ -499,7 +499,10 @@ const ARTS = {
     faces: [[1567, 459]]},
   // Heart To Heart／朝倉杏子（原唱 中山愛梨沙，PS2ゲーム『ToHeart2』OP）：1920×1080 主視覺（tools/build-heart-to-heart-art.py 以使用者提供的封面圖合成）；四位女主角由 tools/register-toheart2-cast.py 裁成圓角卡片
   heartToHeart: {src: 'assets/ref/heart-to-heart/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[1477, 437]]}
+    faces: [[1477, 437]]},
+  // ラブホイッスル／Kotoha×めぐ（原曲 CHiCO with HoneyWorks）：1920×1080 主視覺（tools/build-love-whistle-art.py 以使用者提供的封面圖合成）；兩位歌手由 tools/register-love-whistle-cast.py 裁成圓角卡片
+  loveWhistle: {src: 'assets/ref/love-whistle/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[1283, 444], [1647, 470]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1505,6 +1508,7 @@ const SONGS = [
   {"title":"葛藤Tomorrow","originalArtist":"Lezel","ver":"Lezel","file":"kattou-tomorrow","audio":"kattou-tomorrow.mp3","subs":"kattou-tomorrow.srt","fill":"assets/ref/timings/kattou-tomorrow.json","theme":"kattouTomorrow","art":"kattouTomorrow","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"嘆きの亡霊は引退したい","tv":"嘆きの亡霊は引退したい","kicker":"OP","category":{"kind":"anime","label":"嘆きの亡霊は引退したい"},"cast":[["nagekiBourei",0,"クライ・アンドリヒ","#7d8cff"],["nagekiBourei",1,"リィズ･スマート","#ff7fb0"],["nagekiBourei",2,"シトリー・スマート","#ffb3c9"],["nagekiBourei",3,"ルーク・サイコル","#ff5a4d"],["nagekiBourei",4,"アンセム・スマート","#c9a26b"],["nagekiBourei",5,"ティノ・シェイド","#9fd8ff"]]},
   {"title":"すくりぃむ！","originalArtist":"P丸様。","ver":"P丸様。","file":"sukuriimu","audio":"sukuriimu.mp3","subs":"sukuriimu.srt","fill":"assets/ref/timings/sukuriimu.json","theme":"sukurimu","art":"sukurimu","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"嘆きの亡霊は引退したい","tv":"嘆きの亡霊は引退したい","kicker":"ED","category":{"kind":"anime","label":"嘆きの亡霊は引退したい"},"cast":[["nagekiBourei",0,"クライ・アンドリヒ","#7d8cff"],["nagekiBourei",1,"リィズ･スマート","#ff7fb0"],["nagekiBourei",2,"シトリー・スマート","#ffb3c9"],["nagekiBourei",3,"ルーク・サイコル","#ff5a4d"],["nagekiBourei",4,"アンセム・スマート","#c9a26b"],["nagekiBourei",5,"ティノ・シェイド","#9fd8ff"]]},
   {"title":"Heart To Heart","originalArtist":"中山愛梨沙","ver":"朝倉杏子","file":"heart-to-heart","audio":"heart-to-heart.mp3","subs":"heart-to-heart.srt","fill":"assets/ref/timings/heart-to-heart.json","theme":"heartToHeart","art":"heartToHeart","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"ToHeart2","kicker":"OP","category":{"kind":"game","label":"ToHeart2"},"cast":[["toheart2",0,"柚原このみ","#ffcf6b"],["toheart2",1,"姫百合珊瑚","#b79cff"],["toheart2",2,"小牧愛佳","#f29a5c"],["toheart2",3,"向坂環","#ff6fa5"]]},
+  {"title":"ラブホイッスル","originalArtist":"CHiCO with HoneyWorks","ver":"Kotoha×めぐ","file":"love-whistle","audio":"love-whistle.mp3","subs":"love-whistle.srt","fill":"assets/ref/timings/love-whistle.json","theme":"loveWhistle","art":"loveWhistle","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"CHiCO with HoneyWorks","kicker":"CHiCO with HoneyWorks","category":{"kind":"artist","label":"CHiCO with HoneyWorks"},"cast":[["loveWhistle",0,"Kotoha","#3cc98a"],["loveWhistle",1,"めぐ","#ff8fa3"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1775,7 +1779,9 @@ const THEMES = {
   // すくりぃむ！／P丸様。：主視覺的深紅、橘紅、琥珀黃與奶油黃，星芒與冰淇淋甜筒
   sukurimu: {sky: ['#960816', '#e82a18', '#ffc43e'], pastel: ['#fff7e6', '#ffe9c8'], accent: '#ff9a1e', accent2: '#ffe066', cool: '#ffd24a', deep: '#7a0a12', particle: 'spark'},
   // Heart To Heart／朝倉杏子：主視覺的櫻花粉、蜜桃與晴空藍，櫻花花瓣
-  heartToHeart: {sky: ['#ff9ec4', '#ffd9e8', '#bfe6ff'], pastel: ['#fff4f8', '#eef9ff'], accent: '#ff6fa5', accent2: '#6fb8f0', cool: '#9fe0ff', deep: '#7a2a5a', particle: 'petal'}
+  heartToHeart: {sky: ['#ff9ec4', '#ffd9e8', '#bfe6ff'], pastel: ['#fff4f8', '#eef9ff'], accent: '#ff6fa5', accent2: '#6fb8f0', cool: '#9fe0ff', deep: '#7a2a5a', particle: 'petal'},
+  // ラブホイッスル／Kotoha×めぐ：主視覺的夜空紫、粉紫、薄荷綠與珊瑚粉，星芒
+  loveWhistle: {sky: ['#1e145c', '#4c30aa', '#e292dc'], pastel: ['#f4f0ff', '#ffe4f4'], accent: '#5fe0a8', accent2: '#ff7fa8', cool: '#b8a8ff', deep: '#1a1048', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

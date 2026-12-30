@@ -177,6 +177,7 @@ window.TrackSeconds = Object.freeze({
   "love-kanon.mp3": 200.133333,
   "love-reason-why.mp3": 236.878375,
   "love-shitai.mp3": 231.154667,
+  "love-whistle.mp3": 223.893,
   "manatsu-sunshine.mp3": 122.133333,
   "megurimeguru.mp3": 283.202188,
   "melt-puniru.mp3": 253.7875,

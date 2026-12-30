@@ -18714,5 +18714,37 @@
    ],
    "portrait": 1205
   }
+ ],
+ "loveWhistle": [
+  {
+   "name": "Kotoha",
+   "sheet": "love-whistle/cover.jpg",
+   "file": "loveWhistle-0.png",
+   "intact": true,
+   "w": 1320,
+   "h": 1440,
+   "headX": 670,
+   "headY": 430,
+   "source": [
+    24,
+    0
+   ],
+   "portrait": 1206
+  },
+  {
+   "name": "めぐ",
+   "sheet": "love-whistle/cover.jpg",
+   "file": "loveWhistle-1.png",
+   "intact": true,
+   "w": 1258,
+   "h": 1340,
+   "headX": 580,
+   "headY": 370,
+   "source": [
+    650,
+    50
+   ],
+   "portrait": 1207
+  }
  ]
 }
