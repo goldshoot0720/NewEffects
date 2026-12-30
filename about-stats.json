@@ -2,7 +2,7 @@
   "tracks": 408,
   "duration": "26:23:10",
   "files": 712,
-  "code": 94077,
+  "code": 94092,
   "languages": [
     {
       "name": "JavaScript",
@@ -10,7 +10,7 @@
     },
     {
       "name": "Python",
-      "lines": 31295
+      "lines": 31310
     },
     {
       "name": "HTML",

@@ -54,7 +54,7 @@ test('catalog and captions cover every recording, with a 250 ms pre-roll and no 
       assert.ok(cue.starts.length > 0);
     }
   }
-  assert.equal(total, 20801);
+  assert.equal(total, 20960);
 });
 
 test('running without a terminal gives usable help, list works without audio hardware', () => {
