@@ -123,6 +123,7 @@ window.TrackSeconds = Object.freeze({
   "hareru-kanaa.mp3": 259.831293,
   "hatsukoi-cider.mp3": 211.974979,
   "hazukashiika-seishunwa.mp3": 267.865708,
+  "heart-to-heart.mp3": 246.784,
   "hikarie.mp3": 212.6,
   "himawari.mp3": 171.758021,
   "hoshi-no-kodo.mp3": 232.942604,

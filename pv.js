@@ -497,7 +497,10 @@ const ARTS = {
     faces: [[1553, 535], [1413, 686]]},
   // すくりぃむ！／P丸様。（TVアニメ『嘆きの亡霊は引退したい』ED）：1920×1080 主視覺（tools/build-sukuriimu-art.py 以官方單曲封面合成）；クライ・アンドリヒ等六人沿用 nagekiBourei 立繪卡
   sukurimu: {src: 'assets/ref/sukuriimu/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[1567, 459]]}
+    faces: [[1567, 459]]},
+  // Heart To Heart／朝倉杏子（原唱 中山愛梨沙，PS2ゲーム『ToHeart2』OP）：1920×1080 主視覺（tools/build-heart-to-heart-art.py 以使用者提供的封面圖合成）；四位女主角由 tools/register-toheart2-cast.py 裁成圓角卡片
+  heartToHeart: {src: 'assets/ref/heart-to-heart/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[1477, 437]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1505,6 +1508,7 @@ const SONGS = [
   {"title":"\"FA\"NTASYと!","originalArtist":"Luce Twinkle Wink☆","ver":"Luce Twinkle Wink☆","file":"fantasy-to","audio":"fantasy-to.mp3","subs":"fantasy-to.srt","fill":"assets/ref/timings/fantasy-to.json","theme":"fantasyTo","art":"fantasyTo","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"異世界美少女受肉おじさんと","tv":"異世界美少女受肉おじさんと","kicker":"ED","category":{"kind":"anime","label":"異世界美少女受肉おじさんと"},"cast":[["fabiniku",0,"橘日向","#ff7aa8"],["fabiniku",1,"神宮寺司","#7fb8ff"]]},
   {"title":"葛藤Tomorrow","originalArtist":"Lezel","ver":"Lezel","file":"kattou-tomorrow","audio":"kattou-tomorrow.mp3","subs":"kattou-tomorrow.srt","fill":"assets/ref/timings/kattou-tomorrow.json","theme":"kattouTomorrow","art":"kattouTomorrow","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"嘆きの亡霊は引退したい","tv":"嘆きの亡霊は引退したい","kicker":"OP","category":{"kind":"anime","label":"嘆きの亡霊は引退したい"},"cast":[["nagekiBourei",0,"クライ・アンドリヒ","#7d8cff"],["nagekiBourei",1,"リィズ･スマート","#ff7fb0"],["nagekiBourei",2,"シトリー・スマート","#ffb3c9"],["nagekiBourei",3,"ルーク・サイコル","#ff5a4d"],["nagekiBourei",4,"アンセム・スマート","#c9a26b"],["nagekiBourei",5,"ティノ・シェイド","#9fd8ff"]]},
   {"title":"すくりぃむ！","originalArtist":"P丸様。","ver":"P丸様。","file":"sukuriimu","audio":"sukuriimu.mp3","subs":"sukuriimu.srt","fill":"assets/ref/timings/sukuriimu.json","theme":"sukurimu","art":"sukurimu","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"嘆きの亡霊は引退したい","tv":"嘆きの亡霊は引退したい","kicker":"ED","category":{"kind":"anime","label":"嘆きの亡霊は引退したい"},"cast":[["nagekiBourei",0,"クライ・アンドリヒ","#7d8cff"],["nagekiBourei",1,"リィズ･スマート","#ff7fb0"],["nagekiBourei",2,"シトリー・スマート","#ffb3c9"],["nagekiBourei",3,"ルーク・サイコル","#ff5a4d"],["nagekiBourei",4,"アンセム・スマート","#c9a26b"],["nagekiBourei",5,"ティノ・シェイド","#9fd8ff"]]},
+  {"title":"Heart To Heart","originalArtist":"中山愛梨沙","ver":"朝倉杏子","file":"heart-to-heart","audio":"heart-to-heart.mp3","subs":"heart-to-heart.srt","fill":"assets/ref/timings/heart-to-heart.json","theme":"heartToHeart","art":"heartToHeart","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"ToHeart2","kicker":"OP","category":{"kind":"game","label":"ToHeart2"},"cast":[["toheart2",0,"柚原このみ","#ffcf6b"],["toheart2",1,"姫百合珊瑚","#b79cff"],["toheart2",2,"小牧愛佳","#f29a5c"],["toheart2",3,"向坂環","#ff6fa5"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1773,7 +1777,9 @@ const THEMES = {
   // 葛藤Tomorrow／Lezel：主視覺的深藍夜空、電光藍、青與琥珀橘，星芒與魔法陣
   kattouTomorrow: {sky: ['#04091e', '#1436b0', '#6fe0ff'], pastel: ['#eef8ff', '#d8f2ff'], accent: '#ff9a3c', accent2: '#6fe8ff', cool: '#9fe8ff', deep: '#03081c', particle: 'spark'},
   // すくりぃむ！／P丸様。：主視覺的深紅、橘紅、琥珀黃與奶油黃，星芒與冰淇淋甜筒
-  sukurimu: {sky: ['#960816', '#e82a18', '#ffc43e'], pastel: ['#fff7e6', '#ffe9c8'], accent: '#ff9a1e', accent2: '#ffe066', cool: '#ffd24a', deep: '#7a0a12', particle: 'spark'}
+  sukurimu: {sky: ['#960816', '#e82a18', '#ffc43e'], pastel: ['#fff7e6', '#ffe9c8'], accent: '#ff9a1e', accent2: '#ffe066', cool: '#ffd24a', deep: '#7a0a12', particle: 'spark'},
+  // Heart To Heart／朝倉杏子：主視覺的櫻花粉、蜜桃與晴空藍，櫻花花瓣
+  heartToHeart: {sky: ['#ff9ec4', '#ffd9e8', '#bfe6ff'], pastel: ['#fff4f8', '#eef9ff'], accent: '#ff6fa5', accent2: '#6fb8f0', cool: '#9fe0ff', deep: '#7a2a5a', particle: 'petal'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

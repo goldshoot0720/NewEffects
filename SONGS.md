@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 403 個不同曲名、404 個可播放版本，總時長 26:05:14。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 404 個不同曲名、405 個可播放版本，總時長 26:09:21。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -407,3 +407,4 @@
 | 402 | ["FA"NTASYと!](https://neweffects.vercel.app/pv.html?track=402) | Luce Twinkle Wink☆ |
 | 403 | [葛藤Tomorrow](https://neweffects.vercel.app/pv.html?track=403) | Lezel |
 | 404 | [すくりぃむ！](https://neweffects.vercel.app/pv.html?track=404) | P丸様。 |
+| 405 | [Heart To Heart](https://neweffects.vercel.app/pv.html?track=405) | 朝倉杏子 |

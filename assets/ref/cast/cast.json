@@ -18669,5 +18669,67 @@
    ],
    "portrait": 1200
   }
+ ],
+ "toheart2": [
+  {
+   "name": "柚原このみ",
+   "sheet": "heart-to-heart/toheart2.jpg",
+   "file": "toheart2-0.png",
+   "intact": true,
+   "w": 424,
+   "h": 740,
+   "headX": 208,
+   "headY": 152,
+   "source": [
+    34,
+    34
+   ],
+   "portrait": 1202
+  },
+  {
+   "name": "姫百合珊瑚",
+   "sheet": "heart-to-heart/toheart2.jpg",
+   "file": "toheart2-1.png",
+   "intact": true,
+   "w": 380,
+   "h": 776,
+   "headX": 168,
+   "headY": 164,
+   "source": [
+    214,
+    16
+   ],
+   "portrait": 1203
+  },
+  {
+   "name": "小牧愛佳",
+   "sheet": "heart-to-heart/toheart2.jpg",
+   "file": "toheart2-2.png",
+   "intact": true,
+   "w": 316,
+   "h": 748,
+   "headX": 132,
+   "headY": 192,
+   "source": [
+    370,
+    30
+   ],
+   "portrait": 1204
+  },
+  {
+   "name": "向坂環",
+   "sheet": "heart-to-heart/toheart2.jpg",
+   "file": "toheart2-3.png",
+   "intact": true,
+   "w": 400,
+   "h": 768,
+   "headX": 148,
+   "headY": 168,
+   "source": [
+    486,
+    12
+   ],
+   "portrait": 1205
+  }
  ]
 }
