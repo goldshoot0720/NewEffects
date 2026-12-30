@@ -508,7 +508,10 @@ const ARTS = {
     faces: [[1620, 317], [1607, 742]]},
   // ありがとう／朱名（原曲 いきものがかり，NHK 連續電視小說『ゲゲゲの女房』主題歌）：1920×1080 主視覺（tools/build-arigatou-art.py 以使用者提供的朱名翻唱封面縮圖合成）；朱名沿用 riot 群立繪（lead 6）
   arigatou: {src: 'assets/ref/arigatou/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[1276, 244]]}
+    faces: [[1276, 244]]},
+  // ラブホイッスル Alert！／CHiCO with HoneyWorks（原創 MV，Lines by 下野紘）：1920×1080 主視覺（tools/build-love-whistle-alert-art.py 以使用者提供的 MV 截圖合成）；僕／琴音／男友達由 tools/register-love-whistle-alert-cast.py 裁成圓角卡片
+  loveWhistleAlert: {src: 'assets/ref/love-whistle-alert/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[1291, 241], [1574, 392]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1517,6 +1520,7 @@ const SONGS = [
   {"title":"ラブホイッスル","originalArtist":"CHiCO with HoneyWorks","ver":"Kotoha×めぐ","file":"love-whistle","audio":"love-whistle.mp3","subs":"love-whistle.srt","fill":"assets/ref/timings/love-whistle.json","theme":"loveWhistle","art":"loveWhistle","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"CHiCO with HoneyWorks","kicker":"CHiCO with HoneyWorks","category":{"kind":"artist","label":"CHiCO with HoneyWorks"},"cast":[["loveWhistle",0,"Kotoha","#3cc98a"],["loveWhistle",1,"めぐ","#ff8fa3"]]},
   {"title":"好き！雪！本気マジック","originalArtist":"Mitchie M","ver":"Kotoha","file":"suki-yuki-maji-magic","audio":"suki-yuki-maji-magic.mp3","subs":"suki-yuki-maji-magic.srt","fill":"assets/ref/timings/suki-yuki-maji-magic.json","theme":"sukiYukiMagic","art":"sukiYukiMagic","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"SNOW MIKU 2014","kicker":"SNOW MIKU 2014 テーマソング","category":{"kind":"artist","label":"Mitchie M"},"cast":[["snowMiku",0,"雪ミク","#5fe0c8"]]},
   {"title":"ありがとう","originalArtist":"いきものがかり","ver":"朱名","file":"arigatou","audio":"arigatou.mp3","subs":"arigatou.srt","fill":"assets/ref/timings/arigatou.json","theme":"arigatou","art":"arigatou","lead":6,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"RIOT MUSIC","kicker":"COVER","category":{"kind":"artist","label":"いきものがかり"},"cast":[['riot',0,'朝倉杏子','#4c60ae'],['riot',1,'皇美緒奈','#dd5375'],['riot',2,'伊月知世','#307183'],['riot',3,'白河しらせ','#b8822c'],['riot',4,'時庭らんぜ','#4c60ae'],['riot',5,'ミナミイズミ','#dd5375'],['riot',6,'朱名','#307183'],['riot',7,'メーメントヴァニタス','#b8822c'],['riot',8,'電信柱ちゃん','#4c60ae'],['riot',9,'宮島ルシェル','#dd5375'],['riot',10,'傘屋くぐる','#307183'],['riot',11,'凪原涼菜','#b8822c'],['riot',12,'道明寺ここあ','#4c60ae']]},
+  {"title":"ラブホイッスル Alert！","originalArtist":"CHiCO with HoneyWorks","ver":"下野紘","file":"love-whistle-alert","audio":"love-whistle-alert.mp3","subs":"love-whistle-alert.srt","fill":"assets/ref/timings/love-whistle-alert.json","theme":"loveWhistleAlert","art":"loveWhistleAlert","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"CHiCO with HoneyWorks","kicker":"CHiCO with HoneyWorks","category":{"kind":"artist","label":"下野紘"},"cast":[["loveWhistleAlert",0,"僕","#5b8def"],["loveWhistleAlert",1,"琴音","#7fb6e8"],["loveWhistleAlert",2,"男友達","#f29ac2"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1793,7 +1797,9 @@ const THEMES = {
   // 好き！雪！本気マジック／Kotoha：主視覺的冬夜深藍、寶石藍、極光青與雪白，薄荷綠與粉紅，飄雪
   sukiYukiMagic: {sky: ['#081242', '#122e84', '#78d0ec'], pastel: ['#eef9ff', '#d8f2ff'], accent: '#7ef0c8', accent2: '#ff8fc8', cool: '#9fe8ff', deep: '#060e36', particle: 'dot'},
   // ありがとう／朱名：主視覺的暖酒紅、深紅、琥珀金與奶油白，玫瑰紅與暖金，星芒
-  arigatou: {sky: ['#1e0810', '#7a1626', '#f2a45c'], pastel: ['#fff4e6', '#ffe0cc'], accent: '#ff5566', accent2: '#ffc24a', cool: '#ffd9a0', deep: '#240810', particle: 'spark'}
+  arigatou: {sky: ['#1e0810', '#7a1626', '#f2a45c'], pastel: ['#fff4e6', '#ffe0cc'], accent: '#ff5566', accent2: '#ffc24a', cool: '#ffd9a0', deep: '#240810', particle: 'spark'},
+  // ラブホイッスル Alert！／CHiCO with HoneyWorks：主視覺的晴空藍、粉紅、蜜桃奶油與柔白，玫瑰粉與天空藍，星芒
+  loveWhistleAlert: {sky: ['#2f6fb8', '#f08fb8', '#ffd9a8'], pastel: ['#f4fbff', '#ffe6f0'], accent: '#ff5c96', accent2: '#5bb8f0', cool: '#a8d4ff', deep: '#2a3f7a', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

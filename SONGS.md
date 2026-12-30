@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 406 個不同曲名、407 個可播放版本，總時長 26:19:18。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 407 個不同曲名、408 個可播放版本，總時長 26:23:10。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -410,3 +410,4 @@
 | 405 | [ラブホイッスル](https://neweffects.vercel.app/pv.html?track=405) | Kotoha×めぐ |
 | 406 | [好き！雪！本気マジック](https://neweffects.vercel.app/pv.html?track=406) | Kotoha |
 | 407 | [ありがとう](https://neweffects.vercel.app/pv.html?track=407) | 朱名 |
+| 408 | [ラブホイッスル Alert！](https://neweffects.vercel.app/pv.html?track=408) | 下野紘 |

@@ -18763,5 +18763,52 @@
    ],
    "portrait": 1208
   }
+ ],
+ "loveWhistleAlert": [
+  {
+   "name": "僕",
+   "sheet": "love-whistle-alert/cover.jpg",
+   "file": "loveWhistleAlert-0.png",
+   "intact": true,
+   "w": 568,
+   "h": 944,
+   "headX": 296,
+   "headY": 340,
+   "source": [
+    600,
+    140
+   ],
+   "portrait": 1209
+  },
+  {
+   "name": "琴音",
+   "sheet": "love-whistle-alert/cover.jpg",
+   "file": "loveWhistleAlert-1.png",
+   "intact": true,
+   "w": 568,
+   "h": 1224,
+   "headX": 224,
+   "headY": 230,
+   "source": [
+    228,
+    0
+   ],
+   "portrait": 1210
+  },
+  {
+   "name": "男友達",
+   "sheet": "love-whistle-alert/mv3.jpg",
+   "file": "loveWhistleAlert-2.png",
+   "intact": true,
+   "w": 380,
+   "h": 830,
+   "headX": 150,
+   "headY": 130,
+   "source": [
+    315,
+    185
+   ],
+   "portrait": 1211
+  }
  ]
 }
