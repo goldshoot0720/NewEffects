@@ -20,6 +20,7 @@ window.TrackSeconds = Object.freeze({
   "PLAY THE GAME.mp3": 248.893333,
   "se-kirara.mp3": 242.584125,
   "akatsuki-sarariiman.mp3": 258.527521,
+  "arigatou.mp3": 362.033938,
   "fantasy-to.mp3": 243.345125,
   "kattou-tomorrow.mp3": 236.566667,
   "sukuriimu.mp3": 182.733333,
