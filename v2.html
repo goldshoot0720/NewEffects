@@ -1336,9 +1336,10 @@ function parseSrt(text){
     const i = ls.findIndex(x => x.includes('-->')); if(i < 0) continue;
     const [a, e] = ls[i].split('-->').map(tt); if(a == null) continue;
     const body = ls.slice(i + 1).map(x => x.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
-    // 雙語字幕：第二行若不含假名就視為中文翻譯
+    // 雙語字幕一律是「日文一行、中文翻譯一行」，有第二行就當成翻譯。
+    // 不能用「有沒有假名」判斷：翻譯只要引用了日文（魔法的暗號是「ぱっぱっぱのぱっ！」），整行就會被當成日文併進主歌詞。
     let zh = '';
-    if(body.length > 1 && !/[ぁ-ゖゝ-ゟァ-ヺヽ-ヿー]/.test(body[body.length - 1])) zh = body.pop();
+    if(body.length > 1) zh = body.pop();
     const text = LyricText.clean(body.join(' '));
     zh=LyricText.clean(zh);
     // 兩句之間空隔超過 1 秒就插入間奏，讓字幕消失

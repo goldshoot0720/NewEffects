@@ -2137,9 +2137,10 @@ function parseSrt(text){
     const [start, end] = ls[i].split('-->').map(tt); if(start == null) continue;
     const body = ls.slice(i + 1).map(x => x.replace(/<[^>]+>/g, '').trim()).filter(Boolean);
     let zh = '';
-    // 只有假名才算「這行是日文」。原本的 [぀-ヿ] 把 U+30FB「・」和 U+30A0「゠」也算進去，
-    // 中文翻譯只要用了間隔號（錢・文・厘），整行就會被當成日文併進主歌詞，畫面上變成兩行疊在一起。
-    if(body.length > 1 && !/[ぁ-ゖゝ-ゟァ-ヺヽ-ヿー]/.test(body[body.length - 1])) zh = body.pop();
+    // 雙語字幕一律是「日文一行、中文翻譯一行」，有第二行就當成翻譯。
+    // 不能用「有沒有假名」判斷：翻譯只要引用了日文（魔法的暗號是「ぱっぱっぱのぱっ！」），
+    // 整行就會被當成日文併進主歌詞，畫面上變成兩行疊在一起，翻譯也跟著消失。
+    if(body.length > 1) zh = body.pop();
     const jp = LyricText.clean(body.join(' '));
     zh=LyricText.clean(zh);
     // 短促的應答可能不到半秒，只有缺少有效結尾時才補長。
