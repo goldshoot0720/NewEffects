@@ -517,7 +517,10 @@ const ARTS = {
     faces: [[1457, 337]]},
   // ジハンキズム／ビバラッシュ（VIVARUSH，TVアニメ『自動販売機に生まれ変わった俺は迷宮を彷徨う』第3期 OP）：1920×1080 主視覺（tools/build-jihankism-art.py 以官方 MV 縮圖合成）；角色沿用 vending 群的官方立繪
   jihankism: {src: 'assets/ref/jihankism/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[1240, 334]]}
+    faces: [[1240, 334]]},
+  // Dream in the sky／中山愛梨沙（PSP『こみっくパーティーPortable』OP）：1920×1080 主視覺（tools/build-dream-in-the-sky-art.py 以官方專輯封面合成黎明天空與彩虹）；高瀬瑞希由 tools/register-dream-in-the-sky-cast.py 從封面裁成圓角卡片
+  dreamInTheSky: {src: 'assets/ref/dream-in-the-sky/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[1193, 548]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1529,6 +1532,7 @@ const SONGS = [
   {"title":"ラブホイッスル Alert！","originalArtist":"CHiCO with HoneyWorks","ver":"下野紘","file":"love-whistle-alert","audio":"love-whistle-alert.mp3","subs":"love-whistle-alert.srt","fill":"assets/ref/timings/love-whistle-alert.json","theme":"loveWhistleAlert","art":"loveWhistleAlert","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"CHiCO with HoneyWorks","kicker":"CHiCO with HoneyWorks","category":{"kind":"artist","label":"下野紘"},"cast":[["loveWhistleAlert",0,"僕","#5b8def"],["loveWhistleAlert",1,"琴音","#7fb6e8"],["loveWhistleAlert",2,"男友達","#f29ac2"]]},
   {"title":"ガラクタロード","originalArtist":"初星学園","ver":"藤田ことね","file":"garakuta","audio":"garakuta.mp3","subs":"garakuta.srt","fill":"assets/ref/timings/garakuta.json","theme":"garakuta","art":"garakuta","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"初星学園","kicker":"HATSUBOSHI GAKUEN","category":{"kind":"artist","label":"初星学園"},"cast":[["garakuta",0,"藤田ことね","#ffb13b"]]},
   {"title":"ジハンキズム","originalArtist":"ビバラッシュ","ver":"ビバラッシュ","file":"jihankism","audio":"jihankism.mp3","subs":"jihankism.srt","fill":"assets/ref/timings/jihankism.json","theme":"jihankism","art":"jihankism","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"自動販売機に生まれ変わった俺は迷宮を彷徨う","tv":"自動販売機に生まれ変わった俺は迷宮を彷徨う","kicker":"第3期 OP","category":{"kind":"artist","label":"ビバラッシュ"},"cast":[["vending",0,"ハッコン","#e98731"],["vending",1,"ラッミス","#df903b"],["vending",2,"ヒュールミ","#a15787"],["vending",3,"シュイ","#508459"],["vending",4,"ケリオイル","#946147"],["vending",5,"フィルミナ","#416ba6"],["vending",6,"熊会長","#406451"],["vending",7,"赤","#bb4c55"],["vending",8,"白","#7984a6"],["vending",9,"ミシュエル","#ab801c"],["vending",10,"ヘブイ","#756491"],["vending",11,"キコユ","#5f9bc3"],["vending",12,"スルリィム","#8b76af"],["vending",13,"ピティー","#739445"],["vending",14,"灰","#527fa5"]]},
+  {"title":"Dream in the sky","originalArtist":"中山愛梨沙","ver":"中山愛梨沙","file":"dream-in-the-sky","audio":"dream-in-the-sky.mp3","subs":"dream-in-the-sky.srt","fill":"assets/ref/timings/dream-in-the-sky.json","theme":"dreamInTheSky","art":"dreamInTheSky","lead":0,"noBike":true,"photoAspect":1,"featureVocals":true,"outroMontage":true,"series":"こみっくパーティーPortable","kicker":"PSP OP","category":{"kind":"game","label":"こみっくパーティーPortable"},"cast":[["dreamInTheSky",0,"高瀬瑞希","#ff5c6c"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1811,7 +1815,9 @@ const THEMES = {
   // ガラクタロード／初星学園：主視覺的深夜藍紫、紫、洋紅與霓虹粉，亮黃與霓虹青，星芒
   garakuta: {sky: ['#1a0c3e', '#6a2a8a', '#ee60a4'], pastel: ['#fff4fb', '#ffe0f0'], accent: '#ffe14a', accent2: '#6ee2ff', cool: '#c8a8ff', deep: '#1a0c3e', particle: 'spark'},
   // ジハンキズム／ビバラッシュ：主視覺的深青、亮青、金屬金與深藍，白色與淡青，閃電與氣泡圓點
-  jihankism: {sky: ['#032434', '#22b2ca', '#0c7696'], pastel: ['#f2fdff', '#dff6fa'], accent: '#f6b642', accent2: '#1c4696', cool: '#7fe3f2', deep: '#032434', particle: 'dot'}
+  jihankism: {sky: ['#032434', '#22b2ca', '#0c7696'], pastel: ['#f2fdff', '#dff6fa'], accent: '#f6b642', accent2: '#1c4696', cool: '#7fe3f2', deep: '#032434', particle: 'dot'},
+  // Dream in the sky／中山愛梨沙：主視覺的黎明靛藍、薰衣草紫、珊瑚橘與金黃，朝陽金與彩虹珊瑚，星芒
+  dreamInTheSky: {sky: ['#18205c', '#6070d0', '#ffd670'], pastel: ['#fff8f0', '#ffe4d6'], accent: '#ff7078', accent2: '#ffd670', cool: '#78b4ff', deep: '#18205c', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

@@ -18827,5 +18827,22 @@
    ],
    "portrait": 1212
   }
+ ],
+ "dreamInTheSky": [
+  {
+   "name": "高瀬瑞希",
+   "sheet": "dream-in-the-sky/cover.jpg",
+   "file": "dreamInTheSky-0.png",
+   "intact": true,
+   "w": 430,
+   "h": 1013,
+   "headX": 299,
+   "headY": 266,
+   "source": [
+    0,
+    587
+   ],
+   "portrait": 1213
+  }
  ]
 }

@@ -90,6 +90,7 @@ window.TrackSeconds = Object.freeze({
   "dont-think-smile.mp3": 284.893333,
   "dou-da-doing.mp3": 229.066667,
   "dramatic.mp3": 271.744,
+  "dream-in-the-sky.mp3": 248.693333,
   "dreamers.mp3": 316.573333,
   "drive-in-tori.mp3": 25.24,
   "drive-your-heart.mp3": 268.866667,
