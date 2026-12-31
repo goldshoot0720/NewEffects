@@ -158,6 +158,7 @@ window.TrackSeconds = Object.freeze({
   "kigeki.mp3": 230.666667,
   "kimi-ja-nakya-dame-mitai.mp3": 231.050167,
   "kimi-ni-100-percent.mp3": 202.443188,
+  "kimi-no-mama-de.mp3": 262.942771,
   "kiratto-eyes.mp3": 235.276208,
   "kiseki-umm.mp3": 283.050667,
   "kizudarake.mp3": 283.426667,

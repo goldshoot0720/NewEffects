@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 410 個不同曲名、411 個可播放版本，總時長 26:34:56。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 411 個不同曲名、412 個可播放版本，總時長 26:39:19。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -414,3 +414,4 @@
 | 409 | [ガラクタロード](https://neweffects.vercel.app/pv.html?track=409) | 藤田ことね |
 | 410 | [ジハンキズム](https://neweffects.vercel.app/pv.html?track=410) | ビバラッシュ |
 | 411 | [Dream in the sky](https://neweffects.vercel.app/pv.html?track=411) | 中山愛梨沙 |
+| 412 | [君のままで](https://neweffects.vercel.app/pv.html?track=412) | 元田恵美 |

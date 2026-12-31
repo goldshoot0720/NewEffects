@@ -18844,5 +18844,127 @@
    ],
    "portrait": 1213
   }
+ ],
+ "kimiNoMamaDe": [
+  {
+   "name": "高瀬瑞希",
+   "sheet": "kimi-no-mama-de/mv1.jpg",
+   "file": "kimiNoMamaDe-0.png",
+   "intact": true,
+   "w": 666,
+   "h": 584,
+   "headX": 316,
+   "headY": 260,
+   "source": [
+    222,
+    250
+   ],
+   "portrait": 1214
+  },
+  {
+   "name": "御影すばる",
+   "sheet": "kimi-no-mama-de/mv1.jpg",
+   "file": "kimiNoMamaDe-1.png",
+   "intact": true,
+   "w": 350,
+   "h": 736,
+   "headX": 106,
+   "headY": 126,
+   "source": [
+    545,
+    172
+   ],
+   "portrait": 1215
+  },
+  {
+   "name": "大庭詠美",
+   "sheet": "kimi-no-mama-de/mv3.jpg",
+   "file": "kimiNoMamaDe-2.png",
+   "intact": true,
+   "w": 394,
+   "h": 696,
+   "headX": 212,
+   "headY": 168,
+   "source": [
+    292,
+    36
+   ],
+   "portrait": 1216
+  },
+  {
+   "name": "芳賀玲子",
+   "sheet": "kimi-no-mama-de/mv3.jpg",
+   "file": "kimiNoMamaDe-3.png",
+   "intact": true,
+   "w": 316,
+   "h": 548,
+   "headX": 106,
+   "headY": 108,
+   "source": [
+    162,
+    416
+   ],
+   "portrait": 1217
+  },
+  {
+   "name": "長谷部彩",
+   "sheet": "kimi-no-mama-de/mv3.jpg",
+   "file": "kimiNoMamaDe-4.png",
+   "intact": true,
+   "w": 640,
+   "h": 288,
+   "headX": 140,
+   "headY": 100,
+   "source": [
+    0,
+    268
+   ],
+   "portrait": 1218
+  },
+  {
+   "name": "塚本千紗",
+   "sheet": "kimi-no-mama-de/mv3.jpg",
+   "file": "kimiNoMamaDe-5.png",
+   "intact": true,
+   "w": 192,
+   "h": 460,
+   "headX": 108,
+   "headY": 164,
+   "source": [
+    186,
+    36
+   ],
+   "portrait": 1219
+  },
+  {
+   "name": "猪名川由宇",
+   "sheet": "kimi-no-mama-de/mv3.jpg",
+   "file": "kimiNoMamaDe-6.png",
+   "intact": true,
+   "w": 352,
+   "h": 560,
+   "headX": 186,
+   "headY": 56,
+   "source": [
+    332,
+    440
+   ],
+   "portrait": 1220
+  },
+  {
+   "name": "牧村南",
+   "sheet": "kimi-no-mama-de/mv3.jpg",
+   "file": "kimiNoMamaDe-7.png",
+   "intact": true,
+   "w": 348,
+   "h": 532,
+   "headX": 180,
+   "headY": 160,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 1221
+  }
  ]
 }

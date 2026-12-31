@@ -178,7 +178,7 @@ neweffects
 
 ## 歌曲清單
 
-**共 411 個可播放版本，涵蓋 410 個不同曲名，總時長 26:34:56。** 各版本按播放器的分類與曲目順序編為 01–411，點選歌名即可播放。
+**共 412 個可播放版本，涵蓋 411 個不同曲名，總時長 26:39:19。** 各版本按播放器的分類與曲目順序編為 01–412，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -594,6 +594,7 @@ neweffects
 | 409 | [ガラクタロード](https://neweffects.vercel.app/pv.html?track=409) | 藤田ことね |
 | 410 | [ジハンキズム](https://neweffects.vercel.app/pv.html?track=410) | ビバラッシュ |
 | 411 | [Dream in the sky](https://neweffects.vercel.app/pv.html?track=411) | 中山愛梨沙 |
+| 412 | [君のままで](https://neweffects.vercel.app/pv.html?track=412) | 元田恵美 |
 
 ```bash
 ./serve.sh
