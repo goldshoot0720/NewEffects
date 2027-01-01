@@ -19270,5 +19270,22 @@
    ],
    "portrait": 1241
   }
+ ],
+ "shuffle": [
+  {
+   "name": "羽竜メイ",
+   "sheet": "shuffle/cover.jpg",
+   "file": "shuffle-0.png",
+   "intact": true,
+   "w": 920,
+   "h": 704,
+   "headX": 360,
+   "headY": 190,
+   "source": [
+    70,
+    0
+   ],
+   "portrait": 1242
+  }
  ]
 }
