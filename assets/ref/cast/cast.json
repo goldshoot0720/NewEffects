@@ -19148,5 +19148,127 @@
    ],
    "portrait": 1233
   }
+ ],
+ "koiwazurai": [
+  {
+   "name": "高瀬瑞希",
+   "sheet": "koiwazurai/official/mizuki.jpg",
+   "file": "koiwazurai-0.png",
+   "intact": true,
+   "w": 450,
+   "h": 720,
+   "headX": 225,
+   "headY": 115,
+   "source": [
+    28,
+    0
+   ],
+   "portrait": 1234
+  },
+  {
+   "name": "御影すばる",
+   "sheet": "koiwazurai/official/subaru.jpg",
+   "file": "koiwazurai-1.png",
+   "intact": true,
+   "w": 636,
+   "h": 561,
+   "headX": 318,
+   "headY": 90,
+   "source": [
+    4,
+    9
+   ],
+   "portrait": 1235
+  },
+  {
+   "name": "大庭詠美",
+   "sheet": "koiwazurai/official/eimi.jpg",
+   "file": "koiwazurai-2.png",
+   "intact": true,
+   "w": 315,
+   "h": 693,
+   "headX": 157,
+   "headY": 111,
+   "source": [
+    46,
+    9
+   ],
+   "portrait": 1236
+  },
+  {
+   "name": "芳賀玲子",
+   "sheet": "koiwazurai/official/reiko.jpg",
+   "file": "koiwazurai-3.png",
+   "intact": true,
+   "w": 477,
+   "h": 729,
+   "headX": 238,
+   "headY": 117,
+   "source": [
+    18,
+    4
+   ],
+   "portrait": 1237
+  },
+  {
+   "name": "長谷部彩",
+   "sheet": "koiwazurai/official/aya.jpg",
+   "file": "koiwazurai-4.png",
+   "intact": true,
+   "w": 438,
+   "h": 705,
+   "headX": 219,
+   "headY": 113,
+   "source": [
+    26,
+    5
+   ],
+   "portrait": 1238
+  },
+  {
+   "name": "塚本千紗",
+   "sheet": "koiwazurai/official/chisa.jpg",
+   "file": "koiwazurai-5.png",
+   "intact": true,
+   "w": 585,
+   "h": 669,
+   "headX": 292,
+   "headY": 107,
+   "source": [
+    4,
+    17
+   ],
+   "portrait": 1239
+  },
+  {
+   "name": "猪名川由宇",
+   "sheet": "koiwazurai/official/yuu.jpg",
+   "file": "koiwazurai-6.png",
+   "intact": true,
+   "w": 513,
+   "h": 708,
+   "headX": 256,
+   "headY": 113,
+   "source": [
+    12,
+    4
+   ],
+   "portrait": 1240
+  },
+  {
+   "name": "牧村南",
+   "sheet": "koiwazurai/official/minami.jpg",
+   "file": "koiwazurai-7.png",
+   "intact": true,
+   "w": 411,
+   "h": 714,
+   "headX": 205,
+   "headY": 114,
+   "source": [
+    29,
+    2
+   ],
+   "portrait": 1241
+  }
  ]
 }

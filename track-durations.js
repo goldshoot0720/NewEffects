@@ -171,6 +171,7 @@ window.TrackSeconds = Object.freeze({
   "koi-suru-fortune-cookie.mp3": 284.072938,
   "koi-wa-a-la-mode.mp3": 211.648,
   "koisuru-mode.mp3": 242.752,
+  "koiwazurai.mp3": 259.065042,
   "kokoro-bidama.mp3": 262.506667,
   "konbini-baito.mp3": 180.453896,
   "korekara-no-someday.mp3": 265.018333,

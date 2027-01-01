@@ -526,7 +526,10 @@ const ARTS = {
     faces: [[1358, 479], [1606, 326], [1407, 264], [1027, 303], [1045, 459], [1292, 152], [1086, 158], [1550, 219]]},
   // BROKEN GAMES／FZMZ（TVアニメ『シャングリラ・フロンティア〜クソゲーハンター、神ゲーに挑まんとす〜』第1シーズン第1クール OP）：1920×1080 主視覺（tools/build-brokengames-art.py 以官方 NCOP 縮圖與角色立繪合成）
   brokengames: {src: 'assets/ref/brokengames/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[1237, 386], [1443, 471]]}
+    faces: [[1237, 386], [1443, 471]]},
+  // 恋わずらい／美崎しのぶ（PCゲーム『こみっくパーティー』ED）：1920×1080 主視覺（tools/build-koiwazurai-art.py 以標題橫幅與官方立繪合成）；高瀬瑞希等 8 人由 tools/register-koiwazurai-cast.py 灌成圓角卡片
+  koiwazurai: {src: 'assets/ref/koiwazurai/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[1133, 153], [1300, 174], [1130, 368], [1309, 424], [210, 628], [470, 678], [720, 662]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1541,6 +1544,7 @@ const SONGS = [
   {"title":"Dream in the sky","originalArtist":"中山愛梨沙","ver":"中山愛梨沙","file":"dream-in-the-sky","audio":"dream-in-the-sky.mp3","subs":"dream-in-the-sky.srt","fill":"assets/ref/timings/dream-in-the-sky.json","theme":"dreamInTheSky","art":"dreamInTheSky","lead":0,"noBike":true,"photoAspect":1,"featureVocals":true,"outroMontage":true,"series":"こみっくパーティーPortable","kicker":"PSP OP","category":{"kind":"game","label":"こみっくパーティーPortable"},"cast":[["dreamInTheSky",0,"高瀬瑞希","#ff5c6c"]]},
   {"title":"君のままで","originalArtist":"元田恵美","ver":"元田恵美","file":"kimi-no-mama-de","audio":"kimi-no-mama-de.mp3","subs":"kimi-no-mama-de.srt","fill":"assets/ref/timings/kimi-no-mama-de.json","theme":"kimiNoMamaDe","art":"kimiNoMamaDe","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"こみっくパーティー","tv":"こみっくパーティー","kicker":"OP","category":{"kind":"anime","label":"こみっくパーティー"},"cast":[["kimiNoMamaDe",0,"高瀬瑞希","#d8304a"],["kimiNoMamaDe",1,"御影すばる","#7a4a2a"],["kimiNoMamaDe",2,"大庭詠美","#3fae4a"],["kimiNoMamaDe",3,"芳賀玲子","#8a5ad8"],["kimiNoMamaDe",4,"長谷部彩","#2a3a6a"],["kimiNoMamaDe",5,"塚本千紗","#f0c040"],["kimiNoMamaDe",6,"猪名川由宇","#d06020"],["kimiNoMamaDe",7,"牧村南","#8a6a4a"]]},
   {"title":"BROKEN GAMES","originalArtist":"FZMZ","ver":"FZMZ","file":"brokengames","audio":"brokengames.mp3","subs":"brokengames.srt","fill":"assets/ref/timings/brokengames.json","theme":"shanfro","art":"brokengames","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"シャングリラ・フロンティア〜クソゲーハンター、神ゲーに挑まんとす〜","tv":"シャングリラ・フロンティア〜クソゲーハンター、神ゲーに挑まんとす〜","kicker":"第1クール OP","category":{"kind":"anime","label":"シャングリラ・フロンティア"},"cast":[["shanfro",0,"サンラク","#f2c14e"],["shanfro",1,"エムル","#5aa8e0"],["shanfro",2,"サイガ-0","#e05a8a"],["shanfro",3,"アーサー・ペンシルゴン","#9a6ad9"],["shanfro",4,"オイカッツォ","#4caf50"],["shanfro",5,"ヴァイスアッシュ","#c9a34c"],["shanfro",6,"サイガ-100","#e0508a"],["shanfro",7,"Animalia","#45b8ad"],["shanfro",8,"キョージュ","#cc8833"],["shanfro",9,"ビィラック","#7f8fa6"],["shanfro",10,"夜襲のリュカオーン","#8b3a62"],["shanfro",11,"墓守のウェザエモン","#6c7a95"]]},
+  {"title":"恋わずらい","originalArtist":"美崎しのぶ","ver":"美崎しのぶ","file":"koiwazurai","audio":"koiwazurai.mp3","subs":"koiwazurai.srt","fill":"assets/ref/timings/koiwazurai.json","theme":"koiwazurai","art":"koiwazurai","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"こみっくパーティー","kicker":"ED","category":{"kind":"game","label":"こみっくパーティー"},"cast":[["koiwazurai",0,"高瀬瑞希","#d8304a"],["koiwazurai",1,"御影すばる","#7a4a2a"],["koiwazurai",2,"大庭詠美","#3fae4a"],["koiwazurai",3,"芳賀玲子","#8a5ad8"],["koiwazurai",4,"長谷部彩","#2a3a6a"],["koiwazurai",5,"塚本千紗","#e8a030"],["koiwazurai",6,"猪名川由宇","#d06020"],["koiwazurai",7,"牧村南","#e090b0"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1829,7 +1833,9 @@ const THEMES = {
   // 君のままで／元田恵美：主視覺的湖水藍、天空藍、粉紅與奶油白（こみっくパーティー標誌的配色），湖水藍與粉紅，星芒
   kimiNoMamaDe: {sky: ['#3f8fd4', '#8fd6ee', '#ffc6dc'], pastel: ['#ffffff', '#eef8ff'], accent: '#2aa7c9', accent2: '#ff7fb0', cool: '#9fe4ff', deep: '#1c4f86', particle: 'spark'},
   // BROKEN GAMES／FZMZ：シャンフロ遊戲世界的夜空藍、天空藍與湖水綠，橘金與珊瑚紅，星芒
-  shanfro: {sky: ['#04223c', '#1878d8', '#2ec4a0'], pastel: ['#f0fbff', '#dcf7ef'], accent: '#ff9e3c', accent2: '#e8455f', cool: '#7fe3f2', deep: '#04223c', particle: 'spark'}
+  shanfro: {sky: ['#04223c', '#1878d8', '#2ec4a0'], pastel: ['#f0fbff', '#dcf7ef'], accent: '#ff9e3c', accent2: '#e8455f', cool: '#7fe3f2', deep: '#04223c', particle: 'spark'},
+  // 恋わずらい／美崎しのぶ：春日腮紅粉、蒲公英金與湖水藍（こみっくパーティー標誌的配色），花瓣
+  koiwazurai: {sky: ['#fff6f8', '#ffd6e4', '#ffe8c8'], pastel: ['#fff8fb', '#ffe4ee'], accent: '#e05078', accent2: '#2aa7c9', cool: '#ffd0a8', deep: '#782440', particle: 'petal'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];
