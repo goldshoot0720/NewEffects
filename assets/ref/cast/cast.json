@@ -18966,5 +18966,187 @@
    ],
    "portrait": 1221
   }
+ ],
+ "shanfro": [
+  {
+   "name": "サンラク",
+   "sheet": "shanfro/sunraku.png",
+   "file": "shanfro-0.png",
+   "intact": true,
+   "w": 1101,
+   "h": 1100,
+   "headX": 890,
+   "headY": 77,
+   "source": [
+    340,
+    0
+   ],
+   "portrait": 1222
+  },
+  {
+   "name": "エムル",
+   "sheet": "shanfro/emul.png",
+   "file": "shanfro-1.png",
+   "intact": true,
+   "w": 1352,
+   "h": 1100,
+   "headX": 975,
+   "headY": 77,
+   "source": [
+    255,
+    1
+   ],
+   "portrait": 1223
+  },
+  {
+   "name": "サイガ-0",
+   "sheet": "shanfro/psyger0.png",
+   "file": "shanfro-2.png",
+   "intact": true,
+   "w": 1242,
+   "h": 1100,
+   "headX": 939,
+   "headY": 77,
+   "source": [
+    204,
+    0
+   ],
+   "portrait": 1224
+  },
+  {
+   "name": "アーサー・ペンシルゴン",
+   "sheet": "shanfro/arthur.png",
+   "file": "shanfro-3.png",
+   "intact": true,
+   "w": 1073,
+   "h": 1100,
+   "headX": 594,
+   "headY": 77,
+   "source": [
+    302,
+    191
+   ],
+   "portrait": 1225
+  },
+  {
+   "name": "オイカッツォ",
+   "sheet": "shanfro/oikatzo.png",
+   "file": "shanfro-4.png",
+   "intact": true,
+   "w": 1039,
+   "h": 1100,
+   "headX": 769,
+   "headY": 77,
+   "source": [
+    398,
+    0
+   ],
+   "portrait": 1226
+  },
+  {
+   "name": "ヴァイスアッシュ",
+   "sheet": "shanfro/vysache.png",
+   "file": "shanfro-5.png",
+   "intact": true,
+   "w": 978,
+   "h": 1100,
+   "headX": 597,
+   "headY": 77,
+   "source": [
+    526,
+    0
+   ],
+   "portrait": 1227
+  },
+  {
+   "name": "サイガ-100",
+   "sheet": "shanfro/psyger100.png",
+   "file": "shanfro-6.png",
+   "intact": true,
+   "w": 522,
+   "h": 1100,
+   "headX": 262,
+   "headY": 77,
+   "source": [
+    736,
+    0
+   ],
+   "portrait": 1228
+  },
+  {
+   "name": "Animalia",
+   "sheet": "shanfro/animalia.png",
+   "file": "shanfro-7.png",
+   "intact": true,
+   "w": 566,
+   "h": 1100,
+   "headX": 277,
+   "headY": 77,
+   "source": [
+    726,
+    0
+   ],
+   "portrait": 1229
+  },
+  {
+   "name": "キョージュ",
+   "sheet": "shanfro/professor.png",
+   "file": "shanfro-8.png",
+   "intact": true,
+   "w": 514,
+   "h": 1100,
+   "headX": 259,
+   "headY": 77,
+   "source": [
+    761,
+    38
+   ],
+   "portrait": 1230
+  },
+  {
+   "name": "ビィラック",
+   "sheet": "shanfro/bilac.png",
+   "file": "shanfro-9.png",
+   "intact": true,
+   "w": 538,
+   "h": 1100,
+   "headX": 321,
+   "headY": 77,
+   "source": [
+    676,
+    0
+   ],
+   "portrait": 1231
+  },
+  {
+   "name": "夜襲のリュカオーン",
+   "sheet": "shanfro/lycagon.png",
+   "file": "shanfro-10.png",
+   "intact": true,
+   "w": 831,
+   "h": 1100,
+   "headX": 507,
+   "headY": 77,
+   "source": [
+    619,
+    38
+   ],
+   "portrait": 1232
+  },
+  {
+   "name": "墓守のウェザエモン",
+   "sheet": "shanfro/wethermon.png",
+   "file": "shanfro-11.png",
+   "intact": true,
+   "w": 476,
+   "h": 1100,
+   "headX": 231,
+   "headY": 77,
+   "source": [
+    1165,
+    0
+   ],
+   "portrait": 1233
+  }
  ]
 }
