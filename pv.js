@@ -556,6 +556,9 @@ const ARTS = {
     faces: [[173, 173], [428, 108], [706, 188], [203, 480], [113, 833], [323, 735], [706, 735]]},
   // スクランブル／堀江由衣 with UNSCANDAL（TVアニメ スクールランブル OP）：使用者提供的主視覺，右側標題留在畫面上
   scramble: {src: 'assets/ref/scramble/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[225, 600], [233, 315], [510, 405], [706, 705], [405, 195], [578, 113], [623, 63], [698, 158]]},
+  // オンナのコ♡オトコのコ／小倉優子（TVアニメ スクールランブル ED）：沿用スクランブル的主視覺與八人卡片
+  onnaOtoko: {src: 'assets/ref/scramble/group.png', crop: [0, 0, 1920, 1080],
     faces: [[225, 600], [233, 315], [510, 405], [706, 705], [405, 195], [578, 113], [623, 63], [698, 158]]}
 };
 const SONGS = [
@@ -1581,6 +1584,7 @@ const SONGS = [
   {"title":"Fly","originalArtist":"中山愛梨沙","ver":"中山愛梨沙","file":"fly-revolution","audio":"fly-revolution.mp3","subs":"fly-revolution.srt","fill":"assets/ref/timings/fly-revolution.json","theme":"flyRevolution","art":"flyRevolution","lead":3,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"こみっくパーティーRevolution","tv":"こみっくパーティーRevolution","kicker":"OP","category":{"kind":"anime","label":"こみっくパーティー"},"cast":[["fly",0,"猪名川由宇","#5a78c8"],["fly",1,"御影すばる","#f0c040"],["fly",2,"大庭詠美","#3fae4a"],["fly",3,"高瀬瑞希","#c45a78"],["fly",4,"長谷部彩","#3a4a6a"],["fly",5,"塚本千紗","#8a5ad8"],["fly",6,"牧村南","#e05040"]]},
   {"title":"一緒に暮らそう","originalArtist":"元田恵美","ver":"元田恵美","file":"issho-ni-kurasou","audio":"issho-ni-kurasou.mp3","subs":"issho-ni-kurasou.srt","fill":"assets/ref/timings/issho-ni-kurasou.json","theme":"isshoNiKurasou","art":"isshoNiKurasou","lead":3,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"こみっくパーティーRevolution","tv":"こみっくパーティーRevolution","kicker":"ED","category":{"kind":"anime","label":"こみっくパーティー"},"cast":[["fly",0,"猪名川由宇","#5a78c8"],["fly",1,"御影すばる","#f0c040"],["fly",2,"大庭詠美","#3fae4a"],["fly",3,"高瀬瑞希","#c45a78"],["fly",4,"長谷部彩","#3a4a6a"],["fly",5,"塚本千紗","#8a5ad8"],["fly",6,"牧村南","#e05040"]]},
   {"title":"スクランブル","originalArtist":"堀江由衣 with UNSCANDAL","ver":"堀江由衣 with UNSCANDAL","file":"scramble","audio":"scramble.mp3","subs":"scramble.srt","fill":"assets/ref/timings/scramble.json","theme":"scramble","art":"scramble","lead":3,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"スクールランブル","tv":"スクールランブル","kicker":"OP","category":{"kind":"anime","label":"スクールランブル"},"cast":[["scramble",0,"塚本天満","#e23a4a"],["scramble",1,"烏丸大路","#4a6a9a"],["scramble",2,"周防美琴","#3a4a9a"],["scramble",3,"沢近愛理","#e8a030"],["scramble",4,"塚本八雲","#6a6a8a"],["scramble",5,"花井春樹","#c8d060"],["scramble",6,"高野晶","#3a8a4a"],["scramble",7,"播磨拳児","#1a1a1a"]]},
+  {"title":"オンナのコ♡オトコのコ","originalArtist":"小倉優子","ver":"小倉優子","file":"onna-otoko","audio":"onna-otoko.mp3","subs":"onna-otoko.srt","fill":"assets/ref/timings/onna-otoko.json","theme":"onnaOtoko","art":"onnaOtoko","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"スクールランブル","tv":"スクールランブル","kicker":"ED","category":{"kind":"anime","label":"スクールランブル"},"cast":[["scramble",0,"塚本天満","#e23a4a"],["scramble",1,"烏丸大路","#4a6a9a"],["scramble",2,"周防美琴","#3a4a9a"],["scramble",3,"沢近愛理","#e8a030"],["scramble",4,"塚本八雲","#6a6a8a"],["scramble",5,"花井春樹","#c8d060"],["scramble",6,"高野晶","#3a8a4a"],["scramble",7,"播磨拳児","#1a1a1a"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1889,7 +1893,9 @@ const THEMES = {
   // 一緒に暮らそう／元田恵美：暖桌的橙與標誌的湖水藍
   isshoNiKurasou: {sky: ['#fff3e4', '#ffd8b0', '#c8f2ff'], pastel: ['#fffaf4', '#ffe8d4'], accent: '#ff9a3c', accent2: '#3ec8e0', cool: '#ffb0c8', deep: '#6a4030', particle: 'spark'},
   // スクランブル／堀江由衣 with UNSCANDAL：標誌的紅與藍
-  scramble: {sky: ['#e8f6ff', '#fff6f2', '#ffd0d8'], pastel: ['#fffaf8', '#ffe8ec'], accent: '#e10600', accent2: '#2f7fe0', cool: '#ffd23a', deep: '#6a2030', particle: 'spark'}
+  scramble: {sky: ['#e8f6ff', '#fff6f2', '#ffd0d8'], pastel: ['#fffaf8', '#ffe8ec'], accent: '#e10600', accent2: '#2f7fe0', cool: '#ffd23a', deep: '#6a2030', particle: 'spark'},
+  // オンナのコ♡オトコのコ／小倉優子：心形的粉與標誌的藍
+  onnaOtoko: {sky: ['#fff0f6', '#ffe0ec', '#e7f3ff'], pastel: ['#fffafc', '#ffe8f2'], accent: '#ff4d8d', accent2: '#3a86e0', cool: '#ffd23a', deep: '#6a3058', particle: 'petal'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

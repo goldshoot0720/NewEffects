@@ -225,6 +225,7 @@ window.TrackSeconds = Object.freeze({
   "oideyo-kameari.mp3": 201.258958,
   "one-for-everything.mp3": 309.382688,
   "one-two.mp3": 272.490667,
+  "onna-otoko.mp3": 193.225,
   "orange-sky.mp3": 304.901229,
   "orion-yumemita.mp3": 258.13625,
   "osamake-ed.mp3": 237.08,
