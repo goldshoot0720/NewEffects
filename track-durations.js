@@ -145,6 +145,7 @@ window.TrackSeconds = Object.freeze({
   "ill-come.mp3": 261.131625,
   "ilove-me.mp3": 179.409,
   "influence-idol.mp3": 206.853333,
+  "issho-ni-kurasou.mp3": 229.675,
   "jihankism.mp3": 234.794667,
   "jellyfish.mp3": 281.8,
   "jinsei-wahaha.mp3": 255.186667,

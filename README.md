@@ -178,7 +178,7 @@ neweffects
 
 ## 歌曲清單
 
-**共 421 個可播放版本，涵蓋 420 個不同曲名，總時長 27:20:30。** 各版本按播放器的分類與曲目順序編為 01–421，點選歌名即可播放。
+**共 422 個可播放版本，涵蓋 421 個不同曲名，總時長 27:24:19。** 各版本按播放器的分類與曲目順序編為 01–422，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -598,12 +598,13 @@ neweffects
 | 413 | [君のままで](https://neweffects.vercel.app/pv.html?track=413) | 元田恵美 |
 | 414 | [形の無い街を目指して](https://neweffects.vercel.app/pv.html?track=414) | Kaya |
 | 415 | [Fly](https://neweffects.vercel.app/pv.html?track=415) | 中山愛梨沙 |
-| 416 | [BROKEN GAMES](https://neweffects.vercel.app/pv.html?track=416) | FZMZ |
-| 417 | [恋わずらい](https://neweffects.vercel.app/pv.html?track=417) | 美崎しのぶ |
-| 418 | [Shuffle](https://neweffects.vercel.app/pv.html?track=418) | 羽竜メイ |
-| 419 | [ダ・カーポ ～第2ボタンの誓い～](https://neweffects.vercel.app/pv.html?track=419) | 加藤恵（CV.安野希世乃） |
-| 420 | [Rumbling hearts](https://neweffects.vercel.app/pv.html?track=420) | 霞ヶ丘詩羽（CV.茅野愛衣） |
-| 421 | [季節を抱きしめて](https://neweffects.vercel.app/pv.html?track=421) | 加藤恵（CV.安野希世乃） |
+| 416 | [一緒に暮らそう](https://neweffects.vercel.app/pv.html?track=416) | 元田恵美 |
+| 417 | [BROKEN GAMES](https://neweffects.vercel.app/pv.html?track=417) | FZMZ |
+| 418 | [恋わずらい](https://neweffects.vercel.app/pv.html?track=418) | 美崎しのぶ |
+| 419 | [Shuffle](https://neweffects.vercel.app/pv.html?track=419) | 羽竜メイ |
+| 420 | [ダ・カーポ ～第2ボタンの誓い～](https://neweffects.vercel.app/pv.html?track=420) | 加藤恵（CV.安野希世乃） |
+| 421 | [Rumbling hearts](https://neweffects.vercel.app/pv.html?track=421) | 霞ヶ丘詩羽（CV.茅野愛衣） |
+| 422 | [季節を抱きしめて](https://neweffects.vercel.app/pv.html?track=422) | 加藤恵（CV.安野希世乃） |
 
 ```bash
 ./serve.sh
