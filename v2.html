@@ -925,6 +925,7 @@ const DEFAULT_SONGS = [
   {"id":"wasshoi","localOnly":true,"title":"？でわっしょい [ゆの・宮子・ヒロ・沙英]","audio":"wasshoi.mp3","subs":"wasshoi.srt","fill":"assets/ref/timings/wasshoi.json","cover":"assets/ref/wasshoi/cover.jpg","lead":0,"cast":"wasshoi","category":{"kind":"anime","label":"ひだまりスケッチ"},"originalArtist":"ゆの（阿澄佳奈）・宮子（水橋かおり）・ヒロ（後藤邑子）・沙英（新谷良子）"},
   {"id":"sakura-saku","localOnly":true,"title":"さくらさくら咲く ～あの日君を待つ 空と同じで～ [marble]","audio":"sakura-saku.mp3","subs":"sakura-saku.srt","fill":"assets/ref/timings/sakura-saku.json","cover":"assets/ref/sakura-saku/cover.jpg","lead":0,"cast":"sakuraSaku","category":{"kind":"anime","label":"ひだまりスケッチ"},"originalArtist":"marble"},
   {"id":"dekirukanatte","localOnly":true,"title":"できるかなって☆☆☆ [ゆの・宮子・ヒロ・沙英]","audio":"dekirukanatte.mp3","subs":"dekirukanatte.srt","fill":"assets/ref/timings/dekirukanatte.json","cover":"assets/ref/dekirukanatte/cover.jpg","lead":0,"cast":"dekiruKanatte","category":{"kind":"anime","label":"ひだまりスケッチ"},"originalArtist":"ゆの（阿澄佳奈）・宮子（水橋かおり）・ヒロ（後藤邑子）・沙英（新谷良子）"},
+  {"id":"opencanvas","localOnly":true,"title":"おーぷん☆きゃんばす [ゆの・宮子・ヒロ・沙英・乃莉・なずな]","audio":"opencanvas.mp3","subs":"opencanvas.srt","fill":"assets/ref/timings/opencanvas.json","cover":"assets/ref/opencanvas/cover.jpg","lead":0,"cast":"openCanvas","category":{"kind":"anime","label":"ひだまりスケッチ"},"originalArtist":"ゆの（阿澄佳奈）・宮子（水橋かおり）・ヒロ（後藤邑子）・沙英（新谷良子）・乃莉（原田ひとみ）・なずな（小見川千明）"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -1300,6 +1301,7 @@ const LEAD_NAMES = {
   mus:["高坂穂乃果","絢瀬絵里","南ことり","園田海未","星空凛","西木野真姫","東條希","小泉花陽","矢澤にこ"],
   sakuraSaku:["ゆの","宮子"],
   dekiruKanatte:["ゆの","宮子"],
+  openCanvas:["ゆの","宮子","ヒロ","沙英","乃莉","なずな"],
 };
 function syncLeadMenu(id){
   const names = LEAD_NAMES[cfgOf(id).cast] || LEAD_NAMES.best4u;

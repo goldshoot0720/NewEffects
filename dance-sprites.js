@@ -224,7 +224,9 @@
     // さくらさくら咲く／marble：ひだまりスケッチ×☆☆☆ ED 主視覺的ゆの與宮子
     sakuraSaku: {sheet: 'sakuraSaku', idx: [0, 1]},
     // できるかなって☆☆☆：ひだまりスケッチ×☆☆☆ OP 主視覺的ゆの與宮子
-    dekiruKanatte: {sheet: 'dekiruKanatte', idx: [0, 1]}
+    dekiruKanatte: {sheet: 'dekiruKanatte', idx: [0, 1]},
+    // おーぷん☆きゃんばす：ひだまりスケッチ×ハニカム OP 主視覺的六人
+    openCanvas: {sheet: 'openCanvas', idx: [0, 1, 2, 3, 4, 5]}
   };
   const actors = Object.fromEntries(Object.keys(SETS).map(name=>[name,[]]));
   let active = 'best4u';

@@ -571,7 +571,10 @@ const ARTS = {
     faces: [[233, 338], [623, 450]]},
   // できるかなって☆☆☆／ひだまりスケッチ×☆☆☆ OP：ほしみつ主視覺，右側標題留在畫面上
   dekiruKanatte: {src: 'assets/ref/dekirukanatte/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[233, 338], [623, 450]]}
+    faces: [[233, 338], [623, 450]]},
+  // おーぷん☆きゃんばす／ひだまりスケッチ×ハニカム OP：ハニカム主視覺，右側標題留在畫面上
+  openCanvas: {src: 'assets/ref/opencanvas/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[348, 449], [159, 183], [502, 193], [323, 172], [527, 470], [200, 600]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1601,6 +1604,7 @@ const SONGS = [
   {"title":"？でわっしょい","originalArtist":"ゆの（阿澄佳奈）・宮子（水橋かおり）・ヒロ（後藤邑子）・沙英（新谷良子）","ver":"ゆの（阿澄佳奈）・宮子（水橋かおり）・ヒロ（後藤邑子）・沙英（新谷良子）","file":"wasshoi","audio":"wasshoi.mp3","subs":"wasshoi.srt","fill":"assets/ref/timings/wasshoi.json","theme":"wasshoi","art":"wasshoi","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"ひだまりスケッチ×365","tv":"ひだまりスケッチ×365","kicker":"OP","category":{"kind":"anime","label":"ひだまりスケッチ"},"cast":[["wasshoi",0,"ゆの","#e8b45a"],["wasshoi",1,"宮子","#f0d24a"],["wasshoi",2,"ヒロ","#4a4a9a"],["wasshoi",3,"沙英","#3ec0c8"],["wasshoi",4,"なずな","#f0a0b8"],["wasshoi",5,"夏目","#4060c0"],["wasshoi",6,"吉野屋先生","#1a8a4a"],["wasshoi",7,"校長先生","#d0c0a0"],["wasshoi",8,"大家さん","#a08060"]]},
   {"title":"さくらさくら咲く ～あの日君を待つ 空と同じで～","originalArtist":"marble","ver":"marble","file":"sakura-saku","audio":"sakura-saku.mp3","subs":"sakura-saku.srt","fill":"assets/ref/timings/sakura-saku.json","theme":"sakuraSaku","art":"sakuraSaku","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"ひだまりスケッチ×☆☆☆","tv":"ひだまりスケッチ×☆☆☆","kicker":"ED","category":{"kind":"anime","label":"ひだまりスケッチ"},"cast":[["sakuraSaku",0,"ゆの","#e8b45a"],["sakuraSaku",1,"宮子","#f0d24a"]]},
   {"title":"できるかなって☆☆☆","originalArtist":"ゆの（阿澄佳奈）・宮子（水橋かおり）・ヒロ（後藤邑子）・沙英（新谷良子）","ver":"ゆの（阿澄佳奈）・宮子（水橋かおり）・ヒロ（後藤邑子）・沙英（新谷良子）","file":"dekirukanatte","audio":"dekirukanatte.mp3","subs":"dekirukanatte.srt","fill":"assets/ref/timings/dekirukanatte.json","theme":"dekiruKanatte","art":"dekiruKanatte","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"ひだまりスケッチ×☆☆☆","tv":"ひだまりスケッチ×☆☆☆","kicker":"OP","category":{"kind":"anime","label":"ひだまりスケッチ"},"cast":[["dekiruKanatte",0,"ゆの","#e8b45a"],["dekiruKanatte",1,"宮子","#f0d24a"]]},
+  {"title":"おーぷん☆きゃんばす","originalArtist":"ゆの（阿澄佳奈）・宮子（水橋かおり）・ヒロ（後藤邑子）・沙英（新谷良子）・乃莉（原田ひとみ）・なずな（小見川千明）","ver":"ゆの（阿澄佳奈）・宮子（水橋かおり）・ヒロ（後藤邑子）・沙英（新谷良子）・乃莉（原田ひとみ）・なずな（小見川千明）","file":"opencanvas","audio":"opencanvas.mp3","subs":"opencanvas.srt","fill":"assets/ref/timings/opencanvas.json","theme":"openCanvas","art":"openCanvas","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"ひだまりスケッチ×ハニカム","tv":"ひだまりスケッチ×ハニカム","kicker":"OP","category":{"kind":"anime","label":"ひだまりスケッチ"},"cast":[["openCanvas",0,"ゆの","#e8b45a"],["openCanvas",1,"宮子","#f0d24a"],["openCanvas",2,"ヒロ","#e07090"],["openCanvas",3,"沙英","#6a5a9a"],["openCanvas",4,"乃莉","#4a90c8"],["openCanvas",5,"なずな","#d8c8b0"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1919,7 +1923,9 @@ const THEMES = {
   // さくらさくら咲く／marble：櫻花的粉與春空的藍
   sakuraSaku: {sky: ['#d4ecff', '#fff0f4', '#ffe4ee'], pastel: ['#fffafc', '#ffe8f0'], accent: '#ff7aa8', accent2: '#f0c040', cool: '#7ec8f0', deep: '#6a3058', particle: 'petal'},
   // できるかなって☆☆☆：早晨淋浴的天藍、向日葵黃與畫布的暖白
-  dekiruKanatte: {sky: ['#c8ecff', '#fff6d0', '#ffe8a8'], pastel: ['#fffdf6', '#eef8ff'], accent: '#f0a020', accent2: '#ff7aa8', cool: '#7ec8f0', deep: '#3a5a78', particle: 'spark'}
+  dekiruKanatte: {sky: ['#c8ecff', '#fff6d0', '#ffe8a8'], pastel: ['#fffdf6', '#eef8ff'], accent: '#f0a020', accent2: '#ff7aa8', cool: '#7ec8f0', deep: '#3a5a78', particle: 'spark'},
+  // おーぷん☆きゃんばす：晴空的藍、制服的紅與畫布的暖白
+  openCanvas: {sky: ['#b7e4ff', '#fff8f0', '#ffe4d0'], pastel: ['#fffdf8', '#eef8ff'], accent: '#e07030', accent2: '#e05060', cool: '#7ec8f0', deep: '#3a5a40', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

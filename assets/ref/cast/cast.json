@@ -20023,5 +20023,97 @@
    ],
    "portrait": 1290
   }
+ ],
+ "openCanvas": [
+  {
+   "name": "ゆの",
+   "sheet": "opencanvas/group.png",
+   "file": "openCanvas-0.png",
+   "intact": true,
+   "w": 234,
+   "h": 522,
+   "headX": 108,
+   "headY": 102,
+   "source": [
+    100,
+    138
+   ],
+   "portrait": 1291
+  },
+  {
+   "name": "宮子",
+   "sheet": "opencanvas/group.png",
+   "file": "openCanvas-1.png",
+   "intact": true,
+   "w": 330,
+   "h": 606,
+   "headX": 162,
+   "headY": 108,
+   "source": [
+    8,
+    34
+   ],
+   "portrait": 1292
+  },
+  {
+   "name": "ヒロ",
+   "sheet": "opencanvas/group.png",
+   "file": "openCanvas-2.png",
+   "intact": true,
+   "w": 270,
+   "h": 468,
+   "headX": 114,
+   "headY": 96,
+   "source": [
+    158,
+    42
+   ],
+   "portrait": 1293
+  },
+  {
+   "name": "沙英",
+   "sheet": "opencanvas/group.png",
+   "file": "openCanvas-3.png",
+   "intact": true,
+   "w": 198,
+   "h": 396,
+   "headX": 90,
+   "headY": 90,
+   "source": [
+    96,
+    36
+   ],
+   "portrait": 1294
+  },
+  {
+   "name": "乃莉",
+   "sheet": "opencanvas/group.png",
+   "file": "openCanvas-4.png",
+   "intact": true,
+   "w": 258,
+   "h": 792,
+   "headX": 90,
+   "headY": 96,
+   "source": [
+    176,
+    148
+   ],
+   "portrait": 1295
+  },
+  {
+   "name": "なずな",
+   "sheet": "opencanvas/group.png",
+   "file": "openCanvas-5.png",
+   "intact": true,
+   "w": 312,
+   "h": 654,
+   "headX": 150,
+   "headY": 114,
+   "source": [
+    28,
+    192
+   ],
+   "portrait": 1296
+  }
  ]
 }
