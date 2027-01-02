@@ -19700,5 +19700,127 @@
    ],
    "portrait": 1269
   }
+ ],
+ "nigakki": [
+  {
+   "name": "塚本天満",
+   "sheet": "nigakki/group.png",
+   "file": "nigakki-0.png",
+   "intact": true,
+   "w": 440,
+   "h": 960,
+   "headX": 200,
+   "headY": 160,
+   "source": [
+    230,
+    200
+   ],
+   "portrait": 1270
+  },
+  {
+   "name": "沢近愛理",
+   "sheet": "nigakki/group.png",
+   "file": "nigakki-1.png",
+   "intact": true,
+   "w": 500,
+   "h": 776,
+   "headX": 230,
+   "headY": 160,
+   "source": [
+    0,
+    330
+   ],
+   "portrait": 1271
+  },
+  {
+   "name": "周防美琴",
+   "sheet": "nigakki/group.png",
+   "file": "nigakki-2.png",
+   "intact": true,
+   "w": 500,
+   "h": 760,
+   "headX": 160,
+   "headY": 120,
+   "source": [
+    400,
+    330
+   ],
+   "portrait": 1272
+  },
+  {
+   "name": "播磨拳児",
+   "sheet": "nigakki/group.png",
+   "file": "nigakki-3.png",
+   "intact": true,
+   "w": 480,
+   "h": 580,
+   "headX": 210,
+   "headY": 180,
+   "source": [
+    150,
+    10
+   ],
+   "portrait": 1273
+  },
+  {
+   "name": "烏丸大路",
+   "sheet": "nigakki/group.png",
+   "file": "nigakki-4.png",
+   "intact": true,
+   "w": 290,
+   "h": 560,
+   "headX": 160,
+   "headY": 100,
+   "source": [
+    55,
+    0
+   ],
+   "portrait": 1274
+  },
+  {
+   "name": "花井春樹",
+   "sheet": "nigakki/group.png",
+   "file": "nigakki-5.png",
+   "intact": true,
+   "w": 220,
+   "h": 380,
+   "headX": 100,
+   "headY": 96,
+   "source": [
+    300,
+    0
+   ],
+   "portrait": 1275
+  },
+  {
+   "name": "高野晶",
+   "sheet": "nigakki/group.png",
+   "file": "nigakki-6.png",
+   "intact": true,
+   "w": 280,
+   "h": 480,
+   "headX": 100,
+   "headY": 100,
+   "source": [
+    420,
+    140
+   ],
+   "portrait": 1276
+  },
+  {
+   "name": "塚本八雲",
+   "sheet": "nigakki/group.png",
+   "file": "nigakki-7.png",
+   "intact": true,
+   "w": 380,
+   "h": 500,
+   "headX": 120,
+   "headY": 130,
+   "source": [
+    370,
+    0
+   ],
+   "portrait": 1277
+  }
  ]
 }
