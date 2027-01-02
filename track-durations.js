@@ -253,6 +253,7 @@ window.TrackSeconds = Object.freeze({
   "rirura-riruha.mp3": 230.295521,
   "rock-and-roll.mp3": 230.667042,
   "romantic-flight.mp3": 233.133333,
+  "rumbling-hearts.mp3": 297.645,
   "saga-arcade-rap.mp3": 60.746667,
   "saijoukyuuni-kawaiino.mp3": 194.053333,
   "sannenme-no-uwaki.mp3": 216.003646,

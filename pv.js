@@ -541,6 +541,9 @@ const ARTS = {
     faces: [[143, 217], [402, 232], [646, 262], [886, 232], [1133, 251], [1396, 262], [1734, 247]]},
   // ダ・カーポ ～第2ボタンの誓い～／加藤恵（CV.安野希世乃）翻唱 yozuca*：1920×1080《冴えない彼女の育てかた》軟木板主視覺（tools/build-dai2-button-art.py，保留 Blessing Software 標誌與標題）。五人由 tools/register-dai2-button-cast.py 從合圖裁成卡片
   dai2Button: {src: 'assets/ref/dai2-button/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[162, 207], [643, 612], [961, 150], [1378, 458], [1759, 207], [1744, 750]]},
+  // Rumbling hearts／霞ヶ丘詩羽（CV.茅野愛衣）翻唱 栗林みな実：沿用第2ボタンの誓い的《冴えない彼女の育てかた》軟木板（assets/ref/dai2-button/group.png）。主唱是霞ヶ丘詩羽
+  rumblingHearts: {src: 'assets/ref/dai2-button/group.png', crop: [0, 0, 1920, 1080],
     faces: [[162, 207], [643, 612], [961, 150], [1378, 458], [1759, 207], [1744, 750]]}
 };
 const SONGS = [
@@ -1561,6 +1564,7 @@ const SONGS = [
   {"title":"形の無い街を目指して","originalArtist":"Kaya","ver":"Kaya","file":"katachi-no-nai-machi","audio":"katachi-no-nai-machi.mp3","subs":"katachi-no-nai-machi.srt","fill":"assets/ref/timings/katachi-no-nai-machi.json","theme":"katachiNoNaiMachi","art":"katachiNoNaiMachi","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"こみっくパーティー","tv":"こみっくパーティー","kicker":"ED","category":{"kind":"anime","label":"こみっくパーティー"},"cast":[["kimiNoMamaDe",0,"高瀬瑞希","#d8304a"],["kimiNoMamaDe",1,"御影すばる","#7a4a2a"],["kimiNoMamaDe",2,"大庭詠美","#3fae4a"],["kimiNoMamaDe",3,"芳賀玲子","#8a5ad8"],["kimiNoMamaDe",4,"長谷部彩","#2a3a6a"],["kimiNoMamaDe",5,"塚本千紗","#f0c040"],["kimiNoMamaDe",6,"猪名川由宇","#d06020"],["kimiNoMamaDe",7,"牧村南","#8a6a4a"]]},
   {"title":"好き、お願い","originalArtist":"FRUITS ZIPPER","ver":"小清水透・倉持めると・栞葉るり・綺沙良・司賀りこ・珠乃井ナナ・早乙女ベリー","file":"suki-onegai","audio":"suki-onegai.mp3","subs":"suki-onegai.srt","fill":"assets/ref/timings/suki-onegai.json","theme":"sukiOnegai","art":"sukiOnegai","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"にじさんじ","kicker":"歌ってみた","category":{"kind":"artist","label":"にじさんじ"},"cast":[["sukiOnegai",0,"小清水透","#3dba8c"],["sukiOnegai",1,"倉持めると","#e6b325"],["sukiOnegai",2,"栞葉るり","#ff5c8a"],["sukiOnegai",3,"綺沙良","#8b6ad6"],["sukiOnegai",4,"司賀りこ","#ff8eb8"],["sukiOnegai",5,"珠乃井ナナ","#5ec8ea"],["sukiOnegai",6,"早乙女ベリー","#6aa4ff"]]},
   {"title":"ダ・カーポ ～第2ボタンの誓い～","originalArtist":"yozuca*","ver":"加藤恵（CV.安野希世乃）","file":"dai2-button","audio":"dai2-button.mp3","subs":"dai2-button.srt","fill":"assets/ref/timings/dai2-button.json","theme":"dai2Button","art":"dai2Button","lead":2,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"D.C.～ダ・カーポ～","kicker":"OP カバー","category":{"kind":"game","label":"D.C.～ダ・カーポ～"},"cast":[["dai2Button",0,"氷堂美智留","#7a62c4"],["dai2Button",1,"波島出海","#d06078"],["dai2Button",2,"加藤恵","#e23d4a"],["dai2Button",3,"霞ヶ丘詩羽","#c45a88"],["dai2Button",4,"安芸倫也","#4a7eb5"]]},
+  {"title":"Rumbling hearts","originalArtist":"栗林みな実","ver":"霞ヶ丘詩羽（CV.茅野愛衣）","file":"rumbling-hearts","audio":"rumbling-hearts.mp3","subs":"rumbling-hearts.srt","fill":"assets/ref/timings/rumbling-hearts.json","theme":"rumblingHearts","art":"rumblingHearts","lead":3,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"君が望む永遠","kicker":"OP カバー","category":{"kind":"game","label":"君が望む永遠"},"cast":[["dai2Button",0,"氷堂美智留","#7a62c4"],["dai2Button",1,"波島出海","#d06078"],["dai2Button",2,"加藤恵","#e23d4a"],["dai2Button",3,"霞ヶ丘詩羽","#c45a88"],["dai2Button",4,"安芸倫也","#4a7eb5"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1859,7 +1863,9 @@ const THEMES = {
   // 好き、お願い／小清水透ら：情人節的粉紫夢境、湖水藍與奶油白，星芒
   sukiOnegai: {sky: ['#fff4fb', '#f6d0ff', '#c9e7ff'], pastel: ['#fffafd', '#ffe4f6'], accent: '#ff7eb3', accent2: '#7ec8ff', cool: '#ffe14a', deep: '#6a3d86', particle: 'spark'},
   // 第2ボタンの誓い／加藤恵：櫻花滿開的奶油粉與校服紅，花瓣
-  dai2Button: {sky: ['#ffd0e4', '#fff6f8', '#d4ecff'], pastel: ['#fffafc', '#ffe6f1'], accent: '#ff7aa8', accent2: '#7eb6f0', cool: '#ffe08a', deep: '#6a3058', particle: 'petal'}
+  dai2Button: {sky: ['#ffd0e4', '#fff6f8', '#d4ecff'], pastel: ['#fffafc', '#ffe6f1'], accent: '#ff7aa8', accent2: '#7eb6f0', cool: '#ffe08a', deep: '#6a3058', particle: 'petal'},
+  // Rumbling hearts／霞ヶ丘詩羽：夏日記憶的青空、餘溫與小小花火
+  rumblingHearts: {sky: ['#16325c', '#6eb0e8', '#ffe1b0'], pastel: ['#fff8ef', '#e5f3ff'], accent: '#ffb03a', accent2: '#7ec8ff', cool: '#ff8eb8', deep: '#12243f', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];
