@@ -547,7 +547,10 @@ const ARTS = {
     faces: [[162, 207], [643, 612], [961, 150], [1378, 458], [1759, 207], [1744, 750]]},
   // 季節を抱きしめて／加藤恵（CV.安野希世乃）翻唱 大藤史：沿用第2ボタンの誓い的《冴えない彼女の育てかた》軟木板（assets/ref/dai2-button/group.png）。主唱是加藤恵
   kisetsuDakishimete: {src: 'assets/ref/dai2-button/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[162, 207], [643, 612], [961, 150], [1378, 458], [1759, 207], [1744, 750]]}
+    faces: [[162, 207], [643, 612], [961, 150], [1378, 458], [1759, 207], [1744, 750]]},
+  // Fly／中山愛梨沙（TVアニメ こみっくパーティーRevolution OP）：1920×1080 使用者提供的拼圖（tools/build-fly-art.py，標誌留在右側）。七人由 tools/register-fly-cast.py 裁成卡片
+  flyRevolution: {src: 'assets/ref/fly/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[173, 173], [428, 108], [706, 188], [203, 480], [113, 833], [323, 735], [706, 735]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1569,6 +1572,7 @@ const SONGS = [
   {"title":"ダ・カーポ ～第2ボタンの誓い～","originalArtist":"yozuca*","ver":"加藤恵（CV.安野希世乃）","file":"dai2-button","audio":"dai2-button.mp3","subs":"dai2-button.srt","fill":"assets/ref/timings/dai2-button.json","theme":"dai2Button","art":"dai2Button","lead":2,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"D.C.～ダ・カーポ～","kicker":"OP カバー","category":{"kind":"game","label":"D.C.～ダ・カーポ～"},"cast":[["dai2Button",0,"氷堂美智留","#7a62c4"],["dai2Button",1,"波島出海","#d06078"],["dai2Button",2,"加藤恵","#e23d4a"],["dai2Button",3,"霞ヶ丘詩羽","#c45a88"],["dai2Button",4,"安芸倫也","#4a7eb5"]]},
   {"title":"Rumbling hearts","originalArtist":"栗林みな実","ver":"霞ヶ丘詩羽（CV.茅野愛衣）","file":"rumbling-hearts","audio":"rumbling-hearts.mp3","subs":"rumbling-hearts.srt","fill":"assets/ref/timings/rumbling-hearts.json","theme":"rumblingHearts","art":"rumblingHearts","lead":3,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"君が望む永遠","kicker":"OP カバー","category":{"kind":"game","label":"君が望む永遠"},"cast":[["dai2Button",0,"氷堂美智留","#7a62c4"],["dai2Button",1,"波島出海","#d06078"],["dai2Button",2,"加藤恵","#e23d4a"],["dai2Button",3,"霞ヶ丘詩羽","#c45a88"],["dai2Button",4,"安芸倫也","#4a7eb5"]]},
   {"title":"季節を抱きしめて","originalArtist":"大藤史","ver":"加藤恵（CV.安野希世乃）","file":"kisetsu-wo-dakishimete","audio":"kisetsu-wo-dakishimete.mp3","subs":"kisetsu-wo-dakishimete.srt","fill":"assets/ref/timings/kisetsu-wo-dakishimete.json","theme":"kisetsuDakishimete","art":"kisetsuDakishimete","lead":2,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"季節を抱きしめて","kicker":"ED カバー","category":{"kind":"game","label":"季節を抱きしめて"},"cast":[["dai2Button",0,"氷堂美智留","#7a62c4"],["dai2Button",1,"波島出海","#d06078"],["dai2Button",2,"加藤恵","#e23d4a"],["dai2Button",3,"霞ヶ丘詩羽","#c45a88"],["dai2Button",4,"安芸倫也","#4a7eb5"]]},
+  {"title":"Fly","originalArtist":"中山愛梨沙","ver":"中山愛梨沙","file":"fly-revolution","audio":"fly-revolution.mp3","subs":"fly-revolution.srt","fill":"assets/ref/timings/fly-revolution.json","theme":"flyRevolution","art":"flyRevolution","lead":3,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"こみっくパーティーRevolution","tv":"こみっくパーティーRevolution","kicker":"OP","category":{"kind":"anime","label":"こみっくパーティー"},"cast":[["fly",0,"猪名川由宇","#5a78c8"],["fly",1,"御影すばる","#f0c040"],["fly",2,"大庭詠美","#3fae4a"],["fly",3,"高瀬瑞希","#c45a78"],["fly",4,"長谷部彩","#3a4a6a"],["fly",5,"塚本千紗","#8a5ad8"],["fly",6,"牧村南","#e05040"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1871,7 +1875,9 @@ const THEMES = {
   // Rumbling hearts／霞ヶ丘詩羽：夏日記憶的青空、餘溫與小小花火
   rumblingHearts: {sky: ['#16325c', '#6eb0e8', '#ffe1b0'], pastel: ['#fff8ef', '#e5f3ff'], accent: '#ffb03a', accent2: '#7ec8ff', cool: '#ff8eb8', deep: '#12243f', particle: 'spark'},
   // 季節を抱きしめて／加藤恵：四月的淡櫻、新風與離別前的青空
-  kisetsuDakishimete: {sky: ['#d4ecff', '#fff6f8', '#ffe0ea'], pastel: ['#fffafc', '#e8f6ff'], accent: '#ff8eb0', accent2: '#7ec8a0', cool: '#ffd6e4', deep: '#3a4a68', particle: 'petal'}
+  kisetsuDakishimete: {sky: ['#d4ecff', '#fff6f8', '#ffe0ea'], pastel: ['#fffafc', '#e8f6ff'], accent: '#ff8eb0', accent2: '#7ec8a0', cool: '#ffd6e4', deep: '#3a4a68', particle: 'petal'},
+  // Fly／中山愛梨沙：標誌的湖水藍、粉紅與橙黃，星芒
+  flyRevolution: {sky: ['#fff6ea', '#b7f0ff', '#ffe0f2'], pastel: ['#fffef8', '#e7fbff'], accent: '#3ec8e0', accent2: '#ff9a3c', cool: '#ff7eb3', deep: '#2a6a9a', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

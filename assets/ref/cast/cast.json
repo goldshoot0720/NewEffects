@@ -19471,5 +19471,112 @@
    ],
    "portrait": 1254
   }
+ ],
+ "fly": [
+  {
+   "name": "猪名川由宇",
+   "sheet": "fly/group.png",
+   "file": "fly-0.png",
+   "intact": true,
+   "w": 496,
+   "h": 496,
+   "headX": 230,
+   "headY": 230,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 1255
+  },
+  {
+   "name": "御影すばる",
+   "sheet": "fly/group.png",
+   "file": "fly-1.png",
+   "intact": true,
+   "w": 200,
+   "h": 344,
+   "headX": 74,
+   "headY": 144,
+   "source": [
+    248,
+    0
+   ],
+   "portrait": 1256
+  },
+  {
+   "name": "大庭詠美",
+   "sheet": "fly/group.png",
+   "file": "fly-2.png",
+   "intact": true,
+   "w": 330,
+   "h": 790,
+   "headX": 150,
+   "headY": 250,
+   "source": [
+    395,
+    0
+   ],
+   "portrait": 1257
+  },
+  {
+   "name": "高瀬瑞希",
+   "sheet": "fly/group.png",
+   "file": "fly-3.png",
+   "intact": true,
+   "w": 790,
+   "h": 364,
+   "headX": 270,
+   "headY": 140,
+   "source": [
+    0,
+    250
+   ],
+   "portrait": 1258
+  },
+  {
+   "name": "長谷部彩",
+   "sheet": "fly/group.png",
+   "file": "fly-4.png",
+   "intact": true,
+   "w": 336,
+   "h": 526,
+   "headX": 150,
+   "headY": 200,
+   "source": [
+    0,
+    455
+   ],
+   "portrait": 1259
+  },
+  {
+   "name": "塚本千紗",
+   "sheet": "fly/group.png",
+   "file": "fly-5.png",
+   "intact": true,
+   "w": 340,
+   "h": 540,
+   "headX": 94,
+   "headY": 84,
+   "source": [
+    168,
+    448
+   ],
+   "portrait": 1260
+  },
+  {
+   "name": "牧村南",
+   "sheet": "fly/group.png",
+   "file": "fly-6.png",
+   "intact": true,
+   "w": 490,
+   "h": 616,
+   "headX": 150,
+   "headY": 160,
+   "source": [
+    395,
+    410
+   ],
+   "portrait": 1261
+  }
  ]
 }

@@ -107,6 +107,7 @@ window.TrackSeconds = Object.freeze({
   "flag-wo-hatamekasero.mp3": 274.529542,
   "flirtflirt.mp3": 196.580146,
   "flop-around.mp3": 236.040979,
+  "fly-revolution.mp3": 231.573,
   "fukanzen-nensho.mp3": 244.586667,
   "fushigi-na-kimi.mp3": 184.145854,
   "gakkyu-iinchou.mp3": 271.267125,

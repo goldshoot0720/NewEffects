@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 419 個不同曲名、420 個可播放版本，總時長 27:16:38。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 420 個不同曲名、421 個可播放版本，總時長 27:20:30。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -417,9 +417,10 @@
 | 412 | [Dream in the sky](https://neweffects.vercel.app/pv.html?track=412) | 中山愛梨沙 |
 | 413 | [君のままで](https://neweffects.vercel.app/pv.html?track=413) | 元田恵美 |
 | 414 | [形の無い街を目指して](https://neweffects.vercel.app/pv.html?track=414) | Kaya |
-| 415 | [BROKEN GAMES](https://neweffects.vercel.app/pv.html?track=415) | FZMZ |
-| 416 | [恋わずらい](https://neweffects.vercel.app/pv.html?track=416) | 美崎しのぶ |
-| 417 | [Shuffle](https://neweffects.vercel.app/pv.html?track=417) | 羽竜メイ |
-| 418 | [ダ・カーポ ～第2ボタンの誓い～](https://neweffects.vercel.app/pv.html?track=418) | 加藤恵（CV.安野希世乃） |
-| 419 | [Rumbling hearts](https://neweffects.vercel.app/pv.html?track=419) | 霞ヶ丘詩羽（CV.茅野愛衣） |
-| 420 | [季節を抱きしめて](https://neweffects.vercel.app/pv.html?track=420) | 加藤恵（CV.安野希世乃） |
+| 415 | [Fly](https://neweffects.vercel.app/pv.html?track=415) | 中山愛梨沙 |
+| 416 | [BROKEN GAMES](https://neweffects.vercel.app/pv.html?track=416) | FZMZ |
+| 417 | [恋わずらい](https://neweffects.vercel.app/pv.html?track=417) | 美崎しのぶ |
+| 418 | [Shuffle](https://neweffects.vercel.app/pv.html?track=418) | 羽竜メイ |
+| 419 | [ダ・カーポ ～第2ボタンの誓い～](https://neweffects.vercel.app/pv.html?track=419) | 加藤恵（CV.安野希世乃） |
+| 420 | [Rumbling hearts](https://neweffects.vercel.app/pv.html?track=420) | 霞ヶ丘詩羽（CV.茅野愛衣） |
+| 421 | [季節を抱きしめて](https://neweffects.vercel.app/pv.html?track=421) | 加藤恵（CV.安野希世乃） |
