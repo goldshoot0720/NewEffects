@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 424 個不同曲名、425 個可播放版本，總時長 27:34:32。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 425 個不同曲名、426 個可播放版本，總時長 27:38:23。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -428,3 +428,4 @@
 | 423 | [スクランブル](https://neweffects.vercel.app/pv.html?track=423) | 堀江由衣 with UNSCANDAL |
 | 424 | [オンナのコ♡オトコのコ](https://neweffects.vercel.app/pv.html?track=424) | 小倉優子 |
 | 425 | [せんちめんたる じぇねれ〜しょん](https://neweffects.vercel.app/pv.html?track=425) | 時東ぁみ |
+| 426 | [？でわっしょい](https://neweffects.vercel.app/pv.html?track=426) | ゆの（阿澄佳奈）・宮子（水橋かおり）・ヒロ（後藤邑子）・沙英（新谷良子） |

@@ -19822,5 +19822,142 @@
    ],
    "portrait": 1277
   }
+ ],
+ "wasshoi": [
+  {
+   "name": "ゆの",
+   "sheet": "wasshoi/group.png",
+   "file": "wasshoi-0.png",
+   "intact": true,
+   "w": 680,
+   "h": 676,
+   "headX": 300,
+   "headY": 240,
+   "source": [
+    180,
+    380
+   ],
+   "portrait": 1278
+  },
+  {
+   "name": "宮子",
+   "sheet": "wasshoi/group.png",
+   "file": "wasshoi-1.png",
+   "intact": true,
+   "w": 560,
+   "h": 776,
+   "headX": 260,
+   "headY": 260,
+   "source": [
+    0,
+    330
+   ],
+   "portrait": 1279
+  },
+  {
+   "name": "ヒロ",
+   "sheet": "wasshoi/group.png",
+   "file": "wasshoi-2.png",
+   "intact": true,
+   "w": 540,
+   "h": 680,
+   "headX": 260,
+   "headY": 220,
+   "source": [
+    150,
+    180
+   ],
+   "portrait": 1280
+  },
+  {
+   "name": "沙英",
+   "sheet": "wasshoi/group.png",
+   "file": "wasshoi-3.png",
+   "intact": true,
+   "w": 320,
+   "h": 380,
+   "headX": 120,
+   "headY": 150,
+   "source": [
+    290,
+    40
+   ],
+   "portrait": 1281
+  },
+  {
+   "name": "なずな",
+   "sheet": "wasshoi/group.png",
+   "file": "wasshoi-4.png",
+   "intact": true,
+   "w": 400,
+   "h": 540,
+   "headX": 190,
+   "headY": 180,
+   "source": [
+    360,
+    250
+   ],
+   "portrait": 1282
+  },
+  {
+   "name": "夏目",
+   "sheet": "wasshoi/group.png",
+   "file": "wasshoi-5.png",
+   "intact": true,
+   "w": 380,
+   "h": 540,
+   "headX": 116,
+   "headY": 156,
+   "source": [
+    390,
+    90
+   ],
+   "portrait": 1283
+  },
+  {
+   "name": "吉野屋先生",
+   "sheet": "wasshoi/group.png",
+   "file": "wasshoi-6.png",
+   "intact": true,
+   "w": 460,
+   "h": 900,
+   "headX": 220,
+   "headY": 220,
+   "source": [
+    40,
+    70
+   ],
+   "portrait": 1284
+  },
+  {
+   "name": "校長先生",
+   "sheet": "wasshoi/group.png",
+   "file": "wasshoi-7.png",
+   "intact": true,
+   "w": 280,
+   "h": 840,
+   "headX": 110,
+   "headY": 180,
+   "source": [
+    0,
+    30
+   ],
+   "portrait": 1285
+  },
+  {
+   "name": "大家さん",
+   "sheet": "wasshoi/group.png",
+   "file": "wasshoi-8.png",
+   "intact": true,
+   "w": 380,
+   "h": 420,
+   "headX": 180,
+   "headY": 160,
+   "source": [
+    170,
+    40
+   ],
+   "portrait": 1286
+  }
  ]
 }

@@ -562,7 +562,10 @@ const ARTS = {
     faces: [[225, 600], [233, 315], [510, 405], [706, 705], [405, 195], [578, 113], [623, 63], [698, 158]]},
   // せんちめんたる じぇねれ〜しょん／時東ぁみ（TVアニメ スクールランブル 二学期 OP）：二學期主視覺，右側標題與黑板留在畫面上
   senchimental: {src: 'assets/ref/nigakki/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[495, 420], [173, 615], [721, 585], [383, 150], [203, 75], [525, 72], [706, 285], [646, 98]]}
+    faces: [[495, 420], [173, 615], [721, 585], [383, 150], [203, 75], [525, 72], [706, 285], [646, 98]]},
+  // ？でわっしょい／ひだまりスケッチ×365 OP：使用者提供的主視覺，右側標題留在畫面上
+  wasshoi: {src: 'assets/ref/wasshoi/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[495, 750], [195, 690], [420, 435], [525, 172], [683, 510], [673, 252], [225, 270], [83, 180], [390, 180]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1589,6 +1592,7 @@ const SONGS = [
   {"title":"スクランブル","originalArtist":"堀江由衣 with UNSCANDAL","ver":"堀江由衣 with UNSCANDAL","file":"scramble","audio":"scramble.mp3","subs":"scramble.srt","fill":"assets/ref/timings/scramble.json","theme":"scramble","art":"scramble","lead":3,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"スクールランブル","tv":"スクールランブル","kicker":"OP","category":{"kind":"anime","label":"スクールランブル"},"cast":[["scramble",0,"塚本天満","#e23a4a"],["scramble",1,"烏丸大路","#4a6a9a"],["scramble",2,"周防美琴","#3a4a9a"],["scramble",3,"沢近愛理","#e8a030"],["scramble",4,"塚本八雲","#6a6a8a"],["scramble",5,"花井春樹","#c8d060"],["scramble",6,"高野晶","#3a8a4a"],["scramble",7,"播磨拳児","#1a1a1a"]]},
   {"title":"オンナのコ♡オトコのコ","originalArtist":"小倉優子","ver":"小倉優子","file":"onna-otoko","audio":"onna-otoko.mp3","subs":"onna-otoko.srt","fill":"assets/ref/timings/onna-otoko.json","theme":"onnaOtoko","art":"onnaOtoko","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"スクールランブル","tv":"スクールランブル","kicker":"ED","category":{"kind":"anime","label":"スクールランブル"},"cast":[["scramble",0,"塚本天満","#e23a4a"],["scramble",1,"烏丸大路","#4a6a9a"],["scramble",2,"周防美琴","#3a4a9a"],["scramble",3,"沢近愛理","#e8a030"],["scramble",4,"塚本八雲","#6a6a8a"],["scramble",5,"花井春樹","#c8d060"],["scramble",6,"高野晶","#3a8a4a"],["scramble",7,"播磨拳児","#1a1a1a"]]},
   {"title":"せんちめんたる じぇねれ〜しょん","originalArtist":"時東ぁみ","ver":"時東ぁみ","file":"senchimental","audio":"senchimental.mp3","subs":"senchimental.srt","fill":"assets/ref/timings/senchimental.json","theme":"senchimental","art":"senchimental","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"スクールランブル 二学期","tv":"スクールランブル 二学期","kicker":"OP","category":{"kind":"anime","label":"スクールランブル"},"cast":[["nigakki",0,"塚本天満","#e23a4a"],["nigakki",1,"沢近愛理","#e8a030"],["nigakki",2,"周防美琴","#3a4a9a"],["nigakki",3,"播磨拳児","#1a1a1a"],["nigakki",4,"烏丸大路","#4a6a9a"],["nigakki",5,"花井春樹","#c8d060"],["nigakki",6,"高野晶","#3a8a4a"],["nigakki",7,"塚本八雲","#6a6a8a"]]},
+  {"title":"？でわっしょい","originalArtist":"ゆの（阿澄佳奈）・宮子（水橋かおり）・ヒロ（後藤邑子）・沙英（新谷良子）","ver":"ゆの（阿澄佳奈）・宮子（水橋かおり）・ヒロ（後藤邑子）・沙英（新谷良子）","file":"wasshoi","audio":"wasshoi.mp3","subs":"wasshoi.srt","fill":"assets/ref/timings/wasshoi.json","theme":"wasshoi","art":"wasshoi","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"ひだまりスケッチ×365","tv":"ひだまりスケッチ×365","kicker":"OP","category":{"kind":"anime","label":"ひだまりスケッチ"},"cast":[["wasshoi",0,"ゆの","#e8b45a"],["wasshoi",1,"宮子","#f0d24a"],["wasshoi",2,"ヒロ","#4a4a9a"],["wasshoi",3,"沙英","#3ec0c8"],["wasshoi",4,"なずな","#f0a0b8"],["wasshoi",5,"夏目","#4060c0"],["wasshoi",6,"吉野屋先生","#1a8a4a"],["wasshoi",7,"校長先生","#d0c0a0"],["wasshoi",8,"大家さん","#a08060"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1901,7 +1905,9 @@ const THEMES = {
   // オンナのコ♡オトコのコ／小倉優子：心形的粉與標誌的藍
   onnaOtoko: {sky: ['#fff0f6', '#ffe0ec', '#e7f3ff'], pastel: ['#fffafc', '#ffe8f2'], accent: '#ff4d8d', accent2: '#3a86e0', cool: '#ffd23a', deep: '#6a3058', particle: 'petal'},
   // せんちめんたる じぇねれ〜しょん／時東ぁみ：標誌的紅藍與二學期黑板的綠
-  senchimental: {sky: ['#e8f6ff', '#fff8f4', '#e5f6df'], pastel: ['#fffaf8', '#eef8e8'], accent: '#e10600', accent2: '#2f7fe0', cool: '#3c9a48', deep: '#1e4030', particle: 'spark'}
+  senchimental: {sky: ['#e8f6ff', '#fff8f4', '#e5f6df'], pastel: ['#fffaf8', '#eef8e8'], accent: '#e10600', accent2: '#2f7fe0', cool: '#3c9a48', deep: '#1e4030', particle: 'spark'},
+  // ？でわっしょい：向陽的黃、草坪的綠與天空的藍
+  wasshoi: {sky: ['#b7e4ff', '#fff6d8', '#e7f6c8'], pastel: ['#fffdf6', '#eef8d8'], accent: '#e07020', accent2: '#f0c040', cool: '#7ec8f0', deep: '#3a6a30', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];
