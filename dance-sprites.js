@@ -226,7 +226,17 @@
     // できるかなって☆☆☆：ひだまりスケッチ×☆☆☆ OP 主視覺的ゆの與宮子
     dekiruKanatte: {sheet: 'dekiruKanatte', idx: [0, 1]},
     // おーぷん☆きゃんばす：ひだまりスケッチ×ハニカム OP 主視覺的六人
-    openCanvas: {sheet: 'openCanvas', idx: [0, 1, 2, 3, 4, 5]}
+    openCanvas: {sheet: 'openCanvas', idx: [0, 1, 2, 3, 4, 5]},
+    happyShiny: {sheet: 'happyShiny', idx: [0, 1, 2, 3, 4]},
+    mugendai: {sheet: 'mugendai', idx: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]},
+    hydrangea: {sheet: 'hydrangea', idx: [0, 1]},
+    buzzEveryday: {sheet: 'buzzEveryday', idx: [0, 1, 2, 3, 4]},
+    riseUpDream: {sheet: 'riseUpDream', idx: [0, 1, 2]},
+    linkDoll: {sheet: 'linkDoll', idx: [0, 1, 2, 3, 4, 5]},
+    aozora: {sheet: 'aozora', idx: [0]},
+    nanimonaki: {sheet: 'nanimonaki', idx: [0]},
+    yagakimi: {sheet: 'yagakimi', idx: [0, 1]},
+    sweetMagic: {sheet: 'sweetMagic', idx: [0]}
   };
   const actors = Object.fromEntries(Object.keys(SETS).map(name=>[name,[]]));
   let active = 'best4u';

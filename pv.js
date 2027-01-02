@@ -574,7 +574,43 @@ const ARTS = {
     faces: [[233, 338], [623, 450]]},
   // おーぷん☆きゃんばす／ひだまりスケッチ×ハニカム OP：ハニカム主視覺，右側標題留在畫面上
   openCanvas: {src: 'assets/ref/opencanvas/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[348, 449], [159, 183], [502, 193], [323, 172], [527, 470], [200, 600]]}
+    faces: [[348, 449], [159, 183], [502, 193], [323, 172], [527, 470], [200, 600]]},
+  // インフィニット／岡咲美保
+  infinite: {src: 'assets/ref/infinite/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[900, 420], [700, 430], [1100, 430]]},
+  // 全力Challenger／RISE
+  zenryokuChallenger: {src: 'assets/ref/zenryoku-challenger/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[960, 420], [760, 430], [1160, 430]]},
+  // Happy Shiny Stories／RISE
+  happyShiny: {src: 'assets/ref/happy-shiny-stories/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[528, 417], [741, 447], [999, 414], [1173, 402], [1368, 417]]},
+  // 無限大の魔法／ミシェル・イェーガー（CV.市ノ瀬加那）
+  mugendai: {src: 'assets/ref/mugendai-mahou/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[854, 465], [634, 180], [854, 180], [634, 465]]},
+  // Hydrangea／Snow Wolf
+  hydrangea: {src: 'assets/ref/hydrangea/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[1122, 672], [792, 252]]},
+  // Buzz Everyday／May-Bee
+  buzzEveryday: {src: 'assets/ref/buzz-everyday/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[630, 645], [975, 420], [1260, 600], [645, 210], [1260, 180]]},
+  // スイートマジック (Original Version)／ろん
+  sweetMagic: {src: 'assets/ref/sweet-magic/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[870, 270]]},
+  // Rise up Dream／RISE
+  riseUpDream: {src: 'assets/ref/rise-up-dream/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[960, 375], [585, 420], [1335, 420]]},
+  // Dreaming Soda／LINK@Doll
+  linkDoll: {src: 'assets/ref/dreaming-soda/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[525, 315], [682, 315], [840, 330], [982, 360], [1125, 330], [1320, 315]]},
+  // 青空に逢えるよ／葉山陽和（CV.野口瑠璃子）
+  aozora: {src: 'assets/ref/aozora/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[1005, 225]]},
+  // 名もなき花／葉山陽和（CV.野口瑠璃子）
+  nanimonaki: {src: 'assets/ref/nanimonaki-hana/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[795, 240]]},
+  // 好き、以外の言葉で／小糸侑（CV.高田憂希）・七海燈子（CV.寿美菜子）
+  yagakimi: {src: 'assets/ref/suki-igai/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[765, 270], [1125, 255]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1605,6 +1641,19 @@ const SONGS = [
   {"title":"さくらさくら咲く ～あの日君を待つ 空と同じで～","originalArtist":"marble","ver":"marble","file":"sakura-saku","audio":"sakura-saku.mp3","subs":"sakura-saku.srt","fill":"assets/ref/timings/sakura-saku.json","theme":"sakuraSaku","art":"sakuraSaku","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"ひだまりスケッチ×☆☆☆","tv":"ひだまりスケッチ×☆☆☆","kicker":"ED","category":{"kind":"anime","label":"ひだまりスケッチ"},"cast":[["sakuraSaku",0,"ゆの","#e8b45a"],["sakuraSaku",1,"宮子","#f0d24a"]]},
   {"title":"できるかなって☆☆☆","originalArtist":"ゆの（阿澄佳奈）・宮子（水橋かおり）・ヒロ（後藤邑子）・沙英（新谷良子）","ver":"ゆの（阿澄佳奈）・宮子（水橋かおり）・ヒロ（後藤邑子）・沙英（新谷良子）","file":"dekirukanatte","audio":"dekirukanatte.mp3","subs":"dekirukanatte.srt","fill":"assets/ref/timings/dekirukanatte.json","theme":"dekiruKanatte","art":"dekiruKanatte","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"ひだまりスケッチ×☆☆☆","tv":"ひだまりスケッチ×☆☆☆","kicker":"OP","category":{"kind":"anime","label":"ひだまりスケッチ"},"cast":[["dekiruKanatte",0,"ゆの","#e8b45a"],["dekiruKanatte",1,"宮子","#f0d24a"]]},
   {"title":"おーぷん☆きゃんばす","originalArtist":"ゆの（阿澄佳奈）・宮子（水橋かおり）・ヒロ（後藤邑子）・沙英（新谷良子）・乃莉（原田ひとみ）・なずな（小見川千明）","ver":"ゆの（阿澄佳奈）・宮子（水橋かおり）・ヒロ（後藤邑子）・沙英（新谷良子）・乃莉（原田ひとみ）・なずな（小見川千明）","file":"opencanvas","audio":"opencanvas.mp3","subs":"opencanvas.srt","fill":"assets/ref/timings/opencanvas.json","theme":"openCanvas","art":"openCanvas","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"ひだまりスケッチ×ハニカム","tv":"ひだまりスケッチ×ハニカム","kicker":"OP","category":{"kind":"anime","label":"ひだまりスケッチ"},"cast":[["openCanvas",0,"ゆの","#e8b45a"],["openCanvas",1,"宮子","#f0d24a"],["openCanvas",2,"ヒロ","#e07090"],["openCanvas",3,"沙英","#6a5a9a"],["openCanvas",4,"乃莉","#4a90c8"],["openCanvas",5,"なずな","#d8c8b0"]]},
+  {"title":"インフィニット","originalArtist":"岡咲美保","ver":"岡咲美保","file":"infinite","audio":"infinite.mp3","subs":"infinite.srt","fill":"assets/ref/timings/infinite.json","theme":"infinite","art":"infinite","lead":0,"noBike":true,"photoAspect":1.7777777777777777,"featureVocals":true,"outroMontage":true,"series":"Extreme Hearts","tv":"Extreme Hearts","kicker":"OP","category":{"kind":"anime","label":"Extreme Hearts"},"cast":[["casual",2,"小鷹咲希","#3cc39a"],["casual",1,"葉山陽和","#ee5b97"],["casual",0,"前原純華","#2ba6e1"],["casual",3,"橘雪乃","#8d6ad6"],["casual",4,"小日向理瀬","#f6a531"]]},
+  {"title":"全力Challenger","originalArtist":"RISE","ver":"RISE","file":"zenryoku-challenger","audio":"zenryoku-challenger.mp3","subs":"zenryoku-challenger.srt","fill":"assets/ref/timings/zenryoku-challenger.json","theme":"zenryokuChallenger","art":"zenryokuChallenger","lead":2,"noBike":true,"photoAspect":1.7777777777777777,"featureVocals":true,"outroMontage":true,"series":"Extreme Hearts","tv":"Extreme Hearts","kicker":"キャラクターソング","category":{"kind":"anime","label":"Extreme Hearts"},"cast":[["idol",0,"小日向理瀬","#f6a531"],["idol",1,"前原純華","#2ba6e1"],["idol",2,"葉山陽和","#ee5b97"],["idol",3,"小鷹咲希","#3cc39a"],["idol",4,"橘雪乃","#8d6ad6"]]},
+  {"title":"Happy Shiny Stories","originalArtist":"RISE","ver":"RISE","file":"happy-shiny-stories","audio":"happy-shiny-stories.mp3","subs":"happy-shiny-stories.srt","fill":"assets/ref/timings/happy-shiny-stories.json","theme":"happyShiny","art":"happyShiny","lead":0,"noBike":true,"photoAspect":1.7777777777777777,"featureVocals":true,"outroMontage":true,"series":"Extreme Hearts","tv":"Extreme Hearts","kicker":"キャラクターソング","category":{"kind":"anime","label":"Extreme Hearts"},"cast":[["happyShiny",0,"葉山陽和","#ee5b97"],["happyShiny",1,"小鷹咲希","#3cc39a"],["happyShiny",2,"前原純華","#2ba6e1"],["happyShiny",3,"橘雪乃","#8d6ad6"],["happyShiny",4,"小日向理瀬","#f6a531"]]},
+  {"title":"無限大の魔法","originalArtist":"ミシェル・イェーガー（CV.市ノ瀬加那）","ver":"ミシェル・イェーガー（CV.市ノ瀬加那）","file":"mugendai-mahou","audio":"mugendai-mahou.mp3","subs":"mugendai-mahou.srt","fill":"assets/ref/timings/mugendai-mahou.json","theme":"mugendai","art":"mugendai","lead":0,"noBike":true,"photoAspect":1.7777777777777777,"featureVocals":true,"outroMontage":true,"series":"Extreme Hearts","tv":"Extreme Hearts","kicker":"キャラクターソング ソロver.","category":{"kind":"anime","label":"Extreme Hearts"},"cast":[["mugendai",5,"ミシェル・イェーガー","#d2c8cf"],["mugendai",0,"前原純華","#2ba6e1"],["mugendai",1,"葉山陽和","#ee5b97"],["mugendai",4,"小鷹咲希","#3cc39a"]]},
+  {"title":"Hydrangea","originalArtist":"Snow Wolf","ver":"Snow Wolf","file":"hydrangea","audio":"hydrangea.mp3","subs":"hydrangea.srt","fill":"assets/ref/timings/hydrangea.json","theme":"hydrangea","art":"hydrangea","lead":0,"noBike":true,"photoAspect":1.7777777777777777,"featureVocals":true,"outroMontage":true,"series":"Extreme Hearts","tv":"Extreme Hearts","kicker":"キャラクターソング","category":{"kind":"anime","label":"Extreme Hearts"},"cast":[["hydrangea",0,"ミシェル・イェーガー","#d2c8cf"],["hydrangea",1,"アシュリー・ヴァンクロフト","#9b85ce"]]},
+  {"title":"Buzz Everyday","originalArtist":"May-Bee","ver":"May-Bee","file":"buzz-everyday","audio":"buzz-everyday.mp3","subs":"buzz-everyday.srt","fill":"assets/ref/timings/buzz-everyday.json","theme":"buzzEveryday","art":"buzzEveryday","lead":0,"noBike":true,"photoAspect":1.7777777777777777,"featureVocals":true,"outroMontage":true,"series":"Extreme Hearts","tv":"Extreme Hearts","kicker":"キャラクターソング","category":{"kind":"anime","label":"Extreme Hearts"},"cast":[["buzzEveryday",0,"桜井羽月","#e0524f"],["buzzEveryday",1,"御社智","#f0c23a"],["buzzEveryday",2,"末宗祐里子","#f4a6b8"],["buzzEveryday",3,"本田千尋","#2ba6e1"],["buzzEveryday",4,"ティーナ・メルキース","#79c5a3"]]},
+  {"title":"スイートマジック (Original Version)","originalArtist":"ろん","ver":"ろん","file":"sweet-magic","audio":"sweet-magic.mp3","subs":"sweet-magic.srt","fill":"assets/ref/timings/sweet-magic.json","theme":"sweetMagic","art":"sweetMagic","lead":0,"noBike":true,"photoAspect":1.7777777777777777,"featureVocals":true,"outroMontage":true,"series":"ろん","tv":"ろん","kicker":"Original Version","category":{"kind":"artist","label":"ろん"},"cast":[["sweetMagic",0,"ろん","#f0a0b8"]]},
+  {"title":"Rise up Dream","originalArtist":"RISE","ver":"RISE","file":"rise-up-dream","audio":"rise-up-dream.mp3","subs":"rise-up-dream.srt","fill":"assets/ref/timings/rise-up-dream.json","theme":"riseUpDream","art":"riseUpDream","lead":0,"noBike":true,"photoAspect":1.7777777777777777,"featureVocals":true,"outroMontage":true,"series":"Extreme Hearts","tv":"Extreme Hearts","kicker":"挿入歌","category":{"kind":"anime","label":"Extreme Hearts"},"cast":[["riseUpDream",1,"葉山陽和","#ee5b97"],["riseUpDream",0,"小鷹咲希","#3cc39a"],["riseUpDream",2,"前原純華","#2ba6e1"]]},
+  {"title":"Dreaming Soda","originalArtist":"LINK@Doll","ver":"LINK@Doll","file":"dreaming-soda","audio":"dreaming-soda.mp3","subs":"dreaming-soda.srt","fill":"assets/ref/timings/dreaming-soda.json","theme":"linkDoll","art":"linkDoll","lead":0,"noBike":true,"photoAspect":1.7777777777777777,"featureVocals":true,"outroMontage":true,"series":"Extreme Hearts","tv":"Extreme Hearts","kicker":"挿入歌","category":{"kind":"anime","label":"Extreme Hearts"},"cast":[["linkDoll",0,"綾辻舞花","#f0a0c0"],["linkDoll",1,"宮本椎奈","#7a8ad0"],["linkDoll",2,"内海雫","#e0b070"],["linkDoll",3,"相庭琴音","#d08090"],["linkDoll",4,"エマ・ベイリー","#f0a070"],["linkDoll",5,"花見沢杏奈","#f0d060"]]},
+  {"title":"青空に逢えるよ","originalArtist":"葉山陽和（CV.野口瑠璃子）","ver":"葉山陽和（CV.野口瑠璃子）","file":"aozora","audio":"aozora.mp3","subs":"aozora.srt","fill":"assets/ref/timings/aozora.json","theme":"aozora","art":"aozora","lead":0,"noBike":true,"photoAspect":1.7777777777777777,"featureVocals":true,"outroMontage":true,"series":"Extreme Hearts","tv":"Extreme Hearts","kicker":"ソロ","category":{"kind":"anime","label":"Extreme Hearts"},"cast":[["aozora",0,"葉山陽和","#ee5b97"]]},
+  {"title":"名もなき花","originalArtist":"葉山陽和（CV.野口瑠璃子）","ver":"葉山陽和（CV.野口瑠璃子）","file":"nanimonaki-hana","audio":"nanimonaki-hana.mp3","subs":"nanimonaki-hana.srt","fill":"assets/ref/timings/nanimonaki-hana.json","theme":"nanimonaki","art":"nanimonaki","lead":0,"noBike":true,"photoAspect":1.7777777777777777,"featureVocals":true,"outroMontage":true,"series":"Extreme Hearts","tv":"Extreme Hearts","kicker":"ソロ","category":{"kind":"anime","label":"Extreme Hearts"},"cast":[["nanimonaki",0,"葉山陽和","#ee5b97"]]},
+  {"title":"好き、以外の言葉で","originalArtist":"小糸侑（CV.高田憂希）・七海燈子（CV.寿美菜子）","ver":"小糸侑（CV.高田憂希）・七海燈子（CV.寿美菜子）","file":"suki-igai","audio":"suki-igai.mp3","subs":"suki-igai.srt","fill":"assets/ref/timings/suki-igai.json","theme":"yagakimi","art":"yagakimi","lead":0,"noBike":true,"photoAspect":1.7777777777777777,"featureVocals":true,"outroMontage":true,"series":"やがて君になる","tv":"やがて君になる","kicker":"挿入歌","category":{"kind":"anime","label":"やがて君になる"},"cast":[["yagakimi",0,"小糸侑","#f0a0b8"],["yagakimi",1,"七海燈子","#d07090"]]},
+  {"title":"hectopascal","originalArtist":"小糸侑（CV.高田憂希）・七海燈子（CV.寿美菜子）","ver":"小糸侑（CV.高田憂希）・七海燈子（CV.寿美菜子）","file":"hectopascal","audio":"hectopascal.mp3","subs":"hectopascal.srt","fill":"assets/ref/timings/hectopascal.json","theme":"yagakimi","art":"yagakimi","lead":0,"noBike":true,"photoAspect":1.7777777777777777,"featureVocals":true,"outroMontage":true,"series":"やがて君になる","tv":"やがて君になる","kicker":"ED","category":{"kind":"anime","label":"やがて君になる"},"cast":[["yagakimi",0,"小糸侑","#f0a0b8"],["yagakimi",1,"七海燈子","#d07090"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1925,7 +1974,31 @@ const THEMES = {
   // できるかなって☆☆☆：早晨淋浴的天藍、向日葵黃與畫布的暖白
   dekiruKanatte: {sky: ['#c8ecff', '#fff6d0', '#ffe8a8'], pastel: ['#fffdf6', '#eef8ff'], accent: '#f0a020', accent2: '#ff7aa8', cool: '#7ec8f0', deep: '#3a5a78', particle: 'spark'},
   // おーぷん☆きゃんばす：晴空的藍、制服的紅與畫布的暖白
-  openCanvas: {sky: ['#b7e4ff', '#fff8f0', '#ffe4d0'], pastel: ['#fffdf8', '#eef8ff'], accent: '#e07030', accent2: '#e05060', cool: '#7ec8f0', deep: '#3a5a40', particle: 'spark'}
+  openCanvas: {sky: ['#b7e4ff', '#fff8f0', '#ffe4d0'], pastel: ['#fffdf8', '#eef8ff'], accent: '#e07030', accent2: '#e05060', cool: '#7ec8f0', deep: '#3a5a40', particle: 'spark'},
+  // インフィニット：跑道的藍與起飛前的金
+  infinite: {sky:['#163a6b','#3d7ec4','#f2c56b'], pastel:['#f4f8ff','#fff4d8'], accent:'#f0b429', accent2:'#4aa3e0', cool:'#8fd0ff', deep:'#12243f', particle:'spark'},
+  // 全力Challenger：跑道藍與挑戰的橙
+  zenryokuChallenger: {sky:['#12325c','#2f78c0','#f0a24a'], pastel:['#f3f8ff','#fff1dc'], accent:'#f08a2a', accent2:'#3d8fd6', cool:'#8fd0ff', deep:'#10243f', particle:'spark'},
+  // Happy Shiny Stories：舞台藍與偶像粉
+  happyShiny: {sky:['#1a3f8a','#3d78d8','#f0c0d8'], pastel:['#f7fbff','#ffeaf2'], accent:'#ff7aa8', accent2:'#4a86e0', cool:'#9ad4ff', deep:'#14284f', particle:'spark'},
+  // 無限大の魔法：角色卡的藍與白
+  mugendai: {sky:['#4a78b8','#8eb4e0','#f4f7ff'], pastel:['#f8fbff','#eef4ff'], accent:'#6a90d0', accent2:'#e07090', cool:'#b7d4f4', deep:'#243656', particle:'spark'},
+  // Hydrangea：雨後的灰與白
+  hydrangea: {sky:['#2a3038','#6a7380','#d8dde4'], pastel:['#f7f8fa','#eef1f4'], accent:'#c8d0d8', accent2:'#8a94a4', cool:'#b8c4d0', deep:'#1c2228', particle:'spark'},
+  // Buzz Everyday：蜂色的黃與晴空
+  buzzEveryday: {sky:['#f0a020','#f0d24a','#7ad0f0'], pastel:['#fff8e8','#eef8ff'], accent:'#f0a020', accent2:'#3cb4e0', cool:'#8fd8f4', deep:'#3a3018', particle:'spark'},
+  // スイートマジック：菓子的粉與奶油黃
+  sweetMagic: {sky:['#f4c0d4','#f8d8e4','#fff6e8'], pastel:['#fffafc','#fff4e8'], accent:'#f07098', accent2:'#f0c040', cool:'#f4d0dc', deep:'#6a3048', particle:'spark'},
+  // Rise up Dream：斜紋的藍與粉
+  riseUpDream: {sky:['#d8ecff','#f4f7ff','#ffe8f0'], pastel:['#ffffff','#f4f8ff'], accent:'#4a86e0', accent2:'#f0a0c0', cool:'#9ad4ff', deep:'#243656', particle:'spark'},
+  // Dreaming Soda：汽水粉與天藍
+  linkDoll: {sky:['#f4b8d0','#f8d0e0','#fff4f8'], pastel:['#fffafc','#ffeef4'], accent:'#f06098', accent2:'#5ab0e0', cool:'#f4c0d8', deep:'#6a3050', particle:'spark'},
+  // 青空に逢えるよ：森林的綠與晴空藍
+  aozora: {sky:['#1f6a38','#4aa05a','#d8f0c8'], pastel:['#f4fff0','#e8f8e0'], accent:'#3d8fd6', accent2:'#f0c040', cool:'#8fd0ff', deep:'#163820', particle:'spark'},
+  // 名もなき花：晴空藍與制服的深色
+  nanimonaki: {sky:['#4a90d0','#8ec4f0','#f4fbff'], pastel:['#f8fcff','#eef6ff'], accent:'#3d78c0', accent2:'#f0c040', cool:'#b7dcff', deep:'#1c3a5c', particle:'petal'},
+  // 好き、以外の言葉で：夜空的藍與月光黃
+  yagakimi: {sky:['#1a2458','#3a4a98','#f0c0d0'], pastel:['#f8f6ff','#ffeef4'], accent:'#f0c040', accent2:'#f080a8', cool:'#8aa0e0', deep:'#14183a', particle:'star'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

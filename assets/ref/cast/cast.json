@@ -20115,5 +20115,595 @@
    ],
    "portrait": 1296
   }
+ ],
+ "aozora": [
+  {
+   "name": "葉山陽和",
+   "sheet": "aozora/group.png",
+   "file": "aozora-0.png",
+   "intact": true,
+   "w": 1320,
+   "h": 1740,
+   "headX": 630,
+   "headY": 330,
+   "source": [
+    180,
+    40
+   ],
+   "portrait": 1297
+  }
+ ],
+ "buzzEveryday": [
+  {
+   "name": "桜井羽月",
+   "sheet": "buzz-everyday/group.png",
+   "file": "buzzEveryday-0.png",
+   "intact": true,
+   "w": 780,
+   "h": 1200,
+   "headX": 360,
+   "headY": 390,
+   "source": [
+    20,
+    300
+   ],
+   "portrait": 1298
+  },
+  {
+   "name": "御社智",
+   "sheet": "buzz-everyday/group.png",
+   "file": "buzzEveryday-1.png",
+   "intact": true,
+   "w": 750,
+   "h": 1140,
+   "headX": 360,
+   "headY": 300,
+   "source": [
+    250,
+    180
+   ],
+   "portrait": 1299
+  },
+  {
+   "name": "末宗祐里子",
+   "sheet": "buzz-everyday/group.png",
+   "file": "buzzEveryday-2.png",
+   "intact": true,
+   "w": 810,
+   "h": 1260,
+   "headX": 390,
+   "headY": 360,
+   "source": [
+    430,
+    280
+   ],
+   "portrait": 1300
+  },
+  {
+   "name": "本田千尋",
+   "sheet": "buzz-everyday/group.png",
+   "file": "buzzEveryday-3.png",
+   "intact": true,
+   "w": 720,
+   "h": 900,
+   "headX": 330,
+   "headY": 300,
+   "source": [
+    40,
+    40
+   ],
+   "portrait": 1301
+  },
+  {
+   "name": "ティーナ・メルキース",
+   "sheet": "buzz-everyday/group.png",
+   "file": "buzzEveryday-4.png",
+   "intact": true,
+   "w": 810,
+   "h": 900,
+   "headX": 390,
+   "headY": 300,
+   "source": [
+    430,
+    20
+   ],
+   "portrait": 1302
+  }
+ ],
+ "happyShiny": [
+  {
+   "name": "葉山陽和",
+   "sheet": "happy-shiny-stories/group.png",
+   "file": "happyShiny-0.png",
+   "intact": true,
+   "w": 510,
+   "h": 1110,
+   "headX": 216,
+   "headY": 264,
+   "source": [
+    0,
+    190
+   ],
+   "portrait": 1303
+  },
+  {
+   "name": "小鷹咲希",
+   "sheet": "happy-shiny-stories/group.png",
+   "file": "happyShiny-1.png",
+   "intact": true,
+   "w": 570,
+   "h": 1080,
+   "headX": 282,
+   "headY": 294,
+   "source": [
+    120,
+    200
+   ],
+   "portrait": 1304
+  },
+  {
+   "name": "前原純華",
+   "sheet": "happy-shiny-stories/group.png",
+   "file": "happyShiny-2.png",
+   "intact": true,
+   "w": 570,
+   "h": 1140,
+   "headX": 318,
+   "headY": 288,
+   "source": [
+    280,
+    180
+   ],
+   "portrait": 1305
+  },
+  {
+   "name": "橘雪乃",
+   "sheet": "happy-shiny-stories/group.png",
+   "file": "happyShiny-3.png",
+   "intact": true,
+   "w": 540,
+   "h": 1200,
+   "headX": 216,
+   "headY": 324,
+   "source": [
+    430,
+    160
+   ],
+   "portrait": 1306
+  },
+  {
+   "name": "小日向理瀬",
+   "sheet": "happy-shiny-stories/group.png",
+   "file": "happyShiny-4.png",
+   "intact": true,
+   "w": 525,
+   "h": 1170,
+   "headX": 261,
+   "headY": 324,
+   "source": [
+    545,
+    170
+   ],
+   "portrait": 1307
+  }
+ ],
+ "hydrangea": [
+  {
+   "name": "ミシェル・イェーガー",
+   "sheet": "hydrangea/group.png",
+   "file": "hydrangea-0.png",
+   "intact": true,
+   "w": 1560,
+   "h": 990,
+   "headX": 864,
+   "headY": 264,
+   "source": [
+    180,
+    360
+   ],
+   "portrait": 1308
+  },
+  {
+   "name": "アシュリー・ヴァンクロフト",
+   "sheet": "hydrangea/group.png",
+   "file": "hydrangea-1.png",
+   "intact": true,
+   "w": 1560,
+   "h": 1080,
+   "headX": 624,
+   "headY": 384,
+   "source": [
+    40,
+    40
+   ],
+   "portrait": 1309
+  }
+ ],
+ "linkDoll": [
+  {
+   "name": "綾辻舞花",
+   "sheet": "dreaming-soda/group.png",
+   "file": "linkDoll-0.png",
+   "intact": true,
+   "w": 480,
+   "h": 870,
+   "headX": 210,
+   "headY": 210,
+   "source": [
+    0,
+    140
+   ],
+   "portrait": 1310
+  },
+  {
+   "name": "宮本椎奈",
+   "sheet": "dreaming-soda/group.png",
+   "file": "linkDoll-1.png",
+   "intact": true,
+   "w": 420,
+   "h": 870,
+   "headX": 195,
+   "headY": 210,
+   "source": [
+    110,
+    140
+   ],
+   "portrait": 1311
+  },
+  {
+   "name": "内海雫",
+   "sheet": "dreaming-soda/group.png",
+   "file": "linkDoll-2.png",
+   "intact": true,
+   "w": 390,
+   "h": 840,
+   "headX": 180,
+   "headY": 210,
+   "source": [
+    220,
+    150
+   ],
+   "portrait": 1312
+  },
+  {
+   "name": "相庭琴音",
+   "sheet": "dreaming-soda/group.png",
+   "file": "linkDoll-3.png",
+   "intact": true,
+   "w": 360,
+   "h": 810,
+   "headX": 165,
+   "headY": 210,
+   "source": [
+    320,
+    170
+   ],
+   "portrait": 1313
+  },
+  {
+   "name": "エマ・ベイリー",
+   "sheet": "dreaming-soda/group.png",
+   "file": "linkDoll-4.png",
+   "intact": true,
+   "w": 390,
+   "h": 840,
+   "headX": 180,
+   "headY": 210,
+   "source": [
+    410,
+    150
+   ],
+   "portrait": 1314
+  },
+  {
+   "name": "花見沢杏奈",
+   "sheet": "dreaming-soda/group.png",
+   "file": "linkDoll-5.png",
+   "intact": true,
+   "w": 540,
+   "h": 900,
+   "headX": 240,
+   "headY": 240,
+   "source": [
+    520,
+    130
+   ],
+   "portrait": 1315
+  }
+ ],
+ "mugendai": [
+  {
+   "name": "前原純華",
+   "sheet": "mugendai-mahou/group.png",
+   "file": "mugendai-0.png",
+   "intact": true,
+   "w": 438,
+   "h": 582,
+   "headX": 219,
+   "headY": 228,
+   "source": [
+    70,
+    44
+   ],
+   "portrait": 1316
+  },
+  {
+   "name": "葉山陽和",
+   "sheet": "mugendai-mahou/group.png",
+   "file": "mugendai-1.png",
+   "intact": true,
+   "w": 438,
+   "h": 582,
+   "headX": 219,
+   "headY": 228,
+   "source": [
+    216,
+    44
+   ],
+   "portrait": 1317
+  },
+  {
+   "name": "橘雪乃",
+   "sheet": "mugendai-mahou/group.png",
+   "file": "mugendai-2.png",
+   "intact": true,
+   "w": 438,
+   "h": 582,
+   "headX": 219,
+   "headY": 228,
+   "source": [
+    362,
+    44
+   ],
+   "portrait": 1318
+  },
+  {
+   "name": "小日向理瀬",
+   "sheet": "mugendai-mahou/group.png",
+   "file": "mugendai-3.png",
+   "intact": true,
+   "w": 438,
+   "h": 582,
+   "headX": 219,
+   "headY": 228,
+   "source": [
+    508,
+    44
+   ],
+   "portrait": 1319
+  },
+  {
+   "name": "小鷹咲希",
+   "sheet": "mugendai-mahou/group.png",
+   "file": "mugendai-4.png",
+   "intact": true,
+   "w": 438,
+   "h": 582,
+   "headX": 219,
+   "headY": 216,
+   "source": [
+    70,
+    238
+   ],
+   "portrait": 1320
+  },
+  {
+   "name": "ミシェル・イェーガー",
+   "sheet": "mugendai-mahou/group.png",
+   "file": "mugendai-5.png",
+   "intact": true,
+   "w": 438,
+   "h": 582,
+   "headX": 219,
+   "headY": 216,
+   "source": [
+    216,
+    238
+   ],
+   "portrait": 1321
+  },
+  {
+   "name": "アシュリー・ヴァンクロフト",
+   "sheet": "mugendai-mahou/group.png",
+   "file": "mugendai-6.png",
+   "intact": true,
+   "w": 438,
+   "h": 582,
+   "headX": 219,
+   "headY": 216,
+   "source": [
+    362,
+    238
+   ],
+   "portrait": 1322
+  },
+  {
+   "name": "桜井羽月",
+   "sheet": "mugendai-mahou/group.png",
+   "file": "mugendai-7.png",
+   "intact": true,
+   "w": 438,
+   "h": 582,
+   "headX": 219,
+   "headY": 216,
+   "source": [
+    508,
+    238
+   ],
+   "portrait": 1323
+  },
+  {
+   "name": "御社智",
+   "sheet": "mugendai-mahou/group.png",
+   "file": "mugendai-8.png",
+   "intact": true,
+   "w": 438,
+   "h": 582,
+   "headX": 219,
+   "headY": 204,
+   "source": [
+    70,
+    432
+   ],
+   "portrait": 1324
+  },
+  {
+   "name": "末宗祐里子",
+   "sheet": "mugendai-mahou/group.png",
+   "file": "mugendai-9.png",
+   "intact": true,
+   "w": 438,
+   "h": 582,
+   "headX": 219,
+   "headY": 204,
+   "source": [
+    216,
+    432
+   ],
+   "portrait": 1325
+  },
+  {
+   "name": "本田千尋",
+   "sheet": "mugendai-mahou/group.png",
+   "file": "mugendai-10.png",
+   "intact": true,
+   "w": 438,
+   "h": 582,
+   "headX": 219,
+   "headY": 204,
+   "source": [
+    362,
+    432
+   ],
+   "portrait": 1326
+  },
+  {
+   "name": "ティーナ・メルキース",
+   "sheet": "mugendai-mahou/group.png",
+   "file": "mugendai-11.png",
+   "intact": true,
+   "w": 438,
+   "h": 582,
+   "headX": 219,
+   "headY": 204,
+   "source": [
+    508,
+    432
+   ],
+   "portrait": 1327
+  }
+ ],
+ "nanimonaki": [
+  {
+   "name": "葉山陽和",
+   "sheet": "nanimonaki-hana/group.png",
+   "file": "nanimonaki-0.png",
+   "intact": true,
+   "w": 1260,
+   "h": 1560,
+   "headX": 750,
+   "headY": 480,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 1328
+  }
+ ],
+ "riseUpDream": [
+  {
+   "name": "小鷹咲希",
+   "sheet": "rise-up-dream/group.png",
+   "file": "riseUpDream-0.png",
+   "intact": true,
+   "w": 660,
+   "h": 1140,
+   "headX": 300,
+   "headY": 300,
+   "source": [
+    10,
+    180
+   ],
+   "portrait": 1329
+  },
+  {
+   "name": "葉山陽和",
+   "sheet": "rise-up-dream/group.png",
+   "file": "riseUpDream-1.png",
+   "intact": true,
+   "w": 810,
+   "h": 1260,
+   "headX": 390,
+   "headY": 330,
+   "source": [
+    230,
+    140
+   ],
+   "portrait": 1330
+  },
+  {
+   "name": "前原純華",
+   "sheet": "rise-up-dream/group.png",
+   "file": "riseUpDream-2.png",
+   "intact": true,
+   "w": 690,
+   "h": 1140,
+   "headX": 360,
+   "headY": 300,
+   "source": [
+    490,
+    180
+   ],
+   "portrait": 1331
+  }
+ ],
+ "sweetMagic": [
+  {
+   "name": "ろん",
+   "sheet": "sweet-magic/group.png",
+   "file": "sweetMagic-0.png",
+   "intact": true,
+   "w": 1440,
+   "h": 1500,
+   "headX": 660,
+   "headY": 480,
+   "source": [
+    80,
+    20
+   ],
+   "portrait": 1332
+  }
+ ],
+ "yagakimi": [
+  {
+   "name": "小糸侑",
+   "sheet": "hectopascal/group.png",
+   "file": "yagakimi-0.png",
+   "intact": true,
+   "w": 900,
+   "h": 1620,
+   "headX": 450,
+   "headY": 300,
+   "source": [
+    80,
+    80
+   ],
+   "portrait": 1333
+  },
+  {
+   "name": "七海燈子",
+   "sheet": "hectopascal/group.png",
+   "file": "yagakimi-1.png",
+   "intact": true,
+   "w": 1140,
+   "h": 1740,
+   "headX": 510,
+   "headY": 330,
+   "source": [
+    300,
+    60
+   ],
+   "portrait": 1334
+  }
  ]
 }
