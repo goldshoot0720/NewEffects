@@ -153,6 +153,7 @@ window.TrackSeconds = Object.freeze({
   "kagami-no-naka-kara.mp3": 315.989333,
   "kanade.mp3": 303.978667,
   "kanon100.mp3": 261.24,
+  "katachi-no-nai-machi.mp3": 266.816,
   "kataomoi-haru.mp3": 203.766729,
   "keiken-shojo.mp3": 231.839646,
   "kerotto-march.mp3": 191.722667,
