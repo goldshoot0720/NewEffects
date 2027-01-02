@@ -263,6 +263,7 @@ window.TrackSeconds = Object.freeze({
   "saraba.mp3": 266.304,
   "satsubatsu-ron.mp3": 223.933333,
   "sayonara-jinrui.mp3": 324.293333,
+  "scramble.mp3": 228.736,
   "seishun-beginner.mp3": 207.033333,
   "seishun-line.mp3": 235.333333,
   "seizon.mp3": 234.196479,

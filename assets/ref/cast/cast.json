@@ -19578,5 +19578,127 @@
    ],
    "portrait": 1261
   }
+ ],
+ "scramble": [
+  {
+   "name": "塚本天満",
+   "sheet": "scramble/group.png",
+   "file": "scramble-0.png",
+   "intact": true,
+   "w": 640,
+   "h": 976,
+   "headX": 300,
+   "headY": 340,
+   "source": [
+    0,
+    230
+   ],
+   "portrait": 1262
+  },
+  {
+   "name": "烏丸大路",
+   "sheet": "scramble/group.png",
+   "file": "scramble-1.png",
+   "intact": true,
+   "w": 360,
+   "h": 620,
+   "headX": 170,
+   "headY": 180,
+   "source": [
+    70,
+    120
+   ],
+   "portrait": 1263
+  },
+  {
+   "name": "周防美琴",
+   "sheet": "scramble/group.png",
+   "file": "scramble-2.png",
+   "intact": true,
+   "w": 520,
+   "h": 720,
+   "headX": 240,
+   "headY": 220,
+   "source": [
+    220,
+    160
+   ],
+   "portrait": 1264
+  },
+  {
+   "name": "沢近愛理",
+   "sheet": "scramble/group.png",
+   "file": "scramble-3.png",
+   "intact": true,
+   "w": 680,
+   "h": 736,
+   "headX": 340,
+   "headY": 240,
+   "source": [
+    300,
+    350
+   ],
+   "portrait": 1265
+  },
+  {
+   "name": "塚本八雲",
+   "sheet": "scramble/group.png",
+   "file": "scramble-4.png",
+   "intact": true,
+   "w": 340,
+   "h": 560,
+   "headX": 160,
+   "headY": 200,
+   "source": [
+    190,
+    30
+   ],
+   "portrait": 1266
+  },
+  {
+   "name": "花井春樹",
+   "sheet": "scramble/group.png",
+   "file": "scramble-5.png",
+   "intact": true,
+   "w": 260,
+   "h": 400,
+   "headX": 130,
+   "headY": 150,
+   "source": [
+    320,
+    0
+   ],
+   "portrait": 1267
+  },
+  {
+   "name": "高野晶",
+   "sheet": "scramble/group.png",
+   "file": "scramble-6.png",
+   "intact": true,
+   "w": 76,
+   "h": 152,
+   "headX": 18,
+   "headY": 84,
+   "source": [
+    406,
+    0
+   ],
+   "portrait": 1268
+  },
+  {
+   "name": "播磨拳児",
+   "sheet": "scramble/group.png",
+   "file": "scramble-7.png",
+   "intact": true,
+   "w": 460,
+   "h": 780,
+   "headX": 110,
+   "headY": 130,
+   "source": [
+    410,
+    40
+   ],
+   "portrait": 1269
+  }
  ]
 }

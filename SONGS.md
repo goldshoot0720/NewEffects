@@ -1,6 +1,6 @@
 # 完整曲目
 
-歌詞 PV 共收錄 421 個不同曲名、422 個可播放版本，總時長 27:24:19。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
+歌詞 PV 共收錄 422 個不同曲名、423 個可播放版本，總時長 27:28:08。曲號依播放器的分類與曲目順序連續排列。點選歌名即可播放該版本。
 | 曲號 | 歌曲 | 演唱或版本 |
 | ---: | --- | --- |
 | 01 | [SUNRISE](https://neweffects.vercel.app/pv.html?track=1) | 小日向理瀬 ver. |
@@ -425,3 +425,4 @@
 | 420 | [ダ・カーポ ～第2ボタンの誓い～](https://neweffects.vercel.app/pv.html?track=420) | 加藤恵（CV.安野希世乃） |
 | 421 | [Rumbling hearts](https://neweffects.vercel.app/pv.html?track=421) | 霞ヶ丘詩羽（CV.茅野愛衣） |
 | 422 | [季節を抱きしめて](https://neweffects.vercel.app/pv.html?track=422) | 加藤恵（CV.安野希世乃） |
+| 423 | [スクランブル](https://neweffects.vercel.app/pv.html?track=423) | 堀江由衣 with UNSCANDAL |

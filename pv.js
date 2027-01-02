@@ -553,7 +553,10 @@ const ARTS = {
     faces: [[173, 173], [428, 108], [706, 188], [203, 480], [113, 833], [323, 735], [706, 735]]},
   // 一緒に暮らそう／元田恵美（TVアニメ こみっくパーティーRevolution ED）：沿用 Fly 的拼圖與七人卡片（assets/ref/fly/group.png）
   isshoNiKurasou: {src: 'assets/ref/fly/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[173, 173], [428, 108], [706, 188], [203, 480], [113, 833], [323, 735], [706, 735]]}
+    faces: [[173, 173], [428, 108], [706, 188], [203, 480], [113, 833], [323, 735], [706, 735]]},
+  // スクランブル／堀江由衣 with UNSCANDAL（TVアニメ スクールランブル OP）：使用者提供的主視覺，右側標題留在畫面上
+  scramble: {src: 'assets/ref/scramble/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[225, 600], [233, 315], [510, 405], [706, 705], [405, 195], [578, 113], [623, 63], [698, 158]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1577,6 +1580,7 @@ const SONGS = [
   {"title":"季節を抱きしめて","originalArtist":"大藤史","ver":"加藤恵（CV.安野希世乃）","file":"kisetsu-wo-dakishimete","audio":"kisetsu-wo-dakishimete.mp3","subs":"kisetsu-wo-dakishimete.srt","fill":"assets/ref/timings/kisetsu-wo-dakishimete.json","theme":"kisetsuDakishimete","art":"kisetsuDakishimete","lead":2,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"季節を抱きしめて","kicker":"ED カバー","category":{"kind":"game","label":"季節を抱きしめて"},"cast":[["dai2Button",0,"氷堂美智留","#7a62c4"],["dai2Button",1,"波島出海","#d06078"],["dai2Button",2,"加藤恵","#e23d4a"],["dai2Button",3,"霞ヶ丘詩羽","#c45a88"],["dai2Button",4,"安芸倫也","#4a7eb5"]]},
   {"title":"Fly","originalArtist":"中山愛梨沙","ver":"中山愛梨沙","file":"fly-revolution","audio":"fly-revolution.mp3","subs":"fly-revolution.srt","fill":"assets/ref/timings/fly-revolution.json","theme":"flyRevolution","art":"flyRevolution","lead":3,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"こみっくパーティーRevolution","tv":"こみっくパーティーRevolution","kicker":"OP","category":{"kind":"anime","label":"こみっくパーティー"},"cast":[["fly",0,"猪名川由宇","#5a78c8"],["fly",1,"御影すばる","#f0c040"],["fly",2,"大庭詠美","#3fae4a"],["fly",3,"高瀬瑞希","#c45a78"],["fly",4,"長谷部彩","#3a4a6a"],["fly",5,"塚本千紗","#8a5ad8"],["fly",6,"牧村南","#e05040"]]},
   {"title":"一緒に暮らそう","originalArtist":"元田恵美","ver":"元田恵美","file":"issho-ni-kurasou","audio":"issho-ni-kurasou.mp3","subs":"issho-ni-kurasou.srt","fill":"assets/ref/timings/issho-ni-kurasou.json","theme":"isshoNiKurasou","art":"isshoNiKurasou","lead":3,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"こみっくパーティーRevolution","tv":"こみっくパーティーRevolution","kicker":"ED","category":{"kind":"anime","label":"こみっくパーティー"},"cast":[["fly",0,"猪名川由宇","#5a78c8"],["fly",1,"御影すばる","#f0c040"],["fly",2,"大庭詠美","#3fae4a"],["fly",3,"高瀬瑞希","#c45a78"],["fly",4,"長谷部彩","#3a4a6a"],["fly",5,"塚本千紗","#8a5ad8"],["fly",6,"牧村南","#e05040"]]},
+  {"title":"スクランブル","originalArtist":"堀江由衣 with UNSCANDAL","ver":"堀江由衣 with UNSCANDAL","file":"scramble","audio":"scramble.mp3","subs":"scramble.srt","fill":"assets/ref/timings/scramble.json","theme":"scramble","art":"scramble","lead":3,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"スクールランブル","tv":"スクールランブル","kicker":"OP","category":{"kind":"anime","label":"スクールランブル"},"cast":[["scramble",0,"塚本天満","#e23a4a"],["scramble",1,"烏丸大路","#4a6a9a"],["scramble",2,"周防美琴","#3a4a9a"],["scramble",3,"沢近愛理","#e8a030"],["scramble",4,"塚本八雲","#6a6a8a"],["scramble",5,"花井春樹","#c8d060"],["scramble",6,"高野晶","#3a8a4a"],["scramble",7,"播磨拳児","#1a1a1a"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1883,7 +1887,9 @@ const THEMES = {
   // Fly／中山愛梨沙：標誌的湖水藍、粉紅與橙黃，星芒
   flyRevolution: {sky: ['#fff6ea', '#b7f0ff', '#ffe0f2'], pastel: ['#fffef8', '#e7fbff'], accent: '#3ec8e0', accent2: '#ff9a3c', cool: '#ff7eb3', deep: '#2a6a9a', particle: 'spark'},
   // 一緒に暮らそう／元田恵美：暖桌的橙與標誌的湖水藍
-  isshoNiKurasou: {sky: ['#fff3e4', '#ffd8b0', '#c8f2ff'], pastel: ['#fffaf4', '#ffe8d4'], accent: '#ff9a3c', accent2: '#3ec8e0', cool: '#ffb0c8', deep: '#6a4030', particle: 'spark'}
+  isshoNiKurasou: {sky: ['#fff3e4', '#ffd8b0', '#c8f2ff'], pastel: ['#fffaf4', '#ffe8d4'], accent: '#ff9a3c', accent2: '#3ec8e0', cool: '#ffb0c8', deep: '#6a4030', particle: 'spark'},
+  // スクランブル／堀江由衣 with UNSCANDAL：標誌的紅與藍
+  scramble: {sky: ['#e8f6ff', '#fff6f2', '#ffd0d8'], pastel: ['#fffaf8', '#ffe8ec'], accent: '#e10600', accent2: '#2f7fe0', cool: '#ffd23a', deep: '#6a2030', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];
