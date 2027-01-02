@@ -568,6 +568,9 @@ const ARTS = {
     faces: [[495, 750], [195, 690], [420, 435], [525, 172], [683, 510], [673, 252], [225, 270], [83, 180], [390, 180]]},
   // さくらさくら咲く／marble（TVアニメ ひだまりスケッチ×☆☆☆ ED）：ほしみつ主視覺，右側標題留在畫面上
   sakuraSaku: {src: 'assets/ref/sakura-saku/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[233, 338], [623, 450]]},
+  // できるかなって☆☆☆／ひだまりスケッチ×☆☆☆ OP：ほしみつ主視覺，右側標題留在畫面上
+  dekiruKanatte: {src: 'assets/ref/dekirukanatte/group.png', crop: [0, 0, 1920, 1080],
     faces: [[233, 338], [623, 450]]}
 };
 const SONGS = [
@@ -1597,6 +1600,7 @@ const SONGS = [
   {"title":"せんちめんたる じぇねれ〜しょん","originalArtist":"時東ぁみ","ver":"時東ぁみ","file":"senchimental","audio":"senchimental.mp3","subs":"senchimental.srt","fill":"assets/ref/timings/senchimental.json","theme":"senchimental","art":"senchimental","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"スクールランブル 二学期","tv":"スクールランブル 二学期","kicker":"OP","category":{"kind":"anime","label":"スクールランブル"},"cast":[["nigakki",0,"塚本天満","#e23a4a"],["nigakki",1,"沢近愛理","#e8a030"],["nigakki",2,"周防美琴","#3a4a9a"],["nigakki",3,"播磨拳児","#1a1a1a"],["nigakki",4,"烏丸大路","#4a6a9a"],["nigakki",5,"花井春樹","#c8d060"],["nigakki",6,"高野晶","#3a8a4a"],["nigakki",7,"塚本八雲","#6a6a8a"]]},
   {"title":"？でわっしょい","originalArtist":"ゆの（阿澄佳奈）・宮子（水橋かおり）・ヒロ（後藤邑子）・沙英（新谷良子）","ver":"ゆの（阿澄佳奈）・宮子（水橋かおり）・ヒロ（後藤邑子）・沙英（新谷良子）","file":"wasshoi","audio":"wasshoi.mp3","subs":"wasshoi.srt","fill":"assets/ref/timings/wasshoi.json","theme":"wasshoi","art":"wasshoi","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"ひだまりスケッチ×365","tv":"ひだまりスケッチ×365","kicker":"OP","category":{"kind":"anime","label":"ひだまりスケッチ"},"cast":[["wasshoi",0,"ゆの","#e8b45a"],["wasshoi",1,"宮子","#f0d24a"],["wasshoi",2,"ヒロ","#4a4a9a"],["wasshoi",3,"沙英","#3ec0c8"],["wasshoi",4,"なずな","#f0a0b8"],["wasshoi",5,"夏目","#4060c0"],["wasshoi",6,"吉野屋先生","#1a8a4a"],["wasshoi",7,"校長先生","#d0c0a0"],["wasshoi",8,"大家さん","#a08060"]]},
   {"title":"さくらさくら咲く ～あの日君を待つ 空と同じで～","originalArtist":"marble","ver":"marble","file":"sakura-saku","audio":"sakura-saku.mp3","subs":"sakura-saku.srt","fill":"assets/ref/timings/sakura-saku.json","theme":"sakuraSaku","art":"sakuraSaku","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"ひだまりスケッチ×☆☆☆","tv":"ひだまりスケッチ×☆☆☆","kicker":"ED","category":{"kind":"anime","label":"ひだまりスケッチ"},"cast":[["sakuraSaku",0,"ゆの","#e8b45a"],["sakuraSaku",1,"宮子","#f0d24a"]]},
+  {"title":"できるかなって☆☆☆","originalArtist":"ゆの（阿澄佳奈）・宮子（水橋かおり）・ヒロ（後藤邑子）・沙英（新谷良子）","ver":"ゆの（阿澄佳奈）・宮子（水橋かおり）・ヒロ（後藤邑子）・沙英（新谷良子）","file":"dekirukanatte","audio":"dekirukanatte.mp3","subs":"dekirukanatte.srt","fill":"assets/ref/timings/dekirukanatte.json","theme":"dekiruKanatte","art":"dekiruKanatte","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"ひだまりスケッチ×☆☆☆","tv":"ひだまりスケッチ×☆☆☆","kicker":"OP","category":{"kind":"anime","label":"ひだまりスケッチ"},"cast":[["dekiruKanatte",0,"ゆの","#e8b45a"],["dekiruKanatte",1,"宮子","#f0d24a"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1913,7 +1917,9 @@ const THEMES = {
   // ？でわっしょい：向陽的黃、草坪的綠與天空的藍
   wasshoi: {sky: ['#b7e4ff', '#fff6d8', '#e7f6c8'], pastel: ['#fffdf6', '#eef8d8'], accent: '#e07020', accent2: '#f0c040', cool: '#7ec8f0', deep: '#3a6a30', particle: 'spark'},
   // さくらさくら咲く／marble：櫻花的粉與春空的藍
-  sakuraSaku: {sky: ['#d4ecff', '#fff0f4', '#ffe4ee'], pastel: ['#fffafc', '#ffe8f0'], accent: '#ff7aa8', accent2: '#f0c040', cool: '#7ec8f0', deep: '#6a3058', particle: 'petal'}
+  sakuraSaku: {sky: ['#d4ecff', '#fff0f4', '#ffe4ee'], pastel: ['#fffafc', '#ffe8f0'], accent: '#ff7aa8', accent2: '#f0c040', cool: '#7ec8f0', deep: '#6a3058', particle: 'petal'},
+  // できるかなって☆☆☆：早晨淋浴的天藍、向日葵黃與畫布的暖白
+  dekiruKanatte: {sky: ['#c8ecff', '#fff6d0', '#ffe8a8'], pastel: ['#fffdf6', '#eef8ff'], accent: '#f0a020', accent2: '#ff7aa8', cool: '#7ec8f0', deep: '#3a5a78', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

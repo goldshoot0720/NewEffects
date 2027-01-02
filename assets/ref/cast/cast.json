@@ -19991,5 +19991,37 @@
    ],
    "portrait": 1288
   }
+ ],
+ "dekiruKanatte": [
+  {
+   "name": "ゆの",
+   "sheet": "dekirukanatte/group.png",
+   "file": "dekiruKanatte-0.png",
+   "intact": true,
+   "w": 720,
+   "h": 1400,
+   "headX": 310,
+   "headY": 450,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 1289
+  },
+  {
+   "name": "宮子",
+   "sheet": "dekirukanatte/group.png",
+   "file": "dekiruKanatte-1.png",
+   "intact": true,
+   "w": 840,
+   "h": 1276,
+   "headX": 390,
+   "headY": 440,
+   "source": [
+    220,
+    80
+   ],
+   "portrait": 1290
+  }
  ]
 }

@@ -178,7 +178,7 @@ neweffects
 
 ## 歌曲清單
 
-**共 427 個可播放版本，涵蓋 426 個不同曲名，總時長 27:42:09。** 各版本按播放器的分類與曲目順序編為 01–427，點選歌名即可播放。
+**共 428 個可播放版本，涵蓋 427 個不同曲名，總時長 27:46:21。** 各版本按播放器的分類與曲目順序編為 01–428，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -610,6 +610,7 @@ neweffects
 | 425 | [せんちめんたる じぇねれ〜しょん](https://neweffects.vercel.app/pv.html?track=425) | 時東ぁみ |
 | 426 | [？でわっしょい](https://neweffects.vercel.app/pv.html?track=426) | ゆの（阿澄佳奈）・宮子（水橋かおり）・ヒロ（後藤邑子）・沙英（新谷良子） |
 | 427 | [さくらさくら咲く ～あの日君を待つ 空と同じで～](https://neweffects.vercel.app/pv.html?track=427) | marble |
+| 428 | [できるかなって☆☆☆](https://neweffects.vercel.app/pv.html?track=428) | ゆの（阿澄佳奈）・宮子（水橋かおり）・ヒロ（後藤邑子）・沙英（新谷良子） |
 
 ```bash
 ./serve.sh

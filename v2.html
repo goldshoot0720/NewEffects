@@ -924,6 +924,7 @@ const DEFAULT_SONGS = [
   {"id":"senchimental","localOnly":true,"title":"せんちめんたる じぇねれ〜しょん [時東ぁみ]","audio":"senchimental.mp3","subs":"senchimental.srt","fill":"assets/ref/timings/senchimental.json","cover":"assets/ref/nigakki/cover.jpg","lead":0,"cast":"nigakki","category":{"kind":"anime","label":"スクールランブル"},"originalArtist":"時東ぁみ"},
   {"id":"wasshoi","localOnly":true,"title":"？でわっしょい [ゆの・宮子・ヒロ・沙英]","audio":"wasshoi.mp3","subs":"wasshoi.srt","fill":"assets/ref/timings/wasshoi.json","cover":"assets/ref/wasshoi/cover.jpg","lead":0,"cast":"wasshoi","category":{"kind":"anime","label":"ひだまりスケッチ"},"originalArtist":"ゆの（阿澄佳奈）・宮子（水橋かおり）・ヒロ（後藤邑子）・沙英（新谷良子）"},
   {"id":"sakura-saku","localOnly":true,"title":"さくらさくら咲く ～あの日君を待つ 空と同じで～ [marble]","audio":"sakura-saku.mp3","subs":"sakura-saku.srt","fill":"assets/ref/timings/sakura-saku.json","cover":"assets/ref/sakura-saku/cover.jpg","lead":0,"cast":"sakuraSaku","category":{"kind":"anime","label":"ひだまりスケッチ"},"originalArtist":"marble"},
+  {"id":"dekirukanatte","localOnly":true,"title":"できるかなって☆☆☆ [ゆの・宮子・ヒロ・沙英]","audio":"dekirukanatte.mp3","subs":"dekirukanatte.srt","fill":"assets/ref/timings/dekirukanatte.json","cover":"assets/ref/dekirukanatte/cover.jpg","lead":0,"cast":"dekiruKanatte","category":{"kind":"anime","label":"ひだまりスケッチ"},"originalArtist":"ゆの（阿澄佳奈）・宮子（水橋かおり）・ヒロ（後藤邑子）・沙英（新谷良子）"},
 ];
 // 清單保存檔名，載入時分別從 subtitles/ 與 audio/ 讀取。
 const cfgOf = id => DEFAULT_SONGS.find(d => d.id === id) || {};
@@ -1298,6 +1299,7 @@ const LEAD_NAMES = {
   nanoraAqua:["ナナヲアカリ","湊あくあ"],
   mus:["高坂穂乃果","絢瀬絵里","南ことり","園田海未","星空凛","西木野真姫","東條希","小泉花陽","矢澤にこ"],
   sakuraSaku:["ゆの","宮子"],
+  dekiruKanatte:["ゆの","宮子"],
 };
 function syncLeadMenu(id){
   const names = LEAD_NAMES[cfgOf(id).cast] || LEAD_NAMES.best4u;
@@ -2038,7 +2040,7 @@ if(!cfgOf(firstId).localOnly) loadYouTubeApi();
 requestAnimationFrame(frame);
 </script>
 <script src="dance-rig.js"></script>
-<script src="dance-sprites.js?v=20270102-1"></script>
+<script src="dance-sprites.js?v=20270102-2"></script>
 <script src="dance.js"></script>
 </body>
 </html>
