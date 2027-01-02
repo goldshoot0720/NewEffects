@@ -19959,5 +19959,37 @@
    ],
    "portrait": 1286
   }
+ ],
+ "sakuraSaku": [
+  {
+   "name": "ゆの",
+   "sheet": "sakura-saku/group.png",
+   "file": "sakuraSaku-0.png",
+   "intact": true,
+   "w": 720,
+   "h": 1400,
+   "headX": 310,
+   "headY": 450,
+   "source": [
+    0,
+    0
+   ],
+   "portrait": 1287
+  },
+  {
+   "name": "宮子",
+   "sheet": "sakura-saku/group.png",
+   "file": "sakuraSaku-1.png",
+   "intact": true,
+   "w": 840,
+   "h": 1276,
+   "headX": 390,
+   "headY": 440,
+   "source": [
+    220,
+    80
+   ],
+   "portrait": 1288
+  }
  ]
 }

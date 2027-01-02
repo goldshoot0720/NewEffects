@@ -260,6 +260,7 @@ window.TrackSeconds = Object.freeze({
   "rumbling-hearts.mp3": 297.645,
   "saga-arcade-rap.mp3": 60.746667,
   "saijoukyuuni-kawaiino.mp3": 194.053333,
+  "sakura-saku.mp3": 226.539,
   "sannenme-no-uwaki.mp3": 216.003646,
   "saraba.mp3": 266.304,
   "satsubatsu-ron.mp3": 223.933333,

@@ -220,7 +220,9 @@
     // 恋愛フロップス：五位女主角（和泉沢愛生・アメリア・アーヴィング・イリーナ・イリューヒナ・バイ・モンファ・カリン・イステル）
     loveflops: {sheet: 'loveflops', idx: [0, 1, 2, 3, 4]},
     // ガールフレンド（仮）：五位女主角（椎名心実・櫻井明音・村上文緒・クロエ・ルメール・望月エレナ）
-    girlfriend: {sheet: 'girlfriend', idx: [0, 1, 2, 3, 4]}
+    girlfriend: {sheet: 'girlfriend', idx: [0, 1, 2, 3, 4]},
+    // さくらさくら咲く／marble：ひだまりスケッチ×☆☆☆ ED 主視覺的ゆの與宮子
+    sakuraSaku: {sheet: 'sakuraSaku', idx: [0, 1]}
   };
   const actors = Object.fromEntries(Object.keys(SETS).map(name=>[name,[]]));
   let active = 'best4u';
