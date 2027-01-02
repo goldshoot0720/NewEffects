@@ -544,6 +544,9 @@ const ARTS = {
     faces: [[162, 207], [643, 612], [961, 150], [1378, 458], [1759, 207], [1744, 750]]},
   // Rumbling hearts／霞ヶ丘詩羽（CV.茅野愛衣）翻唱 栗林みな実：沿用第2ボタンの誓い的《冴えない彼女の育てかた》軟木板（assets/ref/dai2-button/group.png）。主唱是霞ヶ丘詩羽
   rumblingHearts: {src: 'assets/ref/dai2-button/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[162, 207], [643, 612], [961, 150], [1378, 458], [1759, 207], [1744, 750]]},
+  // 季節を抱きしめて／加藤恵（CV.安野希世乃）翻唱 大藤史：沿用第2ボタンの誓い的《冴えない彼女の育てかた》軟木板（assets/ref/dai2-button/group.png）。主唱是加藤恵
+  kisetsuDakishimete: {src: 'assets/ref/dai2-button/group.png', crop: [0, 0, 1920, 1080],
     faces: [[162, 207], [643, 612], [961, 150], [1378, 458], [1759, 207], [1744, 750]]}
 };
 const SONGS = [
@@ -1565,6 +1568,7 @@ const SONGS = [
   {"title":"好き、お願い","originalArtist":"FRUITS ZIPPER","ver":"小清水透・倉持めると・栞葉るり・綺沙良・司賀りこ・珠乃井ナナ・早乙女ベリー","file":"suki-onegai","audio":"suki-onegai.mp3","subs":"suki-onegai.srt","fill":"assets/ref/timings/suki-onegai.json","theme":"sukiOnegai","art":"sukiOnegai","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"にじさんじ","kicker":"歌ってみた","category":{"kind":"artist","label":"にじさんじ"},"cast":[["sukiOnegai",0,"小清水透","#3dba8c"],["sukiOnegai",1,"倉持めると","#e6b325"],["sukiOnegai",2,"栞葉るり","#ff5c8a"],["sukiOnegai",3,"綺沙良","#8b6ad6"],["sukiOnegai",4,"司賀りこ","#ff8eb8"],["sukiOnegai",5,"珠乃井ナナ","#5ec8ea"],["sukiOnegai",6,"早乙女ベリー","#6aa4ff"]]},
   {"title":"ダ・カーポ ～第2ボタンの誓い～","originalArtist":"yozuca*","ver":"加藤恵（CV.安野希世乃）","file":"dai2-button","audio":"dai2-button.mp3","subs":"dai2-button.srt","fill":"assets/ref/timings/dai2-button.json","theme":"dai2Button","art":"dai2Button","lead":2,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"D.C.～ダ・カーポ～","kicker":"OP カバー","category":{"kind":"game","label":"D.C.～ダ・カーポ～"},"cast":[["dai2Button",0,"氷堂美智留","#7a62c4"],["dai2Button",1,"波島出海","#d06078"],["dai2Button",2,"加藤恵","#e23d4a"],["dai2Button",3,"霞ヶ丘詩羽","#c45a88"],["dai2Button",4,"安芸倫也","#4a7eb5"]]},
   {"title":"Rumbling hearts","originalArtist":"栗林みな実","ver":"霞ヶ丘詩羽（CV.茅野愛衣）","file":"rumbling-hearts","audio":"rumbling-hearts.mp3","subs":"rumbling-hearts.srt","fill":"assets/ref/timings/rumbling-hearts.json","theme":"rumblingHearts","art":"rumblingHearts","lead":3,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"君が望む永遠","kicker":"OP カバー","category":{"kind":"game","label":"君が望む永遠"},"cast":[["dai2Button",0,"氷堂美智留","#7a62c4"],["dai2Button",1,"波島出海","#d06078"],["dai2Button",2,"加藤恵","#e23d4a"],["dai2Button",3,"霞ヶ丘詩羽","#c45a88"],["dai2Button",4,"安芸倫也","#4a7eb5"]]},
+  {"title":"季節を抱きしめて","originalArtist":"大藤史","ver":"加藤恵（CV.安野希世乃）","file":"kisetsu-wo-dakishimete","audio":"kisetsu-wo-dakishimete.mp3","subs":"kisetsu-wo-dakishimete.srt","fill":"assets/ref/timings/kisetsu-wo-dakishimete.json","theme":"kisetsuDakishimete","art":"kisetsuDakishimete","lead":2,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"季節を抱きしめて","kicker":"ED カバー","category":{"kind":"game","label":"季節を抱きしめて"},"cast":[["dai2Button",0,"氷堂美智留","#7a62c4"],["dai2Button",1,"波島出海","#d06078"],["dai2Button",2,"加藤恵","#e23d4a"],["dai2Button",3,"霞ヶ丘詩羽","#c45a88"],["dai2Button",4,"安芸倫也","#4a7eb5"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1865,7 +1869,9 @@ const THEMES = {
   // 第2ボタンの誓い／加藤恵：櫻花滿開的奶油粉與校服紅，花瓣
   dai2Button: {sky: ['#ffd0e4', '#fff6f8', '#d4ecff'], pastel: ['#fffafc', '#ffe6f1'], accent: '#ff7aa8', accent2: '#7eb6f0', cool: '#ffe08a', deep: '#6a3058', particle: 'petal'},
   // Rumbling hearts／霞ヶ丘詩羽：夏日記憶的青空、餘溫與小小花火
-  rumblingHearts: {sky: ['#16325c', '#6eb0e8', '#ffe1b0'], pastel: ['#fff8ef', '#e5f3ff'], accent: '#ffb03a', accent2: '#7ec8ff', cool: '#ff8eb8', deep: '#12243f', particle: 'spark'}
+  rumblingHearts: {sky: ['#16325c', '#6eb0e8', '#ffe1b0'], pastel: ['#fff8ef', '#e5f3ff'], accent: '#ffb03a', accent2: '#7ec8ff', cool: '#ff8eb8', deep: '#12243f', particle: 'spark'},
+  // 季節を抱きしめて／加藤恵：四月的淡櫻、新風與離別前的青空
+  kisetsuDakishimete: {sky: ['#d4ecff', '#fff6f8', '#ffe0ea'], pastel: ['#fffafc', '#e8f6ff'], accent: '#ff8eb0', accent2: '#7ec8a0', cool: '#ffd6e4', deep: '#3a4a68', particle: 'petal'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];
