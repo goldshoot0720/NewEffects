@@ -535,7 +535,10 @@ const ARTS = {
     faces: [[1390, 210], [1610, 800]]},
   // 形の無い街を目指して／Kaya（TVアニメ「こみっくパーティー」ED）：1920×1080 主視覺沿用使用者提供的標題橫幅。高瀬瑞希等 8 人沿用君のままで的卡司
   katachiNoNaiMachi: {src: 'assets/ref/katachi-no-nai-machi/group.png', crop: [0, 0, 1920, 1080],
-    faces: [[173, 117], [408, 132], [600, 147], [203, 458], [108, 772], [308, 758], [593, 712]]}
+    faces: [[173, 117], [408, 132], [600, 147], [203, 458], [108, 772], [308, 758], [593, 712]]},
+  // 好き、お願い／FRUITS ZIPPER covered by 小清水透・倉持めると・栞葉るり・綺沙良・司賀りこ・珠乃井ナナ・早乙女ベリー（にじさんじ）：1920×1080 主視覺（tools/build-suki-onegai-art.py，合圖去掉黑邊與中央英文字幕）。七人由 tools/register-suki-onegai-cast.py 從合圖裁成全身卡片
+  sukiOnegai: {src: 'assets/ref/suki-onegai/group.png', crop: [0, 0, 1920, 1080],
+    faces: [[143, 217], [402, 232], [646, 262], [886, 232], [1133, 251], [1396, 262], [1734, 247]]}
 };
 const SONGS = [
   {title: '大好きだよって叫ぶんだ', ver: '小日向理瀬 ver.', file: '大好きだよって叫ぶんだ [小日向理瀬ver.]',
@@ -1553,6 +1556,7 @@ const SONGS = [
   {"title":"恋わずらい","originalArtist":"美崎しのぶ","ver":"美崎しのぶ","file":"koiwazurai","audio":"koiwazurai.mp3","subs":"koiwazurai.srt","fill":"assets/ref/timings/koiwazurai.json","theme":"koiwazurai","art":"koiwazurai","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"こみっくパーティー","kicker":"ED","category":{"kind":"game","label":"こみっくパーティー"},"cast":[["koiwazurai",0,"高瀬瑞希","#d8304a"],["koiwazurai",1,"御影すばる","#7a4a2a"],["koiwazurai",2,"大庭詠美","#3fae4a"],["koiwazurai",3,"芳賀玲子","#8a5ad8"],["koiwazurai",4,"長谷部彩","#2a3a6a"],["koiwazurai",5,"塚本千紗","#e8a030"],["koiwazurai",6,"猪名川由宇","#d06020"],["koiwazurai",7,"牧村南","#e090b0"]]},
   {"title":"Shuffle","originalArtist":"奥井雅美","ver":"羽竜メイ","file":"shuffle","audio":"shuffle.mp3","subs":"shuffle.srt","fill":"assets/ref/timings/shuffle.json","theme":"shuffle","art":"shuffle","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"遊☆戯☆王デュエルモンスターズ","tv":"遊☆戯☆王デュエルモンスターズ","kicker":"OP","category":{"kind":"anime","label":"遊☆戯☆王デュエルモンスターズ"},"cast":[["shuffle",0,"羽竜メイ","#ff4d8d"]]},
   {"title":"形の無い街を目指して","originalArtist":"Kaya","ver":"Kaya","file":"katachi-no-nai-machi","audio":"katachi-no-nai-machi.mp3","subs":"katachi-no-nai-machi.srt","fill":"assets/ref/timings/katachi-no-nai-machi.json","theme":"katachiNoNaiMachi","art":"katachiNoNaiMachi","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"こみっくパーティー","tv":"こみっくパーティー","kicker":"ED","category":{"kind":"anime","label":"こみっくパーティー"},"cast":[["kimiNoMamaDe",0,"高瀬瑞希","#d8304a"],["kimiNoMamaDe",1,"御影すばる","#7a4a2a"],["kimiNoMamaDe",2,"大庭詠美","#3fae4a"],["kimiNoMamaDe",3,"芳賀玲子","#8a5ad8"],["kimiNoMamaDe",4,"長谷部彩","#2a3a6a"],["kimiNoMamaDe",5,"塚本千紗","#f0c040"],["kimiNoMamaDe",6,"猪名川由宇","#d06020"],["kimiNoMamaDe",7,"牧村南","#8a6a4a"]]},
+  {"title":"好き、お願い","originalArtist":"FRUITS ZIPPER","ver":"小清水透・倉持めると・栞葉るり・綺沙良・司賀りこ・珠乃井ナナ・早乙女ベリー","file":"suki-onegai","audio":"suki-onegai.mp3","subs":"suki-onegai.srt","fill":"assets/ref/timings/suki-onegai.json","theme":"sukiOnegai","art":"sukiOnegai","lead":0,"noBike":true,"photoAspect":16/9,"featureVocals":true,"outroMontage":true,"series":"にじさんじ","kicker":"歌ってみた","category":{"kind":"artist","label":"にじさんじ"},"cast":[["sukiOnegai",0,"小清水透","#3dba8c"],["sukiOnegai",1,"倉持めると","#e6b325"],["sukiOnegai",2,"栞葉るり","#ff5c8a"],["sukiOnegai",3,"綺沙良","#8b6ad6"],["sukiOnegai",4,"司賀りこ","#ff8eb8"],["sukiOnegai",5,"珠乃井ナナ","#5ec8ea"],["sukiOnegai",6,"早乙女ベリー","#6aa4ff"]]},
 ];
 
 // 每首歌一組配色：夏日向日葵、日出、黃昏星空、晴空疾風
@@ -1847,7 +1851,9 @@ const THEMES = {
   // Shuffle／羽竜メイ：決鬥火焰的暗赤、餘燼橙與金，粉紅與卡片青
   shuffle: {sky: ['#120610', '#c43a12', '#ffb03a'], pastel: ['#fff4ea', '#ffe0c4'], accent: '#ffb03a', accent2: '#ff4d8d', cool: '#7ec8ff', deep: '#120610', particle: 'spark'},
   // 形の無い街を目指して／Kaya：黎明從靛藍亮到奶油白，標誌的湖水藍、粉紅與黃
-  katachiNoNaiMachi: {sky: ['#1a3358', '#7eb6e0', '#ffe7c2'], pastel: ['#fff8ef', '#e7f4ff'], accent: '#ffb03a', accent2: '#2ec8d6', cool: '#ff8ec4', deep: '#14243f', particle: 'spark'}
+  katachiNoNaiMachi: {sky: ['#1a3358', '#7eb6e0', '#ffe7c2'], pastel: ['#fff8ef', '#e7f4ff'], accent: '#ffb03a', accent2: '#2ec8d6', cool: '#ff8ec4', deep: '#14243f', particle: 'spark'},
+  // 好き、お願い／小清水透ら：情人節的粉紫夢境、湖水藍與奶油白，星芒
+  sukiOnegai: {sky: ['#fff4fb', '#f6d0ff', '#c9e7ff'], pastel: ['#fffafd', '#ffe4f6'], accent: '#ff7eb3', accent2: '#7ec8ff', cool: '#ffe14a', deep: '#6a3d86', particle: 'spark'}
 };
 const LOGO = [['B', '#2ba6e1'], ['E', '#f6a531'], ['S', '#ee5b97'], ['T', '#2ba6e1'], [' ', ''], ['4', '#f6a531'], ['U', '#8d6ad6']];
 const POP = ['#ee5b97', '#2ba6e1', '#f6a531', '#8d6ad6', '#3cc39a', '#f08a4b'];

@@ -295,6 +295,7 @@ window.TrackSeconds = Object.freeze({
   "sugar-bitter.mp3": 254.560375,
   "suimin.mp3": 215.852708,
   "suki-level.mp3": 231,
+  "suki-onegai.mp3": 273.38,
   "sukitchan-karatsu.mp3": 219.753667,
   "sunday.mp3": 249.506667,
   "super-big-love.mp3": 249.710979,

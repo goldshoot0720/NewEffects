@@ -19287,5 +19287,112 @@
    ],
    "portrait": 1242
   }
+ ],
+ "sukiOnegai": [
+  {
+   "name": "小清水透",
+   "sheet": "suki-onegai/group.png",
+   "file": "sukiOnegai-0.png",
+   "intact": true,
+   "w": 384,
+   "h": 1168,
+   "headX": 174,
+   "headY": 154,
+   "source": [
+    8,
+    68
+   ],
+   "portrait": 1243
+  },
+  {
+   "name": "倉持めると",
+   "sheet": "suki-onegai/group.png",
+   "file": "sukiOnegai-1.png",
+   "intact": true,
+   "w": 360,
+   "h": 1168,
+   "headX": 166,
+   "headY": 174,
+   "source": [
+    185,
+    68
+   ],
+   "portrait": 1244
+  },
+  {
+   "name": "栞葉るり",
+   "sheet": "suki-onegai/group.png",
+   "file": "sukiOnegai-2.png",
+   "intact": true,
+   "w": 360,
+   "h": 1168,
+   "headX": 160,
+   "headY": 214,
+   "source": [
+    350,
+    68
+   ],
+   "portrait": 1245
+  },
+  {
+   "name": "綺沙良",
+   "sheet": "suki-onegai/group.png",
+   "file": "sukiOnegai-3.png",
+   "intact": true,
+   "w": 350,
+   "h": 1168,
+   "headX": 150,
+   "headY": 174,
+   "source": [
+    515,
+    68
+   ],
+   "portrait": 1246
+  },
+  {
+   "name": "司賀りこ",
+   "sheet": "suki-onegai/group.png",
+   "file": "sukiOnegai-4.png",
+   "intact": true,
+   "w": 370,
+   "h": 1168,
+   "headX": 160,
+   "headY": 200,
+   "source": [
+    675,
+    68
+   ],
+   "portrait": 1247
+  },
+  {
+   "name": "珠乃井ナナ",
+   "sheet": "suki-onegai/group.png",
+   "file": "sukiOnegai-5.png",
+   "intact": true,
+   "w": 380,
+   "h": 1168,
+   "headX": 170,
+   "headY": 214,
+   "source": [
+    845,
+    68
+   ],
+   "portrait": 1248
+  },
+  {
+   "name": "早乙女ベリー",
+   "sheet": "suki-onegai/group.png",
+   "file": "sukiOnegai-6.png",
+   "intact": true,
+   "w": 528,
+   "h": 1168,
+   "headX": 290,
+   "headY": 194,
+   "source": [
+    1010,
+    68
+   ],
+   "portrait": 1249
+  }
  ]
 }
