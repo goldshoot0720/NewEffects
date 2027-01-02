@@ -666,7 +666,7 @@ input[type='range']:hover {
 }
 .upnext {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   margin: 0 17px 10px;
   padding: 7px 8px 7px 12px;
@@ -675,40 +675,104 @@ input[type='range']:hover {
   color: var(--selected-text);
   font-size: 13px;
 }
-.upnext > svg {
+.upnext details {
+  flex: 1;
+  min-width: 0;
+}
+.upnext summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  list-style: none;
+  cursor: pointer;
+}
+.upnext summary::-webkit-details-marker {
+  display: none;
+}
+.upnext summary::before {
+  content: "";
+  flex: none;
+  width: 0.45em;
+  height: 0.45em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  rotate: -45deg;
+  translate: 0 -1px;
+}
+.upnext details[open] > summary::before {
+  rotate: 45deg;
+  translate: 0 -2px;
+}
+.upnext-mark {
   width: 16px;
   height: 16px;
   color: var(--accent);
 }
-.upnext p {
+.upnext-copy {
   display: flex;
   align-items: baseline;
   gap: 6px;
   flex: 1;
   min-width: 0;
-  margin: 0;
   white-space: nowrap;
   overflow: hidden;
 }
-.upnext p span {
+.upnext-copy span {
   flex: none;
   color: var(--accent);
   font-weight: 700;
 }
-.upnext strong {
+.upnext-copy strong {
   overflow: hidden;
   text-overflow: ellipsis;
   font-weight: 600;
 }
-.upnext small {
+.upnext-copy small {
   flex: none;
   color: var(--selected-sub);
   font-size: 12px;
+}
+.upnext-list {
+  margin: 8px 0 2px;
+  padding: 0;
+  list-style: none;
+}
+.upnext-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  padding: 4px 0;
+  color: var(--selected-text);
+}
+.upnext-list .num {
+  flex: none;
+  color: var(--selected-sub);
+  font-variant-numeric: tabular-nums;
+}
+.upnext-list .title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.upnext-list small {
+  flex: none;
+  color: var(--accent);
+  font-size: 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .upnext summary::before {
+    transition: rotate 0.2s;
+  }
 }
 .upnext button {
   flex: none;
   width: auto;
   height: 26px;
+  margin-top: 1px;
   padding: 0 10px;
   border-radius: 999px;
   background: var(--download);

@@ -110,10 +110,21 @@
     if (previous) category.value = previous;
     if (category.selectedIndex < 0) category.value = '';
     const strip = $('upnext'),
+      stripFold = $('upnextFold'),
       stripLabel = $('upnextLabel'),
       stripTitle = $('upnextTitle'),
       stripMore = $('upnextMore'),
+      stripList = $('upnextList'),
       stripClear = $('upnextClear');
+    const foldKey = 'neweb:upnext-open';
+    try {
+      stripFold.open = sessionStorage.getItem(foldKey) === '1';
+    } catch {}
+    stripFold.addEventListener('toggle', () => {
+      try {
+        sessionStorage.setItem(foldKey, stripFold.open ? '1' : '0');
+      } catch {}
+    });
     stripClear.onclick = () => upNext?.clear();
     const items = [];
     let currentRow, currentIndex;
@@ -201,10 +212,31 @@
       stripClear.hidden = !queue.length;
       const order = queue.map((i) => byIndex.get(i)).filter(Boolean);
       const resumeItem = resume != null ? byIndex.get(resume) : null;
-      if (resumeItem && order[order.length - 1] !== resumeItem) order.push(resumeItem);
-      strip.title = queue.length
-        ? '插播順序：' + order.map((item) => item.title).join(' → ')
+      const rows = order.map((item, index) => ({
+        item,
+        note: index === 0 ? '下一首' : '插播 ' + (index + 1),
+      }));
+      if (resumeItem && order[order.length - 1] !== resumeItem) rows.push({ item: resumeItem, note: '接著回到' });
+      stripList.replaceChildren(
+        ...rows.map(({ item, note }) => {
+          const row = document.createElement('li');
+          const num = document.createElement('span');
+          const title = document.createElement('span');
+          const label = document.createElement('small');
+          num.className = 'num';
+          title.className = 'title';
+          num.textContent = String(item.track).padStart(2, '0');
+          title.textContent = item.title;
+          label.textContent = note;
+          row.append(num, title, label);
+          return row;
+        }),
+      );
+      const summary = queue.length
+        ? '插播順序：' + rows.map(({ item }) => item.title).join(' → ')
         : '插播的歌播完後回到原本的下一首：' + upcoming.title;
+      strip.title = summary;
+      stripFold.querySelector('summary').title = summary;
     }
     function update() {
       const q = normal(filter.value);
