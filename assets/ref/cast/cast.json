@@ -19394,5 +19394,82 @@
    ],
    "portrait": 1249
   }
+ ],
+ "dai2Button": [
+  {
+   "name": "氷堂美智留",
+   "sheet": "dai2-button/group.png",
+   "file": "dai2Button-0.png",
+   "intact": true,
+   "w": 548,
+   "h": 608,
+   "headX": 120,
+   "headY": 194,
+   "source": [
+    18,
+    28
+   ],
+   "portrait": 1250
+  },
+  {
+   "name": "波島出海",
+   "sheet": "dai2-button/group.png",
+   "file": "dai2Button-1.png",
+   "intact": true,
+   "w": 440,
+   "h": 660,
+   "headX": 240,
+   "headY": 140,
+   "source": [
+    308,
+    338
+   ],
+   "portrait": 1251
+  },
+  {
+   "name": "加藤恵",
+   "sheet": "dai2-button/group.png",
+   "file": "dai2Button-2.png",
+   "intact": true,
+   "w": 472,
+   "h": 724,
+   "headX": 188,
+   "headY": 274,
+   "source": [
+    824,
+    168
+   ],
+   "portrait": 1252
+  },
+  {
+   "name": "霞ヶ丘詩羽",
+   "sheet": "dai2-button/group.png",
+   "file": "dai2Button-3.png",
+   "intact": true,
+   "w": 452,
+   "h": 696,
+   "headX": 248,
+   "headY": 252,
+   "source": [
+    1048,
+    12
+   ],
+   "portrait": 1253
+  },
+  {
+   "name": "安芸倫也",
+   "sheet": "dai2-button/group.png",
+   "file": "dai2Button-4.png",
+   "intact": true,
+   "w": 452,
+   "h": 560,
+   "headX": 228,
+   "headY": 152,
+   "source": [
+    1048,
+    424
+   ],
+   "portrait": 1254
+  }
  ]
 }

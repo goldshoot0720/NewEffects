@@ -178,7 +178,7 @@ neweffects
 
 ## 歌曲清單
 
-**共 417 個可播放版本，涵蓋 416 個不同曲名，總時長 27:01:57。** 各版本按播放器的分類與曲目順序編為 01–417，點選歌名即可播放。
+**共 418 個可播放版本，涵蓋 417 個不同曲名，總時長 27:06:38。** 各版本按播放器的分類與曲目順序編為 01–418，點選歌名即可播放。
 
 歌詞 PV 與歌詞播放器的播放清單都會顯示每首歌的時長。歌詞 PV 會依分類或搜尋結果重新計算總時長，先加總秒數再四捨五入。新增或替換音檔後，請安裝 FFmpeg（含 ffprobe）並在專案根目錄執行 `node tools/build-track-durations.mjs` 更新時長。
 | 曲號 | 歌曲 | 演唱或版本 |
@@ -600,6 +600,7 @@ neweffects
 | 415 | [BROKEN GAMES](https://neweffects.vercel.app/pv.html?track=415) | FZMZ |
 | 416 | [恋わずらい](https://neweffects.vercel.app/pv.html?track=416) | 美崎しのぶ |
 | 417 | [Shuffle](https://neweffects.vercel.app/pv.html?track=417) | 羽竜メイ |
+| 418 | [ダ・カーポ ～第2ボタンの誓い～](https://neweffects.vercel.app/pv.html?track=418) | 加藤恵（CV.安野希世乃） |
 
 ```bash
 ./serve.sh
